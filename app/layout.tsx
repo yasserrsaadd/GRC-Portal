@@ -1,0 +1,71 @@
+import { Geist, Geist_Mono } from "next/font/google";
+import "./globals.css";
+import { AppSidebar } from "@/components/app-sidebar";
+import { SidebarInset, SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
+import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb";
+import { Separator } from "@/components/ui/separator";
+
+
+const geistSans = Geist({
+  variable: "--font-geist-sans",
+  subsets: ["latin"],
+});
+
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
+});
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="en" suppressHydrationWarning={true} data-lt-installed="true">
+      <body
+        data-new-gr-c-s-check-loaded="8.931.0"
+        data-gr-ext-installed=""
+        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+      >
+        <main className="w-full">
+          <SidebarProvider
+            style={
+              {
+                "--sidebar-width": "360px",
+              } as React.CSSProperties
+            }
+            className="w-full"
+          >
+            <AppSidebar />
+            <SidebarInset>
+              <div className="h-[50px] bg-background sticky top-0 flex shrink-0 items-center gap-2 border-b p-4">
+                {/* <SidebarTrigger className="-ml-1" /> */}
+                {/* <Separator
+                  orientation="vertical"
+                  className="mr-2 data-[orientation=vertical]:h-4"
+                /> */}
+                <Breadcrumb>
+                  <BreadcrumbList>
+                    <BreadcrumbItem className="hidden md:block">
+                      <BreadcrumbLink href="#">All Inboxes</BreadcrumbLink>
+                    </BreadcrumbItem>
+                    <BreadcrumbSeparator className="hidden md:block" />
+                    <BreadcrumbItem>
+                      <BreadcrumbPage>Inbox</BreadcrumbPage>
+                    </BreadcrumbItem>
+                  </BreadcrumbList>
+                </Breadcrumb>
+              </div>
+              <div className="flex flex-1 flex-col gap-4 p-4 w-full">
+                {children}
+              </div>
+            </SidebarInset>
+          </SidebarProvider>
+        </main>
+      </body>
+    </html>
+  );
+}
+
+
