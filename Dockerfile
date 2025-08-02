@@ -17,7 +17,7 @@ ENV NEXT_TELEMETRY_DISABLED=1
 
 RUN mkdir -p public
 
-#RUN NODE_OPTIONS="--max-old-space-size=4096" npm run build
+RUN NODE_OPTIONS="--max-old-space-size=4096" npm run build
 
 FROM base AS runner
 WORKDIR /app
@@ -89,7 +89,7 @@ RUN mkdir .next
 RUN chown nextjs:nodejs .next
 
 COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
-COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
+COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static || true
 
 USER nextjs
 
