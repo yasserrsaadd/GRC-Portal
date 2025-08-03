@@ -1,0 +1,120 @@
+image: mcr.microsoft.com/azure-cli
+
+definitions:
+  services:
+    docker:
+      memory: 4066
+
+
+pipelines:
+  branches:
+    main:
+      - step:
+          name: "Build and Push Docker Image"
+          size: 2x  # Increase memory
+          deployment: staging
+          services:
+            - docker
+          script:
+            - docker system prune -a -f
+            - export IMAGE_NAME=portal-ui
+            - |
+              docker build -t $IMAGE_NAME \
+              --build-arg VITE_API_GENERAL_DATA_QUALITY="$VITE_API_GENERAL_DATA_QUALITY" \
+              --build-arg VITE_API_AUTH_URL="$VITE_API_AUTH_URL" \
+              --build-arg VITE_API_AI_URL="$VITE_API_AI_URL" \
+              --build-arg VITE_API_GREEN_HUB_URL="$VITE_API_GREEN_HUB_URL" \
+              --build-arg VITE_API_CUSTOM_FACTOR_URL="$VITE_API_CUSTOM_FACTOR_URL" \
+              --build-arg VITE_API_DECISION_SIGHT_URL="$VITE_API_DECISION_SIGHT_URL" \
+              --build-arg VITE_API_PUBLIC_SUPPLY_CHAIN_URL="$VITE_API_PUBLIC_SUPPLY_CHAIN_URL" \
+              --build-arg VITE_API_S1_URL="$VITE_API_S1_URL" \
+              --build-arg VITE_API_PCAF_URL="$VITE_API_PCAF_URL" \
+              --build-arg VITE_API_S2_URL="$VITE_API_S2_URL" \
+              --build-arg VITE_API_S3_URL="$VITE_API_S3_URL" \
+              --build-arg VITE_API_SCRAPPING_URL="$VITE_API_SCRAPPING_URL" \
+              --build-arg VITE_API_SUSTAIN_360_URL="$VITE_API_SUSTAIN_360_URL" \
+              --build-arg VITE_API_ISSB_URL="$VITE_API_ISSB_URL" \
+              --build-arg VITE_API_CONNECTOR_URL="$VITE_API_CONNECTOR_URL" \
+              --build-arg VITE_API_DOCVAULT_URL="$VITE_API_DOCVAULT_URL" \
+              --build-arg VITE_API_CONFIG_URL="$VITE_API_CONFIG_URL" \
+              --build-arg VITE_API_PDF_EXTRACT_URL="$VITE_API_PDF_EXTRACT_URL" \
+              --build-arg VITE_API_FINANCE_GUARD_URL="$VITE_API_FINANCE_GUARD_URL" \
+              --build-arg VITE_API_TASKS_URL="$VITE_API_TASKS_URL" \
+              --build-arg VITE_API_NOTIFICATION_URL="$VITE_API_NOTIFICATION_URL" \
+              --build-arg VITE_ENV="$VITE_ENV" \
+              --build-arg VITE_API_CSRD_URL="$VITE_API_CSRD_URL" \
+              --build-arg VITE_API_POLICY_URL="$VITE_API_POLICY_URL" \
+                 .
+                 
+            - docker tag $IMAGE_NAME $ACR_USERNAME.azurecr.io/portal-ui:staging
+            - docker login $ACR_USERNAME.azurecr.io --username "$ACR_USERNAME" -p "$ACR_PASSWORD"
+            - docker push $ACR_USERNAME.azurecr.io/portal-ui:staging
+
+            
+      - step:
+          name: Restart Azure Web App
+          script:
+            - echo "Logging into Azure..."
+            - az login --service-principal -u $AZURE_CLIENT_ID -p $AZURE_CLIENT_SECRET --tenant $AZURE_TENANT
+            - echo "Restarting Azure Web App..."
+            - az webapp restart --name new-portal --resource-group new-portal_group --slot staging
+      - step: 
+          name: SonarQube analysis
+          size: 2x
+          image: maven:3.3.9
+          script:
+            - pipe: sonarsource/sonarqube-scan:2.0.1
+              variables:
+                SONAR_HOST_URL: ${SONAR_HOST_URL} 
+                SONAR_TOKEN: ${SONAR_TOKEN}
+ 
+    Deployed:
+      - step:
+          name: "Build and Push Docker Image"
+          size: 2x  # Increase memory
+          deployment: Production
+          services:
+            - docker
+          script:
+            - docker system prune -a -f
+            - export IMAGE_NAME=portal-ui
+            - |
+              docker build -t $IMAGE_NAME \
+              --build-arg VITE_API_GENERAL_DATA_QUALITY="$VITE_API_GENERAL_DATA_QUALITY" \
+              --build-arg VITE_API_AUTH_URL="$VITE_API_AUTH_URL" \
+              --build-arg VITE_API_AI_URL="$VITE_API_AI_URL" \
+              --build-arg VITE_API_GREEN_HUB_URL="$VITE_API_GREEN_HUB_URL" \
+              --build-arg VITE_API_CUSTOM_FACTOR_URL="$VITE_API_CUSTOM_FACTOR_URL" \
+              --build-arg VITE_API_DECISION_SIGHT_URL="$VITE_API_DECISION_SIGHT_URL" \
+              --build-arg VITE_API_PUBLIC_SUPPLY_CHAIN_URL="$VITE_API_PUBLIC_SUPPLY_CHAIN_URL" \
+              --build-arg VITE_API_S1_URL="$VITE_API_S1_URL" \
+              --build-arg VITE_API_PCAF_URL="$VITE_API_PCAF_URL" \
+              --build-arg VITE_API_S2_URL="$VITE_API_S2_URL" \
+              --build-arg VITE_API_S3_URL="$VITE_API_S3_URL" \
+              --build-arg VITE_API_SCRAPPING_URL="$VITE_API_SCRAPPING_URL" \
+              --build-arg VITE_API_SUSTAIN_360_URL="$VITE_API_SUSTAIN_360_URL" \
+              --build-arg VITE_API_ISSB_URL="$VITE_API_ISSB_URL" \
+              --build-arg VITE_API_CONNECTOR_URL="$VITE_API_CONNECTOR_URL" \
+              --build-arg VITE_API_DOCVAULT_URL="$VITE_API_DOCVAULT_URL" \
+              --build-arg VITE_API_CONFIG_URL="$VITE_API_CONFIG_URL" \
+              --build-arg VITE_API_PDF_EXTRACT_URL="$VITE_API_PDF_EXTRACT_URL" \
+              --build-arg VITE_API_FINANCE_GUARD_URL="$VITE_API_FINANCE_GUARD_URL" \
+              --build-arg VITE_API_NOTIFICATION_URL="$VITE_API_NOTIFICATION_URL" \
+              --build-arg VITE_API_TASKS_URL="$VITE_API_TASKS_URL" \
+              --build-arg VITE_ENV="$VITE_ENV" \
+              --build-arg VITE_API_CSRD_URL="$VITE_API_CSRD_URL" \
+              --build-arg VITE_API_POLICY_URL="$VITE_API_POLICY_URL" \
+                .
+                
+            - docker tag $IMAGE_NAME $ACR_USERNAME.azurecr.io/portal-ui:production
+            - docker login $ACR_USERNAME.azurecr.io --username "$ACR_USERNAME" -p  "$ACR_PASSWORD"
+            - docker push $ACR_USERNAME.azurecr.io/portal-ui:production
+
+            
+      - step:
+          name: Restart Azure Web App
+          script:
+            - echo "Logging into Azure..."
+            - az login --service-principal -u $AZURE_CLIENT_ID -p $AZURE_CLIENT_SECRET --tenant $AZURE_TENANT
+            - echo "Restarting Azure Web App..."
+            - az webapp restart --name new-portal --resource-group new-portal_group
