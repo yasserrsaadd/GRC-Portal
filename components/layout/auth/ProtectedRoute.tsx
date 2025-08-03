@@ -7,7 +7,9 @@ import { normalizePath } from "@/lib/utils";
 
 // TODO: Replace this with your global state (Zustand, Redux, etc.)
 const useUserPermissions = () => {
-    return [];
+    return [
+        "[hub]:[view-hub]@[platform]"
+    ];
 };
 
 function findMatchingPath(path: string): string | undefined {
