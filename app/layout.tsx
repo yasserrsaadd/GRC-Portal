@@ -30,7 +30,7 @@ export default function RootLayout({
         data-gr-ext-installed=""
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        <AuthProvider>
+        <AuthProvider mockUser={{ permissions: ["[hub]:[view-hub]@[platform]"]}}>
           <ProtectedRoute>
             <main className="w-full">
               <SidebarProvider
