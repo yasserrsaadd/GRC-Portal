@@ -3,7 +3,6 @@
 import * as React from "react"
 
 import { NavUser } from "@/components/nav-user"
-import { Label } from "@/components/ui/label"
 import {
   Sidebar,
   SidebarContent,
