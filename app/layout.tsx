@@ -3,6 +3,10 @@ import "./globals.css";
 import { AppSidebar } from "@/components/app-sidebar";
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb";
+import { setupCustomLogger } from '@/lib/utils/customLogger';
+
+
+setupCustomLogger();
 
 
 const geistSans = Geist({
