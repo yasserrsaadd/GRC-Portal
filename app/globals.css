@@ -65,7 +65,7 @@
 
   /* Secondary colors */
   --secondary: #00C0A9;
-  --secondary-foreground: #F5F5F5;
+  --secondary-foreground: #FFFFFF;
 
   /* Muted colors */
   --muted: #F5F5F5;
@@ -73,7 +73,7 @@
 
   /* Accent colors */
   --accent: #00C0A9;
-  --accent-foreground: #15B8A1;
+  --accent-foreground: #FFFFFF;
 
   /* Destructive/Error */
   --destructive: #FF4D4D;
@@ -123,7 +123,7 @@
   --popover-foreground: #F5F5F5;
 
   /* Primary colors for dark mode */
-  --primary: #00C0A9;
+  --primary: #07838F;
   --primary-foreground: #FFFFFF;
 
   /* Secondary colors */
@@ -160,7 +160,7 @@
   --sidebar-primary: #00C0A9;
   --sidebar-primary-foreground: #080808;
   --sidebar-accent: #E7F3F4;
-  --sidebar-accent-foreground: #F5F5F5;
+  --sidebar-accent-foreground: #07838F;
   --sidebar-border: #2A2A2A;
   --sidebar-ring: #00C0A9;
 

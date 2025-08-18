@@ -91,9 +91,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
         <SidebarFooter>
           <SidebarMenu>
             <SidebarMenuItem>
-              <div className="flex justify-center p-2">
                 <ThemeToggle />
-              </div>
             </SidebarMenuItem>
           </SidebarMenu>
           <NavUser user={data.user} />
