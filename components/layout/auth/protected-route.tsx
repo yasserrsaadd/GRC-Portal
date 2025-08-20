@@ -11,7 +11,7 @@ function findMatchingPath(path: string): string | undefined {
     return paths.find((p) => path.startsWith(p));
 }
 
-export default function ProtectedRoute({ children }: { children: ReactNode }) {
+function ProtectedRoute({ children }: { children: ReactNode }) {
     const pathname = normalizePath(usePathname() || "");
     const { user } = useAuth(); // ✅
 
@@ -33,3 +33,5 @@ export default function ProtectedRoute({ children }: { children: ReactNode }) {
 
     return <>{children}</>;
 }
+
+export default ProtectedRoute;

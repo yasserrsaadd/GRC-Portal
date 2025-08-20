@@ -1,9 +1,8 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { AppSidebar } from "@/components/app-sidebar";
-import { SidebarInset, SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
+import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb";
-import { Separator } from "@/components/ui/separator";
 import { ProtectedRoute } from "@/components/layout/auth";
 import { AuthProvider } from "@/context";
 
@@ -30,7 +29,7 @@ export default function RootLayout({
         data-gr-ext-installed=""
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        <AuthProvider mockUser={{ permissions: ["[hub]:[view-hub]@[platform]"]}}>
+        <AuthProvider mockUser={{ id: "0", email: "test@levelupesg.co", permissions: ["[hub]:[view-hub]@[platform]", "[hub]:[view-test-component]@[platform]"] }}>
           <ProtectedRoute>
             <main className="w-full">
               <SidebarProvider
