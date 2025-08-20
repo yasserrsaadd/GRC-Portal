@@ -1,5 +1,5 @@
 export interface User {
-    id: string;
-    email: string;
-    permissions: string[];
+  id: string;
+  email: string;
+  permissions: string[];
 }

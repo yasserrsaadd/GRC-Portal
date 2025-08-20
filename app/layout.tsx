@@ -1,27 +1,34 @@
-import { Geist, Geist_Mono } from "next/font/google";
-import "./globals.css";
-import { AppSidebar } from "@/components/app-sidebar";
-import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
-import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb";
-import { ProtectedRoute } from "@/components/layout/auth";
-import { AuthProvider } from "@/context";
-
+import React from 'react';
+import { Geist, Geist_Mono } from 'next/font/google';
+import './globals.css';
+import { AppSidebar } from '@/components/app-sidebar';
+import { SidebarInset, SidebarProvider } from '@/components/ui/sidebar';
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from '@/components/ui/breadcrumb';
+import { ProtectedRoute } from '@/components/layout/auth';
+import { AuthProvider } from '@/context';
 
 const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
+  variable: '--font-geist-sans',
+  subsets: ['latin'],
 });
 
 const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+  variable: '--font-geist-mono',
+  subsets: ['latin'],
 });
 
-export default function RootLayout({
-  children,
-}: Readonly<{
+type Props = {
   children: React.ReactNode;
-}>) {
+};
+
+export default function layout({ children }: Props) {
   return (
     <html lang="en" suppressHydrationWarning={true} data-lt-installed="true">
       <body
@@ -29,13 +36,19 @@ export default function RootLayout({
         data-gr-ext-installed=""
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        <AuthProvider mockUser={{ id: "0", email: "test@levelupesg.co", permissions: ["[hub]:[view-hub]@[platform]", "[hub]:[view-test-component]@[platform]"] }}>
+        <AuthProvider
+          mockUser={{
+            id: '0',
+            email: 'test@levelupesg.co',
+            permissions: ['[hub]:[view-hub]@[platform]', '[hub]:[view-test-component]@[platform]'],
+          }}
+        >
           <ProtectedRoute>
             <main className="w-full">
               <SidebarProvider
                 style={
                   {
-                    "--sidebar-width": "360px",
+                    '--sidebar-width': '360px',
                   } as React.CSSProperties
                 }
                 className="w-full"
@@ -60,9 +73,7 @@ export default function RootLayout({
                       </BreadcrumbList>
                     </Breadcrumb>
                   </div>
-                  <div className="flex flex-1 flex-col gap-4 p-4 w-full">
-                    {children}
-                  </div>
+                  <div className="flex flex-1 flex-col gap-4 p-4 w-full">{children}</div>
                 </SidebarInset>
               </SidebarProvider>
             </main>
@@ -72,5 +83,3 @@ export default function RootLayout({
     </html>
   );
 }
-
-

@@ -1,1 +1,1 @@
-export { default as usePermissions } from "./use-permissions";
+export { default as usePermissions } from './use-permissions';

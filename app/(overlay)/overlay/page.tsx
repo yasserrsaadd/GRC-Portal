@@ -1,7 +1,5 @@
-type Props = {}
+import React from 'react';
 
-export default function page({ }: Props) {
-    return (
-        <div>page</div>
-    )
+export default function page() {
+  return <div>page</div>;
 }
