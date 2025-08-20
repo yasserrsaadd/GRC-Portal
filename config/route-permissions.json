@@ -1,0 +1,12 @@
+{
+    "/hub": [
+        "[hub]:[view-hub]@[platform]",
+        "[hub]:[view-departments]@[platform]"
+    ],
+    "/control-panel/users": [
+        "[control-panel]:[view-users]@[platform]"
+    ],
+    "/control-panel/users/manage": [
+        "[control-panel]:[manage-users]@[platform]"
+    ]
+}
