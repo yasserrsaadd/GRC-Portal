@@ -3,6 +3,7 @@
 ## Purpose and Scope
 
 This guide defines how the docs/ directory is organized, how to name files/folders, and how to keep documentation maintainable and discoverable as the project grows. A clear, consistent docs structure improves onboarding, collaboration, and long-term maintainability [[29]] [[30]] [[31]].
+
 ```text
 docs/
 ├── index.md               # Top-level overview & navigation
@@ -48,13 +49,15 @@ docs/
 └── README.md              # How to contribute to docs
 ```
 
+****
+
 ## Location and Ownership
 
 - Location: docs/ at the project root for maximal discoverability [[32]].
 - Scope: All project documentation (user guides, API, architecture, development, deployment, tutorials, assets) [[33]].
 - Format: Markdown across the board for consistency and portability [[37]].
 
----
+****
 
 ## Recommended Directory Layout
 
@@ -111,7 +114,7 @@ Why this works:
 - Each folder has an index page (`_index.md` or `README.md`) that explains scope and links to contents [[41]].
 - Keeps hierarchies relatively shallow to avoid complex nesting and improve discoverability [[42]].
 
----
+****
 
 ## Naming Conventions
 
@@ -130,7 +133,7 @@ Examples:
 
 Document and enforce these conventions in this file so contributors can follow them consistently [[53]] [[60]].
 
----
+****
 
 ## Authoring Guidelines
 
@@ -140,7 +143,7 @@ Document and enforce these conventions in this file so contributors can follow t
 - Keep structure and internal links up to date; review periodically as the project evolves [[31]] [[56]].
 - Add an `archive/` subdirectory for deprecated/outdated docs to keep current docs clean [[55]].
 
----
+****
 
 ## Navigation and Linking
 
@@ -148,7 +151,7 @@ Document and enforce these conventions in this file so contributors can follow t
 - Provide tables of contents for long pages.
 - Ensure every important page is linked from at least one other page to avoid orphans, improving discoverability in internal search [[5]].
 
----
+****
 
 ## Quality and Maintenance
 
