@@ -8,5 +8,5 @@
     "skipLibCheck": true,
     "strict": false
   },
-  "include": ["next-sitemap.config.ts"]
+  "include": ["next-sitemap.config.ts", ".env"]
 }

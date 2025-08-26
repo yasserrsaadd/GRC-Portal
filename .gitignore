@@ -45,3 +45,9 @@ next-env.d.ts
 node_modules
 package-lock.json
 /yarn.lock
+
+
+# sitemap
+dist-sitemap/
+public/sitemap*.xml
+public/robots.txt

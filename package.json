@@ -3,15 +3,27 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "// dev & serve": "─────────────────────────────────────────",
     "dev": "next dev",
     "build": "next build",
+    "postbuild": "npm run sitemap",
     "start": "next start",
+
+    "// quality": "──────────────────────────────────────────",
     "lint": "next lint",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+
+    "// tests": "───────────────────────────────────────────",
     "test": "jest",
     "test:watch": "jest --watch",
     "test:e2e": "playwright test",
-    "format": "prettier --write .",
-    "format:check": "prettier --check ."
+
+    "// sitemap (TS config → compile → generate)": "──────────",
+    "sitemap:clean": "rimraf dist-sitemap",
+    "sitemap:build": "tsc --project tsconfig.sitemap.json",
+    "sitemap:generate": "next-sitemap --config dist-sitemap/next-sitemap.config.js",
+    "sitemap": "npm run sitemap:clean && npm run sitemap:build && npm run sitemap:generate"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.x.x",
@@ -44,6 +56,7 @@
     "react-hook-form": "^7.x.x",
     "react-i18next": "^15.x.x",
     "react-icons": "^5.5.0",
+    "rimraf": "^6.0.1",
     "tailwind-merge": "^3.x.x",
     "tailwindcss-animate": "^1.x.x",
     "tw-animate-css": "^1.3.4",

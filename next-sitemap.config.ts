@@ -1,14 +1,15 @@
 import type { IConfig } from 'next-sitemap';
 
+// Prefer NEXT_PUBLIC_SITE_URL; fallback to default
+const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'http://locasslhost:3000').replace(/\/$/, '');
+
 const config: IConfig = {
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000',
+  siteUrl,
   generateRobotsTxt: true,
   changefreq: 'weekly',
   priority: 0.7,
   exclude: ['/admin/*'],
-  // alternateRefs: [{ href: 'https://yourdomain.com/fr', hreflang: 'fr' }],
-  // Optional for large sites (auto-split):
-  // sitemapSize: 45000,
 };
 
-export default config;
+// Important: emit CommonJS export so next-sitemap sees it
+export = config;
