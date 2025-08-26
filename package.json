@@ -8,17 +8,14 @@
     "build": "next build",
     "postbuild": "npm run sitemap",
     "start": "next start",
-
     "// quality": "──────────────────────────────────────────",
     "lint": "next lint",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-
     "// tests": "───────────────────────────────────────────",
     "test": "jest",
     "test:watch": "jest --watch",
     "test:e2e": "playwright test",
-
     "// sitemap (TS config → compile → generate)": "──────────",
     "sitemap:clean": "rimraf dist-sitemap",
     "sitemap:build": "tsc --project tsconfig.sitemap.json",
