@@ -5,22 +5,9 @@ import { create } from 'zustand';
 import { subscribeWithSelector } from 'zustand/middleware';
 import { nanoid } from 'nanoid';
 import { ReactNode } from 'react';
-import { PopupOptions, PopupConfig } from '@/lib/types/popup';
+import { PopupOptions, PopupConfig, PopupItem } from '@/lib/types/popup';
 
-interface PopupItem {
-  id: string;
-  content: ReactNode;
-  options: Required<PopupOptions>;
-  callbacks?: {
-    onAccept?: () => any;
-    onReject?: () => any;
-    onClose?: () => void;
-    onBeforeClose?: () => boolean | Promise<boolean>;
-  };
-  priority: number;
-  createdAt: number;
-  isVisible: boolean;
-}
+
 
 interface PopupStoreState {
   popups: PopupItem[];
@@ -102,6 +89,7 @@ export const usePopupStore = create<PopupStoreState>()(
       };
 
       set(state => ({ popups: [...state.popups, newPopup] }));
+      console.log(get().popups);
       return id;
     },
 

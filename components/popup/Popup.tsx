@@ -105,7 +105,6 @@ function PopupRoot({ id, options, children }: PopupProps) {
             />
           </Dialog.Overlay>
           <Dialog.Title>
-
             <Dialog.Content asChild>
               <motion.div
                 className={cn(
@@ -133,7 +132,6 @@ function PopupRoot({ id, options, children }: PopupProps) {
               </motion.div>
             </Dialog.Content>
           </Dialog.Title>
-
         </Dialog.Portal>
       </Dialog.Root>
     </PopupContext.Provider>

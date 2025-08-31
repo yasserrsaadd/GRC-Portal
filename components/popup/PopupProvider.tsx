@@ -4,20 +4,20 @@
 import { AnimatePresence } from 'framer-motion';
 import { usePopupStore } from '@/lib/stores/popupStore';
 import Popup from './Popup';
+import { PopupItem } from '@/lib/types/popup';
 
 export function PopupProvider() {
   const { popups } = usePopupStore();
 
   return (
     <AnimatePresence>
-      {popups.map((p) => {
+      {popups.map((p: PopupItem) => {
         // Only render if visible (supports "hide-behind")
         if (!p.isVisible) return null;
         return (
           <Popup key={p.id} id={p.id} options={p.options}>
             {p.options.title ? <Popup.Header>{p.options.title}</Popup.Header> : null}
             <Popup.Body>{p.content}</Popup.Body>
-            {/* Consumers can include their own Footer in p.content if needed */}
           </Popup>
         );
       })}

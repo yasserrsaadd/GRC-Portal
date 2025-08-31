@@ -6,6 +6,21 @@ export type PopupType = 'modal' | 'confirmation' | 'alert' | 'drawer';
 export type PopupPosition = 'center' | 'top' | 'bottom' | 'left' | 'right';
 export type PopupStackBehavior = 'stack' | 'replace' | 'hide-behind';
 
+export interface PopupItem {
+  id: string;
+  content: ReactNode;
+  options: Required<PopupOptions>;
+  callbacks?: {
+    onAccept?: () => any;
+    onReject?: () => any;
+    onClose?: () => void;
+    onBeforeClose?: () => boolean | Promise<boolean>;
+  };
+  priority: number;
+  createdAt: number;
+  isVisible: boolean;
+}
+
 export interface PopupCustomClasses {
   overlay?: string;
   content?: string;

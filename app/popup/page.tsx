@@ -13,7 +13,7 @@ export default function ExamplePage() {
         <Popup.Body>Are you sure you want to delete this item?</Popup.Body>
         <Popup.Footer>
           <Popup.RejectButton>Cancel</Popup.RejectButton>
-          <Popup.AcceptButton variant="danger">Delete</Popup.AcceptButton>
+          <Popup.AcceptButton variant="danger" onClick={handleOpenConfirmation}>Delete</Popup.AcceptButton>
         </Popup.Footer>
       </>,
       {
@@ -21,7 +21,8 @@ export default function ExamplePage() {
         type: 'confirmation',
         onAccept: async () => { return { success: true } },
         onReject: () => { /* optional */ },
-        stackBehavior: 'stack'
+        stackBehavior: 'stack',
+        persistent: true
       }
     );
   };
@@ -31,10 +32,10 @@ export default function ExamplePage() {
       <>
         <Popup.Body>Profile saved successfully.</Popup.Body>
         <Popup.Footer>
-          <Popup.AcceptButton>OK</Popup.AcceptButton>
+          <Popup.AcceptButton onClick={handleOpenPopup}>OK</Popup.AcceptButton>
         </Popup.Footer>
       </>,
-      { title: 'Success', type: 'modal', size: 'sm' }
+      { title: 'Success', type: 'modal', size: 'sm', persistent: true }
     );
     if (!popupId) {
       alert('Cannot open more popups: maximum limit reached.');
