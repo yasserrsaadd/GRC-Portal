@@ -105,25 +105,25 @@ export const useUserPermissions = () => {
 
   const checkUserPermission = (userId: number, permission: string): boolean => {
     const users = useUserStore.getState().users;
-    const user = users.find(u => u.id === userId);
+    const user = users.find((u) => u.id === userId);
     return user?.permissions.includes(permission) || false;
   };
 
   const checkUserRole = (userId: number, roleName: string): boolean => {
     const users = useUserStore.getState().users;
-    const user = users.find(u => u.id === userId);
-    return user?.roles.some(role => role.name.toLowerCase() === roleName.toLowerCase()) || false;
+    const user = users.find((u) => u.id === userId);
+    return user?.roles.some((role) => role.name.toLowerCase() === roleName.toLowerCase()) || false;
   };
 
   const getUserPermissions = (userId: number): string[] => {
     const users = useUserStore.getState().users;
-    const user = users.find(u => u.id === userId);
+    const user = users.find((u) => u.id === userId);
     return user?.permissions || [];
   };
 
   const getUserRoles = (userId: number) => {
     const users = useUserStore.getState().users;
-    const user = users.find(u => u.id === userId);
+    const user = users.find((u) => u.id === userId);
     return user?.roles || [];
   };
 

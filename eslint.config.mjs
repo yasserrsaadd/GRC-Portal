@@ -40,7 +40,7 @@ const eslintConfig = [
   ...compat.extends('plugin:prettier/recommended'),
   {
     rules: {
-      "@typescript-eslint/no-explicit-any": "off", // allow `any` type
+      '@typescript-eslint/no-explicit-any': 'off', // allow `any` type
     },
   },
 ];

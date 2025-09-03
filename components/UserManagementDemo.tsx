@@ -29,21 +29,11 @@ export const UserManagementDemo: React.FC<UserManagementDemoProps> = ({
   } = useUsers(organizationId, token);
 
   // Filters hook
-  const {
-    filters,
-    setPage,
-    setStatus,
-    setSearch,
-    resetFilters,
-  } = useUserFilters();
+  const { filters, setPage, setStatus, setSearch, resetFilters } = useUserFilters();
 
   // Permissions hook
-  const {
-    checkUserPermission,
-    checkUserRole,
-    getUserPermissions,
-    getUserRoles,
-  } = useUserPermissions();
+  const { checkUserPermission, checkUserRole, getUserPermissions, getUserRoles } =
+    useUserPermissions();
 
   // Handle search
   const handleSearch = (query: string) => {
@@ -124,18 +114,14 @@ export const UserManagementDemo: React.FC<UserManagementDemoProps> = ({
         </div>
         <div className="bg-yellow-50 p-4 rounded-lg">
           <h3 className="font-semibold">Active Users</h3>
-          <p className="text-2xl">
-            {users.filter(u => u.status === 'active').length}
-          </p>
+          <p className="text-2xl">{users.filter((u) => u.status === 'active').length}</p>
         </div>
       </div>
 
       {/* Users List */}
       <div className="space-y-4">
-        <h2 className="text-xl font-semibold">
-          Users ({filteredUsers.length})
-        </h2>
-        
+        <h2 className="text-xl font-semibold">Users ({filteredUsers.length})</h2>
+
         <div className="grid gap-4">
           {filteredUsers.map((user) => (
             <div key={user.id} className="border rounded-lg p-4 space-y-2">
@@ -149,9 +135,7 @@ export const UserManagementDemo: React.FC<UserManagementDemoProps> = ({
                 </div>
                 <div className="text-right">
                   <p className="text-sm text-gray-500">ID: {user.id}</p>
-                  <p className="text-sm text-gray-500">
-                    Org: {user.organization_id}
-                  </p>
+                  <p className="text-sm text-gray-500">Org: {user.organization_id}</p>
                 </div>
               </div>
 
@@ -173,17 +157,13 @@ export const UserManagementDemo: React.FC<UserManagementDemoProps> = ({
               {/* Permission Check Examples */}
               <div className="text-xs text-gray-600">
                 <p>
-                  Can manage users: {' '}
-                  {checkUserPermission(user.id, '[control-panel]:[manage-users]@[tenant]') 
-                    ? '✅' : '❌'}
+                  Can manage users:{' '}
+                  {checkUserPermission(user.id, '[control-panel]:[manage-users]@[tenant]')
+                    ? '✅'
+                    : '❌'}
                 </p>
-                <p>
-                  Is Admin: {' '}
-                  {checkUserRole(user.id, 'Admin') ? '✅' : '❌'}
-                </p>
-                <p>
-                  Total permissions: {getUserPermissions(user.id).length}
-                </p>
+                <p>Is Admin: {checkUserRole(user.id, 'Admin') ? '✅' : '❌'}</p>
+                <p>Total permissions: {getUserPermissions(user.id).length}</p>
               </div>
             </div>
           ))}

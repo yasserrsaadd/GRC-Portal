@@ -5,7 +5,7 @@ const API_BASE_URL = 'https://auth-service-new-staging.azurewebsites.net/api/v1'
 export class UserService {
   private static buildQueryParams(filters: UserFilters): string {
     const params = new URLSearchParams();
-    
+
     if (filters.page) params.append('page', filters.page.toString());
     if (filters.include_roles) params.append('include_roles', 'true');
     if (filters.include_permissions) params.append('include_permissions', 'true');
@@ -21,7 +21,7 @@ export class UserService {
   static async fetchUsers(
     organizationId: number,
     filters: UserFilters = {},
-    token?: string
+    token?: string,
   ): Promise<UsersResponse> {
     const queryParams = this.buildQueryParams(filters);
     const url = `${API_BASE_URL}/organizations/${organizationId}/users${queryParams ? `?${queryParams}` : ''}`;
@@ -54,7 +54,7 @@ export class UserService {
     userId: number,
     includeRoles = true,
     includePermissions = true,
-    token?: string
+    token?: string,
   ): Promise<OrganizationUser> {
     const params = new URLSearchParams();
     if (includeRoles) params.append('include_roles', 'true');
@@ -89,7 +89,7 @@ export class UserService {
     organizationId: number,
     userId: number,
     userData: Partial<OrganizationUser>,
-    token?: string
+    token?: string,
   ): Promise<OrganizationUser> {
     const url = `${API_BASE_URL}/organizations/${organizationId}/users/${userId}`;
 
@@ -117,11 +117,7 @@ export class UserService {
   /**
    * Delete a user
    */
-  static async deleteUser(
-    organizationId: number,
-    userId: number,
-    token?: string
-  ): Promise<void> {
+  static async deleteUser(organizationId: number, userId: number, token?: string): Promise<void> {
     const url = `${API_BASE_URL}/organizations/${organizationId}/users/${userId}`;
 
     const headers: HeadersInit = {
@@ -148,7 +144,7 @@ export class UserService {
   static async createUser(
     organizationId: number,
     userData: Partial<OrganizationUser>,
-    token?: string
+    token?: string,
   ): Promise<OrganizationUser> {
     const url = `${API_BASE_URL}/organizations/${organizationId}/users`;
 

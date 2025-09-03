@@ -1,8 +1,8 @@
 'use client';
 
-import * as React from "react"
-import { NavUser } from "@/components/nav-user"
-import { ThemeToggle } from "@/components/theme-toggle"
+import * as React from 'react';
+import { NavUser } from '@/components/nav-user';
+import { ThemeToggle } from '@/components/theme-toggle';
 import {
   Sidebar,
   SidebarContent,
@@ -32,9 +32,8 @@ import { GetStart, MenuSection } from '@/lib/constants/SideBarComponents';
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   // Note: I'm using state to show active item.
   // IRL you should use the url/router.
-  const [activeItem, setActiveItem] = React.useState<typeof GetStart[0] | null>(GetStart[0])
+  const [activeItem, setActiveItem] = React.useState<(typeof GetStart)[0] | null>(GetStart[0]);
   const { setOpen } = useSidebar();
-
 
   return (
     <Sidebar
@@ -45,14 +44,19 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
       {/* This is the first sidebar */}
       {/* We disable collapsible and adjust width to icon. */}
       {/* This will make the sidebar appear as icons. */}
-      <Sidebar
-        collapsible="none"
-        className="w-[calc(var(--sidebar-width-icon)+25px)]! border-r"
-      >
+      <Sidebar collapsible="none" className="w-[calc(var(--sidebar-width-icon)+25px)]! border-r">
         <SidebarHeader>
           <SidebarMenu>
             <SidebarMenuItem>
-              <SidebarMenuButton onClick={() => { setOpen(false); setActiveItem(null); }} size="lg" asChild className="md:h-12 md:p-0 justify-center">
+              <SidebarMenuButton
+                onClick={() => {
+                  setOpen(false);
+                  setActiveItem(null);
+                }}
+                size="lg"
+                asChild
+                className="md:h-12 md:p-0 justify-center"
+              >
                 <Link href="/">
                   <div className="flex aspect-square size-15 items-center justify-center rounded-lg">
                     <Image src="/images/logo.png" alt="Logo" width={45} height={45} />
@@ -92,7 +96,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
         <SidebarFooter>
           <SidebarMenu>
             <SidebarMenuItem>
-                <ThemeToggle />
+              <ThemeToggle />
             </SidebarMenuItem>
           </SidebarMenu>
           <NavUser user={data.user} />
