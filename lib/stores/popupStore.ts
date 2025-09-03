@@ -7,8 +7,6 @@ import { nanoid } from 'nanoid';
 import { ReactNode } from 'react';
 import { PopupOptions, PopupConfig, PopupItem } from '@/lib/types/popup';
 
-
-
 interface PopupStoreState {
   popups: PopupItem[];
   maxPopups: number;
@@ -46,7 +44,7 @@ const defaultPopupOptions: Required<PopupOptions> = {
   blur: true,
   persistent: false,
   maxWidth: '',
-  maxHeight: ''
+  maxHeight: '',
 };
 
 export const usePopupStore = create<PopupStoreState>()(
@@ -62,8 +60,8 @@ export const usePopupStore = create<PopupStoreState>()(
       if (stackBehavior === 'replace') {
         set({ popups: [] });
       } else if (stackBehavior === 'hide-behind' && popups.length > 0) {
-        set(state => ({
-          popups: state.popups.map(p => ({ ...p, isVisible: false }))
+        set((state) => ({
+          popups: state.popups.map((p) => ({ ...p, isVisible: false })),
         }));
       } else if (popups.length >= maxPopups && stackBehavior === 'stack') {
         console.warn(`Maximum number of popups reached (${maxPopups})`);
@@ -81,14 +79,14 @@ export const usePopupStore = create<PopupStoreState>()(
           onAccept: config.onAccept,
           onReject: config.onReject,
           onClose: config.onClose,
-          onBeforeClose: config.onBeforeClose
+          onBeforeClose: config.onBeforeClose,
         },
         priority,
         createdAt: Date.now(),
-        isVisible: true
+        isVisible: true,
       };
 
-      set(state => ({ popups: [...state.popups, newPopup] }));
+      set((state) => ({ popups: [...state.popups, newPopup] }));
       console.log(get().popups);
       return id;
     },
@@ -105,7 +103,7 @@ export const usePopupStore = create<PopupStoreState>()(
       if (popup.callbacks?.onClose) popup.callbacks.onClose();
 
       const { popups } = get();
-      const remaining = popups.filter(p => p.id !== id);
+      const remaining = popups.filter((p) => p.id !== id);
 
       if (popup.options.stackBehavior === 'hide-behind' && remaining.length > 0) {
         const last = remaining[remaining.length - 1];
@@ -136,41 +134,41 @@ export const usePopupStore = create<PopupStoreState>()(
 
     updatePopup: (id, updates) => {
       const { popups } = get();
-      const index = popups.findIndex(p => p.id === id);
+      const index = popups.findIndex((p) => p.id === id);
       if (index === -1) return false;
 
-      set(state => ({
-        popups: state.popups.map((p, i) => (i === index ? { ...p, ...updates } : p))
+      set((state) => ({
+        popups: state.popups.map((p, i) => (i === index ? { ...p, ...updates } : p)),
       }));
       return true;
     },
 
     bringToFront: (id) => {
-      set(state => {
-        const others = state.popups.filter(p => p.id !== id);
-        const target = state.popups.find(p => p.id === id);
+      set((state) => {
+        const others = state.popups.filter((p) => p.id !== id);
+        const target = state.popups.find((p) => p.id === id);
         return target ? { popups: [...others, target] } : state;
       });
     },
 
     hideAllBehind: (exceptId) => {
-      set(state => ({
-        popups: state.popups.map(p => ({ ...p, isVisible: p.id === exceptId }))
+      set((state) => ({
+        popups: state.popups.map((p) => ({ ...p, isVisible: p.id === exceptId })),
       }));
     },
 
     showAllPopups: () => {
-      set(state => ({ popups: state.popups.map(p => ({ ...p, isVisible: true })) }));
+      set((state) => ({ popups: state.popups.map((p) => ({ ...p, isVisible: true })) }));
     },
 
-    getPopupById: (id) => get().popups.find(p => p.id === id),
-    getVisiblePopups: () => get().popups.filter(p => p.isVisible),
+    getPopupById: (id) => get().popups.find((p) => p.id === id),
+    getVisiblePopups: () => get().popups.filter((p) => p.isVisible),
     getTopmostPopup: () => {
       const visible = get().getVisiblePopups();
       return visible[visible.length - 1];
     },
 
     setMaxPopups: (max) => set({ maxPopups: max }),
-    setGlobalZIndexBase: (base) => set({ globalZIndexBase: base })
-  }))
+    setGlobalZIndexBase: (base) => set({ globalZIndexBase: base }),
+  })),
 );

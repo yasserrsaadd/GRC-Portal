@@ -13,17 +13,23 @@ export default function ExamplePage() {
         <Popup.Body>Are you sure you want to delete this item?</Popup.Body>
         <Popup.Footer>
           <Popup.RejectButton>Cancel</Popup.RejectButton>
-          <Popup.AcceptButton variant="danger" onClick={handleOpenConfirmation}>Delete</Popup.AcceptButton>
+          <Popup.AcceptButton variant="danger" onClick={handleOpenConfirmation}>
+            Delete
+          </Popup.AcceptButton>
         </Popup.Footer>
       </>,
       {
         title: 'Confirm deletion',
         type: 'confirmation',
-        onAccept: async () => { return { success: true } },
-        onReject: () => { /* optional */ },
+        onAccept: async () => {
+          return { success: true };
+        },
+        onReject: () => {
+          /* optional */
+        },
         stackBehavior: 'stack',
-        persistent: true
-      }
+        persistent: true,
+      },
     );
   };
 
@@ -35,7 +41,7 @@ export default function ExamplePage() {
           <Popup.AcceptButton onClick={handleOpenPopup}>OK</Popup.AcceptButton>
         </Popup.Footer>
       </>,
-      { title: 'Success', type: 'modal', size: 'sm', persistent: true }
+      { title: 'Success', type: 'modal', size: 'sm', persistent: true },
     );
     if (!popupId) {
       alert('Cannot open more popups: maximum limit reached.');
@@ -44,10 +50,7 @@ export default function ExamplePage() {
 
   return (
     <div>
-      <button
-        onClick={handleOpenPopup}
-        className="bg-blue-500 text-white px-4 py-2 rounded"
-      >
+      <button onClick={handleOpenPopup} className="bg-blue-500 text-white px-4 py-2 rounded">
         Open Modal
       </button>
       <button

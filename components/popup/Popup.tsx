@@ -13,7 +13,7 @@ import {
   PopupBodyProps,
   PopupFooterProps,
   PopupButtonProps,
-  PopupOptions
+  PopupOptions,
 } from '@/lib/types/popup';
 
 const PopupContext = createContext<PopupContextValue | null>(null);
@@ -29,7 +29,7 @@ const sizeClasses = {
   md: 'max-w-lg',
   lg: 'max-w-3xl',
   xl: 'max-w-6xl',
-  full: 'max-w-[95vw] max-h-[95vh]'
+  full: 'max-w-[95vw] max-h-[95vh]',
 };
 
 const positionClasses = {
@@ -37,7 +37,7 @@ const positionClasses = {
   top: 'top-4 left-1/2 -translate-x-1/2',
   bottom: 'bottom-4 left-1/2 -translate-x-1/2',
   left: 'left-4 top-1/2 -translate-y-1/2',
-  right: 'right-4 top-1/2 -translate-y-1/2'
+  right: 'right-4 top-1/2 -translate-y-1/2',
 };
 
 interface PopupProps {
@@ -48,7 +48,7 @@ interface PopupProps {
 
 function PopupRoot({ id, options, children }: PopupProps) {
   const { closePopup, popups, getTopmostPopup } = usePopupStore();
-  const stackIndex = popups.findIndex(p => p.id === id);
+  const stackIndex = popups.findIndex((p) => p.id === id);
   const isTopmost = getTopmostPopup()?.id === id;
 
   const {
@@ -62,7 +62,7 @@ function PopupRoot({ id, options, children }: PopupProps) {
     zIndexBase = 1000,
     blur = true,
     maxWidth = '',
-    maxHeight = ''
+    maxHeight = '',
   } = options;
 
   const zIndex = zIndexBase + stackIndex * 10;
@@ -82,7 +82,7 @@ function PopupRoot({ id, options, children }: PopupProps) {
     close: () => closePopup(id),
     isTopmost,
     stackIndex,
-    totalPopups: popups.length
+    totalPopups: popups.length,
   };
 
   return (
@@ -94,7 +94,7 @@ function PopupRoot({ id, options, children }: PopupProps) {
               className={cn(
                 'fixed inset-0 bg-black/50',
                 blur && 'backdrop-blur-sm',
-                customClasses.overlay
+                customClasses.overlay,
               )}
               style={{ zIndex: zIndex - 1 }}
               initial={{ opacity: 0 }}
@@ -115,9 +115,13 @@ function PopupRoot({ id, options, children }: PopupProps) {
                   positionClasses[position],
                   type === 'confirmation' && 'border-amber-200 dark:border-amber-800',
                   type === 'alert' && 'border-red-200 dark:border-red-800',
-                  customClasses.content
+                  customClasses.content,
                 )}
-                style={{ zIndex, maxWidth: maxWidth || undefined, maxHeight: maxHeight || undefined }}
+                style={{
+                  zIndex,
+                  maxWidth: maxWidth || undefined,
+                  maxHeight: maxHeight || undefined,
+                }}
                 initial={{ scale: 0.96, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
                 exit={{ scale: 0.96, opacity: 0 }}
@@ -138,7 +142,13 @@ function PopupRoot({ id, options, children }: PopupProps) {
   );
 }
 
-function PopupHeader({ children, showCloseButton, customClasses = '', className = '', ...props }: PopupHeaderProps) {
+function PopupHeader({
+  children,
+  showCloseButton,
+  customClasses = '',
+  className = '',
+  ...props
+}: PopupHeaderProps) {
   const { id, options } = usePopupContext();
   return (
     <header
@@ -147,12 +157,14 @@ function PopupHeader({ children, showCloseButton, customClasses = '', className 
         'flex items-center justify-between',
         options.customClasses?.header,
         customClasses,
-        className
+        className,
       )}
       id={`popup-title-${id}`}
       {...props}
     >
-      <div className="flex-1 text-lg font-semibold text-gray-900 dark:text-gray-100">{children}</div>
+      <div className="flex-1 text-lg font-semibold text-gray-900 dark:text-gray-100">
+        {children}
+      </div>
       {showCloseButton !== false && <CloseButton />}
     </header>
   );
@@ -166,7 +178,7 @@ function PopupBody({ children, customClasses = '', className = '', ...props }: P
         'flex-1 px-6 py-4 overflow-auto text-gray-700 dark:text-gray-300',
         options.customClasses?.body,
         customClasses,
-        className
+        className,
       )}
       id={`popup-content-${id}`}
       {...props}
@@ -176,13 +188,19 @@ function PopupBody({ children, customClasses = '', className = '', ...props }: P
   );
 }
 
-function PopupFooter({ children, align = 'right', customClasses = '', className = '', ...props }: PopupFooterProps) {
+function PopupFooter({
+  children,
+  align = 'right',
+  customClasses = '',
+  className = '',
+  ...props
+}: PopupFooterProps) {
   const { options } = usePopupContext();
   const alignMap = {
     left: 'justify-start',
     center: 'justify-center',
     right: 'justify-end',
-    'space-between': 'justify-between'
+    'space-between': 'justify-between',
   } as const;
   return (
     <footer
@@ -192,7 +210,7 @@ function PopupFooter({ children, align = 'right', customClasses = '', className 
         alignMap[align],
         options.customClasses?.footer,
         customClasses,
-        className
+        className,
       )}
       {...props}
     >
@@ -206,13 +224,13 @@ const buttonVariants = {
   secondary: 'bg-gray-200 hover:bg-gray-300 text-gray-900 border-gray-300',
   danger: 'bg-red-600 hover:bg-red-700 text-white border-transparent',
   success: 'bg-green-600 hover:bg-green-700 text-white border-transparent',
-  warning: 'bg-yellow-600 hover:bg-yellow-700 text-white border-transparent'
+  warning: 'bg-yellow-600 hover:bg-yellow-700 text-white border-transparent',
 } as const;
 
 const buttonSizes = {
   sm: 'px-3 py-1.5 text-sm',
   md: 'px-4 py-2 text-sm',
-  lg: 'px-6 py-3 text-base'
+  lg: 'px-6 py-3 text-base',
 } as const;
 
 function AcceptButton({
@@ -245,7 +263,7 @@ function AcceptButton({
         buttonSizes[size],
         options.customClasses?.acceptButton,
         customClasses,
-        className
+        className,
       )}
       onClick={handle}
       disabled={loading}
@@ -287,7 +305,7 @@ function RejectButton({
         buttonSizes[size],
         options.customClasses?.rejectButton,
         customClasses,
-        className
+        className,
       )}
       onClick={handle}
       disabled={loading}
@@ -309,7 +327,7 @@ function CloseButton() {
           'text-gray-500 hover:text-gray-700 hover:bg-gray-100',
           'dark:text-gray-400 dark:hover:text-gray-200 dark:hover:bg-gray-800',
           // 'focus:outline-none focus:ring-2 focus:ring-offset-2',
-          options.customClasses?.closeButton
+          options.customClasses?.closeButton,
         )}
         aria-label="Close"
         onClick={close}
@@ -325,7 +343,7 @@ const Popup = Object.assign(PopupRoot, {
   Body: PopupBody,
   Footer: PopupFooter,
   AcceptButton,
-  RejectButton
+  RejectButton,
 });
 
 export { Popup };

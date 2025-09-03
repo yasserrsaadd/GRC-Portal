@@ -13,7 +13,7 @@ import {
 } from '@/components/ui/breadcrumb';
 import { ProtectedRoute } from '@/components/layout/auth';
 import { AuthProvider } from '@/context';
-import { PopupProvider } from "@/components/popup/PopupProvider";
+import { PopupProvider } from '@/components/popup/PopupProvider';
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
