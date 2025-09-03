@@ -18,9 +18,9 @@ export default function DashboardLayout({ children, userId }: DashboardLayoutPro
     autoConnect: true,
     onNotification: (data: NotificationData) => {
       // إضافة الإشعار الجديد
-      setNotifications(prev => [data, ...prev]);
-      setUnreadCount(prev => prev + 1);
-      
+      setNotifications((prev) => [data, ...prev]);
+      setUnreadCount((prev) => prev + 1);
+
       // عرض toast notification
       showToast(data);
     },
@@ -48,10 +48,10 @@ export default function DashboardLayout({ children, userId }: DashboardLayoutPro
 
   const markAsRead = (notificationId: string) => {
     globalSocket.markNotificationAsRead(notificationId);
-    setNotifications(prev => 
-      prev.map(n => n.id === notificationId ? { ...n, read: true } : n)
+    setNotifications((prev) =>
+      prev.map((n) => (n.id === notificationId ? { ...n, read: true } : n)),
     );
-    setUnreadCount(prev => Math.max(0, prev - 1));
+    setUnreadCount((prev) => Math.max(0, prev - 1));
   };
 
   return (
@@ -59,7 +59,7 @@ export default function DashboardLayout({ children, userId }: DashboardLayoutPro
       {/* Header with notifications */}
       <header className="flex justify-between items-center p-4 bg-white shadow">
         <h1>Dashboard</h1>
-        
+
         {/* Notification Bell */}
         <div className="relative">
           <button className="relative p-2">
@@ -74,24 +74,22 @@ export default function DashboardLayout({ children, userId }: DashboardLayoutPro
 
         {/* Connection Status */}
         <div className="flex items-center gap-2">
-          <div className={`w-2 h-2 rounded-full ${
-            globalSocket.isConnected ? 'bg-green-500' : 'bg-red-500'
-          }`}></div>
-          <span className="text-sm">
-            {globalSocket.isConnected ? 'متصل' : 'غير متصل'}
-          </span>
+          <div
+            className={`w-2 h-2 rounded-full ${
+              globalSocket.isConnected ? 'bg-green-500' : 'bg-red-500'
+            }`}
+          ></div>
+          <span className="text-sm">{globalSocket.isConnected ? 'متصل' : 'غير متصل'}</span>
         </div>
       </header>
 
       {/* Main Content */}
-      <main className="flex-1">
-        {children}
-      </main>
+      <main className="flex-1">{children}</main>
 
       {/* Notifications List (يمكن إخفاؤها/إظهارها) */}
       <div className="fixed top-16 right-4 w-80 max-h-96 overflow-y-auto bg-white shadow-lg rounded-lg">
-        {notifications.slice(0, 5).map(notification => (
-          <div 
+        {notifications.slice(0, 5).map((notification) => (
+          <div
             key={notification.id}
             className={`p-3 border-b cursor-pointer hover:bg-gray-50 ${
               !notification.read ? 'bg-blue-50' : ''

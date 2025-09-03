@@ -62,7 +62,6 @@ export abstract class BaseSocket implements BaseSocketInterface {
           reject(error);
         });
       });
-
     } catch (error) {
       this.handleConnectionError(error);
       throw error;
@@ -114,7 +113,7 @@ export abstract class BaseSocket implements BaseSocketInterface {
   off(event: string, callback?: (data: unknown) => void): void {
     if (callback) {
       const handlers = this.eventHandlers.get(event) || [];
-      const index = handlers.findIndex(h => h.callback === callback);
+      const index = handlers.findIndex((h) => h.callback === callback);
       if (index > -1) {
         handlers.splice(index, 1);
       }
@@ -189,7 +188,7 @@ export abstract class BaseSocket implements BaseSocketInterface {
     if (!this.socket) return;
 
     this.eventHandlers.forEach((handlers, event) => {
-      handlers.forEach(handler => {
+      handlers.forEach((handler) => {
         this.socket!.on(event, handler.callback);
       });
     });

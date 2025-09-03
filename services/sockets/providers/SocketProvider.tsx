@@ -1,6 +1,13 @@
 'use client';
 
-import React, { createContext, useContext, useEffect, useState, useCallback, ReactNode } from 'react';
+import React, {
+  createContext,
+  useContext,
+  useEffect,
+  useState,
+  useCallback,
+  ReactNode,
+} from 'react';
 import { SocketManager } from '../core/SocketManager';
 import { GlobalSocket } from '../global/GlobalSocket';
 
@@ -40,19 +47,22 @@ export function SocketProvider({ children, userId, autoInitialize = true }: Sock
     setConnectionStatus(status);
   }, [socketManager]);
 
-  const initializeSocket = useCallback(async (userIdParam: string) => {
-    try {
-      await socketManager.initialize(userIdParam);
-      const global = socketManager.getGlobalSocket();
-      setGlobalSocket(global);
-      setIsInitialized(true);
-      
-      // Update connection status
-      updateConnectionStatus();
-    } catch (error) {
-      console.error('Failed to initialize socket:', error);
-    }
-  }, [socketManager, updateConnectionStatus]);
+  const initializeSocket = useCallback(
+    async (userIdParam: string) => {
+      try {
+        await socketManager.initialize(userIdParam);
+        const global = socketManager.getGlobalSocket();
+        setGlobalSocket(global);
+        setIsInitialized(true);
+
+        // Update connection status
+        updateConnectionStatus();
+      } catch (error) {
+        console.error('Failed to initialize socket:', error);
+      }
+    },
+    [socketManager, updateConnectionStatus],
+  );
 
   const destroySocket = useCallback(() => {
     socketManager.destroy();
@@ -98,11 +108,7 @@ export function SocketProvider({ children, userId, autoInitialize = true }: Sock
     destroySocket,
   };
 
-  return (
-    <SocketContext.Provider value={contextValue}>
-      {children}
-    </SocketContext.Provider>
-  );
+  return <SocketContext.Provider value={contextValue}>{children}</SocketContext.Provider>;
 }
 
 export function useSocket(): SocketContextType {

@@ -11,7 +11,7 @@ export class SystemSocket extends BaseSocket {
       autoConnect: false,
       debug: process.env.NODE_ENV === 'development',
     });
-    
+
     this.systemId = config.systemId;
     this.namespace = config.namespace;
   }
@@ -23,13 +23,13 @@ export class SystemSocket extends BaseSocket {
 
   protected onConnected(): void {
     super.onConnected();
-    
+
     // Join system-specific room
     if (this.config.userId) {
-      this.emit('join_system', { 
+      this.emit('join_system', {
         systemId: this.systemId,
         userId: this.config.userId,
-        namespace: this.namespace
+        namespace: this.namespace,
       });
     }
 
@@ -43,18 +43,18 @@ export class SystemSocket extends BaseSocket {
 
   // System-specific methods
   joinRoom(roomId: string): void {
-    this.emit('join_room', { 
+    this.emit('join_room', {
       room: roomId,
       systemId: this.systemId,
-      userId: this.config.userId
+      userId: this.config.userId,
     });
   }
 
   leaveRoom(roomId: string): void {
-    this.emit('leave_room', { 
+    this.emit('leave_room', {
       room: roomId,
       systemId: this.systemId,
-      userId: this.config.userId
+      userId: this.config.userId,
     });
   }
 
@@ -64,7 +64,7 @@ export class SystemSocket extends BaseSocket {
       data,
       systemId: this.systemId,
       userId: this.config.userId,
-      timestamp: new Date().toISOString()
+      timestamp: new Date().toISOString(),
     });
   }
 
@@ -73,7 +73,7 @@ export class SystemSocket extends BaseSocket {
       dataType,
       filters,
       systemId: this.systemId,
-      userId: this.config.userId
+      userId: this.config.userId,
     });
   }
 
@@ -83,7 +83,7 @@ export class SystemSocket extends BaseSocket {
       data,
       systemId: this.systemId,
       userId: this.config.userId,
-      timestamp: new Date().toISOString()
+      timestamp: new Date().toISOString(),
     });
   }
 

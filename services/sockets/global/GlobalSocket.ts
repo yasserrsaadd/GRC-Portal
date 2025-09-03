@@ -1,5 +1,11 @@
 import { BaseSocket } from '../core/BaseSocket';
-import { SocketConfig, NotificationData, ProfileData, SystemMessageData, UserStatusData } from '../core/SocketTypes';
+import {
+  SocketConfig,
+  NotificationData,
+  ProfileData,
+  SystemMessageData,
+  UserStatusData,
+} from '../core/SocketTypes';
 
 export class GlobalSocket extends BaseSocket {
   private static instance: GlobalSocket | null = null;
@@ -31,7 +37,7 @@ export class GlobalSocket extends BaseSocket {
   async initialize(userId: string): Promise<void> {
     this.userId = userId;
     this.config.room = `user_${userId}`;
-    
+
     if (!this.isConnected()) {
       await this.connect();
     }
@@ -45,7 +51,7 @@ export class GlobalSocket extends BaseSocket {
 
   protected onConnected(): void {
     super.onConnected();
-    
+
     if (this.userId) {
       this.emit('user_online', { userId: this.userId });
       this.emit('join_room', { room: `user_${this.userId}` });
@@ -82,11 +88,11 @@ export class GlobalSocket extends BaseSocket {
   }
 
   updateProfile(field: string, value: unknown): void {
-    this.emit('update_profile', { 
-      userId: this.userId, 
-      field, 
+    this.emit('update_profile', {
+      userId: this.userId,
+      field,
       value,
-      timestamp: new Date().toISOString()
+      timestamp: new Date().toISOString(),
     });
   }
 
@@ -105,10 +111,10 @@ export class GlobalSocket extends BaseSocket {
   }
 
   setUserStatus(status: 'online' | 'away'): void {
-    this.emit('set_user_status', { 
-      userId: this.userId, 
+    this.emit('set_user_status', {
+      userId: this.userId,
       status,
-      timestamp: new Date().toISOString()
+      timestamp: new Date().toISOString(),
     });
   }
 

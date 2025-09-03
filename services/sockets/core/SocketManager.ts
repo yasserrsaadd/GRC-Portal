@@ -38,7 +38,7 @@ export class SocketManager {
 
     this.globalSocket = GlobalSocket.getInstance(globalConfig);
     await this.globalSocket.initialize(userId);
-    
+
     this.isInitialized = true;
     this.log('SocketManager initialized for user:', userId);
   }
@@ -50,7 +50,7 @@ export class SocketManager {
   async createSystemSocket(
     systemId: string,
     namespace: SocketNamespace,
-    additionalConfig?: Partial<SystemSocketConfig>
+    additionalConfig?: Partial<SystemSocketConfig>,
   ): Promise<SystemSocket> {
     const socketKey = `${namespace}_${systemId}`;
 
@@ -140,16 +140,18 @@ export class SocketManager {
     }
 
     // Reconnect system sockets
-    const reconnectPromises = Array.from(this.systemSockets.entries()).map(async ([key, socket]) => {
-      if (!socket.isConnected()) {
-        try {
-          await socket.connect();
-          this.log(`Reconnected system socket: ${key}`);
-        } catch (error) {
-          this.log(`Failed to reconnect system socket ${key}:`, error);
+    const reconnectPromises = Array.from(this.systemSockets.entries()).map(
+      async ([key, socket]) => {
+        if (!socket.isConnected()) {
+          try {
+            await socket.connect();
+            this.log(`Reconnected system socket: ${key}`);
+          } catch (error) {
+            this.log(`Failed to reconnect system socket ${key}:`, error);
+          }
         }
-      }
-    });
+      },
+    );
 
     await Promise.allSettled(reconnectPromises);
   }
@@ -191,7 +193,7 @@ export class SocketManager {
     // Reset state
     this.userId = null;
     this.isInitialized = false;
-    
+
     this.log('SocketManager destroyed');
   }
 

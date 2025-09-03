@@ -1,8 +1,8 @@
-"use client"
+'use client';
 
-import * as React from "react"
+import * as React from 'react';
 
-import { NavUser } from "@/components/nav-user"
+import { NavUser } from '@/components/nav-user';
 import {
   Sidebar,
   SidebarContent,
@@ -15,26 +15,26 @@ import {
   SidebarMenuItem,
   SidebarTrigger,
   useSidebar,
-} from "@/components/ui/sidebar"
-import Image from "next/image"
-import Link from "next/link"
+} from '@/components/ui/sidebar';
+import Image from 'next/image';
+import Link from 'next/link';
 // This is sample data
 const data = {
   user: {
-    name: "shadcn",
-    email: "m@example.com",
-    avatar: "/avatars/shadcn.jpg",
-  }
-}
+    name: 'shadcn',
+    email: 'm@example.com',
+    avatar: '/avatars/shadcn.jpg',
+  },
+};
 
-import { GetStart } from "@/lib/constants/SideBarComponents"
+import { GetStart, MenuSection } from '@/lib/constants/SideBarComponents';
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   // Note: I'm using state to show active item.
   // IRL you should use the url/router.
-  const [activeItem, setActiveItem] = React.useState(GetStart[0])
+  const [activeItem, setActiveItem] = React.useState<MenuSection | null>(GetStart[0]);
   const { setOpen } = useSidebar();
-  
+
   return (
     <Sidebar
       collapsible="icon"
@@ -44,14 +44,19 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
       {/* This is the first sidebar */}
       {/* We disable collapsible and adjust width to icon. */}
       {/* This will make the sidebar appear as icons. */}
-      <Sidebar
-        collapsible="none"
-        className="w-[calc(var(--sidebar-width-icon)+10px)]! border-r"
-      >
+      <Sidebar collapsible="none" className="w-[calc(var(--sidebar-width-icon)+10px)]! border-r">
         <SidebarHeader>
           <SidebarMenu>
             <SidebarMenuItem>
-              <SidebarMenuButton onClick={() => {setOpen(false); setActiveItem(null); } } size="lg" asChild className="md:h-8 md:p-0 justify-center">
+              <SidebarMenuButton
+                onClick={() => {
+                  setOpen(false);
+                  setActiveItem(null);
+                }}
+                size="lg"
+                asChild
+                className="md:h-8 md:p-0 justify-center"
+              >
                 <Link href="/">
                   <div className="flex aspect-square size-8 items-center justify-center rounded-lg">
                     <Image src="/images/logo.png" alt="Logo" width={24} height={24} />
@@ -73,8 +78,8 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                         hidden: false,
                       }}
                       onClick={() => {
-                        setActiveItem(item)
-                        setOpen(true)
+                        setActiveItem(item);
+                        setOpen(true);
                       }}
                       isActive={activeItem?.menuTitle === item.menuTitle}
                       className="px-2.5 md:px-2 justify-center"
@@ -130,5 +135,5 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
         </SidebarContent>
       </Sidebar>
     </Sidebar>
-  )
+  );
 }
