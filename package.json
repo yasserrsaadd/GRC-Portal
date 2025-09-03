@@ -53,6 +53,7 @@
     "react-hook-form": "^7.x.x",
     "react-i18next": "^15.x.x",
     "react-icons": "^5.5.0",
+    "socket.io-client": "^4.8.1",
     "rimraf": "^6.0.1",
     "tailwind-merge": "^3.x.x",
     "tailwindcss-animate": "^1.x.x",

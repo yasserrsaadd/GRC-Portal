@@ -12,4 +12,4 @@ const config: IConfig = {
 };
 
 // Important: emit CommonJS export so next-sitemap sees it
-export = config;
+export default config;

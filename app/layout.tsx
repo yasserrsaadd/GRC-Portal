@@ -13,6 +13,10 @@ import {
 } from '@/components/ui/breadcrumb';
 import { ProtectedRoute } from '@/components/layout/auth';
 import { AuthProvider } from '@/context';
+import { setupCustomLogger } from '@/lib/utils/customLogger';
+
+setupCustomLogger();
+
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
