@@ -1,9 +1,8 @@
-"use client"
+'use client';
 
 import * as React from "react"
-
 import { NavUser } from "@/components/nav-user"
-import { Label } from "@/components/ui/label"
+import { ThemeToggle } from "@/components/theme-toggle"
 import {
   Sidebar,
   SidebarContent,
@@ -16,26 +15,27 @@ import {
   SidebarMenuItem,
   SidebarTrigger,
   useSidebar,
-} from "@/components/ui/sidebar"
-import Image from "next/image"
-import Link from "next/link"
+} from '@/components/ui/sidebar';
+import Image from 'next/image';
+import Link from 'next/link';
 // This is sample data
 const data = {
   user: {
-    name: "shadcn",
-    email: "m@example.com",
-    avatar: "/avatars/shadcn.jpg",
-  }
-}
+    name: 'shadcn',
+    email: 'm@example.com',
+    avatar: '/avatars/shadcn.jpg',
+  },
+};
 
-import { GetStart } from "@/lib/constants/SideBarComponents"
+import { GetStart, MenuSection } from '@/lib/constants/SideBarComponents';
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   // Note: I'm using state to show active item.
   // IRL you should use the url/router.
-  const [activeItem, setActiveItem] = React.useState(GetStart[0])
+  const [activeItem, setActiveItem] = React.useState<typeof GetStart[0] | null>(GetStart[0])
   const { setOpen } = useSidebar();
-  
+
+
   return (
     <Sidebar
       collapsible="icon"
@@ -47,15 +47,15 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
       {/* This will make the sidebar appear as icons. */}
       <Sidebar
         collapsible="none"
-        className="w-[calc(var(--sidebar-width-icon)+10px)]! border-r"
+        className="w-[calc(var(--sidebar-width-icon)+25px)]! border-r"
       >
         <SidebarHeader>
           <SidebarMenu>
             <SidebarMenuItem>
-              <SidebarMenuButton onClick={() => {setOpen(false); setActiveItem(null); } } size="lg" asChild className="md:h-8 md:p-0 justify-center">
+              <SidebarMenuButton onClick={() => { setOpen(false); setActiveItem(null); }} size="lg" asChild className="md:h-12 md:p-0 justify-center">
                 <Link href="/">
-                  <div className="flex aspect-square size-8 items-center justify-center rounded-lg">
-                    <Image src="/images/logo.png" alt="Logo" width={24} height={24} />
+                  <div className="flex aspect-square size-15 items-center justify-center rounded-lg">
+                    <Image src="/images/logo.png" alt="Logo" width={45} height={45} />
                   </div>
                 </Link>
               </SidebarMenuButton>
@@ -67,20 +67,20 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
             <SidebarGroupContent className="px-1.5 md:px-0">
               <SidebarMenu>
                 {GetStart.map((item) => (
-                  <SidebarMenuItem key={item.menuTitle}>
+                  <SidebarMenuItem key={item.menuTitle} className="my-2">
                     <SidebarMenuButton
                       tooltip={{
                         children: item.menuTitle,
                         hidden: false,
                       }}
                       onClick={() => {
-                        setActiveItem(item)
-                        setOpen(true)
+                        setActiveItem(item);
+                        setOpen(true);
                       }}
                       isActive={activeItem?.menuTitle === item.menuTitle}
-                      className="px-2.5 md:px-2 justify-center"
+                      className="px-2.5 md:px-2 justify-center [&>svg]:!size-7"
                     >
-                      <item.systemIcon color="" />
+                      <item.systemIcon className="" color="" />
                       {/* <span>{item.menuTitle}</span> */}
                     </SidebarMenuButton>
                   </SidebarMenuItem>
@@ -90,6 +90,11 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
           </SidebarGroup>
         </SidebarContent>
         <SidebarFooter>
+          <SidebarMenu>
+            <SidebarMenuItem>
+                <ThemeToggle />
+            </SidebarMenuItem>
+          </SidebarMenu>
           <NavUser user={data.user} />
         </SidebarFooter>
       </Sidebar>
@@ -122,7 +127,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                   className="hover:bg-sidebar-accent hover:text-sidebar-accent-foreground flex p-2 text-sm whitespace-nowrap w-full"
                 >
                   <div className="flex w-full">
-                    <span className="text-[0.75em] text-nowrap">{item.title}</span>
+                    <span className="text-[0.85em] text-nowrap">{item.title}</span>
                   </div>
                 </Link>
               ))}
@@ -131,5 +136,5 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
         </SidebarContent>
       </Sidebar>
     </Sidebar>
-  )
+  );
 }

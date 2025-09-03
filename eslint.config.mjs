@@ -1,6 +1,7 @@
-import { dirname } from "path";
-import { fileURLToPath } from "url";
-import { FlatCompat } from "@eslint/eslintrc";
+import { dirname } from 'path';
+import { fileURLToPath } from 'url';
+import { FlatCompat } from '@eslint/eslintrc';
+import globals from 'globals';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -10,7 +11,33 @@ const compat = new FlatCompat({
 });
 
 const eslintConfig = [
-  ...compat.extends("next/core-web-vitals", "next/typescript"),
+  {
+    files: ['**/*.js'],
+    languageOptions: {
+      globals: { ...globals.jest },
+    },
+    rules: {
+      'no-unused-vars': 'warn',
+      'no-undef': 'warn',
+      semi: ['warn', 'always'],
+    },
+  },
+
+  // Load Next.js presets
+  ...compat.extends('next/core-web-vitals', 'next/typescript'),
+
+  // Final override: disable for all JS/TS files (including .tsx)
+  {
+    files: ['**/*.{js,jsx,ts,tsx}'],
+    rules: {
+      'react/no-unescaped-entities': 'warn',
+      'no-unused-vars': 'warn',
+      'no-undef': 'warn',
+      semi: ['warn', 'always'],
+    },
+  },
+
+  ...compat.extends('plugin:prettier/recommended'),
   {
     rules: {
       "@typescript-eslint/no-explicit-any": "off", // allow `any` type

@@ -1,33 +1,54 @@
-import { Geist, Geist_Mono } from "next/font/google";
-import "./globals.css";
-import { AppSidebar } from "@/components/app-sidebar";
-import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
-import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb";
+import React from 'react';
+import { Geist, Geist_Mono } from 'next/font/google';
+import './globals.css';
+import { AppSidebar } from '@/components/app-sidebar';
+import { SidebarInset, SidebarProvider } from '@/components/ui/sidebar';
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from '@/components/ui/breadcrumb';
+import { ProtectedRoute } from '@/components/layout/auth';
+import { AuthProvider } from '@/context';
+import { setupCustomLogger } from '@/lib/utils/customLogger';
 import { PopupProvider } from "@/components/popup/PopupProvider";
+
+setupCustomLogger();
 
 
 const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
+  variable: '--font-geist-sans',
+  subsets: ['latin'],
 });
 
 const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+  variable: '--font-geist-mono',
+  subsets: ['latin'],
 });
 
-export default function RootLayout({
-  children,
-}: Readonly<{
+type Props = {
   children: React.ReactNode;
-}>) {
+};
+
+export default function layout({ children }: Props) {
   return (
     <html lang="en" suppressHydrationWarning={true} data-lt-installed="true">
       <body
         data-new-gr-c-s-check-loaded="8.931.0"
         data-gr-ext-installed=""
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen bg-background font-sans`}
       >
+        <AuthProvider
+          mockUser={{
+            id: '0',
+            email: 'test@levelupesg.co',
+            permissions: ['[hub]:[view-hub]@[platform]', '[hub]:[view-test-component]@[platform]'],
+          }}
+        >
+          <ProtectedRoute>
         <main className="w-full">
           <SidebarProvider
             style={
@@ -63,10 +84,9 @@ export default function RootLayout({
             </SidebarInset>
           </SidebarProvider>
         </main>
-        <PopupProvider />
+        </ProtectedRoute>
+        </AuthProvider>
       </body>
     </html>
   );
 }
-
-
