@@ -1,4 +1,4 @@
-"use client"
+'use client';
 
 import * as React from "react"
 import { NavUser } from "@/components/nav-user"
@@ -15,25 +15,26 @@ import {
   SidebarMenuItem,
   SidebarTrigger,
   useSidebar,
-} from "@/components/ui/sidebar"
-import Image from "next/image"
-import Link from "next/link"
+} from '@/components/ui/sidebar';
+import Image from 'next/image';
+import Link from 'next/link';
 // This is sample data
 const data = {
   user: {
-    name: "shadcn",
-    email: "m@example.com",
-    avatar: "/avatars/shadcn.jpg",
-  }
-}
+    name: 'shadcn',
+    email: 'm@example.com',
+    avatar: '/avatars/shadcn.jpg',
+  },
+};
 
-import { GetStart } from "@/lib/constants/SideBarComponents"
+import { GetStart, MenuSection } from '@/lib/constants/SideBarComponents';
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   // Note: I'm using state to show active item.
   // IRL you should use the url/router.
   const [activeItem, setActiveItem] = React.useState<typeof GetStart[0] | null>(GetStart[0])
   const { setOpen } = useSidebar();
+
 
   return (
     <Sidebar
@@ -73,8 +74,8 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                         hidden: false,
                       }}
                       onClick={() => {
-                        setActiveItem(item)
-                        setOpen(true)
+                        setActiveItem(item);
+                        setOpen(true);
                       }}
                       isActive={activeItem?.menuTitle === item.menuTitle}
                       className="px-2.5 md:px-2 justify-center [&>svg]:!size-7"
@@ -135,5 +136,5 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
         </SidebarContent>
       </Sidebar>
     </Sidebar>
-  )
+  );
 }
