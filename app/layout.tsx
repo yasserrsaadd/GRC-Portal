@@ -14,6 +14,7 @@ import {
 import { ProtectedRoute } from '@/components/layout/auth';
 import { AuthProvider } from '@/context';
 import { setupCustomLogger } from '@/lib/utils/customLogger';
+import { PopupProvider } from "@/components/popup/PopupProvider";
 
 setupCustomLogger();
 
@@ -48,40 +49,42 @@ export default function layout({ children }: Props) {
           }}
         >
           <ProtectedRoute>
-            <main className="w-full">
-              <SidebarProvider
-                style={
-                  {
-                    '--sidebar-width': '360px',
-                  } as React.CSSProperties
-                }
-                className="w-full"
-              >
-                <AppSidebar />
-                <SidebarInset>
-                  <div className="h-[50px] bg-background sticky top-0 flex shrink-0 items-center gap-2 border-b p-4">
-                    {/* <SidebarTrigger className="-ml-1" /> */}
-                    {/* <Separator
-                      orientation="vertical"
-                      className="mr-2 data-[orientation=vertical]:h-4"
-                    /> */}
-                    <Breadcrumb>
-                      <BreadcrumbList>
-                        <BreadcrumbItem className="hidden md:block">
-                          <BreadcrumbLink href="#">All Inboxes</BreadcrumbLink>
-                        </BreadcrumbItem>
-                        <BreadcrumbSeparator className="hidden md:block" />
-                        <BreadcrumbItem>
-                          <BreadcrumbPage>Inbox</BreadcrumbPage>
-                        </BreadcrumbItem>
-                      </BreadcrumbList>
-                    </Breadcrumb>
-                  </div>
-                  <div className="flex flex-1 flex-col gap-4 p-4 w-full">{children}</div>
-                </SidebarInset>
-              </SidebarProvider>
-            </main>
-          </ProtectedRoute>
+        <main className="w-full">
+          <SidebarProvider
+            style={
+              {
+                "--sidebar-width": "360px",
+              } as React.CSSProperties
+            }
+            className="w-full"
+          >
+            <AppSidebar />
+            <SidebarInset>
+              <div className="h-[50px] bg-background sticky top-0 flex shrink-0 items-center gap-2 border-b p-4">
+                {/* <SidebarTrigger className="-ml-1" /> */}
+                {/* <Separator
+                  orientation="vertical"
+                  className="mr-2 data-[orientation=vertical]:h-4"
+                /> */}
+                <Breadcrumb>
+                  <BreadcrumbList>
+                    <BreadcrumbItem className="hidden md:block">
+                      <BreadcrumbLink href="#">All Inboxes</BreadcrumbLink>
+                    </BreadcrumbItem>
+                    <BreadcrumbSeparator className="hidden md:block" />
+                    <BreadcrumbItem>
+                      <BreadcrumbPage>Inbox</BreadcrumbPage>
+                    </BreadcrumbItem>
+                  </BreadcrumbList>
+                </Breadcrumb>
+              </div>
+              <div className="flex flex-1 flex-col gap-4 p-4 w-full">
+                {children}
+              </div>
+            </SidebarInset>
+          </SidebarProvider>
+        </main>
+        </ProtectedRoute>
         </AuthProvider>
       </body>
     </html>
