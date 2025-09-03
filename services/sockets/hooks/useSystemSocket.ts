@@ -45,7 +45,7 @@ export function useSystemSocket(options: UseSystemSocketOptions): SystemSocketHo
   const managerRef = useRef<SocketManager>(SocketManager.getInstance());
   const isInitializedRef = useRef(false);
   const optionsRef = useRef(options);
-  
+
   // Update options ref when options change
   useEffect(() => {
     optionsRef.current = options;
@@ -60,32 +60,38 @@ export function useSystemSocket(options: UseSystemSocketOptions): SystemSocketHo
 
   const connect = useCallback(async () => {
     try {
-      setState(prev => ({ ...prev, isConnecting: true }));
-      
+      setState((prev) => ({ ...prev, isConnecting: true }));
+
       const socket = await managerRef.current.connectSystemSocket(
         optionsRef.current.systemId,
-        optionsRef.current.namespace
+        optionsRef.current.namespace,
       );
-      
+
       socketRef.current = socket;
       updateState();
-      
+
       if (optionsRef.current.onConnect) {
         optionsRef.current.onConnect();
       }
     } catch (error) {
-      console.error(`Failed to connect system socket ${optionsRef.current.namespace}_${optionsRef.current.systemId}:`, error);
-      setState(prev => ({ 
-        ...prev, 
-        isConnecting: false, 
-        error: error instanceof Error ? error.message : 'Connection failed' 
+      console.error(
+        `Failed to connect system socket ${optionsRef.current.namespace}_${optionsRef.current.systemId}:`,
+        error,
+      );
+      setState((prev) => ({
+        ...prev,
+        isConnecting: false,
+        error: error instanceof Error ? error.message : 'Connection failed',
       }));
     }
   }, [updateState]);
 
   const disconnect = useCallback(() => {
     if (socketRef.current) {
-      managerRef.current.disconnectSystemSocket(optionsRef.current.systemId, optionsRef.current.namespace);
+      managerRef.current.disconnectSystemSocket(
+        optionsRef.current.systemId,
+        optionsRef.current.namespace,
+      );
       socketRef.current = null;
       setState({
         isConnected: false,
@@ -94,7 +100,7 @@ export function useSystemSocket(options: UseSystemSocketOptions): SystemSocketHo
         retryCount: 0,
         lastConnected: null,
       });
-      
+
       if (optionsRef.current.onDisconnect) {
         optionsRef.current.onDisconnect('manual_disconnect');
       }
@@ -145,7 +151,7 @@ export function useSystemSocket(options: UseSystemSocketOptions): SystemSocketHo
           const socket = await managerRef.current.createSystemSocket(
             optionsRef.current.systemId,
             optionsRef.current.namespace,
-            optionsRef.current.additionalConfig
+            optionsRef.current.additionalConfig,
           );
           socketRef.current = socket;
           isInitializedRef.current = true;
@@ -181,9 +187,12 @@ export function useSystemSocket(options: UseSystemSocketOptions): SystemSocketHo
 
     // Custom events
     if (currentOptions.events) {
-      currentOptions.events.forEach(event => {
+      currentOptions.events.forEach((event) => {
         socket.on(event, (data: unknown) => {
-          console.log(`[${currentOptions.namespace}_${currentOptions.systemId}] Received ${event}:`, data);
+          console.log(
+            `[${currentOptions.namespace}_${currentOptions.systemId}] Received ${event}:`,
+            data,
+          );
         });
       });
     }
@@ -193,7 +202,7 @@ export function useSystemSocket(options: UseSystemSocketOptions): SystemSocketHo
 
     return () => {
       clearInterval(stateUpdateInterval);
-      
+
       // Remove event listeners
       if (currentOptions.onDataUpdate) {
         socket.off('data_update', currentOptions.onDataUpdate);

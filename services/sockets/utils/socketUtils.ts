@@ -17,10 +17,10 @@ export async function createSystemSocketHelper(
   systemId: string,
   namespace: SocketNamespace,
   userId: string,
-  autoConnect: boolean = false
+  autoConnect: boolean = false,
 ) {
   const manager = SocketManager.getInstance();
-  
+
   if (!manager) {
     throw new Error('Socket manager not initialized');
   }

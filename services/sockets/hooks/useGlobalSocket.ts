@@ -1,7 +1,12 @@
 import { useEffect, useState, useCallback, useRef } from 'react';
 import { SocketManager } from '../core/SocketManager';
 import { GlobalSocket } from '../global/GlobalSocket';
-import { NotificationData, ProfileData, SystemMessageData, UserStatusData } from '../core/SocketTypes';
+import {
+  NotificationData,
+  ProfileData,
+  SystemMessageData,
+  UserStatusData,
+} from '../core/SocketTypes';
 
 interface UseGlobalSocketOptions {
   userId: string;
@@ -136,7 +141,13 @@ export function useGlobalSocket(options: UseGlobalSocketOptions) {
     return () => {
       clearInterval(stateUpdateInterval);
     };
-  }, [options.onNotification, options.onProfileUpdate, options.onSystemMessage, options.onUserStatus, updateState]);
+  }, [
+    options.onNotification,
+    options.onProfileUpdate,
+    options.onSystemMessage,
+    options.onUserStatus,
+    updateState,
+  ]);
 
   // Auto connect
   useEffect(() => {
