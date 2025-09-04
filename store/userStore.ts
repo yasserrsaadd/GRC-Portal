@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import { devtools } from 'zustand/middleware';
-import { OrganizationUser, UserFilters, OrganizationUserState } from '@/types';
+import { OrganizationUser, UserFilters, OrganizationUserState } from '@/lib/types';
 import { UserService } from '@/services/userService';
 
 interface UserActions {

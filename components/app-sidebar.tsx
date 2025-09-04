@@ -27,7 +27,7 @@ const data = {
   },
 };
 
-import { GetStart, MenuSection } from '@/lib/constants/SideBarComponents';
+import { GetStart } from '@/lib/constants/SideBarComponents';
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   // Note: I'm using state to show active item.

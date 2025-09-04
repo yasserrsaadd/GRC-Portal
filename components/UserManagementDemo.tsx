@@ -23,7 +23,6 @@ export const UserManagementDemo: React.FC<UserManagementDemoProps> = ({
     pagination,
     refetch,
     clearError,
-    getUserById,
     getUsersByRole,
     searchUsers,
   } = useUsers(organizationId, token);
@@ -32,8 +31,7 @@ export const UserManagementDemo: React.FC<UserManagementDemoProps> = ({
   const { filters, setPage, setStatus, setSearch, resetFilters } = useUserFilters();
 
   // Permissions hook
-  const { checkUserPermission, checkUserRole, getUserPermissions, getUserRoles } =
-    useUserPermissions();
+  const { checkUserPermission, checkUserRole, getUserPermissions } = useUserPermissions();
 
   // Handle search
   const handleSearch = (query: string) => {
@@ -114,7 +112,7 @@ export const UserManagementDemo: React.FC<UserManagementDemoProps> = ({
         </div>
         <div className="bg-yellow-50 p-4 rounded-lg">
           <h3 className="font-semibold">Active Users</h3>
-          <p className="text-2xl">{users.filter((u) => u.status === 'active').length}</p>
+          <p className="text-2xl">{users.filter((u: any) => u.status === 'active').length}</p>
         </div>
       </div>
 
@@ -123,7 +121,7 @@ export const UserManagementDemo: React.FC<UserManagementDemoProps> = ({
         <h2 className="text-xl font-semibold">Users ({filteredUsers.length})</h2>
 
         <div className="grid gap-4">
-          {filteredUsers.map((user) => (
+          {filteredUsers.map((user: any) => (
             <div key={user.id} className="border rounded-lg p-4 space-y-2">
               <div className="flex justify-between items-start">
                 <div>
@@ -143,7 +141,7 @@ export const UserManagementDemo: React.FC<UserManagementDemoProps> = ({
               <div>
                 <h4 className="font-medium text-sm mb-1">Roles:</h4>
                 <div className="flex flex-wrap gap-1">
-                  {user.roles.map((role) => (
+                  {user.roles.map((role: any) => (
                     <span
                       key={role.id}
                       className="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs"

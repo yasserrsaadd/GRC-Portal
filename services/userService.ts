@@ -1,4 +1,4 @@
-import { OrganizationUser, UsersResponse, UserFilters } from '@/types';
+import { OrganizationUser, UsersResponse, UserFilters } from '@/lib/types';
 
 const API_BASE_URL = 'https://auth-service-new-staging.azurewebsites.net/api/v1';
 
