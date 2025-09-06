@@ -5,7 +5,7 @@
   "scripts": {
     "// dev & serve": "─────────────────────────────────────────",
     "dev": "next dev",
-    "build": "next build",
+    "build": "npm run postbuild && next build",
     "postbuild": "npm run sitemap",
     "start": "next start",
     "// quality": "──────────────────────────────────────────",
