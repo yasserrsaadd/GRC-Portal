@@ -4,7 +4,7 @@ const nextConfig: NextConfig = {
   experimental: {
     globalNotFound: true,
   },
-  output: 'standalone'
+  output: 'standalone',
 };
 
 export default nextConfig;
