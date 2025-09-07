@@ -1,0 +1,269 @@
+/* theme.css */
+
+/* Fonts */
+@font-face {
+  font-family: 'Font';
+  src: url('/assets/fonts/Font.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Font';
+  src: url('/assets/fonts/Font-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Light Mode Variables */
+:root {
+  /* Brand Palette (anchor: #07838F) */
+  --brand-50: #eaf7f9;
+  --brand-100: #d5eef2;
+  --brand-200: #abe0e6;
+  --brand-300: #7ccdd6;
+  --brand-400: #4eb6c1;
+  --brand-500: #259faa;
+  --brand-600: #07838f;
+  --brand-700: #066e78;
+  --brand-800: #04565d;
+  --brand-900: #033d43;
+
+  /* Neutral Palette (centered at #6F6F6F) */
+  --neutral-50: #fafafa;
+  --neutral-100: #f2f2f3;
+  --neutral-200: #e6e6e7;
+  --neutral-300: #d1d1d3;
+  --neutral-400: #9a9a9d;
+  --neutral-500: #6f6f6f;
+  --neutral-600: #59595b;
+  --neutral-700: #444446;
+  --neutral-800: #2f2f31;
+  --neutral-900: #1d1d1f;
+
+  /* Success */
+  --success-50: #edf8f1;
+  --success-100: #d6f1e0;
+  --success-200: #a9e3c1;
+  --success-300: #78d4a0;
+  --success-400: #49c47e;
+  --success-500: #2cab65;
+  --success-600: #1d8b50;
+  --success-700: #166b3d;
+  --success-800: #0e4c2a;
+  --success-900: #072d18;
+
+  /* Warning */
+  --warning-50: #fff8eb;
+  --warning-100: #ffecc7;
+  --warning-200: #ffd88c;
+  --warning-300: #ffc055;
+  --warning-400: #ffab2e;
+  --warning-500: #f28c09;
+  --warning-600: #c46e07;
+  --warning-700: #985306;
+  --warning-800: #6c3a04;
+  --warning-900: #422303;
+
+  /* Error */
+  --error-50: #fcedee;
+  --error-100: #f9d4d6;
+  --error-200: #f2a7ad;
+  --error-300: #e77983;
+  --error-400: #da4a59;
+  --error-500: #c92f41;
+  --error-600: #a22534;
+  --error-700: #7b1c28;
+  --error-800: #55131b;
+  --error-900: #300a10;
+
+  /* Surface tiers (Light) */
+  --surface-1: #ffffff; /* page */
+  --surface-2: #f7f7f8; /* section */
+  --surface-3: #f2f3f5; /* card */
+  --surface-4: #eceeef; /* inset */
+  --surface-5: #e5e7ea; /* overlay */
+
+  /* On-surface text/icon (Light) */
+  --on-surface-1: #111315;
+  --on-surface-2: #16191d;
+  --on-surface-3: #171a1e;
+  --on-surface-4: #1b1e22;
+  --on-surface-5: #202329;
+
+  /* Borders per surface (Light) */
+  --border-surface-1: #dadde1;
+  --border-surface-2: #d1d5db;
+  --border-surface-3: #c6cbd2;
+  --border-surface-4: #b6bcc5;
+  --border-surface-5: #a6adb8;
+
+  /* Semantic aliases */
+  --bg-primary: var(--surface-1);
+  --bg-secondary: var(--surface-2);
+  --text-primary: var(--on-surface-1);
+  --text-secondary: var(--on-surface-2);
+  --text-muted: var(--on-surface-4);
+  --accent-primary: var(--brand-600);
+  --accent-secondary: var(--brand-500);
+  --border-default: var(--border-surface-1);
+  --border-strong: var(--border-surface-4);
+
+  /* Action semantic shortcuts (Light) */
+  --success: var(--success-600);
+  --warning: var(--warning-600);
+  --error: var(--error-600);
+
+  /* Generic border alias */
+  --border: var(--border-default);
+}
+
+/* Dark Mode Variables */
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* Surface tiers (Dark) */
+    --surface-1: #0f1113;
+    --surface-2: #16191d;
+    --surface-3: #1d2126;
+    --surface-4: #262b31;
+    --surface-5: #30363d;
+
+    /* On-surface text/icon (Dark) */
+    --on-surface-1: #e9eaec;
+    --on-surface-2: #dde0e4;
+    --on-surface-3: #d1d6dc;
+    --on-surface-4: #c3cad2;
+    --on-surface-5: #b5bec8;
+
+    /* Borders per surface (Dark) */
+    --border-surface-1: #23282e;
+    --border-surface-2: #2b3138;
+    --border-surface-3: #343b44;
+    --border-surface-4: #3e4751;
+    --border-surface-5: #4a5561;
+
+    /* Semantic alias adjustments */
+    --accent-primary: var(--brand-400);
+    --accent-secondary: var(--brand-300);
+
+    /* Action semantic shortcuts (Dark) */
+    --success: var(--success-400);
+    --warning: var(--warning-400);
+    --error: var(--error-400);
+
+    /* Generic border alias (Dark) */
+    --border: var(--border-surface-2);
+  }
+}
+
+/* Export tokens via Tailwind @theme and disable default colors */
+@theme {
+  /* Disable all default Tailwind colors */
+  --color-*: initial;
+
+  /****** Font Families ******/
+  --font-ar-heading: 'Amiri', serif;
+  --font-ar-body: 'Cairo', sans-serif;
+  --font-en-heading: 'Playfair Display', serif;
+  --font-en-body: 'Roboto', sans-serif;
+
+  /****** Core semantic aliases ******/
+  --color-primary: var(--bg-primary);
+  --color-secondary: var(--bg-secondary);
+  --color-accent-primary: var(--accent-primary);
+  --color-accent-secondary: var(--accent-secondary);
+  --color-default: var(--border-default);
+  --color-strong: var(--border-strong);
+
+  /* Text semantic aliases (use as text-text-primary, etc.) */
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+
+  /* Action semantic shortcuts */
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-error: var(--error);
+
+  /****** Scales: Brand, Neutral, Success, Warning, Error ******/
+  --color-brand-50: var(--brand-50);
+  --color-brand-100: var(--brand-100);
+  --color-brand-200: var(--brand-200);
+  --color-brand-300: var(--brand-300);
+  --color-brand-400: var(--brand-400);
+  --color-brand-500: var(--brand-500);
+  --color-brand-600: var(--brand-600);
+  --color-brand-700: var(--brand-700);
+  --color-brand-800: var(--brand-800);
+  --color-brand-900: var(--brand-900);
+
+  --color-neutral-50: var(--neutral-50);
+  --color-neutral-100: var(--neutral-100);
+  --color-neutral-200: var(--neutral-200);
+  --color-neutral-300: var(--neutral-300);
+  --color-neutral-400: var(--neutral-400);
+  --color-neutral-500: var(--neutral-500);
+  --color-neutral-600: var(--neutral-600);
+  --color-neutral-700: var(--neutral-700);
+  --color-neutral-800: var(--neutral-800);
+  --color-neutral-900: var(--neutral-900);
+
+  --color-success-50: var(--success-50);
+  --color-success-100: var(--success-100);
+  --color-success-200: var(--success-200);
+  --color-success-300: var(--success-300);
+  --color-success-400: var(--success-400);
+  --color-success-500: var(--success-500);
+  --color-success-600: var(--success-600);
+  --color-success-700: var(--success-700);
+  --color-success-800: var(--success-800);
+  --color-success-900: var(--success-900);
+
+  --color-warning-50: var(--warning-50);
+  --color-warning-100: var(--warning-100);
+  --color-warning-200: var(--warning-200);
+  --color-warning-300: var(--warning-300);
+  --color-warning-400: var(--warning-400);
+  --color-warning-500: var(--warning-500);
+  --color-warning-600: var(--warning-600);
+  --color-warning-700: var(--warning-700);
+  --color-warning-800: var(--warning-800);
+  --color-warning-900: var(--warning-900);
+
+  --color-error-50: var(--error-50);
+  --color-error-100: var(--error-100);
+  --color-error-200: var(--error-200);
+  --color-error-300: var(--error-300);
+  --color-error-400: var(--error-400);
+  --color-error-500: var(--error-500);
+  --color-error-600: var(--error-600);
+  --color-error-700: var(--error-700);
+  --color-error-800: var(--error-800);
+  --color-error-900: var(--error-900);
+
+  /****** Surfaces, on-surfaces, and borders ******/
+  --color-surface-1: var(--surface-1);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-surface-4: var(--surface-4);
+  --color-surface-5: var(--surface-5);
+
+  --color-on-surface-1: var(--on-surface-1);
+  --color-on-surface-2: var(--on-surface-2);
+  --color-on-surface-3: var(--on-surface-3);
+  --color-on-surface-4: var(--on-surface-4);
+  --color-on-surface-5: var(--on-surface-5);
+
+  --color-border-surface-1: var(--border-surface-1);
+  --color-border-surface-2: var(--border-surface-2);
+  --color-border-surface-3: var(--border-surface-3);
+  --color-border-surface-4: var(--border-surface-4);
+  --color-border-surface-5: var(--border-surface-5);
+
+  /****** Essentials ******/
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+}

@@ -1,0 +1,25 @@
+@import 'tailwindcss';
+
+@layer utilities {
+  /* Custom Utilities */
+  /* .scrollbar-hidden {
+      &::-webkit-scrollbar {
+        @apply hidden;
+      }
+    } */
+
+  .content-auto {
+    content-visibility: auto;
+  }
+
+  /* RTL/LTR Utilities */
+  .rtl-direction {
+    direction: rtl;
+    text-align: right;
+  }
+
+  .ltr-direction {
+    direction: ltr;
+    text-align: left;
+  }
+}

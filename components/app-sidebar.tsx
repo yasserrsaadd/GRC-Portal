@@ -59,7 +59,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
               >
                 <Link href="/">
                   <div className="flex aspect-square size-15 items-center justify-center rounded-lg">
-                    <Image src="/images/logo.png" alt="Logo" width={45} height={45} />
+                    <Image src="/images/logo/light.png" alt="Logo" width={45} height={45} />
                   </div>
                 </Link>
               </SidebarMenuButton>

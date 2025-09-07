@@ -1,0 +1,10 @@
+/* globals.css */
+@layer theme, base, components, utilities;
+@import 'tailwindcss';
+@import './theme.css' layer(theme);
+@import './preflight.css' layer(base);
+@import './utilities.css' layer(utilities);
+@import './components.css' layer(components);
+
+@custom-variant rtl (&:where([dir="rtl"]));
+@custom-variant ltr (&:where([dir="ltr"]));
