@@ -25,7 +25,7 @@ import {
   GreenHubIcons,
   ReportingIcon,
   IoIosWarning,
-} from '@/public/assets/ImageSVG.jsx';
+} from '@/public/assets/ImageSVG';
 
 // Define a type for SVG components that require a color prop
 type ColorSVGComponent = FC<{ color: string }>;
