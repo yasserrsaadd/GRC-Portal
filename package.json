@@ -9,7 +9,7 @@
     "postbuild": "npm run sitemap",
     "start": "next start",
     "// quality": "──────────────────────────────────────────",
-    "lint": "next lint",
+    "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "// tests": "───────────────────────────────────────────",
@@ -20,7 +20,16 @@
     "sitemap:clean": "rimraf dist-sitemap",
     "sitemap:build": "tsc --project tsconfig.sitemap.json",
     "sitemap:generate": "next-sitemap --config dist-sitemap/next-sitemap.config.js",
-    "sitemap": "npm run sitemap:clean && npm run sitemap:build && npm run sitemap:generate"
+    "sitemap": "npm run sitemap:clean && npm run sitemap:build && npm run sitemap:generate",
+    "// clean/reset": "──────────────────────────────────────────",
+    "clean:build": "rimraf .next out dist dist-sitemap coverage .turbo .vercel .cache build",
+    "clean:locks": "rimraf package-lock.json yarn.lock pnpm-lock.yaml bun.lockb",
+    "clean:modules": "rimraf node_modules",
+    "clean": "npm run sitemap:clean && npm run clean:build && npm run clean:locks && npm run clean:modules",
+    "reinstall:npm": "npm run clean && npm install",
+    "reinstall:pnpm": "npm run clean && pnpm install",
+    "reinstall:yarn": "npm run clean && yarn install",
+    "reinstall:bun": "npm run clean && bun install"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.x.x",
@@ -53,8 +62,8 @@
     "react-hook-form": "^7.x.x",
     "react-i18next": "^15.x.x",
     "react-icons": "^5.5.0",
-    "socket.io-client": "^4.8.1",
     "rimraf": "^6.0.1",
+    "socket.io-client": "^4.8.1",
     "tailwind-merge": "^3.x.x",
     "tailwindcss-animate": "^1.x.x",
     "tw-animate-css": "^1.3.4",
@@ -62,6 +71,7 @@
     "zustand": "^5.x.x"
   },
   "devDependencies": {
+    "@eslint/eslintrc": "^3.3.1",
     "@jest/globals": "^30.0.5",
     "@tailwindcss/postcss": "^4.1.11",
     "@testing-library/jest-dom": "^6.x.x",
