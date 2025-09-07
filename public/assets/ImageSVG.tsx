@@ -1,4 +1,8 @@
-export const LaunchpadIcon = ({ color }) => {
+interface IconProps {
+  color?: string;
+}
+
+export const LaunchpadIcon = ({ color }: IconProps) => {
   return (
     <svg width="20" height="20" viewBox="0 0 32 33" fill="none" xmlns="http://www.w3.org/2000/svg">
       <g clipPath="url(#clip0_40003739_50753)">
@@ -39,7 +43,8 @@ export const LaunchpadIcon = ({ color }) => {
     </svg>
   );
 };
-export const EmissionsCalculationIcon = ({ color }) => {
+
+export const EmissionsCalculationIcon = ({ color }: IconProps) => {
   return (
     <svg width="25" height="20" viewBox="0 0 26 33" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path
@@ -65,7 +70,8 @@ export const EmissionsCalculationIcon = ({ color }) => {
     </svg>
   );
 };
-export const SupplyChainIcon = ({ color }) => {
+
+export const SupplyChainIcon = ({ color }: IconProps) => {
   return (
     <svg width="25" height="20" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path
@@ -91,7 +97,8 @@ export const SupplyChainIcon = ({ color }) => {
     </svg>
   );
 };
-export const DecarbonisationIcon = ({ color }) => {
+
+export const DecarbonisationIcon = ({ color }: IconProps) => {
   return (
     <svg width="21" height="20" viewBox="0 0 21 19" fill="none" xmlns="http://www.w3.org/2000/svg">
       <g clipPath="url(#clip0_0_3)">
@@ -120,7 +127,8 @@ export const DecarbonisationIcon = ({ color }) => {
     </svg>
   );
 };
-export const FinancedEmissionsIcon = ({ color }) => {
+
+export const FinancedEmissionsIcon = ({ color }: IconProps) => {
   return (
     <svg width="21" height="21" viewBox="0 0 32 33" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path
@@ -130,7 +138,8 @@ export const FinancedEmissionsIcon = ({ color }) => {
     </svg>
   );
 };
-export const ProfileAnalytics = ({ color }) => {
+
+export const ProfileAnalytics = ({ color }: IconProps) => {
   return (
     <svg width="30" height="30" viewBox="0 0 32 33" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path d="M2 22H22" stroke={color || '#8F8F8F'} />
@@ -146,7 +155,8 @@ export const ProfileAnalytics = ({ color }) => {
     </svg>
   );
 };
-export const ListedEquity = ({ color }) => {
+
+export const ListedEquity = ({ color }: IconProps) => {
   return (
     <svg width="30" height="30" viewBox="0 0 32 33" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path
@@ -160,7 +170,8 @@ export const ListedEquity = ({ color }) => {
     </svg>
   );
 };
-export const ProjectFinance = ({ color }) => {
+
+export const ProjectFinance = ({ color }: IconProps) => {
   return (
     <svg width="30" height="30" viewBox="0 0 32 33" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path
@@ -180,7 +191,8 @@ export const ProjectFinance = ({ color }) => {
     </svg>
   );
 };
-export const AutoLoans = ({ color }) => {
+
+export const AutoLoans = ({ color }: IconProps) => {
   return (
     <svg width="30" height="30" viewBox="0 0 32 33" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path
@@ -198,7 +210,8 @@ export const AutoLoans = ({ color }) => {
     </svg>
   );
 };
-export const BusinessLoans = ({ color }) => {
+
+export const BusinessLoans = ({ color }: IconProps) => {
   return (
     <svg width="30" height="30" viewBox="0 0 32 33" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path
@@ -218,7 +231,8 @@ export const BusinessLoans = ({ color }) => {
     </svg>
   );
 };
-export const RealEstate = ({ color }) => {
+
+export const RealEstate = ({ color }: IconProps) => {
   return (
     <svg width="30" height="30" viewBox="0 0 32 33" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path
@@ -235,7 +249,8 @@ export const RealEstate = ({ color }) => {
     </svg>
   );
 };
-export const SovereignBonds = ({ color }) => {
+
+export const SovereignBonds = ({ color }: IconProps) => {
   return (
     <svg width="30" height="30" viewBox="0 0 32 33" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path
@@ -249,7 +264,8 @@ export const SovereignBonds = ({ color }) => {
     </svg>
   );
 };
-export const GreenSightIcon = ({ color }) => {
+
+export const GreenSightIcon = ({ color }: IconProps) => {
   return (
     <svg width="20" height="20" viewBox="0 0 30 18" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path
@@ -267,7 +283,8 @@ export const GreenSightIcon = ({ color }) => {
     </svg>
   );
 };
-export const StakeholderEngagementIcon = ({ color }) => {
+
+export const StakeholderEngagementIcon = ({ color }: IconProps) => {
   return (
     <svg width="20" height="20" viewBox="0 0 32 33" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path
@@ -289,7 +306,8 @@ export const StakeholderEngagementIcon = ({ color }) => {
     </svg>
   );
 };
-export const DoubleMaterialityIcon = ({ color }) => {
+
+export const DoubleMaterialityIcon = ({ color }: IconProps) => {
   return (
     <svg width="20" height="20" viewBox="0 0 32 33" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path
@@ -327,7 +345,8 @@ export const DoubleMaterialityIcon = ({ color }) => {
     </svg>
   );
 };
-export const ISSBReadinessIcon = ({ color }) => {
+
+export const ISSBReadinessIcon = ({ color }: IconProps) => {
   return (
     <svg width="20" height="20" viewBox="0 0 32 33" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path
@@ -337,7 +356,8 @@ export const ISSBReadinessIcon = ({ color }) => {
     </svg>
   );
 };
-export const IssbReportingSuiteIcon = ({ color }) => {
+
+export const IssbReportingSuiteIcon = ({ color }: IconProps) => {
   return (
     <svg width="20" height="20" viewBox="0 0 32 33" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path
@@ -351,7 +371,8 @@ export const IssbReportingSuiteIcon = ({ color }) => {
     </svg>
   );
 };
-export const NewIssbReportingSuiteIcon = ({ color }) => {
+
+export const NewIssbReportingSuiteIcon = ({ color }: IconProps) => {
   return (
     <svg width="22" height="22" viewBox="0 0 32 25" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path
@@ -389,7 +410,8 @@ export const NewIssbReportingSuiteIcon = ({ color }) => {
     </svg>
   );
 };
-export const CSRDReadinessIcon = ({ color }) => {
+
+export const CSRDReadinessIcon = ({ color }: IconProps) => {
   return (
     <svg width="20" height="20" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
       <rect y="0.421875" width="32" height="31.4667" rx="15.7333" fill={color || '#6F6F6F'} />
@@ -448,7 +470,8 @@ export const CSRDReadinessIcon = ({ color }) => {
     </svg>
   );
 };
-export const SDGAlignmentIcon = ({ color }) => {
+
+export const SDGAlignmentIcon = ({ color }: IconProps) => {
   return (
     <svg width="20" height="20" viewBox="0 0 32 33" fill="none" xmlns="http://www.w3.org/2000/svg">
       <circle
@@ -462,7 +485,8 @@ export const SDGAlignmentIcon = ({ color }) => {
     </svg>
   );
 };
-export const IntegratedRiskIcon = ({ color }) => {
+
+export const IntegratedRiskIcon = ({ color }: IconProps) => {
   return (
     <svg width="20" height="20" viewBox="0 0 32 33" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path
@@ -472,7 +496,8 @@ export const IntegratedRiskIcon = ({ color }) => {
     </svg>
   );
 };
-export const AntigreenwashingIcon = ({ color }) => {
+
+export const AntigreenwashingIcon = ({ color }: IconProps) => {
   return (
     <svg width="20" height="20" viewBox="0 0 32 33" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path
@@ -488,7 +513,8 @@ export const AntigreenwashingIcon = ({ color }) => {
     </svg>
   );
 };
-export const ESGDueDiligenceIcon = ({ color }) => {
+
+export const ESGDueDiligenceIcon = ({ color }: IconProps) => {
   return (
     <svg width="20" height="20" viewBox="0 0 32 33" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path
@@ -498,7 +524,8 @@ export const ESGDueDiligenceIcon = ({ color }) => {
     </svg>
   );
 };
-export const HumanRightsIcon = ({ color }) => {
+
+export const HumanRightsIcon = ({ color }: IconProps) => {
   return (
     <svg width="20" height="20" viewBox="0 0 32 33" fill="none" xmlns="http://www.w3.org/2000/svg">
       <g clipPath="url(#clip0_40003344_38124)">
@@ -517,7 +544,8 @@ export const HumanRightsIcon = ({ color }) => {
     </svg>
   );
 };
-export const DecisionSightIcon = ({ color }) => {
+
+export const DecisionSightIcon = ({ color }: IconProps) => {
   return (
     <svg width="20" height="20" viewBox="0 0 32 33" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path
@@ -535,7 +563,8 @@ export const DecisionSightIcon = ({ color }) => {
     </svg>
   );
 };
-export const DocVaultIcon = ({ color }) => {
+
+export const DocVaultIcon = ({ color }: IconProps) => {
   return (
     <svg width="20" height="20" viewBox="0 0 32 33" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path
@@ -549,47 +578,48 @@ export const DocVaultIcon = ({ color }) => {
     </svg>
   );
 };
-export const ConnectorsIcon = ({ color = '#6F6F6F' }) => {
+
+export const ConnectorsIcon = ({ color }: IconProps) => {
   return (
     <svg width="20" height="20" viewBox="0 0 32 33" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path
         d="M16 27.444C14.0682 27.444 12.2248 27.1616 10.8092 26.6486C10.3228 26.4724 9.91169 26.2769 9.5625 26.0703V28.1448C9.5625 29.4331 12.4447 30.4774 16 30.4774C19.5553 30.4774 22.4375 29.4331 22.4375 28.1448V26.0703C22.0884 26.277 21.6772 26.4724 21.1908 26.6487C19.7753 27.1616 17.9318 27.444 16 27.444Z"
-        fill={color}
+        fill={color || '#6F6F6F'}
       />
       <path
         d="M16 22.197C14.0729 22.197 12.2307 21.9141 10.8129 21.4003C10.3249 21.2235 9.9125 21.0275 9.5625 20.8203V23.2417C9.5625 24.53 12.4447 25.5744 16 25.5744C19.5553 25.5744 22.4375 24.53 22.4375 23.2417V20.8204C22.0875 21.0276 21.6751 21.2236 21.1872 21.4004C19.7693 21.9141 17.9272 22.197 16 22.197Z"
-        fill={color}
+        fill={color || '#6F6F6F'}
       />
       <path
         d="M16 20.3215C19.5553 20.3215 22.4375 19.2771 22.4375 17.9889C22.4375 16.7006 19.5553 15.6562 16 15.6562C12.4447 15.6562 9.5625 16.7006 9.5625 17.9889C9.5625 19.2771 12.4447 20.3215 16 20.3215Z"
-        fill={color}
+        fill={color || '#6F6F6F'}
       />
       <path
         d="M24.375 7.55463C24.1107 7.55463 23.8459 7.56838 23.5828 7.59569C22.8707 6.41138 21.8893 5.40663 20.7138 4.66469C19.3041 3.77494 17.6741 3.30469 16 3.30469C11.3941 3.30469 7.59925 6.84413 7.19238 11.3459C6.74206 11.2361 6.27825 11.1797 5.8125 11.1797C2.6075 11.1797 0 13.7871 0 16.9922C0 20.1973 2.6075 22.8047 5.8125 22.8047H7.6875V17.9855C7.6875 17.1346 8.09356 15.5599 10.8129 14.5746C12.2307 14.0608 14.0729 13.7779 16 13.7779C17.9271 13.7779 19.7693 14.0608 21.1871 14.5746C23.9065 15.5599 24.3125 17.1346 24.3125 17.9855V22.8047H24.375C28.5794 22.8047 32 19.3841 32 15.1797C32 10.9752 28.5794 7.55463 24.375 7.55463Z"
-        fill={color}
+        fill={color || '#6F6F6F'}
       />
     </svg>
   );
 };
 
-export const GreenHubIcon = ({ color = '#6F6F6F' }) => {
+export const GreenHubIcon = ({ color }: IconProps) => {
   return (
     <svg width="20" height="20" viewBox="0 0 32 33" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path
         fillRule="evenodd"
         clipRule="evenodd"
         d="M30.0768 14.1403C30.4926 14.178 30.9606 14.2995 31.3651 14.6496C31.7747 15.004 31.9245 15.4251 31.9746 15.8029C32.0146 16.1043 31.9955 16.5093 31.9808 16.8182C31.8377 19.884 30.9997 23.6833 28.7483 26.2473C27.5968 27.5587 26.0544 28.5679 24.0548 28.9435C22.4311 29.2485 20.5995 29.1182 18.5525 28.501C20.9729 25.794 23.4514 24.0733 25.1171 23.0769C25.871 22.6259 26.0747 21.712 25.5721 21.0356C25.0695 20.3592 24.0509 20.1764 23.2971 20.6273C21.45 21.7322 18.7437 23.6128 16.0976 26.5426C15.2815 24.6134 15.0797 22.8854 15.4271 21.3541C15.8314 19.5723 16.9494 18.1896 18.4039 17.1507C21.2493 15.1183 25.4913 14.3149 28.9395 14.1487C29.2898 14.1316 29.7406 14.1097 30.0768 14.1403ZM12.9352 30.6871C13.9357 29.1161 15.0095 27.74 16.0933 26.5399C16.2207 26.8411 16.3631 27.1472 16.5207 27.4581C16.6467 27.7068 16.8709 27.9047 17.1501 28.0137C17.6269 28.1997 18.0929 28.3611 18.5483 28.4984C17.6005 29.5584 16.6617 30.7696 15.784 32.1478C15.3344 32.8536 14.3323 33.0989 13.5456 32.6955C12.759 32.2922 12.4857 31.393 12.9352 30.6871Z"
-        fill={color} // استخدام اللون القادم من الـ props
+        fill={color || '#6F6F6F'}
       />
       <path
         d="M18.8967 2.46535C16.32 0.365718 12.3896 0.365718 9.81283 2.46534C7.83398 4.07778 5.4054 6.30338 3.46332 8.8594C1.53208 11.4011 0 14.3767 0 17.4658C0 22.4088 3.72073 27.7701 10.09 29.403C10.415 29.4863 10.5775 29.5279 10.7326 29.4732C10.8877 29.4185 10.9811 29.2796 11.168 29.0018C11.7736 28.1013 12.4089 27.2646 13.0462 26.485C13.1882 26.3114 13.2591 26.2246 13.2802 26.1276C13.3013 26.0305 13.2709 25.923 13.2102 25.7079C12.7449 24.06 12.6596 22.458 13.0066 20.9285C13.5476 18.5441 15.0469 16.7345 16.8622 15.438C19.4252 13.6074 22.7764 12.6707 25.8216 12.2395C26.353 12.1642 26.6187 12.1266 26.7386 11.9818C26.7716 11.9419 26.7952 11.9006 26.8121 11.8533C26.8735 11.6816 26.7559 11.4714 26.5207 11.0512C24.5018 7.58597 21.4332 4.5321 18.8967 2.46535Z"
-        fill={color} // استخدام اللون القادم من الـ props
+        fill={color || '#6F6F6F'}
       />
     </svg>
   );
 };
 
-export const MeasureWindIcon = ({ color }) => {
+export const MeasureWindIcon = ({ color }: IconProps) => {
   return (
     <svg width="24" height="25" viewBox="0 0 24 25" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path
@@ -619,7 +649,8 @@ export const MeasureWindIcon = ({ color }) => {
     </svg>
   );
 };
-export const MeasurDocumentcloudIcon = ({ color }) => {
+
+export const MeasurDocumentcloudIcon = ({ color }: IconProps) => {
   return (
     <svg width="25" height="25" viewBox="0 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path
@@ -654,7 +685,8 @@ export const MeasurDocumentcloudIcon = ({ color }) => {
     </svg>
   );
 };
-export const BreakdownAssetIcon = ({ color }) => {
+
+export const BreakdownAssetIcon = ({ color }: IconProps) => {
   return (
     <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path
@@ -724,7 +756,8 @@ export const BreakdownAssetIcon = ({ color }) => {
     </svg>
   );
 };
-export const BreakdownScopesIcon = ({ color }) => {
+
+export const BreakdownScopesIcon = ({ color }: IconProps) => {
   return (
     <svg width="23" height="22" viewBox="0 0 23 22" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path
@@ -758,7 +791,8 @@ export const BreakdownScopesIcon = ({ color }) => {
     </svg>
   );
 };
-export const BreakdownCountriesIcon = ({ color }) => {
+
+export const BreakdownCountriesIcon = ({ color }: IconProps) => {
   return (
     <svg width="23" height="22" viewBox="0 0 23 22" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path
@@ -800,7 +834,7 @@ export const BreakdownCountriesIcon = ({ color }) => {
   );
 };
 
-export const BreakdownSitesIcon = ({ color }) => {
+export const BreakdownSitesIcon = ({ color }: IconProps) => {
   return (
     <svg width="23" height="22" viewBox="0 0 23 22" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path
@@ -816,19 +850,20 @@ export const BreakdownSitesIcon = ({ color }) => {
     </svg>
   );
 };
-export const BreakdownTier2Icon = ({ color = '#8F8F8F' }) => {
+
+export const BreakdownTier2Icon = ({ color }: IconProps) => {
   return (
     <svg width="23" height="22" viewBox="0 0 23 22" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path
         d="M19.9828 9.57387L19.0844 13.4055C18.3144 16.7147 16.7928 18.053 13.9328 17.778C13.4744 17.7414 12.9794 17.6589 12.4478 17.5305L10.9078 17.1639C7.08527 16.2564 5.90277 14.368 6.8011 10.5364L7.69944 6.69554C7.88277 5.91637 8.10277 5.23804 8.37777 4.67887C9.45027 2.46054 11.2744 1.86471 14.3361 2.58887L15.8669 2.94637C19.7078 3.84471 20.8811 5.74221 19.9828 9.57387Z"
-        stroke={color}
+        stroke={color || '#8F8F8F'}
         strokeWidth="1.37631"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
       <path
         d="M13.9298 17.771C13.3615 18.156 12.6465 18.4769 11.7757 18.761L10.3273 19.2377C6.68816 20.411 4.77232 19.4302 3.58982 15.791L2.41649 12.1702C1.24316 8.53104 2.21482 6.60604 5.85399 5.43271L7.30232 4.95604C7.67816 4.83687 8.03566 4.73604 8.37482 4.67188C8.09982 5.23104 7.87982 5.90938 7.69649 6.68854L6.79816 10.5294C5.89982 14.361 7.08232 16.2494 10.9048 17.1569L12.4448 17.5235C12.9765 17.6519 13.4715 17.7344 13.9298 17.771Z"
-        stroke={color}
+        stroke={color || '#8F8F8F'}
         strokeWidth="1.37631"
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -836,7 +871,8 @@ export const BreakdownTier2Icon = ({ color = '#8F8F8F' }) => {
     </svg>
   );
 };
-export const DashboardsDecisionSightIcon = ({ color }) => {
+
+export const DashboardsDecisionSightIcon = ({ color }: IconProps) => {
   return (
     <svg width="20" height="20" viewBox="0 0 32 33" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path
@@ -848,7 +884,8 @@ export const DashboardsDecisionSightIcon = ({ color }) => {
     </svg>
   );
 };
-export const DataQualityDecisionSightIcon = ({ color }) => {
+
+export const DataQualityDecisionSightIcon = ({ color }: IconProps) => {
   return (
     <svg width="20" height="20" viewBox="0 0 32 33" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path
@@ -862,7 +899,8 @@ export const DataQualityDecisionSightIcon = ({ color }) => {
     </svg>
   );
 };
-export const RecommendationsDecisionSightIcon = ({ color }) => {
+
+export const RecommendationsDecisionSightIcon = ({ color }: IconProps) => {
   return (
     <svg width="20" height="20" viewBox="0 0 32 33" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path
@@ -884,7 +922,8 @@ export const RecommendationsDecisionSightIcon = ({ color }) => {
     </svg>
   );
 };
-export const RecommendationsDecisionSighStartIcon = ({ color }) => {
+
+export const RecommendationsDecisionSighStartIcon = () => {
   return (
     <svg width="17" height="17" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path
@@ -964,7 +1003,7 @@ export const AIRecommendations = ({ idSuffix = '' }) => {
   );
 };
 
-export const AIRecommendationsIcon = ({ color }) => {
+export const AIRecommendationsIcon = () => {
   return (
     <svg width="45" height="49" viewBox="0 0 45 49" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path
@@ -983,7 +1022,7 @@ export const AIRecommendationsIcon = ({ color }) => {
   );
 };
 
-export const LoadingSpinnerIcon = ({ color }) => {
+export const LoadingSpinnerIcon = () => {
   return (
     <svg width="91" height="91" viewBox="0 0 91 91" fill="none" xmlns="http://www.w3.org/2000/svg">
       <circle
@@ -1059,7 +1098,8 @@ export const LoadingSpinnerIcon = ({ color }) => {
     </svg>
   );
 };
-export const RightIcon = ({ color }) => {
+
+export const RightIcon = () => {
   return (
     <svg width="65" height="65" viewBox="0 0 65 65" fill="none" xmlns="http://www.w3.org/2000/svg">
       <rect x="0.5" y="0.367188" width="64" height="64" rx="32" fill="#D1FAE5" />
@@ -1073,7 +1113,8 @@ export const RightIcon = ({ color }) => {
     </svg>
   );
 };
-export const DataValidationIcon = ({ color }) => {
+
+export const DataValidationIcon = ({ color }: IconProps) => {
   return (
     <svg width="20" height="20" viewBox="0 0 44 45" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path
@@ -1114,7 +1155,7 @@ export const DataValidationIcon = ({ color }) => {
   );
 };
 
-export const TNFDIcon = ({ color }) => {
+export const TNFDIcon = ({ color }: IconProps) => {
   return (
     <svg width="20" height="20" viewBox="0 0 32 25" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path
@@ -1164,7 +1205,7 @@ export const TNFDIcon = ({ color }) => {
   );
 };
 
-export const DataSyncIcon = ({ color }) => {
+export const DataSyncIcon = ({ color }: IconProps) => {
   return (
     <svg width="20" height="20" viewBox="0 0 29 29" fill="none" xmlns="http://www.w3.org/2000/svg">
       <g clipPath="url(#clip0_40006030_66574)">
@@ -1196,7 +1237,7 @@ export const DataSyncIcon = ({ color }) => {
   );
 };
 
-export const AnomomlisIcon = ({ color }) => {
+export const AnomomlisIcon = ({ color }: IconProps) => {
   return (
     <svg width="20" height="20" viewBox="0 0 29 29" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path
@@ -1231,7 +1272,7 @@ export const AnomomlisIcon = ({ color }) => {
   );
 };
 
-export const DataQualityIcon = ({ color }) => {
+export const DataQualityIcon = ({ color }: IconProps) => {
   return (
     <svg width="20" height="20" viewBox="0 0 29 29" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path
@@ -1279,7 +1320,7 @@ export const AssessmentGuidIcon = () => {
   );
 };
 
-export const GoogleSheetIcon = ({ color }) => (
+export const GoogleSheetIcon = ({ color }: IconProps) => (
   <svg width="25" height="25" viewBox="0 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg">
     <path
       d="M15.5 2.52344V4.02344C15.5 5.43765 15.5 6.14476 15.9393 6.5841C16.3787 7.02344 17.0858 7.02344 18.5 7.02344H20"
@@ -1305,7 +1346,7 @@ export const GoogleSheetIcon = ({ color }) => (
   </svg>
 );
 
-export const DocumentDownload = ({ color }) => (
+export const DocumentDownload = ({ color }: IconProps) => (
   <svg width="25" height="25" viewBox="0 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg">
     <path
       d="M9.5 11.0234V17.0234L11.5 15.0234"
@@ -1337,6 +1378,7 @@ export const DocumentDownload = ({ color }) => (
     />
   </svg>
 );
+
 export const OpenIcon = () => (
   <svg width="24" height="24" viewBox="0 0 22 17" fill="none" xmlns="http://www.w3.org/2000/svg">
     <path
@@ -1381,124 +1423,6 @@ export const OpenIcon = () => (
     />
   </svg>
 );
-
-// export const LaunchpadIcon = () => (
-//   <svg
-//     width="24"
-//     height="24"
-//     viewBox="0 0 30 30"
-//     fill="none"
-//     xmlns="http://www.w3.org/2000/svg"
-//   >
-//     <g clipPath="url(#clip0_40007902_97150)">
-//       <path
-//         d="M17.2964 28.5H12.8691"
-//         stroke="url(#paint0_linear_40007902_97150)"
-//         strokeWidth="1.47577"
-//         strokeLinecap="round"
-//         strokeLinejoin="round"
-//       />
-//       <path
-//         d="M14.3864 0.243012C11.7588 2.34793 2.97002 10.7591 10.655 24.0726H19.5096C27.0347 10.7685 18.3745 2.35984 15.7744 0.247489C15.5784 0.088167 15.3338 0.00082043 15.0812 5.75075e-06C14.8286 -0.000808929 14.5834 0.0849575 14.3864 0.243012Z"
-//         fill="url(#paint1_linear_40007902_97150)"
-//       />
-//       <path
-//         d="M7.59394 12.9124L3.25654 18.1173C3.1482 18.2473 3.07111 18.4004 3.03121 18.5649C2.9913 18.7294 2.98964 18.9008 3.02636 19.066L4.73681 26.763C4.77758 26.9465 4.86441 27.1166 4.9891 27.2572C5.1138 27.3979 5.27225 27.5044 5.44953 27.5669C5.62681 27.6293 5.81707 27.6456 6.00238 27.6142C6.18768 27.5827 6.36194 27.5046 6.50871 27.3872L10.6562 24.0692M22.4897 12.8125L26.9104 18.1173C27.0187 18.2473 27.0958 18.4004 27.1357 18.5649C27.1756 18.7294 27.1773 18.9008 27.1406 19.066L25.4301 26.763C25.3894 26.9465 25.3025 27.1166 25.1778 27.2572C25.0531 27.3979 24.8947 27.5044 24.7174 27.5669C24.5401 27.6293 24.3499 27.6456 24.1646 27.6142C23.9793 27.5827 23.805 27.5046 23.6582 27.3872L19.5108 24.0692"
-//         fill="url(#paint2_linear_40007902_97150)"
-//       />
-//       <path
-//         d="M7.59394 12.9124L3.25654 18.1173C3.1482 18.2473 3.07111 18.4004 3.03121 18.5649C2.9913 18.7294 2.98964 18.9008 3.02636 19.066L4.73681 26.763C4.77758 26.9465 4.86441 27.1166 4.9891 27.2572C5.1138 27.3979 5.27225 27.5044 5.44953 27.5669C5.62681 27.6293 5.81707 27.6456 6.00238 27.6142C6.18768 27.5827 6.36194 27.5046 6.50871 27.3872L10.6562 24.0692M22.4897 12.8125L26.9104 18.1173C27.0187 18.2473 27.0958 18.4004 27.1357 18.5649C27.1756 18.7294 27.1773 18.9008 27.1406 19.066L25.4301 26.763C25.3894 26.9465 25.3025 27.1166 25.1778 27.2572C25.0531 27.3979 24.8947 27.5044 24.7174 27.5669C24.5401 27.6293 24.3499 27.6456 24.1646 27.6142C23.9793 27.5827 23.805 27.5046 23.6582 27.3872L19.5108 24.0692"
-//         stroke="url(#paint3_linear_40007902_97150)"
-//         strokeWidth="1.47577"
-//         strokeLinecap="round"
-//         strokeLinejoin="round"
-//       />
-//       <path
-//         d="M15 10.2607C15.5465 10.2607 15.9893 10.7035 15.9893 11.25C15.9893 11.7965 15.5465 12.2393 15 12.2393C14.4535 12.2393 14.0107 11.7965 14.0107 11.25C14.0107 10.7035 14.4535 10.2607 15 10.2607Z"
-//         fill="url(#paint4_linear_40007902_97150)"
-//         stroke="url(#paint5_linear_40007902_97150)"
-//         strokeWidth="0.833333"
-//       />
-//     </g>
-//     <defs>
-//       <linearGradient
-//         id="paint0_linear_40007902_97150"
-//         x1="12.7859"
-//         y1="29.6474"
-//         x2="17.5315"
-//         y2="27.8155"
-//         gradientUnits="userSpaceOnUse"
-//       >
-//         <stop stopColor="#2C5A8C" />
-//         <stop offset="0.46" stopColor="#1C889C" />
-//         <stop offset="1" stopColor="#13B1A8" />
-//       </linearGradient>
-//       <linearGradient
-//         id="paint1_linear_40007902_97150"
-//         x1="7.29237"
-//         y1="27.6218"
-//         x2="25.6418"
-//         y2="26.6287"
-//         gradientUnits="userSpaceOnUse"
-//       >
-//         <stop stopColor="#2C5A8C" />
-//         <stop offset="0.46" stopColor="#1C889C" />
-//         <stop offset="1" stopColor="#13B1A8" />
-//       </linearGradient>
-//       <linearGradient
-//         id="paint2_linear_40007902_97150"
-//         x1="2.54573"
-//         y1="29.8143"
-//         x2="31.7203"
-//         y2="25.6655"
-//         gradientUnits="userSpaceOnUse"
-//       >
-//         <stop stopColor="#2C5A8C" />
-//         <stop offset="0.46" stopColor="#1C889C" />
-//         <stop offset="1" stopColor="#13B1A8" />
-//       </linearGradient>
-//       <linearGradient
-//         id="paint3_linear_40007902_97150"
-//         x1="2.54573"
-//         y1="29.8143"
-//         x2="31.7203"
-//         y2="25.6655"
-//         gradientUnits="userSpaceOnUse"
-//       >
-//         <stop stopColor="#2C5A8C" />
-//         <stop offset="0.46" stopColor="#1C889C" />
-//         <stop offset="1" stopColor="#13B1A8" />
-//       </linearGradient>
-//       <linearGradient
-//         id="paint4_linear_40007902_97150"
-//         x1="13.5409"
-//         y1="13.0709"
-//         x2="16.9787"
-//         y2="12.7712"
-//         gradientUnits="userSpaceOnUse"
-//       >
-//         <stop stopColor="#2C5A8C" />
-//         <stop offset="0.46" stopColor="#1C889C" />
-//         <stop offset="1" stopColor="#13B1A8" />
-//       </linearGradient>
-//       <linearGradient
-//         id="paint5_linear_40007902_97150"
-//         x1="13.5409"
-//         y1="13.0709"
-//         x2="16.9787"
-//         y2="12.7712"
-//         gradientUnits="userSpaceOnUse"
-//       >
-//         <stop stopColor="#2C5A8C" />
-//         <stop offset="0.46" stopColor="#1C889C" />
-//         <stop offset="1" stopColor="#13B1A8" />
-//       </linearGradient>
-//       <clipPath id="clip0_40007902_97150">
-//         <rect width="30" height="30" fill="white" />
-//       </clipPath>
-//     </defs>
-//   </svg>
-// );
 
 export const UserDashboardIcon = () => (
   <svg width="26" height="26" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
