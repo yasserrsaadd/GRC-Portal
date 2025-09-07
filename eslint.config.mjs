@@ -12,6 +12,17 @@ const compat = new FlatCompat({
 
 const eslintConfig = [
   {
+    ignores: [
+      'node_modules/**',
+      '.next/**',
+      'out/**',
+      'build/**',
+      'next-env.d.ts',
+      'dist-sitemap/**',
+      'eslint.config.mjs',
+    ],
+  },
+  {
     files: ['**/*.js'],
     languageOptions: {
       globals: { ...globals.jest },
@@ -21,12 +32,8 @@ const eslintConfig = [
       'no-undef': 'warn',
       semi: ['warn', 'always'],
     },
-  },
-
-  // Load Next.js presets
-  ...compat.extends('next/core-web-vitals', 'next/typescript'),
-
-  // Final override: disable for all JS/TS files (including .tsx)
+  }, // Load Next.js presets
+  ...compat.extends('next/core-web-vitals', 'next/typescript'), // Final override: disable for all JS/TS files (including .tsx)
   {
     files: ['**/*.{js,jsx,ts,tsx}'],
     rules: {
@@ -36,7 +43,6 @@ const eslintConfig = [
       semi: ['warn', 'always'],
     },
   },
-
   ...compat.extends('plugin:prettier/recommended'),
   {
     rules: {
