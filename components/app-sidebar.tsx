@@ -57,7 +57,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                 asChild
                 className="md:h-12 md:p-0 justify-center"
               >
-                <Link href="/">
+                <Link href="/hub">
                   <div className="flex aspect-square size-15 items-center justify-center rounded-lg">
                     <Image src="/images/logo/light.png" alt="Logo" width={45} height={45} />
                   </div>
