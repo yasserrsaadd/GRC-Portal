@@ -7,6 +7,8 @@ import { AuthProvider } from '@/context';
 import { setupCustomLogger } from '@/lib/utils/customLogger';
 import { PopupProvider } from '@/components/popup/PopupProvider';
 import { ThemeProvider } from '@/components/theme-provider';
+import { AlertProvider } from '@/context/alert-context';
+import { AlertContainer } from '@/components/layout/alerts';
 
 setupCustomLogger();
 
@@ -32,23 +34,27 @@ export default function layout({ children }: Props) {
         data-gr-ext-installed=""
         className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen bg-background font-sans`}
       >
-        <AuthProvider
-          mockUser={{
-            id: '0',
-            email: 'test@levelupesg.co',
-            permissions: ['[hub]:[view-hub]@[platform]', '[hub]:[view-test-component]@[platform]'],
-          }}
-        >
-          <ProtectedRoute>
-            <ThemeProvider>
-              <main className="w-full">
+
+        <AlertProvider position="bottom-right" /* defaultDuration left undefined => persist by default */>
+          <AuthProvider
+            mockUser={{
+              id: '0',
+              email: 'test@levelupesg.co',
+              permissions: ['[hub]:[view-hub]@[platform]', '[hub]:[view-test-component]@[platform]'],
+            }}
+          >
+            <ProtectedRoute>
+              <ThemeProvider>
+                <main className="w-full">
                 <div className="flex flex-1 flex-col gap-4 p-4 w-full">{children}</div>
                 <PopupProvider />
               </main>
             </ThemeProvider>
           </ProtectedRoute>
         </AuthProvider>
-      </body>
-    </html>
+        <AlertContainer />
+      </AlertProvider>
+    </body>
+    </html >
   );
 }
