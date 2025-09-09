@@ -1,6 +1,7 @@
 'use client';
 
-import React, { createContext, useContext, useReducer, useCallback, useRef } from 'react';
+import React, { createContext, useContext, useReducer, useCallback, useRef, useEffect } from 'react';
+
 import {
     Alert,
     AlertInput,
@@ -36,11 +37,22 @@ const reducer = (state: AlertState, action: AlertAction): AlertState => {
         }
         case 'REMOVE':
             return { ...state, alerts: state.alerts.filter(a => a.id !== action.payload) };
-        case 'UPDATE':
+
+        case 'UPDATE': {
+            const id = action.payload.id;
+            const current = state.alerts.find(a => a.id === id);
+            if (!current) return state; // no-op if not found
+
+            // Merge fields, then move the updated alert to the front (index 0)
+            const updated: Alert = { ...current, ...action.payload.updates };
+            const rest = state.alerts.filter(a => a.id !== id);
+
             return {
                 ...state,
-                alerts: state.alerts.map(a => (a.id === action.payload.id ? { ...a, ...action.payload.updates } : a)),
+                alerts: [updated, ...rest].slice(0, state.maxAlerts), // keep max cap
             };
+        }
+
         case 'CLEAR':
             return {
                 ...state,
@@ -71,23 +83,28 @@ export const AlertProvider: React.FC<AlertProviderProps> = ({
         position,
     });
 
-    // Track timers so we can clear them on manual dismiss/update
-    const timersRef = useRef<Map<string, number | NodeJS.Timeout>>(new Map());
+    const alertsRef = useRef(state.alerts);
+    // Keep ref in sync every render so async code always sees the latest array
+    useEffect(() => {
+        alertsRef.current = state.alerts;
+    }, [state.alerts]);
 
-    const scheduleAutoDismiss = (id: string, ms: number) => {
-        // Clear any existing timer for this id
+    // Make scheduleAutoDismiss stable (safe: dispatch is stable; timersRef is a ref)
+    const scheduleAutoDismiss = useCallback((id: string, ms: number) => {
         const existing = timersRef.current.get(id);
         if (existing) clearTimeout(existing as NodeJS.Timeout);
 
         const t = setTimeout(() => {
-            // trigger fade-out then remove
             dispatch({ type: 'SET_VIS', payload: { id, isVisible: false } });
             setTimeout(() => dispatch({ type: 'REMOVE', payload: id }), 300);
             timersRef.current.delete(id);
         }, ms);
 
         timersRef.current.set(id, t);
-    };
+    }, []);
+
+    // Track timers so we can clear them on manual dismiss/update
+    const timersRef = useRef<Map<string, number | NodeJS.Timeout>>(new Map());
 
     const addAlert = useCallback(
         (input: AlertInput): string => {
@@ -110,7 +127,7 @@ export const AlertProvider: React.FC<AlertProviderProps> = ({
 
             dispatch({ type: 'ADD', payload: alert });
 
-            if (alert.duration !== null && alert.duration > 0) {
+            if (alert.duration !== null && alert.duration !== undefined && alert.duration > 0) {
                 scheduleAutoDismiss(id, alert.duration);
             }
 
@@ -131,28 +148,20 @@ export const AlertProvider: React.FC<AlertProviderProps> = ({
         setTimeout(() => dispatch({ type: 'REMOVE', payload: id }), 300);
     }, []);
 
-    const updateAlert = useCallback(
-        (id: string, updates: Partial<Alert>): boolean => {
-            const exists = state.alerts.some(a => a.id === id);
-            if (!exists) return false;
-
-            dispatch({ type: 'UPDATE', payload: { id, updates } });
-
-            // If duration changed, reschedule or clear auto-dismiss
-            if ('duration' in updates) {
-                const t = timersRef.current.get(id);
-                if (t) {
-                    clearTimeout(t as NodeJS.Timeout);
-                    timersRef.current.delete(id);
-                }
-                if (updates.duration !== null && updates.duration !== undefined && updates.duration > 0) {
-                    scheduleAutoDismiss(id, updates.duration);
-                }
+    const updateAlert = useCallback((id: string, updates: Partial<Alert>): boolean => {
+        dispatch({ type: 'UPDATE', payload: { id, updates } });
+        if ('duration' in updates) {
+            const t = timersRef.current.get(id);
+            if (t) {
+                clearTimeout(t as NodeJS.Timeout);
+                timersRef.current.delete(id);
             }
-            return true;
-        },
-        [state.alerts]
-    );
+            if (updates.duration !== null && updates.duration !== undefined && updates.duration > 0) {
+                scheduleAutoDismiss(id, updates.duration);
+            }
+        }
+        return true; // actual success determined by reducer
+    }, [scheduleAutoDismiss]);
 
     const clearAlerts = useCallback((type?: AlertType) => {
         // Clear all timers
@@ -180,7 +189,7 @@ export const AlertProvider: React.FC<AlertProviderProps> = ({
         position: state.position,
     };
 
-    return <AlertContext.Provider value={ value }> { children } </AlertContext.Provider>;
+    return <AlertContext.Provider value={value}> {children} </AlertContext.Provider>;
 };
 
 export const useAlert = (): AlertContextType => {
