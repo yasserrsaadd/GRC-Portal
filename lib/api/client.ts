@@ -10,7 +10,7 @@ export interface ApiClientConfig {
 
 export interface AuthTokens {
   accessToken: string;
-  refreshToken: string;
+  refreshToken?: string;
 }
 
 interface QueuedRequest {
@@ -75,7 +75,7 @@ class CacheManager {
   }
 }
 
-class APIClient {
+export class APIClient {
   private static instance: APIClient;
   private axiosInstance: AxiosInstance;
   private isRefreshing = false;
@@ -83,7 +83,7 @@ class APIClient {
   private cache: CacheManager;
   private config: ApiClientConfig;
 
-  private constructor(config: ApiClientConfig) {
+  constructor(config: ApiClientConfig) {
     this.config = config;
     this.cache = new CacheManager(config.cacheTTL);
     this.axiosInstance = axios.create({
@@ -191,17 +191,19 @@ class APIClient {
     return Cookies.get('refreshToken') || null;
   }
 
-  public setTokens(tokens: AuthTokens) {
+  public setTokens(tokens: AuthTokens, rememberMe?: boolean) {
     Cookies.set('accessToken', tokens.accessToken, {
       expires: 1,
       secure: process.env.NODE_ENV === 'production',
       sameSite: 'strict',
     });
-    Cookies.set('refreshToken', tokens.refreshToken, {
-      expires: 7,
-      secure: process.env.NODE_ENV === 'production',
-      sameSite: 'strict',
-    });
+    if (rememberMe && tokens.refreshToken) {
+      Cookies.set('refreshToken', tokens.refreshToken, {
+        expires: 7,
+        secure: process.env.NODE_ENV === 'production',
+        sameSite: 'strict',
+      });
+    }
   }
 
   public clearTokens() {
