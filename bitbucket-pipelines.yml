@@ -12,6 +12,7 @@ pipelines:
           name: 'Build and Push Docker Image'
           size: 2x # Increase memory
           deployment: staging
+          image: google/cloud-sdk:slim
           services:
             - docker
           script:
@@ -71,11 +72,12 @@ pipelines:
            #     SONAR_HOST_URL: ${SONAR_HOST_URL}
             #    SONAR_TOKEN: ${SONAR_TOKEN}
  
-   Deployed:
+    Deployed:
       - step:
           name: 'Build and Push Docker Image'
           size: 2x # Increase memory
           deployment: Production
+          image: google/cloud-sdk:slim
           services:
             - docker
           script:
