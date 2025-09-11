@@ -3,7 +3,7 @@ import { ProtectedComponent } from '@/components/layout/auth';
 
 export default function page() {
   return (
-    <div>
+    <div className='bg-page text-1 text-xl h-full'>
       page
       <ProtectedComponent
         debug

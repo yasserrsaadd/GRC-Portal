@@ -1,6 +1,6 @@
 import React from 'react';
 import { Geist, Geist_Mono } from 'next/font/google';
-import './globals.css';
+import '@/styles/globals.css';
 
 import { ProtectedRoute } from '@/components/layout/auth';
 import { AuthProvider } from '@/context';
@@ -46,15 +46,15 @@ export default function layout({ children }: Props) {
             <ProtectedRoute>
               <ThemeProvider>
                 <main className="w-full">
-                <div className="flex flex-1 flex-col gap-4 p-4 w-full">{children}</div>
-                <PopupProvider />
-              </main>
-            </ThemeProvider>
-          </ProtectedRoute>
-        </AuthProvider>
-        <AlertContainer />
-      </AlertProvider>
-    </body>
+                  <div className="flex flex-1 flex-col gap-4 p-4 w-full">{children}</div>
+                  <PopupProvider />
+                </main>
+              </ThemeProvider>
+            </ProtectedRoute>
+          </AuthProvider>
+          <AlertContainer />
+        </AlertProvider>
+      </body>
     </html >
   );
 }

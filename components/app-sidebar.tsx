@@ -18,6 +18,7 @@ import {
 } from '@/components/ui/sidebar';
 import Image from 'next/image';
 import Link from 'next/link';
+
 // This is sample data
 const data = {
   user: {

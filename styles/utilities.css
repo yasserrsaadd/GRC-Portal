@@ -1,25 +1,13 @@
-@import 'tailwindcss';
+@layer utilities {}
 
-@layer utilities {
-  /* Custom Utilities */
-  /* .scrollbar-hidden {
-      &::-webkit-scrollbar {
-        @apply hidden;
-      }
-    } */
+@utility color-* {
+  color: --value(--text-color-*);
+}
 
-  .content-auto {
-    content-visibility: auto;
-  }
+@utility bg-* {
+  background-color: --value(--bg-color-*);
+}
 
-  /* RTL/LTR Utilities */
-  .rtl-direction {
-    direction: rtl;
-    text-align: right;
-  }
-
-  .ltr-direction {
-    direction: ltr;
-    text-align: left;
-  }
+@utility border-* {
+  border-color: --value(--border-color-*);
 }
