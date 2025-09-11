@@ -1,97 +1,124 @@
-image: atlassian/default-image:2
- 
+image: mcr.microsoft.com/azure-cli
+
+definitions:
+  services:
+    docker:
+      memory: 4066
+
 pipelines:
   branches:
     main:
       - step:
-          name: Build and Push Docker Image of $IMAGE_NAME
+          name: 'Build and Push Docker Image'
+          size: 2x # Increase memory
           deployment: staging
           services:
             - docker
           script:
-            - echo "Logging into Azure Container Registry..."
-            - docker login levelupportal.azurecr.io -u "$ACR_USERNAME" -p "$ACR_PASSWORD"
             - docker system prune -a -f
-            - echo "Building Docker image..."
+            - export IMAGE_NAME=portal-ui
             - |
-              docker build  \
-               --build-arg PORT="$PORT" \
-               --build-arg DATABASE_URL="$DATABASE_URL" \
-               --build-arg JWT_SECRET="$JWT_SECRET" \
-               --build-arg JWT_EXPIRES_IN="$JWT_EXPIRES_IN" \
-               --build-arg REFRESH_TOKEN_EXPIRES_IN="$REFRESH_TOKEN_EXPIRES_IN" \
-               --build-arg SMTP_HOST="$SMTP_HOST" \
-               --build-arg SMTP_PORT="$SMTP_PORT" \
-               --build-arg SMTP_USERNAME="$SMTP_USERNAME" \
-               --build-arg SMTP_PASSWORD="$SMTP_PASSWORD" \
-               --build-arg FROM_EMAIL="$FROM_EMAIL" \
-               --build-arg PRIVATE_KEY_B64="$PRIVATE_KEY_B64" \
-               --build-arg PUBLIC_KEY_B64="$PUBLIC_KEY_B64" \
-               --build-arg AZURE_STORAGE_CONNECTION_STRING="$AZURE_STORAGE_CONNECTION_STRING" \
-               -t $IMAGE_NAME .
-            - echo "Tagging Docker image..."
-            - docker tag $IMAGE_NAME levelupportal.azurecr.io/$IMAGE_NAME:staging
-            - echo "Pushing Docker image to Azure Container Registry..."
-            - docker push levelupportal.azurecr.io/$IMAGE_NAME:staging
+              docker build -t $IMAGE_NAME \
+              --build-arg VITE_API_GENERAL_DATA_QUALITY="$VITE_API_GENERAL_DATA_QUALITY" \
+              --build-arg VITE_API_AUTH_URL="$VITE_API_AUTH_URL" \
+              --build-arg VITE_API_AI_URL="$VITE_API_AI_URL" \
+              --build-arg VITE_API_GREEN_HUB_URL="$VITE_API_GREEN_HUB_URL" \
+              --build-arg VITE_API_CUSTOM_FACTOR_URL="$VITE_API_CUSTOM_FACTOR_URL" \
+              --build-arg VITE_API_DECISION_SIGHT_URL="$VITE_API_DECISION_SIGHT_URL" \
+              --build-arg VITE_API_PUBLIC_SUPPLY_CHAIN_URL="$VITE_API_PUBLIC_SUPPLY_CHAIN_URL" \
+              --build-arg VITE_API_S1_URL="$VITE_API_S1_URL" \
+              --build-arg VITE_API_PCAF_URL="$VITE_API_PCAF_URL" \
+              --build-arg VITE_API_S2_URL="$VITE_API_S2_URL" \
+              --build-arg VITE_API_S3_URL="$VITE_API_S3_URL" \
+              --build-arg VITE_API_SCRAPPING_URL="$VITE_API_SCRAPPING_URL" \
+              --build-arg VITE_API_SUSTAIN_360_URL="$VITE_API_SUSTAIN_360_URL" \
+              --build-arg VITE_API_ISSB_URL="$VITE_API_ISSB_URL" \
+              --build-arg VITE_API_CONNECTOR_URL="$VITE_API_CONNECTOR_URL" \
+              --build-arg VITE_API_DOCVAULT_URL="$VITE_API_DOCVAULT_URL" \
+              --build-arg VITE_API_CONFIG_URL="$VITE_API_CONFIG_URL" \
+              --build-arg VITE_API_PDF_EXTRACT_URL="$VITE_API_PDF_EXTRACT_URL" \
+              --build-arg VITE_API_FINANCE_GUARD_URL="$VITE_API_FINANCE_GUARD_URL" \
+              --build-arg VITE_API_TASKS_URL="$VITE_API_TASKS_URL" \
+              --build-arg VITE_API_NOTIFICATION_URL="$VITE_API_NOTIFICATION_URL" \
+              --build-arg VITE_ENV="$VITE_ENV" \
+              --build-arg VITE_API_CSRD_URL="$VITE_API_CSRD_URL" \
+              --build-arg VITE_API_POLICY_URL="$VITE_API_POLICY_URL" \
+                 .
+
+            - docker tag $IMAGE_NAME $ACR_USERNAME.azurecr.io/portal-ui:staging
+            - docker login $ACR_USERNAME.azurecr.io --username "$ACR_USERNAME" -p "$ACR_PASSWORD"
+            - docker push $ACR_USERNAME.azurecr.io/portal-ui:staging
             - echo "$GCP_KEY_B64" | base64 -d > key.json
             - gcloud auth activate-service-account --key-file=key.json
             - gcloud config set project mythic-origin-469721-d7
             - gcloud auth configure-docker europe-west2-docker.pkg.dev --quiet
-            - docker tag $IMAGE_NAME europe-west2-docker.pkg.dev/mythic-origin-469721-d7/sustaingrcregistry/$IMAGE_NAME:staging
-            - docker push europe-west2-docker.pkg.dev/mythic-origin-469721-d7/sustaingrcregistry/$IMAGE_NAME:staging
+            - docker tag $IMAGE_NAME europe-west2-docker.pkg.dev/mythic-origin-469721-d7/sustaingrcregistry/portal-ui:staging
+            - docker push europe-west2-docker.pkg.dev/mythic-origin-469721-d7/sustaingrcregistry/portal-ui:staging
       - step:
           name: Restart Azure Web App
-          image: mcr.microsoft.com/azure-cli
           script:
             - echo "Logging into Azure..."
             - az login --service-principal -u $AZURE_CLIENT_ID -p $AZURE_CLIENT_SECRET --tenant $AZURE_TENANT
             - echo "Restarting Azure Web App..."
-            - az webapp restart --name $IMAGE_NAME --resource-group rg-$IMAGE_NAME --slot staging
-      - step:
-          name: SonarQube analysis
-          image: maven:3.3.9
-          script:
-            - pipe: sonarsource/sonarqube-scan:2.0.1
-              variables:
-                SONAR_HOST_URL: ${SONAR_HOST_URL}
-                SONAR_TOKEN: ${SONAR_TOKEN}
+            - az webapp restart --name new-portal --resource-group new-portal_group --slot staging
+
+     # - step:
+      #    name: SonarQube analysis
+       #   image: maven:3.3.9
+        #  script:
+         #   - pipe: sonarsource/sonarqube-scan:2.0.1
+          #    variables:
+           #     SONAR_HOST_URL: ${SONAR_HOST_URL}
+            #    SONAR_TOKEN: ${SONAR_TOKEN}
  
-    Deployed:
+   Deployed:
       - step:
-          name: Build and Push Docker Image of $IMAGE_NAME
-          deployment: production
+          name: 'Build and Push Docker Image'
+          size: 2x # Increase memory
+          deployment: Production
           services:
             - docker
           script:
-            - echo "Logging into Azure Container Registry..."
-            - docker login levelupportal.azurecr.io -u "$ACR_USERNAME" -p "$ACR_PASSWORD"
             - docker system prune -a -f
-            - echo "Building Docker image..."
+            - export IMAGE_NAME=portal-ui
             - |
-              docker build  \
-               --build-arg PORT="$PORT" \
-               --build-arg DATABASE_URL="$DATABASE_URL" \
-               --build-arg JWT_SECRET="$JWT_SECRET" \
-               --build-arg JWT_EXPIRES_IN="$JWT_EXPIRES_IN" \
-               --build-arg REFRESH_TOKEN_EXPIRES_IN="$REFRESH_TOKEN_EXPIRES_IN" \
-               --build-arg SMTP_HOST="$SMTP_HOST" \
-               --build-arg SMTP_PORT="$SMTP_PORT" \
-               --build-arg SMTP_USERNAME="$SMTP_USERNAME" \
-               --build-arg SMTP_PASSWORD="$SMTP_PASSWORD" \
-               --build-arg FROM_EMAIL="$FROM_EMAIL" \
-               --build-arg PRIVATE_KEY_B64="$PRIVATE_KEY_B64" \
-               --build-arg PUBLIC_KEY_B64="$PUBLIC_KEY_B64" \
-               --build-arg AZURE_STORAGE_CONNECTION_STRING="$AZURE_STORAGE_CONNECTION_STRING" \
-               -t $IMAGE_NAME .
-            - echo "Tagging Docker image..."
-            - docker tag $IMAGE_NAME levelupportal.azurecr.io/$IMAGE_NAME:production
-            - echo "Pushing Docker image to Azure Container Registry..."
-            - docker push levelupportal.azurecr.io/$IMAGE_NAME:production
+              docker build -t $IMAGE_NAME \
+              --build-arg VITE_API_GENERAL_DATA_QUALITY="$VITE_API_GENERAL_DATA_QUALITY" \
+              --build-arg VITE_API_AUTH_URL="$VITE_API_AUTH_URL" \
+              --build-arg VITE_API_AI_URL="$VITE_API_AI_URL" \
+              --build-arg VITE_API_GREEN_HUB_URL="$VITE_API_GREEN_HUB_URL" \
+              --build-arg VITE_API_CUSTOM_FACTOR_URL="$VITE_API_CUSTOM_FACTOR_URL" \
+              --build-arg VITE_API_DECISION_SIGHT_URL="$VITE_API_DECISION_SIGHT_URL" \
+              --build-arg VITE_API_PUBLIC_SUPPLY_CHAIN_URL="$VITE_API_PUBLIC_SUPPLY_CHAIN_URL" \
+              --build-arg VITE_API_S1_URL="$VITE_API_S1_URL" \
+              --build-arg VITE_API_PCAF_URL="$VITE_API_PCAF_URL" \
+              --build-arg VITE_API_S2_URL="$VITE_API_S2_URL" \
+              --build-arg VITE_API_S3_URL="$VITE_API_S3_URL" \
+              --build-arg VITE_API_SCRAPPING_URL="$VITE_API_SCRAPPING_URL" \
+              --build-arg VITE_API_SUSTAIN_360_URL="$VITE_API_SUSTAIN_360_URL" \
+              --build-arg VITE_API_ISSB_URL="$VITE_API_ISSB_URL" \
+              --build-arg VITE_API_CONNECTOR_URL="$VITE_API_CONNECTOR_URL" \
+              --build-arg VITE_API_DOCVAULT_URL="$VITE_API_DOCVAULT_URL" \
+              --build-arg VITE_API_CONFIG_URL="$VITE_API_CONFIG_URL" \
+              --build-arg VITE_API_PDF_EXTRACT_URL="$VITE_API_PDF_EXTRACT_URL" \
+              --build-arg VITE_API_FINANCE_GUARD_URL="$VITE_API_FINANCE_GUARD_URL" \
+              --build-arg VITE_API_NOTIFICATION_URL="$VITE_API_NOTIFICATION_URL" \
+              --build-arg VITE_API_TASKS_URL="$VITE_API_TASKS_URL" \
+              --build-arg VITE_ENV="$VITE_ENV" \
+              --build-arg VITE_API_CSRD_URL="$VITE_API_CSRD_URL" \
+              --build-arg VITE_API_POLICY_URL="$VITE_API_POLICY_URL" \
+                .
+
+            - docker tag $IMAGE_NAME $ACR_USERNAME.azurecr.io/portal-ui:production
+            - docker login $ACR_USERNAME.azurecr.io --username "$ACR_USERNAME" -p  "$ACR_PASSWORD"
+            - docker push $ACR_USERNAME.azurecr.io/portal-ui:production
+
+
             - echo "$GCP_KEY_B64" | base64 -d > key.json
             - gcloud auth activate-service-account --key-file=key.json
             - gcloud config set project mythic-origin-469721-d7
             - gcloud auth configure-docker europe-west2-docker.pkg.dev --quiet
-            - docker tag $IMAGE_NAME europe-west2-docker.pkg.dev/mythic-origin-469721-d7/sustaingrcregistry/$IMAGE_NAME:production
+            - docker tag $IMAGE_NAME europe-west2-docker.pkg.dev/mythic-origin-469721-d7/sustaingrcregistry/portal-ui:production
             - docker push europe-west2-docker.pkg.dev/mythic-origin-469721-d7/sustaingrcregistry/$IMAGE_NAME:production
       - step:
           name: Restart Azure Web App
