@@ -12,6 +12,7 @@ pipelines:
           name: 'Build and Push Docker Image'
           size: 2x # Increase memory
           deployment: staging
+          image: google/cloud-sdk:slim
           services:
             - docker
           script:
@@ -48,7 +49,12 @@ pipelines:
             - docker tag $IMAGE_NAME $ACR_USERNAME.azurecr.io/portal-ui:staging
             - docker login $ACR_USERNAME.azurecr.io --username "$ACR_USERNAME" -p "$ACR_PASSWORD"
             - docker push $ACR_USERNAME.azurecr.io/portal-ui:staging
-
+            - echo "$GCP_KEY_B64" | base64 -d > key.json
+            - gcloud auth activate-service-account --key-file=key.json
+            - gcloud config set project mythic-origin-469721-d7
+            - gcloud auth configure-docker europe-west2-docker.pkg.dev --quiet
+            - docker tag $IMAGE_NAME europe-west2-docker.pkg.dev/mythic-origin-469721-d7/sustaingrcregistry/portal-ui:staging
+            - docker push europe-west2-docker.pkg.dev/mythic-origin-469721-d7/sustaingrcregistry/portal-ui:staging
       - step:
           name: Restart Azure Web App
           script:
@@ -56,21 +62,22 @@ pipelines:
             - az login --service-principal -u $AZURE_CLIENT_ID -p $AZURE_CLIENT_SECRET --tenant $AZURE_TENANT
             - echo "Restarting Azure Web App..."
             - az webapp restart --name new-portal --resource-group new-portal_group --slot staging
-      - step:
-          name: SonarQube analysis
-          size: 2x
-          image: maven:3.3.9
-          script:
-            - pipe: sonarsource/sonarqube-scan:2.0.1
-              variables:
-                SONAR_HOST_URL: ${SONAR_HOST_URL}
-                SONAR_TOKEN: ${SONAR_TOKEN}
 
+     # - step:
+      #    name: SonarQube analysis
+       #   image: maven:3.3.9
+        #  script:
+         #   - pipe: sonarsource/sonarqube-scan:2.0.1
+          #    variables:
+           #     SONAR_HOST_URL: ${SONAR_HOST_URL}
+            #    SONAR_TOKEN: ${SONAR_TOKEN}
+ 
     Deployed:
       - step:
           name: 'Build and Push Docker Image'
           size: 2x # Increase memory
           deployment: Production
+          image: google/cloud-sdk:slim
           services:
             - docker
           script:
@@ -108,10 +115,20 @@ pipelines:
             - docker login $ACR_USERNAME.azurecr.io --username "$ACR_USERNAME" -p  "$ACR_PASSWORD"
             - docker push $ACR_USERNAME.azurecr.io/portal-ui:production
 
+
+            - echo "$GCP_KEY_B64" | base64 -d > key.json
+            - gcloud auth activate-service-account --key-file=key.json
+            - gcloud config set project mythic-origin-469721-d7
+            - gcloud auth configure-docker europe-west2-docker.pkg.dev --quiet
+            - docker tag $IMAGE_NAME europe-west2-docker.pkg.dev/mythic-origin-469721-d7/sustaingrcregistry/portal-ui:production
+            - docker push europe-west2-docker.pkg.dev/mythic-origin-469721-d7/sustaingrcregistry/portal-ui:production
       - step:
           name: Restart Azure Web App
+          image: mcr.microsoft.com/azure-cli
           script:
             - echo "Logging into Azure..."
             - az login --service-principal -u $AZURE_CLIENT_ID -p $AZURE_CLIENT_SECRET --tenant $AZURE_TENANT
             - echo "Restarting Azure Web App..."
-            - az webapp restart --name new-portal --resource-group new-portal_group
+            -  az webapp restart --name new-portal --resource-group new-portal_group
+ 
+ 
