@@ -119,7 +119,7 @@ pipelines:
             - gcloud config set project mythic-origin-469721-d7
             - gcloud auth configure-docker europe-west2-docker.pkg.dev --quiet
             - docker tag $IMAGE_NAME europe-west2-docker.pkg.dev/mythic-origin-469721-d7/sustaingrcregistry/portal-ui:production
-            - docker push europe-west2-docker.pkg.dev/mythic-origin-469721-d7/sustaingrcregistry/$IMAGE_NAME:production
+            - docker push europe-west2-docker.pkg.dev/mythic-origin-469721-d7/sustaingrcregistry/portal-ui:production
       - step:
           name: Restart Azure Web App
           image: mcr.microsoft.com/azure-cli
@@ -127,6 +127,6 @@ pipelines:
             - echo "Logging into Azure..."
             - az login --service-principal -u $AZURE_CLIENT_ID -p $AZURE_CLIENT_SECRET --tenant $AZURE_TENANT
             - echo "Restarting Azure Web App..."
-            - az webapp restart --name $IMAGE_NAME --resource-group rg-$IMAGE_NAME
+            -  az webapp restart --name new-portal --resource-group new-portal_group
  
  
