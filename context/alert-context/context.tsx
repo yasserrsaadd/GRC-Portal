@@ -133,7 +133,7 @@ export const AlertProvider: React.FC<AlertProviderProps> = ({
 
             return id;
         },
-        [state.defaultDuration]
+        [state.defaultDuration, scheduleAutoDismiss]
     );
 
     const removeAlert = useCallback((id: string) => {

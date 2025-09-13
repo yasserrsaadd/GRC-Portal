@@ -84,14 +84,13 @@
   --error-800: #55131b;
   --error-900: #300a10;
 
-
-
   /* Semantics — Surfaces */
   --bg-page: var(--gray-0);
   --bg-section: var(--gray-50);
   --bg-inset: var(--gray-100);
   --bg-elevated: var(--gray-0);
   --bg-overlay: color-mix(in srgb, black 60%, transparent);
+  --bg-tooltip:   color-mix(in srgb, var(--gray-900) 92%, transparent); /* dark bubble */
 
   /* Semantics — Text */
   --text-primary: var(--gray-900);
@@ -99,17 +98,24 @@
   --text-muted: var(--gray-600);
   --text-on-accent: #ffffff;
   --text-link: var(--brand-700);
+  --text-tooltip: #fff;                                                /* high contrast */
 
   /* Semantics — Borders */
   --border-subtle: var(--gray-200);
   --border-default: var(--gray-300);
   --border-strong: var(--gray-400);
   --border-focus: var(--brand-600);
+  --border-tooltip: color-mix(in srgb, #ffffff 12%, transparent);      /* subtle outline */
 
   /* Semantics — Accent (derived from brand) */
   --accent: var(--brand-600);
   --accent-hover: var(--brand-700);
   --accent-active: var(--brand-800);
+
+  /* Destructive (semantic) */
+  --destructive:        var(--error-600);     /* core hue for destructive actions */
+  --text-destructive:   var(--error-700);     /* readable on light bg for inline text */
+  --bg-destructive-soft: color-mix(in srgb, var(--destructive) 12%, transparent); /* focus/hover bg */
 }
 
 :root[data-theme="dark"] {
@@ -118,21 +124,29 @@
   --bg-inset: var(--gray-800);
   --bg-elevated: var(--gray-900);
   --bg-overlay: color-mix(in srgb, black 70%, transparent);
+  --bg-tooltip:   color-mix(in srgb, #fff 92%, transparent);
 
   --text-primary: var(--gray-50);
   --text-secondery: var(--gray-300);
   --text-muted: var(--gray-400);
   --text-on-accent: #ffffff;
   --text-link: var(--brand-400);
+  --text-tooltip: var(--gray-900);
 
   --border-subtle: var(--gray-800);
   --border-default: var(--gray-700);
   --border-strong: var(--gray-600);
   --border-focus: var(--brand-400);
+  --border-tooltip: color-mix(in srgb, #fff 24%, transparent); /* soft halo/edge */
 
   --accent: var(--brand-600);
   --accent-hover: var(--brand-700);
   --accent-active: var(--brand-800);
+
+  /* Keep hue consistent, adjust legibility */
+  --destructive:        var(--error-600);
+  --text-destructive:   var(--error-400);     /* lighter for dark backgrounds */
+  --bg-destructive-soft: color-mix(in srgb, var(--destructive) 20%, transparent); /* a bit stronger in dark */
 }
 
 @theme {
@@ -145,30 +159,39 @@
   --font-en-heading: 'Playfair Display', serif;
   --font-en-body: 'Roboto', sans-serif;
 
-  /* Map semantics to your @utility naming (text-*, bg-*, border-*) */
-  --text-color-primary: var(--text-primary);
-  --text-color-secondery: var(--text-secondery);
-  --text-color-muted: var(--text-muted);
-  --text-color-on-accent: var(--text-on-accent);
-  --text-color-link: var(--text-link);
 
-  --bg-color-page: var(--bg-page);
-  --bg-color-section: var(--bg-section);
-  --bg-color-inset: var(--bg-inset);
-  --bg-color-elevated: var(--bg-elevated);
-  --bg-color-overlay: var(--bg-overlay);
-  --bg-color-accent: var(--accent);
-  --bg-color-accent-hover: var(--accent-hover);
-  --bg-color-accent-active: var(--accent-active);
+  /****** Text (use these, avoid raw palette in components) ******/
+  --text-color-primary:   var(--text-primary);   /* Default body/content text. Long-form copy, table cells, labels. */
+  --text-color-secondery: var(--text-secondery); /* Secondary info. Subheads, metadata, helper text, quiet buttons. */
+  --text-color-muted:     var(--text-muted);     /* De-emphasized notes. Captions, placeholders, disabled states. */
+  --text-color-on-accent: var(--text-on-accent); /* Text/icons on accent backgrounds (primary buttons, badges). */
+  --text-color-link:      var(--text-link);      /* Inline links and interactive text. Hover/active via opacity/underline. */
+  --text-color-tooltip:   var(--text-tooltip);
+  --text-color-destructive:        var(--text-destructive);
+  --text-color-muted:   var(--text-muted-foreground); /* used by your svg selector */
 
-  --border-color-subtle: var(--border-subtle);
-  --border-color-default: var(--border-default);
-  --border-color-strong: var(--border-strong);
-  --border-color-focus: var(--border-focus);
+  /****** Backgrounds (layering: page → section → inset → elevated) ******/
+  --bg-color-page:        var(--bg-page);        /* App/page background (html/body, full-viewport sheets). */
+  --bg-color-section:     var(--bg-section);     /* Primary containers: cards, panels, sidebars, page sections. */
+  --bg-color-inset:       var(--bg-inset);       /* Sunken areas inside containers: inputs, toolbars, code blocks, thead. */
+  --bg-color-elevated:    var(--bg-elevated);    /* Floating layers: modals, dropdowns, popovers, toasts, sticky bars. */
+  --bg-color-overlay:     var(--bg-overlay);     /* Scrim/backdrop behind dialogs/drawers. Full-viewport overlay only. */
+  --bg-color-accent:      var(--accent);         /* Primary actions/brand chips/selected backgrounds. */
+  --bg-color-accent-hover:  var(--accent-hover); /* Hover state for primary actions/brand surfaces. */
+  --bg-color-accent-active: var(--accent-active);/* Pressed/active state for primary actions. */
+  --bg-color-tooltip:     var(--bg-tooltip);
+  --bg-color-destructive-soft:     var(--bg-destructive-soft);
 
-  /****** Essentials ******/
-  --color-white: #ffffff;
-  --color-black: #000000;
-  --color-transparent: transparent;
-  --color-current: currentColor;
+  /****** Borders (pick subtle → default → strong based on needed contrast) ******/
+  --border-color-default: var(--border-default); /* Standard container/input borders. Cards, panels, fields at rest. */
+  --border-color-strong:  var(--border-strong);  /* High-emphasis outlines. Key separators, dense tables, emphasis wells. */
+  --border-color-subtle:  var(--border-subtle);  /* Low-contrast dividers. Card separators, list/timeline rules. */
+  --border-color-focus:   var(--border-focus);   /* Focus ring/border for accessibility. Inputs, buttons, interactive UI. */
+  --border-color-tooltip: var(--border-tooltip);
+
+  /****** Essentials (prefer semantics above; use directly only when necessary) ******/
+  --color-white: #ffffff;     /* Rare direct use. Useful for on-accent icons/gradients. */
+  --color-black: #000000;     /* Rare direct use. Shadows/masks. Prefer semantic text/bg. */
+  --color-transparent: transparent; /* Transparent backgrounds, overlay composition. */
+  --color-current: currentColor;    /* SVG strokes/fills inherit from text color. */
 }

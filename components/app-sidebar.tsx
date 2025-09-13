@@ -86,7 +86,6 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                       className="px-2.5 md:px-2 justify-center [&>svg]:!size-7"
                     >
                       <item.systemIcon className="" color="" />
-                      {/* <span>{item.menuTitle}</span> */}
                     </SidebarMenuButton>
                   </SidebarMenuItem>
                 ))}
@@ -113,12 +112,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
               {activeItem?.menuTitle}
             </div>
             <SidebarTrigger className="-ml-1" />
-            {/* <Label className="flex items-center gap-2 text-sm">
-              <span>Unreads</span>
-              <Switch className="shadow-none" />
-            </Label> */}
           </div>
-          {/* <SidebarInput placeholder="Type to search..." /> */}
         </SidebarHeader>
         <SidebarContent>
           <SidebarGroup className="px-0">
@@ -129,7 +123,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                 <Link
                   href={item.url}
                   key={item.title}
-                  className="hover:bg-sidebar-accent hover:text-sidebar-accent-foreground flex p-2 text-sm whitespace-nowrap w-full"
+                  className="hover:bg-accent hover:text-on-accent flex p-2 text-sm whitespace-nowrap w-full"
                 >
                   <div className="flex w-full">
                     <span className="text-[0.85em] text-nowrap">{item.title}</span>
