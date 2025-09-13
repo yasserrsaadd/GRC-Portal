@@ -32,7 +32,7 @@ export default function layout({ children }: Props) {
       <body
         data-new-gr-c-s-check-loaded="8.931.0"
         data-gr-ext-installed=""
-        className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen bg-background font-sans`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen bg-page font-sans`}
       >
 
         <AlertProvider position="bottom-right" /* defaultDuration left undefined => persist by default */>
