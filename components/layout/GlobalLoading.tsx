@@ -39,7 +39,7 @@ export function GlobalLoading({ children }: GlobalLoadingProps) {
                   animate={{ rotate: 360 }}
                   transition={{ duration: 1, repeat: Infinity, ease: 'linear' }}
                 >
-                  <Loader2 className="h-8 w-8 text-blue-600" />
+                  <Loader2 className="h-8 w-8 text-blue-600 dark:text-black" />
                 </motion.div>
               </div>
 
@@ -48,7 +48,7 @@ export function GlobalLoading({ children }: GlobalLoadingProps) {
                 initial={{ y: 10, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
                 transition={{ delay: 0.1 }}
-                className="text-lg font-semibold text-gray-900 mb-2"
+                className="text-lg font-semibold text-gray-900 mb-2 dark:text-black"
               >
                 Please wait...
               </motion.h3>
@@ -58,7 +58,7 @@ export function GlobalLoading({ children }: GlobalLoadingProps) {
                   initial={{ y: 10, opacity: 0 }}
                   animate={{ y: 0, opacity: 1 }}
                   transition={{ delay: 0.2 }}
-                  className="text-sm text-gray-600"
+                  className="text-sm text-gray-600 dark:text-black"
                   key={loadingMessage} // Re-animate when message changes
                 >
                   {loadingMessage}
