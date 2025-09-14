@@ -6,7 +6,7 @@ import { cva, VariantProps } from 'class-variance-authority';
 import { PanelLeftIcon } from 'lucide-react';
 
 import { cn } from '@/lib/utils';
-import { Button } from '@/components/core/button/button';
+import { Button } from '@/components/common';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/core/tooltip/tooltip';
 
 const SIDEBAR_COOKIE_NAME = 'sidebar_state';

@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { Alert } from '@/lib/types/alert';
+import { Alert } from '@/lib/types/alert.types';
 import { useAlert } from '@/context/alert-context';
 
 // Simple icon placeholders (swap with your DS)

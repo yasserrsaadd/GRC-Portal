@@ -1,13 +1,17 @@
-@layer utilities {}
-
+/* Text color with optional /opacity */
 @utility color-* {
-  color: --value(--text-color-*);
+  --ui-text-alpha: 1;
+  color: color-mix(in oklch, --value(--text-color-*) calc(var(--ui-text-alpha) * 100%), transparent);
 }
 
+/* Background color with optional /opacity */
 @utility bg-* {
-  background-color: --value(--bg-color-*);
+  --ui-bg-alpha: 1;
+  background-color: color-mix(in oklch, --value(--bg-color-*) calc(var(--ui-bg-alpha) * 100%), transparent);
 }
 
+/* Border color with optional /opacity */
 @utility border-* {
-  border-color: --value(--border-color-*);
+  --ui-border-alpha: 1;
+  border-color: color-mix(in oklch, --value(--border-color-*) calc(var(--ui-border-alpha) * 100%), transparent);
 }

@@ -168,7 +168,7 @@
   --text-color-link:      var(--text-link);      /* Inline links and interactive text. Hover/active via opacity/underline. */
   --text-color-tooltip:   var(--text-tooltip);
   --text-color-destructive:        var(--text-destructive);
-  --text-color-muted:   var(--text-muted-foreground); /* used by your svg selector */
+  --text-color-accent:      var(--accent); 
 
   /****** Backgrounds (layering: page → section → inset → elevated) ******/
   --bg-color-page:        var(--bg-page);        /* App/page background (html/body, full-viewport sheets). */
@@ -188,6 +188,7 @@
   --border-color-subtle:  var(--border-subtle);  /* Low-contrast dividers. Card separators, list/timeline rules. */
   --border-color-focus:   var(--border-focus);   /* Focus ring/border for accessibility. Inputs, buttons, interactive UI. */
   --border-color-tooltip: var(--border-tooltip);
+  --border-color-accent:      var(--accent); 
 
   /****** Essentials (prefer semantics above; use directly only when necessary) ******/
   --color-white: #ffffff;     /* Rare direct use. Useful for on-accent icons/gradients. */

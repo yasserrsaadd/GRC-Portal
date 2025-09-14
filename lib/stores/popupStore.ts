@@ -5,7 +5,7 @@ import { create } from 'zustand';
 import { subscribeWithSelector } from 'zustand/middleware';
 import { nanoid } from 'nanoid';
 import { ReactNode } from 'react';
-import { PopupOptions, PopupConfig, PopupItem } from '@/lib/types/popup';
+import { PopupOptions, PopupConfig, PopupItem } from '@/lib/types/popup.types';
 
 interface PopupStoreState {
   popups: PopupItem[];
