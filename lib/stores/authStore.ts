@@ -4,16 +4,17 @@
 import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
 import { Auth } from '@/lib/api'; // your API singleton with login(), setTokens(), clearTokens()
-
-type User = { id: string; email: string; name?: string } | null;
+import { CurrentUser } from '@/lib/types/user';
+import { getCurrentUser } from '@/services/currentUserService';
 
 interface AuthState {
-    user: User;
+    user: CurrentUser | null;
     accessToken: string | null;
     isAuthenticated: boolean;
     isLoading: boolean;
     error: string | null;
     login: (email: string, password: string, rememberMe?: boolean) => Promise<void>;
+    fetchCurrentUser: () => Promise<void>;
     logout: () => void;
     clearError: () => void;
 }
@@ -57,7 +58,7 @@ export const useAuthStore = create<AuthState>()(
                         localStorage.setItem('auth:remember', rememberMe ? '1' : '0');
                     }
 
-                    // Call your backend
+                    // Call your backend for login
                     const res = await Auth.login({ email, password });
                     console.log(res);
                     if (!res.success || !res.data?.access_token) {
@@ -70,12 +71,13 @@ export const useAuthStore = create<AuthState>()(
                         rememberMe
                     );
 
-                    // Optionally fetch user profile here if needed
-                    // const me = await getApi().get('/me');
+                    // Store access token temporarily in state
+                    set({ accessToken: res.data.access_token });
 
+                    // Fetch current user data from the API
+                    await useAuthStore.getState().fetchCurrentUser();
+                    
                     set({
-                        accessToken: res.data.accessToken,
-                        user: { id: 'me', email }, // Replace with real user from /me if available
                         isAuthenticated: true,
                         isLoading: false,
                         error: null,
@@ -85,6 +87,26 @@ export const useAuthStore = create<AuthState>()(
                     set({
                         isLoading: false,
                         error: e?.message || 'Login failed. Please try again.',
+                    });
+                }
+            },
+
+            fetchCurrentUser: async () => {
+                try {
+                    const accessToken = useAuthStore.getState().accessToken;
+                    if (!accessToken) {
+                        throw new Error('No access token available');
+                    }
+
+                    const userData = await getCurrentUser(accessToken);
+                    
+                    set({
+                        user: userData.user,
+                    });
+                } catch (e: any) {
+                    console.error('Failed to fetch current user:', e);
+                    set({
+                        error: e?.message || 'Failed to fetch user data',
                     });
                 }
             },
