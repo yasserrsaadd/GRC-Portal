@@ -35,10 +35,12 @@ export enum InputType {
   Textarea = "textarea",
 }
 
-type Variantish<T> = T | Lowercase<keyof T> | Uppercase<keyof T>;
+type Variantish<T extends Record<string, string>> =
+  | T[keyof T]                                // enum values (e.g., "outlined")
+  | Lowercase<Extract<keyof T, string>>       // lower-cased enum keys (e.g., "outlined")
+  | Uppercase<Extract<keyof T, string>>;      // upper-cased enum keys (e.g., "OUTLINED")
 
-// Common props shared by input and textarea
-interface CommonInputProps {
+  interface CommonInputProps {
   variant?: Variantish<typeof InputVariant>;
   tone?: Variantish<typeof InputTone>;
   size?: Variantish<typeof InputSize>;
@@ -54,18 +56,16 @@ interface CommonInputProps {
   leftSlot?: React.ReactNode;
   rightSlot?: React.ReactNode;
 
-  className?: string;     // wrapper
+  className?: string;
   inputClassName?: string;
   labelClassName?: string;
 }
 
-// Input element props (default)
 export type TextInputProps = CommonInputProps &
   Omit<React.InputHTMLAttributes<HTMLInputElement>, "size" | "type"> & {
     type?: Exclude<InputType, InputType.Textarea> | React.HTMLInputTypeAttribute;
   };
 
-// Textarea variant (discriminated by type === "textarea")
 export type TextareaProps = CommonInputProps &
   Omit<React.TextareaHTMLAttributes<HTMLTextAreaElement>, "size" | "type"> & {
     type: InputType.Textarea;

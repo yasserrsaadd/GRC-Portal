@@ -8,6 +8,8 @@ import { PanelLeftIcon } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/common';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/core/tooltip/tooltip';
+import { ButtonProps } from '@/lib/types';
+
 
 const SIDEBAR_COOKIE_NAME = 'sidebar_state';
 const SIDEBAR_COOKIE_MAX_AGE = 60 * 60 * 24 * 7;
@@ -199,7 +201,7 @@ function Sidebar({
   );
 }
 
-function SidebarTrigger({ className, onClick, ...props }: React.ComponentProps<typeof Button>) {
+function SidebarTrigger() {
   const { toggleSidebar } = useSidebar();
 
   return (
@@ -208,12 +210,10 @@ function SidebarTrigger({ className, onClick, ...props }: React.ComponentProps<t
       data-slot="sidebar-trigger"
       variant="ghost"
       size="icon"
-      className={cn('size-7', className)}
-      onClick={(event) => {
-        onClick?.(event);
+      className={'size-7'}
+      onClick={() => {
         toggleSidebar();
       }}
-      {...props}
     >
       <PanelLeftIcon />
       <span className="sr-only">Toggle Sidebar</span>
