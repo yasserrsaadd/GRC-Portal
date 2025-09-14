@@ -46,7 +46,7 @@ export default function layout({ children }: Props) {
             <ProtectedRoute>
               <ThemeProvider>
                 <main className="w-full">
-                  <div className="flex flex-1 flex-col gap-4 p-4 w-full">{children}</div>
+                  <div className="flex flex-1 flex-col gap-4 w-full">{children}</div>
                   <PopupProvider />
                 </main>
               </ThemeProvider>
