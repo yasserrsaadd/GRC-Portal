@@ -50,6 +50,33 @@ export interface CurrentUserResponse {
   user: CurrentUser;
 }
 
+// Types for users list API
+export interface CompanyUser {
+  id: number;
+  name: string;
+  position: string | null;
+  about: string | null;
+  email: string;
+  phone: string | null;
+  country: string | null;
+  profile_image: string | null;
+  settings: UserSettings;
+  status: 'active' | 'inactive';
+  created_at: string;
+  updated_at: string;
+  organization_id: number;
+}
+
+export interface Pagination {
+  page: number;
+  total_pages: number;
+}
+
+export interface UsersListResponse {
+  users: CompanyUser[];
+  pagination: Pagination;
+}
+
 export interface OrganizationUser {
   id: number;
   name: string;
