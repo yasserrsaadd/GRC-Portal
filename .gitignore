@@ -51,3 +51,4 @@ package-lock.json
 dist-sitemap/
 public/sitemap*.xml
 public/robots.txt
+copilot-instructions.md
