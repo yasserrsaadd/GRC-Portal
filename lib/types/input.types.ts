@@ -35,21 +35,13 @@ export enum InputType {
   Textarea = "textarea",
 }
 
-export interface InputProps
-  extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "size" | "type"> {
-  variant?:
-    | InputVariant
-    | Lowercase<keyof typeof InputVariant>
-    | Uppercase<keyof typeof InputVariant>;
-  tone?:
-    | InputTone
-    | Lowercase<keyof typeof InputTone>
-    | Uppercase<keyof typeof InputTone>;
-  size?:
-    | InputSize
-    | Lowercase<keyof typeof InputSize>
-    | Uppercase<keyof typeof InputSize>;
-  type?: InputType | keyof typeof InputType;
+type Variantish<T> = T | Lowercase<keyof T> | Uppercase<keyof T>;
+
+// Common props shared by input and textarea
+interface CommonInputProps {
+  variant?: Variantish<typeof InputVariant>;
+  tone?: Variantish<typeof InputTone>;
+  size?: Variantish<typeof InputSize>;
 
   id?: string;
   name?: string;
@@ -65,7 +57,20 @@ export interface InputProps
   className?: string;     // wrapper
   inputClassName?: string;
   labelClassName?: string;
-
-  rows?: number;
-  cols?: number;
 }
+
+// Input element props (default)
+export type TextInputProps = CommonInputProps &
+  Omit<React.InputHTMLAttributes<HTMLInputElement>, "size" | "type"> & {
+    type?: Exclude<InputType, InputType.Textarea> | React.HTMLInputTypeAttribute;
+  };
+
+// Textarea variant (discriminated by type === "textarea")
+export type TextareaProps = CommonInputProps &
+  Omit<React.TextareaHTMLAttributes<HTMLTextAreaElement>, "size" | "type"> & {
+    type: InputType.Textarea;
+    rows?: number;
+    cols?: number;
+  };
+
+export type InputProps = TextInputProps | TextareaProps;

@@ -3,6 +3,8 @@ import React, { forwardRef, useId } from "react";
 import { cn, normalizeVariant } from "@/lib/utils";
 import {
   InputProps,
+  TextInputProps,
+  TextareaProps,
   InputVariant,
   InputSize,
   InputType,
@@ -21,7 +23,7 @@ const labelSizes: Record<InputSize, string> = {
   [InputSize.Large]: "text-lg",
 };
 
-/* Map tone -> semantic border/text/ring utilities */
+/* Map tone -> semantic border/text/ring utilities (uses your @theme) */
 const toneToBorder = (tone: InputTone) => {
   switch (tone) {
     case InputTone.Accent:
@@ -41,7 +43,7 @@ const toneToBorder = (tone: InputTone) => {
 };
 
 const toneToRing = (tone: InputTone) => {
-  // Requires optional @utility ring-* (see snippet). If you don't add it, remove ring-* classes below.
+  // If you didn't add the ring-* @utility, remove ring-* classes from returns
   switch (tone) {
     case InputTone.Accent:
       return "focus-visible:ring-focus";
@@ -82,155 +84,188 @@ const baseField =
   "focus:outline-none focus-visible:ring-2 disabled:cursor-not-allowed " +
   "disabled:opacity-60 read-only:cursor-default";
 
-const Input = forwardRef<HTMLInputElement | HTMLTextAreaElement, InputProps>(
-  (
-    {
-      variant = InputVariant.Outlined,
-      tone = InputTone.Neutral,
-      size = InputSize.Medium,
-      type = InputType.Text,
+// Overload signatures for better ref typing
+function InnerInput(
+  props: TextInputProps,
+  ref: React.ForwardedRef<HTMLInputElement>
+): JSX.Element;
+function InnerInput(
+  props: TextareaProps,
+  ref: React.ForwardedRef<HTMLTextAreaElement>
+): JSX.Element;
 
-      id,
-      name,
-      label,
-      helperText,
-      error,
+// Implementation (uses union internally)
+function InnerInput(
+  {
+    variant = InputVariant.Outlined,
+    tone = InputTone.Neutral,
+    size = InputSize.Medium,
+    type = InputType.Text,
 
-      leftIcon,
-      rightIcon,
-      leftSlot,
-      rightSlot,
+    id,
+    name,
+    label,
+    helperText,
+    error,
 
-      className,
-      inputClassName,
-      labelClassName,
+    leftIcon,
+    rightIcon,
+    leftSlot,
+    rightSlot,
 
-      rows = 4,
-      cols,
+    className,
+    inputClassName,
+    labelClassName,
 
-      ...props
-    },
-    ref
-  ) => {
-    const autoId = useId();
-    const inputId = id || autoId;
-    const errorId = `${inputId}-error`;
-    const helperId = `${inputId}-helper`;
-    const hasError = Boolean(error);
+    // textarea-only sensible defaults
+    rows = 4,
+    cols,
 
-    // Allow string/enum for variant + tone
-    const v = normalizeVariant(InputVariant, variant);
-    const tBase = normalizeVariant(InputTone, tone);
-    const t = hasError ? InputTone.Error : tBase;
+    ...props
+  }: InputProps,
+  ref: React.ForwardedRef<HTMLInputElement | HTMLTextAreaElement>
+) {
+  const autoId = useId();
+  const inputId = id || autoId;
+  const errorId = `${inputId}-error`;
+  const helperId = `${inputId}-helper`;
+  const hasError = Boolean(error);
 
-    const paddingLeft = leftIcon || leftSlot ? "pl-10" : "";
-    const paddingRight = rightIcon || rightSlot ? "pr-10" : "";
+  // Normalize visual enums/tokens
+  const v = normalizeVariant(InputVariant, variant);
+  const tBase = normalizeVariant(InputTone, tone);
+  const t = hasError ? InputTone.Error : tBase;
+  const normalizedSize = normalizeVariant(InputSize, size); // FIX: makes Record keys safe [[13]] [[14]]
 
-    const outlined = cn(
-      baseField,
-      "bg-inset",
-      toneToBorder(t),
-      toneToRing(t),
-      sizeStyles[size],
-      paddingLeft,
-      paddingRight
-    );
+  const paddingLeft = leftIcon || leftSlot ? "pl-10" : "";
+  const paddingRight = rightIcon || rightSlot ? "pr-10" : "";
 
-    const filled = cn(
-      baseField,
-      "bg-inset border-subtle",
-      toneToBorder(t),
-      toneToRing(t),
-      sizeStyles[size],
-      paddingLeft,
-      paddingRight
-    );
+  const outlined = cn(
+    baseField,
+    "bg-inset",
+    toneToBorder(t),
+    toneToRing(t),
+    sizeStyles[normalizedSize], // FIX
+    paddingLeft,
+    paddingRight
+  );
 
-    const soft = cn(
-      baseField,
-      softBgByTone(t),
-      "border-subtle",
-      toneToBorder(t),
-      toneToRing(t),
-      sizeStyles[size],
-      paddingLeft,
-      paddingRight
-    );
+  const filled = cn(
+    baseField,
+    "bg-inset border-subtle",
+    toneToBorder(t),
+    toneToRing(t),
+    sizeStyles[normalizedSize], // FIX
+    paddingLeft,
+    paddingRight
+  );
 
-    const fieldClass =
-      v === InputVariant.Filled ? filled : v === InputVariant.Soft ? soft : outlined;
+  const soft = cn(
+    baseField,
+    softBgByTone(t),
+    "border-subtle",
+    toneToBorder(t),
+    toneToRing(t),
+    sizeStyles[normalizedSize], // FIX
+    paddingLeft,
+    paddingRight
+  );
 
-    const describedBy = [
-      hasError ? errorId : null,
-      helperText ? helperId : null,
-      props["aria-describedby"],
-    ]
-      .filter(Boolean)
-      .join(" ");
+  const fieldClass =
+    v === InputVariant.Filled ? filled : v === InputVariant.Soft ? soft : outlined;
 
-    const controlProps = {
-      id: inputId,
-      name,
-      "aria-invalid": hasError || props["aria-invalid"],
-      "aria-describedby": describedBy || undefined,
-      ref,
-      ...props,
-      className: cn(fieldClass, inputClassName),
-    };
+  const describedBy = [
+    hasError ? errorId : null,
+    helperText ? helperId : null,
+    (props as any)["aria-describedby"],
+  ]
+    .filter(Boolean)
+    .join(" ");
 
-    const renderControl = () =>
-      type === InputType.Textarea ? (
-        <textarea {...controlProps} rows={rows} cols={cols} />
-      ) : (
-        <input {...controlProps} type={type} />
-      );
+  // Build common props without ref; we’ll attach the correctly typed ref per branch
+  const commonControlProps = {
+    id: inputId,
+    name,
+    "aria-invalid": hasError || (props as any)["aria-invalid"],
+    "aria-describedby": describedBy || undefined,
+    className: cn(fieldClass, inputClassName),
+    ...props,
+  };
 
-    return (
-      <div className={cn("w-full", className)}>
-        {label && (
-          <label
-            htmlFor={inputId}
-            className={cn(
-              "block mb-2 color-primary",
-              labelSizes[size],
-              hasError ? "color-destructive" : ""
-            )}
-          >
-            {label}
-          </label>
+  const isTextarea = type === InputType.Textarea || type === "textarea";
+
+  return (
+    <div className={cn("w-full", className)}>
+      {label && (
+        <label
+          htmlFor={inputId}
+          className={cn(
+            "block mb-2 color-primary",
+            labelSizes[normalizedSize],
+            hasError ? "color-destructive" : "",
+            labelClassName
+          )}
+        >
+          {label}
+        </label>
+      )}
+
+      <div className="relative">
+        {(leftIcon || leftSlot) && (
+          <div className="absolute left-3 top-1/2 -translate-y-1/2 color-muted">
+            {leftIcon || leftSlot}
+          </div>
         )}
 
-        <div className="relative">
-          {(leftIcon || leftSlot) && (
-            <div className="absolute left-3 top-1/2 -translate-y-1/2 color-muted">
-              {leftIcon || leftSlot}
-            </div>
-          )}
-
-          {renderControl()}
-
-          {(rightIcon || rightSlot) && (
-            <div className="absolute right-3 top-1/2 -translate-y-1/2 color-muted">
-              {rightIcon || rightSlot}
-            </div>
-          )}
-        </div>
-
-        {helperText && !hasError && (
-          <p id={helperId} className="mt-1 text-sm color-secondery">
-            {helperText}
-          </p>
+        {isTextarea ? (
+          // FIX: cast ref to the correct element type for this branch [[24]] [[26]]
+          <textarea
+            {...(commonControlProps as Omit<
+              React.TextareaHTMLAttributes<HTMLTextAreaElement>,
+              "ref"
+            >)}
+            rows={rows}
+            cols={cols}
+            ref={ref as React.ForwardedRef<HTMLTextAreaElement>}
+          />
+        ) : (
+          <input
+            {...(commonControlProps as Omit<
+              React.InputHTMLAttributes<HTMLInputElement>,
+              "ref"
+            >)}
+            type={type as React.HTMLInputTypeAttribute}
+            ref={ref as React.ForwardedRef<HTMLInputElement>}
+          />
         )}
 
-        {hasError && typeof error === "string" && (
-          <p id={errorId} className="mt-1 text-sm color-destructive" role="alert">
-            {error}
-          </p>
+        {(rightIcon || rightSlot) && (
+          <div className="absolute right-3 top-1/2 -translate-y-1/2 color-muted">
+            {rightIcon || rightSlot}
+          </div>
         )}
       </div>
-    );
-  }
-);
+
+      {helperText && !hasError && (
+        <p id={helperId} className="mt-1 text-sm color-secondery">
+          {helperText}
+        </p>
+      )}
+
+      {hasError && typeof error === "string" && (
+        <p id={errorId} className="mt-1 text-sm color-destructive" role="alert">
+          {error}
+        </p>
+      )}
+    </div>
+  );
+}
+
+// Wrap with forwardRef and preserve overloads
+const Input = forwardRef(InnerInput) as {
+  (props: TextInputProps & { ref?: React.Ref<HTMLInputElement> }): JSX.Element;
+  (props: TextareaProps & { ref?: React.Ref<HTMLTextAreaElement> }): JSX.Element;
+};
 
 Input.displayName = "Input";
 export default Input;
