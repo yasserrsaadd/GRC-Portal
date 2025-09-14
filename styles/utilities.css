@@ -15,3 +15,9 @@
   --ui-border-alpha: 1;
   border-color: color-mix(in oklch, --value(--border-color-*) calc(var(--ui-border-alpha) * 100%), transparent);
 }
+
+@utility ring-* {
+  --ui-ring-alpha: 0.5;
+  box-shadow:
+    0 0 0 2px color-mix(in oklch, --value(--border-color-*) calc(var(--ui-ring-alpha) * 100%), transparent);
+}

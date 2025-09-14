@@ -1,4 +1,4 @@
-import { Button } from '@/components/common';
+import { Input } from '@/components/common';
 
 export default function page() {
   return (
