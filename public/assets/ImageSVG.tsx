@@ -2091,7 +2091,7 @@ export const ArrowCircleIcon = ({ className= '', color =  '', size = '1em'}: { c
       fill="none"
       viewBox="0 0 24 24"
       strokeWidth={1.5} 
-      stroke={color || '#8F8F8F'}
+      stroke={color || "currentColor"}
       width={size}
       height={size}
       className={className} 
