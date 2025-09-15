@@ -194,4 +194,10 @@
   --color-black: #000000;     /* Rare direct use. Shadows/masks. Prefer semantic text/bg. */
   --color-transparent: transparent; /* Transparent backgrounds, overlay composition. */
   --color-current: currentColor;    /* SVG strokes/fills inherit from text color. */
+  --color-gray-100: var(--gray-100);
+  --color-gray-200: var(--gray-200);
+  --color-brand-50: var(--brand-50);
+  --color-brand-600: var(--brand-600);
+  --color-brand-700: var(--brand-700);
+  --color-brand-800: var(--brand-800);
 }
