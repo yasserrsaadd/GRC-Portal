@@ -29,7 +29,7 @@ function StepContent({ stepIndex }: { stepIndex: number }) {
 export default function AuditSystemSteps() {
   const [activeStep, setActiveStep] = useState(0);
 
-  const [progress, setProgress] = useState([10, 10, 10, 10]);
+  const [progress] = useState([10, 10, 10, 10]);
 
   return (
     <div className="w-full flex flex-col items-center bg-white p-6">
@@ -43,19 +43,19 @@ export default function AuditSystemSteps() {
             <button
               type="button"
               onClick={() => setActiveStep(index)}
-              className={`relative cursor-pointer flex items-center gap-3 rounded-xl px-5 py-3 shadow-sm border w-full text-left
+              className={`relative border-brand-600 cursor-pointer flex items-center gap-3 rounded-xl px-5 py-3 shadow-sm border w-full text-left
                 ${
                   activeStep === index
                     ? "bg-brand-50"
                     : "border border-gray-200 bg-transparent"
                 }
-                focus:outline-none`}
+                focus:outline-brand-600`}
             >
               {/* Left Border Highlight */}
               {activeStep === index && (
                 <motion.div
                   layoutId="active-border"
-                  className="absolute inset-0 border-l-4 border-brand-600 rounded-l-xl"
+                  className="absolute inset-0 border-l-6 border-brand-600 rounded-l-xl"
                   transition={{ type: "spring", stiffness: 300, damping: 30 }}
                 />
               )}
