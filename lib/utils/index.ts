@@ -1,3 +1,3 @@
-export * from './normalize-path';
-export * from './cn';
-export * from './variant-normalizer';
+export { normalizePath } from './normalize-path';
+export { cn } from './cn';
+export { normalizeVariant } from './variant-normalizer';
