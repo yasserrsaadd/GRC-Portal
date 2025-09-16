@@ -86,6 +86,7 @@
     "@types/react": "^19.x.x",
     "@types/react-dom": "^19.x.x",
     "autoprefixer": "^10.4.21",
+    "cypress": "^15.2.0",
     "eslint": "^9.x.x",
     "eslint-config-next": "^15.x.x",
     "eslint-config-prettier": "^10.1.8",
