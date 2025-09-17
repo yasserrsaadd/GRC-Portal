@@ -124,6 +124,11 @@ export const GetStart: MenuSection[] = [
         title: 'Anti-greenwashing Rule',
         url: '/Grc/anti-green-washing',
       },
+      {
+        Icon: AnalyticsReporting,
+        title: 'Sustainable Supply Chain',
+        url: '/Grc/sustainableSupplyChain',
+      },
     ],
   },
 
