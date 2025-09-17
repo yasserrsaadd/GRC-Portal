@@ -111,7 +111,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
             <div className="text-foreground text-base font-bold text-nowrap">
               {activeItem?.menuTitle}
             </div>
-            <SidebarTrigger className="-ml-1" />
+            <SidebarTrigger />
           </div>
         </SidebarHeader>
         <SidebarContent>
