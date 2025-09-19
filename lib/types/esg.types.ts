@@ -13,3 +13,7 @@ export interface ProgressBarProps {
   completed: number;
   total: number;
 }
+
+export interface FrameworkProps {
+  framework_requirements: ReactNode;
+}
