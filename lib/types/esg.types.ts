@@ -8,3 +8,8 @@ export interface ISSBCardProps {
   btnString: string;
   icon: ReactNode;
 }
+
+export interface ProgressBarProps {
+  completed: number;
+  total: number;
+}
