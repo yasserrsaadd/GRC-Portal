@@ -1,6 +1,7 @@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import Dashboard from "./_components/Dashboard/Dashboard"
 
+
 const Page = () => {
   return (
     <div className="flex flex-col gap-5 px-2 py-6 w-full">
@@ -15,22 +16,22 @@ const Page = () => {
             <TabsTrigger value="questionnaire" className="text-[15px] p-3">Questionnaire</TabsTrigger>
             <TabsTrigger value="analytics" className="text-[15px] p-3">Ineractions Analytics</TabsTrigger>
           </TabsList>
-          <TabsContent value="dashboard">
+          <TabsContent value="dashboard" className="mt-5">
             <Dashboard />
           </TabsContent>
-          <TabsContent value="interactions">
+          <TabsContent value="interactions" className="mt-5">
             Interactions
           </TabsContent>
-          <TabsContent value="incidents">
+          <TabsContent value="incidents" className="mt-5">
             Incidents
           </TabsContent>
-          <TabsContent value="feedback">
+          <TabsContent value="feedback" className="mt-5">
             feedback
           </TabsContent>
-          <TabsContent value="questionnaire">
+          <TabsContent value="questionnaire" className="mt-5">
             question
           </TabsContent>
-          <TabsContent value="analytics">
+          <TabsContent value="analytics" className="mt-5">
             analysis
           </TabsContent>
         </Tabs>
