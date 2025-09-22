@@ -156,7 +156,7 @@ export const GetStart: MenuSection[] = [
       {
         Icon: NewIssbReportingSuiteIcon,
         title: 'ESG Reporting Suite',
-        url: '/Insights-reporing/issb-reporting-suite',
+        url: '/Insights-reporing/esg-reporting-suite',
       },
       {
         Icon: CSRDReadinessIcon,
