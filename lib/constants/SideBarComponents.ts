@@ -100,7 +100,7 @@ export const GetStart: MenuSection[] = [
       {
         Icon: IoIosWarning,
         title: 'Integrated Risk & Audit',
-        url: '/green-shield/financial/ESG-risk-management/main',
+        url: '/grc/integrated-risk',
       },
 
       {
