@@ -100,7 +100,7 @@ export const GetStart: MenuSection[] = [
       {
         Icon: IoIosWarning,
         title: 'Integrated Risk & Audit',
-        url: '/grc',
+        url: '/grc/integrated-risk',
       },
 
       {

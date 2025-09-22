@@ -3,6 +3,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { FiCheckCircle, FiClipboard, FiSearch, FiRefreshCcw } from "react-icons/fi";
 import AuditPlanningPage from "./planing";
+import ControlsEvaluationForm from "./evaluation/ControlsEvaluationForm";
 
 const steps = [
   { title: "Audit Planning", icon: <FiCheckCircle className="h-6 w-6" /> },
@@ -16,7 +17,7 @@ function StepContent({ stepIndex }: { stepIndex: number }) {
     case 0:
       return <AuditPlanningPage />;
     case 1:
-      return <div className="p-6">📋 Content of Controls Evaluation</div>;
+      return <ControlsEvaluationForm />;
     case 2:
       return <div className="p-6">✅ Content of Findings</div>;
     case 3:
