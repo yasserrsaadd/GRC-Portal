@@ -1,7 +1,5 @@
 "use client"
 
-import IssbCard from "./_components/ISSBCard";
-import { FaClipboardList } from "react-icons/fa6";
 import ReportCard from "./_components/Issb/ReportCard";
 import { Input } from "@/components/ui/input"
 import { useEffect, useState } from "react";
