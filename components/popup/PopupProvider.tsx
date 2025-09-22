@@ -4,7 +4,7 @@
 import { AnimatePresence } from 'framer-motion';
 import { usePopupStore } from '@/lib/stores/popupStore';
 import Popup from './Popup';
-import { PopupItem } from '@/lib/types/popup';
+import { PopupItem } from '@/lib/types/popup.types';
 
 export function PopupProvider() {
   const { popups } = usePopupStore();

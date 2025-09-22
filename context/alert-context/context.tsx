@@ -9,7 +9,7 @@ import {
     AlertProviderProps,
     AlertType,
     AlertPosition,
-} from '@/lib/types/alert';
+} from '@/lib/types/alert.types';
 
 const generateId = (): string =>
     Math.random().toString(36).slice(2) + '-' + Date.now().toString(36);

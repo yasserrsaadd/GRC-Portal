@@ -14,7 +14,7 @@ import {
   PopupFooterProps,
   PopupButtonProps,
   PopupOptions,
-} from '@/lib/types/popup';
+} from '@/lib/types/popup.types';
 
 const PopupContext = createContext<PopupContextValue | null>(null);
 const usePopupContext = () => {

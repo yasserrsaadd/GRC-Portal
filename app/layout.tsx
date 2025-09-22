@@ -9,6 +9,7 @@ import { PopupProvider } from '@/components/popup/PopupProvider';
 import { ThemeProvider } from '@/components/theme-provider';
 import { AlertProvider } from '@/context/alert-context';
 import { AlertContainer } from '@/components/layout/alerts';
+import { GlobalLoading } from '@/components/layout/GlobalLoading';
 
 setupCustomLogger();
 
@@ -32,7 +33,7 @@ export default function layout({ children }: Props) {
       <body
         data-new-gr-c-s-check-loaded="8.931.0"
         data-gr-ext-installed=""
-        className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen bg-background font-sans`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen bg-page font-sans`}
       >
 
         <AlertProvider position="bottom-right" /* defaultDuration left undefined => persist by default */>
@@ -45,10 +46,12 @@ export default function layout({ children }: Props) {
           >
             <ProtectedRoute>
               <ThemeProvider>
-                <main className="w-full">
-                  <div className="flex flex-1 flex-col gap-4 p-4 w-full">{children}</div>
-                  <PopupProvider />
-                </main>
+                <GlobalLoading>
+                  <main className="w-full">
+                    <div className="flex flex-1 flex-col gap-4 w-full">{children}</div>
+                    <PopupProvider />
+                  </main>
+                </GlobalLoading>
               </ThemeProvider>
             </ProtectedRoute>
           </AuthProvider>

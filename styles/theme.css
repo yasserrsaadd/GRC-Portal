@@ -31,6 +31,7 @@
   /* Neutral (grayscale) — adjust to your taste */
   --gray-0: #f8f9fa;
   --gray-100: #e9ecef;
+  --gray-150: #e3e7ea;
   --gray-200: #dee2e6;
   --gray-300: #ced4da;
   --gray-400: #adb5bd;
@@ -39,6 +40,7 @@
   --gray-700: #343a40;
   --gray-800: #212529;
   --gray-900: #14171a;
+  --gray-950: #0a0b0d;  /* darker than 900 */
 
   /* Brand (minimal ramp; add more stops later) */
   --brand-50: #eaf7f9;
@@ -91,6 +93,10 @@
   --bg-elevated: var(--gray-0);
   --bg-overlay: color-mix(in srgb, black 60%, transparent);
   --bg-tooltip:   color-mix(in srgb, var(--gray-900) 92%, transparent); /* dark bubble */
+  --bg-success-soft: color-mix(in srgb, var(--success-600) 8%, transparent);
+  --bg-warning-soft: color-mix(in srgb, var(--warning-600) 8%, transparent);
+  --bg-disabled: color-mix(in srgb, var(--gray-100) 70%, var(--gray-200));
+  --bg-readonly: color-mix(in srgb, var(--gray-50) 50%, var(--gray-100));
 
   /* Semantics — Text */
   --text-primary: var(--gray-900);
@@ -99,6 +105,8 @@
   --text-on-accent: #ffffff;
   --text-link: var(--brand-700);
   --text-tooltip: #fff;                                                /* high contrast */
+  --text-success: var(--success-700);
+  --text-warning: var(--warning-700);
 
   /* Semantics — Borders */
   --border-subtle: var(--gray-200);
@@ -106,6 +114,8 @@
   --border-strong: var(--gray-400);
   --border-focus: var(--brand-600);
   --border-tooltip: color-mix(in srgb, #ffffff 12%, transparent);      /* subtle outline */
+  --border-success: var(--success-600);
+  --border-warning: var(--warning-600);
 
   /* Semantics — Accent (derived from brand) */
   --accent: var(--brand-600);
@@ -125,14 +135,21 @@
   --bg-elevated: var(--gray-900);
   --bg-overlay: color-mix(in srgb, black 70%, transparent);
   --bg-tooltip:   color-mix(in srgb, #fff 92%, transparent);
-
+  --bg-success-soft: color-mix(in srgb, var(--success-600) 15%, transparent);
+  --bg-warning-soft: color-mix(in srgb, var(--warning-600) 15%, transparent);
+  --bg-disabled: color-mix(in srgb, var(--gray-800) 70%, var(--gray-700));
+  --bg-readonly: color-mix(in srgb, var(--gray-900) 50%, var(--gray-800));
+  
+  
   --text-primary: var(--gray-50);
   --text-secondery: var(--gray-300);
   --text-muted: var(--gray-400);
   --text-on-accent: #ffffff;
   --text-link: var(--brand-400);
   --text-tooltip: var(--gray-900);
-
+  --text-success: var(--success-400);
+  --text-warning: var(--warning-400);
+  
   --border-subtle: var(--gray-800);
   --border-default: var(--gray-700);
   --border-strong: var(--gray-600);
@@ -168,7 +185,9 @@
   --text-color-link:      var(--text-link);      /* Inline links and interactive text. Hover/active via opacity/underline. */
   --text-color-tooltip:   var(--text-tooltip);
   --text-color-destructive:        var(--text-destructive);
-  --text-color-muted:   var(--text-muted-foreground); /* used by your svg selector */
+  --text-color-accent:      var(--accent); 
+  --text-color-success: var(--text-success);
+  --text-color-warning: var(--text-warning);
 
   /****** Backgrounds (layering: page → section → inset → elevated) ******/
   --bg-color-page:        var(--bg-page);        /* App/page background (html/body, full-viewport sheets). */
@@ -181,6 +200,10 @@
   --bg-color-accent-active: var(--accent-active);/* Pressed/active state for primary actions. */
   --bg-color-tooltip:     var(--bg-tooltip);
   --bg-color-destructive-soft:     var(--bg-destructive-soft);
+  --bg-color-disabled: var(--bg-disabled);
+  --bg-color-readonly: var(--bg-readonly);
+  --bg-color-success-soft: var(--bg-success-soft);
+  --bg-color-warning-soft: var(--bg-warning-soft);
 
   /****** Borders (pick subtle → default → strong based on needed contrast) ******/
   --border-color-default: var(--border-default); /* Standard container/input borders. Cards, panels, fields at rest. */
@@ -188,6 +211,10 @@
   --border-color-subtle:  var(--border-subtle);  /* Low-contrast dividers. Card separators, list/timeline rules. */
   --border-color-focus:   var(--border-focus);   /* Focus ring/border for accessibility. Inputs, buttons, interactive UI. */
   --border-color-tooltip: var(--border-tooltip);
+  --border-color-accent:      var(--accent); 
+  --border-color-success: var(--border-success);
+  --border-color-warning: var(--border-warning);
+  --border-color-destructive: var(--destructive);
 
   /****** Essentials (prefer semantics above; use directly only when necessary) ******/
   --color-white: #ffffff;     /* Rare direct use. Useful for on-accent icons/gradients. */

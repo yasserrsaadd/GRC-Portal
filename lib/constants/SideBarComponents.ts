@@ -124,6 +124,11 @@ export const GetStart: MenuSection[] = [
         title: 'Anti-greenwashing Rule',
         url: '/Grc/anti-green-washing',
       },
+      {
+        Icon: AnalyticsReporting,
+        title: 'Sustainable Supply Chain',
+        url: '/Grc/sustainableSupplyChain',
+      },
     ],
   },
 
@@ -151,7 +156,7 @@ export const GetStart: MenuSection[] = [
       {
         Icon: NewIssbReportingSuiteIcon,
         title: 'ESG Reporting Suite',
-        url: '/Insights-reporing/issb-reporting-suite',
+        url: '/Insights-reporing/esg-reporting-suite',
       },
       {
         Icon: CSRDReadinessIcon,
