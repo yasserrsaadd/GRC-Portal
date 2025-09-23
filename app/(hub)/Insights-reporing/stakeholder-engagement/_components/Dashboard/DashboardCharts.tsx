@@ -38,7 +38,7 @@ const chartConfig = {
 
 function DashboardCharts() {
   return (
-    <div className='mt-5 bg-white dark:bg-[#161616] rounded-md shadow-md'>
+    <div className='mt-8 bg-white dark:bg-[#161616] rounded-md shadow-md'>
       <Card className="border-0 shadow-none h-[300px]">
         <CardHeader>
           <CardTitle>Total Interactions</CardTitle>

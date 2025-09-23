@@ -1,4 +1,5 @@
 import DashboardCharts from "./DashboardCharts"
+import IncidentStatics from "./IncidentStatics"
 import Statics from "./Statics"
 
 function Dashboard() {
@@ -6,6 +7,7 @@ function Dashboard() {
     <>
       <Statics />
       <DashboardCharts />
+      <IncidentStatics />
     </>
   )
 }
