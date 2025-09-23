@@ -1,6 +1,12 @@
+import DashboardCharts from "./DashboardCharts"
+import Statics from "./Statics"
+
 function Dashboard() {
   return (
-    <div>Dashboard</div>
+    <>
+      <Statics />
+      <DashboardCharts />
+    </>
   )
 }
 
