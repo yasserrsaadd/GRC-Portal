@@ -1,5 +1,4 @@
 'use client';
-import { Progress } from '@/components/ui/progress';
 import axios from 'axios';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
@@ -211,13 +210,25 @@ const Assessment = () => {
       <div>
         <h1>Assessment Questions</h1>
 
-        { loading && <PiSpinner className='animate-spin' />}
+        { loading && 
+        <PiSpinner className='animate-spin' />}
   
         <div className="border-2 rounded-xl p-3">
           <div className="flex items-center w-full gap-2">
-            <Progress
-              value={((currentPage + 1) / totalQuestions) * 100}
-            />
+            <div className="flex items-center gap-2 w-full">
+              <div className="w-40 h-4 bg-green-200 rounded-full overflow-hidden">
+                <div
+                  className="h-full transition-all duration-300"
+                  style={{
+                    background: 'green',
+                    width: `${Math.round(((currentPage + 1) / totalQuestions) * 100)}%`
+                  }}
+                ></div>
+              </div>
+              <span className="ml-2 font-semibold text-green-700">
+                {Math.round(((currentPage + 1) / totalQuestions) * 100)}%
+              </span>
+            </div>
             <p>
               {currentPage + 1} / {totalQuestions} Steps
             </p>
@@ -415,7 +426,7 @@ const Assessment = () => {
                     </button>
                 }
   
-                <Link href={`/Grc/sustainable-supply-chain/assessment-result/${assessmentId}?assessmentType=${assessmentData.type}`} className="flex border-2 rounded-lg py-2 px-2 items-center">
+                <Link href={`/grc/sustainable-supply-chain/assessment-result/${assessmentId}?assessmentType=${assessmentData.type}`} className="flex border-2 rounded-lg py-2 px-2 items-center">
                   <IoEyeOutline />
                   View Result
                 </Link>

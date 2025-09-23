@@ -127,7 +127,7 @@ export const GetStart: MenuSection[] = [
       {
         Icon: AnalyticsReporting,
         title: 'Sustainable Supply Chain',
-        url: '/Grc/sustainableSupplyChain',
+        url: '/grc/sustainable-supply-chain',
       },
     ],
   },

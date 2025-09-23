@@ -13,6 +13,7 @@ import axios from 'axios';
 
 interface InternalFormProps {
   framework: string;
+  refetchFn: () => void;
 }
 
 interface FormState {
@@ -28,7 +29,7 @@ export const NEXT_PUBLIC_API_KEY = process.env.NEXT_PUBLIC_API_KEY;
 export const NEXT_PUBLIC_API_TOKEN = process.env.NEXT_PUBLIC_API_TOKEN;
 
 
-const InternalForm: React.FC<InternalFormProps> = ({ framework }) => {
+const InternalForm: React.FC<InternalFormProps> = ({ framework ,refetchFn}) => {
 
   const navigate = (url: string) => {
     window.location.href = url;
@@ -82,6 +83,7 @@ const InternalForm: React.FC<InternalFormProps> = ({ framework }) => {
       );
 
       setSubmitLoading(true);
+      refetchFn();
 
       navigate(`/grc/sustainable-supply-chain/assessment/${response.data.assessment.id}`);
     } catch (error) {
@@ -92,7 +94,7 @@ const InternalForm: React.FC<InternalFormProps> = ({ framework }) => {
   };
 
   return (
-    <div>
+    <div className=''>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 py-4">
         <Input
           label="Name"
