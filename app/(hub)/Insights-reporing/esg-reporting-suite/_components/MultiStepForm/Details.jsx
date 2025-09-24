@@ -1,26 +1,33 @@
 import { useState, useMemo, useEffect } from "react";
-import {
-  Popover,
-  Group,
-  Text,
-  Select,
-  MultiSelect,
-} from "@mantine/core";
 import { format, parseISO } from "date-fns";
-import { toast } from "react-toastify";
-import Cookies from "js-cookie";
-import { DatePicker } from "@mantine/dates";
-import { IoCalendar } from "react-icons/io5";
-import { useDisclosure } from "@mantine/hooks";
-import requests from "@/Api/requests";
+import { CalendarIcon } from "lucide-react";
 import {
   Table,
   TableBody,
   TableCell,
-  TableHead,
-  TableHeader,
   TableRow,
-} from "@/components/ui/table"
+} from "@/components/ui/table";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
+import { Button } from "@/components/ui/button";
+import { Calendar } from "@/components/ui/calendar";
+import { MultiSelect } from "@/components/Multiselect";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select"
+import axios from "axios";
+
+const ISSB_API_URL = process.env.NEXT_PUBLIC_ISSB_URL;
+const S1_API_URL = process.env.NEXT_PUBLIC_S1_URL;
+const AUTH_API = process.env.NEXT_PUBLIC_AUTH_URL;
+const AUTH_TOKEN = process.env.NEXT_PUBLIC_TOKEN;
 
 const Details = ({
   topicId,
@@ -30,7 +37,7 @@ const Details = ({
   topicDueDate,
   xbrl_tags,
 }) => {
-  const [opened, { open, close }] = useDisclosure(false);
+  const [opened, setOpened] = useState(false);
   const [companyUsers, setCompanyUsers] = useState([]);
   const [date, setDate] = useState(
     topicDueDate ? parseISO(topicDueDate) : null
@@ -71,27 +78,35 @@ const Details = ({
 
   // Fetch company users
   const fetchCompanyUsers = async () => {
-    const token = Cookies.get("level_user_token");
-    if (!token) {
-      toast.error("Authorization token is missing");
+    if (!AUTH_TOKEN) {
+      alert("Authorization token is missing");
       return;
     }
 
     try {
-      const response = await requests.auth.get("/organizations/current/users?limit=1000");
+      const response = await axios.get(`${AUTH_API}/organizations/current/users?limit=1000`, {
+        headers: {
+          'Authorization': `Bearer ${AUTH_TOKEN}`
+        }
+      });
       setCompanyUsers(response.data.users);
     } catch (error) {
       console.error("Error fetching company users:", error);
-      toast.error("Failed to fetch company users");
+      alert("Failed to fetch company users");
     }
   };
 
   // Add reviewer to topic
   const addReviewer = async (userId, userName) => {
     try {
-      const response = await requests.issb.post(
-        `/api/v1/topics/${topicId}/reviewers`,
-        { user_id: parseInt(userId) }
+      const response = await axios.post(
+        `${ISSB_API_URL}/api/v1/topics/${topicId}/reviewers`,
+        { user_id: parseInt(userId) },
+        {
+          headers: {
+            'Authorization': `Bearer ${AUTH_TOKEN}`
+          }
+        }
       );
 
       if (response.status !== 200) {
@@ -105,16 +120,21 @@ const Details = ({
       return true;
     } catch (error) {
       console.error("Error adding reviewer:", error);
-      toast.error(`Failed to add reviewer: ${error.message}`);
+      alert(`Failed to add reviewer: ${error.message}`);
       return false;
     }
   };
 
   // Remove reviewer from topic
-  const removeReviewer = async (userId, userName) => {
+  const removeReviewer = async (userId) => {
     try {
-      const response = await requests.issb.delete(
-        `/api/v1/topics/${topicId}/reviewers/${userId}`,
+      const response = await axios.delete(
+        `${ISSB_API_URL}/api/v1/topics/${topicId}/reviewers/${userId}`,
+        {
+          headers: {
+            'Authorization': `Bearer ${AUTH_TOKEN}`
+          }
+        }
       );
 
       if (response.status !== 204) {
@@ -127,7 +147,7 @@ const Details = ({
       return true;
     } catch (error) {
       console.error("Error removing reviewer:", error);
-      toast.error(`Failed to remove reviewer: ${error.message}`);
+      alert(`Failed to remove reviewer: ${error.message}`);
       return false;
     }
   };
@@ -136,7 +156,11 @@ const Details = ({
   const updateDueDate = async (newDate) => {
     try {
       const formattedDate = format(newDate, "yyyy-MM-dd");
-      const response = await requests.issb.patch(`/api/v1/topics/${topicId}`, { due_date: formattedDate });
+      const response = await axios.patch(`${ISSB_API_URL}/api/v1/topics/${topicId}`, { due_date: formattedDate }, {
+        headers: {
+          'Authorization': `Bearer ${AUTH_TOKEN}`
+        }
+      });
 
       if (response.status !== 200) {
         throw new Error(`Failed to update due date: ${response.statusText}`);
@@ -145,21 +169,24 @@ const Details = ({
       return true;
     } catch (error) {
       console.error("Error updating due date:", error);
-      toast.error(`Failed to update due date: ${error.message}`);
+      alert(`Failed to update due date: ${error.message}`);
       return false;
     }
   };
 
   // Update double_materiality_uid via API
   const updateDoubleMaterialityUID = async (newUID) => {
-    const token = Cookies.get("level_user_token");
-    if (!token) {
-      toast.error("Authorization token is missing");
+    if (!AUTH_TOKEN) {
+      alert("Authorization token is missing");
       return false;
     }
 
     try {
-      const response = await requests.issb.patch(`/api/v1/topics/${topicId}`, { double_materiality_uid: newUID });
+      const response = await axios.patch(`${ISSB_API_URL}/api/v1/topics/${topicId}`, { double_materiality_uid: newUID }, {
+        headers: {
+          'Authorization': `Bearer ${AUTH_TOKEN}`
+        }
+      });
 
       if (response.status !== 200) {
         throw new Error(`Failed to update UID: ${response.statusText}`);
@@ -168,7 +195,7 @@ const Details = ({
       return true;
     } catch (error) {
       console.error("Error updating UID:", error);
-      toast.error(`Failed to update UID: ${error.message}`);
+      alert(`Failed to update UID: ${error.message}`);
       return false;
     }
   };
@@ -176,12 +203,13 @@ const Details = ({
   // Update owners via API
   const updateOwners = async (updatedTopics) => {
     try {
-      const response = await requests.S1.post(
-        "post_additional_scope",
+      await axios.post(
+        `${S1_API_URL}/post_additional_scope`,
         { topics: updatedTopics },
         {
           headers: {
             "Content-Type": "application/json",
+            'Authorization': `Bearer ${AUTH_TOKEN}`,
             assessmentName: "Double Materiality",
             toolName: "Double Materiality Assessment",
             scopeName: "double",
@@ -192,7 +220,7 @@ const Details = ({
       return true;
     } catch (error) {
       console.error("Error updating owners:", error);
-      toast.error(`Failed to update owners: ${error.message}`);
+      alert(`Failed to update owners: ${error.message}`);
       return false;
     }
   };
@@ -225,7 +253,7 @@ const Details = ({
       });
       setSelectedOwners(newSelectedOwners);
     } else {
-      toast.error("Failed to update owners");
+      alert("Failed to update owners");
     }
   };
 
@@ -238,22 +266,23 @@ const Details = ({
       const success = await updateDoubleMaterialityUID(newUID);
       if (!success) {
         setSelectedUID(previousUID);
-        toast.error("Failed to update UID. Reverted to previous UID.");
+        alert("Failed to update UID. Reverted to previous UID.");
       }
     } catch (error) {
       setSelectedUID(previousUID);
-      toast.error("Error updating UID. Reverted to previous UID.");
+      console.error("Error updating UID:", error);
+      alert("Error updating UID. Reverted to previous UID.");
     }
   };
 
   useEffect(() => {
     if (selectedTopic.owner && selectedTopic.owner.length > 0) {
-      console.log("owner",selectedTopic.owner);
+      console.log("owner", selectedTopic.owner);
       const initialOwners = selectedTopic.owner.filter(owner => owner !== null).map((owner) => {
-          return {
-            value: owner.id.toString(),
-            label: owner.name,
-          }
+        return {
+          value: owner.id.toString(),
+          label: owner.name,
+        }
       });
       setSelectedOwners(initialOwners);
     } else {
@@ -339,13 +368,13 @@ const Details = ({
       const success = await updateDueDate(selectedDate);
       if (!success) {
         setDate(previousDate);
-        toast.error("Failed to update due date. Reverted to previous date.");
+        alert("Failed to update due date. Reverted to previous date.");
       }
-    } catch (error) {
+    } catch {
       setDate(previousDate);
-      toast.error("Error updating due date. Reverted to previous date.");
+      alert("Error updating due date. Reverted to previous date.");
     } finally {
-      close();
+      setOpened(false);
     }
   };
 
@@ -353,38 +382,32 @@ const Details = ({
     <div>
       <h2 className="font-medium mb-2">Details</h2>
       <div className="bg-[#F8F8F8] w-full border rounded p-4 overflow-x-auto">
-        <Table
-          verticalSpacing="sm"
-          horizontalSpacing="md"
-          withTableBorder
-          withColumnBorders
-          className="min-w-[1300px] w-full">
+        <Table className="min-w-[1300px] w-full border border-border">
           <TableBody>
-            <Table.Tr>
-              <Table.Td className="font-semibold text-left">UID</Table.Td>
-              <Table.Td className="text-left">
+            <TableRow className="border-b border-border">
+              <TableCell className="font-semibold text-left border-r border-border p-3">UID</TableCell>
+              <TableCell className="text-left border-r border-border p-3">
                 <Select
-                  placeholder="Choose a UID"
-                  data={uidOptions}
                   value={double_materiality_uid || selectedUID}
-                  onChange={handleUIDChange}
-                  searchable
-                  styles={{
-                    input: {
-                      border: "none",
-                      backgroundColor: "transparent",
-                      padding: "0",
-                    },
-                    dropdown: {
-                      zIndex: 1000,
-                    },
-                  }}
-                />
-              </Table.Td>
-              <Table.Td className="font-semibold text-left">
+                  onValueChange={handleUIDChange}
+                >
+                  <SelectTrigger className="w-full border-none bg-transparent p-0">
+                    <SelectValue placeholder="Choose a UID" />
+                  </SelectTrigger>
+                  <SelectContent className="z-[1000] bg-white">
+                    {uidOptions.map((uid) => (
+                      <SelectItem key={uid.value} value={uid.value}>
+                        {uid.label}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+
+              </TableCell>
+              <TableCell className="font-semibold text-left border-r border-border p-3">
                 XBRL Tagging
-              </Table.Td>
-              <Table.Td style={{ maxWidth: "300px" }}>
+              </TableCell>
+              <TableCell className="p-3" style={{ maxWidth: "300px" }}>
                 <div className="flex flex-wrap gap-2">
                   {xbrl_tags.map((tag) => (
                     <span
@@ -395,98 +418,74 @@ const Details = ({
                     </span>
                   ))}
                 </div>
-              </Table.Td>
-            </Table.Tr>
-            <Table.Tr>
-              <Table.Td className="font-semibold text-left">ESG Topic</Table.Td>
-              <Table.Td className="text-left">
+              </TableCell>
+            </TableRow>
+            <TableRow className="border-b border-border">
+              <TableCell className="font-semibold text-left border-r border-border p-3">ESG Topic</TableCell>
+              <TableCell className="text-left border-r border-border p-3">
                 {selectedTopic.name || "N/A"}
-              </Table.Td>
-              <Table.Td className="font-semibold text-left">Owner</Table.Td>
-              <Table.Td className="text-left">
+              </TableCell>
+              <TableCell className="font-semibold text-left border-r border-border p-3">Owner</TableCell>
+              <TableCell className="text-left p-3">
                 <MultiSelect
                   data={userOptions}
                   value={selectedOwners.map((owner) => owner.value)}
                   onChange={handleOwnerChange}
                   placeholder="Select owners"
-                  searchable
-                  styles={{
-                    input: {
-                      border: "none",
-                      backgroundColor: "transparent",
-                      padding: "0",
-                      display: "flex",
-                      flexWrap: "wrap",
-                    },
-                    dropdown: {
-                      zIndex: 1000,
-                    },
-                  }}
                 />
-              </Table.Td>
-            </Table.Tr>
-            <Table.Tr>
-              <Table.Td className="font-semibold text-left">Category</Table.Td>
-              <Table.Td className="text-left">
+
+              </TableCell>
+            </TableRow>
+            <TableRow className="border-b border-border">
+              <TableCell className="font-semibold text-left border-r border-border p-3">Category</TableCell>
+              <TableCell className="text-left border-r border-border p-3">
                 {selectedTopic.Category || "N/A"}
-              </Table.Td>
-              <Table.Td className="font-semibold text-left">Reviewer</Table.Td>
-              <Table.Td className="text-left">
+              </TableCell>
+              <TableCell className="font-semibold text-left border-r border-border p-3">Reviewer</TableCell>
+              <TableCell className="text-left p-3">
                 <MultiSelect
                   data={userOptions}
                   value={selectedReviewers.map((reviewer) => reviewer.value)}
                   onChange={handleReviewerChange}
                   placeholder="Select reviewers"
-                  searchable
-                  styles={{
-                    input: {
-                      border: "none",
-                      backgroundColor: "transparent",
-                      padding: "0",
-                      display: "flex",
-                      flexWrap: "wrap",
-                    },
-                    dropdown: {
-                      zIndex: 1000,
-                    },
-                  }}
                 />
-              </Table.Td>
-            </Table.Tr>
-            <Table.Tr>
-              <Table.Td className="font-semibold text-left">
+              </TableCell>
+            </TableRow>
+            <TableRow>
+              <TableCell className="font-semibold text-left border-r border-border p-3">
                 Materiality Rating
-              </Table.Td>
-              <Table.Td className="text-left">
+              </TableCell>
+              <TableCell className="text-left border-r border-border p-3">
                 <span className="bg-[#AB020238] text-[#AB0202] px-4 py-1 rounded-full">
                   {materialityRating}
                 </span>
-              </Table.Td>
-              <Table.Td className="font-semibold text-left">Due Date</Table.Td>
-              <Table.Td className="text-left">
-                <Group gap="xs" align="center">
-                  <Popover
-                    opened={opened}
-                    onClose={close}
-                    position="bottom-start"
-                    shadow="md"
-                    withArrow
-                  >
-                    <Popover.Target>
-                      <button onClick={open}>
-                        <IoCalendar className="text-xl cursor-pointer text-[#07838F]" />
-                      </button>
-                    </Popover.Target>
-                    <Popover.Dropdown>
-                      <DatePicker value={date} onChange={handleDateChange} minDate={new Date()} />
-                    </Popover.Dropdown>
+              </TableCell>
+              <TableCell className="font-semibold text-left border-r border-border p-3">Due Date</TableCell>
+              <TableCell className="text-left p-3">
+                <div className="flex gap-2 items-center">
+                  <Popover open={opened} onOpenChange={setOpened}>
+                    <PopoverTrigger asChild>
+                      <Button
+                        variant="outline"
+                        className="w-auto justify-start text-left font-normal"
+                      >
+                        <CalendarIcon className="mr-2 h-4 w-4" />
+                        {date ? format(date, "dd/MM/yyyy") : "Select a date"}
+                      </Button>
+                    </PopoverTrigger>
+                    <PopoverContent className="w-auto p-0 bg-white" align="start">
+                      <Calendar
+                        mode="single"
+                        selected={date}
+                        onSelect={handleDateChange}
+                        disabled={(date) => date < new Date()}
+
+                      />
+                    </PopoverContent>
                   </Popover>
-                  <Text size="sm">
-                    {date ? format(date, "dd/MM/yyyy") : "Select a date"}
-                  </Text>
-                </Group>
-              </Table.Td>
-            </Table.Tr>
+                </div>
+              </TableCell>
+            </TableRow>
           </TableBody>
         </Table>
       </div>

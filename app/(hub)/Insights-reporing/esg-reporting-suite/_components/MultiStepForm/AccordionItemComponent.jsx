@@ -13,7 +13,7 @@ import { TextAreaGroup } from "./TextAreaGroup";
 import Framework from "./Framework";
 import Comments from "./Comments";
 // import Evidence from "./Evidence";
-// import Details from "./Details";
+import Details from "./Details";
 // import QualityAssurance from "./QualityAssurance";
 import Cookies from "js-cookie";
 import io from "socket.io-client";
