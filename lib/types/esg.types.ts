@@ -49,3 +49,7 @@ export interface Section {
   title: string;
   topics: Topic[];
 }
+
+export interface AccordionDemoProps {
+  framework: string;
+}

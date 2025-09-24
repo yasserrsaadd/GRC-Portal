@@ -4,7 +4,7 @@ import AccordionDemo from '../_components/MultiStepForm/Accordion'
 function page() {
   return (
     <div>
-      <AccordionDemo />
+      <AccordionDemo framework="ISSB" />
     </div>
   )
 }

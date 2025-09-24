@@ -17,7 +17,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import axios from "axios";
 import Cookies from "js-cookie";
-import { Question, Topic, Section } from "@/lib/types/index"
+import { Question, Topic, Section, AccordionDemoProps } from "@/lib/types/index"
 
 
 
@@ -25,8 +25,8 @@ const ISSB_API_URL = process.env.NEXT_PUBLIC_ISSB_URL;
 const S1_API_URL = process.env.NEXT_PUBLIC_S1_URL || process.env.NEXT_PUBLIC_API_BASE_URL;
 const AUTH_TOKEN = process.env.NEXT_PUBLIC_TOKEN;
 
-export default function AccordionDemo() {
-  const System = "ISSB";
+export default function AccordionDemo({ framework }: AccordionDemoProps) {
+  const System = framework;
   const [currentSectionIndex, setCurrentSectionIndex] = useState<number>(0);
   const [allMarkedComplete, setAllMarkedComplete] = useState<boolean>(false);
   const [sections, setSections] = useState<Section[]>([]);
@@ -251,7 +251,7 @@ export default function AccordionDemo() {
         <div className="flex max-md:flex-col gap-4 items-center justify-between mb-4">
           <div>
             <div className="flex gap-2 items-center">
-              <h2 className="font-semibold text-[#272727] dark:text-white ">ISSB Report</h2>
+              <h2 className="font-semibold text-[#272727] dark:text-white ">{framework} Report</h2>
               <CiEdit className="text-[#07838F]" />
             </div>
             <div className="text-[#939393] font-semibold dark:text-white ">
