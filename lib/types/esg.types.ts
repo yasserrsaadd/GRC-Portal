@@ -17,3 +17,35 @@ export interface ProgressBarProps {
 export interface FrameworkProps {
   framework_requirements: ReactNode;
 }
+
+export interface Question {
+  id: string;
+  text?: string;
+  disclosure_text?: string;
+  answer?: string;
+  isComplete?: boolean;
+}
+
+export interface Topic {
+  id: string;
+  index: string;
+  title: string;
+  description: string;
+  disclosures: Question[];
+  reviewers?: string[];
+  due_date?: string;
+  double_materiality_uid?: string;
+  comments?: string[];
+  quantitative_metrics?: any[];
+  qualitative_metrics?: any[];
+  quality_assurance?: any;
+  framework_requirements?: any;
+  xbrl_tags?: any[];
+  evidences?: any[];
+}
+
+export interface Section {
+  id: string;
+  title: string;
+  topics: Topic[];
+}

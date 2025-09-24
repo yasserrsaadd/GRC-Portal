@@ -1,22 +1,46 @@
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
-import { toast } from "react-toastify";
 import { FaUser } from "react-icons/fa";
-import requests from "@/Api/requests";
+import axios from "axios";
+import Image from "next/image";
+
+const ISSB_API_URL = process.env.NEXT_PUBLIC_ISSB_URL;
+const API_URL = process.env.NEXT_PUBLIC_AUTH_URL;
+const AUTH_TOKEN = process.env.NEXT_PUBLIC_TOKEN;
+
 
 const createComment = async (topicId, commentText) => {
-  const response = await requests.issb.post(`/api/v1/topics/${topicId}/comments`,{ comment_text: commentText });
+  const response = await axios.post(
+    `${ISSB_API_URL}/api/v1/topics/${topicId}/comments`,
+    {
+      comment_text: commentText
+    },
+    {
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${AUTH_TOKEN}`,
+      },
+    }
+  );
 
-  if (response.status !== 200) {
+  if (response.status !== 200 && response.status !== 201) {
     throw new Error(`Failed to add comment: ${response.statusText}`);
   }
 
-  return await response.data;
+  return response.data;
 };
 
 const getAllCompanyUsers = async () => {
-  const response = await requests.auth.get(`/organizations/current/users?limit=1000`);
-  return await response.data.users;
+  const response = await axios.get(
+    `${API_URL}/organizations/current/users?limit=1000`,
+    {
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${AUTH_TOKEN}`,
+      },
+    }
+  );
+  return response.data.users;
 };
 
 function processHTMLForBackend(html) {
@@ -67,7 +91,7 @@ const Comments = ({ topicId, topicCommentsAttr }) => {
       inputElement.innerHTML = ""; // Clear input
     } catch (error) {
       console.error("Error adding comment:", error);
-      toast.error(`Failed to add comment: ${error.message}`);
+      alert(`Failed to add comment: ${error.message}`);
     }
   };
 
@@ -156,7 +180,7 @@ const Comments = ({ topicId, topicCommentsAttr }) => {
     if (lastAtIndex === -1) return;
 
     const mentionText = `@tag{${user.organization_id}-${user.id}-${user.name}}`;
-    
+
 
     // Use TreeWalker to find the text node containing the "@" symbol
     const walker = document.createTreeWalker(
@@ -310,7 +334,7 @@ const Comments = ({ topicId, topicCommentsAttr }) => {
 
     let match;
     while ((match = mentionRegex.exec(text)) !== null) {
-      const [fullMatch, _tagContent, userName] = match;
+      const [fullMatch, userName] = match;
 
       // Add text before the mention
       if (text.slice(lastIndex, match.index).length > 0) {
@@ -351,12 +375,12 @@ const Comments = ({ topicId, topicCommentsAttr }) => {
     <div className="mt-4">
       <h3 className="font-semibold mb-2">Remarks</h3>
       <label className="font-medium mb-2">Comments</label>
-      <div className="w-full border rounded p-2 bg-[#F8F8F8]">
+      <div className="w-full border border-accent rounded p-2 bg-[#F8F8F8] dark:bg-[#2c2c2c]">
         <div className="flex items-center gap-2">
           <div className="relative w-full">
             <div
               ref={inputRef}
-              className="w-full bg-white rounded px-1 py-2 focus:outline-none border focus:border-slate-400"
+              className="w-full bg-white dark:bg-[#2c2c2c] rounded px-1 py-2 focus:outline-none border border-accent focus:border-slate-400"
               contentEditable
               placeholder="Enter any additional remarks or comments here..."
               onChange={handleCommentInputChange}
@@ -395,8 +419,7 @@ const Comments = ({ topicId, topicCommentsAttr }) => {
             )}
           </div>
           <Button
-            className="w-40"
-            color="#07838F"
+            className="w-40 bg-accent cursor-pointer text-white"
             onClick={handleCommentButtonClick}
           >
             Comment
@@ -407,7 +430,7 @@ const Comments = ({ topicId, topicCommentsAttr }) => {
             <div key={comment.id} className="flex gap-2 p-2 w-full">
               <div className="py-1">
                 {comment.author.image ? (
-                  <img
+                  <Image
                     src={comment.author.image}
                     alt="User Avatar"
                     className="h-8 w-8 rounded-full"
@@ -421,13 +444,13 @@ const Comments = ({ topicId, topicCommentsAttr }) => {
               <div className="flex flex-col w-[90%] gap-2">
                 <div className="flex items-center gap-2">
                   <div className="font-bold text-xl text-[#07838F]">
-                    {comment.author.user_name}
+                    {comment.author.name}
                   </div>
-                  <div className="text-[#272727]">
+                  <div className="text-[#272727]  dark:text-white">
                     {formatDate(comment.created_at)}
                   </div>
                 </div>
-                <div className="text-[#272727]">
+                <div className="text-[#272727] dark:text-white">
                   {formatCommentText(comment.comment_text)}
                 </div>
               </div>

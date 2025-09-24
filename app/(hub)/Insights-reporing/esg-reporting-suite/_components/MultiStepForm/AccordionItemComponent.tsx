@@ -1,20 +1,20 @@
 import { useMemo, useEffect, useRef } from "react";
 import {
+  AccordionContent,
   AccordionItem,
   AccordionTrigger,
-  AccordionContent,
-} from "@/components/ui/accordion";
+} from "@/components/ui/accordion"
 import {
   IoIosCheckmarkCircle,
   IoIosCheckmarkCircleOutline,
 } from "react-icons/io";
 import { TextAreaGroup } from "./TextAreaGroup";
-import Performance from "./Performance";
+// import Performance from "./Performance";
 import Framework from "./Framework";
 import Comments from "./Comments";
-import Evidence from "./Evidence";
-import Details from "./Details";
-import QualityAssurance from "./QualityAssurance";
+// import Evidence from "./Evidence";
+// import Details from "./Details";
+// import QualityAssurance from "./QualityAssurance";
 import Cookies from "js-cookie";
 import io from "socket.io-client";
 
@@ -61,7 +61,6 @@ export function AccordionItemComponent({
 
     const initialize = async () => {
       socketRef.current = io(
-        // "http://localhost:9000/",
         config.ISSB,
         {
           path: "/socket.io/",
@@ -98,17 +97,19 @@ export function AccordionItemComponent({
   }, []);
 
   return (
-    <AccordionItem value={value}>
-      <AccordionTrigger className="font-semibold text-[#272727]">
-        {isComplete ? (
-          <IoIosCheckmarkCircle className="mr-2 inline text-[#07838F]" />
+    <AccordionItem value={value} className="border-0">
+      <AccordionTrigger className="font-semibold text-[#272727] bg-[#E6F2F4] p-2 mb-2 cursor-pointer hover:no-underline">
+        <span className="w-full flex gap-2 items-center">
+          {isComplete ? (
+          <IoIosCheckmarkCircle className="inline text-[#07838F]" />
         ) : (
-          <IoIosCheckmarkCircleOutline className="mr-2 inline text-[#07838FCC]" />
+          <IoIosCheckmarkCircleOutline className="inline text-[#07838FCC]" />
         )}
         {titleID} {title}
+        </span>
       </AccordionTrigger>
       <AccordionContent>
-        {subtitle && <p className="text-[#494949] font-semibold">{subtitle}</p>}
+        {subtitle && <p className="text-[#494949] dark:text-white font-semibold">{subtitle}</p>}
         <div className="gap-4 flex flex-col text-[#272727]">
           {questions.map((question) => (
             <TextAreaGroup
@@ -124,7 +125,7 @@ export function AccordionItemComponent({
           ))}
         </div>
 
-        {visibility.details && (
+        {/* {visibility.details && (
           <Details
             topicId={topicId}
             topicReviewers={topicReviewers}
@@ -133,28 +134,28 @@ export function AccordionItemComponent({
             double_materiality_uid={double_materiality_uid}
             xbrl_tags={xbrl_tags}
           />
-        )}
+        )} */}
 
         {visibility.remarks && (
           <Comments topicId={topicId} topicCommentsAttr={topicComments} />
         )}
 
-        {visibility.evidence && <Evidence topicId={topicId} evidences={evidences} />}
-
+        {/* {visibility.evidence && <Evidence topicId={topicId} evidences={evidences} />} */}
+{/* 
         {visibility.performance && (
           <Performance
             topicId={topicId}
             quantitative_metrics={quantitative_metrics}
             qualitative_metrics={qualitative_metrics}
           />
-        )}
+        )} */}
 
-        {visibility.qualityAssurance && (
+        {/* {visibility.qualityAssurance && (
           <QualityAssurance
             topicId={topicId}
             quality_assurance={quality_assurance}
           />
-        )}
+        )} */}
 
         {visibility.framework && (
           <Framework framework_requirements={framework_requirements} />
