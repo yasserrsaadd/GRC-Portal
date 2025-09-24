@@ -1,7 +1,6 @@
 import { useState, useMemo, useEffect } from "react";
 import {
   Popover,
-  Table,
   Group,
   Text,
   Select,
@@ -14,6 +13,14 @@ import { DatePicker } from "@mantine/dates";
 import { IoCalendar } from "react-icons/io5";
 import { useDisclosure } from "@mantine/hooks";
 import requests from "@/Api/requests";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table"
 
 const Details = ({
   topicId,
@@ -352,7 +359,7 @@ const Details = ({
           withTableBorder
           withColumnBorders
           className="min-w-[1300px] w-full">
-          <Table.Tbody>
+          <TableBody>
             <Table.Tr>
               <Table.Td className="font-semibold text-left">UID</Table.Td>
               <Table.Td className="text-left">
@@ -480,7 +487,7 @@ const Details = ({
                 </Group>
               </Table.Td>
             </Table.Tr>
-          </Table.Tbody>
+          </TableBody>
         </Table>
       </div>
     </div>

@@ -1,10 +1,9 @@
 import { useState, useEffect, useCallback, useRef } from "react";
-import { AIIcon } from "@/public/assets/icons";
-import Cookies from "js-cookie";
+// import { AIIcon } from "@/public/assets/icons";
 // import { CiCircleInfo } from "react-icons/ci";
 // import { HiSparkles } from "react-icons/hi2";
 // import { IoIosArrowRoundForward, IoIosArrowRoundBack } from "react-icons/io";
-import { useUserStore } from "@/Store/useUser";
+// import { useUserStore } from "@/Store/useUser";
 
 let cachedUserId = null;
 

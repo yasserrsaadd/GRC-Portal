@@ -125,7 +125,7 @@ export function AccordionItemComponent({
           ))}
         </div>
 
-        {/* {visibility.details && (
+        {visibility.details && (
           <Details
             topicId={topicId}
             topicReviewers={topicReviewers}
@@ -134,7 +134,7 @@ export function AccordionItemComponent({
             double_materiality_uid={double_materiality_uid}
             xbrl_tags={xbrl_tags}
           />
-        )} */}
+        )}
 
         {visibility.remarks && (
           <Comments topicId={topicId} topicCommentsAttr={topicComments} />

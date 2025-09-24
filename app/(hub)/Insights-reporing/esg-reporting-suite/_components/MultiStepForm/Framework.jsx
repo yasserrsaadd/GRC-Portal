@@ -1,7 +1,7 @@
-import { FrameworkProps } from '@/lib/types';
+// import { FrameworkProps } from '@/lib/types';
 
 
-const Framework = ({ framework_requirements }: FrameworkProps) => {
+const Framework = ({ framework_requirements }) => {
   return (
     <div className="mt-4">
       <h2 className="font-bold mb-2">Framework Requirements</h2>
