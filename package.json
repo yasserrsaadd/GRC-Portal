@@ -25,6 +25,9 @@
     "sitemap:build": "tsc --project tsconfig.sitemap.json",
     "sitemap:generate": "next-sitemap --config dist-sitemap/next-sitemap.config.js",
     "sitemap": "npm run sitemap:clean && npm run sitemap:build && npm run sitemap:generate",
+    "build:ct:css": "tailwindcss -i ./cypress/styles/tailwind.ct.css -o ./public/__ct.css --minify",
+    "component:open": "npm run build:ct:css && cypress open --component",
+    "component:run": "npm run build:ct:css && cypress run --component",
     "// clean/reset": "──────────────────────────────────────────",
     "clean:build": "rimraf .next out dist dist-sitemap coverage .turbo .vercel .cache build",
     "clean:locks": "rimraf package-lock.json yarn.lock pnpm-lock.yaml bun.lockb",
@@ -83,6 +86,7 @@
   "devDependencies": {
     "@eslint/eslintrc": "^3.3.1",
     "@jest/globals": "^30.0.5",
+    "@tailwindcss/cli": "^4.1.13",
     "@testing-library/jest-dom": "^6.x.x",
     "@testing-library/react": "^16.x.x",
     "@types/jest": "^30.0.0",
