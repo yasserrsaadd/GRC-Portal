@@ -1,5 +1,7 @@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import Dashboard from "./_components/Dashboard/Dashboard"
+import Interactions from "./_components/Interactions/Interactions"
+import Incidents from "./_components/Incidents/Incidents"
 
 
 const Page = () => {
@@ -20,10 +22,10 @@ const Page = () => {
             <Dashboard />
           </TabsContent>
           <TabsContent value="interactions" className="mt-5">
-            Interactions
+            <Interactions />
           </TabsContent>
           <TabsContent value="incidents" className="mt-5">
-            Incidents
+            <Incidents />
           </TabsContent>
           <TabsContent value="feedback" className="mt-5">
             feedback
