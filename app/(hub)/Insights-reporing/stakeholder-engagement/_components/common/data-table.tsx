@@ -48,7 +48,7 @@ type FilterConfig = {
 };
 
 interface DataTableProps<TData, TValue> {
-  columns: ColumnDef<TData, TValue>[]
+  columns: ColumnDef<TData, any>[]
   data: TData[]
   filterConfigs?: FilterConfig[];
   onExport?: () => void;

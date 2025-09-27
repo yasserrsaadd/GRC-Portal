@@ -15,15 +15,14 @@ import {
   ChartTooltip,
   ChartTooltipContent,
 } from "@/components/ui/chart"
+import { MonthlyInfo } from "@/lib/types/stakeholder.types"
 
-export const description = "A multiple bar chart"
+// export const description = "A multiple bar chart"
 
-const chartData = [
 
-  { month: "June", total: 214, closed: 140 },
-  { month: "June", total: 214, closed: 140 },
-  { month: "June", total: 214, closed: 140 },
-]
+type DashboardChartsProps = {
+  data: MonthlyInfo[];
+};
 
 const chartConfig = {
   total: {
@@ -36,7 +35,22 @@ const chartConfig = {
   },
 } satisfies ChartConfig
 
-function DashboardCharts() {
+// Helper function to convert month number to short month name
+const getMonthName = (month: number): string => {
+  const monthNames = [
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun",
+    "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"
+  ]
+  return monthNames[month - 1] || "Unknown"
+}
+
+function DashboardCharts({data}:DashboardChartsProps) {
+    const chartData = data.map((item) => ({
+    month: getMonthName(item.month),
+    total: item.total,
+    closed: item.closed,
+  }))
+  
   return (
     <div className='mt-8 bg-white dark:bg-[#161616] rounded-md shadow-md'>
       <Card className="border-0 shadow-none h-[300px]">
