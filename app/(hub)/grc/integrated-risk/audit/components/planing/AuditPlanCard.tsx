@@ -1,6 +1,7 @@
 "use client";
 
-import Button from "@/components/core/button";
+
+import { Button } from "@/components/common";
 import { FiFileText, FiDownload } from "react-icons/fi";
 
 
@@ -63,11 +64,11 @@ export function AuditPlanCard({
       </div>
 
       <div className="flex gap-4 mt-3">
-        <Button variant="link" className="text-color-primary">
+        <Button variant="GHOST" className="text-color-primary">
           <FiFileText className="h-4 w-4 mr-1" />
           View Full Plan
         </Button>
-        <Button variant="link" className="text-color-primary">
+        <Button variant="GHOST" className="text-color-primary">
           <FiDownload className="h-4 w-4 mr-1" />
           Download
         </Button>

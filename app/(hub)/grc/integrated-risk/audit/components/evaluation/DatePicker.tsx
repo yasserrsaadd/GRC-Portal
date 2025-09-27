@@ -6,8 +6,10 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
-import Button from "@/components/core/button";
+
 import { Calendar } from "@/components/ui/calendar";
+import { Button } from "@/components/common";
+
 
 export default function DatePicker({ placeholder }: { placeholder: string }) {
   const [date, setDate] = useState<Date | undefined>(undefined);
@@ -22,7 +24,7 @@ export default function DatePicker({ placeholder }: { placeholder: string }) {
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
         <Button
-          variant="outline"
+          variant="PRIMARY"
           className="justify-start text-left font-normal w-full"
         >
           <FiCalendar className="mr-2 h-4 w-4" />
