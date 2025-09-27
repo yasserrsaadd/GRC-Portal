@@ -21,6 +21,7 @@ import { Question, Topic, Section, AccordionDemoProps } from "@/lib/types/index"
 const ISSB_API_URL = process.env.NEXT_PUBLIC_ISSB_URL;
 const S1_API_URL = process.env.NEXT_PUBLIC_S1_URL || process.env.NEXT_PUBLIC_API_BASE_URL;
 const AUTH_TOKEN = process.env.NEXT_PUBLIC_TOKEN;
+const DOCVAULT_API_URL = process.env.NEXT_PUBLIC_DOCVAULT_URL;
 
 export default function AccordionDemo({ previousReportid, framework }: AccordionDemoProps) {
   const [currentSectionIndex, setCurrentSectionIndex] = useState<number>(0);
@@ -109,11 +110,10 @@ export default function AccordionDemo({ previousReportid, framework }: Accordion
 
     } catch (error) {
       console.error("Error saving assessment:", error);
-      alert(`Failed to save assessment: ${error.message}`);
     }
   };
 
-  const generateAndDownloadFile = async (format) => {
+  const generateAndDownloadFile = async (format: string) => {
     if (!AUTH_TOKEN) {
       alert("Authorization token is missing");
       return;
@@ -147,9 +147,6 @@ export default function AccordionDemo({ previousReportid, framework }: Accordion
       console.error(
         `Error generating or downloading ${format.toUpperCase()}:`,
         error
-      );
-      alert(
-        `Failed to generate or download ${format.toUpperCase()}: ${error.message}`
       );
     }
   };
@@ -186,7 +183,7 @@ export default function AccordionDemo({ previousReportid, framework }: Accordion
     }
   };
 
-  const handleVisibilityChange = (section) => {
+  const handleVisibilityChange = (section: keyof typeof visibility) => {
     setVisibility((prev) => ({
       ...prev,
       [section]: !prev[section],
@@ -360,7 +357,7 @@ export default function AccordionDemo({ previousReportid, framework }: Accordion
             className={`${currentSectionIndex === 0
                 ? "bg-gray-300"
                 : "bg-[#07838F] hover:bg-[#07838fce]"
-              } text-white px-6 py-1 md:w-40 w-full rounded cursor-pointer font-semibold `}
+              } px-6 py-1 md:w-40 w-full rounded cursor-pointer font-semibold `}
           >
             Previous
           </button>
@@ -384,7 +381,7 @@ export default function AccordionDemo({ previousReportid, framework }: Accordion
                     !allMarkedComplete)
                   ? "bg-gray-300 cursor-not-allowed"
                   : "bg-[#07838f] hover:bg-[#07848fab]"
-                } text-white px-6 md:w-40 w-full py-1 rounded cursor-pointer font-semibold`}
+                } px-6 md:w-40 w-full py-1 rounded cursor-pointer font-semibold`}
             >
               {currentSectionIndex === sections.length - 1 ? "Save" : "Next"}
             </button>

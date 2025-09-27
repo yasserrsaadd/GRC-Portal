@@ -12,8 +12,7 @@ const ReportCard = ({
   updatedAt,
 }) => (
   <Link
-    href="/Insights-reporing/issb-reporting-suite/previous-report"
-    state={{ previousReportid, framework, status, createdAt, updatedAt }}
+    href={`/Insights-reporing/esg-reporting-suite/previouse-report/${previousReportid}?framework=${encodeURIComponent(framework)}&status=${encodeURIComponent(status)}`}
     className="flex hover:border-[#2C5A8C] items-center rounded-xl w-full cursor-pointer border-2 bg-[#FFFFFF] p-4 shadow-sm transition-all mb-4 dark:bg-[#282828] dark:text-white dark:border-gray-700"
   >
     <div className="flex max-sm:flex-col w-full md:items-center justify-between gap-4">
@@ -46,10 +45,10 @@ const ReportCard = ({
       <div className="flex items-center gap-2">
         <span
           className={`${status === "In Progress"
-              ? "bg-[#DBEAFE] px-4 py-1 rounded-full text-[#1E40AF]"
-              : status === "Completed"
-                ? "bg-[#D1FAE5] px-4 py-1 rounded-full text-[#065F46]"
-                : "bg-[#FEE2E2] px-4 py-1 rounded-full text-[#991B1B]"
+            ? "bg-[#DBEAFE] px-4 py-1 rounded-full text-[#1E40AF]"
+            : status === "Completed"
+              ? "bg-[#D1FAE5] px-4 py-1 rounded-full text-[#065F46]"
+              : "bg-[#FEE2E2] px-4 py-1 rounded-full text-[#991B1B]"
             }`}
         >
           {status}

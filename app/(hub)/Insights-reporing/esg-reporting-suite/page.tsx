@@ -79,32 +79,8 @@ const frameworkData = [
   }
 ];
 
-const requests = {
-  issb: {
-    get: async (config?: any) => {
-      if (!ISSB_API_URL) {
-        throw new Error("NEXT_PUBLIC_ISSB_URL is not configured");
-      }
-      if (!AUTH_TOKEN) {
-        throw new Error("NEXT_PUBLIC_TOKEN is not configured");
-      }
-      const url = `${ISSB_API_URL}/api/v1/reports`;
-      return axios.get(url, {
-        ...config,
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${AUTH_TOKEN}`,
-          ...config?.headers,
-        },
-        params: { limit: 1000 },
-      });
-    }
-  }
-};
-
 const ESGReportingSuite = () => {
   const router = useRouter();
-
   const [reports, setReports] = useState([]);
   const [displayedCount, setDisplayedCount] = useState(10);
   const [loading, setLoading] = useState(true);
@@ -115,7 +91,8 @@ const ESGReportingSuite = () => {
 
   const handleFrameworkDoubleClick = (link: string) => {
     router.push(link);
-  }; useEffect(() => {
+  };
+    useEffect(() => {
     const fetchReports = async () => {
       try {
         if (!ISSB_API_URL) {
@@ -127,7 +104,11 @@ const ESGReportingSuite = () => {
           return;
         }
 
-        const response = await requests.issb.get({
+        const response = await axios.get(`${ISSB_API_URL}/api/v1/reports`, {
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${AUTH_TOKEN}`,
+          },
           params: { limit: 1000 }
         });
         setReports(response.data.reports || []);
