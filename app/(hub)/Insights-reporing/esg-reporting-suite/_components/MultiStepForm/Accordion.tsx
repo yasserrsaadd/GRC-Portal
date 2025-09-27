@@ -16,7 +16,6 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import axios from "axios";
-import Cookies from "js-cookie";
 import { Question, Topic, Section, AccordionDemoProps } from "@/lib/types/index"
 
 
@@ -102,8 +101,7 @@ export default function AccordionDemo({ framework }: AccordionDemoProps) {
   }, [currentSection, currentSectionIndex, sections]);
 
   const saveAssessment = async () => {
-    const token = Cookies.get("level_user_token");
-    if (!token) {
+    if (!AUTH_TOKEN) {
       console.error("Authorization token is missing");
       return;
     }
@@ -119,7 +117,7 @@ export default function AccordionDemo({ framework }: AccordionDemoProps) {
         {
           headers: {
             'Content-Type': 'application/json',
-            'Authorization': `Bearer ${token}`,
+            'Authorization': `Bearer ${AUTH_TOKEN}`,
           },
         }
       );
@@ -131,8 +129,7 @@ export default function AccordionDemo({ framework }: AccordionDemoProps) {
   };
 
   const generateAndDownloadFile = async (format: string) => {
-    const token = Cookies.get("level_user_token");
-    if (!token) {
+    if (!AUTH_TOKEN) {
       console.error("Authorization token is missing");
       return;
     }
@@ -151,7 +148,7 @@ export default function AccordionDemo({ framework }: AccordionDemoProps) {
         {
           headers: {
             'Content-Type': 'application/json',
-            'Authorization': `Bearer ${token}`,
+            'Authorization': `Bearer ${AUTH_TOKEN}`,
           },
         }
       );
@@ -166,7 +163,7 @@ export default function AccordionDemo({ framework }: AccordionDemoProps) {
         {
           responseType: 'blob',
           headers: {
-            'Authorization': `Bearer ${token}`,
+            'Authorization': `Bearer ${AUTH_TOKEN}`,
           },
         }
       );

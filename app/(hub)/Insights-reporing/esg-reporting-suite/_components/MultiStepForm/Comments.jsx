@@ -392,7 +392,7 @@ const Comments = ({ topicId, topicCommentsAttr }) => {
             />
             {showMentionsDropdown && (
               <div
-                className="absolute z-10 mt-2 w-64 bg-white border rounded shadow-lg max-h-60 overflow-y-auto"
+                className="absolute z-10 mt-2 w-64 bg-white dark:bg-[#2c2c2c] border rounded shadow-lg max-h-60 overflow-y-auto"
                 style={{
                   top: `36px`,
                   left: `${dropdownPosition.left}px`,
@@ -408,7 +408,7 @@ const Comments = ({ topicId, topicCommentsAttr }) => {
                     .map((user, index) => (
                       <li
                         key={index}
-                        className="px-4 py-2 cursor-pointer hover:bg-gray-100"
+                        className="px-4 py-2 cursor-pointer hover:bg-accent-hover"
                         onClick={() => handleMentionSelect(user)}
                       >
                         {user.name}
