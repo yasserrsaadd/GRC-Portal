@@ -52,4 +52,5 @@ export interface Section {
 
 export interface AccordionDemoProps {
   framework: string;
+  previousReportid?: string;
 }

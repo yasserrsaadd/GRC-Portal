@@ -1,3 +1,5 @@
+"use client"
+
 import { useState, useEffect } from "react";
 import { Accordion } from "@/components/ui/accordion";
 import { AccordionItemComponent } from "./AccordionItemComponent";
@@ -5,8 +7,19 @@ import { ProgressBar } from "@/Components/MultiStepForm/ProgressBar";
 import { CiEdit } from "react-icons/ci";
 import { IoIosArrowDown } from "react-icons/io";
 import { IoSettingsOutline } from "react-icons/io5";
+import { Checkbox } from "@/components/ui/checkbox"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import axios from "axios";
+import Cookies from "js-cookie";
+import { Question, Topic, Section, AccordionDemoProps } from "@/lib/types/index"
 
-export default function AccordionDemo({ previousReportid, framework }) {
+export default function AccordionDemo({ previousReportid, framework }: AccordionDemoProps) {
   const [currentSectionIndex, setCurrentSectionIndex] = useState(0);
   const [allMarkedComplete, setAllMarkedComplete] = useState(false);
   const [sections, setSections] = useState([]);
