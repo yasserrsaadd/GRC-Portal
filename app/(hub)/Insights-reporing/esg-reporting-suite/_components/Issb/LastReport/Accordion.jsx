@@ -1,17 +1,12 @@
 import { useState, useEffect } from "react";
-import { Accordion } from "@/Components/ui/accordion";
+import { Accordion } from "@/components/ui/accordion";
 import { AccordionItemComponent } from "./AccordionItemComponent";
 import { ProgressBar } from "@/Components/MultiStepForm/ProgressBar";
 import { CiEdit } from "react-icons/ci";
-import Cookies from "js-cookie";
-import { toast } from "react-toastify";
-import { Button, Menu } from "@mantine/core";
 import { IoIosArrowDown } from "react-icons/io";
 import { IoSettingsOutline } from "react-icons/io5";
-import { Checkbox } from "@mantine/core";
-import requests from "@/Api/requests";
 
-export default function AccordionDemo({ previousReportid, framework, onPreviousStep }) {
+export default function AccordionDemo({ previousReportid, framework }) {
   const [currentSectionIndex, setCurrentSectionIndex] = useState(0);
   const [allMarkedComplete, setAllMarkedComplete] = useState(false);
   const [sections, setSections] = useState([]);
@@ -100,18 +95,15 @@ export default function AccordionDemo({ previousReportid, framework, onPreviousS
     try {
       const generateResponse = await requests.issb.post(`/api/v1/reports/${previousReportid}/generate-${format}`, { format });
 
-      // مع axios، البيانات موجودة في generateResponse.data
       const generateData = generateResponse.data;
       const fileData = generateData.report[`${format}_documents`][0];
       const fileId = fileData.id;
       const fileName = fileData.name;
 
-      // استخدام requests.docvault بدل fetch مع config.DOCVAULT
       const downloadResponse = await requests.docvault.get(`/files/${fileId}/download`, {
-        responseType: 'blob' // مهم لتحميل الملفات
+        responseType: 'blob'
       });
 
-      // البيانات موجودة في downloadResponse.data
       const blob = downloadResponse.data;
       const url = window.URL.createObjectURL(blob);
       const link = document.createElement("a");

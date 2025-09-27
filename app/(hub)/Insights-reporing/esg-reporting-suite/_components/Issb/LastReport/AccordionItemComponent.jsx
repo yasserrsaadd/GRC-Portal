@@ -1,9 +1,9 @@
 import { useMemo, useRef, useEffect } from "react";
 import {
+  AccordionContent,
   AccordionItem,
   AccordionTrigger,
-  AccordionContent,
-} from "@/Components/ui/accordion";
+} from "@/components/ui/accordion"
 import {
   IoIosCheckmarkCircle,
   IoIosCheckmarkCircleOutline,
@@ -15,9 +15,8 @@ import Comments from "@/Components/MultiStepForm/Comments";
 import Evidence from "@/Components/MultiStepForm/Evidence";
 import Details from "@/Components/MultiStepForm/Details";
 import QualityAssurance from "@/Components/MultiStepForm/QualityAssurance";
-import Cookies from "js-cookie";
 import io from "socket.io-client";
-import config from "@/config";
+
 
 export function AccordionItemComponent({
   value,

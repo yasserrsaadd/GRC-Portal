@@ -1,7 +1,9 @@
 import { useState, useEffect } from "react";
-import { Select, TextInput, Group } from "@mantine/core";
-import { toast } from "react-toastify";
-import requests from "@/Api/requests";
+import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from "@/components/ui/select";
+import { Label } from "@/components/ui/label";
+import { Input } from "@/components/ui/input";
+import axios from "axios";
+
 
 const DATA_SOURCE_OPTIONS = [
   "Industry average",
@@ -23,6 +25,9 @@ const METHODOLOGY_OPTIONS = [
   "Industry-specific methodology",
   "Standard methodology",
 ];
+
+const ISSB_API_URL = process.env.NEXT_PUBLIC_ISSB_URL;
+const AUTH_TOKEN = process.env.NEXT_PUBLIC_TOKEN;
 
 const QualityAssurance = ({ topicId, quality_assurance }) => {
   const [dataSource, setDataSource] = useState("");
@@ -50,7 +55,11 @@ const QualityAssurance = ({ topicId, quality_assurance }) => {
 
     const payload = { [field]: value };
     try {
-      const response = await requests.issb.patch(`/api/v1/topics/${topicId}/quality-assurance`, payload);
+      const response = await axios.patch(`${ISSB_API_URL}/api/v1/topics/${topicId}/quality-assurance`, payload, {
+        headers: {
+          Authorization: `Bearer ${AUTH_TOKEN}`,
+        },
+      });
       // if (!response.ok) {
       //   throw new Error(`Failed to update data quality: ${response.statusText}`);
       // }
@@ -59,7 +68,7 @@ const QualityAssurance = ({ topicId, quality_assurance }) => {
       setDataSource(field === "data_source" ? value : (data.topic.quality_assurance.data_source || dataSource));
       setVerificationStatus(field === "verification" ? value : (data.topic.quality_assurance.verification || verificationStatus));
       setCalculationMethodology(field === "methodology_type" ? value : (data.topic.quality_assurance.methodology_type || calculationMethodology));
-      
+
       const newLabel = data.topic.quality_assurance.quality_label || "Unknown";
       const newScore = data.topic.quality_assurance.quality_score != null ? data.topic.quality_assurance.quality_score : "N/A";
       setDataQualityScore(`${newLabel} (${newScore})`);
@@ -67,7 +76,7 @@ const QualityAssurance = ({ topicId, quality_assurance }) => {
 
     } catch (error) {
       console.error("Error updating data quality:", error);
-      toast.error(`Failed to update data quality: ${error.message}`);
+      alert(`Failed to update data quality: ${error.message}`);
       if (field === "data_source") setDataSource(currentValue);
       if (field === "verification") setVerificationStatus(currentValue);
       if (field === "methodology_type") setCalculationMethodology(currentValue);
@@ -77,53 +86,83 @@ const QualityAssurance = ({ topicId, quality_assurance }) => {
   return (
     <div className="mt-4">
       <h2 className="font-bold mb-2">Quality Assurance</h2>
-      <div className="bg-[#F8F8F8] w-full border rounded p-4 md:flex max-md:flex-col justify-between gap-4">
-        <Group className="max-md:flex-col w-full max-md:mb-4">
-          <Select
-            label="Data Source"
-            placeholder="Select data source"
-            data={DATA_SOURCE_OPTIONS}
-            value={dataSource}
-            onChange={(value) => {
-              setDataSource(value);
-              updateDataQuality("data_source", value, quality_assurance?.data_source);
-            }}
-            className="w-full"
-          />
-          <Select
-            label="Verification Status"
-            placeholder="Select verification status"
-            data={VERIFICATION_OPTIONS}
-            value={verificationStatus}
-            onChange={(value) => {
-              setVerificationStatus(value);
-              updateDataQuality("verification", value, quality_assurance?.verification);
-            }}
-          className="w-full"
-          />
-        </Group>
-        <Group className="max-md:flex-col w-full">
-          <Select
-            label="Calculation Methodology"
-            placeholder="Select calculation methodology"
-            data={METHODOLOGY_OPTIONS}
-            value={calculationMethodology}
-            onChange={(value) => {
-              setCalculationMethodology(value);
-              updateDataQuality("methodology_type", value, quality_assurance?.methodology_type);
-            }}
-          className="w-full"
-          />
-          <TextInput
-            label="Data Quality Score"
-            value={dataQualityScore}
-            readOnly
-           
-                           classNames={{
-    input: ' w-fulldark:bg-[#2d2d2d] dark:text-white dark:border-gray-700',
-  }}
-          />
-        </Group>
+      <div className="bg-[#F8F8F8] dark:bg-[#282828] w-full border rounded p-4 md:flex max-md:flex-col justify-between gap-4">
+        <div className="max-md:flex-col w-full max-md:mb-4">
+          <div className="w-full mb-2">
+            <Label htmlFor="data-source" className="mb-2">Data Source</Label>
+            <Select
+              value={dataSource}
+              onValueChange={(value) => {
+                setDataSource(value);
+                updateDataQuality("data_source", value, quality_assurance?.data_source);
+              }}
+            >
+              <SelectTrigger id="data-source" className="w-full">
+                <SelectValue placeholder="Select data source" />
+              </SelectTrigger>
+              <SelectContent className="bg-white dark:bg-[#282828]">
+                {DATA_SOURCE_OPTIONS.map((option) => (
+                  <SelectItem key={option} value={option}>
+                    {option}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+          <div className="w-full">
+            <Label htmlFor="verification-status" className="mb-2">Verification Status</Label>
+            <Select
+              value={verificationStatus}
+              onValueChange={(value) => {
+                setVerificationStatus(value);
+                updateDataQuality("verification", value, quality_assurance?.verification);
+              }}
+            >
+              <SelectTrigger id="verification-status" className="w-full">
+                <SelectValue placeholder="Select verification status" />
+              </SelectTrigger>
+              <SelectContent className="bg-white dark:bg-[#282828]">
+                {VERIFICATION_OPTIONS.map((option) => (
+                  <SelectItem key={option} value={option}>
+                    {option}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+        </div>
+        <div className="max-md:flex-col w-full ">
+          <div className="w-full mb-2">
+            <Label htmlFor="calculation-methodology" className="mb-2">Calculation Methodology</Label>
+            <Select
+              value={calculationMethodology}
+              onValueChange={(value) => {
+                setCalculationMethodology(value);
+                updateDataQuality("methodology_type", value, quality_assurance?.methodology_type);
+              }}
+            >
+              <SelectTrigger id="calculation-methodology" className="w-full">
+                <SelectValue placeholder="Select calculation methodology" />
+              </SelectTrigger>
+              <SelectContent className="bg-white dark:bg-[#282828]">
+                {METHODOLOGY_OPTIONS.map((option) => (
+                  <SelectItem key={option} value={option}>
+                    {option}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+          <div>
+            <label htmlFor="score">Data Quality Score</label>
+            <Input
+              type="text"
+              id="score"
+              value={dataQualityScore}
+              readOnly
+            />
+          </div>
+        </div>
       </div>
     </div>
   );

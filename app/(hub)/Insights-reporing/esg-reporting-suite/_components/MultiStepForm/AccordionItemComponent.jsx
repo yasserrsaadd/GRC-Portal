@@ -14,9 +14,11 @@ import Framework from "./Framework";
 import Comments from "./Comments";
 // import Evidence from "./Evidence";
 import Details from "./Details";
-// import QualityAssurance from "./QualityAssurance";
-import Cookies from "js-cookie";
+import QualityAssurance from "./QualityAssurance";
 import io from "socket.io-client";
+
+const ISSB_API_URL = process.env.NEXT_PUBLIC_ISSB_URL;
+const AUTH_TOKEN = process.env.NEXT_PUBLIC_TOKEN;
 
 export function AccordionItemComponent({
   value,
@@ -54,22 +56,21 @@ export function AccordionItemComponent({
 
   // Set up Socket.IO
   useEffect(() => {
-    const token = Cookies.get("level_user_token");
-    if (!token) {
+    if (!AUTH_TOKEN) {
       return;
     }
 
     const initialize = async () => {
       socketRef.current = io(
-        config.ISSB,
+        ISSB_API_URL,
         {
           path: "/socket.io/",
           reconnection: true,
           reconnectionAttempts: Infinity,
           randomizationFactor: 0.5,
-          auth: { token: `Bearer ${token}` },
+          auth: { token: `Bearer ${AUTH_TOKEN}` },
           withCredentials: true,
-          extraHeaders: { Authorization: `Bearer ${token}` },
+          extraHeaders: { Authorization: `Bearer ${AUTH_TOKEN}` },
         }
       );
 
@@ -150,12 +151,12 @@ export function AccordionItemComponent({
           />
         )} */}
 
-        {/* {visibility.qualityAssurance && (
+        {visibility.qualityAssurance && (
           <QualityAssurance
             topicId={topicId}
             quality_assurance={quality_assurance}
           />
-        )} */}
+        )}
 
         {visibility.framework && (
           <Framework framework_requirements={framework_requirements} />
