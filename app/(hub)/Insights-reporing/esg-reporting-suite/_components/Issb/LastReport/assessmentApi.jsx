@@ -1,4 +1,7 @@
-import requests from "@/Api/requests";
+import axios from "axios";
+
+const ISSB_API_URL = process.env.NEXT_PUBLIC_ISSB_URL;
+const AUTH_TOKEN = process.env.NEXT_PUBLIC_TOKEN;
 
 export async function fetchAssessmentData({ previousReportid }) {
   if (!previousReportid) {
@@ -6,7 +9,11 @@ export async function fetchAssessmentData({ previousReportid }) {
   }
 
   try {
-    const response = await requests.issb.get(`/api/v1/reports/${previousReportid}`);
+    const response = await axios.get(`${ISSB_API_URL}/api/v1/reports/${previousReportid}`, {
+      headers: {
+        Authorization: `Bearer ${AUTH_TOKEN}`,
+      },
+    });
     return response.data.report;
   } catch (error) {
     console.error("Error fetching assessment data:", error);
