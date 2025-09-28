@@ -4,7 +4,7 @@ import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import axios from "axios";
 import { useAlertActions } from '@/context/alert-context';
-import { QualityAssuranceProps } from "@/lib/types/index";
+import { QualityAssuranceProps } from "@/lib/types";
 
 
 const DATA_SOURCE_OPTIONS = [
