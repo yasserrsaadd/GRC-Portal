@@ -34,8 +34,8 @@ const filterConfigs = [
     placeholder: "Status",
     options: [
       { value: "reported", label: "Reported" },
-      { value: "investigating", label: "Investigating" },
       { value: "under-review", label: "Under Review" },
+      { value: "investigating", label: "Investigating" },
       { value: "resolving", label: "Resolving" },
       { value: "resolved", label: "Resolved" },
       { value: "closed", label: "Closed" },
