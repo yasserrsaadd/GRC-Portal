@@ -88,3 +88,18 @@ export interface PerformanceProps {
   quantitative_metrics?: QuantitativeMetric[];
   qualitative_metrics?: QualitativeMetric[];
 }
+
+type EvidenceData = {
+  id: string;
+  name: string;
+  url: string;
+  tagged_users?: Array<{
+    id: number;
+    name: string;
+  }>;
+};
+
+export type EvidenceProps = {
+  topicId: string;
+  evidences: EvidenceData[];
+};

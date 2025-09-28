@@ -8,13 +8,14 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { MultiSelect } from "@/components/Multiselect";
+import { EvidenceProps } from "@/lib/types";
 
 const ISSB_API_URL = process.env.NEXT_PUBLIC_ISSB_URL;
 const AUTH_TOKEN = process.env.NEXT_PUBLIC_TOKEN;
 const DOCVAULT = process.env.NEXT_PUBLIC_DOCVAULT_URL;
 const AUTH_API = process.env.NEXT_PUBLIC_AUTH_URL;
 
-const Evidence = ({ topicId, evidences: initialEvidences }) => {
+const Evidence = ({ topicId, evidences: initialEvidences }: EvidenceProps) => {
   const [inputName, setInputName] = useState("");
   const [url, setUrl] = useState("");
   const [files, setFiles] = useState([]);
