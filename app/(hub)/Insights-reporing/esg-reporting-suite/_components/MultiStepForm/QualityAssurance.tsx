@@ -3,6 +3,8 @@ import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from "@
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import axios from "axios";
+import { useAlertActions } from '@/context/alert-context';
+import { QualityAssuranceProps } from "@/lib/types/index";
 
 
 const DATA_SOURCE_OPTIONS = [
@@ -29,11 +31,13 @@ const METHODOLOGY_OPTIONS = [
 const ISSB_API_URL = process.env.NEXT_PUBLIC_ISSB_URL;
 const AUTH_TOKEN = process.env.NEXT_PUBLIC_TOKEN;
 
-const QualityAssurance = ({ topicId, quality_assurance }) => {
+
+const QualityAssurance = ({ topicId, quality_assurance }: QualityAssuranceProps) => {
   const [dataSource, setDataSource] = useState("");
   const [verificationStatus, setVerificationStatus] = useState("");
   const [calculationMethodology, setCalculationMethodology] = useState("");
   const [dataQualityScore, setDataQualityScore] = useState("");
+  const { addAlert } = useAlertActions();
 
   useEffect(() => {
     if (quality_assurance) {
@@ -48,14 +52,36 @@ const QualityAssurance = ({ topicId, quality_assurance }) => {
     }
   }, [quality_assurance]);
 
-  const updateDataQuality = async (field, value, currentValue) => {
+  type QualityAssuranceField = 'data_source' | 'verification' | 'methodology_type';
+
+  interface QualityAssurancePayload {
+    [key: string]: string;
+  }
+
+  interface QualityAssuranceResponse {
+    topic: {
+      quality_assurance: {
+        data_source?: string;
+        verification?: string;
+        methodology_type?: string;
+        quality_label?: string;
+        quality_score?: number;
+      };
+    };
+  }
+
+  const updateDataQuality = async (
+    field: QualityAssuranceField,
+    value: string,
+    currentValue?: string
+  ): Promise<void> => {
     if (value === currentValue) {
       return;
     }
 
-    const payload = { [field]: value };
+    const payload: QualityAssurancePayload = { [field]: value };
     try {
-      const response = await axios.patch(`${ISSB_API_URL}/api/v1/topics/${topicId}/quality-assurance`, payload, {
+      const response = await axios.patch<QualityAssuranceResponse>(`${ISSB_API_URL}/api/v1/topics/${topicId}/quality-assurance`, payload, {
         headers: {
           Authorization: `Bearer ${AUTH_TOKEN}`,
         },
@@ -64,6 +90,7 @@ const QualityAssurance = ({ topicId, quality_assurance }) => {
       //   throw new Error(`Failed to update data quality: ${response.statusText}`);
       // }
       const data = response.data;
+
 
       setDataSource(field === "data_source" ? value : (data.topic.quality_assurance.data_source || dataSource));
       setVerificationStatus(field === "verification" ? value : (data.topic.quality_assurance.verification || verificationStatus));
@@ -76,10 +103,11 @@ const QualityAssurance = ({ topicId, quality_assurance }) => {
 
     } catch (error) {
       console.error("Error updating data quality:", error);
-      alert(`Failed to update data quality: ${error.message}`);
-      if (field === "data_source") setDataSource(currentValue);
-      if (field === "verification") setVerificationStatus(currentValue);
-      if (field === "methodology_type") setCalculationMethodology(currentValue);
+      const errorMessage = error instanceof Error ? error.message : 'An unexpected error occurred';
+      addAlert({ type: 'error', title: 'Update Error', description: `Failed to update data quality: ${errorMessage}`, duration: 3000 });
+      if (field === "data_source") setDataSource(currentValue || "");
+      if (field === "verification") setVerificationStatus(currentValue || "");
+      if (field === "methodology_type") setCalculationMethodology(currentValue || "");
     }
   };
 

@@ -54,3 +54,14 @@ export interface AccordionDemoProps {
   framework: string;
   previousReportid?: string;
 }
+
+export interface QualityAssuranceProps {
+  topicId: string;
+  quality_assurance?: {
+    data_source?: string;
+    verification?: string;
+    methodology_type?: string;
+    quality_label?: string;
+    quality_score?: number;
+  };
+}
