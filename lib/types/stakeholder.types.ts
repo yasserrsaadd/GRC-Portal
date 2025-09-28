@@ -50,6 +50,19 @@ export interface StaticsCardProps {
   background: string;
 }
 
+export interface Reporter {
+  name?: string;
+  email?: string;
+  phone?: string;
+}
+
+export interface InvolvedPerson {
+  name?: string;
+  email?: string;
+  role?: string;
+  phone?: string;
+}
+
 export interface Interaction {
   id: number;
   title: string;
@@ -61,4 +74,9 @@ export interface Interaction {
   location: string;
   regulatory: string;
   createdAt: string;
+  description: string;
+  type: string;
+  relationship: string;
+  reporter?: Reporter;
+  involvedPersons?: InvolvedPerson[];
 }

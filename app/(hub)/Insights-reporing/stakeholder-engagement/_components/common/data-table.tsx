@@ -2,7 +2,6 @@
 
 import * as React from "react"
 import { MdOutlineFileDownload } from "react-icons/md";
-
 import {
   ColumnDef,
   ColumnFiltersState,
@@ -13,7 +12,6 @@ import {
   PaginationState,
   useReactTable,
 } from "@tanstack/react-table"
-
 import {
   Table,
   TableBody,
@@ -22,7 +20,6 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table"
-
 import {
   Select,
   SelectContent,
@@ -30,10 +27,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
-
 import { Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious } from "@/components/ui/pagination"
 import { Button } from "@/components/common"
-
 import {
   Dialog,
   DialogContent,
@@ -98,7 +93,7 @@ export function DataTable<TData, TValue>({
   return (
     <div className="border border-subtle p-4 rounded-md bg-white dark:bg-[#161616]">
 
-      <div className="flex justify-between items-center">
+      <div className="flex flex-col gap-5 md:flex-row justify-between items-center">
         {/* Filters */}
         <div className="flex items-center space-x-4">
           {filterConfigs.map((config) => (
@@ -262,8 +257,6 @@ export function DataTable<TData, TValue>({
           </PaginationContent>
         </Pagination>
       </div>
-
-
     </div>
   )
 }

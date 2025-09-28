@@ -10,7 +10,7 @@ import { FaPlus, FaEye } from "react-icons/fa"
 import InteractionDetails from "../common/InteractionDetails"
 import { Interaction } from "@/lib/types/stakeholder.types"
 import { impactStyles, priorityStyles, statusStyles } from "../../utils/styles"
-import Loading from "../common/loading"
+import { useGlobalLoadingStore } from "@/lib/stores/globalLoadingStore"
 
 // API client using environment variables
 const API_URL = process.env.NEXT_PUBLIC_S3_URL;
@@ -50,6 +50,7 @@ function InteractionsTable() {
   const [interactions, setInteractions] = React.useState<Interaction[]>([])
   const [isLoading, setIsLoading] = React.useState(true)
   const [error, setError] = React.useState<string | null>(null)
+  const { setLoading } = useGlobalLoadingStore()
 
   const handleCloseDialog = () => {
     setIsDialogOpen(false)
@@ -200,7 +201,7 @@ function InteractionsTable() {
   React.useEffect(() => {
     const fetchInteractions = async () => {
       try {
-        setIsLoading(true)
+        setLoading(true)
         const response = await fetch(`${API_URL}/stakeholder-interactions`, {
           headers: {
             "Content-Type": "application/json",
@@ -220,7 +221,7 @@ function InteractionsTable() {
         setError("Faild to fetch data try again")
         console.error("Error fetching interactions:", error)
       } finally {
-        setIsLoading(false)
+        setLoading(false)
       }
     }
 
@@ -229,23 +230,20 @@ function InteractionsTable() {
 
   return (
     <>
-      {isLoading ? <Loading /> : <>
-
-        <DataTable columns={columns} data={interactions} filterConfigs={filterConfigs} dialogs={popUp} onExport={handleExport} />
-        {/* Details Modal*/}
-        <Dialog open={isDetailsOpen} onOpenChange={setIsDetailsOpen}>
-          <DialogContent className="max-w-[90%] sm:max-w-lg md:max-w-xl lg:max-w-2xl xl:max-w-3xl bg-white dark:bg-[#161616]">
-            <DialogHeader>
-              <DialogTitle className="py-3 border-b border-subtle">
-                Interaction Details
-              </DialogTitle>
-              {/* <DialogDescription>
+      <DataTable columns={columns} data={interactions} filterConfigs={filterConfigs} dialogs={popUp} onExport={handleExport} />
+      {/* Details Modal*/}
+      <Dialog open={isDetailsOpen} onOpenChange={setIsDetailsOpen}>
+        <DialogContent className="max-w-[90%] sm:max-w-lg md:max-w-xl lg:max-w-2xl xl:max-w-3xl bg-white dark:bg-[#161616]">
+          <DialogHeader>
+            <DialogTitle className="py-3 border-b border-subtle">
+              Interaction Details
+            </DialogTitle>
+            {/* <DialogDescription>
           </DialogDescription> */}
-            </DialogHeader>
-            <InteractionDetails data={selectedInteraction} onClose={() => setIsDetailsOpen(false)} />
-          </DialogContent>
-        </Dialog>
-      </>}
+          </DialogHeader>
+          <InteractionDetails data={selectedInteraction} onClose={() => setIsDetailsOpen(false)} />
+        </DialogContent>
+      </Dialog>
     </>
   )
 }
