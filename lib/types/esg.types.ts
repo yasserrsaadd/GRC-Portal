@@ -103,3 +103,57 @@ export type EvidenceProps = {
   topicId: string;
   evidences: EvidenceData[];
 };
+
+export interface FileUploadData {
+  name: string;
+  id?: string;
+  file?: File;
+  mimetype?: string;
+  size?: number;
+  created_at?: string;
+  updated_at?: string;
+  loading: boolean;
+  success: boolean;
+  tempId: string;
+}
+
+
+export interface CompanyUser {
+  id: number;
+  name: string;
+  email?: string;
+}
+
+export interface UserOption {
+  value: string;
+  label: string;
+}
+
+export interface DocVaultUploadResponse {
+  data: {
+    id: string;
+    name: string;
+    mimetype: string;
+    size: number;
+    created_at: string;
+    updated_at: string;
+  };
+}
+
+export interface EvidenceApiResponse {
+  topic: {
+    evidences: Array<{
+      id: string;
+      name: string;
+      url: string;
+      tagged_users?: Array<{
+        id: number;
+        name: string;
+      }>;
+    }>;
+  };
+}
+
+export interface CompanyUsersResponse {
+  users: CompanyUser[];
+}

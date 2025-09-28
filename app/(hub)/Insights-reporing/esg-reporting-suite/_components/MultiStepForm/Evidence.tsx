@@ -1,4 +1,4 @@
-import { useState, useMemo, useEffect } from "react";
+import React, { useState, useMemo, useEffect } from "react";
 import { TbXboxXFilled } from "react-icons/tb";
 import axios from "axios";
 import { DeleteIcon } from "@/public/assets/icons";
@@ -9,6 +9,28 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { MultiSelect } from "@/components/Multiselect";
 import { EvidenceProps } from "@/lib/types";
+import {
+  FileUploadData,
+  UserOption,
+  DocVaultUploadResponse,
+  EvidenceApiResponse,
+  CompanyUsersResponse
+} from '@/lib/types';
+import { CompanyUser } from '@/lib/types/esg.types';
+
+// Helper function to safely extract error message
+const getErrorMessage = (error: unknown): string => {
+  if (error instanceof Error) {
+    return error.message;
+  }
+  if (typeof error === 'object' && error !== null && 'response' in error) {
+    const axiosError = error as any;
+    return axiosError.response?.data?.message || axiosError.message || 'Unknown error';
+  }
+  return 'Unknown error occurred';
+};
+
+
 
 const ISSB_API_URL = process.env.NEXT_PUBLIC_ISSB_URL;
 const AUTH_TOKEN = process.env.NEXT_PUBLIC_TOKEN;
@@ -16,18 +38,18 @@ const DOCVAULT = process.env.NEXT_PUBLIC_DOCVAULT_URL;
 const AUTH_API = process.env.NEXT_PUBLIC_AUTH_URL;
 
 const Evidence = ({ topicId, evidences: initialEvidences }: EvidenceProps) => {
-  const [inputName, setInputName] = useState("");
-  const [url, setUrl] = useState("");
-  const [files, setFiles] = useState([]);
-  const [companyUsers, setCompanyUsers] = useState([]);
-  const [selectedCollaborators, setSelectedCollaborators] = useState([]);
+  const [inputName, setInputName] = useState<string>("");
+  const [url, setUrl] = useState<string>("");
+  const [files, setFiles] = useState<FileUploadData[]>([]);
+  const [companyUsers, setCompanyUsers] = useState<CompanyUser[]>([]);
+  const [selectedCollaborators, setSelectedCollaborators] = useState<string[]>([]);
   const [evidences, setEvidences] = useState(initialEvidences || []);
 
   const docVaultBaseUrl = DOCVAULT;
   const baseUrl = ISSB_API_URL;
 
   // Handle file upload to DocVault
-  const handleFileUpload = async (file, tempId, currentFiles) => {
+  const handleFileUpload = async (file: File, tempId: string, currentFiles: FileUploadData[]): Promise<void> => {
     const fileIndex = currentFiles.findIndex((f) => f.tempId === tempId);
     if (fileIndex === -1) {
       console.error(
@@ -64,7 +86,7 @@ const Evidence = ({ topicId, evidences: initialEvidences }: EvidenceProps) => {
     formData.append("file", file);
 
     try {
-      const response = await axios.post(
+      const response = await axios.post<DocVaultUploadResponse>(
         `${docVaultBaseUrl}/files/upload`,
         formData,
         {
@@ -98,7 +120,7 @@ const Evidence = ({ topicId, evidences: initialEvidences }: EvidenceProps) => {
         "Upload failed for",
         file.name,
         ":",
-        error.response || error
+        error
       );
       setFiles((prevFiles) => {
         const updatedFiles = [...prevFiles];
@@ -109,15 +131,12 @@ const Evidence = ({ topicId, evidences: initialEvidences }: EvidenceProps) => {
         };
         return updatedFiles;
       });
-      alert(
-        `Upload failed for ${file.name}: ${error.response?.data?.message || error.message || "Unknown error"
-        }`
-      );
+      alert(`Upload failed for ${file.name}: ${getErrorMessage(error)}`);
     }
   };
 
   // Handle file delete from DocVault
-  const handleDelete = async (tempId) => {
+  const handleDelete = async (tempId: string): Promise<void> => {
     const fileIndex = files.findIndex((f) => f.tempId === tempId);
     if (fileIndex === -1) {
       console.error(
@@ -176,7 +195,7 @@ const Evidence = ({ topicId, evidences: initialEvidences }: EvidenceProps) => {
         "Deletion failed for",
         file.name,
         ":",
-        error.response || error
+        error
       );
       setFiles((prevFiles) => {
         const updatedFiles = [...prevFiles];
@@ -186,15 +205,12 @@ const Evidence = ({ topicId, evidences: initialEvidences }: EvidenceProps) => {
         };
         return updatedFiles;
       });
-      alert(
-        `Failed to delete ${file.name}: ${error.response?.data?.message || error.message || "Unknown error"
-        }`
-      );
+      alert(`Failed to delete ${file.name}: ${getErrorMessage(error)}`);
     }
   };
 
   // Handle evidence deletion
-  const handleEvidenceDelete = async (evidenceId) => {
+  const handleEvidenceDelete = async (evidenceId: string): Promise<void> => {
     if (!AUTH_TOKEN) {
       alert("Authorization token is missing");
       return;
@@ -220,24 +236,21 @@ const Evidence = ({ topicId, evidences: initialEvidences }: EvidenceProps) => {
         "Evidence deletion failed for ID:",
         evidenceId,
         ":",
-        error.response || error
+        error
       );
-      alert(
-        `Failed to delete evidence: ${error.response?.data?.message || error.message || "Unknown error"
-        }`
-      );
+      alert(`Failed to delete evidence: ${getErrorMessage(error)}`);
     }
   };
 
   // Send evidence to backend
-  const sendEvidenceToBackend = async (evidenceName, evidenceUrl) => {
+  const sendEvidenceToBackend = async (evidenceName: string, evidenceUrl: string) => {
     if (!AUTH_TOKEN) {
       alert("Authorization token is missing");
       return null;
     }
 
     try {
-      const response = await axios.post(
+      const response = await axios.post<EvidenceApiResponse>(
         `${baseUrl}/api/v1/topics/${topicId}/evidences`,
         {
           evidence_name: evidenceName,
@@ -256,18 +269,15 @@ const Evidence = ({ topicId, evidences: initialEvidences }: EvidenceProps) => {
     } catch (error) {
       console.error(
         "Failed to send evidence to backend:",
-        error.response || error
+        error
       );
-      alert(
-        `Failed to register evidence: ${error.response?.data?.message || error.message || "Unknown error"
-        }`
-      );
+      alert(`Failed to register evidence: ${getErrorMessage(error)}`);
       return null;
     }
   };
 
   // Handle manual evidence submission
-  const handleSubmit = async () => {
+  const handleSubmit = async (): Promise<void> => {
     if (!inputName.trim() && files.length === 0) {
       alert(
         "Evidence name is required or at least one file must be uploaded"
@@ -310,20 +320,17 @@ const Evidence = ({ topicId, evidences: initialEvidences }: EvidenceProps) => {
       }
       setFiles(updatedFiles); // Update the state with the filtered list
     } catch (error) {
-      console.error("Submit failed:", error.response || error);
-      alert(
-        `Failed to submit evidence: ${error.response?.data?.message || error.message || "Unknown error"
-        }`
-      );
+      console.error("Submit failed:", error);
+      alert(`Failed to submit evidence: ${getErrorMessage(error)}`);
     }
   };
 
   // Handle file input change event
-  const handleFileInputChange = (event) => {
-    const selectedFiles = Array.from(event.target.files);
+  const handleFileInputChange = (event: React.ChangeEvent<HTMLInputElement>): void => {
+    const selectedFiles = Array.from(event.target.files || []);
     if (selectedFiles.length === 0) return;
 
-    const newFiles = selectedFiles.map((file, index) => ({
+    const newFiles: FileUploadData[] = selectedFiles.map((file, index) => ({
       name: file.name,
       file: file,
       loading: true,
@@ -333,9 +340,11 @@ const Evidence = ({ topicId, evidences: initialEvidences }: EvidenceProps) => {
 
     setFiles((prevFiles) => {
       const updatedFiles = [...prevFiles, ...newFiles];
-      newFiles.forEach((newFile) =>
-        handleFileUpload(newFile.file, newFile.tempId, updatedFiles)
-      );
+      newFiles.forEach((newFile) => {
+        if (newFile.file) {
+          handleFileUpload(newFile.file, newFile.tempId, updatedFiles);
+        }
+      });
       return updatedFiles;
     });
 
@@ -344,14 +353,14 @@ const Evidence = ({ topicId, evidences: initialEvidences }: EvidenceProps) => {
   };
 
   // Fetch company users
-  const fetchCompanyUsers = async () => {
+  const fetchCompanyUsers = async (): Promise<void> => {
     if (!AUTH_TOKEN) {
       alert("Authorization token is missing");
       return;
     }
 
     try {
-      const response = await axios.get(`${AUTH_API}/organizations/current/users?limit=1000`,
+      const response = await axios.get<CompanyUsersResponse>(`${AUTH_API}/organizations/current/users?limit=1000`,
         {
           headers: {
             Authorization: `Bearer ${AUTH_TOKEN}`,
@@ -378,7 +387,7 @@ const Evidence = ({ topicId, evidences: initialEvidences }: EvidenceProps) => {
   }, [initialEvidences]);
 
   // Prepare options for MultiSelect
-  const userOptions = useMemo(() => {
+  const userOptions = useMemo((): UserOption[] => {
     return companyUsers.map((user) => ({
       value: user.id.toString(),
       label: user.name,
@@ -410,13 +419,10 @@ const Evidence = ({ topicId, evidences: initialEvidences }: EvidenceProps) => {
               />
               <Label htmlFor="evidence-collaborators">Collaborators</Label>
               <MultiSelect
-                id="evidence-collaborators"
                 data={userOptions}
                 placeholder="Select Colleague"
-                searchable
                 value={selectedCollaborators}
                 onChange={setSelectedCollaborators}
-                styles={{ dropdown: { zIndex: 1000 } }}
               />
             </div>
             <div className="md:w-[48%] w-full h-full">
@@ -525,7 +531,7 @@ const Evidence = ({ topicId, evidences: initialEvidences }: EvidenceProps) => {
                         >
                           {evidence.url}
                         </a>
-                        {evidence.tagged_users?.length > 0 && (
+                        {evidence.tagged_users && evidence.tagged_users.length > 0 && (
                           <>
                             <br />
                             Collaborators:{" "}
