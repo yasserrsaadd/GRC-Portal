@@ -246,59 +246,71 @@ export default function AccordionDemo({ previousReportid, framework }: Accordion
               </DropdownMenuTrigger>
               <DropdownMenuContent>
                 <DropdownMenuLabel>Display Options</DropdownMenuLabel>
-                <DropdownMenuItem>
+                <DropdownMenuItem
+                  className="flex items-center space-x-2 cursor-pointer"
+                  onSelect={(e) => e.preventDefault()}
+                >
                   <Checkbox
                     checked={visibility.details}
-                    onChange={() => handleVisibilityChange("details")}
-                    color="#07838F"
+                    onCheckedChange={() => handleVisibilityChange("details")}
                     id="details"
                   />
-                  <label htmlFor="details">Show details</label>
+                  <label htmlFor="details" className="cursor-pointer">Show details</label>
                 </DropdownMenuItem>
-                <DropdownMenuItem>
+                <DropdownMenuItem
+                  className="flex items-center space-x-2 cursor-pointer"
+                  onSelect={(e) => e.preventDefault()}
+                >
                   <Checkbox
                     checked={visibility.framework}
-                    onChange={() => handleVisibilityChange("framework")}
+                    onCheckedChange={() => handleVisibilityChange("framework")}
                     id="framework"
-                    color="#07838F"
                   />
-                  <label htmlFor="framework">Show framework requirements</label>
+                  <label htmlFor="framework" className="cursor-pointer">Show framework requirements</label>
                 </DropdownMenuItem>
-                <DropdownMenuItem>
+                <DropdownMenuItem
+                  className="flex items-center space-x-2 cursor-pointer"
+                  onSelect={(e) => e.preventDefault()}
+                >
                   <Checkbox
                     checked={visibility.remarks}
-                    onChange={() => handleVisibilityChange("remarks")}
+                    onCheckedChange={() => handleVisibilityChange("remarks")}
                     id="remarks"
-                    color="#07838F"
                   />
-                  <label htmlFor="remarks">Show remarks</label>
+                  <label htmlFor="remarks" className="cursor-pointer">Show remarks</label>
                 </DropdownMenuItem>
-                <DropdownMenuItem>
+                <DropdownMenuItem
+                  className="flex items-center space-x-2 cursor-pointer"
+                  onSelect={(e) => e.preventDefault()}
+                >
                   <Checkbox
                     checked={visibility.evidence}
-                    onChange={() => handleVisibilityChange("evidence")}
+                    onCheckedChange={() => handleVisibilityChange("evidence")}
                     id="evidence"
-                    color="#07838F"
                   />
-                  <label htmlFor="evidence">Show evidence</label>
+                  <label htmlFor="evidence" className="cursor-pointer">Show evidence</label>
                 </DropdownMenuItem>
-                <DropdownMenuItem>
+                <DropdownMenuItem
+                  className="flex items-center space-x-2 cursor-pointer"
+                  onSelect={(e) => e.preventDefault()}
+                >
                   <Checkbox
                     checked={visibility.performance}
-                    onChange={() => handleVisibilityChange("performance")}
+                    onCheckedChange={() => handleVisibilityChange("performance")}
                     id="performance"
-                    color="#07838F"
                   />
-                  <label htmlFor="performance">Show performance</label>
+                  <label htmlFor="performance" className="cursor-pointer">Show performance</label>
                 </DropdownMenuItem>
-                <DropdownMenuItem>
+                <DropdownMenuItem
+                  className="flex items-center space-x-2 cursor-pointer"
+                  onSelect={(e) => e.preventDefault()}
+                >
                   <Checkbox
                     checked={visibility.qualityAssurance}
-                    onChange={() => handleVisibilityChange("qualityAssurance")}
+                    onCheckedChange={() => handleVisibilityChange("qualityAssurance")}
                     id="quality"
-                    color="#07838F"
                   />
-                  <label htmlFor="quality">Show quality assurance</label>
+                  <label htmlFor="quality" className="cursor-pointer">Show quality assurance</label>
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
@@ -355,8 +367,8 @@ export default function AccordionDemo({ previousReportid, framework }: Accordion
               }
             }}
             className={`${currentSectionIndex === 0
-                ? "bg-gray-300"
-                : "bg-[#07838F] hover:bg-[#07838fce]"
+              ? "bg-gray-300"
+              : "bg-[#07838F] hover:bg-[#07838fce]"
               } px-6 py-1 md:w-40 w-full rounded cursor-pointer font-semibold `}
           >
             Previous
@@ -377,10 +389,10 @@ export default function AccordionDemo({ previousReportid, framework }: Accordion
                 }
               }}
               className={`${isAssessmentCompleted ||
-                  (currentSectionIndex === sections.length - 1 &&
-                    !allMarkedComplete)
-                  ? "bg-gray-300 cursor-not-allowed"
-                  : "bg-[#07838f] hover:bg-[#07848fab]"
+                (currentSectionIndex === sections.length - 1 &&
+                  !allMarkedComplete)
+                ? "bg-gray-300 cursor-not-allowed"
+                : "bg-[#07838f] hover:bg-[#07848fab]"
                 } px-6 md:w-40 w-full py-1 rounded cursor-pointer font-semibold`}
             >
               {currentSectionIndex === sections.length - 1 ? "Save" : "Next"}
