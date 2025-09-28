@@ -21,7 +21,6 @@ import { Question, Topic, Section, AccordionDemoProps } from "@/lib/types/index"
 const ISSB_API_URL = process.env.NEXT_PUBLIC_ISSB_URL;
 const S1_API_URL = process.env.NEXT_PUBLIC_S1_URL || process.env.NEXT_PUBLIC_API_BASE_URL;
 const AUTH_TOKEN = process.env.NEXT_PUBLIC_TOKEN;
-const DOCVAULT_API_URL = process.env.NEXT_PUBLIC_DOCVAULT_URL;
 
 export default function AccordionDemo({ previousReportid, framework }: AccordionDemoProps) {
   const [currentSectionIndex, setCurrentSectionIndex] = useState<number>(0);
@@ -115,21 +114,43 @@ export default function AccordionDemo({ previousReportid, framework }: Accordion
 
   const generateAndDownloadFile = async (format: string) => {
     if (!AUTH_TOKEN) {
-      alert("Authorization token is missing");
+      console.error("Authorization token is missing");
       return;
     }
 
     try {
-      const generateResponse = await axios.post(`/api/v1/reports/${previousReportid}/generate-${format}`, { format });
+      if (!ISSB_API_URL) {
+        throw new Error("NEXT_PUBLIC_ISSB_URL is not configured");
+      }
+
+      const generateEndpoint = `${ISSB_API_URL}/api/v1/reports/${reportId}/generate-${format}`;
+      const DOCVAULT_API_URL = process.env.NEXT_PUBLIC_DOCVAULT_URL || ISSB_API_URL;
+
+      const generateResponse = await axios.post(
+        generateEndpoint,
+        { format },
+        {
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${AUTH_TOKEN}`,
+          },
+        }
+      );
 
       const generateData = generateResponse.data;
       const fileData = generateData.report[`${format}_documents`][0];
       const fileId = fileData.id;
       const fileName = fileData.name;
 
-      const downloadResponse = await axios.get(`${DOCVAULT_API_URL}/files/${fileId}/download`, {
-        responseType: 'blob'
-      });
+      const downloadResponse = await axios.get(
+        `${DOCVAULT_API_URL}/files/${fileId}/download`,
+        {
+          responseType: 'blob',
+          headers: {
+            'Authorization': `Bearer ${AUTH_TOKEN}`,
+          },
+        }
+      );
 
       const blob = downloadResponse.data;
       const url = window.URL.createObjectURL(blob);
@@ -141,12 +162,15 @@ export default function AccordionDemo({ previousReportid, framework }: Accordion
       link.remove();
       window.URL.revokeObjectURL(url);
 
-      alert(`${format.toUpperCase()} file downloaded successfully!`);
-
-    } catch (error) {
+      console.log(`${format.toUpperCase()} generated and downloaded successfully`);
+    } catch (error: any) {
       console.error(
         `Error generating or downloading ${format.toUpperCase()}:`,
         error
+      );
+      console.error(
+        `Failed to generate or download ${format.toUpperCase()}: ${error.message || 'Unknown error'
+        }`
       );
     }
   };
