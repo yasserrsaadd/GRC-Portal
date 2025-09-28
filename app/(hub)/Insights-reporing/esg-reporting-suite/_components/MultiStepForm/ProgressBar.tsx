@@ -1,6 +1,6 @@
-// import { ProgressBarProps } from "@/lib/types";
+import { ProgressBarProps } from "@/lib/types";
 
-export function ProgressBar({ completed, total }) {
+export function ProgressBar({ completed, total }: ProgressBarProps) {
   const progressPercentage = (completed / total) * 100;
 
   return (
