@@ -9,7 +9,7 @@ import {
   IoIosCheckmarkCircleOutline,
 } from "react-icons/io";
 import { TextAreaGroup } from "../../MultiStepForm/TextAreaGroup";
-// import Performance from "../../MultiStepForm/Performance";
+import Performance from "../../MultiStepForm/Performance";
 import Framework from "../../MultiStepForm/Framework";
 import Comments from "../../MultiStepForm/Comments";
 import Evidence from "../../MultiStepForm/Evidence";
@@ -149,13 +149,13 @@ export function AccordionItemComponent({
           />
         )}
 
-        {/* {visibility.performance && (
+        {visibility.performance && (
           <Performance
             topicId={topicId}
             quantitative_metrics={quantitative_metrics}
             qualitative_metrics={qualitative_metrics}
           />
-        )} */}
+        )}
 
         {visibility.qualityAssurance && (
           <QualityAssurance

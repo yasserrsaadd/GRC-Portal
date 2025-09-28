@@ -398,9 +398,6 @@ const Evidence = ({ topicId, evidences: initialEvidences }) => {
                 value={inputName}
                 onChange={(event) => setInputName(event.currentTarget.value)}
                 className="w-full"
-                classNames={{
-                  input: 'dark:bg-[#2d2d2d] dark:text-white dark:border-gray-700',
-                }}
               />
               <Label htmlFor="evidence-url">Evidence URL</Label>
               <Input
@@ -409,9 +406,6 @@ const Evidence = ({ topicId, evidences: initialEvidences }) => {
                 value={url}
                 onChange={(event) => setUrl(event.currentTarget.value)}
                 className="w-full"
-                classNames={{
-                  input: 'dark:bg-[#2d2d2d] dark:text-white dark:border-gray-700',
-                }}
               />
               <Label htmlFor="evidence-collaborators">Collaborators</Label>
               <MultiSelect

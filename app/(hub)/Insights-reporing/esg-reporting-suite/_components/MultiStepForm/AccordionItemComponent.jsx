@@ -9,7 +9,7 @@ import {
   IoIosCheckmarkCircleOutline,
 } from "react-icons/io";
 import { TextAreaGroup } from "./TextAreaGroup";
-// import Performance from "./Performance";
+import Performance from "./Performance";
 import Framework from "./Framework";
 import Comments from "./Comments";
 import Evidence from "./Evidence";
@@ -142,14 +142,14 @@ export function AccordionItemComponent({
         )}
 
         {visibility.evidence && <Evidence topicId={topicId} evidences={evidences} />}
-{/* 
+
         {visibility.performance && (
           <Performance
             topicId={topicId}
             quantitative_metrics={quantitative_metrics}
             qualitative_metrics={qualitative_metrics}
           />
-        )} */}
+        )}
 
         {visibility.qualityAssurance && (
           <QualityAssurance
