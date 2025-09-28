@@ -12,7 +12,7 @@ import { TextAreaGroup } from "../../MultiStepForm/TextAreaGroup";
 // import Performance from "../../MultiStepForm/Performance";
 import Framework from "../../MultiStepForm/Framework";
 import Comments from "../../MultiStepForm/Comments";
-// import Evidence from "../../MultiStepForm/Evidence";
+import Evidence from "../../MultiStepForm/Evidence";
 import Details from "../../MultiStepForm/Details";
 import QualityAssurance from "../../MultiStepForm/QualityAssurance";
 import io from "socket.io-client";
@@ -142,12 +142,12 @@ export function AccordionItemComponent({
           <Comments topicId={topicId} topicCommentsAttr={topicComments} />
         )}
 
-        {/* {visibility.evidence && (
+        {visibility.evidence && (
           <Evidence
             topicId={topicId}
             evidences={evidences}
           />
-        )} */}
+        )}
 
         {/* {visibility.performance && (
           <Performance

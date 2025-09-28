@@ -12,7 +12,7 @@ import { TextAreaGroup } from "./TextAreaGroup";
 // import Performance from "./Performance";
 import Framework from "./Framework";
 import Comments from "./Comments";
-// import Evidence from "./Evidence";
+import Evidence from "./Evidence";
 import Details from "./Details";
 import QualityAssurance from "./QualityAssurance";
 import io from "socket.io-client";
@@ -141,7 +141,7 @@ export function AccordionItemComponent({
           <Comments topicId={topicId} topicCommentsAttr={topicComments} />
         )}
 
-        {/* {visibility.evidence && <Evidence topicId={topicId} evidences={evidences} />} */}
+        {visibility.evidence && <Evidence topicId={topicId} evidences={evidences} />}
 {/* 
         {visibility.performance && (
           <Performance
