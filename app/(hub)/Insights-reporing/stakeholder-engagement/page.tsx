@@ -2,8 +2,10 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import Dashboard from "./_components/Dashboard/Dashboard"
 import Interactions from "./_components/Interactions/Interactions"
 import Incidents from "./_components/Incidents/Incidents"
-import Feedbck from "./_components/Feedback/Feedbck"
 import { Suspense } from "react"
+import Feedback from "./_components/Feedback/Feedback"
+import Questionnaire from "./_components/Questionnaire/Questionnaire"
+import Analytics from "./_components/Analytics/Analytics"
 
 const Page = () => {
   return (
@@ -35,13 +37,13 @@ const Page = () => {
             <Incidents />
           </TabsContent>
           <TabsContent value="feedback" className="mt-5">
-            <Feedbck />
+            <Feedback />
           </TabsContent>
           <TabsContent value="questionnaire" className="mt-5">
-            question
+            <Questionnaire />
           </TabsContent>
           <TabsContent value="analytics" className="mt-5">
-            analysis
+            <Analytics />
           </TabsContent>
         </Tabs>
       </div>
