@@ -6,7 +6,6 @@ import Quantitative from "@/data/Quantitative";
 import Qualitative from "@/data/Qualitative";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-// import { Label } from "@/components/ui/label";
 import {
   Table,
   TableBody,
@@ -25,7 +24,47 @@ import {
 import { Badge } from "@/components/ui/badge";
 import axios from "axios";
 import { useAlertActions } from '@/context/alert-context';
+import { PerformanceProps } from "@/lib/types";
 
+// Type definitions for the component
+type MetricData = {
+  id?: string;
+  metric: string;
+  current: string;
+  target: string;
+  status: string;
+  submitted: boolean;
+};
+
+type QuantitativePayload = {
+  current_value?: number;
+  target_value?: number;
+};
+
+type QualitativePayload = {
+  current_value?: string;
+  target_value?: string;
+  status?: string;
+};
+
+type ApiResponse<T> = {
+  topic: {
+    quantitative_metrics?: Array<{
+      id: string;
+      metric_name: string;
+      current_value: number;
+      target_value: number;
+      status: string;
+    }>;
+    qualitative_metrics?: Array<{
+      id: string;
+      metric_name: string;
+      current_value: string;
+      target_value: string;
+      status: string;
+    }>;
+  };
+};
 
 const ISSB_API_URL = process.env.NEXT_PUBLIC_ISSB_URL;
 const AUTH_TOKEN = process.env.NEXT_PUBLIC_TOKEN;
@@ -34,13 +73,13 @@ const Performance = ({
   topicId,
   quantitative_metrics,
   qualitative_metrics,
-}) => {
+}: PerformanceProps) => {
   const { addAlert } = useAlertActions();
   // State for quantitative metrics
-  const [quantitativeData, setQuantitativeData] = useState([]);
+  const [quantitativeData, setQuantitativeData] = useState<MetricData[]>([]);
 
   // State for qualitative metrics
-  const [qualitativeData, setQualitativeData] = useState([]);
+  const [qualitativeData, setQualitativeData] = useState<MetricData[]>([]);
 
   // Initialize quantitativeData from quantitative_metrics
   useEffect(() => {
@@ -85,7 +124,7 @@ const Performance = ({
   };
 
   // Delete a row from quantitative table
-  const deleteQuantitativeRow = async (index) => {
+  const deleteQuantitativeRow = async (index: number) => {
     const row = quantitativeData[index];
     if (row.id) {
       if (!AUTH_TOKEN) {
@@ -101,7 +140,8 @@ const Performance = ({
         }
       } catch (error) {
         console.error("Error deleting quantitative metric:", error);
-        addAlert({ type: 'error', title: 'Deletion Error', description: `Failed to delete metric: ${error.message}`, duration: 3000 });
+        const errorMessage = error instanceof Error ? error.message : 'Unknown error occurred';
+        addAlert({ type: 'error', title: 'Deletion Error', description: `Failed to delete metric: ${errorMessage}`, duration: 3000 });
         return;
       }
     }
@@ -109,15 +149,15 @@ const Performance = ({
   };
 
   // Update a field in quantitative table
-  const updateQuantitativeRow = (index, field, value) => {
+  const updateQuantitativeRow = (index: number, field: keyof typeof quantitativeData[0], value: string) => {
     const updatedData = [...quantitativeData];
-    updatedData[index][field] = value;
+    (updatedData[index] as any)[field] = value;
     updatedData[index].submitted = false;
     setQuantitativeData(updatedData);
   };
 
   // Submit or update quantitative metric to API
-  const submitQuantitativeMetric = async (index) => {
+  const submitQuantitativeMetric = async (index: number) => {
     const row = quantitativeData[index];
     if (!row.metric) {
       addAlert({ type: 'error', title: 'Validation Error', description: 'Please select a metric', duration: 3000 });
@@ -136,7 +176,7 @@ const Performance = ({
     try {
       let response;
       if (row.id) {
-        const payload = {};
+        const payload: QuantitativePayload = {};
         if (row.current !== "") payload.current_value = currentValue;
         if (row.target !== "") payload.target_value = targetValue;
         if (Object.keys(payload).length === 0) {
@@ -161,7 +201,7 @@ const Performance = ({
       }
 
       // Axios response has parsed data in response.data
-      const data = response.data;
+      const data: ApiResponse<any> = response.data;
 
       if (response.status !== 200) {
         throw new Error(`Failed to process quantitative metric: ${response.statusText}`);
@@ -170,7 +210,13 @@ const Performance = ({
       // Update quantitativeData with the response
       if (data?.topic?.quantitative_metrics) {
         setQuantitativeData(
-          data.topic.quantitative_metrics.map((metric) => ({
+          data.topic.quantitative_metrics.map((metric: {
+            id: string;
+            metric_name: string;
+            current_value: number;
+            target_value: number;
+            status: string;
+          }) => ({
             id: metric.id,
             metric: metric.metric_name,
             current: metric.current_value.toString(),
@@ -185,7 +231,8 @@ const Performance = ({
       }
     } catch (error) {
       console.error("Error submitting/updating quantitative metric:", error);
-      addAlert({ type: 'error', title: 'Submission Error', description: `Failed to process metric: ${error.message}`, duration: 3000 });
+      const errorMessage = error instanceof Error ? error.message : 'Unknown error occurred';
+      addAlert({ type: 'error', title: 'Submission Error', description: `Failed to process metric: ${errorMessage}`, duration: 3000 });
     }
   };
 
@@ -200,7 +247,7 @@ const Performance = ({
   };
 
   // Delete a row from qualitative table
-  const deleteQualitativeRow = async (index) => {
+  const deleteQualitativeRow = async (index: number) => {
     const row = qualitativeData[index];
     if (row.id) {
       if (!AUTH_TOKEN) {
@@ -216,7 +263,8 @@ const Performance = ({
         }
       } catch (error) {
         console.error("Error deleting qualitative metric:", error);
-        addAlert({ type: 'error', title: 'Deletion Error', description: `Failed to delete metric: ${error.message}`, duration: 3000 });
+        const errorMessage = error instanceof Error ? error.message : 'Unknown error occurred';
+        addAlert({ type: 'error', title: 'Deletion Error', description: `Failed to delete metric: ${errorMessage}`, duration: 3000 });
         return;
       }
     }
@@ -224,15 +272,15 @@ const Performance = ({
   };
 
   // Update a field in qualitative table
-  const updateQualitativeRow = (index, field, value) => {
+  const updateQualitativeRow = (index: number, field: keyof typeof qualitativeData[0], value: string) => {
     const updatedData = [...qualitativeData];
-    updatedData[index][field] = value;
+    (updatedData[index] as any)[field] = value;
     updatedData[index].submitted = false;
     setQualitativeData(updatedData);
   };
 
   // Submit or update qualitative metric to API
-  const submitQualitativeMetric = async (index) => {
+  const submitQualitativeMetric = async (index: number) => {
     const row = qualitativeData[index];
     if (!row.metric || row.current === "" || row.target === "" || !row.status) {
       addAlert({ type: 'error', title: 'Submission Error', description: 'Please select all fields (metric, current, target, status)', duration: 3000 });
@@ -245,7 +293,7 @@ const Performance = ({
     try {
       let response;
       if (row.id) {
-        const payload = {};
+        const payload: QualitativePayload = {};
         if (row.current !== "") payload.current_value = row.current;
         if (row.target !== "") payload.target_value = row.target;
         if (row.status) payload.status = row.status;
@@ -272,7 +320,7 @@ const Performance = ({
       }
 
       // Axios response has parsed data in response.data
-      const data = response.data;
+      const data: ApiResponse<any> = response.data;
 
       if (response.status !== 200) {
         throw new Error(`Failed to process qualitative metric: ${response.statusText}`);
@@ -281,7 +329,13 @@ const Performance = ({
       // Update qualitativeData with the response
       if (data?.topic?.qualitative_metrics) {
         setQualitativeData(
-          data.topic.qualitative_metrics.map((metric) => ({
+          data.topic.qualitative_metrics.map((metric: {
+            id: string;
+            metric_name: string;
+            current_value: string;
+            target_value: string;
+            status: string;
+          }) => ({
             id: metric.id,
             metric: metric.metric_name,
             current: metric.current_value,
@@ -296,18 +350,19 @@ const Performance = ({
       }
     } catch (error) {
       console.error("Error submitting/updating qualitative metric:", error);
-      addAlert({ type: 'error', title: 'Submission Error', description: `Failed to process metric: ${error.message}`, duration: 3000 });
+      const errorMessage = error instanceof Error ? error.message : 'Unknown error occurred';
+      addAlert({ type: 'error', title: 'Submission Error', description: `Failed to process metric: ${errorMessage}`, duration: 3000 });
     }
   };
 
   // Get measurement values for a given metric
-  const getMeasurementValues = (metric) => {
+  const getMeasurementValues = (metric: string) => {
     const item = Qualitative.find((q) => q.name === metric);
     return item ? item.measurement_values : [];
   };
 
   // Convert measurement values to Select-compatible format
-  const formatSelectData = (values) => {
+  const formatSelectData = (values: any[]) => {
     return values.map((value) => ({
       value: value.toString(),
       label: value.toString(),

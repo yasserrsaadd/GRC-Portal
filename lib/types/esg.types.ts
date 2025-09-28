@@ -65,3 +65,26 @@ export interface QualityAssuranceProps {
     quality_score?: number;
   };
 }
+
+interface QuantitativeMetric {
+  id?: string;
+  metric_name: string;
+  current_value: number;
+  target_value: number;
+  status: string;
+  metric_unit?: string;
+}
+
+interface QualitativeMetric {
+  id?: string;
+  metric_name: string;
+  current_value: string;
+  target_value: string;
+  status: string;
+}
+
+export interface PerformanceProps {
+  topicId: string;
+  quantitative_metrics?: QuantitativeMetric[];
+  qualitative_metrics?: QualitativeMetric[];
+}
