@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { FaUser } from "react-icons/fa";
 import { CalendarIcon, MapPinIcon, PhoneIcon, MailIcon } from "lucide-react";
@@ -11,13 +11,77 @@ import {
   HoverCardTrigger,
 } from "@/components/ui/hover-card";
 
+// Type definitions for the Comments component
+interface User {
+  id: number;
+  name: string;
+  email?: string;
+  phone?: string;
+  country?: string;
+  position?: string;
+  profile_image?: string;
+  organization_id: number;
+  status?: 'active' | 'inactive';
+  created_at?: string;
+}
+
+interface CommentAuthor {
+  id: number;
+  name: string;
+  image?: string;
+}
+
+interface TopicComment {
+  id: string | number;
+  comment_text: string;
+  created_at: string;
+  author: CommentAuthor;
+}
+
+interface CommentsProps {
+  topicId: string;
+  topicCommentsAttr?: TopicComment[];
+}
+
+interface DropdownPosition {
+  top: number;
+  left: number;
+}
+
+interface CreateCommentResponse {
+  topic: {
+    comments: TopicComment[];
+  };
+}
+
+interface CompanyUsersResponse {
+  users: User[];
+}
+
+interface UserHoverCardProps {
+  userId: string;
+  children: React.ReactNode;
+}
+
+// Helper function to safely extract error message
+const getErrorMessage = (error: unknown): string => {
+  if (error instanceof Error) {
+    return error.message;
+  }
+  if (typeof error === 'object' && error !== null && 'response' in error) {
+    const axiosError = error as any;
+    return axiosError.response?.data?.message || axiosError.message || 'Unknown error';
+  }
+  return 'Unknown error occurred';
+};
+
 const ISSB_API_URL = process.env.NEXT_PUBLIC_ISSB_URL;
 const API_URL = process.env.NEXT_PUBLIC_AUTH_URL;
 const AUTH_TOKEN = process.env.NEXT_PUBLIC_TOKEN;
 
 
-const createComment = async (topicId, commentText) => {
-  const response = await axios.post(
+const createComment = async (topicId: string, commentText: string): Promise<CreateCommentResponse> => {
+  const response = await axios.post<CreateCommentResponse>(
     `${ISSB_API_URL}/api/v1/topics/${topicId}/comments`,
     {
       comment_text: commentText
@@ -37,8 +101,8 @@ const createComment = async (topicId, commentText) => {
   return response.data;
 };
 
-const getAllCompanyUsers = async () => {
-  const response = await axios.get(
+const getAllCompanyUsers = async (): Promise<User[]> => {
+  const response = await axios.get<CompanyUsersResponse>(
     `${API_URL}/organizations/current/users?limit=1000`,
     {
       headers: {
@@ -50,45 +114,49 @@ const getAllCompanyUsers = async () => {
   return response.data.users;
 };
 
-function processHTMLForBackend(html) {
+function processHTMLForBackend(html: string): string | null {
   const tempDiv = document.createElement("div");
   tempDiv.innerHTML = html;
 
   // Replace each mention span with its data-mention value (which is now just @username)
   const mentions = tempDiv.querySelectorAll("span[data-mention]");
   mentions.forEach((span) => {
-    const textNode = document.createTextNode(span.dataset.mention);
-    span.parentNode.replaceChild(textNode, span);
+    const htmlSpan = span as HTMLElement;
+    const mentionText = htmlSpan.dataset.mention;
+    if (mentionText && span.parentNode) {
+      const textNode = document.createTextNode(mentionText);
+      span.parentNode.replaceChild(textNode, span);
+    }
   });
 
   return tempDiv.textContent;
 }
 
-const Comments = ({ topicId, topicCommentsAttr }) => {
-  const [topicComments, setTopicComments] = useState([]);
-  const [users, setUsers] = useState([]);
-  const [caretStartPos, SetCaretStartPos] = useState(0);
-  const [showMentionsDropdown, setShowMentionsDropdown] = useState(false);
-  const [mentionSearchTerm, setMentionSearchTerm] = useState("");
-  const [selectedMentionIndex, setSelectedMentionIndex] = useState(0);
-  const [dropdownPosition, setDropdownPosition] = useState({
+const Comments = ({ topicId, topicCommentsAttr }: CommentsProps) => {
+  const [topicComments, setTopicComments] = useState<TopicComment[]>([]);
+  const [users, setUsers] = useState<User[]>([]);
+  const [caretStartPos, SetCaretStartPos] = useState<number>(0);
+  const [showMentionsDropdown, setShowMentionsDropdown] = useState<boolean>(false);
+  const [mentionSearchTerm, setMentionSearchTerm] = useState<string>("");
+  const [selectedMentionIndex, setSelectedMentionIndex] = useState<number>(0);
+  const [dropdownPosition, setDropdownPosition] = useState<DropdownPosition>({
     top: 0,
     left: 0,
   });
-  const inputRef = useRef();
+  const inputRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     (async () => setUsers(await getAllCompanyUsers()))();
     setTopicComments(topicCommentsAttr || []);
   }, [topicCommentsAttr]);
 
-  const handleSubmitComment = async () => {
+  const handleSubmitComment = async (): Promise<void> => {
     const inputElement = inputRef.current;
     if (!inputElement) return;
 
     const processedText = processHTMLForBackend(inputElement.innerHTML);
 
-    if (!processedText.trim()) return;
+    if (!processedText?.trim()) return;
 
     try {
       let new_comments = (await createComment(topicId, processedText)).topic
@@ -98,11 +166,11 @@ const Comments = ({ topicId, topicCommentsAttr }) => {
       inputElement.innerHTML = ""; // Clear input
     } catch (error) {
       console.error("Error adding comment:", error);
-      alert(`Failed to add comment: ${error.message}`);
+      alert(`Failed to add comment: ${getErrorMessage(error)}`);
     }
   };
 
-  const handleCommentInputKeyDown = (event) => {
+  const handleCommentInputKeyDown = (event: React.KeyboardEvent<HTMLDivElement>): void => {
     // Handle mention dropdown navigation
     if (showMentionsDropdown) {
       const filteredUsers = users.filter((user) =>
@@ -184,15 +252,14 @@ const Comments = ({ topicId, topicCommentsAttr }) => {
     }, 0);
   };
 
-  const handleCommentButtonClick = async () => {
+  const handleCommentButtonClick = async (): Promise<void> => {
     await handleSubmitComment();
   };
 
-
-
-  const getCaretPosition = (element) => {
+  const getCaretPosition = (element: HTMLElement): void => {
     const sel = window.getSelection();
     if (
+      sel &&
       sel.rangeCount > 0 &&
       sel.anchorNode &&
       element.contains(sel.anchorNode)
@@ -204,7 +271,7 @@ const Comments = ({ topicId, topicCommentsAttr }) => {
     }
   };
 
-  const handleMentionSelect = (user) => {
+  const handleMentionSelect = (user: User): void => {
     const inputElement = inputRef.current;
     if (!inputElement) return;
 
@@ -219,9 +286,7 @@ const Comments = ({ topicId, topicCommentsAttr }) => {
     // Use TreeWalker to find the text node containing the "@" symbol
     const walker = document.createTreeWalker(
       inputElement,
-      NodeFilter.SHOW_TEXT,
-      null,
-      false
+      NodeFilter.SHOW_TEXT
     );
 
     let currentNode = null;
@@ -230,7 +295,10 @@ const Comments = ({ topicId, topicCommentsAttr }) => {
     let matchStartOffset = -1;
 
     while ((currentNode = walker.nextNode())) {
-      const nodeLength = currentNode.textContent.length;
+      const nodeText = currentNode.textContent;
+      if (!nodeText) continue;
+
+      const nodeLength = nodeText.length;
 
       // Check if "@" is within this node
       const nodeStartIndex = cumulativeLength;
@@ -254,17 +322,18 @@ const Comments = ({ topicId, topicCommentsAttr }) => {
     // Create mention span
     const span = document.createElement("span");
     span.setAttribute("data-mention", mentionText); // Full backend format
-    span.setAttribute("data-user-id", user.id);
+    span.setAttribute("data-user-id", user.id.toString());
     span.setAttribute("data-user-name", user.name);
     span.className = "font-bold text-[#3B82F6] bg-[#cce9fc] px-2 rounded cursor-pointer"; // Match the comment style
-    span.contentEditable = false; // Make mention non-editable
+    span.contentEditable = "false"; // Make mention non-editable
     span.title = `${user.name} - ${user.email || 'No email'}`; // Tooltip with basic info
     span.textContent = `@${user.name}`; // Display @name to match comments
 
     // Create range and replace content
     const range = document.createRange();
     range.setStart(matchNode, matchStartOffset);
-    range.setEnd(matchNode, Math.min(matchEndOffset, matchNode.textContent.length));
+    const nodeTextLength = matchNode.textContent?.length || 0;
+    range.setEnd(matchNode, Math.min(matchEndOffset, nodeTextLength));
 
     // Delete the @ and any characters typed after it
     range.deleteContents();
@@ -279,16 +348,18 @@ const Comments = ({ topicId, topicCommentsAttr }) => {
 
     // Position cursor after the space
     const selection = window.getSelection();
-    range.setStartAfter(spaceNode);
-    range.collapse(true);
-    selection.removeAllRanges();
-    selection.addRange(range);
+    if (selection) {
+      range.setStartAfter(spaceNode);
+      range.collapse(true);
+      selection.removeAllRanges();
+      selection.addRange(range);
+    }
 
     inputElement.focus();
     setShowMentionsDropdown(false);
   };
 
-  const convertTextToMentions = (element) => {
+  const convertTextToMentions = (element: HTMLElement): void => {
     // Skip if element already contains mention spans to avoid interference
     if (element.querySelector("span[data-mention]")) {
       return;
@@ -296,9 +367,7 @@ const Comments = ({ topicId, topicCommentsAttr }) => {
 
     const walker = document.createTreeWalker(
       element,
-      NodeFilter.SHOW_TEXT,
-      null,
-      false
+      NodeFilter.SHOW_TEXT
     );
     const nodes = [];
 
@@ -308,6 +377,8 @@ const Comments = ({ topicId, topicCommentsAttr }) => {
 
     nodes.forEach((node) => {
       const text = node.textContent;
+      if (!text) return;
+
       const regex = /@(\w+(?:\s+\w+)*)/g;
       let match;
 
@@ -323,10 +394,10 @@ const Comments = ({ topicId, topicCommentsAttr }) => {
           // Create mention span
           const span = document.createElement("span");
           span.setAttribute("data-mention", mentionText); // Full backend format
-          span.setAttribute("data-user-id", user.id);
+          span.setAttribute("data-user-id", user.id.toString());
           span.setAttribute("data-user-name", user.name);
           span.className = "font-bold text-[#3B82F6] bg-[#cce9fc] px-2 rounded cursor-pointer";
-          span.contentEditable = false; // Make mention non-editable
+          span.contentEditable = "false"; // Make mention non-editable
           span.title = `${user.name} - ${user.email || 'No email'}`; // Tooltip with basic info
           span.textContent = `@${user.name}`; // Display @name to match comments
 
@@ -339,10 +410,12 @@ const Comments = ({ topicId, topicCommentsAttr }) => {
 
           // Move selection after the mention
           const selection = window.getSelection();
-          range.setStartAfter(span);
-          range.collapse(true);
-          selection.removeAllRanges();
-          selection.addRange(range);
+          if (selection) {
+            range.setStartAfter(span);
+            range.collapse(true);
+            selection.removeAllRanges();
+            selection.addRange(range);
+          }
         }
       }
     });
@@ -362,22 +435,22 @@ const Comments = ({ topicId, topicCommentsAttr }) => {
     }, 100);
   };
 
-  const UserHoverCard = ({ userId, children }) => {
+  const UserHoverCard = ({ userId, children }: UserHoverCardProps) => {
     const user = users.find(u => u.id === parseInt(userId));
 
     if (!user) {
-      return children;
+      return <>{children}</>;
     }
 
-    const formatDateJoined = (dateStr) => {
+    const formatDateJoined = (dateStr: string): string => {
       const date = new Date(dateStr);
       return `Joined ${date.toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}`;
     };
 
-    const getInitials = (name) => {
+    const getInitials = (name: string): string => {
       return name
         .split(' ')
-        .map(word => word[0])
+        .map((word: string) => word[0])
         .join('')
         .toUpperCase()
         .slice(0, 2);
@@ -434,8 +507,8 @@ const Comments = ({ topicId, topicCommentsAttr }) => {
                 {user.status && (
                   <div className="mt-2">
                     <span className={`inline-flex items-center px-2 py-1 rounded-full text-xs font-medium ${user.status === 'active'
-                        ? 'bg-green-100 text-green-800'
-                        : 'bg-gray-100 text-gray-800'
+                      ? 'bg-green-100 text-green-800'
+                      : 'bg-gray-100 text-gray-800'
                       }`}>
                       {user.status}
                     </span>
@@ -449,8 +522,8 @@ const Comments = ({ topicId, topicCommentsAttr }) => {
     );
   };
 
-  const formatCommentText = (text) => {
-    const parts = [];
+  const formatCommentText = (text: string): (string | React.ReactElement)[] => {
+    const parts: (string | React.ReactElement)[] = [];
     // Regex to match @tag{organization_id-user_id-username} format
     const mentionRegex = /@tag\{(\d+)-(\d+)-(.*?)\}/g;
     let lastIndex = 0;
@@ -486,8 +559,8 @@ const Comments = ({ topicId, topicCommentsAttr }) => {
     return parts.length > 0 ? parts : [text];
   };
 
-  const formatDate = (isoDate) => {
-    const options = {
+  const formatDate = (isoDate: string): string => {
+    const options: Intl.DateTimeFormatOptions = {
       year: "numeric",
       month: "long",
       day: "numeric",
@@ -509,7 +582,7 @@ const Comments = ({ topicId, topicCommentsAttr }) => {
               ref={inputRef}
               className="w-full bg-white dark:bg-[#2c2c2c] rounded px-1 py-2 focus:outline-none border border-accent focus:border-slate-400"
               contentEditable
-              placeholder="Enter any additional remarks or comments here..."
+              data-placeholder="Enter any additional remarks or comments here..."
               onKeyDown={handleCommentInputKeyDown}
               onInput={handleCommentInput}
               onBlur={() =>
@@ -517,7 +590,8 @@ const Comments = ({ topicId, topicCommentsAttr }) => {
               }
               onClick={(e) => {
                 // Prevent editing mention spans
-                if (e.target.hasAttribute && e.target.hasAttribute('data-mention')) {
+                const target = e.target as HTMLElement;
+                if (target.hasAttribute && target.hasAttribute('data-mention')) {
                   e.preventDefault();
                 }
               }}
