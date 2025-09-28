@@ -47,7 +47,7 @@ type QualitativePayload = {
   status?: string;
 };
 
-type ApiResponse<T> = {
+type ApiResponse = {
   topic: {
     quantitative_metrics?: Array<{
       id: string;
@@ -201,7 +201,7 @@ const Performance = ({
       }
 
       // Axios response has parsed data in response.data
-      const data: ApiResponse<any> = response.data;
+      const data: ApiResponse = response.data;
 
       if (response.status !== 200) {
         throw new Error(`Failed to process quantitative metric: ${response.statusText}`);
@@ -320,7 +320,7 @@ const Performance = ({
       }
 
       // Axios response has parsed data in response.data
-      const data: ApiResponse<any> = response.data;
+      const data: ApiResponse = response.data;
 
       if (response.status !== 200) {
         throw new Error(`Failed to process qualitative metric: ${response.statusText}`);
