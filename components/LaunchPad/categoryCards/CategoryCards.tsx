@@ -6,31 +6,28 @@ import React from 'react'
 
 const cards = [
     {
-      icon: <LuShieldCheck color="#055091" />,
+      icon: <LuShieldCheck color="text-accent" />,
       title: "GRC",
       subtitle: "Governance, Risk & Compliance",
       modules: "6 modules",
-      bgColor: "bg-[var(--brand-50)]",
-      textColor: "#055091",
-      borderColor: "border-[var(--brand-700)]"
+      bgColor: "bg-brand-light",
+      borderColor: "border-accent"
     },
     {
-      icon: <FiGlobe color="#0F842C" />,
+      icon: <FiGlobe color="text-success" />,
       title: "Sustainability",
       subtitle: "ESG reporting & performance",
       modules: "10 modules",
-      bgColor: "bg-[var(--success-100)]",
-      textColor: "#0F842C",
-      borderColor: "border-[var(--success-600)]",
+      bgColor: "bg-success-soft",
+      borderColor: "border-success",
     },
     {
-      icon: <SlLayers color="#E69F00" />,
+      icon: <SlLayers color="text-warning" />,
       title: "Supply & Resilience",
       subtitle: "Continuity & supply chain",
       modules: "4 modules",
-      bgColor: "bg-[var(--warning-50)]",
-      textColor: "#E69F00",
-      borderColor: "border-[var(--warning-300)]"
+      bgColor: "bg-warning-soft",
+      borderColor: "border-warning"
     }
   ];
 

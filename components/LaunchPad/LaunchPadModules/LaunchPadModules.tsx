@@ -2,7 +2,6 @@ import {
   IntegratedRiskHomeIcon,
   StrategyManagementHomeIcon,
   BoardGovernanceHomeIcon,
-  CSRDReadinessHomeIcon,
   AntiGreenwashingHomeIcon,
   ESGDueDiligenceHomeIcon,
   EmissionsCalculationHomeIcon,
@@ -21,13 +20,13 @@ import {
   DocVaultHomeIcon
 
 } from '@/public/assets/launchPadIcons';
-import Link from 'next/link';
 import React from 'react'
 import { FaClipboardCheck } from 'react-icons/fa';
 import { FiGlobe } from "react-icons/fi";
-import { IoMdStar, IoMdStarOutline } from 'react-icons/io';
+import { IoMdStarOutline } from 'react-icons/io';
 import { LuShieldCheck } from "react-icons/lu";
 import { SlLayers } from "react-icons/sl";
+import ModulCard from '../ModulCard/ModulCard';
 
 
 interface LaunchPadModulesProps {
@@ -38,24 +37,24 @@ interface LaunchPadModulesProps {
 const cards = [
   {
     icon: <LuShieldCheck />,
-    title: "GRC",
-    bgColor: "bg-[var(--brand-50)]",
-    textColor: "text-[var(--brand-700)]",
-    borderColor: "border-[var(--brand-700)]"
+    title: "GRC",      bgColor: "bg-brand-light",
+    borderColor: "border-accent"
+    ,
+    textColor: "text-accent",
   },
   {
     icon: <FiGlobe />,
     title: "Sustainability",
-    bgColor: "bg-[var(--success-100)]",
-    textColor: "text-[var(--success-700)]",
-    borderColor: "border-[var(--success-600)]",
+    bgColor: "bg-success-soft",
+    borderColor: "border-success",
+    textColor: "text-success",
   },
   {
     icon: <SlLayers />,
     title: "Supply & Resilience",
-    bgColor: "bg-[var(--warning-50)]",
-    textColor: "text-[var(--warning-500)]",
-    borderColor: "border-[var(--warning-300)]"
+    textColor: "text-warning",      
+    bgColor: "bg-warning-soft",
+    borderColor: "border-warning"
   }
 ];
 
@@ -67,7 +66,8 @@ const modulesData = [
     icon: <IntegratedRiskHomeIcon />,
     category: ["Module", "GRC"],
     fullCategoryNames: ["Module", "GRC"],
-    link: "/grc/integrated-risk-management"
+    link: "/grc/integrated-risk-management",
+    own: true
   },
   {
     id: 2,
@@ -76,7 +76,8 @@ const modulesData = [
     icon: <StrategyManagementHomeIcon />,
     category: ["Module", "GRC"],
     fullCategoryNames: ["Module", "GRC"],
-    link: ""
+    link: "",
+    own: false
   },
   {
     id: 3,
@@ -85,7 +86,8 @@ const modulesData = [
     icon: <BoardGovernanceHomeIcon />,
     category: ["Module", "GRC"],
     fullCategoryNames: ["Module", "GRC"],
-    link: ""
+    link: "",
+    own: true
   },
   {
     id: 4,
@@ -95,7 +97,8 @@ const modulesData = [
     // icon: <CSRDReadinessHomeIcon />,
     category: ["Module", "GRC"],
     fullCategoryNames: ["Module", "GRC"],
-    link: ""
+    link: "",
+    own: false
   },
   {
     id: 5,
@@ -104,7 +107,8 @@ const modulesData = [
     icon: <AntiGreenwashingHomeIcon />,
     category: ["Module", "GRC"],
     fullCategoryNames: ["Module", "GRC"],
-    link: ""
+    link: "",
+    own: true
   },
   {
     id: 6,
@@ -113,7 +117,8 @@ const modulesData = [
     icon: <ESGDueDiligenceHomeIcon />,
     category: ["Module", "GRC"],
     fullCategoryNames: ["Module", "GRC"],
-    link: ""
+    link: "",
+    own: false
   },
   {
     id: 7,
@@ -122,7 +127,8 @@ const modulesData = [
     icon: <EmissionsCalculationHomeIcon />,
     category: ["Module", "Sustainability"],
     fullCategoryNames: ["Module", "Sustainability"],
-    link: ""
+    link: "",
+    own: true
   },
   {
     id: 8,
@@ -131,7 +137,8 @@ const modulesData = [
     icon: <ConnectorsHomeIcon />,
     category: ["Module", "Sustainability"],
     fullCategoryNames: ["Module", "Sustainability"],
-    link: ""
+    link: "",
+    own: false
   },
   {
     id: 9,
@@ -140,7 +147,8 @@ const modulesData = [
     icon: <DecarbonisationHomeIcon />,
     category: ["Module", "Sustainability"],
     fullCategoryNames: ["Module", "Sustainability"],
-    link: ""
+    link: "",
+    own: true
   },
   {
     id: 10,
@@ -149,7 +157,8 @@ const modulesData = [
     icon: <FinancedEmissionsHomeIcon />,
     category: ["Module", "Sustainability"],
     fullCategoryNames: ["Module", "Sustainability"],
-    link: ""
+    link: "",
+    own: false
   },
   {
     id: 11,
@@ -158,7 +167,8 @@ const modulesData = [
     icon: <GreenSightHomeIcon />,
     category: ["Module", "Sustainability"],
     fullCategoryNames: ["Module", "Sustainability"],
-    link: ""
+    link: "",
+    own: true
   },
   {
     id: 12,
@@ -167,7 +177,8 @@ const modulesData = [
     icon: <StakeholderEngagementHomeIcon />,
     category: ["Module", "Sustainability"],
     fullCategoryNames: ["Module", "Sustainability"],
-    link: ""
+    link: "",
+    own: false
   },
   {
     id: 13,
@@ -176,7 +187,8 @@ const modulesData = [
     icon: <DoubleMaterialityHomeIcon />,
     category: ["Module", "Sustainability"],
     fullCategoryNames: ["Module", "Sustainability"],
-    link: ""
+    link: "",
+    own: true
   },
   {
     id: 14,
@@ -185,7 +197,8 @@ const modulesData = [
     icon: <NewIssbReportingSuiteIcon />,
     category: ["Module", "Sustainability"],
     fullCategoryNames: ["Module", "Sustainability"],
-    link: ""
+    link: "",
+    own: false
   },
   {
     id: 15,
@@ -194,7 +207,8 @@ const modulesData = [
     icon: <SDGAlignmentHomeIcon />,
     category: ["Module", "Sustainability"],
     fullCategoryNames: ["Module", "Sustainability"],
-    link: ""
+    link: "",
+    own: true
   },
   {
     id: 16,
@@ -203,7 +217,8 @@ const modulesData = [
     icon: <FinanceGuardIcon />,
     category: ["Module", "Sustainability"],
     fullCategoryNames: ["Module", "Sustainability"],
-    link: ""
+    link: "",
+    own: false
   },
   {
     id: 17,
@@ -212,7 +227,8 @@ const modulesData = [
     icon: <IntegratedBcdrpHomeIcon />,
     category: ["Module", "Supply"],
     fullCategoryNames: ["Module", "Supply & Resilience"],
-    link: ""
+    link: "",
+    own: true
   },
   {
     id: 18,
@@ -221,7 +237,8 @@ const modulesData = [
     icon: <SupplyChainHomeIcon />,
     category: ["Module", "Supply"],
     fullCategoryNames: ["Module", "Supply & Resilience"],
-    link: ""
+    link: "",
+    own: false
   },
   {
     id: 19,
@@ -230,7 +247,8 @@ const modulesData = [
     icon: <ChainSightIcon />,
     category: ["Module", "Supply"],
     fullCategoryNames: ["Module", "Supply & Resilience"],
-    link: ""
+    link: "",
+    own: true
   },
   {
     id: 20,
@@ -239,7 +257,8 @@ const modulesData = [
     icon: <DocVaultHomeIcon />,
     category: ["Module", "Supply"],
     fullCategoryNames: ["Module", "Supply & Resilience"],
-    link: ""
+    link: "",
+    own: false
   }
 ];
 
@@ -257,23 +276,30 @@ const LaunchPadModules: React.FC<LaunchPadModulesProps> = ({ activeCategory, set
 
         {/* buttons */}
         <div className="flex ">
+        <button
+            title="Own"
+            className={`flex items-center gap-2 px-3 py-2 rounded-xl border-2 border-[var(--gray-200)] transition-all duration-200 hover:shadow-lg cursor-pointer ml-4`}
+            style={{
+              fontWeight: 500
+            }}
+            // onClick handler can be added as needed
+          >
+            <IoMdStarOutline className="text-xl" />
+            <span className="text-sm">Own</span>
+          </button>
+
           <button
             title="All"
-            className={`flex items-center gap-3 px-4 py-2 rounded-xl border-2 transition-all duration-200 hover:shadow-lg cursor-pointer ml-4`}
-            style={{
-              backgroundColor: activeCategory == null ? '#359A9B' : '#F3F6F6',
-              borderColor: activeCategory == null ? '#055091' : '#D1D5DB',
-              color: activeCategory == null ? 'white' : '#6B7280'
-            }}
+            className={`${activeCategory == null ? 'bg-accent':''} flex items-center gap-3 px-4 py-2 rounded-xl border-2 transition-all duration-200 hover:shadow-lg cursor-pointer ml-4`}
             onClick={() => {
-              // setCurrentActiveModule(card.title);
               setActiveCategory(null);
             }}
           >
-            <div className={`text-sm ${activeCategory == null ? 'text-white' : '#6B7280'}`}>
+            <div className={`text-sm ${activeCategory == null ? 'text-primary' : ''}`}>
               All
             </div>
           </button>
+
 
           {cards.map((card, index) => {
             return (
@@ -284,7 +310,7 @@ const LaunchPadModules: React.FC<LaunchPadModulesProps> = ({ activeCategory, set
                   ${card.title == activeCategory ? 'bg-accent' : card.bgColor}
                   ${card.borderColor}
                   // ${card.title == activeCategory ? 'text-white' : card.textColor}
-                  flex items-center gap-3 px-4 py-2 rounded-xl border-2 transition-all duration-200 hover:shadow-lg cursor-pointer ml-4`}
+                  flex items-center gap-2 px-3 py-2 rounded-xl border-2 transition-all duration-200 hover:shadow-lg cursor-pointer ml-4`}
                 onClick={() => {
                   // setCurrentActiveModule(card.title);
                   setActiveCategory(card.title);
@@ -309,50 +335,11 @@ const LaunchPadModules: React.FC<LaunchPadModulesProps> = ({ activeCategory, set
           modulesData.filter(module => {
             return module.fullCategoryNames.includes(activeCategory || "") || activeCategory === null;
           }).map((module, index) => (
-            <Link href={module.link} key={index} className="border-2 border-[var(--gray-300)] block min-h-[10rem] shadow-sm rounded-2xl p-4 py-4 relative">
-
-              <div className='absolute right-1.5 top-1.5 h-8 w-8 flex items-center justify-center rounded-full border-2 border-[var(--warning-400)]'>
-                <IoMdStar className='text-[var(--warning-400)]' />
-                {/* <IoMdStarOutline /> */}
-              </div>
-
-              {/* Header with icon and title */}
-              <div className="flex items-start gap-4">
-                {/* Icon */}
-                <div className={`${module.id == 4 ? 'text-[var(--brand-700)]' : ''} w-12 h-12 flex items-center justify-center rounded-xl flex-shrink-0 bg-[var(--brand-50)] p-2`}>
-                  {module.icon}
-                </div>
-
-                {/* Title section */}
-                <div className='w-full'>
-                  <div className="flex-1 w-full">
-                    <div className="">
-                      <h1 className="text-lg w-[85%] font-bold mb-2 leading-tight flex-1">
-                        {module.title}
-                      </h1>
-                      {/* <div className='h-8 w-8 flex items-center justify-center rounded-full border-2 border-[var(--warning-400)]'>
-                        <IoMdStar className='text-[var(--warning-400)]' />
-                        <IoMdStarOutline />
-                      </div> */}
-
-                    </div>
-                    <p className="text-base">
-                      {module.subtitle}
-                    </p>
-
-                  </div>
-                  <div className="flex flex-wrap gap-3 mt-2">
-                    {module.category.map((cat, catIndex) => (
-                      <div key={catIndex} className={`${catIndex == 0 ? 'border-2 border-strong bg-inset' : 'bg-inset'} flex flex-col gap-1 rounded-2xl p-1 px-2`}>
-                        <span className="text-sm font-semibold">{cat}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-                {/* Footer */}
-              </div>
-
-            </Link>
+            <ModulCard
+            module={module}
+            key={index}
+            
+            />
           ))
         }
       </div>
