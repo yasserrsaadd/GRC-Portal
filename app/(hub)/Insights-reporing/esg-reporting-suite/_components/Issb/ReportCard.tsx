@@ -3,6 +3,8 @@ import { FaArrowRightLong } from "react-icons/fa6";
 import { TbClipboardText } from "react-icons/tb";
 import { WiTime4 } from "react-icons/wi";
 import { ReportID } from "@/public/assets/icons";
+import { ReportCardProps } from "@/lib/types";
+
 
 const ReportCard = ({
   previousReportid,
@@ -10,7 +12,7 @@ const ReportCard = ({
   status,
   createdAt,
   updatedAt,
-}) => (
+}: ReportCardProps) => (
   <Link
     href={`/Insights-reporing/esg-reporting-suite/previouse-report/${previousReportid}?framework=${encodeURIComponent(framework)}&status=${encodeURIComponent(status)}`}
     className="flex hover:border-[#2C5A8C] items-center rounded-xl w-full cursor-pointer border-2 bg-[#FFFFFF] p-4 shadow-sm transition-all mb-4 dark:bg-[#282828] dark:text-white border-[#E8E7EA]"

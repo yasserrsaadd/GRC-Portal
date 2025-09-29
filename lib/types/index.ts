@@ -18,5 +18,6 @@ export type {
   UserOption,
   DocVaultUploadResponse,
   EvidenceApiResponse,
-  CompanyUsersResponse
+  CompanyUsersResponse,
+  ReportCardProps
 } from './esg.types';

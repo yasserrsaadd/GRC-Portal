@@ -157,3 +157,11 @@ export interface EvidenceApiResponse {
 export interface CompanyUsersResponse {
   users: CompanyUser[];
 }
+
+export interface ReportCardProps {
+  previousReportid: string;
+  framework: string;
+  status: string;
+  createdAt: string;
+  updatedAt: string;
+}
