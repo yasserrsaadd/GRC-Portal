@@ -6,28 +6,31 @@ import React from 'react'
 
 const cards = [
     {
-      icon: <LuShieldCheck color="text-accent" />,
+      icon: <LuShieldCheck />,
       title: "GRC",
       subtitle: "Governance, Risk & Compliance",
       modules: "6 modules",
       bgColor: "bg-brand-light",
-      borderColor: "border-accent"
+      borderColor: "border-accent",
+      textColor: "text-accent"
     },
     {
-      icon: <FiGlobe color="text-success" />,
+      icon: <FiGlobe />,
       title: "Sustainability",
       subtitle: "ESG reporting & performance",
       modules: "10 modules",
       bgColor: "bg-success-soft",
       borderColor: "border-success",
+      textColor: "text-success"
     },
     {
-      icon: <SlLayers color="text-warning" />,
+      icon: <SlLayers />,
       title: "Supply & Resilience",
       subtitle: "Continuity & supply chain",
       modules: "4 modules",
       bgColor: "bg-warning-soft",
-      borderColor: "border-warning"
+      borderColor: "border-warning",
+      textColor: "text-warning"
     }
   ];
 
@@ -51,7 +54,7 @@ const CategoryCards: React.FC<CategoryCardsProps> = ({ setActiveCategory }) => {
             <div className="flex items-start justify-between mb-4">
               <div className="flex items-center gap-3">
                 <div 
-                  className="p-2 rounded-lg bg-page shadow-sm"
+                  className={`${card.textColor} p-2 rounded-lg bg-page shadow-sm`}
                 >
                   {IconComponent}
                 </div>
