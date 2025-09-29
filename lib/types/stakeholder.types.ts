@@ -80,3 +80,76 @@ export interface Interaction {
   reporter?: Reporter;
   involvedPersons?: InvolvedPerson[];
 }
+
+export interface FeedbackStatics {
+  totalFeedbacks: number;
+  pendingResponse: number;
+  avgSatisfactionScore: number;
+  positiveSentiment: number;
+  improvementsImplemented: number;
+  avgResponseTime: number;
+  positiveFeedbackVsLastMonth: {
+    thisMonth: number;
+    lastMonth: number;
+    percentChange: number;
+  };
+  responseTimeVsLastQuarter: {
+    currentQuarter: number;
+    lastQuarter: number;
+    percentImprovement: number;
+  };
+  followUpCompletionRate: number;
+  breakdown: {
+    byStatus: {
+      open: number;
+      inProgress: number;
+      resolved: number;
+      closed: number;
+      rejected: number;
+    };
+    byType: {
+      complaint: number;
+      suggestion: number;
+      praise: number;
+      question: number;
+      bugReport: number;
+      other: number;
+    };
+  };
+  trends: {
+    thisMonth: number;
+    lastMonth: number;
+    percentChange: number;
+  };
+}
+
+export interface Stat {
+  title: string;
+  number: number | string
+  label: string;
+}
+export interface FeedbackTrend {
+  icon: IconType;
+  value: number;
+  label: string;
+  title: string;
+}
+
+export interface Feedbacks {
+  id: string;
+  type: string;
+  summary: string;
+  details: string;
+  followUpAction: string | null;
+  followUpDueAt: string | null;
+  source: string;
+  status: string;
+  contact: string | null;
+  category: string;
+  team: string;
+  regulatory: string;
+  label: string;
+  score: number;
+  createdAt: string;
+  updatedAt: string;
+}

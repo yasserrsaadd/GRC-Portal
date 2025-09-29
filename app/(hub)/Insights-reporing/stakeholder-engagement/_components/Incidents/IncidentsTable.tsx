@@ -3,7 +3,7 @@ import * as React from "react"
 import { createColumnHelper } from "@tanstack/react-table"
 import { DataTable } from "../common/data-table"
 import { Button } from "@/components/common"
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog"
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import { FaEye, FaPlus } from "react-icons/fa"
 import { Interaction } from "@/lib/types/stakeholder.types"
 import { impactStyles, priorityStyles, statusStyles } from "../../utils/styles"
@@ -42,7 +42,6 @@ const filterConfigs = [
   },
 ]
 
-
 function IncidentsTable() {
   const [isDialogOpen, setIsDialogOpen] = React.useState(false)
   const [selectedInteraction, setSelectedInteraction] = React.useState<Interaction | null>(null);
@@ -66,7 +65,7 @@ function IncidentsTable() {
       header: () => "UID",
       cell: (info) => {
         const index = info.row.index + 1
-        return <span className="font-medium">S-{String(index).padStart(3, '0')}</span>
+        return <span className="font-medium">I-{String(index).padStart(3, '0')}</span>
       }
     }),
     columnHelper.accessor("title", {
@@ -182,9 +181,6 @@ function IncidentsTable() {
         <div>
           <DialogHeader>
             <DialogTitle className="py-3 border-b border-subtle">New Stakeholder Interaction / Incident Report</DialogTitle>
-            {/* <DialogDescription>
-            incidents
-          </DialogDescription> */}
           </DialogHeader>
           {/* Content*/}
           <IncidentsForm onClose={handleCloseDialog} />
@@ -196,7 +192,6 @@ function IncidentsTable() {
     },
     // add another dialog
   ]
-
 
   React.useEffect(() => {
     const fetchInteractions = async () => {
@@ -238,8 +233,6 @@ function IncidentsTable() {
             <DialogTitle className="py-3 border-b border-subtle">
               Incident Details
             </DialogTitle>
-            {/* <DialogDescription>
-          </DialogDescription> */}
           </DialogHeader>
           <InteractionDetails data={selectedInteraction} onClose={() => setIsDetailsOpen(false)} />
         </DialogContent>

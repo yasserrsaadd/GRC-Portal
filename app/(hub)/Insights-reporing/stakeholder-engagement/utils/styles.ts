@@ -33,3 +33,12 @@ export const impactStyles: Record<string, string> = {
   low: "bg-[#FFF8E7] text-[#FBB90D]",
   critical: "bg-[#FFE9E9] text-[#EA0B0B]",
 };
+
+export const feedStatusStyles: Record<string, string> = {
+  open: "bg-[#E6F7EA] text-[#08B12D]",
+  "in-progress": "bg-[#F8CB5D59] text-[#9F651D]",
+  rejected: "bg-[#FFE9E9] text-[#EA0B0B]",
+  resolved: "bg-[#007AFF26] text-[#0088FF]",
+  closed: "bg-[#F2F2F7] text-[#565E5E]",
+  default: "bg-red-300 text-red-800",
+};
