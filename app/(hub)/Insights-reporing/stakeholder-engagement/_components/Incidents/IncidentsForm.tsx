@@ -19,7 +19,7 @@ const AUTH_TOKEN = process.env.NEXT_PUBLIC_TOKEN;
 
 function IncidentsForm({ onClose }: InteractionFormProps) {
   const { addAlert } = useAlert()
-
+  const [isSubmiting, setIsSubmiting] = React.useState(false)
   const [formData, setFormData] = React.useState({
     title: "",
     type: "",
@@ -30,7 +30,6 @@ function IncidentsForm({ onClose }: InteractionFormProps) {
     description: "",
     regulatory: ""
   })
-  const [isUpdating, setIsUpdating] = React.useState(false)
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target
@@ -47,7 +46,7 @@ function IncidentsForm({ onClose }: InteractionFormProps) {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    setIsUpdating(true)
+    setIsSubmiting(true)
 
     try {
       const response = await fetch(`${API_URL}/stakeholder-interactions`, {
@@ -83,7 +82,7 @@ function IncidentsForm({ onClose }: InteractionFormProps) {
           const errorData = await response.json()
           errorMessage = errorData.message || errorMessage
         } catch {
-          
+
         }
         addAlert({
           type: 'error',
@@ -98,7 +97,7 @@ function IncidentsForm({ onClose }: InteractionFormProps) {
         description: "An error occurred while submitting the form. Please try again later.",
       })
     } finally {
-      setIsUpdating(false)
+      setIsSubmiting(false)
     }
   }
 
@@ -157,8 +156,8 @@ function IncidentsForm({ onClose }: InteractionFormProps) {
             type="text"
             value={formData.title}
             onChange={handleInputChange}
+            disabled={isSubmiting}
             placeholder="Enter interaction title"
-            disabled={isUpdating}
             className={INPUT_CLASS}
           />
         </div>
@@ -169,7 +168,7 @@ function IncidentsForm({ onClose }: InteractionFormProps) {
             <Select
               name="type"
               onValueChange={(value) => handleSelectChange("type", value)}
-              disabled={isUpdating}
+              disabled={isSubmiting}
               required
             >
               <SelectTrigger className={SELECT_TRIGGER_CLASS}>
@@ -190,7 +189,7 @@ function IncidentsForm({ onClose }: InteractionFormProps) {
             <Select
               name="priority"
               onValueChange={(value) => handleSelectChange("priority", value)}
-              disabled={isUpdating}
+              disabled={isSubmiting}
               required
             >
               <SelectTrigger className={SELECT_TRIGGER_CLASS}>
@@ -213,7 +212,7 @@ function IncidentsForm({ onClose }: InteractionFormProps) {
             <Select
               name="impact"
               onValueChange={(value) => handleSelectChange("impact", value)}
-              disabled={isUpdating}
+              disabled={isSubmiting}
               required
             >
               <SelectTrigger className={SELECT_TRIGGER_CLASS}>
@@ -234,7 +233,7 @@ function IncidentsForm({ onClose }: InteractionFormProps) {
             <Select
               name="team"
               onValueChange={(value) => handleSelectChange("team", value)}
-              disabled={isUpdating}
+              disabled={isSubmiting}
               required
             >
               <SelectTrigger className={SELECT_TRIGGER_CLASS}>
@@ -259,7 +258,7 @@ function IncidentsForm({ onClose }: InteractionFormProps) {
               value={formData.location}
               onChange={handleInputChange}
               placeholder="Enter location"
-              disabled={isUpdating}
+              disabled={isSubmiting}
               className={INPUT_CLASS}
             />
           </div>
@@ -273,7 +272,7 @@ function IncidentsForm({ onClose }: InteractionFormProps) {
             value={formData.description}
             onChange={handleInputChange}
             placeholder="Enter details..."
-            disabled={isUpdating}
+            disabled={isSubmiting}
             className={TEXT_AREA_CLASS}
             required
           />
@@ -287,10 +286,9 @@ function IncidentsForm({ onClose }: InteractionFormProps) {
                 key={option.value}
                 type="button"
                 onClick={() => handleRegulatoryChange(option.value)}
-                className={`border border-subtle rounded-md px-1 py-0.5 text-[12px] cursor-pointer text-center transition-colors ${
-                  formData.regulatory === option.value ? 'bg-[#1E7F33]  text-white' : 'bg-[#E9ECEF] hover:bg-[#E9Efee] dark:text-black'
-                }`}
-                disabled={isUpdating}
+                className={`border border-subtle rounded-md px-1 py-0.5 text-[12px] cursor-pointer text-center transition-colors ${formData.regulatory === option.value ? 'bg-[#1E7F33]  text-white' : 'bg-[#E9ECEF] hover:bg-[#E9Efee] dark:text-black'
+                  }`}
+                disabled={isSubmiting}
               >
                 {option.label}
               </button>
@@ -303,12 +301,12 @@ function IncidentsForm({ onClose }: InteractionFormProps) {
             type="button"
             variant="outlined"
             onClick={onClose}
-            disabled={isUpdating}
+            disabled={isSubmiting}
           >
             Cancel
           </Button>
-          <Button type="submit" variant="PRIMARY" disabled={isUpdating}>
-            {isUpdating ? "Submitting..." : "Submit"}
+          <Button type="submit" variant="PRIMARY" disabled={isSubmiting}>
+            {isSubmiting ? "Submitting..." : "Submit"}
           </Button>
         </div>
       </form>

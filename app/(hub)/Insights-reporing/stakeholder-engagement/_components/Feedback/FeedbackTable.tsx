@@ -9,6 +9,7 @@ import { FaEye, FaPlus } from "react-icons/fa";
 import { DataTable } from "../common/data-table";
 import { feedStatusStyles } from "../../utils/styles";
 import FeedbackDetails from "./FeedbackDetails";
+import FeedbackForm from "./FeedbackForm";
 
 interface FeedbackTableProps {
   feedbacks: Feedback[];
@@ -166,7 +167,7 @@ function FeedbackTable({ feedbacks }: FeedbackTableProps) {
           </DialogHeader>
           {/* Content*/}
           {/* <IncidentsForm onClose={handleCloseDialog} /> */}
-          form
+          <FeedbackForm onClose={handleCloseDialog}/>
         </div>
       ),
       width: "max-w-[90%] sm:max-w-lg md:max-w-xl lg:max-w-2xl",

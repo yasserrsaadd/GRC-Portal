@@ -1,7 +1,6 @@
 "use client"
 
 import * as React from "react"
-// import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
@@ -20,6 +19,7 @@ const AUTH_TOKEN = process.env.NEXT_PUBLIC_TOKEN;
 
 function InteractionForm({ onClose }: InteractionFormProps) {
   const { addAlert } = useAlert()
+  const [isSubmiting, setIsSubmiting] = React.useState(false)
 
   const [formData, setFormData] = React.useState({
     type: "",
@@ -40,7 +40,7 @@ function InteractionForm({ onClose }: InteractionFormProps) {
     involvedPersons: [] as { name: string; email: string; role: string; phone: string }[],
     anonymous: true
   })
-  const [isUpdating, setisUpdating] = React.useState(false)
+  
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target
@@ -89,7 +89,7 @@ function InteractionForm({ onClose }: InteractionFormProps) {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    setisUpdating(true)
+    setIsSubmiting(true)
 
     const invalidPerson = formData.involvedPersons.find((person, index) => {
       if (person.role || person.phone) {
@@ -104,7 +104,7 @@ function InteractionForm({ onClose }: InteractionFormProps) {
         title: "Validation Error",
         description: "Please provide both name and email for all involved persons who have a role or phone number.",
       })
-      setisUpdating(false)
+      setIsSubmiting(false)
       return
     }
 
@@ -114,7 +114,7 @@ function InteractionForm({ onClose }: InteractionFormProps) {
         title: "Validation Error",
         description: "Please provide your name.",
       })
-      setisUpdating(false)
+      setIsSubmiting(false)
       return
     }
 
@@ -192,7 +192,7 @@ function InteractionForm({ onClose }: InteractionFormProps) {
         description: "An error occurred while submitting the form. Please try again later.",
       })
     } finally {
-      setisUpdating(false)
+      setIsSubmiting(false)
     }
   }
 
@@ -283,7 +283,7 @@ function InteractionForm({ onClose }: InteractionFormProps) {
               value={formData.title}
               onChange={handleInputChange}
               placeholder="Enter interaction title"
-              disabled={isUpdating}
+              disabled={isSubmiting}
               className={INPUT_CLASS}
             />
           </div>
@@ -296,7 +296,7 @@ function InteractionForm({ onClose }: InteractionFormProps) {
             <Select
               name="type"
               onValueChange={(value) => handleSelectChange("type", value)}
-              disabled={isUpdating}
+              disabled={isSubmiting}
               required
             >
               <SelectTrigger className={SELECT_TRIGGER_CLASS}>
@@ -317,7 +317,7 @@ function InteractionForm({ onClose }: InteractionFormProps) {
             <Select
               name="category"
               onValueChange={(value) => handleSelectChange("category", value)}
-              disabled={isUpdating}
+              disabled={isSubmiting}
               required
             >
               <SelectTrigger className={SELECT_TRIGGER_CLASS}>
@@ -338,7 +338,7 @@ function InteractionForm({ onClose }: InteractionFormProps) {
             <Select
               name="priority"
               onValueChange={(value) => handleSelectChange("priority", value)}
-              disabled={isUpdating}
+              disabled={isSubmiting}
               required
             >
               <SelectTrigger className={SELECT_TRIGGER_CLASS}>
@@ -357,7 +357,7 @@ function InteractionForm({ onClose }: InteractionFormProps) {
 
         <div className="flex flex-col gap-2">
           <Label htmlFor="description" className="text-secondery">Interaction Description</Label>
-          <Textarea id="description" name="description" value={formData.description} onChange={handleInputChange} placeholder="Enter detais..." disabled={isUpdating} className={TEXT_AREA_CLASS} required />
+          <Textarea id="description" name="description" value={formData.description} onChange={handleInputChange} placeholder="Enter detais..." disabled={isSubmiting} className={TEXT_AREA_CLASS} required />
         </div>
 
 
@@ -368,7 +368,7 @@ function InteractionForm({ onClose }: InteractionFormProps) {
             <Select
               name="impact"
               onValueChange={(value) => handleSelectChange("impact", value)}
-              disabled={isUpdating}
+              disabled={isSubmiting}
               required
             >
               <SelectTrigger className={SELECT_TRIGGER_CLASS}>
@@ -389,7 +389,7 @@ function InteractionForm({ onClose }: InteractionFormProps) {
             <Select
               name="relationship"
               onValueChange={(value) => handleSelectChange("relationship", value)}
-              disabled={isUpdating}
+              disabled={isSubmiting}
               required
             >
               <SelectTrigger className={SELECT_TRIGGER_CLASS}>
@@ -410,7 +410,7 @@ function InteractionForm({ onClose }: InteractionFormProps) {
             <Select
               name="team"
               onValueChange={(value) => handleSelectChange("team", value)}
-              disabled={isUpdating}
+              disabled={isSubmiting}
               required
             >
               <SelectTrigger className={SELECT_TRIGGER_CLASS}>
@@ -433,7 +433,7 @@ function InteractionForm({ onClose }: InteractionFormProps) {
             <Select
               name="regulatory"
               onValueChange={(value) => handleSelectChange("regulatory", value)}
-              disabled={isUpdating}
+              disabled={isSubmiting}
               required
             >
               <SelectTrigger className={SELECT_TRIGGER_CLASS}>
@@ -461,7 +461,7 @@ function InteractionForm({ onClose }: InteractionFormProps) {
               value={formData.location}
               onChange={handleInputChange}
               placeholder="Enter location"
-              disabled={isUpdating}
+              disabled={isSubmiting}
               className={INPUT_CLASS}
             />
           </div>
@@ -477,7 +477,7 @@ function InteractionForm({ onClose }: InteractionFormProps) {
               value={formData.reporter.name}
               onChange={handleReporterChange}
               placeholder="Enter your name"
-              disabled={isUpdating}
+              disabled={isSubmiting}
               className={INPUT_CLASS}
             />
           </div>
@@ -491,7 +491,7 @@ function InteractionForm({ onClose }: InteractionFormProps) {
               value={formData.reporter.email}
               onChange={handleReporterChange}
               placeholder="Enter email address"
-              disabled={isUpdating}
+              disabled={isSubmiting}
               className={INPUT_CLASS}
             />
           </div>
@@ -505,7 +505,7 @@ function InteractionForm({ onClose }: InteractionFormProps) {
               value={formData.reporter.phone}
               onChange={handleReporterChange}
               placeholder="Enter your phone"
-              disabled={isUpdating}
+              disabled={isSubmiting}
               className={INPUT_CLASS}
             />
           </div>
@@ -520,7 +520,7 @@ function InteractionForm({ onClose }: InteractionFormProps) {
             type="button"
             variant="outlined"
             onClick={handleAddPerson}
-            disabled={isUpdating}
+            disabled={isSubmiting}
             className="w-fit px-3 py-1 font-semibold"
           >
             + Add Person
@@ -535,7 +535,7 @@ function InteractionForm({ onClose }: InteractionFormProps) {
                   value={person.name}
                   onChange={(e) => handlePersonChange(index, "name", e.target.value)}
                   placeholder="Enter name"
-                  disabled={isUpdating}
+                  disabled={isSubmiting}
                   className={INPUT_CLASS}
                   required
                 />
@@ -548,7 +548,7 @@ function InteractionForm({ onClose }: InteractionFormProps) {
                   value={person.email}
                   onChange={(e) => handlePersonChange(index, "email", e.target.value)}
                   placeholder="Enter email"
-                  disabled={isUpdating}
+                  disabled={isSubmiting}
                   className={INPUT_CLASS}
                   required
                 />
@@ -561,7 +561,7 @@ function InteractionForm({ onClose }: InteractionFormProps) {
                   value={person.role}
                   onChange={(e) => handlePersonChange(index, "role", e.target.value)}
                   placeholder="Enter role"
-                  disabled={isUpdating}
+                  disabled={isSubmiting}
                   className={INPUT_CLASS}
                 />
               </div>
@@ -573,13 +573,13 @@ function InteractionForm({ onClose }: InteractionFormProps) {
                   value={person.phone}
                   onChange={(e) => handlePersonChange(index, "phone", e.target.value)}
                   placeholder="Enter phone"
-                  disabled={isUpdating}
+                  disabled={isSubmiting}
                   className={INPUT_CLASS}
                 />
                 <Button
                   type="button"
                   onClick={() => handleRemovePerson(index)}
-                  disabled={isUpdating}
+                  disabled={isSubmiting}
                   className="mt-2 px-3 py-1"
                 >
                   Remove
@@ -594,12 +594,12 @@ function InteractionForm({ onClose }: InteractionFormProps) {
             type="button"
             variant="outlined"
             onClick={onClose}
-            disabled={isUpdating}
+            disabled={isSubmiting}
           >
             Cancel
           </Button>
-          <Button type="submit" variant="PRIMARY" disabled={isUpdating}>
-            {isUpdating ? "Submitting..." : "Submit"}
+          <Button type="submit" variant="PRIMARY" disabled={isSubmiting}>
+            {isSubmiting ? "Submitting..." : "Submit"}
           </Button>
         </div>
       </form>
