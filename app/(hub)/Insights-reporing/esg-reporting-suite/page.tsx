@@ -1,6 +1,6 @@
 "use client"
 
-import ReportCard from "./_components/Issb/ReportCard";
+import ReportCard from "./_components/LastReport/ReportCard";
 import { Input } from "@/components/ui/input"
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";

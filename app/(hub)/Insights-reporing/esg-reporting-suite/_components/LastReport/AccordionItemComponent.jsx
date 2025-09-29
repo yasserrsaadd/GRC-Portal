@@ -8,13 +8,13 @@ import {
   IoIosCheckmarkCircle,
   IoIosCheckmarkCircleOutline,
 } from "react-icons/io";
-import { TextAreaGroup } from "../../MultiStepForm/TextAreaGroup";
-import Performance from "../../MultiStepForm/Performance";
-import Framework from "../../MultiStepForm/Framework";
-import Comments from "../../MultiStepForm/Comments";
-import Evidence from "../../MultiStepForm/Evidence";
-import Details from "../../MultiStepForm/Details";
-import QualityAssurance from "../../MultiStepForm/QualityAssurance";
+import { TextAreaGroup } from "../MultiStepForm/TextAreaGroup";
+import Performance from "../MultiStepForm/Performance";
+import Framework from "../MultiStepForm/Framework";
+import Comments from "../MultiStepForm/Comments";
+import Evidence from "../MultiStepForm/Evidence";
+import Details from "../MultiStepForm/Details";
+import QualityAssurance from "../MultiStepForm/QualityAssurance";
 import io from "socket.io-client";
 
 const ISSB_API_URL = process.env.NEXT_PUBLIC_ISSB_URL;
@@ -53,7 +53,7 @@ export function AccordionItemComponent({
     return questions.every((disclosure) => disclosure.disclosure_text?.trim());
   }, [questions]);
   const socketRef = useRef(null);
-  
+
 
   // Set up Socket.IO
   useEffect(() => {
@@ -103,11 +103,11 @@ export function AccordionItemComponent({
       <AccordionTrigger className="font-semibold text-[#272727] bg-[#E6F2F4] p-2 mb-2 cursor-pointer hover:no-underline">
         <span className="w-full flex gap-2 items-center">
           {isComplete ? (
-          <IoIosCheckmarkCircle className="inline text-[#07838F]" />
-        ) : (
-          <IoIosCheckmarkCircleOutline className="inline text-[#07838FCC]" />
-        )}
-        {titleID} {title}
+            <IoIosCheckmarkCircle className="inline text-[#07838F]" />
+          ) : (
+            <IoIosCheckmarkCircleOutline className="inline text-[#07838FCC]" />
+          )}
+          {titleID} {title}
         </span>
       </AccordionTrigger>
       <AccordionContent>

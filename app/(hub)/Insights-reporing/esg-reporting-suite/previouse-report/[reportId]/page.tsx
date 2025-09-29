@@ -1,6 +1,6 @@
 "use client"
 
-import AccordionDemo from "../../_components/Issb/LastReport/Accordion";
+import AccordionDemo from "../../_components/LastReport/Accordion";
 import { useSearchParams, useParams } from 'next/navigation';
 
 const PreviousReport = () => {
