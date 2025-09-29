@@ -3,7 +3,7 @@ import { AIIcon } from "@/public/assets/icons";
 import { CiCircleInfo } from "react-icons/ci";
 import { HiSparkles } from "react-icons/hi2";
 import { IoIosArrowRoundForward, IoIosArrowRoundBack } from "react-icons/io";
-import { useUserStore } from "@/lib/stores/useUser";
+// import { useUserStore } from "@/lib/stores/useUser";
 import {
   Dialog,
   DialogContent,
@@ -317,7 +317,10 @@ export function TextAreaGroup({
 
     const initialize = async () => {
       if (!cachedUserId) {
-        const userId = useUserStore.getState().user.id;
+        // replace with actual user ID retrieval logic
+        // this:
+        // useUserStore.getState().user.id
+        const userId = 48;
         if (!userId) {
           return;
         }
@@ -378,7 +381,7 @@ export function TextAreaGroup({
     return () => {
       stopTypingDebounce.cancel();
     };
-  }, [id, setSections, value, currentUserId, localValue, socketRef, stopTypingDebounce]);
+  }, [id, setSections, value]);
 
   // Update local value when prop value changes
   useEffect(() => {
