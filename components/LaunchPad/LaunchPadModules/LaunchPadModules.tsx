@@ -278,7 +278,7 @@ const LaunchPadModules: React.FC<LaunchPadModulesProps> = ({ activeCategory, set
         <div className="flex ">
         <button
             title="Own"
-            className={`flex items-center gap-2 px-3 py-2 rounded-xl border-2 border-strong transition-all duration-200 hover:shadow-lg cursor-pointer ml-4`}
+            className={`flex items-center gap-2 px-3 py-2 rounded-2xl border-2 border-strong transition-all duration-200 hover:shadow-lg cursor-pointer ml-4`}
             style={{
               fontWeight: 500
             }}
@@ -290,7 +290,7 @@ const LaunchPadModules: React.FC<LaunchPadModulesProps> = ({ activeCategory, set
 
           <button
             title="All"
-            className={`${activeCategory == null ? 'bg-accent text-white':''} border-strong flex items-center gap-3 px-4 py-2 rounded-xl border-2 transition-all duration-200 hover:shadow-lg cursor-pointer ml-4`}
+            className={`${activeCategory == null ? 'bg-accent text-white':''} border-strong flex items-center gap-3 px-4 py-2 rounded-2xl border-2 transition-all duration-200 hover:shadow-lg cursor-pointer ml-4`}
             onClick={() => {
               setActiveCategory(null);
             }}
@@ -310,7 +310,7 @@ const LaunchPadModules: React.FC<LaunchPadModulesProps> = ({ activeCategory, set
                   ${card.title == activeCategory ? 'bg-accent' : card.bgColor}
                   ${card.borderColor}
                   // ${card.title == activeCategory ? 'text-white' : card.textColor}
-                  flex items-center gap-2 px-3 py-2 rounded-xl border-2 transition-all duration-200 hover:shadow-lg cursor-pointer ml-4`}
+                  flex items-center gap-2 px-3 py-2 rounded-2xl border-2 transition-all duration-200 hover:shadow-lg cursor-pointer ml-4`}
                 onClick={() => {
                   // setCurrentActiveModule(card.title);
                   setActiveCategory(card.title);
