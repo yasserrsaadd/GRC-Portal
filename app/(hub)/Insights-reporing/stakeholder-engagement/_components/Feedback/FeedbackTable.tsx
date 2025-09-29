@@ -2,16 +2,16 @@
 
 import { Button } from "@/components/common";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { Feedbacks } from "@/lib/types/stakeholder.types";
+import { Feedback } from "@/lib/types/stakeholder.types";
 import { createColumnHelper } from "@tanstack/react-table";
 import * as React from "react"
 import { FaEye, FaPlus } from "react-icons/fa";
 import { DataTable } from "../common/data-table";
-import InteractionDetails from "../common/InteractionDetails";
-import { feedStatusStyles, priorityStyles, statusStyles } from "../../utils/styles";
+import { feedStatusStyles } from "../../utils/styles";
+import FeedbackDetails from "./FeedbackDetails";
 
 interface FeedbackTableProps {
-  feedbacks: Feedbacks[];
+  feedbacks: Feedback[];
 }
 
 const filterConfigs = [
@@ -44,7 +44,7 @@ const filterConfigs = [
 
 function FeedbackTable({ feedbacks }: FeedbackTableProps) {
   const [isDialogOpen, setIsDialogOpen] = React.useState(false)
-  const [selectedInteraction, setSelectedInteraction] = React.useState<Feedbacks | null>(null);
+  const [selectedFeedback, setSelectedFeedback] = React.useState<Feedback | null>(null);
   const [isDetailsOpen, setIsDetailsOpen] = React.useState(false);
 
   const handleCloseDialog = () => {
@@ -55,7 +55,7 @@ function FeedbackTable({ feedbacks }: FeedbackTableProps) {
     console.log("export feedbacks");
   };
 
-  const columnHelper = createColumnHelper<Feedbacks>()
+  const columnHelper = createColumnHelper<Feedback>()
 
   const columns = [
     columnHelper.accessor("id", {
@@ -76,14 +76,14 @@ function FeedbackTable({ feedbacks }: FeedbackTableProps) {
       header: () => "Category",
       cell: (info) => {
         const value = info.getValue();
-        return <span className="block py-1 px-6 bg-[#F2F2F7] rounded-xl text-[#565E5E] whitespace-pre-wrap capitalize text-center">{value}</span>
+        return <span className="block py-1 px-6 bg-[#F2F2F7] rounded-xl text-[#565E5E] whitespace-pre-wrap capitalize text-center">{value.replaceAll("-", " ")}</span>
       }
     }),
     columnHelper.accessor("status", {
       header: () => "Status",
       cell: (info) => {
         const value = info.getValue()?.toLowerCase().trim()
-        const style =feedStatusStyles[value] || ""
+        const style = feedStatusStyles[value] || ""
         return (
           <span
             className={`flex justify-center py-1 px-6 rounded-xl capitalize whitespace-nowrap ${style} w-30`}
@@ -97,21 +97,21 @@ function FeedbackTable({ feedbacks }: FeedbackTableProps) {
       header: () => "Type",
       cell: (info) => {
         const value = info.getValue();
-        return <span className="capitalize">{value}</span>
+        return <span className="capitalize">{value.replaceAll("-", " ")}</span>
       }
     }),
     columnHelper.accessor("source", {
       header: () => "Source",
       cell: (info) => {
         const value = info.getValue();
-        return <span className="capitalize">{value}</span>
+        return <span className="capitalize">{value.replaceAll("-", " ")}</span>
       }
     }),
     columnHelper.accessor("team", {
       header: () => "Team",
       cell: (info) => {
         const value = info.getValue();
-        return <span className="capitalize">{value}</span>
+        return <span className="capitalize">{value.replaceAll("-", " ")}</span>
       }
     }),
     // columnHelper.accessor("location", {
@@ -143,7 +143,7 @@ function FeedbackTable({ feedbacks }: FeedbackTableProps) {
           variant="ghost"
           className="p-0"
           onClick={() => {
-            setSelectedInteraction(info.row.original);
+            setSelectedFeedback(info.row.original);
             setIsDetailsOpen(true);
           }}
         >
@@ -161,7 +161,8 @@ function FeedbackTable({ feedbacks }: FeedbackTableProps) {
       content: (
         <div>
           <DialogHeader>
-            <DialogTitle className="py-3 border-b border-subtle">New Stakeholder Interaction / Incident Report</DialogTitle>
+            <DialogTitle className="py-3 border-b border-subtle">Log New Feedback
+            </DialogTitle>
           </DialogHeader>
           {/* Content*/}
           {/* <IncidentsForm onClose={handleCloseDialog} /> */}
@@ -183,10 +184,11 @@ function FeedbackTable({ feedbacks }: FeedbackTableProps) {
         <DialogContent className="max-w-[90%] sm:max-w-lg md:max-w-xl lg:max-w-2xl xl:max-w-3xl bg-white dark:bg-[#161616]">
           <DialogHeader>
             <DialogTitle className="py-3 border-b border-subtle">
-              Incident Details
+              Feedback Details
             </DialogTitle>
           </DialogHeader>
           {/* <InteractionDetails data={selectedInteraction} onClose={() => setIsDetailsOpen(false)} /> */}
+          <FeedbackDetails data={selectedFeedback} onClose={() => setIsDetailsOpen(false)} />
         </DialogContent>
       </Dialog>
     </div>

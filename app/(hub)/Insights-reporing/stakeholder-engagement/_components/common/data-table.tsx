@@ -101,7 +101,6 @@ export function DataTable<TData, TValue>({
 
               {config.label && <label className="text-sm font-medium mb-1">{config.label}</label>}
 
-
               <Select
                 value={(table.getColumn(config.column)?.getFilterValue() as string | undefined) ?? ""}
                 onValueChange={(value) => {
@@ -157,7 +156,7 @@ export function DataTable<TData, TValue>({
               <TableRow key={headerGroup.id} className="border-subtle text-secondery">
                 {headerGroup.headers.map((header) => {
                   return (
-                    <TableHead key={header.id} className="p-4">
+                    <TableHead key={header.id} className="p-4 text-center">
                       {header.isPlaceholder
                         ? null
                         : flexRender(
@@ -179,7 +178,7 @@ export function DataTable<TData, TValue>({
                   data-state={row.getIsSelected() && "selected"}
                 >
                   {row.getVisibleCells().map((cell) => (
-                    <TableCell key={cell.id} className="p-5">
+                    <TableCell key={cell.id} className="p-5 text-center">
                       {flexRender(cell.column.columnDef.cell, cell.getContext())}
                     </TableCell>
                   ))}

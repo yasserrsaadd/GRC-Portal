@@ -135,7 +135,13 @@ export interface FeedbackTrend {
   title: string;
 }
 
-export interface Feedbacks {
+export interface Contact {
+  name?: string;
+  email?: string;
+  phone?: string;
+}
+
+export interface Feedback {
   id: string;
   type: string;
   summary: string;
@@ -144,7 +150,7 @@ export interface Feedbacks {
   followUpDueAt: string | null;
   source: string;
   status: string;
-  contact: string | null;
+  contact?: Contact;
   category: string;
   team: string;
   regulatory: string;

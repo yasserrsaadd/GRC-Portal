@@ -63,7 +63,7 @@ function IncidentsForm({ onClose }: InteractionFormProps) {
         addAlert({
           type: 'success',
           title: "Success",
-          description: "Interaction added successfully",
+          description: "Incident added successfully",
         })
 
         setFormData({
@@ -78,7 +78,7 @@ function IncidentsForm({ onClose }: InteractionFormProps) {
         })
         onClose()
       } else {
-        let errorMessage = "Failed to submit interaction";
+        let errorMessage = "Failed to submit incident";
         try {
           const errorData = await response.json()
           errorMessage = errorData.message || errorMessage

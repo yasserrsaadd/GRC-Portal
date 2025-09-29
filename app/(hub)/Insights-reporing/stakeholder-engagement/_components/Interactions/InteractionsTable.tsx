@@ -77,7 +77,7 @@ function InteractionsTable() {
       header: () => "Category",
       cell: (info) => {
         const value = info.getValue();
-        return <span className="block py-1 px-6 bg-[#F2F2F7] rounded-xl text-[#565E5E] whitespace-pre-wrap capitalize text-center">{value}</span>
+        return <span className="block py-1 px-6 bg-[#F2F2F7] rounded-xl text-[#565E5E] whitespace-pre-wrap capitalize text-center">{value.replaceAll("-", " ")}</span>
       }
     }),
     columnHelper.accessor("status", {
@@ -128,7 +128,7 @@ function InteractionsTable() {
       header: () => "Team",
       cell: (info) => {
         const value = info.getValue();
-        return <span className="capitalize">{value}</span>
+        return <span className="capitalize">{value.replaceAll("-", " ")}</span>
       }
     }),
     columnHelper.accessor("location", {
