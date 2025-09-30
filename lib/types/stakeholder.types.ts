@@ -159,3 +159,23 @@ export interface Feedback {
   createdAt: string;
   updatedAt: string;
 }
+
+
+export interface AnalyticsData {
+  groupAnalysis: {
+    shareholders: number;
+    investors: number;
+    employees: number;
+    customers: number;
+    suppliers: number;
+    communities: number;
+    government: number;
+    others: number;
+    other: number;
+  };
+  distributionAnalysis: {
+    environmental: number;
+    social: number;
+    governance: number;
+  };
+}

@@ -46,7 +46,9 @@ const Page = () => {
             <Questionnaire />
           </TabsContent>
           <TabsContent value="analytics" className="mt-5">
-            <Analytics />
+            <Suspense fallback={<Loading />}>
+              <Analytics />
+            </Suspense>
           </TabsContent>
         </Tabs>
       </div>
