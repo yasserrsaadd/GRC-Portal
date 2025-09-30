@@ -4,14 +4,21 @@ import { memo } from "react";
 import { Button } from "@/components/ui/button";
 
 interface CapRowProps {
-  id: string;
+  id: number;
+  code: string;
+  title: string;
   description: string;
-  owner: string;
   priority: "High" | "Medium" | "Low";
-  dueDate: string;
+  evidence: any;
+  status: "Pending" | "In Progress" | "Overdue" | "Approved";
+  due_at: string;
+  auditor: any;
+  owner: {
+    id: number;
+    name: string;
+  };
   lastFU: string;
   nextFU: string;
-  status: "In Progress" | "Overdue" | "Approved";
 }
 
 function CapTableRowComponent({
@@ -19,7 +26,7 @@ function CapTableRowComponent({
   description,
   owner,
   priority,
-  dueDate,
+  due_at,
   lastFU,
   nextFU,
   status,
@@ -45,13 +52,13 @@ function CapTableRowComponent({
       </td>
       <td className="font-medium">{id}</td>
       <td>{description}</td>
-      <td>{owner}</td>
+      <td>{owner.name}</td>
       <td>
         <span className={`px-2 py-1 rounded text-xs ${priorityColor}`}>
           {priority}
         </span>
       </td>
-      <td>{dueDate}</td>
+      <td>{new Date(due_at).toLocaleDateString()}</td>
       <td>{lastFU}</td>
       <td>{nextFU}</td>
       <td>
@@ -63,7 +70,7 @@ function CapTableRowComponent({
         <Button size="sm" variant="outline">
           View
         </Button>
-        <Button size="sm" variant="default">
+        <Button size="sm" variant="outline">
           Edit
         </Button>
       </td>
