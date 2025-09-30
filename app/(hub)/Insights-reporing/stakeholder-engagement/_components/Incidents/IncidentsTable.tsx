@@ -8,12 +8,7 @@ import { FaEye, FaPlus } from "react-icons/fa"
 import { Interaction } from "@/lib/types/stakeholder.types"
 import { impactStyles, priorityStyles, statusStyles } from "../../utils/styles"
 import InteractionDetails from "../common/InteractionDetails"
-import { useGlobalLoadingStore } from "@/lib/stores/globalLoadingStore"
 import IncidentsForm from "./IncidentsForm"
-
-// API client using environment variables
-const API_URL = process.env.NEXT_PUBLIC_S3_URL;
-const AUTH_TOKEN = process.env.NEXT_PUBLIC_TOKEN;
 
 const filterConfigs = [
   {
@@ -42,13 +37,10 @@ const filterConfigs = [
   },
 ]
 
-function IncidentsTable() {
+function IncidentsTable({ incidents }: { incidents: Interaction[] }) {
   const [isDialogOpen, setIsDialogOpen] = React.useState(false)
   const [selectedInteraction, setSelectedInteraction] = React.useState<Interaction | null>(null);
   const [isDetailsOpen, setIsDetailsOpen] = React.useState(false);
-  const [error, setError] = React.useState<string | null>(null)
-  const [incidents, setIncidents] = React.useState<Interaction[]>([])
-  const { setLoading } = useGlobalLoadingStore()
 
   const handleCloseDialog = () => {
     setIsDialogOpen(false)
@@ -192,36 +184,6 @@ function IncidentsTable() {
     },
     // add another dialog
   ]
-
-  React.useEffect(() => {
-    const fetchInteractions = async () => {
-      try {
-        setLoading(true)
-        const response = await fetch(`${API_URL}/stakeholder-interactions/incidents`, {
-          headers: {
-            "Content-Type": "application/json",
-            "Authorization": `Bearer ${AUTH_TOKEN}`
-          }
-        })
-
-        if (!response.ok) {
-          throw new Error("Faild to fetch data")
-        }
-        const result = await response.json()
-        // console.log(result);
-
-        setIncidents(result)
-        setError(null)
-      } catch (error) {
-        setError("Faild to fetch data try again")
-        console.error("Error fetching interactions:", error)
-      } finally {
-        setLoading(false);
-      }
-    }
-
-    fetchInteractions()
-  }, [setLoading])
 
   return (
     <>

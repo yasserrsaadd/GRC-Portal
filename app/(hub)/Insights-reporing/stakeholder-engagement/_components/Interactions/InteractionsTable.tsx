@@ -10,11 +10,6 @@ import { FaPlus, FaEye } from "react-icons/fa"
 import InteractionDetails from "../common/InteractionDetails"
 import { Interaction } from "@/lib/types/stakeholder.types"
 import { impactStyles, priorityStyles, statusStyles } from "../../utils/styles"
-import { useGlobalLoadingStore } from "@/lib/stores/globalLoadingStore"
-
-// API client using environment variables
-const API_URL = process.env.NEXT_PUBLIC_S3_URL;
-const AUTH_TOKEN = process.env.NEXT_PUBLIC_TOKEN;
 
 const filterConfigs = [
   {
@@ -43,14 +38,10 @@ const filterConfigs = [
   },
 ]
 
-function InteractionsTable() {
+function InteractionsTable({ interactions }: { interactions: Interaction[] }) {
   const [isDialogOpen, setIsDialogOpen] = React.useState(false)
   const [selectedInteraction, setSelectedInteraction] = React.useState<Interaction | null>(null);
   const [isDetailsOpen, setIsDetailsOpen] = React.useState(false);
-  const [interactions, setInteractions] = React.useState<Interaction[]>([])
-  const [isLoading, setIsLoading] = React.useState(true)
-  const [error, setError] = React.useState<string | null>(null)
-  const { setLoading } = useGlobalLoadingStore()
 
   const handleCloseDialog = () => {
     setIsDialogOpen(false)
@@ -198,36 +189,6 @@ function InteractionsTable() {
     console.log("export interactions");
   };
 
-  React.useEffect(() => {
-    const fetchInteractions = async () => {
-      try {
-        setLoading(true)
-        const response = await fetch(`${API_URL}/stakeholder-interactions`, {
-          headers: {
-            "Content-Type": "application/json",
-            "Authorization": `Bearer ${AUTH_TOKEN}`
-          }
-        })
-
-        if (!response.ok) {
-          throw new Error("Faild to fetch data")
-        }
-        const result = await response.json()
-        // console.log(result);
-
-        setInteractions(result)
-        setError(null)
-      } catch (error) {
-        setError("Faild to fetch data try again")
-        console.error("Error fetching interactions:", error)
-      } finally {
-        setLoading(false)
-      }
-    }
-
-    fetchInteractions()
-  }, [])
-
   return (
     <>
       <DataTable columns={columns} data={interactions} filterConfigs={filterConfigs} dialogs={popUp} onExport={handleExport} />
@@ -238,8 +199,6 @@ function InteractionsTable() {
             <DialogTitle className="py-3 border-b border-subtle">
               Interaction Details
             </DialogTitle>
-            {/* <DialogDescription>
-          </DialogDescription> */}
           </DialogHeader>
           <InteractionDetails data={selectedInteraction} onClose={() => setIsDetailsOpen(false)} />
         </DialogContent>

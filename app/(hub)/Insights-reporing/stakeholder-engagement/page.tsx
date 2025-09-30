@@ -6,6 +6,7 @@ import { Suspense } from "react"
 import Feedback from "./_components/Feedback/Feedback"
 import Questionnaire from "./_components/Questionnaire/Questionnaire"
 import Analytics from "./_components/Analytics/Analytics"
+import Loading from "./_components/common/loading"
 
 const Page = () => {
   return (
@@ -22,26 +23,22 @@ const Page = () => {
             <TabsTrigger value="analytics" className="border-subtle data-[state=active]:border-0 text-[15px] p-3 cursor-pointer hover:bg-[#F8F9FA] dark:hover:bg-[#253133] data-[state=active]:bg-[#E6F2F4] data-[state=active]:dark:bg-[#253133] data-[state=active]:border-l-4 data-[state=active]:border-l-accent data-[state=active]:text-accent">Ineractions Analytics</TabsTrigger>
           </TabsList>
           <TabsContent value="dashboard" className="mt-5">
-            <Suspense fallback={
-              <div className="flex justify-center items-center h-64">
-                <div className="animate-spin rounded-full h-12 w-12 border-t-4 border-b-4 border-accent"></div>
-              </div>
-            }>
+            <Suspense fallback={<Loading />}>
               <Dashboard />
             </Suspense>
           </TabsContent>
           <TabsContent value="interactions" className="mt-5">
-            <Interactions />
+            <Suspense fallback={<Loading />}>
+              <Interactions />
+            </Suspense>
           </TabsContent>
           <TabsContent value="incidents" className="mt-5">
-            <Incidents />
+            <Suspense fallback={<Loading />}>
+              <Incidents />
+            </Suspense>
           </TabsContent>
           <TabsContent value="feedback" className="mt-5">
-            <Suspense fallback={
-              <div className="flex justify-center items-center h-64">
-                <div className="animate-spin rounded-full h-12 w-12 border-t-4 border-b-4 border-accent"></div>
-              </div>
-            }>
+            <Suspense fallback={<Loading />}>
               <Feedback />
             </Suspense>
           </TabsContent>
