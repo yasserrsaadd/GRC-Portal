@@ -186,8 +186,8 @@ const ESGReportingSuite = () => {
       <div className="flex flex-col gap-5">
         <div className="rounded-xl w-full border-2 bg-white p-6 shadow-sm transition-all dark:bg-[#282828] dark:text-white border-[#E8E7EA] flex flex-col gap-6">
           <div>
-          <h3 className="text-2xl font-bold text-[#494949]">Choose Reporting Framework</h3>
-          <p className="font-medium text-lg text-[#494949]">Select a framework to start creating your ESG report. Each framework has specific requirements and guidelines.</p>
+          <h3 className="text-2xl font-bold text-[#494949] dark:text-[#A8B7B8]">Choose Reporting Framework</h3>
+          <p className="font-medium text-lg text-[#494949] dark:text-[#A8B7B8]">Select a framework to start creating your ESG report. Each framework has specific requirements and guidelines.</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {frameworkData.map((framework) => (
@@ -269,7 +269,7 @@ const ESGReportingSuite = () => {
               View, manage, and create ESG reports
             </p>
           </div>
-          <div className="flex max-md:flex-col justify-between w-full gap-6 items-center my-8 dark:bg-[#282828] dark:text-white dark:border-gray-700">
+          <div className="flex max-md:flex-col justify-between w-full gap-6 items-center my-8 dark:bg-[#282828] dark:text-white dark:border-[#E8E7EA]">
             <Input
               type="text"
               placeholder="Search"
@@ -278,7 +278,7 @@ const ESGReportingSuite = () => {
               onChange={(e) => setSearchQuery(e.target.value)}
             />
             <div className="flex max-md:flex-col items-center justify-between gap-2 w-full md:w-[60%]">
-              <div className="text-[#494949] inline-flex justify-between items-center gap-2">
+              <div className="text-[#494949] dark:text-[#A8B7B8] inline-flex justify-between items-center gap-2">
                 <span>
                   <Filter />
                 </span>
@@ -292,7 +292,7 @@ const ESGReportingSuite = () => {
                   <SelectTrigger className="w-[180px] border-[#E8E7EA]">
                     <SelectValue placeholder="Status" />
                   </SelectTrigger>
-                  <SelectContent className="bg-white dark:bg-[#282828] dark:text-white">
+                  <SelectContent className="bg-white dark:bg-[#282828]">
                     <SelectItem value="all">All Status</SelectItem>
                     <SelectItem value="Completed">Completed</SelectItem>
                     <SelectItem value="In Progress">In Progress</SelectItem>
@@ -306,7 +306,7 @@ const ESGReportingSuite = () => {
                   <SelectTrigger className="w-[180px] border-[#E8E7EA]">
                     <SelectValue placeholder="Framework" />
                   </SelectTrigger>
-                  <SelectContent className="bg-white dark:bg-[#282828] dark:text-white">
+                  <SelectContent className="bg-white dark:bg-[#282828]">
                     <SelectItem value="all">All Frameworks</SelectItem>
                     <SelectItem value="ISSB">ISSB</SelectItem>
                     <SelectItem value="GRI">GRI</SelectItem>
@@ -320,7 +320,7 @@ const ESGReportingSuite = () => {
                   <SelectTrigger className="w-[180px] border-[#E8E7EA]">
                     <SelectValue placeholder="Year" />
                   </SelectTrigger>
-                  <SelectContent className="bg-white dark:bg-[#282828] dark:text-white">
+                  <SelectContent className="bg-white dark:bg-[#282828]">
                     <SelectItem value="all">All Years</SelectItem>
                     {availableYears.map((year) => (
                       <SelectItem key={year} value={year}>
@@ -350,7 +350,7 @@ const ESGReportingSuite = () => {
                   />
                 ))
               ) : (
-                <p className="text-center text-[#494949] dark:text-gray-400">
+                <p className="text-center text-[#494949] dark:text-[#A8B7B8] font-medium">
                   No reports match your filters.
                 </p>
               )}
