@@ -23,14 +23,14 @@ const ReportCard = ({
           {createdAt ? new Date(createdAt).getFullYear().toString() : "Unknown"}{" "}
           Annual ESG Report
         </h2>
-        <div className="flex max-md:flex-col items-start md:items-center gap-1 text-[#494949] dark:text-gray-400 ">
+        <div className="flex max-md:flex-col items-start md:items-center gap-1 text-[#494949] dark:text-[#A8B7B8] ">
           <div className="flex items-center gap-2">
-            <TbClipboardText className="text-xl dark:text-gray-400 " />
+            <TbClipboardText className="text-xl dark:text-[#A8B7B8] " />
             <span className="mr-5">{framework}</span>
           </div>
           <div className="text-[16px]">
             <span>
-              <WiTime4 className="inline text-xl text-[#494949] dark:text-gray-400 " /> Last edited:{" "}
+              <WiTime4 className="inline text-xl text-[#494949] dark:text-[#A8B7B8] " /> Last edited:{" "}
               {updatedAt
                 ? new Date(updatedAt).toLocaleDateString()
                 : "Unknown Date"}
