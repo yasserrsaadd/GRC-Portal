@@ -19,9 +19,6 @@ async function Incidents() {
   }
   const incidents = await response.json()
 
-  console.log(incidents);
-  
-
   return (
     <IncidentsTable incidents={incidents}/>
   )
