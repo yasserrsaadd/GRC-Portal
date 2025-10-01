@@ -195,28 +195,6 @@ export function DataTable<TData, TValue>({
         </Table>
       </div>
 
-      {/* <div className="flex items-center mt-4">
-          
-          <div className="space-x-2 flex ml-auto">
-        <Button
-          variant="outline"
-          size="sm"
-          onClick={() => table.previousPage()}
-          disabled={!table.getCanPreviousPage()}
-        >
-          Previous
-        </Button>
-        <Button
-          variant="outline"
-          size="sm"
-          onClick={() => table.nextPage()}
-          disabled={!table.getCanNextPage()}
-        >
-          Next
-        </Button>
-      </div>
-    </div> */}
-
       {/* pagination */}
       <div className="flex items-center justify-end space-x-2 mt-5">
         <Pagination>

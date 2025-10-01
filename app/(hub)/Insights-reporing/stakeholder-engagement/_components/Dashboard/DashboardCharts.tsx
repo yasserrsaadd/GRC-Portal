@@ -17,8 +17,6 @@ import {
 } from "@/components/ui/chart"
 import { MonthlyInfo } from "@/lib/types/stakeholder.types"
 
-// export const description = "A multiple bar chart"
-
 
 type DashboardChartsProps = {
   data: MonthlyInfo[];

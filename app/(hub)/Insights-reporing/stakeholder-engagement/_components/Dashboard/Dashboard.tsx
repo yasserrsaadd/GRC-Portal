@@ -20,7 +20,6 @@ async function Dashboard() {
     throw new Error("Faild to fetch data")
   }
   const info = await response.json()
-  // console.log(info);
 
   return (
     <>

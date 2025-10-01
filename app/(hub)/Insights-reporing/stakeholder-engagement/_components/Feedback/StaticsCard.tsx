@@ -1,5 +1,4 @@
 import { Stat } from '@/lib/types/stakeholder.types';
-import React from 'react'
 
 interface StaticsCardProps {
   stat: Stat;
