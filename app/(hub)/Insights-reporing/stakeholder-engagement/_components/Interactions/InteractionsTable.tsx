@@ -54,21 +54,21 @@ function InteractionsTable({ interactions }: { interactions: Interaction[] }) {
       header: () => "UID",
       cell: (info) => {
         const index = info.row.index + 1
-        return <span className="font-medium">S-{String(index).padStart(3, '0')}</span>
+        return <span className="font-medium whitespace-nowrap">S-{String(index).padStart(3, '0')}</span>
       }
     }),
     columnHelper.accessor("title", {
       header: () => "Title",
       cell: (info) => {
         const value = info.getValue();
-        return <span className="capitalize">{value}</span>
+        return <span className="block line-clamp-2 break-words min-w-[150px]">{value}</span>
       }
     }),
     columnHelper.accessor("category", {
       header: () => "Category",
       cell: (info) => {
         const value = info.getValue();
-        return <span className="block py-1 px-6 bg-[#F2F2F7] rounded-xl text-[#565E5E] whitespace-pre-wrap capitalize text-center">{value.replaceAll("-", " ")}</span>
+        return <span className="block bg-[#F2F2F7] rounded-xl text-[#565E5E] py-1 px-4 capitalize min-w-[150px]">{value.replaceAll("-", " ")}</span>
       }
     }),
     columnHelper.accessor("status", {
@@ -119,7 +119,7 @@ function InteractionsTable({ interactions }: { interactions: Interaction[] }) {
       header: () => "Team",
       cell: (info) => {
         const value = info.getValue();
-        return <span className="capitalize">{value.replaceAll("-", " ")}</span>
+        return <span className="capitalize min-w-32 block">{value.replaceAll("-", " ")}</span>
       }
     }),
     columnHelper.accessor("location", {
@@ -139,8 +139,9 @@ function InteractionsTable({ interactions }: { interactions: Interaction[] }) {
     columnHelper.accessor("createdAt", {
       header: () => "Date",
       cell: (info) => {
+
         const date = info.getValue();
-        return date ? date.split("T")[0] : ""
+        return <span className="whitespace-nowrap min-w-[120px] block">{date ? date.split("T")[0] : ""}</span>
       }
     }),
     columnHelper.display({
@@ -148,8 +149,8 @@ function InteractionsTable({ interactions }: { interactions: Interaction[] }) {
       header: () => "",
       cell: (info) => (
         <Button
-          variant="ghost"
-          className="p-0"
+          variant="OUTLINED"
+          className="p-2 border"
           onClick={() => {
             setSelectedInteraction(info.row.original);
             setIsDetailsOpen(true);

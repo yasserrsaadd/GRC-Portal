@@ -63,21 +63,21 @@ function FeedbackTable({ feedbacks }: FeedbackTableProps) {
       header: () => "UID",
       cell: (info) => {
         const index = info.row.index + 1
-        return <span className="font-medium">F-{String(index).padStart(3, '0')}</span>
+        return <span className="font-medium whitespace-nowrap">F-{String(index).padStart(3, '0')}</span>
       }
     }),
     columnHelper.accessor("summary", {
       header: () => "Feedback Summary",
       cell: (info) => {
         const value = info.getValue();
-        return <span className="capitalize">{value}</span>
+        return <span className="capitalize block line-clamp-2 break-words min-w-[150px]">{value}</span>
       }
     }),
     columnHelper.accessor("category", {
       header: () => "Category",
       cell: (info) => {
         const value = info.getValue();
-        return <span className="block py-1 px-6 bg-[#F2F2F7] rounded-xl text-[#565E5E] whitespace-pre-wrap capitalize text-center">{value.replaceAll("-", " ")}</span>
+        return <span className="block bg-[#F2F2F7] rounded-xl text-[#565E5E] py-1 px-4 capitalize min-w-[150px]">{value.replaceAll("-", " ")}</span>
       }
     }),
     columnHelper.accessor("status", {
@@ -98,30 +98,23 @@ function FeedbackTable({ feedbacks }: FeedbackTableProps) {
       header: () => "Type",
       cell: (info) => {
         const value = info.getValue();
-        return <span className="capitalize">{value.replaceAll("-", " ")}</span>
+        return <span className="capitalize whitespace-nowrap">{value.replaceAll("-", " ")}</span>
       }
     }),
     columnHelper.accessor("source", {
       header: () => "Source",
       cell: (info) => {
         const value = info.getValue();
-        return <span className="capitalize">{value.replaceAll("-", " ")}</span>
+        return <span className="capitalize whitespace-nowrap">{value.replaceAll("-", " ")}</span>
       }
     }),
     columnHelper.accessor("team", {
       header: () => "Team",
       cell: (info) => {
         const value = info.getValue();
-        return <span className="capitalize">{value.replaceAll("-", " ")}</span>
+        return <span className="capitalize min-w-32 block">{value.replaceAll("-", " ")}</span>
       }
     }),
-    // columnHelper.accessor("location", {
-    //   header: () => "Location",
-    //   cell: (info) => {
-    //     const value = info.getValue();
-    //     return <span className="capitalize">{value}</span>
-    //   }
-    // }),
     columnHelper.accessor("regulatory", {
       header: () => "Regulatory",
       cell: (info) => {
@@ -133,7 +126,7 @@ function FeedbackTable({ feedbacks }: FeedbackTableProps) {
       header: () => "Date",
       cell: (info) => {
         const date = info.getValue();
-        return date ? date.split("T")[0] : ""
+        return <span className="whitespace-nowrap min-w-[120px] block">{date ? date.split("T")[0] : ""}</span>
       }
     }),
     columnHelper.display({
@@ -141,8 +134,8 @@ function FeedbackTable({ feedbacks }: FeedbackTableProps) {
       header: () => "",
       cell: (info) => (
         <Button
-          variant="ghost"
-          className="p-0"
+          variant="OUTLINED"
+          className="p-2 border"
           onClick={() => {
             setSelectedFeedback(info.row.original);
             setIsDetailsOpen(true);
@@ -167,7 +160,7 @@ function FeedbackTable({ feedbacks }: FeedbackTableProps) {
           </DialogHeader>
           {/* Content*/}
           {/* <IncidentsForm onClose={handleCloseDialog} /> */}
-          <FeedbackForm onClose={handleCloseDialog}/>
+          <FeedbackForm onClose={handleCloseDialog} />
         </div>
       ),
       width: "max-w-[90%] sm:max-w-lg md:max-w-xl lg:max-w-2xl",
@@ -188,7 +181,6 @@ function FeedbackTable({ feedbacks }: FeedbackTableProps) {
               Feedback Details
             </DialogTitle>
           </DialogHeader>
-          {/* <InteractionDetails data={selectedInteraction} onClose={() => setIsDetailsOpen(false)} /> */}
           <FeedbackDetails data={selectedFeedback} onClose={() => setIsDetailsOpen(false)} />
         </DialogContent>
       </Dialog>

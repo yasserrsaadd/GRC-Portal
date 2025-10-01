@@ -149,7 +149,7 @@ export function DataTable<TData, TValue>({
         </div>
       </div>
 
-      <div className="overflow-hidden rounded-md border border-subtle mt-5 ">
+      <div className="overflow-hidden rounded-md border border-subtle mt-5">
         <Table>
           <TableHeader className="bg-[#F5F4F5] dark:bg-[#161610]">
             {table.getHeaderGroups().map((headerGroup) => (
@@ -178,7 +178,7 @@ export function DataTable<TData, TValue>({
                   data-state={row.getIsSelected() && "selected"}
                 >
                   {row.getVisibleCells().map((cell) => (
-                    <TableCell key={cell.id} className="p-5 text-center">
+                    <TableCell key={cell.id} className="py-7 px-3 text-center whitespace-normal">
                       {flexRender(cell.column.columnDef.cell, cell.getContext())}
                     </TableCell>
                   ))}
