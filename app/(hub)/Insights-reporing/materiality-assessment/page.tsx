@@ -4,22 +4,22 @@ const MaterialityAssessmentPage = () => {
   return (
     <div>
       <Tabs defaultValue="readiness" >
-        <TabsList className="w-full flex items-center border h-auto py-2 bg-gray-100">
+        <TabsList className="w-full flex items-center border-2 border-[#E8E7EA] h-auto p-2 bg-gray-100 gap-2">
           <TabsTrigger
             value="readiness"
-            className="border-l-4 data-[state=active]:border-[#07838F] py-3 data-[state=active]:bg-[#E6F2F4] data-[state=active]:text-[#07838F] transition-colors duration-200"
+            className="text-xl text-[#5a5a5a] dark:text-[#d3d3d3] dark:bg-[#474747] border-l-6 border-t-0 border-r-0 border-b-0 data-[state=active]:border-[#07838F] py-3 data-[state=active]:bg-[#E6F2F4] data-[state=active]:text-[#07838F] transition-colors duration-200"
           >
             Readiness
           </TabsTrigger>
           <TabsTrigger
             value="assessment"
-            className="border-l-4 data-[state=active]:border-[#07838F] py-3 data-[state=active]:bg-[#E6F2F4] data-[state=active]:text-[#07838F] transition-colors duration-200"
+            className="text-xl text-[#5a5a5a] dark:text-[#d3d3d3] dark:bg-[#474747] border-l-6 border-t-0 border-r-0 border-b-0 data-[state=active]:border-[#07838F] py-3 data-[state=active]:bg-[#E6F2F4] data-[state=active]:text-[#07838F] transition-colors duration-200"
           >
             Assessment
           </TabsTrigger>
           <TabsTrigger
             value="reporting"
-            className="border-l-4 data-[state=active]:border-[#07838F] py-3 data-[state=active]:bg-[#E6F2F4] data-[state=active]:text-[#07838F] transition-colors duration-200"
+            className="text-xl text-[#5a5a5a] dark:text-[#d3d3d3] dark:bg-[#474747] border-l-6 border-t-0 border-r-0 border-b-0 data-[state=active]:border-[#07838F] py-3 data-[state=active]:bg-[#E6F2F4] data-[state=active]:text-[#07838F] transition-colors duration-200"
           >
             Reporting
           </TabsTrigger>
