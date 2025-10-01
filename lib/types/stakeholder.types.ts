@@ -160,7 +160,6 @@ export interface Feedback {
   updatedAt: string;
 }
 
-
 export interface AnalyticsData {
   groupAnalysis: {
     shareholders: number;
@@ -179,3 +178,5 @@ export interface AnalyticsData {
     governance: number;
   };
 }
+
+export type TabValue = "dashboard" | "interactions" | "incidents" | "feedback" | "questionnaire" | "analytics"

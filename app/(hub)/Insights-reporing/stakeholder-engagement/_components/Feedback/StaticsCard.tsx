@@ -8,7 +8,7 @@ interface StaticsCardProps {
 function StaticsCard({ stat }: StaticsCardProps) {
   const { title, label, number } = stat;
   return (
-    <div className="bg-white p-3 rounded border border-subtle flex gap-4 flex-col justify-center items-center dark:bg-[#161616]">
+    <div className="bg-white p-3 rounded border border-subtle flex gap-2 flex-col justify-between items-center dark:bg-[#161616]">
       <p className="text-center text-secondery text-md">
         {title}
       </p>

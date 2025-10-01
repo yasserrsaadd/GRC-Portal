@@ -1,3 +1,4 @@
+import React from "react"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import Dashboard from "./_components/Dashboard/Dashboard"
 import Interactions from "./_components/Interactions/Interactions"
@@ -7,6 +8,26 @@ import Feedback from "./_components/Feedback/Feedback"
 import Questionnaire from "./_components/Questionnaire/Questionnaire"
 import Analytics from "./_components/Analytics/Analytics"
 import Loading from "./_components/common/loading"
+import { triggerClass } from "./utils/styles"
+import { TabValue } from "@/lib/types/stakeholder.types"
+
+const tabs: { value: TabValue; label: string }[] = [
+  { value: "dashboard", label: "Dashboard" },
+  { value: "interactions", label: "Stakeholder Interactions" },
+  { value: "incidents", label: "Incidents Management" },
+  { value: "feedback", label: "Feedback Management" },
+  { value: "questionnaire", label: "Questionnaire" },
+  { value: "analytics", label: "Interactions Analytics" },
+]
+
+const tabComponents: Record<TabValue, React.ReactElement> = {
+  dashboard: <Suspense fallback={<Loading />}><Dashboard /></Suspense>,
+  interactions: <Suspense fallback={<Loading />}><Interactions /></Suspense>,
+  incidents: <Suspense fallback={<Loading />}><Incidents /></Suspense>,
+  feedback: <Suspense fallback={<Loading />}><Feedback /></Suspense>,
+  questionnaire: <Suspense fallback={<Loading />}><Questionnaire /></Suspense>,
+  analytics: <Suspense fallback={<Loading />}><Analytics /></Suspense>,
+}
 
 const Page = () => {
   return (
@@ -15,41 +36,17 @@ const Page = () => {
       <div className="w-full">
         <Tabs defaultValue="dashboard" className="w-full mt-2">
           <TabsList className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 w-full h-full gap-2 border border-subtle p-2 bg-white dark:bg-[#161616] text-muted">
-            <TabsTrigger value="dashboard" className="border-subtle data-[state=active]:border-0 text-[14px] p-3 cursor-pointer hover:bg-[#F8F9FA] dark:hover:bg-[#253133] data-[state=active]:bg-[#E6F2F4] data-[state=active]:dark:bg-[#253133] data-[state=active]:border-l-4 data-[state=active]:border-l-accent data-[state=active]:text-accent">Dashboard</TabsTrigger>
-            <TabsTrigger value="interactions" className="border-subtle data-[state=active]:border-0 text-[14px] p-3 cursor-pointer hover:bg-[#F8F9FA] dark:hover:bg-[#253133] data-[state=active]:bg-[#E6F2F4] data-[state=active]:dark:bg-[#253133] data-[state=active]:border-l-4 data-[state=active]:border-l-accent data-[state=active]:text-accent">Stakeholder Interactions</TabsTrigger>
-            <TabsTrigger value="incidents" className="border-subtle data-[state=active]:border-0 text-[14px] p-3 cursor-pointer hover:bg-[#F8F9FA] dark:hover:bg-[#253133] data-[state=active]:bg-[#E6F2F4] data-[state=active]:dark:bg-[#253133] data-[state=active]:border-l-4 data-[state=active]:border-l-accent data-[state=active]:text-accent">Incidents Management</TabsTrigger>
-            <TabsTrigger value="feedback" className="border-subtle data-[state=active]:border-0 text-[14px] p-3 cursor-pointer hover:bg-[#F8F9FA] dark:hover:bg-[#253133] data-[state=active]:bg-[#E6F2F4] data-[state=active]:dark:bg-[#253133] data-[state=active]:border-l-4 data-[state=active]:border-l-accent data-[state=active]:text-accent">Feedback Management</TabsTrigger>
-            <TabsTrigger value="questionnaire" className="border-subtle data-[state=active]:border-0 text-[14px] p-3 cursor-pointer hover:bg-[#F8F9FA] dark:hover:bg-[#253133] data-[state=active]:bg-[#E6F2F4] data-[state=active]:dark:bg-[#253133] data-[state=active]:border-l-4 data-[state=active]:border-l-accent data-[state=active]:text-accent">Questionnaire</TabsTrigger>
-            <TabsTrigger value="analytics" className="border-subtle data-[state=active]:border-0 text-[14px] p-3 cursor-pointer hover:bg-[#F8F9FA] dark:hover:bg-[#253133] data-[state=active]:bg-[#E6F2F4] data-[state=active]:dark:bg-[#253133] data-[state=active]:border-l-4 data-[state=active]:border-l-accent data-[state=active]:text-accent">Ineractions Analytics</TabsTrigger>
+            {tabs.map((tab) => (
+              <TabsTrigger key={tab.value} value={tab.value} className={triggerClass}>
+                {tab.label}
+              </TabsTrigger>
+            ))}
           </TabsList>
-          <TabsContent value="dashboard" className="mt-5">
-            <Suspense fallback={<Loading />}>
-              <Dashboard />
-            </Suspense>
-          </TabsContent>
-          <TabsContent value="interactions" className="mt-5">
-            <Suspense fallback={<Loading />}>
-              <Interactions />
-            </Suspense>
-          </TabsContent>
-          <TabsContent value="incidents" className="mt-5">
-            <Suspense fallback={<Loading />}>
-              <Incidents />
-            </Suspense>
-          </TabsContent>
-          <TabsContent value="feedback" className="mt-5">
-            <Suspense fallback={<Loading />}>
-              <Feedback />
-            </Suspense>
-          </TabsContent>
-          <TabsContent value="questionnaire" className="mt-5">
-            <Questionnaire />
-          </TabsContent>
-          <TabsContent value="analytics" className="mt-5">
-            <Suspense fallback={<Loading />}>
-              <Analytics />
-            </Suspense>
-          </TabsContent>
+          {tabs.map((tab) => (
+            <TabsContent key={tab.value} value={tab.value} className="mt-5">
+              {tabComponents[tab.value]}
+            </TabsContent>
+          ))}
         </Tabs>
       </div>
     </div>
