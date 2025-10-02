@@ -1,21 +1,21 @@
+"use client"
+
+import React, { ReactNode, useState } from "react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import SurveyLink from "./SurveyLink";
 import SendInvitations from "./SendInvitations";
 import { DistributeTabValue } from "@/lib/types/questionnaire.types";
-import React from "react";
+import { HiLink, HiOutlineEnvelope  } from "react-icons/hi2";
 
 
-const tabs: { value: DistributeTabValue; label: string }[] = [
-  { value: "surveyLink", label: "Survey Link" },
-  { value: "sendInvitations", label: "Email Invitations" },
+const tabs: { value: DistributeTabValue; label: string, icon: ReactNode }[] = [
+  { value: "surveyLink", label: "Survey Link", icon: <HiLink/> },
+  { value: "sendInvitations", label: "Email Invitations", icon: <HiOutlineEnvelope/> },
 ]
 
-const tabComponents: Record<DistributeTabValue, React.ReactElement> = {
-  surveyLink: <SurveyLink />,
-  sendInvitations: <SendInvitations />
-}
-
 function SurveyDistribute() {
+  const [surveyLink, setSurveyLink] = useState<{ url: string } | null>(null);
+
   return (
     <div className="p-5 bg-white dark:bg-[#161616] rounded-md border border-subtle">
       <div>
@@ -27,16 +27,20 @@ function SurveyDistribute() {
         <TabsList className="flex justify-start w-full h-full border-b border-subtle p-0 rounded-none">
           <div className="flex items-center">
             {tabs.map((tab) => (
-              <TabsTrigger key={tab.value} value={tab.value} className="font-normal px-4 py-2 cursor-pointer text-[16px] data-[state=active]:border-b data-[state=active]:border-b-accent rounded-none hover:bg-[#F8F9FA] dark:data-[state=active]:bg-accent ">
-                {tab.label}
+              <TabsTrigger key={tab.value} value={tab.value} className="font-normal px-4 py-2 cursor-pointer text-[16px] data-[state=active]:border-b data-[state=active]:border-b-accent rounded-none hover:bg-[#F8F9FA] dark:data-[state=active]:bg-accent dark:hover:bg-accent-hover transition-all duration-300">
+                {tab.icon} {tab.label}
               </TabsTrigger>
             ))}
           </div>
 
         </TabsList>
-        {tabs.map((tab) => (
+      {tabs.map((tab) => (
           <TabsContent key={tab.value} value={tab.value} className="mt-5">
-            {tabComponents[tab.value]}
+            {tab.value === "surveyLink" ? (
+              <SurveyLink setSurveyLink={setSurveyLink} />
+            ) : (
+              <SendInvitations surveyLink={surveyLink} />
+            )}
           </TabsContent>
         ))}
       </Tabs>

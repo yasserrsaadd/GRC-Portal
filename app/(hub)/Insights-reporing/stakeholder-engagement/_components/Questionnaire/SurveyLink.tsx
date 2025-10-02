@@ -3,6 +3,9 @@
 import React, { useState } from "react";
 import { useParams } from "next/navigation";
 import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Button } from "@/components/common";
+import { Clipboard, Check } from "lucide-react";
 import {
   Select,
   SelectContent,
@@ -10,18 +13,24 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Label } from "@/components/ui/label";
-import { Button } from "@/components/common";
-import { INPUT_CLASS, SELECT_CONTENT_CLASS, SELECT_ITEM_CLASS, SELECT_TRIGGER_CLASS } from "../../utils/styles";
-import { Clipboard, Check } from "lucide-react";
+import {
+  INPUT_CLASS,
+  SELECT_CONTENT_CLASS,
+  SELECT_ITEM_CLASS,
+  SELECT_TRIGGER_CLASS
+} from "../../utils/styles";
 
 const API_URL = process.env.NEXT_PUBLIC_S3_URL;
 const AUTH_TOKEN = process.env.NEXT_PUBLIC_TOKEN;
 
-function SurveyLink() {
+interface SurveyLinkProps {
+  setSurveyLink: React.Dispatch<React.SetStateAction<{ url: string } | null>>;
+}
+
+function SurveyLink({ setSurveyLink }: SurveyLinkProps) {
   const [duration, setDuration] = useState("");
   const [unit, setUnit] = useState("");
-  const [surveyLink, setSurveyLink] = useState<{ url: string } | null>(null);
+  const [surveyLink, setLocalSurveyLink] = useState<{ url: string } | null>(null);
   const [copied, setCopied] = useState(false);
 
   const params = useParams();
@@ -60,6 +69,7 @@ function SurveyLink() {
       }
 
       const data = await response.json();
+      setLocalSurveyLink(data);
       setSurveyLink(data);
     } catch (error) {
 
