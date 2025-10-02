@@ -1,7 +1,8 @@
 "use client";
 
-import { memo } from "react";
+import { memo} from "react";
 import { Button } from "@/components/ui/button";
+
 
 interface CapRowProps {
   id: number;
@@ -19,6 +20,9 @@ interface CapRowProps {
   };
   lastFU: string;
   nextFU: string;
+  setData: (data: any) => void;
+  setOpenEdit: (open: boolean) => void;
+  setOpen: (open: boolean) => void;
 }
 
 function CapTableRowComponent({
@@ -30,6 +34,9 @@ function CapTableRowComponent({
   lastFU,
   nextFU,
   status,
+  setData,
+  setOpenEdit,
+  setOpen,
 }: CapRowProps) {
   const priorityColor =
     priority === "High"
@@ -45,7 +52,22 @@ function CapTableRowComponent({
       ? "bg-red-100 text-red-700"
       : "bg-green-100 text-green-700";
 
+      const data = {
+        id,
+        description,
+        owner,
+        priority,
+        due_at,
+        lastFU,
+        nextFU,
+        status,
+      }
   return (
+
+
+
+    <>
+    
     <tr className="border-b">
       <td>
         <input type="checkbox" />
@@ -67,14 +89,24 @@ function CapTableRowComponent({
         </span>
       </td>
       <td className="flex gap-2">
-        <Button size="sm" variant="outline">
+        <Button onClick={() => {
+          setData(data); 
+          setOpen(true)
+          }} size="sm" variant="outline">
           View
         </Button>
-        <Button size="sm" variant="outline">
+        <Button 
+        onClick={() => {
+          setData(data); 
+          setOpenEdit(true)
+          }}
+        size="sm" variant="outline">
           Edit
         </Button>
       </td>
     </tr>
+    
+    </>
   );
 }
 

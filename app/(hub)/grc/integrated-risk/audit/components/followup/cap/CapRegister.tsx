@@ -1,10 +1,12 @@
 "use client";
 
-import { memo, useCallback, useEffect, useState } from "react";
+import { memo, useCallback, useEffect, useMemo, useState } from "react";
 import CapTableRow from "./CapTableRow";
 import axios from "axios";
 import { API_AUDIT, NEXT_PUBLIC_API_TOKEN } from "./QuickCapAssignment";
 import LoadingSpinner from "@/components/ui/LoadingSpinner";
+import CapReviewModal from "../components/CapReviewModal";
+import CapEditModal from "../components/CapEditModal";
 
 function CapRegisterComponent({ refetchState }: { refetchState?: boolean }) {
   const [quries, setQuries] = useState("");
@@ -30,6 +32,57 @@ function CapRegisterComponent({ refetchState }: { refetchState?: boolean }) {
       setGetLoading(false);
     }
   }, [quries]);
+
+
+    // Selection state for CAPs
+    const [selectedCAPs, setSelectedCAPs] = useState<number[]>([]);
+
+    // Helper to get all CAP ids
+    const allCapIds = useMemo(
+      () => remediation?.map((cap) => cap.id) || [],
+      [remediation]
+    );
+  
+    // Handle individual checkbox change
+    const handleCapSelect = (capId: number, checked: boolean) => {
+      setSelectedCAPs((prev) =>
+        checked ? [...prev, capId] : prev.filter((id) => id !== capId)
+      );
+    };
+  
+    // Handle select all checkbox
+    const handleSelectAll = (checked: boolean ) => {
+      if (checked) {
+        setSelectedCAPs(allCapIds);
+      } else {
+        setSelectedCAPs([]);
+      }
+    };
+
+    const [open, setOpen] = useState(false);
+    const [openEdit, setOpenEdit] = useState(false);
+    const [data, setData] = useState({});
+    const [users, setUsers] = useState([]);
+    
+  const getUsers = async () => {
+    setGetLoading(true);
+    try {
+      const res = await axios.get(`${API_AUDIT}/suggestions/users`, {
+        headers: { Authorization: `Bearer ${NEXT_PUBLIC_API_TOKEN}` }
+      });
+      setUsers(res.data);
+    } catch (er) {
+      // alert("An error occurred. Please try again.");
+      console.log("🚀 ~ aiFuncExposure ~ er:", er);
+    } finally {
+      setGetLoading(false);
+    }
+  };
+
+
+  useEffect(() => {
+    getUsers();
+  }, []);
 
   useEffect(() => {
     getRemediation();
@@ -57,7 +110,22 @@ function CapRegisterComponent({ refetchState }: { refetchState?: boolean }) {
           }}
           className={`${quries.includes('due_this_week') ? 'bg-accent text-primary':'border-2 border-strong'} px-2 py-1 rounded-sm cursor-pointer`}>Due This Week (1)</button>
       </div>
-
+      {open && (  
+    <CapReviewModal
+      close={() => setOpen(false)}
+      data={data}
+      openEdit={() => {}}
+    />
+    )}
+      {openEdit && (  
+    <CapEditModal
+      users={users}
+      getRemediation={getRemediation}
+      close={() => setOpenEdit(false)}
+      data={data}
+      // openEdit={() => {}}
+    />
+    )}
       {/* Table */}
       <div className="overflow-x-auto">
         {getLoading && <LoadingSpinner />}
@@ -80,7 +148,7 @@ function CapRegisterComponent({ refetchState }: { refetchState?: boolean }) {
           </thead>
           <tbody>
             {remediation && remediation?.map((row) => (
-              <CapTableRow key={row.id} {...row} />
+              <CapTableRow key={row.id} {...row} setData={setData} setOpen={setOpen} setOpenEdit={setOpenEdit} />
             ))}
           </tbody>
         </table>
