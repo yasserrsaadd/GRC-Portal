@@ -100,7 +100,7 @@ function HistoryPopUp({ open, onOpenChange, assessmentType, children }) {
             btnStyle={
               item?.report_url
                 ? "border-[1px] flex items-center px-2 justify-between h-[40px] text-[17px] font-bold rounded-lg text-secondary-300 border-secondary-300 bg-white hover:text-white hover:bg-secondary-300"
-                : "border-[1px] flex items-center px-2 justify-between h-[40px] text-[17px] font-bold rounded-lg text-white border-gray-300 bg-gray-300 hover:text-white hover:bg-gray-300 cursor-not-allowed"
+                : "border-[1px] flex items-center px-2 justify-between h-[40px] text-[17px] font-bold rounded-lg text-white border-[#D1D5DB] bg-[#D1D5DB] hover:text-white hover:bg-[#D1D5DB] cursor-not-allowed"
             }
             pdfUrl={item?.report_url}
             text={"View Report"}
@@ -115,7 +115,7 @@ function HistoryPopUp({ open, onOpenChange, assessmentType, children }) {
             btnStyle={
               item?.report_url
                 ? "border-[1px] flex items-center px-2 justify-between h-[40px] text-[17px] font-bold rounded-lg text-secondary-300 border-secondary-300 bg-white hover:text-white hover:bg-secondary-300"
-                : "border-[1px] flex items-center px-2 justify-between h-[40px] text-[17px] font-bold rounded-lg text-white border-gray-300 bg-gray-300 hover:text-white hover:bg-gray-300 cursor-not-allowed"
+                : "border-[1px] flex items-center px-2 justify-between h-[40px] text-[17px] font-bold rounded-lg text-white border-[#D1D5DB] bg-[#D1D5DB] hover:text-white hover:bg-[#D1D5DB] cursor-not-allowed"
             }
             disabled={!item?.report_url && true}
           />
@@ -128,8 +128,8 @@ function HistoryPopUp({ open, onOpenChange, assessmentType, children }) {
             download
             className={
               item?.report_url
-                ? "border-[1px] flex items-center px-4 justify-between h-[40px] text-sm font-bold rounded-lg text-white bg-secondary-300 ease-out duration-200 hover:translate-y-2 hover:bg-secondary-400 no-underline"
-                : "border-[1px] flex items-center px-2 justify-between h-[40px] text-[17px] font-bold rounded-lg text-white border-gray-300 bg-gray-300 hover:text-white hover:bg-gray-300 cursor-not-allowed pointer-events-none"
+                ? "border-[1px] flex items-center px-4 justify-between h-[40px] text-sm font-bold rounded-lg text-white bg-[#00C0A9] ease-out duration-200 hover:translate-y-2 hover:bg-[#07838F] no-underline"
+                : "border-[1px] flex items-center px-2 justify-between h-[40px] text-[17px] font-bold rounded-lg text-white border-[#D1D5DB] bg-[#D1D5DB] hover:text-white hover:bg-[#D1D5DB] cursor-not-allowed pointer-events-none"
             }
           >
             Download Report
@@ -146,7 +146,7 @@ function HistoryPopUp({ open, onOpenChange, assessmentType, children }) {
       <DialogTrigger asChild>
         {children}
       </DialogTrigger>
-      <DialogContent className="max-w-[95vw] max-h-[95vh] w-full h-full">
+      <DialogContent className="!max-w-none !w-[90vw] !h-[90vh] !max-h-none bg-white dark:bg-[#2d2d2d] p-5 m-0">
         <DialogHeader>
           <DialogTitle className="dark:text-white text-black">
             {assessmentType}
