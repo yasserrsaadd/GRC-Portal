@@ -1,4 +1,6 @@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import DoubleMaterialityReporting from "./_components/doubleMateriality/Partials/DoubleMaterialityReporting/DoubleMaterialityReporting";
+import DoubleMaterialityProvider from "@/context/DoubleMaterialityContext";
 
 const MaterialityAssessmentPage = () => {
   return (
@@ -31,7 +33,9 @@ const MaterialityAssessmentPage = () => {
           <p>This is the assessment content.</p>
         </TabsContent>
         <TabsContent value="reporting">
-          <p>This is the reporting content.</p>
+          <DoubleMaterialityProvider>
+            <DoubleMaterialityReporting />
+          </DoubleMaterialityProvider>
         </TabsContent>
       </Tabs>
     </div>
