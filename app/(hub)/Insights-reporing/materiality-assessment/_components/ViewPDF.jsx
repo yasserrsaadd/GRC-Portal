@@ -29,15 +29,15 @@ const ViewPDF = ({ pdfUrl, btnStyle, text, disabled }) => {
           </span>
         </Button>
       </DialogTrigger>
-      <DialogContent className="max-w-[95vw] max-h-[95vh] w-full h-full">
-        <DialogHeader>
-          <DialogTitle className="dark:text-white text-black">
-            {t('pdf_viewer')}
+      <DialogContent className="!max-w-none !w-[90vw] !h-[90vh] !max-h-none bg-white dark:bg-[#2d2d2d] p-2 m-0">
+        <DialogHeader className="pb-2">
+          <DialogTitle className="dark:text-white text-black text-lg">
+            View Report
           </DialogTitle>
         </DialogHeader>
-        <div className="flex-1 overflow-hidden">
-          <div className="w-full h-[70vh] overflow-auto">
-            <Worker workerUrl="https://unpkg.com/pdfjs-dist@3.11.174/build/pdf.worker.min.js">
+        <div className="flex-1 overflow-hidden h-full">
+          <div className="w-full h-[calc(99vh-80px)] overflow-auto rounded-md border">
+            <Worker workerUrl="/pdf.worker.min.js">
               <Viewer
                 fileUrl={pdfUrl}
                 plugins={[defaultLayoutPluginInstance]}
