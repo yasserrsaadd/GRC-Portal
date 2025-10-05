@@ -23,6 +23,8 @@ interface CapRowProps {
   setData: (data: any) => void;
   setOpenEdit: (open: boolean) => void;
   setOpen: (open: boolean) => void;
+  handleCapSelect: (id: number,checked: boolean) => void;
+  selectedCAPs?: number[];
 }
 
 function CapTableRowComponent({
@@ -37,7 +39,10 @@ function CapTableRowComponent({
   setData,
   setOpenEdit,
   setOpen,
+  handleCapSelect,
+  selectedCAPs
 }: CapRowProps) {
+  console.log("🚀 ~ CapTableRowComponent ~ selectedCAPs:", selectedCAPs)
   const priorityColor =
     priority === "High"
       ? "bg-blue-100 text-blue-700"
@@ -68,9 +73,13 @@ function CapTableRowComponent({
 
     <>
     
-    <tr className="border-b">
+    <tr className="border-b my-2 py-2">
       <td>
-        <input type="checkbox" />
+        <input
+          type="checkbox"
+          checked={selectedCAPs && selectedCAPs.includes(id)}
+          onChange={e => handleCapSelect(id, e.target.checked)}
+        />
       </td>
       <td className="font-medium">{id}</td>
       <td>{description}</td>
@@ -88,14 +97,14 @@ function CapTableRowComponent({
           {status}
         </span>
       </td>
-      <td className="flex gap-2">
-        <Button onClick={() => {
+      <td className="flex gap-2 py-2">
+        <Button className="cursor-pointer" onClick={() => {
           setData(data); 
           setOpen(true)
           }} size="sm" variant="outline">
           View
         </Button>
-        <Button 
+        <Button  className="cursor-pointer"
         onClick={() => {
           setData(data); 
           setOpenEdit(true)

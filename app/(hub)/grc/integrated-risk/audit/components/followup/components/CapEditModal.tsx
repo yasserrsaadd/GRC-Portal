@@ -1,9 +1,10 @@
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import axios from "axios";
-import Cookies from "js-cookie";
 import { useEffect, useState } from "react";
 import { API_AUDIT, NEXT_PUBLIC_API_TOKEN } from "../cap/QuickCapAssignment";
+import { useAlert } from "@/context/alert-context";
+import LoadingSpinner from "@/components/ui/LoadingSpinner";
 
 interface Owner {
   id?: string | number;
@@ -30,7 +31,8 @@ interface CapEditModalProps {
 
 
 export default function CapEditModal({ close, data, users ,getRemediation}: CapEditModalProps) {
-  console.log("🚀 ~ CapEditModal ~ users:", users)
+  const { addAlert} = useAlert();
+
   const [form, setForm] = useState({
     status: data?.status,
     priority: data?.priority,
@@ -38,15 +40,6 @@ export default function CapEditModal({ close, data, users ,getRemediation}: CapE
     owner_id: data?.owner?.id,
     id: data?.id, // added the prop
   });
-  console.log("🚀 ~ CapEditModal ~ form:", form)
-
-    const [ownerName, setOwnerName] = useState(() => users.find(user => user.id === form.owner_id)?.name || "");
-    console.log("🚀 ~ CapEditModal ~ ownerName:", ownerName)
-
-    useEffect(() => {
-      const foundName = users.find(user => user.id === form.owner_id)?.name || "";
-      setOwnerName(foundName);
-    }, [form.owner_id, users]);
 
   const [loading, setLoading] = useState(false);
 
@@ -62,9 +55,19 @@ export default function CapEditModal({ close, data, users ,getRemediation}: CapE
           },
         }
       );
+      addAlert({
+        title: "CAP updated successfully!",
+        type: "success",
+        duration: 5000,
+      });
       getRemediation();
       close();
     } catch (er) {
+      addAlert({
+        title: "An error occurred. Please try again.",
+        type: "error",
+        duration: 5000,
+      });
       console.log("🚀 ~ aiFuncExposure ~ er:", er);
     } finally {
       setLoading(false);
@@ -86,32 +89,31 @@ export default function CapEditModal({ close, data, users ,getRemediation}: CapE
             <>
             {/* Modal Backdrop */}
           <div
-            className="fixed inset-0 z-40 bg-black/40 flex items-center justify-center"
-            style={{ backdropFilter: "blur(2px)" }}
+            className="fixed inset-0 z-40 bg-overlay flex items-center justify-center"
             onClick={close}
             aria-modal="true"
             role="dialog"
           >
             {/* Modal Content */}
             <div
-              className="bg-white rounded-lg shadow-lg p-6 w-full max-w-md relative z-50"
+              className="bg-page rounded-lg shadow-lg p-6 w-full max-w-md relative z-50"
               onClick={e => e.stopPropagation()}
             >
               <h2 className="text-lg font-semibold mb-4">Edit CAP</h2>
-              <div className="flex flex-col gap-4">
+              <div className="grid grid-cols-2 gap-4">
                 {/* Status */}
                 <div>
                   <label className="text-sm font-medium">Status</label>
-                  <Select
+                  <Select 
                     value={form.status}
                     onValueChange={(val) => setForm({ ...form, status: val })}
                   >
-                    <SelectTrigger>
+                    <SelectTrigger className="w-full bg-section">
                       <SelectValue placeholder="Select status..." />
                     </SelectTrigger>
-                    <SelectContent>
+                    <SelectContent className="bg-page">
                       {["In Progress", "Completed", "Pending"].map((status) => (
-                        <SelectItem key={status} value={status}>
+                        <SelectItem className="bg-page" key={status} value={status}>
                           {status}
                         </SelectItem>
                       ))}
@@ -126,12 +128,12 @@ export default function CapEditModal({ close, data, users ,getRemediation}: CapE
                     value={form.priority}
                     onValueChange={(val) => setForm({ ...form, priority: val })}
                   >
-                    <SelectTrigger>
+                    <SelectTrigger className="w-full bg-section">
                       <SelectValue placeholder="Select priority..." />
                     </SelectTrigger>
-                    <SelectContent>
+                    <SelectContent className="bg-page">
                       {["High", "Medium", "Low"].map((priority) => (
-                        <SelectItem key={priority} value={priority}>
+                        <SelectItem className="bg-page" key={priority} value={priority}>
                           {priority}
                         </SelectItem>
                       ))}
@@ -147,12 +149,12 @@ export default function CapEditModal({ close, data, users ,getRemediation}: CapE
                     // value={ownerName || ''}
                     onValueChange={(val) => setForm({ ...form, owner_id: val })}
                   >
-                    <SelectTrigger>
+                    <SelectTrigger className="w-full bg-section">
                       <SelectValue placeholder="Select Owner..." />
                     </SelectTrigger>
-                    <SelectContent>
+                    <SelectContent className="bg-page">
                       {users.map((value) => (
-                        <SelectItem key={value.id} value={value.name}>
+                        <SelectItem className="bg-page" key={value.id} value={value.name}>
                           {value.name}
                         </SelectItem>
                       ))}
@@ -163,7 +165,7 @@ export default function CapEditModal({ close, data, users ,getRemediation}: CapE
                 {/* Due Date */}
                 <div>
                   <label className="text-sm font-medium">Due Date</label>
-                  <Input
+                  <Input className="w-full bg-section"
                     type="date"
                     value={form.due_at ? form.due_at.toISOString().split('T')[0] : ''}
                     onChange={(e) => setForm({ ...form, due_at: new Date(e.target.value) })}
@@ -176,7 +178,7 @@ export default function CapEditModal({ close, data, users ,getRemediation}: CapE
                 <button
                   type="button"
                   onClick={close}
-                  className="px-4 py-2 border rounded bg-gray-100 hover:bg-gray-200 text-gray-800"
+                  className="px-4 py-2 border rounded border-strong cursor-pointer"
                   disabled={loading}
                 >
                   Cancel
@@ -185,16 +187,16 @@ export default function CapEditModal({ close, data, users ,getRemediation}: CapE
                   onClick={submitValues}
                   disabled={loading}
                   type="submit"
-                  className="px-4 py-2 rounded bg-accent hover:bg-teal-800 disabled:opacity-60"
+                  className="px-4 py-2 rounded bg-accent flex cursor-pointer"
                 >
-                  {loading ? "Saving..." : "Save Changes"}
+                  {loading ? <> <LoadingSpinner /> Saving...</> : "Save Changes"}
                 </button>
               </div>
               {/* Close button in top right */}
               <button
                 type="button"
                 onClick={close}
-                className="absolute top-2 right-2 text-gray-400 hover:text-gray-700 text-xl"
+                className="absolute top-2 right-2 text-xl cursor-pointer"
                 aria-label="Close"
                 tabIndex={0}
               >

@@ -64,14 +64,11 @@
     console.log("🚀 ~ CapReviewModal ~ data:", data)
     return (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center"
-          style={{
-            backgroundColor: "rgba(0,0,0,0.4)",
-          }}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-overlay"
           onClick={close}
         >
           <div
-            className="bg-white rounded-lg shadow-lg max-w-2xl w-full max-h-[90vh] overflow-y-auto border p-6 relative"
+            className="bg-page rounded-lg shadow-lg max-w-2xl w-full max-h-[90vh] overflow-y-auto border p-6 relative"
             onClick={e => e.stopPropagation()}
           >
             <button

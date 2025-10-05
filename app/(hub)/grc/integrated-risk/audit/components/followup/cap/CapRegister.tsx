@@ -7,12 +7,34 @@ import { API_AUDIT, NEXT_PUBLIC_API_TOKEN } from "./QuickCapAssignment";
 import LoadingSpinner from "@/components/ui/LoadingSpinner";
 import CapReviewModal from "../components/CapReviewModal";
 import CapEditModal from "../components/CapEditModal";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { useAlert } from "@/context/alert-context";
+
+interface CapSummaryProps {
+    all?: number;
+    in_progress?: number;
+    overdue?: number;
+    high_priority?: number;
+    due_this_week?: number;
+}
 
 function CapRegisterComponent({ refetchState }: { refetchState?: boolean }) {
+  const { addAlert} = useAlert();
+
+  
+
   const [quries, setQuries] = useState("");
   const [remediation, setRemediation] = useState<any[]>([]);
   const [getLoading, setGetLoading] = useState(false);
 
+  const [loading, setLoading] = useState(false);
+  
+  const [open, setOpen] = useState(false);
+  const [openEdit, setOpenEdit] = useState(false);
+  const [data, setData] = useState({});
+  const [users, setUsers] = useState([]);
+
+  const [followUpDetails, setFollowUpDetails] = useState<CapSummaryProps>({});
 
   const getRemediation = useCallback(async () => {
     setGetLoading(true);
@@ -24,46 +46,32 @@ function CapRegisterComponent({ refetchState }: { refetchState?: boolean }) {
         }
       );
       setRemediation(res.data.remediations);
-      // setRemediationDetails(res.data);
-      // setFollowUpDetails(res.data.summary);
+      setFollowUpDetails(res.data.summary);
     } catch (er) {
       console.log("🚀 ~ aiFuncExposure ~ er:", er);
+        addAlert({
+          title: "An error occurred. Please try again.",
+          type: "error",
+          duration: 5000,
+
+        })
     } finally {
       setGetLoading(false);
     }
   }, [quries]);
 
 
-    // Selection state for CAPs
-    const [selectedCAPs, setSelectedCAPs] = useState<number[]>([]);
-
-    // Helper to get all CAP ids
-    const allCapIds = useMemo(
-      () => remediation?.map((cap) => cap.id) || [],
-      [remediation]
+  // Selection state for CAPs
+  const [selectedCAPs, setSelectedCAPs] = useState<number[]>([]);
+  // Handle individual checkbox change
+  const handleCapSelect = (capId: number, checked: boolean) => {
+    setSelectedCAPs((prev) =>
+      checked ? [...prev, capId] : prev.filter((id) => id !== capId)
     );
-  
-    // Handle individual checkbox change
-    const handleCapSelect = (capId: number, checked: boolean) => {
-      setSelectedCAPs((prev) =>
-        checked ? [...prev, capId] : prev.filter((id) => id !== capId)
-      );
-    };
-  
-    // Handle select all checkbox
-    const handleSelectAll = (checked: boolean ) => {
-      if (checked) {
-        setSelectedCAPs(allCapIds);
-      } else {
-        setSelectedCAPs([]);
-      }
-    };
+  };
 
-    const [open, setOpen] = useState(false);
-    const [openEdit, setOpenEdit] = useState(false);
-    const [data, setData] = useState({});
-    const [users, setUsers] = useState([]);
-    
+
+
   const getUsers = async () => {
     setGetLoading(true);
     try {
@@ -73,7 +81,11 @@ function CapRegisterComponent({ refetchState }: { refetchState?: boolean }) {
       setUsers(res.data);
     } catch (er) {
       // alert("An error occurred. Please try again.");
-      console.log("🚀 ~ aiFuncExposure ~ er:", er);
+      addAlert({
+        title: "An error occurred. Please try again.",
+        type: "error",
+        duration: 5000,
+      })
     } finally {
       setGetLoading(false);
     }
@@ -88,52 +100,156 @@ function CapRegisterComponent({ refetchState }: { refetchState?: boolean }) {
     getRemediation();
   }, [refetchState, getRemediation]);
 
+
+  const handleUpdate = async (status: string) => {
+    if(status === 'delete'){
+      handleDelete()
+      return;
+    }
+    const remediationsIds = {
+      remediation_ids: selectedCAPs,
+      status: status,
+    };
+    setLoading(true);
+
+    try {
+      await axios.put(`${API_AUDIT}/remediations/bulk/status`, remediationsIds, {
+        headers: { Authorization: `Bearer ${NEXT_PUBLIC_API_TOKEN}` }
+      });
+        addAlert({
+          title: `CAPs marked as ${status}`,
+          type: "success",
+          duration: 5000,
+        })
+      getRemediation();
+      setSelectedCAPs([]);
+    } catch (er) {
+      addAlert({
+        title: "An error occurred. Please try again.",
+        type: "error",
+duration: 5000,
+      })
+      console.log("🚀 ~ aiFuncExposure ~ er:", er);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleDelete = async () => {
+    const remediationsIds = { remediation_ids: selectedCAPs };
+
+    setLoading(true);
+    try {
+      await axios.post(`${API_AUDIT}/remediations/bulk/delete`,remediationsIds, {
+        headers: { Authorization: `Bearer ${NEXT_PUBLIC_API_TOKEN}` },
+       
+      });
+      addAlert({
+        title: `Selected CAPs deleted`,
+        type: "success",
+        duration: 5000,
+      })
+      getRemediation();
+      setSelectedCAPs([]);
+    } catch (er) {
+      console.log("🚀 ~ handleDelete ~ er:", er);
+      addAlert({
+        title: "An error occurred. Please try again.",
+        type: "error",
+        duration: 5000,
+      })
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
-    <div className="p-4 bg-white border rounded-md mt-4">
+    <div className="p-4 border rounded-md mt-4">
       <h2 className="font-semibold text-lg mb-4">CAP Register</h2>
 
       {/* Tabs */}
-      <div className="flex gap-4 border-b pb-2 mb-4">
-        <button disabled={getLoading} onClick={() => setQuries('')} className={`${quries == ''? 'bg-accent text-primary':'border-2 border-strong'} rounded-sm px-2 cursor-pointer`}>
-          All (4)
-        </button>
-        <button disabled={getLoading}
-          onClick={() => setQuries("?filter=overdue")}
-          className={`${quries.includes('overdue') ? 'bg-accent text-primary':'border-2 border-strong'} px-2 py-1 rounded-sm cursor-pointer`}>Overdue (1)</button>
-        <button disabled={getLoading}
-          onClick={() => {
-            setQuries("?filter=high_priority");
-          }} className={`${quries.includes('high_priority') ? 'bg-accent text-primary':'border-2 border-strong'} px-2 py-1 rounded-sm cursor-pointer`}>High Priority (2)</button>
-        <button disabled={getLoading}
-          onClick={() => {
-            setQuries("?filter=due_this_week");
-          }}
-          className={`${quries.includes('due_this_week') ? 'bg-accent text-primary':'border-2 border-strong'} px-2 py-1 rounded-sm cursor-pointer`}>Due This Week (1)</button>
+      <div className="flex justify-between w-full border-b mb-3 pb-3">
+        <div className="flex gap-4 pb-2">
+          <button disabled={getLoading} onClick={() => setQuries('')} className={`${quries == '' ? 'bg-accent text-primary' : 'border-2 border-strong'} rounded-sm px-2 cursor-pointer`}>
+            All ({remediation.length})
+          </button>
+          <button disabled={getLoading}
+            onClick={() => setQuries("?filter=overdue")}
+            className={`${quries.includes('overdue') ? 'bg-accent text-primary' : 'border-2 border-strong'} px-2 py-1 rounded-sm cursor-pointer`}>Overdue ({followUpDetails.overdue})</button>
+          <button disabled={getLoading}
+            onClick={() => {
+              setQuries("?filter=high_priority");
+            }} className={`${quries.includes('high_priority') ? 'bg-accent text-primary' : 'border-2 border-strong'} px-2 py-1 rounded-sm cursor-pointer`}>High Priority ({followUpDetails.high_priority})</button>
+          <button disabled={getLoading}
+            onClick={() => {
+              setQuries("?filter=due_this_week");
+            }}
+            className={`${quries.includes('due_this_week') ? 'bg-accent text-primary' : 'border-2 border-strong'} px-2 py-1 rounded-sm cursor-pointer`}>Due This Week ({followUpDetails.due_this_week})</button>
+        </div>
+
+        <div className="flex">
+          {loading ? <LoadingSpinner />:
+          
+          <Select
+          disabled={selectedCAPs.length === 0 || loading}
+            onValueChange={(val) => handleUpdate(val)}
+          >
+            <SelectTrigger className="bg-section">
+              <SelectValue placeholder="Choose action..." />
+            </SelectTrigger>
+            <SelectContent className="bg-page">
+
+              <SelectItem className="bg-page" value={'In Progress'}>
+              Mark as In Progress
+              </SelectItem>
+
+              <SelectItem className="bg-page" value={'Completed'}>
+              Mark as Completed
+              </SelectItem>
+
+              <SelectItem className="bg-page" value={'delete'}>
+              Delete Selected
+              </SelectItem>
+            </SelectContent>
+          </Select>
+        }
+          {/* <label className="text-sm font-medium"> Bulk Actions</label> */}
+        </div>
+
+
+
       </div>
-      {open && (  
-    <CapReviewModal
-      close={() => setOpen(false)}
-      data={data}
-      openEdit={() => {}}
-    />
-    )}
-      {openEdit && (  
-    <CapEditModal
-      users={users}
-      getRemediation={getRemediation}
-      close={() => setOpenEdit(false)}
-      data={data}
-      // openEdit={() => {}}
-    />
-    )}
+      {open && (
+        <CapReviewModal
+          close={() => setOpen(false)}
+          data={data}
+          openEdit={() => {
+            setOpen(false);
+            setOpenEdit(true);
+          }}
+        />
+      )}
+      {openEdit && (
+        <CapEditModal
+          users={users}
+          getRemediation={getRemediation}
+          close={() => setOpenEdit(false)}
+          data={data}
+        // openEdit={() => {}}
+        />
+      )}
       {/* Table */}
       <div className="overflow-x-auto">
         {getLoading && <LoadingSpinner />}
         <table className="w-full text-sm">
-          <thead className="bg-gray-100 text-left">
+          <thead className="text-left">
             <tr>
               <th>
-                <input type="checkbox" />
+                Select
+                {/* <input
+                  onChange={(e) => handleSelectAll(e.target.checked)}
+                  checked={selectedCAPs.length === remediation.length && remediation.length > 0} 
+                 type="checkbox" /> */}
               </th>
               <th>CAP ID</th>
               <th>Description</th>
@@ -147,9 +263,18 @@ function CapRegisterComponent({ refetchState }: { refetchState?: boolean }) {
             </tr>
           </thead>
           <tbody>
+            {getLoading ? 
+            <tr>
+              <td colSpan={10} className="text-center py-10">
+              </td>
+            </tr>
+            :
+            <>
             {remediation && remediation?.map((row) => (
-              <CapTableRow key={row.id} {...row} setData={setData} setOpen={setOpen} setOpenEdit={setOpenEdit} />
+              <CapTableRow handleCapSelect={handleCapSelect} key={row.id} {...row} setData={setData} setOpen={setOpen} setOpenEdit={setOpenEdit} />
             ))}
+            </>
+            }
           </tbody>
         </table>
       </div>

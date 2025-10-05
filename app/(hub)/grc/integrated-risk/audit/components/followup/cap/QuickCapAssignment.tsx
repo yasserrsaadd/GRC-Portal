@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/select";
 import axios from "axios";
 import LoadingSpinner from "@/components/ui/LoadingSpinner";
+import { useAlert } from "@/context/alert-context";
 
 export const API_AUDIT = process.env.NEXT_PUBLIC_API_AUDIT;
 export const NEXT_PUBLIC_API_TOKEN = process.env.NEXT_PUBLIC_API_TOKEN;
@@ -19,6 +20,8 @@ export const NEXT_PUBLIC_API_TOKEN = process.env.NEXT_PUBLIC_API_TOKEN;
 
 
 function QuickCapAssignmentComponent({refetchData}: {refetchData: () => void}) {
+  const { addAlert} = useAlert();
+
   const [form, setForm] = useState({
     title: "title",
     description: "discription",
@@ -30,16 +33,29 @@ function QuickCapAssignmentComponent({refetchData}: {refetchData: () => void}) {
   });
 
 
-  const showAlert = (message: string) => {
-    alert(message);
-  }
-
-
   const handleChange = useCallback((field: string, value: string) => {
     setForm((prev) => ({ ...prev, [field]: value }));
   }, []);
 
   const handleCreate = useCallback(async () => {
+
+    // Validate required fields before submitting
+    if (
+      !form.title ||
+      !form.description ||
+      !form.finding_id ||
+      !form.due_at ||
+      !form.priority ||
+      !form.owner_id
+    ) {
+      addAlert({
+        title: "Please fill in all required fields.",
+        type: "error",
+        duration: 4000,
+      });
+      return;
+    }
+
     setSubmitLoading(true);
     try {
       const res = await axios.post(
@@ -49,14 +65,21 @@ function QuickCapAssignmentComponent({refetchData}: {refetchData: () => void}) {
           headers: { Authorization: `Bearer ${NEXT_PUBLIC_API_TOKEN}` }
         }
       );
-      showAlert("CAP created successfully!");
+        addAlert({
+          title: "CAP created successfully!",
+          type: "success",
+          duration: 5000,
+        })
       refetchData()
       // alert("CAP created successfully!");
       // getRemediation();
     } catch (er) {
-        showAlert("An error occurred. Please try again.");
+      addAlert({
+        title: "An error occurred. Please try again.",
+        type: "error",
+        duration: 5000,
+      })        
       console.log("🚀 ~ aiFuncExposure ~ er:", er);
-      alert("An error occurred. Please try again.");
     } finally {
 
       setSubmitLoading(false);
@@ -77,7 +100,6 @@ function QuickCapAssignmentComponent({refetchData}: {refetchData: () => void}) {
           headers: { Authorization: `Bearer ${NEXT_PUBLIC_API_TOKEN}` }
         }
       );
-      console.log("🚀 ~ getFinings ~ res:", res.data.findings);
       setFindingsList(res.data.findings);
     } catch (er) {
       // alert("An error occurred. Please try again.");
@@ -120,12 +142,12 @@ function QuickCapAssignmentComponent({refetchData}: {refetchData: () => void}) {
         <div>
           <label className="text-sm font-medium">Select Finding to Address</label>
           <Select onValueChange={(val) => handleChange("finding_id", val)}>
-            <SelectTrigger>
+            <SelectTrigger className="bg-section">
               <SelectValue placeholder="Choose finding..." />
             </SelectTrigger>
-            <SelectContent>
+            <SelectContent className="bg-page">
               {findingsList.map((finding: any) => (
-                <SelectItem key={finding.id} value={finding.id}>
+                <SelectItem className="bg-page" key={finding.id} value={finding.id}>
                   {finding.title}
                 </SelectItem>
               ))}
@@ -137,12 +159,12 @@ function QuickCapAssignmentComponent({refetchData}: {refetchData: () => void}) {
         <div>
           <label className="text-sm font-medium">Responsible Owner</label>
           <Select onValueChange={(val) => handleChange("owner_id", val)}>
-            <SelectTrigger>
+            <SelectTrigger className="bg-section">
               <SelectValue placeholder="Select owner..." />
             </SelectTrigger>
-            <SelectContent>
+            <SelectContent className="bg-page">
               {users.map((user: any) => (
-                <SelectItem key={user.id} value={user.id}>
+                <SelectItem className="bg-page" key={user.id} value={user.id}>
                   {user.name}
                 </SelectItem>
               ))}
@@ -157,13 +179,13 @@ function QuickCapAssignmentComponent({refetchData}: {refetchData: () => void}) {
             defaultValue={form.priority}
             onValueChange={(val) => handleChange("priority", val)}
           >
-            <SelectTrigger>
+            <SelectTrigger className="bg-section">
               <SelectValue placeholder='Select Priority' />
             </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="High">High</SelectItem>
-              <SelectItem value="Medium">Medium</SelectItem>
-              <SelectItem value="Low">Low</SelectItem>
+            <SelectContent className="bg-page">
+              <SelectItem className="bg-page" value="High">High</SelectItem>
+              <SelectItem className="bg-page" value="Medium">Medium</SelectItem>
+              <SelectItem className="bg-page" value="Low">Low</SelectItem>
             </SelectContent>
           </Select>
         </div>
@@ -172,6 +194,7 @@ function QuickCapAssignmentComponent({refetchData}: {refetchData: () => void}) {
         <div>
           <label className="text-sm font-medium">Due Date</label>
           <Input
+            className="bg-section"
             type="date"
             value={form.due_at}
             onChange={(e) => handleChange("due_at", e.target.value)}
@@ -180,7 +203,7 @@ function QuickCapAssignmentComponent({refetchData}: {refetchData: () => void}) {
 
         {/* Button */}
         <div className="flex justify-end">
-          <Button disabled={submitLoading} className="bg-accent text-white" onClick={handleCreate}>
+          <Button disabled={submitLoading} className="cursor-pointer bg-accent text-white" onClick={handleCreate}>
             Create CAP {submitLoading && <LoadingSpinner />}
           </Button>
         </div>
