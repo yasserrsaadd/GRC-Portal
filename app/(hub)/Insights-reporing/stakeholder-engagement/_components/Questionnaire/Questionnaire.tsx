@@ -1,5 +1,6 @@
 import { Button } from "@/components/common"
 import SurveysSection from "./SurveysSection";
+import Link from "next/link";
 
 // API client using environment variables
 const API_URL = process.env.NEXT_PUBLIC_S3_URL;
@@ -23,7 +24,9 @@ async function Questionnaire() {
   return (
     <div className="">
       <div className="w-full flex justify-end pr-10">
+        <Link href="/Insights-reporing/stakeholder-engagement/create-survey">
         <Button variant="PRIMARY">Create Questionnaire</Button>
+        </Link>
       </div>
       <SurveysSection surveys={surveys}/>
     </div>

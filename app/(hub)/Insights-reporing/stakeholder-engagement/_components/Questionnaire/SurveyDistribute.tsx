@@ -7,7 +7,6 @@ import SendInvitations from "./SendInvitations";
 import { DistributeTabValue } from "@/lib/types/questionnaire.types";
 import { HiLink, HiOutlineEnvelope  } from "react-icons/hi2";
 
-
 const tabs: { value: DistributeTabValue; label: string, icon: ReactNode }[] = [
   { value: "surveyLink", label: "Survey Link", icon: <HiLink/> },
   { value: "sendInvitations", label: "Email Invitations", icon: <HiOutlineEnvelope/> },
