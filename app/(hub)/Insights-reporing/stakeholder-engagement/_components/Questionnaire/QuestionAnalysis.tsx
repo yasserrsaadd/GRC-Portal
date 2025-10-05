@@ -24,23 +24,17 @@ import { useState } from "react";
 import { Button } from "@/components/common";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { BsStars } from "react-icons/bs";
+import { Question } from "@/lib/types/questionnaire.types";
 
 
 const AUTH_TOKEN = process.env.NEXT_PUBLIC_TOKEN;
 
-
-interface QuestionAnalysisProps {
-  analytics: any;
+interface Analytics {
+  questionWiseAnalysis: Question[];
 }
 
-interface Question {
-  questionId: string;
-  questionText: string;
-  type: "text" | "radio";
-  responseCount: number;
-  required: boolean;
-  textResponses?: string[];
-  options?: { option: string; count: number }[];
+interface QuestionAnalysisProps {
+  analytics: Analytics;
 }
 
 function QuestionAnalysis({ analytics }: QuestionAnalysisProps) {

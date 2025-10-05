@@ -96,7 +96,7 @@ function Response({ survey, analytics }: AnalyticsProps) {
                       <Badge variant={answer.question?.required ? "destructive" : "secondary"} className="text-xs bg-[#FA5252] text-white uppercase">
                         {answer.question?.required ? "Required" : "Optional"}
                       </Badge>
-                      <Badge variant="outline" className="text-xs bg-[#868E96] uppercase text-white">
+                      <Badge variant="outline" className="text-xs bg-[#868E96] uppercase text-white border-none">
                         {answer.question?.type}
                       </Badge>
                     </div>

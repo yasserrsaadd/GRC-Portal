@@ -1,17 +1,8 @@
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
+import { SurveyOverviewProps } from "@/lib/types/questionnaire.types";
 import { FileText, Target } from "lucide-react";
 
-interface SurveyOverviewProps {
-  survey: any;
-  analytics: any;
-  surveyInfo?: {
-    title: string;
-    target: string;
-    createdAt: string;
-    totalResponses: number;
-  } | null;
-}
 
 function SurveyOverview({ analytics, surveyInfo }: SurveyOverviewProps) {
   if (!surveyInfo) {
@@ -63,7 +54,7 @@ function SurveyOverview({ analytics, surveyInfo }: SurveyOverviewProps) {
             <div className="flex justify-between items-center">
               <div>
                 <span className="text-xs font-medium uppercase text-muted block">Target Audience</span>
-                <h4 className="text-lg font-medium mt-1">{target}</h4>
+                <h4 className="text-lg font-medium mt-1 capitalize">{target}</h4>
               </div>
               <Target className="h-6 w-6 text-[#BE4BDB]" />
             </div>

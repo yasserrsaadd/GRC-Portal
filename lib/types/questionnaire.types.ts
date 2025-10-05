@@ -1,10 +1,11 @@
 export interface Question {
-  _id: string;
-  text: string;
+  questionId: string;
+  questionText: string;
+  type: "text" | "radio" | "checkbox";
+  responseCount: number;
   required: boolean;
-  type: 'text' | 'radio' | 'checkbox';
-  options: string[];
-  __v?: number;
+  textResponses?: string[];
+  options?: { option: string; count: number }[];
 }
 
 export interface Group {
@@ -43,14 +44,6 @@ export interface AnalyticsProps {
   } | null;
 }
 
-export interface Question {
-  text: string;
-  type: "text" | "radio" | "checkbox";
-  options: string[];
-  required: boolean;
-  [key: string]: any;
-}
-
 export interface BuilderQuestion {
   text: string;
   type: "text" | "radio" | "checkbox";
@@ -86,4 +79,15 @@ export interface SurveyBuilderProps {
   moveQuestionUp: (groupId: number, questionIndex: number) => void;
   moveQuestionDown: (groupId: number, questionIndex: number) => void;
   onSubmit: (e: React.FormEvent) => void;
+}
+
+export interface SurveyOverviewProps {
+  survey: any;
+  analytics: any;
+  surveyInfo?: {
+    title: string;
+    target: string;
+    createdAt: string;
+    totalResponses: number;
+  } | null;
 }

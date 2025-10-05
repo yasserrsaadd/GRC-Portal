@@ -5,25 +5,12 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Asterisk } from "lucide-react";
 import { Button } from "@/components/common";
-
-interface Question {
-  text: string;
-  type: "radio" | "text" | "checkbox";
-  options: string[];
-  required: boolean;
-}
-
-interface Group {
-  id: number;
-  groupTitle: string;
-  groupDescription: string;
-  questions: Question[];
-}
+import { QuestGroup } from "@/lib/types/questionnaire.types";
 
 interface SurveyPreviewProps {
   surveyTitle: string;
   surveyDescription: string;
-  groups: Group[];
+  groups: QuestGroup[];
 }
 
 const SurveyPreview: React.FC<SurveyPreviewProps> = ({ surveyTitle, surveyDescription, groups }) => {

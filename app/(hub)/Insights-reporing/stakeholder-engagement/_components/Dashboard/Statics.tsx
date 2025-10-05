@@ -4,9 +4,6 @@ import { PiSigmaBold } from "react-icons/pi";
 import StaticsCard from "./StaticsCard";
 import { StaticsCardProps, StaticsProps } from "@/lib/types/stakeholder.types";
 
-
-
-
 function Statics({data}:StaticsProps) {
 
 const DATA: StaticsCardProps[] = [

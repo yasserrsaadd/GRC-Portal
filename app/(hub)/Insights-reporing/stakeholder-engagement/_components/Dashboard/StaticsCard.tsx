@@ -1,7 +1,6 @@
 import { StaticsCardProps } from "@/lib/types/stakeholder.types";
 import { FaArrowUpLong } from "react-icons/fa6";
 
-
 function StaticsCard({ card }: { card: StaticsCardProps }) {
   const Icon = card.icon
   return <div className="p-4 bg-blend-soft-light shadow-md rounded-md bg-white dark:bg-[#161616]">
