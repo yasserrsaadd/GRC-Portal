@@ -84,3 +84,77 @@ export const SCREENING_CARDS = [
     ],
   },
 ];
+export const ValueData = [
+  {
+    label: "Total Value Potential",
+    value: "4.2M",
+    icon: "AiOutlineLineChart", 
+    color: "#34C759",
+    cur: "€",
+  },
+  {
+    label: "Active Analyses",
+    value: "1",
+    icon: "CgFileDocument",
+    color: "#0088FF",
+    cur: "",
+  },
+  {
+    label: "Avg AI Score",
+    value: "7.2",
+    icon: "AiOutlineCheckCircle",
+    color: "#6155F5",
+    cur: "",
+  },
+  {
+    label: "High Value Deals",
+    value: "1",
+    icon: "BsStars",
+    color: "#C33729",
+    cur: "",
+  },
+];
+export const ANALYSIS_CARDS = [
+  {
+    id: 0,
+    title: "GreenManufacturing Ltd",
+    score: "7.2/10",
+    category: "Due Diligence",
+    priority: "Medium Risk",
+    sector: "Manufacturing",
+    valuePotential: "€4.2M",
+    recommendation: "Strong value creation potential identified",
+    valueCreationLevers: [
+      {
+        id: 0,
+        name: "Energy Efficiency",
+        timeFrame: "12 months",
+        potentialValue: "€1.2M",
+      },
+      {
+        id: 1,
+        name: "Supply Chain Optimization",
+        timeFrame: "18 month",
+        potentialValue: "€1.8M",
+      },
+      {
+        id: 2,
+        name: "Governance Enhancement",
+        timeFrame: "6 month",
+        potentialValue: "€1.2M",
+      },
+    ],
+    date: "2024-08-01",
+    details: [
+      "Sector compliance verified",
+      "Supply chain assessment completed",
+      "Financial metrics analyzed",
+      "ESG risk factors evaluated",
+    ],
+    steps: [
+      "Proceed to due diligence phase",
+      "Request additional documentation",
+      "Schedule management presentation",
+    ],
+  },
+];

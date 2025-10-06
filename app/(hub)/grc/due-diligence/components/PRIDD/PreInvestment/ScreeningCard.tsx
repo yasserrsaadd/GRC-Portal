@@ -28,7 +28,7 @@ function ScreeningCard({ card }:ScreeningCardProps) {
   } = card;
 
   return (
-    <div className="border border-subtle p-4 rounded-md">
+    <div className="border-2 border-subtle p-4 rounded-md">
       <div className="flex justify-between items-center">
         <div>
           <h3 className="font-bold text-[22px]">
@@ -55,7 +55,7 @@ function ScreeningCard({ card }:ScreeningCardProps) {
           </div>
         </div>
         <div className="flex flex-col items-center font-semibold">
-          {score}
+          {score}/10
           <span className="font-normal text-muted">AI Score</span>
         </div>
       </div>
