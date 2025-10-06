@@ -3,12 +3,12 @@ import { useState, useCallback, useMemo, memo } from "react";
 import { Input } from "@/components/ui/input";
 import FormField from "../evaluation/FormField";
 import SelectField from "../evaluation/SelectField";
-import EvaluationTextArea from "../evaluation/EvaluationTextArea";
 import FormActions from "../evaluation/FormActions";
 import { Button } from "@/components/ui/button";
 import ReusableDialog from "../common/ReusableDialog";
 import RcaForm from "./RcaForm";
 import WPForm from "./WPForm";
+import { Textarea } from "@/components/ui/textarea";
 
 
  function FindingsForm() {
@@ -29,24 +29,24 @@ import WPForm from "./WPForm";
     setForm((prev) => ({ ...prev, [field]: value }));
   }, []);
 
-  const handleClear = useCallback(() => {
-    setForm({
-      findingId: "Auto",
-      relatedMitigation: "",
-      description: "",
-      gap: "",
-      priority: "High",
-      status: "Open",
-      owner: "",
-      targetDate: "",
-      recommendations: "",
-      response: "",
-    });
-  }, []);
+  // const handleClear = useCallback(() => {
+  //   setForm({
+  //     findingId: "Auto",
+  //     relatedMitigation: "",
+  //     description: "",
+  //     gap: "",
+  //     priority: "High",
+  //     status: "Open",
+  //     owner: "",
+  //     targetDate: "",
+  //     recommendations: "",
+  //     response: "",
+  //   });
+  // }, []);
 
-  const handleSave = useCallback(() => {
-    console.log("Form Submitted:", form);
-  }, [form]);
+  // const handleSave = useCallback(() => {
+  //   console.log("Form Submitted:", form);
+  // }, [form]);
 
   const priorityOptions = useMemo(
     () => [
@@ -88,7 +88,14 @@ import WPForm from "./WPForm";
       </div>
 
       {/* Row 2: Finding Description */}
-      <EvaluationTextArea />
+<FormField label="Finding Description">
+            <Textarea
+              value={form.description}
+              onChange={(e) => handleChange("description", e.target.value)}
+              placeholder="Describe the finding..."
+              className="border rounded-md p-2 text-sm resize-none h-24"
+            />
+</FormField>
 
       {/* Row 3: Gap Identified + Priority */}
       <div className="grid grid-cols-2 gap-4">
