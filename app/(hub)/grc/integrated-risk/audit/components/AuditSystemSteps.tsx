@@ -46,7 +46,7 @@ export default function AuditSystemSteps() {
             <button
               type="button"
               onClick={() => setActiveStep(index)}
-              className={`relative border-color-default cursor-pointer flex items-center gap-3 rounded-xl px-5 py-3 shadow-sm border w-full text-left
+              className={`relative border-[#07838f] cursor-pointer flex items-center gap-3 rounded-xl px-5 py-3 shadow-sm border w-full text-left
                 ${
                   activeStep === index
                     ? "bg-color-section"
@@ -58,7 +58,7 @@ export default function AuditSystemSteps() {
               {activeStep === index && (
                 <motion.div
                   layoutId="active-border"
-                  className="absolute inset-0 border-l-4 border-color-default rounded-l-xl"
+                  className="absolute inset-0 border-l-8 border-[#07838f] rounded-l-xl"
                   transition={{ type: "spring", stiffness: 300, damping: 30 }}
                 />
               )}
@@ -68,13 +68,13 @@ export default function AuditSystemSteps() {
                   ${
                     activeStep === index
                       ? "bg-color-page text-color-primary"
-                      : "bg-color-section text-color-secondery"
+                      : "bg-color-section text-[#07838f]"
                   }`}
               >
                 {step.icon}
               </div>
               <span
-                className={`font-medium whitespace-nowrap z-10
+                className={`font-medium whitespace-nowrap z-10 text-[#07838f]
                   ${
                     activeStep === index
                       ? "text-color-primary"
