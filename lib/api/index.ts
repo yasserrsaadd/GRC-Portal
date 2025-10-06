@@ -31,6 +31,7 @@ import ISSB from "./issb";
 import GenAI from "./genai";
 import FinanceGuard from "./finance-guard";
 import EmissionFactorSearch from "./emission-factor-search";
+import Audit from "./audit";
 
 export const Requests: IRequests = {
   Auth: new Auth(),
@@ -62,7 +63,8 @@ export const Requests: IRequests = {
   ISSB: new ISSB(),
   GenAI: new GenAI(),
   FinanceGuard: new FinanceGuard(),
-  EmissionFactorSearch: new EmissionFactorSearch()
+  EmissionFactorSearch: new EmissionFactorSearch(),
+  Audit: new Audit(),
 };
 
 export default Requests;

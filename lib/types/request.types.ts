@@ -28,6 +28,7 @@ import ISSB from "../api/issb";
 import GenAI from "../api/genai";
 import FinanceGuard from "../api/finance-guard";
 import EmissionFactorSearch from "../api/emission-factor-search";
+import Audit from "../api/audit";
 
 export interface IRequests {
     Auth: Auth;
@@ -60,4 +61,5 @@ export interface IRequests {
     GenAI: GenAI;
     FinanceGuard: FinanceGuard;
     EmissionFactorSearch: EmissionFactorSearch;
+    Audit: Audit;
 }

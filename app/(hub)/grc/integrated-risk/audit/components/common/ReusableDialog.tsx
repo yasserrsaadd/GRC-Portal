@@ -1,0 +1,53 @@
+"use client";
+
+import { ReactNode } from "react";
+import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+  DialogFooter,
+  DialogClose,
+} from "@/components/ui/dialog";
+
+type DialogReusableProps = {
+  title: string;
+  trigger: ReactNode;
+  children: ReactNode;
+  showFooter?: boolean;
+};
+
+export default function ReusableDialog({
+  title,
+  trigger,
+  children,
+  showFooter = true,
+}: DialogReusableProps) {
+  return (
+    <Dialog>
+      {/* Trigger */}
+      <DialogTrigger asChild>{trigger}</DialogTrigger>
+
+      {/* Content */}
+      <DialogContent className="max-w-3xl bg-white">
+        <DialogHeader>
+          <DialogTitle>{title}</DialogTitle>
+        </DialogHeader>
+
+        {/* Children (form, content, anything) */}
+        {children}
+
+        {/* Footer (optional) */}
+        {showFooter && (
+          <DialogFooter>
+            <DialogClose asChild>
+              <Button variant="outline">Close</Button>
+            </DialogClose>
+          </DialogFooter>
+        )}
+      </DialogContent>
+    </Dialog>
+  );
+}

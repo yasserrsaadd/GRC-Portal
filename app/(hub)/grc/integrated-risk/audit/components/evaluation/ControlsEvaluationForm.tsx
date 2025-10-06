@@ -9,7 +9,7 @@ import SelectField from "./SelectField";
 
 export default function ControlsEvaluationForm() {
   return (
-    <div className="max-w-5xl mx-auto p-6 bg-color-page shadow rounded-lg space-y-6">
+    <div className="mx-auto p-6 bg-color-page shadow rounded-lg space-y-6">
       <h2 className="text-xl font-semibold text-center text-color-primary">
         Controls Evaluation
       </h2>
