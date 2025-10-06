@@ -1,0 +1,33 @@
+import { Button } from '@/components/common'
+import { BOARD_DATA, SCREENING_CARDS } from '@/data/DueDiligence';
+import { FaPlus } from "react-icons/fa";
+import BoardCard from './BoardCard';
+import ScreeningCard from './ScreeningCard';
+
+function Board() {
+  return (
+    <>
+      <div className='flex justify-between items-center'>
+        <div>
+          <h2 className='font-bold text-2xl'>Pre-Investment Screening</h2>
+          <p className='text-secondery'>AI-powered initial screening and red flag detection</p>
+        </div>
+        <Button variant='PRIMARY' className='flex gap-2 items-center'>
+          <FaPlus size={13} /> New Screening
+        </Button>
+      </div>
+
+      <div className='grid grid-cols-1 sm:grid-cols-3 gap-5 mt-5'>
+        {BOARD_DATA.map((card, i) => <BoardCard key={i} card={card} />)}
+      </div>
+
+      <div className="mt-5 grid grid-cols-1 gap-5">
+        {SCREENING_CARDS.map((card) => (
+          <ScreeningCard key={card.id} card={card} />
+        ))}
+      </div>
+    </>
+  )
+}
+
+export default Board

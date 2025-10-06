@@ -10,3 +10,17 @@ export interface DDCardProps {
 }
 
 export type TabValue = "preInvestment" | "dueDiligence" | "aiInsights" | "priExport"
+
+export interface ScreeningCardTypes {
+  id:number;
+  name: string;
+  score: number;
+  category: string;
+  priority: string
+  sector: string;
+  recommendation: string;
+  greenFlags: string[];
+  date: string;
+  details: string[];
+  steps:string[]
+}

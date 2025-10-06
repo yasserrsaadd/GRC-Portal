@@ -1,8 +1,11 @@
 import React from 'react'
+import Board from './Board'
 
 function PreInvestment() {
   return (
-    <div>PreInvestment</div>
+    <div className='bg-white dark:bg-[#161616] p-4 border border-subtle rounded-md'>
+      <Board/>
+    </div>
   )
 }
 
