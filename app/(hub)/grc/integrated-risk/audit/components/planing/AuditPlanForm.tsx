@@ -28,7 +28,7 @@ export function AuditPlanForm() {
 
       <CardContent>
         {/* Inputs */}
-        <div className="grid grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
           <div className="flex flex-col gap-1">
             <Label className="text-sm text-color-primary">Plan Year/s</Label>
             <Select defaultValue="2025" >
@@ -47,7 +47,7 @@ export function AuditPlanForm() {
           </div>
         </div>
 
-          <div className="mt-4 grid grid-cols-2 gap-4">
+          <div className="mt-4 grid grid-cols-1 lg:grid-cols-2 gap-4">
             <div className="relative">
             <Label className="text-sm text-color-primary">
             Executive Summary & Objectives
@@ -74,7 +74,7 @@ export function AuditPlanForm() {
         </div>
         </div>
         {/* Stats */}
-        <div className="grid grid-cols-2 gap-4 mt-4">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mt-4">
           <Card className="border rounded-md p-4 text-center">
             <p className="text-lg font-semibold">0.0 %</p>
             <p className="text-sm text-color-primary">Utilization</p>
@@ -86,7 +86,7 @@ export function AuditPlanForm() {
         </div>
 
         {/* Method + Strategic Alignment */}
-        <div className="grid grid-cols-2 gap-4 mt-4">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mt-4">
           <div className="flex flex-col gap-1">
             <Label className="text-sm text-color-primary">Method</Label>
             <Select defaultValue="risk">
