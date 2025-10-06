@@ -210,7 +210,7 @@ function SidebarTrigger() {
       data-slot="sidebar-trigger"
       variant="ghost"
       size="icon"
-      className={'size-7'}
+      className={'size-7 flex items-center justify-center p-0'}
       onClick={() => {
         toggleSidebar();
       }}

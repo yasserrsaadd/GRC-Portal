@@ -22,7 +22,7 @@ import Link from 'next/link';
 // This is sample data
 const data = {
   user: {
-    name: 'shadcn',
+    name: 'Mohamed Ali',
     email: 'm@example.com',
     avatar: '/avatars/shadcn.jpg',
   },
