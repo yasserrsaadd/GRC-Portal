@@ -1,31 +1,85 @@
 import { useState, useEffect } from "react";
-import {
-  Table,
-  TextInput,
-  Select,
-  Button,
-  Badge,
-  Group,
-  Text,
-} from "@mantine/core";
-import { IconTrash, IconPlus } from "@tabler/icons-react";
+import { FiPlus } from "react-icons/fi";
+import { FaRegTrashAlt } from "react-icons/fa";
 import { FaRegCheckCircle } from "react-icons/fa";
-import Cookies from "js-cookie";
-import { toast } from "react-toastify";
 import Quantitative from "@/data/Quantitative";
 import Qualitative from "@/data/Qualitative";
-import requests from "@/Api/requests";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { Badge } from "@/components/ui/badge";
+import axios from "axios";
+import { useAlertActions } from '@/context/alert-context';
+import { PerformanceProps } from "@/lib/types";
+
+// Type definitions for the component
+type MetricData = {
+  id?: string;
+  metric: string;
+  current: string;
+  target: string;
+  status: string;
+  submitted: boolean;
+};
+
+type QuantitativePayload = {
+  current_value?: number;
+  target_value?: number;
+};
+
+type QualitativePayload = {
+  current_value?: string;
+  target_value?: string;
+  status?: string;
+};
+
+type ApiResponse = {
+  topic: {
+    quantitative_metrics?: Array<{
+      id: string;
+      metric_name: string;
+      current_value: number;
+      target_value: number;
+      status: string;
+    }>;
+    qualitative_metrics?: Array<{
+      id: string;
+      metric_name: string;
+      current_value: string;
+      target_value: string;
+      status: string;
+    }>;
+  };
+};
+
+const ISSB_API_URL = process.env.NEXT_PUBLIC_ISSB_URL;
+const AUTH_TOKEN = process.env.NEXT_PUBLIC_TOKEN;
 
 const Performance = ({
   topicId,
   quantitative_metrics,
   qualitative_metrics,
-}) => {
+}: PerformanceProps) => {
+  const { addAlert } = useAlertActions();
   // State for quantitative metrics
-  const [quantitativeData, setQuantitativeData] = useState([]);
+  const [quantitativeData, setQuantitativeData] = useState<MetricData[]>([]);
 
   // State for qualitative metrics
-  const [qualitativeData, setQualitativeData] = useState([]);
+  const [qualitativeData, setQualitativeData] = useState<MetricData[]>([]);
 
   // Initialize quantitativeData from quantitative_metrics
   useEffect(() => {
@@ -70,22 +124,24 @@ const Performance = ({
   };
 
   // Delete a row from quantitative table
-  const deleteQuantitativeRow = async (index) => {
+  const deleteQuantitativeRow = async (index: number) => {
     const row = quantitativeData[index];
     if (row.id) {
-      const token = Cookies.get("level_user_token");
-      if (!token) {
-        toast.error("Authorization token is missing");
+      if (!AUTH_TOKEN) {
+        addAlert({ type: 'error', title: 'Authorization Error', description: 'Authorization token is missing', duration: 3000 });
         return;
       }
       try {
-        const response = await requests.issb.delete(`/api/v1/topics/${topicId}/quantitative_metrics/${row.id}`);
+        const response = await axios.delete(`${ISSB_API_URL}/api/v1/topics/${topicId}/quantitative_metrics/${row.id}`,
+          { headers: { Authorization: `Bearer ${AUTH_TOKEN}` } }
+        );
         if (response.status !== 200) {
           throw new Error(`Failed to delete quantitative metric: ${response.statusText}`);
         }
       } catch (error) {
         console.error("Error deleting quantitative metric:", error);
-        toast.error(`Failed to delete metric: ${error.message}`);
+        const errorMessage = error instanceof Error ? error.message : 'Unknown error occurred';
+        addAlert({ type: 'error', title: 'Deletion Error', description: `Failed to delete metric: ${errorMessage}`, duration: 3000 });
         return;
       }
     }
@@ -93,58 +149,59 @@ const Performance = ({
   };
 
   // Update a field in quantitative table
-  const updateQuantitativeRow = (index, field, value) => {
+  const updateQuantitativeRow = (index: number, field: keyof typeof quantitativeData[0], value: string) => {
     const updatedData = [...quantitativeData];
-    updatedData[index][field] = value;
+    (updatedData[index] as any)[field] = value;
     updatedData[index].submitted = false;
     setQuantitativeData(updatedData);
   };
 
   // Submit or update quantitative metric to API
-  const submitQuantitativeMetric = async (index) => {
+  const submitQuantitativeMetric = async (index: number) => {
     const row = quantitativeData[index];
     if (!row.metric) {
-      toast.error("Please select a metric");
+      addAlert({ type: 'error', title: 'Validation Error', description: 'Please select a metric', duration: 3000 });
       return;
     }
     const currentValue = parseFloat(row.current);
     const targetValue = parseFloat(row.target);
     if (isNaN(currentValue) || isNaN(targetValue)) {
-      toast.error("Current and target values must be numbers");
+      addAlert({ type: 'error', title: 'Validation Error', description: 'Current and target values must be numbers', duration: 3000 });
       return;
     }
-    const token = Cookies.get("level_user_token");
-    if (!token) {
-      toast.error("Authorization token is missing");
+    if (!AUTH_TOKEN) {
+      addAlert({ type: 'error', title: 'Authorization Error', description: 'Authorization token is missing', duration: 3000 });
       return;
     }
     try {
       let response;
       if (row.id) {
-        const payload = {};
+        const payload: QuantitativePayload = {};
         if (row.current !== "") payload.current_value = currentValue;
         if (row.target !== "") payload.target_value = targetValue;
         if (Object.keys(payload).length === 0) {
-          toast.error("No changes to submit");
+          addAlert({ type: 'error', title: 'Submission Error', description: 'No changes to submit', duration: 3000 });
           return;
         }
-        response = await requests.issb.patch(
-          `/api/v1/topics/${topicId}/quantitative_metrics/${row.id}`,
-          payload // Remove the { body: payload } wrapper
+        response = await axios.patch(
+          `${ISSB_API_URL}/api/v1/topics/${topicId}/quantitative_metrics/${row.id}`,
+          payload,
+          { headers: { Authorization: `Bearer ${AUTH_TOKEN}` } }
         );
       } else {
-        response = await requests.issb.post(
-          `/api/v1/topics/${topicId}/quantitative_metrics`,
+        response = await axios.post(
+          `${ISSB_API_URL}/api/v1/topics/${topicId}/quantitative_metrics`,
           {
             metric_name: row.metric,
             current_value: currentValue,
             target_value: targetValue,
-          }
+          },
+          { headers: { Authorization: `Bearer ${AUTH_TOKEN}` } }
         );
       }
 
       // Axios response has parsed data in response.data
-      const data = response.data;
+      const data: ApiResponse = response.data;
 
       if (response.status !== 200) {
         throw new Error(`Failed to process quantitative metric: ${response.statusText}`);
@@ -153,7 +210,13 @@ const Performance = ({
       // Update quantitativeData with the response
       if (data?.topic?.quantitative_metrics) {
         setQuantitativeData(
-          data.topic.quantitative_metrics.map((metric) => ({
+          data.topic.quantitative_metrics.map((metric: {
+            id: string;
+            metric_name: string;
+            current_value: number;
+            target_value: number;
+            status: string;
+          }) => ({
             id: metric.id,
             metric: metric.metric_name,
             current: metric.current_value.toString(),
@@ -164,11 +227,12 @@ const Performance = ({
         );
       } else {
         console.error("No quantitative metrics found in response:", data);
-        toast.error("Failed to update table with response data");
+        addAlert({ type: 'error', title: 'Update Error', description: 'Failed to update table with response data', duration: 3000 });
       }
     } catch (error) {
       console.error("Error submitting/updating quantitative metric:", error);
-      toast.error(`Failed to process metric: ${error.message}`);
+      const errorMessage = error instanceof Error ? error.message : 'Unknown error occurred';
+      addAlert({ type: 'error', title: 'Submission Error', description: `Failed to process metric: ${errorMessage}`, duration: 3000 });
     }
   };
 
@@ -183,22 +247,24 @@ const Performance = ({
   };
 
   // Delete a row from qualitative table
-  const deleteQualitativeRow = async (index) => {
+  const deleteQualitativeRow = async (index: number) => {
     const row = qualitativeData[index];
     if (row.id) {
-      const token = Cookies.get("level_user_token");
-      if (!token) {
-        toast.error("Authorization token is missing");
+      if (!AUTH_TOKEN) {
+        addAlert({ type: 'error', title: 'Authorization Error', description: 'Authorization token is missing', duration: 3000 });
         return;
       }
       try {
-        const response = await requests.issb.delete(`/api/v1/topics/${topicId}/qualitative-metrics/${row.id}`);
+        const response = await axios.delete(`${ISSB_API_URL}/api/v1/topics/${topicId}/qualitative-metrics/${row.id}`, {
+          headers: { Authorization: `Bearer ${AUTH_TOKEN}` }
+        });
         if (response.status !== 200) {
           throw new Error(`Failed to delete qualitative metric: ${response.statusText}`);
         }
       } catch (error) {
         console.error("Error deleting qualitative metric:", error);
-        toast.error(`Failed to delete metric: ${error.message}`);
+        const errorMessage = error instanceof Error ? error.message : 'Unknown error occurred';
+        addAlert({ type: 'error', title: 'Deletion Error', description: `Failed to delete metric: ${errorMessage}`, duration: 3000 });
         return;
       }
     }
@@ -206,54 +272,55 @@ const Performance = ({
   };
 
   // Update a field in qualitative table
-  const updateQualitativeRow = (index, field, value) => {
+  const updateQualitativeRow = (index: number, field: keyof typeof qualitativeData[0], value: string) => {
     const updatedData = [...qualitativeData];
-    updatedData[index][field] = value;
+    (updatedData[index] as any)[field] = value;
     updatedData[index].submitted = false;
     setQualitativeData(updatedData);
   };
 
   // Submit or update qualitative metric to API
-  const submitQualitativeMetric = async (index) => {
+  const submitQualitativeMetric = async (index: number) => {
     const row = qualitativeData[index];
     if (!row.metric || row.current === "" || row.target === "" || !row.status) {
-      toast.error("Please select all fields (metric, current, target, status)");
+      addAlert({ type: 'error', title: 'Submission Error', description: 'Please select all fields (metric, current, target, status)', duration: 3000 });
       return;
     }
-    const token = Cookies.get("level_user_token");
-    if (!token) {
-      toast.error("Authorization token is missing");
+    if (!AUTH_TOKEN) {
+      addAlert({ type: 'error', title: 'Authorization Error', description: 'Authorization token is missing', duration: 3000 });
       return;
     }
     try {
       let response;
       if (row.id) {
-        const payload = {};
+        const payload: QualitativePayload = {};
         if (row.current !== "") payload.current_value = row.current;
         if (row.target !== "") payload.target_value = row.target;
         if (row.status) payload.status = row.status;
         if (Object.keys(payload).length === 0) {
-          toast.error("No changes to submit");
+          addAlert({ type: 'error', title: 'Submission Error', description: 'No changes to submit', duration: 3000 });
           return;
         }
-        response = await requests.issb.patch(
-          `/api/v1/topics/${topicId}/qualitative-metrics/${row.id}`,
-          payload // Remove the { body: payload } wrapper
+        response = await axios.patch(
+          `${ISSB_API_URL}/api/v1/topics/${topicId}/qualitative-metrics/${row.id}`,
+          payload,
+          { headers: { Authorization: `Bearer ${AUTH_TOKEN}` } }
         );
       } else {
-        response = await requests.issb.post(
-          `/api/v1/topics/${topicId}/qualitative-metrics`,
+        response = await axios.post(
+          `${ISSB_API_URL}/api/v1/topics/${topicId}/qualitative-metrics`,
           {
             metric_name: row.metric,
             current_value: row.current,
             target_value: row.target,
             status: row.status,
-          }
+          },
+          { headers: { Authorization: `Bearer ${AUTH_TOKEN}` } }
         );
       }
 
       // Axios response has parsed data in response.data
-      const data = response.data;
+      const data: ApiResponse = response.data;
 
       if (response.status !== 200) {
         throw new Error(`Failed to process qualitative metric: ${response.statusText}`);
@@ -262,7 +329,13 @@ const Performance = ({
       // Update qualitativeData with the response
       if (data?.topic?.qualitative_metrics) {
         setQualitativeData(
-          data.topic.qualitative_metrics.map((metric) => ({
+          data.topic.qualitative_metrics.map((metric: {
+            id: string;
+            metric_name: string;
+            current_value: string;
+            target_value: string;
+            status: string;
+          }) => ({
             id: metric.id,
             metric: metric.metric_name,
             current: metric.current_value,
@@ -273,22 +346,23 @@ const Performance = ({
         );
       } else {
         console.error("No qualitative metrics found in response:", data);
-        toast.error("Failed to update table with response data");
+        addAlert({ type: 'error', title: 'Update Error', description: 'Failed to update table with response data', duration: 3000 });
       }
     } catch (error) {
       console.error("Error submitting/updating qualitative metric:", error);
-      toast.error(`Failed to process metric: ${error.message}`);
+      const errorMessage = error instanceof Error ? error.message : 'Unknown error occurred';
+      addAlert({ type: 'error', title: 'Submission Error', description: `Failed to process metric: ${errorMessage}`, duration: 3000 });
     }
   };
 
   // Get measurement values for a given metric
-  const getMeasurementValues = (metric) => {
+  const getMeasurementValues = (metric: string) => {
     const item = Qualitative.find((q) => q.name === metric);
     return item ? item.measurement_values : [];
   };
 
   // Convert measurement values to Select-compatible format
-  const formatSelectData = (values) => {
+  const formatSelectData = (values: any[]) => {
     return values.map((value) => ({
       value: value.toString(),
       label: value.toString(),
@@ -302,142 +376,129 @@ const Performance = ({
       {/* Quantitative Metric Table */}
       <div className="mb-6 w-full justify-center items-center">
         <div className="overflow-x-auto">
-          <Table
-            verticalSpacing="sm"
-            horizontalSpacing="md"
-            withTableBorder
-            withColumnBorders
-            highlightOnHover
-            className="min-w-[1300px] w-full"
-          >
-            <Table.Thead>
-              <Table.Tr>
-                <Table.Th style={{ width: "24%" }}>
+          <Table className="min-w-[1300px] w-full border-collapse border border-border">
+            <TableHeader>
+              <TableRow className="border-b border-border bg-muted/50">
+                <TableHead style={{ width: "24%" }} className="border-r border-border p-3 text-left font-medium">
                   Quantitative Metric
-                </Table.Th>
-                <Table.Th style={{ width: "23%" }}>Current</Table.Th>
-                <Table.Th style={{ width: "23%" }}>Target</Table.Th>
-                <Table.Th style={{ width: "15%" }}>Status</Table.Th>
-                <Table.Th style={{ width: "15%" }}>Actions</Table.Th>
-              </Table.Tr>
-            </Table.Thead>
-            <Table.Tbody>
+                </TableHead>
+                <TableHead style={{ width: "23%" }} className="border-r border-border p-3 text-left font-medium">Current</TableHead>
+                <TableHead style={{ width: "23%" }} className="border-r border-border p-3 text-left font-medium">Target</TableHead>
+                <TableHead style={{ width: "15%" }} className="border-r border-border p-3 text-left font-medium">Status</TableHead>
+                <TableHead style={{ width: "15%" }} className="p-3 text-left font-medium">Actions</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
               {quantitativeData.map((row, index) => (
-                <Table.Tr key={row.id || index}>
-                  <Table.Td>
+                <TableRow key={row.id || index} className="border-b border-border hover:bg-muted/50">
+                  <TableCell className="border-r border-border p-3">
                     <Select
-                      data={Quantitative.map((item) => item.name)}
                       value={row.metric}
-                      onChange={(value) =>
+                      onValueChange={(value) =>
                         updateQuantitativeRow(index, "metric", value)
                       }
-                      searchable
-                      placeholder="Select a metric"
-                    />
-                  </Table.Td>
-                  <Table.Td>
-                    <Group gap="xs">
-                      <TextInput
+                    >
+                      <SelectTrigger className="w-full">
+                        <SelectValue placeholder="Select a metric" />
+                      </SelectTrigger>
+                      <SelectContent className="bg-[#ffffff] dark:bg-[#1e1e1e]">
+                        {Quantitative.map((item) => (
+                          <SelectItem key={item.name} value={item.name}>
+                            {item.name}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  </TableCell>
+                  <TableCell className="border-r border-border p-3">
+                    <div className="flex gap-2 items-center">
+                      <Input
                         value={row.current}
                         onChange={(event) =>
                           updateQuantitativeRow(
                             index,
                             "current",
-                            event.currentTarget.value
+                            event.target.value
                           )
                         }
                         placeholder="Enter current value"
-                        style={{ flex: 1 }}
-                        classNames={{
-                          input:
-                            "dark:bg-[#2d2d2d] dark:text-white dark:border-gray-700",
-                        }}
+                        className="w-full"
                       />
-                      <Text size="sm">
+                      <p className="text-sm text-muted-foreground">
                         {Quantitative.find((item) => item.name === row.metric)
                           ?.unit ||
                           quantitative_metrics?.find(
                             (m) => m.metric_name === row.metric
                           )?.metric_unit ||
                           ""}
-                      </Text>
-                    </Group>
-                  </Table.Td>
-                  <Table.Td>
-                    <Group gap="xs">
-                      <TextInput
+                      </p>
+                    </div>
+                  </TableCell>
+                  <TableCell className="border-r border-border p-3">
+                    <div className="flex gap-2 items-center">
+                      <Input
                         value={row.target}
                         onChange={(event) =>
                           updateQuantitativeRow(
                             index,
                             "target",
-                            event.currentTarget.value
+                            event.target.value
                           )
                         }
                         placeholder="Enter target value"
-                        style={{ flex: 1 }}
-                        classNames={{
-                          input:
-                            "dark:bg-[#2d2d2d] dark:text-white dark:border-gray-700",
-                        }}
+                        className="w-full"
                       />
-                      <Text size="sm">
+                      <p className="text-sm text-muted-foreground">
                         {Quantitative.find((item) => item.name === row.metric)
                           ?.unit ||
                           quantitative_metrics?.find(
                             (m) => m.metric_name === row.metric
                           )?.metric_unit ||
                           ""}
-                      </Text>
-                    </Group>
-                  </Table.Td>
-                  <Table.Td>
+                      </p>
+                    </div>
+                  </TableCell>
+                  <TableCell className="border-r border-border p-3">
                     {row.status && (
                       <Badge
-                        color={
-                          row.status === "On Track"
-                            ? "green"
-                            : row.status === "Need Attention"
-                              ? "yellow"
-                              : "red"
-                        }
-                        className="ml-2"
+                        className={`ml-2 ${row.status === "On Track"
+                          ? "bg-[#40C057] text-white border-0 rounded-full px-3"
+                          : row.status === "Need Attention"
+                            ? "bg-[#FD7E14] text-white border-0 rounded-full px-3"
+                            : "bg-[#FA5252] text-white border-0 rounded-full px-3"
+                          }`}
                       >
                         {row.status}
                       </Badge>
                     )}
-                  </Table.Td>
-                  <Table.Td className="flex justify-center items-center gap-2">
-                    <Button
-                      variant="filled"
-                      color={row.submitted ? "#00C0A9" : "#07838F"}
-                      onClick={() => submitQuantitativeMetric(index)}
-                      leftSection={
-                        row.submitted ? <FaRegCheckCircle size={14} /> : null
-                      }
-                    >
-                      {row.submitted ? "Submitted" : "Submit"}
-                    </Button>
-                    <Button
-                      variant="subtle"
-                      color="red"
-                      onClick={() => deleteQuantitativeRow(index)}
-                    >
-                      <IconTrash size={14} />
-                    </Button>
-                  </Table.Td>
-                </Table.Tr>
+                  </TableCell>
+                  <TableCell className="p-3">
+                    <div className="flex justify-center items-center gap-2">
+                      <Button
+                        onClick={() => submitQuantitativeMetric(index)}
+                        className={row.submitted ? "bg-[#00C0A9] hover:bg-[#00AD98] text-white" : "text-white bg-[#07838F] hover:bg-[#067681]"}
+                      >
+                        {row.submitted && <FaRegCheckCircle className="mr-1 h-3 w-3" />}
+                        {row.submitted ? "Submitted" : "Submit"}
+                      </Button>
+                      <Button
+                        onClick={() => deleteQuantitativeRow(index)}
+                        className="text-[#fa5252] hover:bg-[#F2DFE1]"
+                      >
+                        <FaRegTrashAlt className="h-3 w-3" />
+                      </Button>
+                    </div>
+                  </TableCell>
+                </TableRow>
               ))}
-            </Table.Tbody>
+            </TableBody>
           </Table>
         </div>
         <Button
-          variant="light"
-          color="#07838F"
-          leftSection={<IconPlus size={16} />}
           onClick={addQuantitativeRow}
-          className="mt-2 w-full"
+          className="mt-2 w-full bg-[#07838f1a] hover:bg-[#07838f1f] text-[#07838F] font-semibold"
         >
+          <FiPlus className="mr-2 h-4 w-4" />
           Add a new row
         </Button>
       </div>
@@ -445,42 +506,42 @@ const Performance = ({
       {/* Qualitative Metric Table */}
       <div>
         <div className="overflow-x-auto">
-          <Table
-            verticalSpacing="sm"
-            horizontalSpacing="md"
-            withTableBorder
-            withColumnBorders
-            highlightOnHover
-            className="min-w-[1300px] w-full"
-          >
-            <Table.Thead>
-              <Table.Tr>
-                <Table.Th style={{ width: "24%" }}>Qualitative Metric</Table.Th>
-                <Table.Th style={{ width: "23%" }}>Current</Table.Th>
-                <Table.Th style={{ width: "23%" }}>Target</Table.Th>
-                <Table.Th style={{ width: "15%" }}>Status</Table.Th>
-                <Table.Th style={{ width: "15%" }}>Actions</Table.Th>
-              </Table.Tr>
-            </Table.Thead>
-            <Table.Tbody>
+          <Table className="min-w-[1300px] w-full border-collapse border border-border">
+            <TableHeader>
+              <TableRow className="border-b border-border bg-muted/50">
+                <TableHead style={{ width: "24%" }} className="border-r border-border p-3 text-left font-medium">Qualitative Metric</TableHead>
+                <TableHead style={{ width: "23%" }} className="border-r border-border p-3 text-left font-medium">Current</TableHead>
+                <TableHead style={{ width: "23%" }} className="border-r border-border p-3 text-left font-medium">Target</TableHead>
+                <TableHead style={{ width: "15%" }} className="border-r border-border p-3 text-left font-medium">Status</TableHead>
+                <TableHead style={{ width: "15%" }} className="p-3 text-left font-medium">Actions</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
               {qualitativeData.map((row, index) => (
-                <Table.Tr key={row.id || index}>
-                  <Table.Td>
+                <TableRow key={row.id || index} className="border-b border-border hover:bg-muted/50">
+                  <TableCell className="border-r border-border p-3">
                     <Select
-                      data={Qualitative.map((item) => item.name)}
                       value={row.metric}
-                      onChange={(value) =>
+                      onValueChange={(value) =>
                         updateQualitativeRow(index, "metric", value)
                       }
-                      searchable
-                      placeholder="Select a metric"
-                    />
-                  </Table.Td>
-                  <Table.Td>
+                    >
+                      <SelectTrigger className="w-full">
+                        <SelectValue placeholder="Select a metric" />
+                      </SelectTrigger>
+                      <SelectContent className="bg-[#ffffff] dark:bg-[#1e1e1e]">
+                        {Qualitative.map((item) => (
+                          <SelectItem key={item.name} value={item.name}>
+                            {item.name}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  </TableCell>
+                  <TableCell className="border-r border-border p-3">
                     <Select
-                      data={formatSelectData(getMeasurementValues(row.metric))}
                       value={row.current?.toString()}
-                      onChange={(value) => {
+                      onValueChange={(value) => {
                         const selected = formatSelectData(
                           getMeasurementValues(row.metric)
                         ).find((item) => item.value === value);
@@ -490,15 +551,24 @@ const Performance = ({
                           selected?.original ?? value
                         );
                       }}
-                      placeholder="Select current value"
                       disabled={!row.metric}
-                    />
-                  </Table.Td>
-                  <Table.Td>
+                    >
+                      <SelectTrigger className="w-full">
+                        <SelectValue placeholder="Select current value" />
+                      </SelectTrigger>
+                      <SelectContent className="bg-[#ffffff] dark:bg-[#1e1e1e]">
+                        {formatSelectData(getMeasurementValues(row.metric)).map((item) => (
+                          <SelectItem key={item.value} value={item.value}>
+                            {item.label}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  </TableCell>
+                  <TableCell className="border-r border-border p-3">
                     <Select
-                      data={formatSelectData(getMeasurementValues(row.metric))}
                       value={row.target?.toString()}
-                      onChange={(value) => {
+                      onValueChange={(value) => {
                         const selected = formatSelectData(
                           getMeasurementValues(row.metric)
                         ).find((item) => item.value === value);
@@ -508,147 +578,96 @@ const Performance = ({
                           selected?.original ?? value
                         );
                       }}
-                      placeholder="Select target value"
                       disabled={!row.metric}
-                    />
-                  </Table.Td>
-                  <Table.Td>
+                    >
+                      <SelectTrigger className="w-full">
+                        <SelectValue placeholder="Select target value" />
+                      </SelectTrigger>
+                      <SelectContent className="bg-[#ffffff] dark:bg-[#1e1e1e]">
+                        {formatSelectData(getMeasurementValues(row.metric)).map((item) => (
+                          <SelectItem key={item.value} value={item.value}>
+                            {item.label}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  </TableCell>
+                  <TableCell className="border-r border-border p-3">
                     {row.status ? (
-                      <div style={{ position: 'relative' }}>
+                      <div className="space-y-2">
                         <Select
-                          data={[
-                            {
-                              value: "On Track",
-                              label: "On Track"
-                            },
-                            {
-                              value: "Need Attention",
-                              label: "Need Attention"
-                            },
-                            {
-                              value: "At Risk",
-                              label: "At Risk"
-                            }
-                          ]}
                           value={row.status}
-                          onChange={(value) =>
+                          onValueChange={(value) =>
                             updateQualitativeRow(index, "status", value)
                           }
-                          placeholder="Select status"
-                          renderOption={({ option }) => (
-                            <Badge
-                              color={
-                                option.value === "On Track"
-                                  ? "green"
-                                  : option.value === "Need Attention"
-                                    ? "orange"
-                                    : "red"
-                              }
-                              variant="filled"
-                            >
-                              {option.label}
-                            </Badge>
-                          )}
-                          styles={{
-                            input: {
-                              padding: '4px 8px',
-                              height: 'auto',
-                              minHeight: '32px'
-                            }
-                          }}
-                        />
-                        <div style={{
-                          position: 'absolute',
-                          top: '50%',
-                          left: '8px',
-                          transform: 'translateY(-50%)',
-                          pointerEvents: 'none',
-                          zIndex: 1
-                        }}>
-                          <Badge
-                            color={
-                              row.status === "On Track"
-                                ? "green"
-                                : row.status === "Need Attention"
-                                  ? "orange"
-                                  : "red"
-                            }
-                            variant="filled"
-                            size="sm"
-                          >
-                            {row.status}
-                          </Badge>
-                        </div>
+                        >
+                          <SelectTrigger className="w-full">
+                            <SelectValue placeholder="Select status" />
+                          </SelectTrigger>
+                          <SelectContent className="bg-[#ffffff] dark:bg-[#1e1e1e]">
+                            <SelectItem value="On Track">
+                              <Badge className="bg-[#40C057] text-white border-0 rounded-full px-3">On Track</Badge>
+                            </SelectItem>
+                            <SelectItem value="Need Attention">
+                              <Badge className="bg-[#FD7E14] text-white border-0 rounded-full px-3">Need Attention</Badge>
+                            </SelectItem>
+                            <SelectItem value="At Risk">
+                              <Badge className="bg-[#FA5252] text-white border-0 rounded-full px-3">At Risk</Badge>
+                            </SelectItem>
+                          </SelectContent>
+                        </Select>
                       </div>
                     ) : (
                       <Select
-                        data={[
-                          {
-                            value: "On Track",
-                            label: "On Track"
-                          },
-                          {
-                            value: "Need Attention",
-                            label: "Need Attention"
-                          },
-                          {
-                            value: "At Risk",
-                            label: "At Risk"
-                          }
-                        ]}
                         value={row.status}
-                        onChange={(value) =>
+                        onValueChange={(value) =>
                           updateQualitativeRow(index, "status", value)
                         }
-                        placeholder="Select status"
-                        renderOption={({ option }) => (
-                          <Badge
-                            color={
-                              option.value === "On Track"
-                                ? "green"
-                                : option.value === "Need Attention"
-                                  ? "orange"
-                                  : "red"
-                            }
-                            variant="filled"
-                          >
-                            {option.label}
-                          </Badge>
-                        )}
-                      />
+                      >
+                        <SelectTrigger className="w-full">
+                          <SelectValue placeholder="Select status" />
+                        </SelectTrigger>
+                        <SelectContent className="bg-[#ffffff] dark:bg-[#1e1e1e]">
+                          <SelectItem value="On Track">
+                            <Badge className="bg-[#40C057] text-white border-0 rounded-full px-3">On Track</Badge>
+                          </SelectItem>
+                          <SelectItem value="Need Attention">
+                            <Badge className="bg-[#FD7E14] text-white border-0 rounded-full px-3">Need Attention</Badge>
+                          </SelectItem>
+                          <SelectItem value="At Risk">
+                            <Badge className="bg-[#FA5252] text-white border-0 rounded-full px-3">At Risk</Badge>
+                          </SelectItem>
+                        </SelectContent>
+                      </Select>
                     )}
-                  </Table.Td>
-                  <Table.Td className="flex justify-center items-center gap-2">
-                    <Button
-                      variant="filled"
-                      color={row.submitted ? "#00C0A9" : "#07838F"}
-                      onClick={() => submitQualitativeMetric(index)}
-                      leftSection={
-                        row.submitted ? <FaRegCheckCircle size={14} /> : null
-                      }
-                    >
-                      {row.submitted ? "Submitted" : "Submit"}
-                    </Button>
-                    <Button
-                      variant="subtle"
-                      color="red"
-                      onClick={() => deleteQualitativeRow(index)}
-                    >
-                      <IconTrash size={14} />
-                    </Button>
-                  </Table.Td>
-                </Table.Tr>
+                  </TableCell>
+                  <TableCell className="p-3">
+                    <div className="flex justify-center items-center gap-2">
+                      <Button
+                        onClick={() => submitQualitativeMetric(index)}
+                        className={row.submitted ? "bg-[#00C0A9] hover:bg-[#00AD98] text-white" : "text-white bg-[#07838F] hover:bg-[#067681]"}
+                      >
+                        {row.submitted && <FaRegCheckCircle className="mr-1 h-3 w-3" />}
+                        {row.submitted ? "Submitted" : "Submit"}
+                      </Button>
+                      <Button
+                        onClick={() => deleteQualitativeRow(index)}
+                        className="text-[#fa5252] hover:bg-[#F2DFE1]"
+                      >
+                        <FaRegTrashAlt className="h-3 w-3" />
+                      </Button>
+                    </div>
+                  </TableCell>
+                </TableRow>
               ))}
-            </Table.Tbody>
+            </TableBody>
           </Table>
         </div>
         <Button
-          variant="light"
-          color="#07838F"
-          leftSection={<IconPlus size={16} />}
           onClick={addQualitativeRow}
-          className="mt-2 w-full"
+          className="mt-2 w-full bg-[#07838f1a] hover:bg-[#07838f1f] text-[#07838F] font-semibold"
         >
+          <FiPlus className="mr-2 h-4 w-4" />
           Add a new row
         </Button>
       </div>

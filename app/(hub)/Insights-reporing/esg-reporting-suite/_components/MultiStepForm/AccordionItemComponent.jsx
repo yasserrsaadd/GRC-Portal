@@ -1,27 +1,29 @@
-import { useMemo, useRef, useEffect } from "react";
+import { useMemo, useEffect, useRef } from "react";
 import {
+  AccordionContent,
   AccordionItem,
   AccordionTrigger,
-  AccordionContent,
-} from "@/Components/ui/accordion";
+} from "@/components/ui/accordion"
 import {
   IoIosCheckmarkCircle,
   IoIosCheckmarkCircleOutline,
 } from "react-icons/io";
-import { TextAreaGroup } from "@/Components/MultiStepForm/TextAreaGroup";
-import Performance from "@/Components/MultiStepForm/Performance";
-import Framework from "@/Components/MultiStepForm/Framework";
-import Comments from "@/Components/MultiStepForm/Comments";
-import Evidence from "@/Components/MultiStepForm/Evidence";
-import Details from "@/Components/MultiStepForm/Details";
-import QualityAssurance from "@/Components/MultiStepForm/QualityAssurance";
-import Cookies from "js-cookie";
+import { TextAreaGroup } from "./TextAreaGroup";
+import Performance from "./Performance";
+import Framework from "./Framework";
+import Comments from "./Comments";
+import Evidence from "./Evidence";
+import Details from "./Details";
+import QualityAssurance from "./QualityAssurance";
 import io from "socket.io-client";
-import config from "@/config";
+
+const ISSB_API_URL = process.env.NEXT_PUBLIC_ISSB_URL;
+const AUTH_TOKEN = process.env.NEXT_PUBLIC_TOKEN;
 
 export function AccordionItemComponent({
   value,
   title,
+  reportId,
   subtitle,
   questions,
   titleID,
@@ -45,34 +47,30 @@ export function AccordionItemComponent({
   quality_assurance,
   framework_requirements,
   xbrl_tags,
-  previousReportid,
   evidences,
 }) {
   const isComplete = useMemo(() => {
     return questions.every((disclosure) => disclosure.disclosure_text?.trim());
   }, [questions]);
   const socketRef = useRef(null);
-  
 
   // Set up Socket.IO
   useEffect(() => {
-    const token = Cookies.get("level_user_token");
-    if (!token) {
+    if (!AUTH_TOKEN) {
       return;
     }
 
     const initialize = async () => {
       socketRef.current = io(
-        // "http://localhost:9000/",
-        config.ISSB,
+        ISSB_API_URL,
         {
           path: "/socket.io/",
           reconnection: true,
           reconnectionAttempts: Infinity,
           randomizationFactor: 0.5,
-          auth: { token: `Bearer ${token}` },
+          auth: { token: `Bearer ${AUTH_TOKEN}` },
           withCredentials: true,
-          extraHeaders: { Authorization: `Bearer ${token}` },
+          extraHeaders: { Authorization: `Bearer ${AUTH_TOKEN}` },
         }
       );
 
@@ -100,28 +98,30 @@ export function AccordionItemComponent({
   }, []);
 
   return (
-    <AccordionItem value={value}>
-      <AccordionTrigger className="font-semibold text-[#272727]">
-        {isComplete ? (
-          <IoIosCheckmarkCircle className="mr-2 inline text-[#07838F]" />
+    <AccordionItem value={value} className="border-0">
+      <AccordionTrigger className="font-semibold text-[#272727] bg-[#E6F2F4] p-2 mb-2 cursor-pointer hover:no-underline">
+        <span className="w-full flex gap-2 items-center">
+          {isComplete ? (
+          <IoIosCheckmarkCircle className="inline text-[#07838F]" />
         ) : (
-          <IoIosCheckmarkCircleOutline className="mr-2 inline text-[#07838FCC]" />
+          <IoIosCheckmarkCircleOutline className="inline text-[#07838FCC]" />
         )}
         {titleID} {title}
+        </span>
       </AccordionTrigger>
       <AccordionContent>
-        {subtitle && <p className="text-[#494949] font-semibold">{subtitle}</p>}
+        {subtitle && <p className="text-[#494949] dark:text-white font-semibold">{subtitle}</p>}
         <div className="gap-4 flex flex-col text-[#272727]">
           {questions.map((question) => (
             <TextAreaGroup
               socketRef={socketRef}
               key={question.id}
               id={question.id}
+              reportId={reportId}
               label={question.requirement_text}
               question={question}
               value={question.disclosure_text || ""}
               setSections={setSections}
-              previousReportid={previousReportid}
             />
           ))}
         </div>
@@ -141,12 +141,7 @@ export function AccordionItemComponent({
           <Comments topicId={topicId} topicCommentsAttr={topicComments} />
         )}
 
-        {visibility.evidence && (
-          <Evidence
-            topicId={topicId}
-            evidences={evidences}
-          />
-        )}
+        {visibility.evidence && <Evidence topicId={topicId} evidences={evidences} />}
 
         {visibility.performance && (
           <Performance

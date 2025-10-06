@@ -1,23 +1,26 @@
 import { useState, useEffect, useCallback, useRef } from "react";
-import { AIIcon } from "@/assets/icons";
-import { Loader } from "@mantine/core";
-import { debounce } from "lodash";
-import Cookies from "js-cookie";
-import { useDisclosure } from "@mantine/hooks";
+import { AIIcon } from "@/public/assets/icons";
 import { CiCircleInfo } from "react-icons/ci";
 import { HiSparkles } from "react-icons/hi2";
 import { IoIosArrowRoundForward, IoIosArrowRoundBack } from "react-icons/io";
-import { useUserStore } from "@/Store/useUser";
+// import { useUserStore } from "@/lib/stores/useUser";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog"
+import { Button } from "@/components/ui/button";
+import { debounce } from "lodash";
 
 let cachedUserId = null;
 
 const AIModal = ({
-  opened,
-  onClose,
+  open,
+  onOpenChange,
   localValue,
   setLocalValue,
   handleEnhanceAnswer,
-  
 }) => {
   const [responses, setResponses] = useState([localValue]);
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -45,55 +48,46 @@ const AIModal = ({
   const handleAccept = () => {
     setLocalValue(responses[currentIndex]);
     if (newRespons) {
-      onClose();
+      onOpenChange(false);
     }
   };
 
-  if (!opened) return null;
-
   return (
-    <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-50">
-      <div className="bg-white rounded-lg shadow-lg w-[600px] p-4 relative">
-        <div>
-          <div className="text-lg flex items-center gap-2 bg-gradient-to-r from-[#2C5085] via-[#236D8B] to-[#12B6AD] bg-clip-text text-transparent font-semibold mb-4 text-start">
-            <span>
-              <HiSparkles className="text-[#07838F]" />
-            </span>
-            <p>Levelup AI</p>
-          </div>
-          <button
-            onClick={onClose}
-            className="absolute top-4 text-lg right-4 text-gray-950 hover:text-gray-700"
-          >
-            ×
-          </button>
-        </div>
-        <hr className="mb-4 h-[2px] w-full bg-gradient-to-r from-[#2C5A8C] via-[#1C889C] to-[#13B1A8]" />
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogContent className="max-w-[600px] p-6 bg-white dark:bg-[#121212]">
+        <DialogHeader className="space-y-0">
+          <DialogTitle className="text-lg flex items-center gap-2 bg-gradient-to-r from-[#2C5085] via-[#236D8B] to-[#12B6AD] bg-clip-text text-transparent font-semibold">
+            <HiSparkles className="text-[#07838F]" />
+            <span>Levelup AI</span>
+          </DialogTitle>
+        </DialogHeader>
 
-        <div className="flex justify-end gap-2 mb-4">
-          <button
+        <hr className="h-[2px] w-full bg-gradient-to-r from-[#2C5A8C] via-[#1C889C] to-[#13B1A8]" />
+
+        <div className="flex justify-end gap-2">
+          <Button
             onClick={() => handleAction("generate")}
-            className={`px-3 py-1 ${newRespons
-                ? "bg-[#07838F1A] text-[#07838F]"
-                : "bg-gradient-to-r from-[#2C5A8C] via-[#1C889C] to-[#13B1A8] text-white"
-              }  font-semibold rounded-md disabled:opacity-50`}
+            className={`${newRespons
+              ? "bg-[#07838F1A] text-[#07838F] hover:bg-[#07838F2A]"
+              : "bg-gradient-to-r from-[#2C5A8C] via-[#1C889C] to-[#13B1A8] text-white hover:opacity-90"
+              }`}
             disabled={modalLoading}
           >
             {modalLoading ? "Loading..." : "Generate"}
-          </button>
-          <button
+          </Button>
+          <Button
             onClick={handleAccept}
-            className={`px-3 py-1  ${newRespons
-                ? "bg-gradient-to-r from-[#2C5A8C] via-[#1C889C] to-[#13B1A8]"
-                : "bg-gray-400 cursor-not-allowed"
-              } text-white font-semibold rounded-md `}
-            disabled={modalLoading}
+            className={`${newRespons
+              ? "bg-gradient-to-r from-[#2C5A8C] via-[#1C889C] to-[#13B1A8] hover:opacity-90"
+              : "bg-gray-400 cursor-not-allowed hover:bg-gray-400"
+              } text-white`}
+            disabled={modalLoading || !newRespons}
           >
             Accept
-          </button>
+          </Button>
         </div>
 
-        <div className="border p-3 rounded-md bg-gray-100 max-h-[100px] overflow-y-auto mb-4 text-gray-900">
+        <div className="border p-3 rounded-md bg-gray-100 dark:bg-gray-800 max-h-[100px] overflow-y-auto text-gray-900 dark:text-gray-100">
           {responses[currentIndex]}
         </div>
 
@@ -101,57 +95,64 @@ const AIModal = ({
 
         <div className="flex justify-between w-full">
           <div className="flex justify-center gap-2">
-            <button
+            <Button
+              variant="outline"
               onClick={() => handleAction("refine")}
-              className="px-3 py-1 border-[1px] border-[#CCCCCC] text-[#808080] rounded-md disabled:opacity-50"
               disabled={modalLoading}
             >
               {modalLoading ? "Loading..." : "Refine"}
-            </button>
-            <button
+            </Button>
+            <Button
+              variant="outline"
               onClick={() => handleAction("shorten")}
-              className="px-3 py-1 border-[1px] border-[#CCCCCC] text-[#808080] rounded-md disabled:opacity-50"
               disabled={modalLoading}
             >
               {modalLoading ? "Loading..." : "Shorten"}
-            </button>
-            <button
+            </Button>
+            <Button
+              variant="outline"
               onClick={() => handleAction("lengthen")}
-              className="px-3 py-1 border-[1px] border-[#CCCCCC] text-[#808080] rounded-md disabled:opacity-50"
               disabled={modalLoading}
             >
               {modalLoading ? "Loading..." : "Lengthen"}
-            </button>
+            </Button>
           </div>
           <div className="flex justify-center gap-2">
-            <button
+            <Button
+              variant="ghost"
+              size="icon"
               onClick={() => setCurrentIndex((prev) => Math.max(prev - 1, 0))}
+              disabled={currentIndex === 0}
             >
-              <IoIosArrowRoundBack className="text-3xl" />
-            </button>
-
-            <button
+              <IoIosArrowRoundBack className="text-2xl" />
+            </Button>
+            <Button
+              variant="ghost"
+              size="icon"
               onClick={() =>
                 setCurrentIndex((prev) =>
                   Math.min(prev + 1, responses.length - 1)
                 )
               }
+              disabled={currentIndex === responses.length - 1}
             >
-              <IoIosArrowRoundForward className="text-3xl" />
-            </button>
+              <IoIosArrowRoundForward className="text-2xl" />
+            </Button>
           </div>
         </div>
+
         <hr className="my-4" />
-        <div>
-          <span className="flex items-center w-fit gap-2 bg-[#07838F1A] px-3 py-1 underline text-[#07838F] rounded-full">
-            <CiCircleInfo />
-            Verify responses before use.
-          </span>
+
+        <div className="flex items-center w-fit gap-2 bg-[#07838F1A] px-3 py-1 text-[#07838F] rounded-full text-sm">
+          <CiCircleInfo />
+          <span className="underline">Verify responses before use.</span>
         </div>
-      </div>
-    </div>
+      </DialogContent>
+    </Dialog>
   );
 };
+
+const AUTH_TOKEN = process.env.NEXT_PUBLIC_TOKEN;
 
 export function TextAreaGroup({
   id,
@@ -168,7 +169,7 @@ export function TextAreaGroup({
   const [isSomeoneTyping, setIsSomeoneTyping] = useState(false);
   const [typingUser, setTypingUser] = useState(null);
   const [currentUserId, setCurrentUserId] = useState(cachedUserId);
-  const [opened, { open, close }] = useDisclosure(false);
+  const [isOpen, setIsOpen] = useState(false);
 
   const isTypingRef = useRef(false);
   const isLocalTypingRef = useRef(false);
@@ -184,7 +185,7 @@ export function TextAreaGroup({
   ).current;
 
   // Send typing status event
-  const sendTypingStatus = (type, text = null) => {
+  const sendTypingStatus = useCallback((type, text = null) => {
     if (socketRef.current?.connected && currentUserId) {
       socketRef.current.emit(type, {
         disclosure_id: id,
@@ -196,17 +197,22 @@ export function TextAreaGroup({
         `[sendTypingStatus] Socket not connected or user_id missing, cannot send ${type}`
       );
     }
-  };
+  }, [currentUserId, id, socketRef]);
 
-  // Debounced typing event
-  const debouncedTyping = useCallback(
-    debounce((newValue) => {
+  // Debounced typing event - recreate when sendTypingStatus changes
+  const debouncedTyping = useRef();
+
+  useEffect(() => {
+    debouncedTyping.current = debounce((newValue) => {
       if (isLocalTypingRef.current) {
         sendTypingStatus("typing", newValue);
       }
-    }, 250),
-    [currentUserId, id]
-  );
+    }, 250);
+
+    return () => {
+      debouncedTyping.current?.cancel();
+    };
+  }, [sendTypingStatus]);
 
   // Updated handleEnhanceAnswer
   const handleEnhanceAnswer = async (
@@ -219,8 +225,7 @@ export function TextAreaGroup({
     setLoadingAI(true);
 
     try {
-      const token = Cookies.get("level_user_token");
-      if (!token) {
+      if (!AUTH_TOKEN) {
         throw new Error("Token not found");
       }
 
@@ -230,7 +235,7 @@ export function TextAreaGroup({
           method: "POST",
           headers: {
             "Content-Type": "application/json",
-            Authorization: `Bearer ${token}`,
+            Authorization: `Bearer ${AUTH_TOKEN}`,
           },
           body: JSON.stringify({
             processor: "issb_report",
@@ -264,7 +269,7 @@ export function TextAreaGroup({
 
   // Update the button click to open modal
   const handleAIIconClick = () => {
-    open();
+    setIsOpen(true);
   };
 
   // Handle textarea focus
@@ -300,20 +305,22 @@ export function TextAreaGroup({
 
     isTypingRef.current = true;
     isLocalTypingRef.current = true;
-    debouncedTyping(newValue);
+    debouncedTyping.current?.(newValue);
     stopTypingDebounce(); // Reset the debounce timer
   };
 
   // Set up Socket.IO
   useEffect(() => {
-    const token = Cookies.get("level_user_token");
-    if (!token) {
+    if (!AUTH_TOKEN) {
       return;
     }
 
     const initialize = async () => {
       if (!cachedUserId) {
-        const userId = useUserStore.getState().user.id;
+        // replace with actual user ID retrieval logic
+        // this:
+        // useUserStore.getState().user.id
+        const userId = 48;
         if (!userId) {
           return;
         }
@@ -387,14 +394,14 @@ export function TextAreaGroup({
 
   return (
     <div className="flex flex-col gap-2 relative">
-      <label htmlFor={id} className="font-medium">
+      <label htmlFor={id} className="font-medium dark:text-white">
         {label}
       </label>
       <div className="relative">
         <textarea
           id={id}
           rows={4}
-          className="w-full border border-gray-300 rounded-md p-2 pr-10"
+          className="w-full border border-gray-300 dark:border-accent rounded-md p-2 pr-10 dark:text-white"
           placeholder={placeholder || "Enter text or N/A if not applicable to you ..."}
           value={localValue}
           onChange={handleInputChange}
@@ -409,7 +416,7 @@ export function TextAreaGroup({
             className="absolute right-2 top-2"
           >
             {loadingAI ? (
-              <Loader color="#07838F" size="sm" type="dots" />
+              <h1>loading</h1>
             ) : (
               <AIIcon className="cursor-pointer" />
             )}
@@ -422,8 +429,8 @@ export function TextAreaGroup({
         )}
       </div>
       <AIModal
-        opened={opened}
-        onClose={close}
+        open={isOpen}
+        onOpenChange={setIsOpen}
         localValue={localValue}
         setLocalValue={setLocalValue}
         handleEnhanceAnswer={handleEnhanceAnswer}
