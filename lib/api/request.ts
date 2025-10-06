@@ -1,4 +1,5 @@
-import axios, { AxiosInstance, AxiosRequestConfig, AxiosResponse, AxiosError } from 'axios';
+import axios from 'axios' ;
+import { AxiosInstance, AxiosRequestConfig, AxiosResponse, AxiosError } from 'axios'; 
 import Cookies from 'js-cookie';
 import envConfig from '../../config';
 
@@ -86,7 +87,7 @@ function getInstance(
   descriptor.value = async function(...args: any[]) {
     console.log(envConfig.GETWAY_URL);
     const config = {
-      baseURL: envConfig.GETWAY_URL,
+      baseURL: envConfig.GETWAY_URL || '',
       cacheEnabled: true,
       cacheTTL: 1000 * 60 * 2, // 2 minutes
       timeout: 30000,
