@@ -2,10 +2,9 @@
 
 import { useState } from 'react';
 import { UserSelect } from '@/components/forms/UserSelect';
-import { CompanyUser } from '@/lib/types/user';
 
 export function UserSelectExample() {
-  const [selectedUser, setSelectedUser] = useState<CompanyUser | null>(null);
+  const [selectedUser, setSelectedUser] = useState(null);
 
   return (
     <div className="p-6 space-y-6 max-w-md">

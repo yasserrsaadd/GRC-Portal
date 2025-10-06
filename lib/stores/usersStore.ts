@@ -2,7 +2,7 @@
 
 import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
-import { CompanyUser, Pagination } from '@/lib/types/user';
+import { CompanyUser, Pagination } from '@/lib/types';
 import { getAllUsers } from '@/services/usersService';
 
 interface UsersState {

@@ -11,7 +11,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { useUsersStore } from '@/lib/stores/usersStore';
 import { useAuthStore } from '@/lib/stores/authStore';
-import { CompanyUser } from '@/lib/types/user';
+import { CompanyUser } from '@/lib/types/esg.types';
 
 interface UserSelectProps {
   value?: number | null;

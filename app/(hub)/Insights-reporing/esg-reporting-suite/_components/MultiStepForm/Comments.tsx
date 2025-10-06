@@ -214,7 +214,7 @@ const Comments = ({ topicId, topicCommentsAttr }: CommentsProps) => {
     // Get caret position before processing
     setTimeout(() => {
       getCaretPosition(inputElement);
-      const text = inputElement.textContent;
+      const text = inputElement.textContent || "";
       const textBeforeCaret = text.slice(0, caretStartPos);
 
       if (event.key === "@") {
@@ -275,7 +275,7 @@ const Comments = ({ topicId, topicCommentsAttr }: CommentsProps) => {
     const inputElement = inputRef.current;
     if (!inputElement) return;
 
-    const text = inputElement.textContent;
+    const text = inputElement.textContent || "";
     const textBeforeCaret = text.slice(0, caretStartPos);
     const lastAtIndex = textBeforeCaret.lastIndexOf("@");
     if (lastAtIndex === -1) return;
