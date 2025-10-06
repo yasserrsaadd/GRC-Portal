@@ -1,5 +1,6 @@
 import axios, { AxiosInstance, AxiosRequestConfig, AxiosResponse, AxiosError } from 'axios';
 import Cookies from 'js-cookie';
+import envConfig from '../../config';
 
 export interface ApiClientConfig {
   baseURL: string;
@@ -75,36 +76,56 @@ class CacheManager {
   }
 }
 
-export class APIClient {
-  private static instance: APIClient;
-  private axiosInstance: AxiosInstance;
-  private isRefreshing = false;
-  private failedQueue: QueuedRequest[] = [];
-  private cache: CacheManager;
-  private config: ApiClientConfig;
+function getInstance(
+  target: any,
+  propertyKey: string,
+  descriptor: PropertyDescriptor
+) {
+  const originalMethod = descriptor.value;
+  
+  descriptor.value = async function(...args: any[]) {
+    console.log(envConfig.GETWAY_URL);
+    const config = {
+      baseURL: envConfig.GETWAY_URL,
+      cacheEnabled: true,
+      cacheTTL: 1000 * 60 * 2, // 2 minutes
+      timeout: 30000,
+    };
+    
+    if (!Request.instance) {
+      Request.instance = new Request(config);
+    }
+    
+    return originalMethod.apply(this, args);
+  };
+  
+  return descriptor;
+}
+
+export class Request {
+  public static instance: Request;
+  private static axiosInstance: AxiosInstance;
+  private static isRefreshing = false;
+  private static failedQueue: QueuedRequest[] = [];
+  private static cache: CacheManager;
+  private static config: ApiClientConfig;
 
   constructor(config: ApiClientConfig) {
-    this.config = config;
-    this.cache = new CacheManager(config.cacheTTL);
-    this.axiosInstance = axios.create({
+    Request.config = config;
+    Request.cache = new CacheManager(config.cacheTTL);
+    Request.axiosInstance = axios.create({
       baseURL: config.baseURL,
       timeout: config.timeout || 30000,
     });
-    this.setupInterceptors();
+    Request.setupInterceptors();
   }
 
-  public static getInstance(config?: ApiClientConfig) {
-    if (!APIClient.instance) {
-      if (!config) throw new Error('APIClient must be initialized with config on first call');
-      APIClient.instance = new APIClient(config);
-    }
-    return APIClient.instance;
-  }
+  
 
-  private setupInterceptors() {
-    this.axiosInstance.interceptors.request.use(
+  private static setupInterceptors() {
+    Request.axiosInstance.interceptors.request.use(
       (config) => {
-        const accessToken = this.getAccessToken();
+        const accessToken = Request.getAccessToken();
         if (accessToken) {
           config.headers = config.headers ?? {};
           config.headers.Authorization = `Bearer ${accessToken}`;
@@ -114,10 +135,10 @@ export class APIClient {
       (error) => Promise.reject(error),
     );
 
-    this.axiosInstance.interceptors.response.use(
+    Request.axiosInstance.interceptors.response.use(
       (response) => {
-        if (this.config.cacheEnabled && response.config.method?.toLowerCase() === 'get') {
-          this.cache.set(
+        if (Request.config.cacheEnabled && response.config.method?.toLowerCase() === 'get') {
+          Request.cache.set(
             response.config.method!,
             response.config.url || '',
             response.data,
@@ -129,24 +150,24 @@ export class APIClient {
       async (error: AxiosError) => {
         const originalRequest = error.config as AxiosRequestConfig & { _retry?: boolean };
         if (error.response?.status === 401 && !originalRequest._retry) {
-          if (this.isRefreshing) {
+          if (Request.isRefreshing) {
             return new Promise((resolve, reject) => {
-              this.failedQueue.push({ resolve, reject, config: originalRequest });
+              Request.failedQueue.push({ resolve, reject, config: originalRequest });
             });
           }
           originalRequest._retry = true;
-          this.isRefreshing = true;
+          Request.isRefreshing = true;
 
           try {
-            const tokens = await this.refreshAccessToken();
-            this.processQueue(null, tokens.accessToken);
-            return this.axiosInstance(originalRequest);
+            const tokens = await Request.refreshAccessToken();
+            Request.processQueue(null, tokens.accessToken);
+            return Request.axiosInstance(originalRequest);
           } catch (refreshError) {
-            this.processQueue(refreshError, null);
-            this.handleAuthFailure();
+            Request.processQueue(refreshError, null);
+            Request.handleAuthFailure();
             return Promise.reject(refreshError);
           } finally {
-            this.isRefreshing = false;
+            Request.isRefreshing = false;
           }
         }
         return Promise.reject(error);
@@ -154,44 +175,49 @@ export class APIClient {
     );
   }
 
-  private processQueue(error: any, token: string | null) {
-    this.failedQueue.forEach(async ({ resolve, reject, config }) => {
+  private static processQueue(error: any, token: string | null) {
+    Request.failedQueue.forEach(async ({ resolve, reject, config }: QueuedRequest) => {
       if (error) {
         reject(error);
       } else {
         if (token) {
           config.headers = { ...config.headers, Authorization: `Bearer ${token}` };
         }
-        resolve(await this.axiosInstance(config));
+        try {
+          const response = await Request.axiosInstance(config);
+          resolve(response);
+        } catch (err) {
+          reject(err);
+        }
       }
     });
-    this.failedQueue = [];
+    Request.failedQueue = [];
   }
 
-  private async refreshAccessToken(): Promise<AuthTokens> {
-    const refreshToken = this.getRefreshToken();
+  private static async refreshAccessToken(): Promise<AuthTokens> {
+    const refreshToken = Request.getRefreshToken();
     if (!refreshToken) throw new Error('No refresh token available');
 
-    const response = await axios.post(`${this.config.baseURL}/auth/refresh`, { refreshToken });
+    const response = await axios.post(`${Request.config.baseURL}/auth/refresh`, { refreshToken });
     const { accessToken, refreshToken: newRefreshToken } = response.data;
-    this.setTokens({ accessToken, refreshToken: newRefreshToken });
+    Request.setTokens({ accessToken, refreshToken: newRefreshToken });
     return { accessToken, refreshToken: newRefreshToken };
   }
 
-  private handleAuthFailure() {
-    this.clearTokens();
-    this.cache.clear();
+  private static handleAuthFailure() {
+    Request.clearTokens();
+    Request.cache.clear();
     if (typeof window !== 'undefined') window.location.href = '/login';
   }
 
-  private getAccessToken() {
+  private static getAccessToken() {
     return Cookies.get('accessToken') || null;
   }
-  private getRefreshToken() {
+  private static getRefreshToken() {
     return Cookies.get('refreshToken') || null;
   }
 
-  public setTokens(tokens: AuthTokens, rememberMe?: boolean) {
+  public static setTokens(tokens: AuthTokens, rememberMe?: boolean) {
     Cookies.set('accessToken', tokens.accessToken, {
       expires: 1,
       secure: process.env.NODE_ENV === 'production',
@@ -206,79 +232,82 @@ export class APIClient {
     }
   }
 
-  public clearTokens() {
+  public static clearTokens() {
     Cookies.remove('accessToken');
     Cookies.remove('refreshToken');
   }
 
-  public clearCache() {
-    this.cache.clear();
+  public static clearCache() {
+    Request.cache.clear();
   }
-  public clearCacheByPattern(pattern: string) {
-    this.cache.clearByPattern(pattern);
+  public static clearCacheByPattern(pattern: string) {
+    Request.cache.clearByPattern(pattern);
   }
-
-  public async get<T = any>(
+  @getInstance
+  public static async get<T = any>(
     url: string,
     params?: any,
     config?: AxiosRequestConfig & { skipCache?: boolean },
   ): Promise<ApiResponse<T>> {
     try {
-      if (this.config.cacheEnabled && !config?.skipCache) {
-        const cached = this.cache.get('get', url, params);
+      if (Request.config.cacheEnabled && !config?.skipCache) {
+        const cached = Request.cache.get('get', url, params);
         if (cached) return { data: cached, success: true, message: 'From cache' };
       }
-      const response = await this.axiosInstance.get<T>(url, { ...config, params });
+      const response = await Request.axiosInstance.get<T>(url, { ...config, params });
       return { data: response.data, success: true };
     } catch (error: any) {
-      return this.handleError(error);
+      return Request.handleError(error);
     }
   }
 
-  public async post<T = any>(
+  @getInstance
+  public static async post<T = any>(
     url: string,
     data?: any,
     config?: AxiosRequestConfig,
   ): Promise<ApiResponse<T>> {
     try {
-      this.cache.clearByPattern(url.split('/')[1] || url);
-      const response = await this.axiosInstance.post<T>(url, data, config);
+      Request.cache.clearByPattern(url.split('/')[1] || url);
+      const response = await Request.axiosInstance.post<T>(url, data, config);
       return { data: response.data, success: true };
     } catch (error: any) {
-      return this.handleError(error);
+      return Request.handleError(error);
     }
   }
 
-  public async put<T = any>(
+  @getInstance
+  public static async put<T = any>(
     url: string,
     data?: any,
     config?: AxiosRequestConfig,
   ): Promise<ApiResponse<T>> {
     try {
-      this.cache.clearByPattern(url.split('/')[1] || url);
-      const response = await this.axiosInstance.put<T>(url, data, config);
+      Request.cache.clearByPattern(url.split('/')[1] || url);
+      const response = await Request.axiosInstance.put<T>(url, data, config);
       return { data: response.data, success: true };
     } catch (error: any) {
-      return this.handleError(error);
+      return Request.handleError(error);
     }
   }
 
-  public async delete<T = any>(url: string, config?: AxiosRequestConfig): Promise<ApiResponse<T>> {
+  @getInstance
+  public static async delete<T = any>(url: string, config?: AxiosRequestConfig): Promise<ApiResponse<T>> {
     try {
-      this.cache.clearByPattern(url.split('/')[1] || url);
-      const response = await this.axiosInstance.delete<T>(url, config);
+      Request.cache.clearByPattern(url.split('/')[1] || url);
+      const response = await Request.axiosInstance.delete<T>(url, config);
       return { data: response.data, success: true };
     } catch (error: any) {
-      return this.handleError(error);
+      return Request.handleError(error);
     }
   }
 
-  public cancelAllRequests() {
-    this.failedQueue.forEach(({ reject }) => reject(new Error('Request cancelled')));
-    this.failedQueue = [];
+  public static cancelAllRequests() {
+    Request.failedQueue.forEach(({ reject }) => reject(new Error('Request cancelled')));
+    Request.failedQueue = [];
   }
 
-  private handleError(error: any): ApiResponse<any> {
+  private static handleError(error: any): ApiResponse<any> {
     let message = 'An unknown error occurred';
     if (axios.isAxiosError(error))
       message = (error.response?.data as any)?.message || error.message;
@@ -287,4 +316,4 @@ export class APIClient {
   }
 }
 
-export default APIClient;
+export default Request;
