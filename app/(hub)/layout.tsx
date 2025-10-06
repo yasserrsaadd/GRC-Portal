@@ -23,11 +23,11 @@ export default function layout({ children }: Props) {
                     '--sidebar-width': '360px',
                 } as React.CSSProperties
             }
-            className="w-full"
+            className="w-full border-strong"
         >
             <AppSidebar />
             <SidebarInset>
-                <div className="h-[50px] bg-background sticky top-0 flex shrink-0 items-center gap-2 border-b p-4">
+                <div className="h-[50px] bg-background sticky top-0 flex shrink-0 items-center gap-2 border-b border-strong shadow-sm p-4">
                     {/* <Breadcrumb>
                         <BreadcrumbList>
                             <BreadcrumbItem className="hidden md:block">
