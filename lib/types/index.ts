@@ -3,4 +3,21 @@ export type { PopupSize, PopupType, PopupPosition, PopupStackBehavior, PopupItem
 export type { UserRole, UserSettings, Organization, CurrentUser, CurrentUserResponse, CompanyUser, Pagination, UsersListResponse, OrganizationUser, UsersResponse, UserFilters, OrganizationUserState } from './user.types';
 export type { ButtonProps } from './button.types';
 export { ButtonVariant } from './button.types';
-export type { ISSBCardProps, ProgressBarProps, FrameworkProps } from './esg.types';
+export type {
+  ISSBCardProps, 
+  EvidenceProps,
+  PerformanceProps,
+  ProgressBarProps,
+  FrameworkProps,
+  Question,
+  Topic,
+  Section,
+  AccordionDemoProps,
+  QualityAssuranceProps,
+  FileUploadData,
+  UserOption,
+  DocVaultUploadResponse,
+  EvidenceApiResponse,
+  CompanyUsersResponse,
+  ReportCardProps
+} from './esg.types';
