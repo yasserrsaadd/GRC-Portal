@@ -11,6 +11,8 @@ import { AlertProvider } from '@/context/alert-context';
 import { AlertContainer } from '@/components/layout/alerts';
 import { GlobalLoading } from '@/components/layout/GlobalLoading';
 
+import NextTopLoader from 'nextjs-toploader';
+
 setupCustomLogger();
 
 const geistSans = Geist({
@@ -35,6 +37,17 @@ export default function layout({ children }: Props) {
         data-gr-ext-installed=""
         className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen bg-page font-sans`}
       >
+        <NextTopLoader
+          color="#2299DD"
+          initialPosition={0.08}
+          crawlSpeed={200}
+          height={7}
+          crawl={true}
+          showSpinner={false}
+          easing="ease"
+          speed={200}
+          shadow="0 0 10px #2299DD,0 0 5px #2299DD"
+        />
 
         <AlertProvider position="bottom-right" /* defaultDuration left undefined => persist by default */>
           <AuthProvider
