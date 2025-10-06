@@ -4,6 +4,8 @@ import { motion } from "framer-motion";
 import { FiCheckCircle, FiClipboard, FiSearch, FiRefreshCcw } from "react-icons/fi";
 import AuditPlanningPage from "./planing";
 import ControlsEvaluationForm from "./evaluation/ControlsEvaluationForm";
+import Findings from "./findings";
+import Followup from "./followup";
 
 const steps = [
   { title: "Audit Planning", icon: <FiCheckCircle className="h-6 w-6" /> },
@@ -19,11 +21,11 @@ function StepContent({ stepIndex }: { stepIndex: number }) {
     case 1:
       return <ControlsEvaluationForm />;
     case 2:
-      return <div className="p-6">✅ Content of Findings</div>;
+      return <Findings />;
     case 3:
-      return <div className="p-6">🔄 Content of Follow-Up Management</div>;
+      return <Followup />;
     default:
-      return <div className="p-6">Select a step</div>;
+      return <AuditPlanningPage />;
   }
 }
 
@@ -35,11 +37,11 @@ export default function AuditSystemSteps() {
   return (
     <div className="w-full flex flex-col items-center bg-color-primary p-0">
       {/* Steps Navbar */}
-      <div className="flex w-full max-w-6xl justify-between gap-4">
+      <div className="flex w-full justify-between gap-4 overflow-x-auto">
         {steps.map((step, index) => (
           <div
             key={index}
-            className="flex flex-col items-center w-full relative"
+            className="flex flex-col items-center w-full md:flex-1 relative"
           >
             <button
               type="button"
@@ -56,7 +58,7 @@ export default function AuditSystemSteps() {
               {activeStep === index && (
                 <motion.div
                   layoutId="active-border"
-                  className="absolute inset-0 border-l-6 border-color-default rounded-l-xl"
+                  className="absolute inset-0 border-l-4 border-color-default rounded-l-xl"
                   transition={{ type: "spring", stiffness: 300, damping: 30 }}
                 />
               )}
@@ -102,7 +104,7 @@ export default function AuditSystemSteps() {
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.3 }}
-        className="w-full max-w-6xl mt-8 border rounded-xl shadow-sm"
+        className="w-full mt-8 rounded-xl"
       >
         <StepContent stepIndex={activeStep} />
       </motion.div>
