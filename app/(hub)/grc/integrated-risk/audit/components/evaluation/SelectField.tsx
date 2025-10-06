@@ -18,7 +18,8 @@ type SelectFieldProps = {
   options: Option[];
   defaultValue?: string;
   className?: string;
-  onChange?: () => void;
+  // eslint-disable-next-line no-unused-vars
+  onChange?: (value: string) => void;
 };
 
 export default function SelectField({

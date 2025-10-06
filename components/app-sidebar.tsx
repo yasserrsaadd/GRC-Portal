@@ -29,7 +29,15 @@ const data = {
 };
 
 import { GetStart } from '@/lib/constants/SideBarComponents';
-
+function ClickLogo(e: React.MouseEvent<HTMLDivElement>) {
+  // If not on home page, navigate to it
+  if (window.location.pathname !== '/') {
+    window.location.href = '/';
+  }
+  // Always prevent default to handle navigation ourselves
+  e.preventDefault();
+  return false;
+}
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   // Note: I'm using state to show active item.
   // IRL you should use the url/router.
@@ -58,11 +66,11 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                 asChild
                 className="md:h-12 md:p-0 justify-center"
               >
-                <Link href="/hub">
+                <div className='cursor-pointer' onClick={(e) => ClickLogo(e)}>
                   <div className="flex aspect-square size-15 items-center justify-center rounded-lg">
-                    <Image src="/assets/images/logo/light.png" alt="Logo" width={45} height={45} />
+                    <Image src="/assets/images/logo/light.png" alt="Logo" className='max-w-[50%]' width={45} height={45} />
                   </div>
-                </Link>
+                </div>
               </SidebarMenuButton>
             </SidebarMenuItem>
           </SidebarMenu>

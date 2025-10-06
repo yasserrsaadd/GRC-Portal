@@ -20,7 +20,7 @@ export default function LoginForm() {
 
     // Redirect when already authenticated
     useEffect(() => {
-        if (isAuthenticated) router.replace('/hub');
+        if (isAuthenticated) router.replace('/');
     }, [isAuthenticated, router]);
 
     // Enter key to submit (when focus is not inside form)
