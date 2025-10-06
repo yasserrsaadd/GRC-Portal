@@ -104,7 +104,7 @@ export default function AuditSystemSteps() {
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.3 }}
-        className="w-full mt-8 rounded-xl shadow-sm"
+        className="w-full mt-8 rounded-xl"
       >
         <StepContent stepIndex={activeStep} />
       </motion.div>

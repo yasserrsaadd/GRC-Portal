@@ -7,15 +7,15 @@ import { Button } from "@/components/ui/button";
 
 const OverdueAlert = (): JSX.Element => {
   return (
-    <Card className="border-red-200 bg-red-50 p-4 space-y-2">
-      <div className="flex items-center text-red-700 font-semibold">
+    <Card className="border border-warning p-4 space-y-2">
+      <div className="flex items-center font-semibold">
         <AlertCircle className="mr-2 h-5 w-5" />
         Overdue Actions Alert
       </div>
-      <ul className="list-disc list-inside text-sm text-gray-700">
+      <ul className="list-disc list-inside text-sm">
         <li>CAP-2025-002 – 3 days overdue (M. Johnson)</li>
       </ul>
-      <Button className="w-full bg-red-600 hover:bg-red-700 text-white">
+      <Button className="w-full">
         Send Escalation Notice
       </Button>
     </Card>

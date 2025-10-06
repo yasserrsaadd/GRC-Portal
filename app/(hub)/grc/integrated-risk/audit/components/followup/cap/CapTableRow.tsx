@@ -1,17 +1,30 @@
 "use client";
 
-import { memo } from "react";
+import { memo} from "react";
 import { Button } from "@/components/ui/button";
 
+
 interface CapRowProps {
-  id: string;
+  id: number;
+  code: string;
+  title: string;
   description: string;
-  owner: string;
   priority: "High" | "Medium" | "Low";
-  dueDate: string;
+  evidence: any;
+  status: "Pending" | "In Progress" | "Overdue" | "Approved";
+  due_at: string;
+  auditor: any;
+  owner: {
+    id: number;
+    name: string;
+  };
   lastFU: string;
   nextFU: string;
-  status: "In Progress" | "Overdue" | "Approved";
+  setData: (data: any) => void;
+  setOpenEdit: (open: boolean) => void;
+  setOpen: (open: boolean) => void;
+  handleCapSelect: (id: number,checked: boolean) => void;
+  selectedCAPs?: number[];
 }
 
 function CapTableRowComponent({
@@ -19,11 +32,17 @@ function CapTableRowComponent({
   description,
   owner,
   priority,
-  dueDate,
+  due_at,
   lastFU,
   nextFU,
   status,
+  setData,
+  setOpenEdit,
+  setOpen,
+  handleCapSelect,
+  selectedCAPs
 }: CapRowProps) {
+  console.log("🚀 ~ CapTableRowComponent ~ selectedCAPs:", selectedCAPs)
   const priorityColor =
     priority === "High"
       ? "bg-blue-100 text-blue-700"
@@ -38,20 +57,39 @@ function CapTableRowComponent({
       ? "bg-red-100 text-red-700"
       : "bg-green-100 text-green-700";
 
+      const data = {
+        id,
+        description,
+        owner,
+        priority,
+        due_at,
+        lastFU,
+        nextFU,
+        status,
+      }
   return (
-    <tr className="border-b">
+
+
+
+    <>
+    
+    <tr className="border-b my-2 border-strong py-2">
       <td>
-        <input type="checkbox" />
+        <input
+          type="checkbox"
+          checked={selectedCAPs && selectedCAPs.includes(id)}
+          onChange={e => handleCapSelect(id, e.target.checked)}
+        />
       </td>
       <td className="font-medium">{id}</td>
       <td>{description}</td>
-      <td>{owner}</td>
+      <td>{owner.name}</td>
       <td>
         <span className={`px-2 py-1 rounded text-xs ${priorityColor}`}>
           {priority}
         </span>
       </td>
-      <td>{dueDate}</td>
+      <td>{new Date(due_at).toLocaleDateString()}</td>
       <td>{lastFU}</td>
       <td>{nextFU}</td>
       <td>
@@ -59,15 +97,25 @@ function CapTableRowComponent({
           {status}
         </span>
       </td>
-      <td className="flex gap-2">
-        <Button size="sm" variant="outline">
+      <td className="flex gap-2 py-2">
+        <Button className="cursor-pointer border-strong" onClick={() => {
+          setData(data); 
+          setOpen(true)
+          }} size="sm" variant="outline">
           View
         </Button>
-        <Button size="sm" variant="default">
+        <Button  className="cursor-pointer border-strong"
+        onClick={() => {
+          setData(data); 
+          setOpenEdit(true)
+          }}
+        size="sm" variant="outline">
           Edit
         </Button>
       </td>
     </tr>
+    
+    </>
   );
 }
 

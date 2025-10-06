@@ -1,6 +1,6 @@
 "use client";
 
-import { memo, useCallback, useState } from "react";
+import { memo, useCallback, useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -10,37 +10,147 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import axios from "axios";
+import LoadingSpinner from "@/components/ui/LoadingSpinner";
+import { useAlert } from "@/context/alert-context";
 
-function QuickCapAssignmentComponent() {
+export const API_AUDIT = process.env.NEXT_PUBLIC_API_AUDIT;
+export const NEXT_PUBLIC_API_TOKEN = process.env.NEXT_PUBLIC_API_TOKEN;
+
+
+
+function QuickCapAssignmentComponent({refetchData}: {refetchData: () => void}) {
+  const { addAlert} = useAlert();
+
   const [form, setForm] = useState({
-    finding: "",
-    owner: "",
-    priority: "High",
-    dueDate: "",
+    title: "title",
+    description: "discription",
+    evidence: null,
+    finding_id: "",
+    due_at: "",
+    priority: "",
+    owner_id: "",
   });
+
 
   const handleChange = useCallback((field: string, value: string) => {
     setForm((prev) => ({ ...prev, [field]: value }));
   }, []);
 
-  const handleCreate = useCallback(() => {
-    console.log("CAP Created:", form);
+  const handleCreate = useCallback(async () => {
+
+    // Validate required fields before submitting
+    if (
+      !form.title ||
+      !form.description ||
+      !form.finding_id ||
+      !form.due_at ||
+      !form.priority ||
+      !form.owner_id
+    ) {
+      addAlert({
+        title: "Please fill in all required fields.",
+        type: "error",
+        duration: 4000,
+      });
+      return;
+    }
+
+    setSubmitLoading(true);
+    try {
+      const res = await axios.post(
+        `${API_AUDIT}/remediations`,
+        { ...form },
+        {
+          headers: { Authorization: `Bearer ${NEXT_PUBLIC_API_TOKEN}` }
+        }
+      );
+        addAlert({
+          title: "CAP created successfully!",
+          type: "success",
+          duration: 5000,
+        })
+      refetchData()
+      // alert("CAP created successfully!");
+      // getRemediation();
+    } catch (er) {
+      addAlert({
+        title: "An error occurred. Please try again.",
+        type: "error",
+        duration: 5000,
+      })        
+      console.log("🚀 ~ aiFuncExposure ~ er:", er);
+    } finally {
+
+      setSubmitLoading(false);
+    }
   }, [form]);
 
+  const [findingsList, setFindingsList] = useState([]);
+  const [users, setUsers] = useState([]);
+
+  const [getLoading, setGetLoading] = useState(false);
+  const [submitLoading, setSubmitLoading] = useState(false);
+
+  const getFinings = async () => {
+    setGetLoading(true);
+    try {
+      const res = await axios.get(`${API_AUDIT}/findings`,
+        {
+          headers: { Authorization: `Bearer ${NEXT_PUBLIC_API_TOKEN}` }
+        }
+      );
+      setFindingsList(res.data.findings);
+    } catch (er) {
+      // alert("An error occurred. Please try again.");
+      console.log("🚀 ~ aiFuncExposure ~ er:", er);
+    } finally {
+      setGetLoading(false);
+    }
+  };
+
+
+  const getUsers = async () => {
+    setGetLoading(true);
+    try {
+      const res = await axios.get(`${API_AUDIT}/suggestions/users`, {
+        headers: { Authorization: `Bearer ${NEXT_PUBLIC_API_TOKEN}` }
+      });
+      console.log("🚀 ~ getFinings ~ res:", res.data.findings);
+      setUsers(res.data);
+    } catch (er) {
+      // alert("An error occurred. Please try again.");
+      console.log("🚀 ~ aiFuncExposure ~ er:", er);
+    } finally {
+      setGetLoading(false);
+    }
+  };
+
+
+  useEffect(() => {
+    getUsers();
+    getFinings();
+  }, []);
+
+
   return (
-    <div className="p-4 bg-blue-50 rounded-md flex flex-col gap-4">
+    <div className="p-4 rounded-md flex flex-col gap-4 shadow-sm bg-success-soft">
       <h2 className="font-semibold text-lg">Quick CAP Assignment</h2>
+      {/* {JSON.stringify(form)} */}
       <div className="grid grid-cols-5 gap-3 items-end">
         {/* Finding */}
         <div>
           <label className="text-sm font-medium">Select Finding to Address</label>
-          <Select onValueChange={(val) => handleChange("finding", val)}>
-            <SelectTrigger>
+          <Select onValueChange={(val) => handleChange("finding_id", val)}>
+            <SelectTrigger className="bg-section">
               <SelectValue placeholder="Choose finding..." />
             </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="FND-2025-01">FND-2025-01</SelectItem>
-              <SelectItem value="FND-2025-02">FND-2025-02</SelectItem>
+            <SelectContent className="bg-page">
+              {findingsList.map((finding: any) => (
+                <SelectItem className="bg-page" key={finding.id} value={finding.id}>
+                  {finding.title}
+                </SelectItem>
+              ))}
             </SelectContent>
           </Select>
         </div>
@@ -48,13 +158,16 @@ function QuickCapAssignmentComponent() {
         {/* Owner */}
         <div>
           <label className="text-sm font-medium">Responsible Owner</label>
-          <Select onValueChange={(val) => handleChange("owner", val)}>
-            <SelectTrigger>
+          <Select onValueChange={(val) => handleChange("owner_id", val)}>
+            <SelectTrigger className="bg-section">
               <SelectValue placeholder="Select owner..." />
             </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="smith">J. Smith</SelectItem>
-              <SelectItem value="johnson">M. Johnson</SelectItem>
+            <SelectContent className="bg-page">
+              {users.map((user: any) => (
+                <SelectItem className="bg-page" key={user.id} value={user.id}>
+                  {user.name}
+                </SelectItem>
+              ))}
             </SelectContent>
           </Select>
         </div>
@@ -66,13 +179,13 @@ function QuickCapAssignmentComponent() {
             defaultValue={form.priority}
             onValueChange={(val) => handleChange("priority", val)}
           >
-            <SelectTrigger>
-              <SelectValue />
+            <SelectTrigger className="bg-section">
+              <SelectValue placeholder='Select Priority' />
             </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="High">High</SelectItem>
-              <SelectItem value="Medium">Medium</SelectItem>
-              <SelectItem value="Low">Low</SelectItem>
+            <SelectContent className="bg-page">
+              <SelectItem className="bg-page" value="High">High</SelectItem>
+              <SelectItem className="bg-page" value="Medium">Medium</SelectItem>
+              <SelectItem className="bg-page" value="Low">Low</SelectItem>
             </SelectContent>
           </Select>
         </div>
@@ -81,16 +194,17 @@ function QuickCapAssignmentComponent() {
         <div>
           <label className="text-sm font-medium">Due Date</label>
           <Input
+            className="bg-section"
             type="date"
-            value={form.dueDate}
-            onChange={(e) => handleChange("dueDate", e.target.value)}
+            value={form.due_at}
+            onChange={(e) => handleChange("due_at", e.target.value)}
           />
         </div>
 
         {/* Button */}
         <div className="flex justify-end">
-          <Button className="bg-blue-600 text-white" onClick={handleCreate}>
-            Create CAP
+          <Button disabled={submitLoading} className="cursor-pointer bg-accent text-white" onClick={handleCreate}>
+            Create CAP {submitLoading && <LoadingSpinner />}
           </Button>
         </div>
       </div>
