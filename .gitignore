@@ -52,3 +52,4 @@ dist-sitemap/
 public/sitemap*.xml
 public/robots.txt
 copilot-instructions.md
+public/__ct.css

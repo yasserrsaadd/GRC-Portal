@@ -6,3 +6,4 @@ coverage/
 out/
 .git/
 *
+public/__ct.css

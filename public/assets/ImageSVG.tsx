@@ -2071,13 +2071,36 @@ export const IoIosWarning = ({ className = '' }) => {
       className={className}
       stroke="currentColor"
       fill="currentColor"
-      stroke-width="0"
+      strokeWidth="0"
       viewBox="0 0 512 512"
       height="1em"
       width="1em"
       xmlns="http://www.w3.org/2000/svg"
     >
       <path d="M228.9 79.9L51.8 403.1C40.6 423.3 55.5 448 78.9 448h354.3c23.3 0 38.2-24.7 27.1-44.9L283.1 79.9c-11.7-21.2-42.5-21.2-54.2 0zM273.6 214L270 336h-28l-3.6-122h35.2zM256 402.4c-10.7 0-19.1-8.1-19.1-18.4s8.4-18.4 19.1-18.4 19.1 8.1 19.1 18.4-8.4 18.4-19.1 18.4z"></path>
+    </svg>
+  );
+};
+
+
+
+export const ArrowCircleIcon = ({ className= '', color =  '', size = '1em'}: { className?: string, color?: string, size?: string}) => {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      fill="none"
+      viewBox="0 0 24 24"
+      strokeWidth={1.5} 
+      stroke={color || "currentColor"}
+      width={size}
+      height={size}
+      className={className} 
+    >
+      <path
+        strokeLinecap="round" 
+        strokeLinejoin="round"
+        d="m12.75 15 3-3m0 0-3-3m3 3h-7.5M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"
+      />
     </svg>
   );
 };

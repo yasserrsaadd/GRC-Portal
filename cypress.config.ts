@@ -6,5 +6,9 @@ export default defineConfig({
       framework: "next",
       bundler: "webpack",
     },
+    supportFile: 'cypress/support/component.ts',
+    indexHtmlFile: 'cypress/support/component-index.html',
+    viewportWidth: 1280,
+    viewportHeight: 720,
   },
 });
