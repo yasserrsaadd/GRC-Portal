@@ -3,7 +3,11 @@ import { useDoubleMateriality } from "@/context/DoubleMaterialityContext";
 import useTableSearchingAndSorting from "@/hooks/useTableSearchingAndSorting";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
-import { Input } from "@/components/ui/input";
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupInput,
+} from "@/components/ui/input-group";
 import {
   Table,
   TableBody,
@@ -11,19 +15,20 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table"
+} from "@/components/ui/table";
 import {
   Tooltip,
   TooltipContent,
+  TooltipProvider,
   TooltipTrigger,
-} from "@/components/ui/tooltip"
+} from "@/components/ui/tooltip";
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select"
+} from "@/components/ui/select";
 import cx from "clsx";
 import React, { useEffect, useState } from "react";
 import { CiSearch } from "react-icons/ci";
@@ -339,14 +344,14 @@ export default function MaterialityReadinessTable() {
             })}`}
           >
             {isFirstQuestion && (
-              <TableCell rowSpan={item.questions.length} className="w-[15%] min-w-[120px] bg-white dark:bg-[#282828] border-r border-border">
-                <p className="text-left text-sm font-medium">{item.name}</p>
+              <TableCell rowSpan={item.questions.length} className=" bg-white dark:bg-[#282828] border-r border-border align-top">
+                <p className="text-left text-sm font-medium break-words whitespace-normal py-3">{item.name}</p>
               </TableCell>
             )}
             {/* Topic question column */}
-            <TableCell className="w-[35%] min-w-[250px] px-4">
+            <TableCell className="px-4 align-top">
               <p
-                className={`text-left text-sm leading-5 ${!edit && isDisabled ? "cursor-not-allowed opacity-50" : ""
+                className={`text-left text-sm leading-5 break-words whitespace-normal py-3 ${!edit && isDisabled ? "cursor-not-allowed opacity-50" : ""
                   }`}
               >
                 {question.questionText}
@@ -354,7 +359,7 @@ export default function MaterialityReadinessTable() {
             </TableCell>
 
             {/* Readiness Level column */}
-            <TableCell className="w-[12%] min-w-[150px] px-2">
+            <TableCell className="px-2 align-top">
               <div className="w-full">
                 <Select
                   value={Financial[rowId] || ReadinessLevel[question.Financial_Materiality] || ""}
@@ -387,8 +392,8 @@ export default function MaterialityReadinessTable() {
               </div>
             </TableCell>
             {/* Readiness Level column */}
-            <TableCell className="w-[12%] min-w-[150px] px-2">
-              <div className="w-full">
+            <TableCell className="px-3 align-top">
+              <div className="w-full py-2">
                 <Select
                   value={selectedReadinessLevel[rowId] || ReadinessLevel[question.Impact_Materiality] || ""}
                   disabled={!edit && isDisabled}
@@ -422,28 +427,29 @@ export default function MaterialityReadinessTable() {
 
             {/* Evidence/Notes column */}
             <TableCell
-              className={`w-[20%] min-w-[200px] px-2 ${!value.includes("Evidence") ? "hidden" : ""
+              className={`px-3 align-top ${!value.includes("Evidence") ? "hidden" : ""
                 }  ${!edit && isDisabled ? "cursor-not-allowed opacity-50" : ""}`}
             >
               <div
-                className={`w-full flex flex-col ${!edit && isDisabled ? "cursor-not-allowed opacity-50" : ""
+                className={`w-full flex flex-col py-2 ${!edit && isDisabled ? "cursor-not-allowed opacity-50" : ""
                   }`}
               >
                 {!backEndEvidences[rowId] &&
                   !evidenceFile[rowId] &&
-                  !evidenceFile[rowId]?.length ? (
-                  <Input
-                    leftSection={<MdOutlineFileDownload className="w-5 h-5" />}
-                    variant="unstyled"
-                    placeholder="Upload evidence"
-                    className="w-full bg-[#F2F2F2] mb-3"
-                    radius="md"
-                    leftSectionPointerEvents="none"
-                    disabled={!edit && isDisabled ? isDisabled : ""}
-                    onChange={(file) => handleFileInputChange(rowId, file)}
-                    multiple
-                    type="file"
-                  />
+                  !(Array.isArray(evidenceFile[rowId]) ? evidenceFile[rowId]?.length : evidenceFile[rowId]) ? (
+                  <InputGroup className="w-full mb-3">
+                    <InputGroupAddon>
+                      <MdOutlineFileDownload className="w-5 h-5" />
+                    </InputGroupAddon>
+                    <InputGroupInput
+                      placeholder="Upload evidence"
+                      className=""
+                      disabled={!edit && isDisabled ? isDisabled : ""}
+                      onChange={(e) => handleFileInputChange(rowId, e.target.files[0])}
+                      multiple
+                      type="file"
+                    />
+                  </InputGroup>
                 ) : (
                   <div className="flex items-center justify-around mb-1">
                     <div className="text-start w-10/12 ">
@@ -462,11 +468,18 @@ export default function MaterialityReadinessTable() {
                             </p>
                           </Button>
                         ))) ||
-                        evidenceFile[rowId]?.map((item, indx) => (
-                          <p key={indx} className="truncate ">
-                            {item.name}
-                          </p>
-                        ))}
+                        (Array.isArray(evidenceFile[rowId])
+                          ? evidenceFile[rowId]?.map((item, indx) => (
+                            <p key={indx} className="truncate ">
+                              {item.name}
+                            </p>
+                          ))
+                          : evidenceFile[rowId] && (
+                            <p className="truncate ">
+                              {evidenceFile[rowId].name}
+                            </p>
+                          )
+                        )}
                     </div>
                     <div className="flex">
                       {uploadLoading[rowId] ? (
@@ -474,7 +487,7 @@ export default function MaterialityReadinessTable() {
                       ) : (
                         <>
                           <IoCloseCircleOutline
-                            className={` text-red-600 ${!edit && isDisabled ? " cursor-not-allowed" : "cursor-pointer"
+                            className={` text-[#FF0000] ${!edit && isDisabled ? " cursor-not-allowed" : "cursor-pointer"
                               }`}
                             onClick={() => {
                               if (!edit && isDisabled) return;
@@ -485,7 +498,7 @@ export default function MaterialityReadinessTable() {
                           />
                           {evidenceFile[rowId] && !evidences[rowId] && (
                             <IoIosCheckmarkCircleOutline
-                              className={` text-green-600 ${!edit && isDisabled ? " cursor-not-allowed" : "cursor-pointer"
+                              className={` text-[#4CAF50] ${!edit && isDisabled ? " cursor-not-allowed" : "cursor-pointer"
                                 }`}
                               onClick={() => {
                                 // if (!edit && isDisabled) return;
@@ -501,22 +514,23 @@ export default function MaterialityReadinessTable() {
                     </div>
                   </div>
                 )}
-                <Input
-                  leftSection={<IoLink className="w-5 h-5" />}
-                  variant="unstyled"
-                  placeholder="enter an URL"
-                  className="w-full bg-[#e3f0fd]"
-                  radius="md"
-                  leftSectionPointerEvents="none"
-                  disabled={!edit && isDisabled ? isDisabled : ""}
-                  onChange={(e) => handleURLInputChange(rowId, e.target.value)}
-                  defaultValue={question?.evidence && question?.evidence[1]}
-                />
+                <InputGroup className="w-full">
+                  <InputGroupAddon>
+                    <IoLink className="w-5 h-5" />
+                  </InputGroupAddon>
+                  <InputGroupInput
+                    placeholder="enter an URL"
+                    className=""
+                    disabled={!edit && isDisabled ? isDisabled : ""}
+                    onChange={(e) => handleURLInputChange(rowId, e.target.value)}
+                    defaultValue={question?.evidence && question?.evidence[1]}
+                  />
+                </InputGroup>
               </div>
             </TableCell>
 
             {/* Priority column */}
-            <TableCell className="w-[8%] min-w-[100px] px-2">
+            <TableCell className="px-2 align-top">
               <div className="w-full">
                 <Select
                   value={selectedPriorityState[rowId] || PriorityLevels[question.priority] || ""}
@@ -548,10 +562,10 @@ export default function MaterialityReadinessTable() {
             </TableCell>
             {/* Action Items columns */}
             <TableCell
-              className={`w-[15%] min-w-[180px] px-2 ${!value.includes("Action Items") ? "hidden" : ""
+              className={`px-3 align-top ${!value.includes("Action Items") ? "hidden" : ""
                 }`}
             >
-              <div className="w-full">
+              <div className="w-full py-2">
                 <TagsInput
                   placeholder="Press Enter to add item"
                   // maxTags={4}
@@ -566,13 +580,13 @@ export default function MaterialityReadinessTable() {
                   }
                   onChange={(tags) => handleActionItemsInputChange(rowId, tags)}
                   className={` ${currentActionItem !== currentDueDate
-                    ? "border-2 border-red-700 rounded-md"
+                    ? "border-2 border-[#FF0000] rounded-md"
                     : ""
                     }`}
                 />
                 {currentDueDate !== currentActionItem ? (
                   // {setDueDateError(true)}
-                  <p className="text-xs text-center text-red-500 capitalize">
+                  <p className="text-xs text-center text-[#FF0000] capitalize">
                     the count of action items must equal Due Date items.
                   </p>
                 ) : (
@@ -582,10 +596,10 @@ export default function MaterialityReadinessTable() {
             </TableCell>
 
             <TableCell
-              className={`w-[10%] min-w-[120px] px-2 ${!value.includes("Owner") ? "hidden" : ""
+              className={`px-3 align-top ${!value.includes("Owner") ? "hidden" : ""
                 }`}
             >
-              <div className="w-full">
+              <div className="w-full py-2">
                 <Textarea
                   placeholder="Enter Owner"
                   className="w-full text-sm"
@@ -598,15 +612,15 @@ export default function MaterialityReadinessTable() {
             </TableCell>
             {/* DueDate input */}
             <TableCell
-              className={`w-[10%] min-w-[120px] px-2 ${!value.includes("DueDate") ? "hidden" : ""
+              className={`px-3 align-top ${!value.includes("DueDate") ? "hidden" : ""
                 }`}
             >
-              <div className="w-full">
+              <div className="w-full py-2">
                 <TagsInput
                   placeholder="Press Enter to add a item"
                   disabled={!edit && isDisabled ? isDisabled : ""}
                   className={`w-full ${currentActionItem !== currentDueDate
-                    ? "border-2 border-red-700 rounded-md"
+                    ? "border-2 border-[#FF0000] rounded-md"
                     : ""
                     }`}
                   clearable
@@ -619,7 +633,7 @@ export default function MaterialityReadinessTable() {
                 />
                 {currentActionItem !== currentDueDate ? (
                   // {setDueDateError(true)}
-                  <p className="text-xs text-center text-red-500 capitalize">
+                  <p className="text-xs text-center text-[#FF0000] capitalize">
                     the count of Due Date items must equal action items.
                   </p>
                 ) : (
@@ -634,55 +648,59 @@ export default function MaterialityReadinessTable() {
   );
 
   return (
-    <div className="w-full">
-      <style dangerouslySetInnerHTML={{ __html: scrollbarStyles }} />
-      {!sortedData ? (
-        <Spinner />
-      ) : (
-        <div className="flex flex-col">
-          <h1 className="hidden mb-3 text-center capitalize md:block">
-            To scroll Right and left Hold Shift and Scroll using your mouse
-          </h1>
+    <TooltipProvider>
+      <div className="w-full">
+        <style dangerouslySetInnerHTML={{ __html: scrollbarStyles }} />
+        {!sortedData ? (
+          <Spinner />
+        ) : (
+          <div className="flex flex-col">
+            <h1 className="hidden mb-3 text-center capitalize md:block">
+              To scroll Right and left Hold Shift and Scroll using your mouse
+            </h1>
 
-          <div className="p-2 my-1 shadow-lg grid items-center  xl:justify-between px-4 bg-white xl:grid-cols-3 rounded-lg w-full">
-            <div className="xl:col-span-1 w-full flex justify-center xl:justify-start">
-              <Button
-                className="text-black dark:text-white dark:hover:bg-gray-700 bg-transparent hover:bg-transparent hover:text-black border border-gray-600 w-full xl:w-auto"
-                onClick={updateEditState}
-              >
-                <MdModeEdit className="me-1" />
-                Edit
-              </Button>
-            </div>
-            <div className="xl:col-span-2 grid items-start  justify-center grid-cols-1 lg:grid-cols-3 xl:grid-cols-4 sm:items-center w-full lg:gap-5">
-              <div className="md:col-span-1 hidden xl:flex justify-center items-center m-3  p-2 rounded-lg shadow-sm ms-auto "></div>
-
-              <div className=" md:col-span-1 m-3  bg-[#EBEBEB] rounded-lg shadow-sm md:ms-auto mx-auto w-full">
-                <MultiselectFilter setValue={setValue} value={value} />
+            <div className="p-2 my-1 shadow-lg grid items-center  xl:justify-between px-4 bg-white xl:grid-cols-3 rounded-lg w-full">
+              <div className="xl:col-span-1 w-full flex justify-center xl:justify-start">
+                <Button
+                  className="text-black dark:text-white dark:hover:bg-[#d4d6d5] bg-transparent hover:bg-transparent hover:text-black border border-[#EBEBEB] w-full xl:w-auto"
+                  onClick={updateEditState}
+                >
+                  <MdModeEdit className="me-1" />
+                  Edit
+                </Button>
               </div>
+              <div className="xl:col-span-2 grid items-start  justify-center grid-cols-1 lg:grid-cols-3 xl:grid-cols-4 sm:items-center w-full lg:gap-5">
+                <div className="md:col-span-1 hidden xl:flex justify-center items-center m-3  p-2 rounded-lg shadow-sm ms-auto "></div>
 
-              <Input
-                className="w-full col-span-2 dark:bg-[#2d2d2d] dark:text-white"
-                placeholder="Search by Topic Area or Assessment Question"
-                rightSection={<CiSearch className="w-5 h-5" />}
-                value={search}
-                onChange={handleSearchChange}
-              // disabled
-              />
+                <div className=" md:col-span-1 m-3  bg-[#EBEBEB] rounded-lg shadow-sm md:ms-auto mx-auto w-full">
+                  <MultiselectFilter setValue={setValue} value={value} />
+                </div>
+
+                <InputGroup className="w-full col-span-2">
+                  <InputGroupInput
+                    className="dark:bg-[#2d2d2d] dark:text-white"
+                    placeholder="Search by Topic Area or Assessment Question"
+                    value={search}
+                    onChange={handleSearchChange}
+                  />
+                  <InputGroupAddon>
+                    <CiSearch className="w-5 h-5" />
+                  </InputGroupAddon>
+                </InputGroup>
+              </div>
             </div>
-          </div>
 
-          {search && sortedData?.length === 0 ? (
-            <h1 className="mt-5 text-center capitalize">Your Search is not Found</h1>
-          ) : (
-            <div className="p-2 my-1 w-full bg-white shadow-lg rounded-xl dark:bg-[#282828] dark:text-white">
-              <div
-                className="overflow-x-auto w-full scrollable-container border rounded-lg"
-              >
-                <Table className="w-full table-fixed dark:bg-[#282828] dark:text-white border-collapse border-spacing-0">
-                  <TableHeader className="pb-6 dark:bg-[#282828] ">
-                    <TableRow className="text-[#9C9C9C]">
-                      {/* <Table.Th className="">
+            {search && sortedData?.length === 0 ? (
+              <h1 className="mt-5 text-center capitalize">Your Search is not Found</h1>
+            ) : (
+              <div className="p-2 my-1 bg-white shadow-lg rounded-xl dark:bg-[#282828] ">
+                <div
+                  className="w-full overflow-x-auto border rounded-lg"
+                >
+                  <Table className=" min-w-max dark:bg-[#282828] dark:text-white border-collapse border-spacing-0">
+                    <TableHeader className="pb-6 dark:bg-[#282828] ">
+                      <TableRow className="text-[#9C9C9C]">
+                        {/* <Table.Th className="">
                         <Checkbox
                           onChange={toggleAll}
                           checked={
@@ -697,99 +715,99 @@ export default function MaterialityReadinessTable() {
                           color="#07838F"
                         />
                       </Table.Th> */}
-                      <TableHead
-                        className="w-[15%] min-w-[120px] text-center cursor-pointer bg-white dark:bg-[#282828]"
-                        onClick={() => {
-                          handleSort("name");
-                          setReverseSortDirection((prev) => !prev);
-                        }}
-                      >
-                        <h1 className="flex items-center justify-center gap-3 text-sm font-medium">
-                          Topic Area
-                          {reverseSortDirection === true ? (
-                            <FaArrowUp className="ms-1 text-[#00C0A9]" />
-                          ) : (
+                        <TableHead
+                          className="text-center cursor-pointer bg-white dark:bg-[#282828]"
+                          onClick={() => {
+                            handleSort("name");
+                            setReverseSortDirection((prev) => !prev);
+                          }}
+                        >
+                          <h1 className="flex items-center justify-center gap-3 text-sm font-medium">
+                            Topic Area
+                            {reverseSortDirection === true ? (
+                              <FaArrowUp className="ms-1 text-[#00C0A9]" />
+                            ) : (
+                              <FaArrowDown className="ms-1 text-[#00C0A9]" />
+                            )}
+                          </h1>
+                        </TableHead>
+                        <TableHead
+                          className="text-center cursor-pointer"
+                          onClick={() => {
+                            handleSort("questionText");
+                            setReverseSortDirection((prev) => !prev);
+                          }}
+                        >
+                          <h1 className="flex items-center justify-center gap-3 text-sm font-medium">
+                            Assessment Question
+                            {reverseSortDirection === true ? (
+                              <FaArrowUp className="ms-1 text-[#00C0A9]" />
+                            ) : (
+                              <FaArrowDown className="ms-1 text-[#00C0A9]" />
+                            )}
+                          </h1>
+                        </TableHead>
+                        <TableHead className="text-center">
+                          <h1 className="flex items-center justify-center gap-3 text-sm font-medium">
+                            Financial Materiality
                             <FaArrowDown className="ms-1 text-[#00C0A9]" />
-                          )}
-                        </h1>
-                      </TableHead>
-                      <TableHead
-                        className="w-[35%] min-w-[250px] text-center cursor-pointer"
-                        onClick={() => {
-                          handleSort("questionText");
-                          setReverseSortDirection((prev) => !prev);
-                        }}
-                      >
-                        <h1 className="flex items-center justify-center gap-3 text-sm font-medium">
-                          Assessment Question
-                          {reverseSortDirection === true ? (
-                            <FaArrowUp className="ms-1 text-[#00C0A9]" />
-                          ) : (
+                          </h1>
+                        </TableHead>
+                        <TableHead className="text-center">
+                          <h1 className="flex items-center justify-center gap-3 text-sm font-medium">
+                            Impact Materiality
                             <FaArrowDown className="ms-1 text-[#00C0A9]" />
-                          )}
-                        </h1>
-                      </TableHead>
-                      <TableHead className="w-[12%] min-w-[150px] text-center">
-                        <h1 className="flex items-center justify-center gap-3 text-sm font-medium">
-                          Financial Materiality
-                          <FaArrowDown className="ms-1 text-[#00C0A9]" />
-                        </h1>
-                      </TableHead>
-                      <TableHead className="w-[12%] min-w-[150px] text-center">
-                        <h1 className="flex items-center justify-center gap-3 text-sm font-medium">
-                          Impact Materiality
-                          <FaArrowDown className="ms-1 text-[#00C0A9]" />
-                        </h1>
-                      </TableHead>
-                      <TableHead
-                        className={`w-[20%] min-w-[200px] text-center ${!value.includes("Evidence") ? "hidden" : ""
-                          }`}
-                      >
-                        <h1 className="flex items-center justify-center gap-3 text-sm font-medium">
-                          Evidence/Notes <FaArrowDown className="ms-1 text-[#00C0A9]" />
-                        </h1>
-                      </TableHead>
-                      <TableHead className="w-[8%] min-w-[100px] text-center">
-                        <h1 className="flex items-center justify-center gap-3 text-sm font-medium">
-                          Priority <FaArrowDown className="ms-1 text-[#00C0A9]" />
-                        </h1>
-                      </TableHead>
-                      <TableHead
-                        className={`w-[15%] min-w-[180px] text-center ${!value.includes("Action Items") ? "hidden" : ""
-                          }`}
-                      >
-                        <h1 className="flex items-center justify-center gap-3 text-sm font-medium">
-                          Action Items
-                          <FaArrowDown className="ms-1 text-[#00C0A9]" />
-                        </h1>
-                      </TableHead>
-                      <TableHead
-                        className={`w-[10%] min-w-[120px] text-center ${!value.includes("Owner") ? "hidden" : ""
-                          }`}
-                      >
-                        <h1 className="flex items-center justify-center gap-3 text-sm font-medium">
-                          Owner
-                          <FaArrowDown className="ms-1 text-[#00C0A9]" />
-                        </h1>
-                      </TableHead>
-                      <TableHead
-                        className={`w-[10%] min-w-[120px] text-center ${!value.includes("DueDate") ? "hidden" : ""
-                          }`}
-                      >
-                        <h1 className="flex items-center justify-center gap-3 text-sm font-medium">
-                          Due Date
-                          <FaArrowDown className="ms-1 text-[#00C0A9]" />
-                        </h1>
-                      </TableHead>
-                    </TableRow>
-                  </TableHeader>
-                  <TableBody className="text-base font-semibold text-gray-600">
-                    {rows}
-                  </TableBody>
-                </Table>
-              </div>
-              <div className="flex items-center justify-end gap-5">
-                {/* <Pagination
+                          </h1>
+                        </TableHead>
+                        <TableHead
+                          className={`text-center ${!value.includes("Evidence") ? "hidden" : ""
+                            }`}
+                        >
+                          <h1 className="flex items-center justify-center gap-3 text-sm font-medium">
+                            Evidence/Notes <FaArrowDown className="ms-1 text-[#00C0A9]" />
+                          </h1>
+                        </TableHead>
+                        <TableHead className="text-center">
+                          <h1 className="flex items-center justify-center gap-3 text-sm font-medium">
+                            Priority <FaArrowDown className="ms-1 text-[#00C0A9]" />
+                          </h1>
+                        </TableHead>
+                        <TableHead
+                          className={`text-center ${!value.includes("Action Items") ? "hidden" : ""
+                            }`}
+                        >
+                          <h1 className="flex items-center justify-center gap-3 text-sm font-medium">
+                            Action Items
+                            <FaArrowDown className="ms-1 text-[#00C0A9]" />
+                          </h1>
+                        </TableHead>
+                        <TableHead
+                          className={`text-center ${!value.includes("Owner") ? "hidden" : ""
+                            }`}
+                        >
+                          <h1 className="flex items-center justify-center gap-3 text-sm font-medium">
+                            Owner
+                            <FaArrowDown className="ms-1 text-[#00C0A9]" />
+                          </h1>
+                        </TableHead>
+                        <TableHead
+                          className={`text-center ${!value.includes("DueDate") ? "hidden" : ""
+                            }`}
+                        >
+                          <h1 className="flex items-center justify-center gap-3 text-sm font-medium">
+                            Due Date
+                            <FaArrowDown className="ms-1 text-[#00C0A9]" />
+                          </h1>
+                        </TableHead>
+                      </TableRow>
+                    </TableHeader>
+                    <TableBody className="text-base font-semibold text-gray-600">
+                      {rows}
+                    </TableBody>
+                  </Table>
+                </div>
+                <div className="flex items-center justify-end gap-5">
+                  {/* <Pagination
                   page={currentPage}
                   onChange={(e) => {
                     setCurrentPage(e);
@@ -802,76 +820,66 @@ export default function MaterialityReadinessTable() {
                   }`}
                   disabled={DueDateError || actionItemsError}
                 /> */}
-                <Tooltip
-                  multiline
-                  w={200}
-                  radius={"md"}
-                  withArrow
-                  transitionProps={{ duration: 200 }}
-                  label={
-                    !selectScope?.solved ? (
-                      <span className="capitalize flex justify-center text-center">
-                        Complete Assessment First
-                      </span>
-                    ) : null
-                  }
-                  className={!selectScope?.solved ? "" : "hidden"}
-                >
-                  <Button
-                    className={`rounded-md   ${DueDateError || actionItemsError || !selectScope?.solved
-                      ? "cursor-not-allowed opacity-50"
-                      : " hover:opacity-90 "
-                      }`}
-                    size="sm"
-                    disabled={DueDateError || actionItemsError || !selectScope?.solved}
-                    onClick={
-                      reportLoading
-                        ? ""
-                        : () => {
-                          getReport();
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <Button
+                        className={`rounded-md ${DueDateError || actionItemsError || !selectScope?.solved
+                          ? "cursor-not-allowed opacity-50"
+                          : " hover:opacity-90 "
+                          }`}
+
+                        onClick={
+                          reportLoading
+                            ? ""
+                            : () => {
+                              getReport();
+                            }
                         }
-                    }
-                  >
-                    {reportLoading ? <Spinner /> : "Assess"}
-                  </Button>
-                </Tooltip>
-                <Tooltip
-                  multiline
-                  w={220}
-                  radius={"md"}
-                  withArrow
-                  transitionProps={{ duration: 200 }}
-                  label={
-                    DueDateError || actionItemsError ? (
-                      <span className="capitalize flex justify-center">
-                        the count of action items must equal Due Date items.
-                      </span>
-                    ) : null
-                  }
-                  className={DueDateError || actionItemsError ? "" : "hidden"}
-                >
-                  <Button
-                    className={` ${DueDateError || actionItemsError || selectScope?.solved
-                      ? "cursor-not-allowed opacity-50"
-                      : ""
-                      }`}
-                    disabled={DueDateError || actionItemsError || selectScope?.solved}
-                    onClick={
-                      postLoading
-                        ? ""
-                        : () => {
-                          collectData();
+                      >
+                        {reportLoading ? <Spinner /> : "Assess"}
+                      </Button>
+                    </TooltipTrigger>
+                    {!selectScope?.solved && (
+                      <TooltipContent>
+                        <p className="capitalize text-center">
+                          Complete Assessment First
+                        </p>
+                      </TooltipContent>
+                    )}
+                  </Tooltip>
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <Button
+                        className={`${DueDateError || actionItemsError || selectScope?.solved
+                          ? "cursor-not-allowed opacity-50"
+                          : ""
+                          }`}
+                        disabled={DueDateError || actionItemsError || selectScope?.solved}
+                        onClick={
+                          postLoading
+                            ? ""
+                            : () => {
+                              collectData();
+                            }
                         }
-                    }
-                  >
-                    {postLoading ? <Spinner /> : "Save"}
-                  </Button>
-                </Tooltip>
+                      >
+                        {postLoading ? <Spinner /> : "Save"}
+                      </Button>
+                    </TooltipTrigger>
+                    {(DueDateError || actionItemsError) && (
+                      <TooltipContent className="max-w-[220px]">
+                        <p className="capitalize text-center">
+                          the count of action items must equal Due Date items.
+                        </p>
+                      </TooltipContent>
+                    )}
+                  </Tooltip>
+                </div>
               </div>
-            </div>
-          )}
-        </div>
-      )}
-    </div>
+            )}
+          </div>
+        )}
+      </div>
+    </TooltipProvider>
   );
 }
