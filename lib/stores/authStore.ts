@@ -3,8 +3,8 @@
 
 import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
-import { Auth } from '@/lib/api'; // your API singleton with login(), setTokens(), clearTokens()
-import { CurrentUser } from '@/lib/types/user';
+import Requests from '@/lib/api'; // your API singleton with login(), setTokens(), clearTokens()
+import { CurrentUser } from '@/lib/types/user.types';
 import { getCurrentUser } from '@/services/currentUserService';
 
 interface AuthState {
@@ -59,14 +59,14 @@ export const useAuthStore = create<AuthState>()(
                     }
 
                     // Call your backend for login
-                    const res = await Auth.login({ email, password });
+                    const res = await Requests.Auth.login({ email, password });
                     console.log(res);
                     if (!res.success || !res.data?.access_token) {
                         throw new Error((res as any)?.error?.message || 'Invalid credentials');
                     }
 
                     // Save tokens in API client for subsequent requests
-                    Auth.setTokens(
+                    Requests.Auth.setTokens(
                         { accessToken: res.data.access_token, refreshToken: res.data.refresh_token },
                         rememberMe
                     );
@@ -112,7 +112,7 @@ export const useAuthStore = create<AuthState>()(
             },
 
             logout: () => {
-                Auth.clearTokens();
+                Requests.Auth.clearTokens();
                 if (typeof window !== 'undefined') {
                     localStorage.removeItem('auth:remember');
                 }

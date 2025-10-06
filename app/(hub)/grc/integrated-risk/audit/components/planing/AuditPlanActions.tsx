@@ -1,6 +1,6 @@
 
 "use client";
-import Button from "@/components/core/button";
+import { Button } from "@/components/common";
 
 
 export function AuditPlanActions() {

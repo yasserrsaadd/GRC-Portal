@@ -9,6 +9,7 @@ import {
     BreadcrumbPage,
     BreadcrumbSeparator,
 } from '@/components/ui/breadcrumb';
+import NavBar from '@/components/NavBar/NavBar';
 
 type Props = {
     children: React.ReactNode;
@@ -28,7 +29,7 @@ export default function layout({ children }: Props) {
             {/* Added overflow-x-hidden to fix content scroll right the sidebar */}
             <SidebarInset className='overflow-x-hidden'>
                 <div className="h-[50px] bg-background sticky top-0 flex shrink-0 items-center gap-2 border-b p-4">
-                    <Breadcrumb>
+                    {/* <Breadcrumb>
                         <BreadcrumbList>
                             <BreadcrumbItem className="hidden md:block">
                                 <BreadcrumbLink href="#">All Inboxes</BreadcrumbLink>
@@ -38,7 +39,9 @@ export default function layout({ children }: Props) {
                                 <BreadcrumbPage>Inbox</BreadcrumbPage>
                             </BreadcrumbItem>
                         </BreadcrumbList>
-                    </Breadcrumb>
+                    </Breadcrumb> */}
+                    <NavBar />
+
                 </div>
                 <div className="flex flex-1 flex-col gap-4 p-4 w-full">{children}</div>
             </SidebarInset>
