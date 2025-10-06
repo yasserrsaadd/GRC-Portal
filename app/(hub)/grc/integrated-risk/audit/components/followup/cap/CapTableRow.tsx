@@ -73,7 +73,7 @@ function CapTableRowComponent({
 
     <>
     
-    <tr className="border-b my-2 py-2">
+    <tr className="border-b my-2 border-strong py-2">
       <td>
         <input
           type="checkbox"
@@ -98,13 +98,13 @@ function CapTableRowComponent({
         </span>
       </td>
       <td className="flex gap-2 py-2">
-        <Button className="cursor-pointer" onClick={() => {
+        <Button className="cursor-pointer border-strong" onClick={() => {
           setData(data); 
           setOpen(true)
           }} size="sm" variant="outline">
           View
         </Button>
-        <Button  className="cursor-pointer"
+        <Button  className="cursor-pointer border-strong"
         onClick={() => {
           setData(data); 
           setOpenEdit(true)

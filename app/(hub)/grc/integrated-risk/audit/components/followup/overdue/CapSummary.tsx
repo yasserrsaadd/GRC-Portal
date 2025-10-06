@@ -34,9 +34,9 @@ const CapSummary = ({ summary }: CapSummaryProps) => {
   ];
 
   return (
-    <Card className="p-4 space-y-3">
-      <div className="flex items-center font-semibold text-gray-700">
-        <BarChart3 className="mr-2 h-5 w-5 text-gray-600" />
+    <Card className="p-4 space-y-3 border-strong">
+      <div className="flex items-center font-semibold">
+        <BarChart3 className="mr-2 h-5 w-5" />
         CAP Summary
       </div>
 
@@ -44,7 +44,7 @@ const CapSummary = ({ summary }: CapSummaryProps) => {
         {summaryItems.map((item, i) => (
           <div
             key={i}
-            className="p-2 border rounded flex justify-between bg-gray-50"
+            className="p-2 border rounded flex justify-between border-strong"
           >
             <span>{item.label}</span>
             <span className="font-medium">{item.value}</span>
