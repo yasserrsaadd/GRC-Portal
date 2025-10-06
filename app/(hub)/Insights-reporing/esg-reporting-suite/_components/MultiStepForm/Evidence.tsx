@@ -1,29 +1,55 @@
-import { useState, useMemo, useEffect } from "react";
-import { TextInput, Group, Loader, Button, MultiSelect } from "@mantine/core";
-import { Dropzone } from "@mantine/dropzone";
-import { IconUpload, IconX } from "@tabler/icons-react";
+import React, { useState, useMemo, useEffect } from "react";
+import { TbXboxXFilled } from "react-icons/tb";
 import axios from "axios";
-import Cookies from "js-cookie";
-import { toast } from "react-toastify";
-import { DeleteIcon } from "@/assets/icons";
-import { FileSavedIcon } from "@/assets/icons";
-import { UploadFileIcon } from "@/assets/icons";
-import requests from "@/Api/requests";
-import config from "@/config";
+import { DeleteIcon } from "@/public/assets/icons";
+import { FileSavedIcon } from "@/public/assets/icons";
+import { UploadFileIcon } from "@/public/assets/icons";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { MultiSelect } from "@/components/Multiselect";
+import { EvidenceProps } from "@/lib/types";
+import {
+  FileUploadData,
+  UserOption,
+  DocVaultUploadResponse,
+  EvidenceApiResponse,
+  CompanyUsersResponse
+} from '@/lib/types';
+import { CompanyUser } from '@/lib/types/esg.types';
 
-const Evidence = ({ topicId, evidences: initialEvidences }) => {
-  const [inputName, setInputName] = useState("");
-  const [url, setUrl] = useState("");
-  const [files, setFiles] = useState([]);
-  const [companyUsers, setCompanyUsers] = useState([]);
-  const [selectedCollaborators, setSelectedCollaborators] = useState([]);
+// Helper function to safely extract error message
+const getErrorMessage = (error: unknown): string => {
+  if (error instanceof Error) {
+    return error.message;
+  }
+  if (typeof error === 'object' && error !== null && 'response' in error) {
+    const axiosError = error as any;
+    return axiosError.response?.data?.message || axiosError.message || 'Unknown error';
+  }
+  return 'Unknown error occurred';
+};
+
+
+
+const ISSB_API_URL = process.env.NEXT_PUBLIC_ISSB_URL;
+const AUTH_TOKEN = process.env.NEXT_PUBLIC_TOKEN;
+const DOCVAULT = process.env.NEXT_PUBLIC_DOCVAULT_URL;
+const AUTH_API = process.env.NEXT_PUBLIC_AUTH_URL;
+
+const Evidence = ({ topicId, evidences: initialEvidences }: EvidenceProps) => {
+  const [inputName, setInputName] = useState<string>("");
+  const [url, setUrl] = useState<string>("");
+  const [files, setFiles] = useState<FileUploadData[]>([]);
+  const [companyUsers, setCompanyUsers] = useState<CompanyUser[]>([]);
+  const [selectedCollaborators, setSelectedCollaborators] = useState<string[]>([]);
   const [evidences, setEvidences] = useState(initialEvidences || []);
 
-  const docVaultBaseUrl = config.DOCVAULT;
-  const baseUrl = config.ISSB;
+  const docVaultBaseUrl = DOCVAULT;
+  const baseUrl = ISSB_API_URL;
 
   // Handle file upload to DocVault
-  const handleFileUpload = async (file, tempId, currentFiles) => {
+  const handleFileUpload = async (file: File, tempId: string, currentFiles: FileUploadData[]): Promise<void> => {
     const fileIndex = currentFiles.findIndex((f) => f.tempId === tempId);
     if (fileIndex === -1) {
       console.error(
@@ -43,9 +69,8 @@ const Evidence = ({ topicId, evidences: initialEvidences }) => {
     });
     console.log("Starting upload for:", file.name);
 
-    const token = Cookies.get("level_user_token");
-    if (!token) {
-      toast.error("Authorization token is missing");
+    if (!AUTH_TOKEN) {
+      alert("Authorization token is missing");
       setFiles((prevFiles) => {
         const updatedFiles = [...prevFiles];
         updatedFiles[fileIndex] = {
@@ -61,12 +86,12 @@ const Evidence = ({ topicId, evidences: initialEvidences }) => {
     formData.append("file", file);
 
     try {
-      const response = await axios.post(
-        `${docVaultBaseUrl}/api/v1/files/upload`,
+      const response = await axios.post<DocVaultUploadResponse>(
+        `${docVaultBaseUrl}/files/upload`,
         formData,
         {
           headers: {
-            Authorization: `Bearer ${token}`,
+            Authorization: `Bearer ${AUTH_TOKEN}`,
             "Name": file.name,
           },
         }
@@ -95,7 +120,7 @@ const Evidence = ({ topicId, evidences: initialEvidences }) => {
         "Upload failed for",
         file.name,
         ":",
-        error.response || error
+        error
       );
       setFiles((prevFiles) => {
         const updatedFiles = [...prevFiles];
@@ -106,16 +131,12 @@ const Evidence = ({ topicId, evidences: initialEvidences }) => {
         };
         return updatedFiles;
       });
-      toast.error(
-        `Upload failed for ${file.name}: ${
-          error.response?.data?.message || error.message || "Unknown error"
-        }`
-      );
+      alert(`Upload failed for ${file.name}: ${getErrorMessage(error)}`);
     }
   };
 
   // Handle file delete from DocVault
-  const handleDelete = async (tempId) => {
+  const handleDelete = async (tempId: string): Promise<void> => {
     const fileIndex = files.findIndex((f) => f.tempId === tempId);
     if (fileIndex === -1) {
       console.error(
@@ -124,14 +145,14 @@ const Evidence = ({ topicId, evidences: initialEvidences }) => {
         "Current files:",
         files
       );
-      toast.error("File not found");
+      alert("File not found");
       return;
     }
 
     const file = files[fileIndex];
     if (!file.id) {
       console.error("File has not been uploaded yet:", file.name);
-      toast.error("Cannot delete file: Not uploaded");
+      alert("Cannot delete file: Not uploaded");
       return;
     }
 
@@ -142,9 +163,8 @@ const Evidence = ({ topicId, evidences: initialEvidences }) => {
     });
     console.log("Starting deletion for:", file.name);
 
-    const token = Cookies.get("level_user_token");
-    if (!token) {
-      toast.error("Authorization token is missing");
+    if (!AUTH_TOKEN) {
+      alert("Authorization token is missing");
       setFiles((prevFiles) => {
         const updatedFiles = [...prevFiles];
         updatedFiles[fileIndex] = {
@@ -157,9 +177,9 @@ const Evidence = ({ topicId, evidences: initialEvidences }) => {
     }
 
     try {
-      await axios.delete(`${docVaultBaseUrl}/api/v1/files/${file.id}`, {
+      await axios.delete(`${docVaultBaseUrl}/files/${file.id}`, {
         headers: {
-          Authorization: `Bearer ${token}`,
+          Authorization: `Bearer ${AUTH_TOKEN}`,
         },
       });
       console.log("Deletion successful for:", file.name);
@@ -175,7 +195,7 @@ const Evidence = ({ topicId, evidences: initialEvidences }) => {
         "Deletion failed for",
         file.name,
         ":",
-        error.response || error
+        error
       );
       setFiles((prevFiles) => {
         const updatedFiles = [...prevFiles];
@@ -185,19 +205,14 @@ const Evidence = ({ topicId, evidences: initialEvidences }) => {
         };
         return updatedFiles;
       });
-      toast.error(
-        `Failed to delete ${file.name}: ${
-          error.response?.data?.message || error.message || "Unknown error"
-        }`
-      );
+      alert(`Failed to delete ${file.name}: ${getErrorMessage(error)}`);
     }
   };
 
   // Handle evidence deletion
-  const handleEvidenceDelete = async (evidenceId) => {
-    const token = Cookies.get("level_user_token");
-    if (!token) {
-      toast.error("Authorization token is missing");
+  const handleEvidenceDelete = async (evidenceId: string): Promise<void> => {
+    if (!AUTH_TOKEN) {
+      alert("Authorization token is missing");
       return;
     }
 
@@ -206,7 +221,7 @@ const Evidence = ({ topicId, evidences: initialEvidences }) => {
         `${baseUrl}/api/v1/topics/${topicId}/evidences/${evidenceId}`,
         {
           headers: {
-            Authorization: `Bearer ${token}`,
+            Authorization: `Bearer ${AUTH_TOKEN}`,
           },
         }
       );
@@ -221,27 +236,22 @@ const Evidence = ({ topicId, evidences: initialEvidences }) => {
         "Evidence deletion failed for ID:",
         evidenceId,
         ":",
-        error.response || error
+        error
       );
-      toast.error(
-        `Failed to delete evidence: ${
-          error.response?.data?.message || error.message || "Unknown error"
-        }`
-      );
+      alert(`Failed to delete evidence: ${getErrorMessage(error)}`);
     }
   };
 
   // Send evidence to backend
-  const sendEvidenceToBackend = async (evidenceName, evidenceUrl) => {
-    const token = Cookies.get("level_user_token");
-    if (!token) {
-      toast.error("Authorization token is missing");
+  const sendEvidenceToBackend = async (evidenceName: string, evidenceUrl: string) => {
+    if (!AUTH_TOKEN) {
+      alert("Authorization token is missing");
       return null;
     }
 
     try {
-      const response = await axios.post(
-        `${baseUrl}/topics/${topicId}/evidences`,
+      const response = await axios.post<EvidenceApiResponse>(
+        `${baseUrl}/api/v1/topics/${topicId}/evidences`,
         {
           evidence_name: evidenceName,
           evidence_url: evidenceUrl,
@@ -249,7 +259,7 @@ const Evidence = ({ topicId, evidences: initialEvidences }) => {
         },
         {
           headers: {
-            Authorization: `Bearer ${token}`,
+            Authorization: `Bearer ${AUTH_TOKEN}`,
             "Content-Type": "application/json",
           },
         }
@@ -259,29 +269,24 @@ const Evidence = ({ topicId, evidences: initialEvidences }) => {
     } catch (error) {
       console.error(
         "Failed to send evidence to backend:",
-        error.response || error
+        error
       );
-      toast.error(
-        `Failed to register evidence: ${
-          error.response?.data?.message || error.message || "Unknown error"
-        }`
-      );
+      alert(`Failed to register evidence: ${getErrorMessage(error)}`);
       return null;
     }
   };
 
   // Handle manual evidence submission
-  const handleSubmit = async () => {
+  const handleSubmit = async (): Promise<void> => {
     if (!inputName.trim() && files.length === 0) {
-      toast.error(
+      alert(
         "Evidence name is required or at least one file must be uploaded"
       );
       return;
     }
 
-    const token = Cookies.get("level_user_token");
-    if (!token) {
-      toast.error("Authorization token is missing");
+    if (!AUTH_TOKEN) {
+      alert("Authorization token is missing");
       return;
     }
 
@@ -315,48 +320,59 @@ const Evidence = ({ topicId, evidences: initialEvidences }) => {
       }
       setFiles(updatedFiles); // Update the state with the filtered list
     } catch (error) {
-      console.error("Submit failed:", error.response || error);
-      toast.error(
-        `Failed to submit evidence: ${
-          error.response?.data?.message || error.message || "Unknown error"
-        }`
-      );
+      console.error("Submit failed:", error);
+      alert(`Failed to submit evidence: ${getErrorMessage(error)}`);
     }
   };
 
-  // Handle dropzone drop event
-  const handleDrop = (droppedFiles) => {
-    const newFiles = droppedFiles.map((file, index) => ({
+  // Handle file input change event
+  const handleFileInputChange = (event: React.ChangeEvent<HTMLInputElement>): void => {
+    const selectedFiles = Array.from(event.target.files || []);
+    if (selectedFiles.length === 0) return;
+
+    const newFiles: FileUploadData[] = selectedFiles.map((file, index) => ({
       name: file.name,
       file: file,
       loading: true,
       success: false,
       tempId: `${file.name}-${Date.now()}-${index}`,
     }));
+
     setFiles((prevFiles) => {
       const updatedFiles = [...prevFiles, ...newFiles];
-      newFiles.forEach((newFile) =>
-        handleFileUpload(newFile.file, newFile.tempId, updatedFiles)
-      );
+      newFiles.forEach((newFile) => {
+        if (newFile.file) {
+          handleFileUpload(newFile.file, newFile.tempId, updatedFiles);
+        }
+      });
       return updatedFiles;
     });
+
+    // Reset the input value so the same file can be selected again
+    event.target.value = '';
   };
 
   // Fetch company users
-  const fetchCompanyUsers = async () => {
-    const token = Cookies.get("level_user_token");
-    if (!token) {
-      toast.error("Authorization token is missing");
+  const fetchCompanyUsers = async (): Promise<void> => {
+    if (!AUTH_TOKEN) {
+      alert("Authorization token is missing");
       return;
     }
 
     try {
-      const response = await requests.auth.get("/organizations/current/users?limit=1000");
+      const response = await axios.get<CompanyUsersResponse>(`${AUTH_API}/organizations/current/users?limit=1000`,
+        {
+          headers: {
+            Authorization: `Bearer ${AUTH_TOKEN}`,
+            "Content-Type": "application/json",
+          },
+        }
+      );
 
       setCompanyUsers(response.data.users);
     } catch (error) {
       console.error("Error fetching company users:", error);
-      toast.error("Failed to fetch company users");
+      alert("Failed to fetch company users");
     }
   };
 
@@ -371,7 +387,7 @@ const Evidence = ({ topicId, evidences: initialEvidences }) => {
   }, [initialEvidences]);
 
   // Prepare options for MultiSelect
-  const userOptions = useMemo(() => {
+  const userOptions = useMemo((): UserOption[] => {
     return companyUsers.map((user) => ({
       value: user.id.toString(),
       label: user.name,
@@ -381,96 +397,74 @@ const Evidence = ({ topicId, evidences: initialEvidences }) => {
   return (
     <div className="mt-4">
       <h2 className="font-medium mb-2">Upload Evidence</h2>
-      <div className="bg-[#F8F8F8] w-full border rounded p-4">
+      <div className="bg-[#F8F8F8] dark:bg-[#2d2d2d] w-full border rounded p-4">
         <div className="flex justify-between flex-col">
           <div className="flex max-md:flex-col gap-4 justify-between items-center pb-4  ">
             <div className="flex flex-col gap-4 w-full md:w-[48%]">
-              <TextInput
-                label="Evidence name"
+              <Label htmlFor="evidence-name">Evidence name</Label>
+              <Input
+                id="evidence-name"
                 placeholder="Enter Evidence name"
                 value={inputName}
                 onChange={(event) => setInputName(event.currentTarget.value)}
                 className="w-full"
-                               classNames={{
-    input: 'dark:bg-[#2d2d2d] dark:text-white dark:border-gray-700',
-  }}
               />
-              <TextInput
-                label="Evidence URL"
+              <Label htmlFor="evidence-url">Evidence URL</Label>
+              <Input
+                id="evidence-url"
                 placeholder="https://example.com"
                 value={url}
                 onChange={(event) => setUrl(event.currentTarget.value)}
                 className="w-full"
-                               classNames={{
-    input: 'dark:bg-[#2d2d2d] dark:text-white dark:border-gray-700',
-  }}
               />
+              <Label htmlFor="evidence-collaborators">Collaborators</Label>
               <MultiSelect
-                label="Collaborator"
                 data={userOptions}
                 placeholder="Select Colleague"
-                searchable
                 value={selectedCollaborators}
                 onChange={setSelectedCollaborators}
-                styles={{ dropdown: { zIndex: 1000 } }}
               />
             </div>
             <div className="md:w-[48%] w-full h-full">
-              <label className="pb-4">Browse evidence</label>
-              <Dropzone
-                onDrop={handleDrop}
-                onReject={(files) => console.log("Rejected files:", files)}
-                accept={{}}
-                multiple
-                className="border-2 border-[#E8E7EA] rounded-lg p-6 cursor-pointer"
-              >
-                <Group
-                  justify="center"
-                  className="flex flex-col items-center h-[140px]"
-                  gap="sm"
-                  mih={100}
-                  style={{ pointerEvents: "none" }}
+              <Label htmlFor="file-upload" className="pb-4">Browse evidence</Label>
+              <div className="border-2 border-[#E8E7EA] dark:border-[#4B5563] rounded-lg p-6 cursor-pointer bg-white dark:bg-[#1f1f1f]">
+                <input
+                  id="file-upload"
+                  type="file"
+                  multiple
+                  onChange={handleFileInputChange}
+                  className="hidden"
+                />
+                <label
+                  htmlFor="file-upload"
+                  className="flex flex-col items-center justify-center h-[140px] cursor-pointer"
                 >
-                  <Dropzone.Accept>
-                    <IconUpload
-                      size={52}
-                      color="var(--mantine-color-blue-6)"
-                      stroke={1.5}
-                    />
-                  </Dropzone.Accept>
-                  <Dropzone.Reject>
-                    <IconX
-                      size={52}
-                      color="var(--mantine-color-red-6)"
-                      stroke={1.5}
-                    />
-                  </Dropzone.Reject>
-                  <Dropzone.Idle>
-                    <UploadFileIcon />
-                  </Dropzone.Idle>
-                  <div className="text-center">
+                  <UploadFileIcon />
+                  <div className="text-center mt-4">
                     <p className="text-[#9C9C9C] underline">
                       Click to upload
                     </p>
                   </div>
-                </Group>
-              </Dropzone>
+                </label>
+              </div>
               {files.length > 0 && (
                 <div className="mt-4">
                   <ul className="text-left text-sm text-[#272727]">
                     {files.map((file) => (
                       <li
                         key={file.id || file.tempId}
-                        className="flex items-center justify-between bg-[#FFFFFF] border border-[#D5D5D8] p-4 mt-2 rounded-lg gap-2"
+                        className="flex items-center justify-between bg-[#FFFFFF] dark:bg-[#1f1f1f] border border-[#D5D5D8] dark:border-[#4B5563] p-4 mt-2 rounded-lg gap-2"
                       >
                         <div className="flex flex-col gap-2">
                           <div className="flex items-center gap-2">
-                            {file.loading && <Loader size="sm" />}
+                            {file.loading && (
+                              <div className="w-4 h-4 border-2 border-blue-500 border-t-transparent rounded-full animate-spin"></div>
+                            )}
                             {file.success && !file.loading && <FileSavedIcon />}
                             {!file.success && !file.loading && (
-                              <IconX size={16} color="red" />
+                              <TbXboxXFilled size={16} color="red" />
                             )}
-                            <span className="text-ellipsis inline-block text-[#525252] overflow-hidden h-5">
+                            <span className="text-ellipsis inline-block text-[#525252] dark:text-gray-200 overflow-hidden h-5">
                               <span className="font-bold">File Name: </span>
                               {file.name}
                             </span>
@@ -497,18 +491,16 @@ const Evidence = ({ topicId, evidences: initialEvidences }) => {
 
           <div className="w-full">
             <Button
-              fullWidth
-              color={`${
-                files.length > 0 ||
-                (url.trim() !== "" && inputName.trim() !== "")
-                  ? "#07838F"
-                  : "#B1A9AE"
-              }`}
               onClick={handleSubmit}
               disabled={
                 files.length === 0 &&
                 (url.trim() === "" || inputName.trim() === "")
               }
+              className={`bg-[${files.length > 0 ||
+                (url.trim() !== "" && inputName.trim() !== "")
+                ? "#07838F"
+                : "#B1A9AE"
+                }] w-full text-white`}
             >
               Submit Evidence
             </Button>
@@ -520,7 +512,7 @@ const Evidence = ({ topicId, evidences: initialEvidences }) => {
                 {evidences.map((evidence) => (
                   <li
                     key={evidence.id}
-                    className="flex items-center justify-between bg-[#FFFFFF] border border-[#D5D5D8] p-4 mt-2 rounded-lg gap-2"
+                    className="flex items-center justify-between bg-[#FFFFFF] dark:bg-[#1f1f1f] border border-[#D5D5D8] dark:border-[#4B5563] p-4 mt-2 rounded-lg gap-2"
                   >
                     <div className="flex flex-col gap-2">
                       <div className="flex items-center gap-2">
@@ -539,12 +531,12 @@ const Evidence = ({ topicId, evidences: initialEvidences }) => {
                         >
                           {evidence.url}
                         </a>
-                        {evidence.tagged_users?.length > 0 && (
+                        {evidence.tagged_users && evidence.tagged_users.length > 0 && (
                           <>
                             <br />
                             Collaborators:{" "}
                             {evidence.tagged_users
-                              .map((user) => user.user_name)
+                              .map((user) => user.name)
                               .join(", ")}
                           </>
                         )}
@@ -554,7 +546,7 @@ const Evidence = ({ topicId, evidences: initialEvidences }) => {
                       className="cursor-pointer"
                       onClick={() => handleEvidenceDelete(evidence.id)}
                     >
-                      <DeleteIcon />
+                      <DeleteIcon color="#B1A9AE" />
                     </div>
                   </li>
                 ))}

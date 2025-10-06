@@ -1,7 +1,6 @@
 "use client";
 
-
-import { Button } from "@/components/common";
+import { Button } from "@/components/ui/button";
 import { FiFileText, FiDownload } from "react-icons/fi";
 
 
