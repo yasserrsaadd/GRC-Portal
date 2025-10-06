@@ -164,11 +164,11 @@ duration: 5000,
   };
 
   return (
-    <div className="p-4 border rounded-md mt-4">
+    <div className="p-4 border border-strong rounded-md mt-4">
       <h2 className="font-semibold text-lg mb-4">CAP Register</h2>
 
       {/* Tabs */}
-      <div className="flex justify-between w-full border-b mb-3 pb-3">
+      <div className="flex justify-between w-full border-b border-strong mb-3 pb-3">
         <div className="flex gap-4 pb-2">
           <button disabled={getLoading} onClick={() => setQuries('')} className={`${quries == '' ? 'bg-accent text-primary' : 'border-2 border-strong'} rounded-sm px-2 cursor-pointer`}>
             All ({remediation.length})
@@ -194,10 +194,10 @@ duration: 5000,
           disabled={selectedCAPs.length === 0 || loading}
             onValueChange={(val) => handleUpdate(val)}
           >
-            <SelectTrigger className="bg-section">
+            <SelectTrigger className="bg-section border-strong">
               <SelectValue placeholder="Choose action..." />
             </SelectTrigger>
-            <SelectContent className="bg-page">
+            <SelectContent className="bg-page border-strong">
 
               <SelectItem className="bg-page" value={'In Progress'}>
               Mark as In Progress

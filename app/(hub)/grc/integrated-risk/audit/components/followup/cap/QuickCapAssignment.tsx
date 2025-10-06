@@ -134,7 +134,7 @@ function QuickCapAssignmentComponent({refetchData}: {refetchData: () => void}) {
 
 
   return (
-    <div className="p-4 bg-blue-50 rounded-md flex flex-col gap-4">
+    <div className="p-4 rounded-md flex flex-col gap-4 shadow-sm bg-success-soft">
       <h2 className="font-semibold text-lg">Quick CAP Assignment</h2>
       {/* {JSON.stringify(form)} */}
       <div className="grid grid-cols-5 gap-3 items-end">
