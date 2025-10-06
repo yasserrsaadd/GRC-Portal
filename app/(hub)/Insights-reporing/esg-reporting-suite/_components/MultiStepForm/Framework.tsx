@@ -5,7 +5,7 @@ const Framework = ({ framework_requirements }: FrameworkProps) => {
   return (
     <div className="mt-4">
       <h2 className="font-bold mb-2">Framework Requirements</h2>
-      <div className="bg-[#F8F8F8] text-[#595959] w-full min-h-10 border rounded p-4 flex flex-col gap-8 flex-wrap">
+      <div className="bg-[#F8F8F8] dark:bg-[#2c2c2c] text-[#595959] border-accent dark:text-white w-full min-h-10 border rounded p-4 flex flex-col gap-8 flex-wrap">
         {framework_requirements}
       </div>
     </div>

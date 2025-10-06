@@ -1,21 +1,68 @@
-import APIClient from './client';
-import Auth from './auth';
-let client: APIClient | null = null;
+import { IRequests } from "../types/request.types";
 
-function getApi() {
-  if (!client) {
-    client = APIClient.getInstance({
-      baseURL: process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:3000',
-      cacheEnabled: true,
-      cacheTTL: 1000 * 60 * 2, // 2 minutes
-      timeout: 30000,
-    });
-  }
-  return client;
-}
+// Import all API services
+import Auth from "./auth";
+import ChainSight from "./chain-sight";
+import Connectors from "./connectors";
+import CSRD from "./csrd";
+import Notification from "./notification";
+import S1 from "./s1";
+import S2 from "./s2";
+import S3 from "./s3";
+import ReportSystem from "./report-system";
+import Support from "./support";
+import Sustain360 from "./sustain360";
+import Task from "./task";
+import Chatbot from "./chatbot";
+import BoardGovernance from "./board-governance";
+import DataQuality from "./data-quality";
+import S2Debug from "./s2-debug";
+import Decarbonization from "./decarbonization";
+import DocumentAnalyzer from "./document-analyzer";
+import LLMDeployment from "./llm-deployment";
+import PCAF from "./pcaf";
+import PDFExtraction from "./pdf-extraction";
+import PredictEmission from "./predict-emission";
+import StrategyManagement from "./strategy-management";
+import SustainableSupplyChain from "./sustainable-supply-chain";
+import DecisionSight from "./decision-sight";
+import DocVault from "./docvault";
+import ISSB from "./issb";
+import GenAI from "./genai";
+import FinanceGuard from "./finance-guard";
+import EmissionFactorSearch from "./emission-factor-search";
 
+export const Requests: IRequests = {
+  Auth: new Auth(),
+  ChainSight: new ChainSight(),
+  Connectors: new Connectors(),
+  CSRD: new CSRD(),
+  Notification: new Notification(),
+  S1: new S1(),
+  S2: new S2(),
+  S3: new S3(),
+  ReportSystem: new ReportSystem(),
+  Support: new Support(),
+  Sustain360: new Sustain360(),
+  Task: new Task(),
+  Chatbot: new Chatbot(),
+  BoardGovernance: new BoardGovernance(),
+  DataQuality: new DataQuality(),
+  S2Debug: new S2Debug(),
+  Decarbonization: new Decarbonization(),
+  DocumentAnalyzer: new DocumentAnalyzer(),
+  LLMDeployment: new LLMDeployment(),
+  PCAF: new PCAF(),
+  PDFExtraction: new PDFExtraction(),
+  PredictEmission: new PredictEmission(),
+  StrategyManagement: new StrategyManagement(),
+  SustainableSupplyChain: new SustainableSupplyChain(),
+  DecisionSight: new DecisionSight(),
+  DocVault: new DocVault(),
+  ISSB: new ISSB(),
+  GenAI: new GenAI(),
+  FinanceGuard: new FinanceGuard(),
+  EmissionFactorSearch: new EmissionFactorSearch()
+};
 
-export {
-  getApi,
-  Auth,
-}
+export default Requests;
