@@ -44,6 +44,7 @@
 
   /* Brand (minimal ramp; add more stops later) */
   --brand-50: #eaf7f9;
+  --brand-100: #07838F0D;
   --brand-200: #abe0e6;
   --brand-400: #4eb6c1;
   --brand-600: #07838f;
@@ -97,6 +98,7 @@
   --bg-warning-soft: color-mix(in srgb, var(--warning-600) 8%, transparent);
   --bg-disabled: color-mix(in srgb, var(--gray-100) 70%, var(--gray-200));
   --bg-readonly: color-mix(in srgb, var(--gray-50) 50%, var(--gray-100));
+  --bg-brand-light: var(--brand-100);
 
   /* Semantics — Text */
   --text-primary: var(--gray-900);
@@ -204,6 +206,7 @@
   --bg-color-readonly: var(--bg-readonly);
   --bg-color-success-soft: var(--bg-success-soft);
   --bg-color-warning-soft: var(--bg-warning-soft);
+  --bg-color-brand-light: var(--bg-brand-light);
 
   /****** Borders (pick subtle → default → strong based on needed contrast) ******/
   --border-color-default: var(--border-default); /* Standard container/input borders. Cards, panels, fields at rest. */
