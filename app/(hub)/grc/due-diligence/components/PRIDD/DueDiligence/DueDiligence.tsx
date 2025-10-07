@@ -22,14 +22,14 @@ function DueDiligence() {
           <TabsTrigger
             key={tab.value}
             value={tab.value}
-            className="border-subtle data-[state=active]:border text-[14px] p-3 cursor-pointer hover:bg-[#F8F9FA] dark:hover:bg-[#253133] data-[state=active]:bg-[#E6F2F4] data-[state=active]:dark:bg-[#253133] data-[state=active]:border-accent data-[state=active]:border-l-accent data-[state=active]:text-accent data-[state=active]:shadow-none"
+            className="border-subtle data-[state=active]:border text-[14px] p-3 cursor-pointer hover:bg-[#F8F9FA] dark:hover:bg-[#253133] transition-all duration-300 data-[state=active]:border-accent data-[state=active]:text-accent data-[state=active]:shadow-none"
           >
             {tab.label}
           </TabsTrigger>
         ))}
       </TabsList>
       {tabs.map((tab) => (
-        <TabsContent key={tab.value} value={tab.value} className="mt-5">
+        <TabsContent key={tab.value} value={tab.value} className="mt-4">
           {tabComponents[tab.value]}
         </TabsContent>
       ))}

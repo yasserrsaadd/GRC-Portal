@@ -11,6 +11,7 @@ export interface DDCardProps {
 
 export type TabValue = 'preInvestment' | 'dueDiligence' | 'aiInsights' | 'priExport';
 export type DDTabValue = 'analysis' | 'assessment';
+export type PRITabValue = 'environment' | 'governance' | 'social';
 
 export interface ScreeningCardTypes {
   id: number;

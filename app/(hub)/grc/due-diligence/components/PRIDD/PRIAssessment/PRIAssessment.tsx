@@ -1,7 +1,13 @@
+import PRIBoard from './PRIBoard';
+import PRILayout from './PRILayout';
+
 function PRIAssessment() {
   return (
-    <div>PRIAssessment</div>
-  )
+    <>
+      <PRIBoard />
+      <PRILayout />
+    </>
+  );
 }
 
-export default PRIAssessment
+export default PRIAssessment;

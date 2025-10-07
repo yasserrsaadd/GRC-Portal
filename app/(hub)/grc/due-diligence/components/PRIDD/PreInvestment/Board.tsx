@@ -1,24 +1,47 @@
-import { Button } from '@/components/common'
+import { Button } from '@/components/common';
 import { BOARD_DATA, SCREENING_CARDS } from '@/data/DueDiligence';
-import { FaPlus } from "react-icons/fa";
+import { FaPlus } from 'react-icons/fa';
 import BoardCard from './BoardCard';
 import ScreeningCard from './ScreeningCard';
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from '@/components/ui/dialog';
 
 function Board() {
   return (
     <>
-      <div className='flex justify-between items-center'>
+      <div className="flex justify-between items-center">
         <div>
-          <h2 className='font-bold text-2xl'>Pre-Investment Screening</h2>
-          <p className='text-secondery'>AI-powered initial screening and red flag detection</p>
+          <h2 className="font-bold text-2xl">Pre-Investment Screening</h2>
+          <p className="text-secondery">AI-powered initial screening and red flag detection</p>
         </div>
-        <Button variant='PRIMARY' className='flex gap-2 items-center'>
-          <FaPlus size={13} /> New Screening
-        </Button>
+        {/* PopUP */}
+        <>
+          <Dialog>
+            <DialogTrigger>
+              <Button variant="PRIMARY" className="flex gap-2 items-center">
+                <FaPlus size={13} /> New Screening
+              </Button>
+            </DialogTrigger>
+            <DialogContent className="bg-white dark:bg-[#161616] border-subtle">
+              <DialogHeader className="border-b-2 border-subtle pb-5">
+                <DialogTitle>Pre-Investment AI Analysis</DialogTitle>
+              </DialogHeader>
+              {/* content */}
+              this is a form
+            </DialogContent>
+          </Dialog>
+        </>
       </div>
 
-      <div className='grid grid-cols-1 sm:grid-cols-3 gap-5 mt-5'>
-        {BOARD_DATA.map((card, i) => <BoardCard key={i} card={card} />)}
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 mt-5">
+        {BOARD_DATA.map((card, i) => (
+          <BoardCard key={i} card={card} />
+        ))}
       </div>
 
       <div className="mt-5 grid grid-cols-1 gap-5">
@@ -27,7 +50,7 @@ function Board() {
         ))}
       </div>
     </>
-  )
+  );
 }
 
-export default Board
+export default Board;
