@@ -37,10 +37,10 @@ const AnalysisRowComponent = memo(
         <Button
           type="button"
           variant="ghost"
-          className="mt-2 text-red-500 hover:text-red-700 hover:bg-red-50"
+          className="mt-2 bg-error cursor-pointer"
           onClick={() => onDelete(row.id)}
         >
-          <FiTrash2 className="h-5 w-5" />
+          <FiTrash2 className="h-5 w-5 text-white" />
         </Button>
 
         {/* Select */}
@@ -49,12 +49,12 @@ const AnalysisRowComponent = memo(
             value={row.type}
             onValueChange={(value) => onChange(row.id, "type", value)}
           >
-            <SelectTrigger className="w-full">
+            <SelectTrigger className="w-full bg-section border border-strong">
               <SelectValue placeholder="Select type" />
             </SelectTrigger>
-            <SelectContent>
+            <SelectContent className="bg-page border border-strong">
               {ANALYSIS_TYPES.map((type) => (
-                <SelectItem key={type} value={type}>
+                <SelectItem key={type} value={type} className="bg-page">
                   {type}
                 </SelectItem>
               ))}
@@ -118,9 +118,9 @@ export default function RcaForm() {
           <Button variant="outline" size="sm" onClick={handleAdd}>
             + Add Analysis
           </Button>
-          <Button variant="default" size="sm" className="bg-teal-600">
+          {/* <Button variant="default" size="sm" className="bg-teal-600">
             AI Suggest
-          </Button>
+          </Button> */}
         </div>
       </div>
 
@@ -138,7 +138,7 @@ export default function RcaForm() {
 
       {/* Footer */}
       <div className="flex justify-end pt-4">
-        <Button onClick={handleSubmit} className="bg-teal-600">
+        <Button onClick={handleSubmit} className="bg-accent cursor-pointer text-white">
           Save RCA
         </Button>
       </div>

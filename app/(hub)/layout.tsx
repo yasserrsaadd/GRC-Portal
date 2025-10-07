@@ -26,9 +26,8 @@ export default function layout({ children }: Props) {
             className="w-full border-strong"
         >
             <AppSidebar />
-            {/* Added overflow-x-hidden to fix content scroll right the sidebar */}
-            <SidebarInset className='overflow-x-hidden'>
-                <div className="h-[50px] bg-background sticky top-0 flex shrink-0 items-center gap-2 border-b border-strong shadow-sm p-4">
+            <SidebarInset>
+                <div className="h-[50px] bg-page sticky z-50 top-0 flex shrink-0 items-center gap-2 border-b border-strong shadow-sm p-4">
                     {/* <Breadcrumb>
                         <BreadcrumbList>
                             <BreadcrumbItem className="hidden md:block">

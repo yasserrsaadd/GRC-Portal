@@ -1,8 +1,13 @@
 "use client";
 
-import React from "react";
-import { ReusableTable, Column } from "../common/ReusableTable";
+import React, { useEffect, useState } from "react";
+import { ReusableTable } from "../common/ReusableTable";
 import { Badge } from "@/components/ui/badge";
+
+import useToggleStore from "@/store/sharedStore";
+import { useAlert } from "@/context/alert-context";
+import Requests from "@/lib/api";
+
 
 type Finding = {
   id: string;
@@ -39,35 +44,32 @@ const mockData: Finding[] = [
 ];
 
 export default function FindingsTable() {
-  const findingsColumns = [
-    { key: "id", label: "ID" },
-    { key: "engagement", label: "Engagement" },
-    { key: "description", label: "Description", hideOnMobile: true },
-    { key: "owner", label: "Owner" },
-    {
-      key: "priority",
-      label: "Priority",
-      render: (row: Finding) => (
-        <Badge
-          variant="secondary"
-          className={
-            row.priority === "High"
-              ? "bg-red-100 text-red-600"
-              : row.priority === "Medium"
-              ? "bg-yellow-100 text-yellow-600"
-              : "bg-green-100 text-green-600"
-          }
-        >
-          {row.priority}
-        </Badge>
-      ),
-    },
-    { key: "status", label: "Status" },
-    { key: "due", label: "Due", hideOnMobile: true },
-    { key: "age", label: "Age", hideOnMobile: true },
-  ] as const satisfies Column<Finding>[];
+
+  const {isToggled} = useToggleStore();
+  const { addAlert} = useAlert();
+
+  const [loading, setLoading] = useState(false);
+  const [findingsData, setFindingsData] = useState([]);
+  console.log("🚀 ~ findingsData:", findingsData)
+
+
+  useEffect(() => {
+    const getFindings = async () => {
+      setLoading(true);
+      try {
+        const findings = await Requests.Audit.getFinings();
+        setFindingsData(findings.findings);
+      } catch (error) {
+        console.error("Error tagColleaguesOptions:", error);
+      }finally {
+        setLoading(false);
+      }
+    };
+
+    getFindings();
+  }, [isToggled]);
 
   return <div className="mt-10">
-    <ReusableTable columns={findingsColumns} data={mockData} />
+    <ReusableTable data={findingsData || []} />
   </div>;
 }

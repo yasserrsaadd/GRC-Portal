@@ -1,26 +1,24 @@
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import axios from "axios";
 import { useEffect, useState } from "react";
-import { API_AUDIT, NEXT_PUBLIC_API_TOKEN } from "../cap/QuickCapAssignment";
 import { useAlert } from "@/context/alert-context";
 import LoadingSpinner from "@/components/ui/LoadingSpinner";
 import Requests from "@/lib/api";
 
 interface Owner {
-  id?: string | number;
+  id?: number | string;
   name?: string;
 }
 
 interface UserOption {
-  id: string | number;
+  id: number;
   name: string;
 }
 
 interface CapEditModalProps {
   close: () => void;
   data: {
-    id?: string | number;
+    id?: number;
     status?: string;
     priority?: string;
     due_at?: string | Date | null;
@@ -49,7 +47,10 @@ export default function CapEditModal({ close, data, users ,getRemediation}: CapE
 
     setLoading(true);
     try {
-      // const res = await Requests.Audit.updateRemediation(data.id, form);
+      if (typeof data.id !== "number") {
+        throw new Error("Remediation ID is required and must be a number.");
+      }
+      await Requests.Audit.updateRemediationData(data.id, form);
       addAlert({
         title: "CAP updated successfully!",
         type: "success",
