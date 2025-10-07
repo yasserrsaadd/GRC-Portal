@@ -39,8 +39,8 @@ function CapRegisterComponent({ refetchState }: { refetchState?: boolean }) {
     setGetLoading(true);
     try {
       const res = await Requests.Audit.getRemediation(quries);
-      setRemediation(res.data.remediations);
-      setFollowUpDetails(res.data.summary);
+      setRemediation(res.remediations);
+      setFollowUpDetails(res.summary);
     } catch (er) {
       console.log("🚀 ~ aiFuncExposure ~ er:", er);
         addAlert({
@@ -70,7 +70,8 @@ function CapRegisterComponent({ refetchState }: { refetchState?: boolean }) {
     setGetLoading(true);
     try {
       const res = await Requests.Audit.getUsers();
-      setUsers(res.data);
+      console.log("🚀 ~ getUsers ~ res:", res)
+      setUsers(res);
     } catch (er) {
       // alert("An error occurred. Please try again.");
       addAlert({

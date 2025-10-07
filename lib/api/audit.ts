@@ -40,11 +40,11 @@ class Audit {
 
 
   async getRemediation(queryParams?: string) {
-    const response = await Request.get(`/audit-management/remediations${queryParams}`);
+    const response = await Request.get(`/audit-management/remediations${queryParams || ''}`);
     return response.data;
   }
-
-
+  
+  
   async updateRemediationStatus(data: RemediationStatusUpdate) {
     const response = await Request.put(`/audit-management/remediations/bulk/status`,data);
     return response.data;
@@ -56,11 +56,12 @@ class Audit {
   //   return response.data;
   // }
 
-
+  
   async deleteRemediations(data: RemediationStatusUpdate) {
     const response = await Request.post(`/audit-management/remediations/bulk/delete`,data);
     return response.data;
   }
+  
 }
 
 export default Audit;

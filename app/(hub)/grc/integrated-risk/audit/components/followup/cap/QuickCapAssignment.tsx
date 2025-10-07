@@ -90,7 +90,7 @@ function QuickCapAssignmentComponent({refetchData}: {refetchData: () => void}) {
     setGetLoading(true);
     try {
       const res = await Requests.Audit.getFinings()
-      setFindingsList(res.data.findings);
+      setFindingsList(res.findings);
     } catch (er) {
       addAlert({
         title: "An error occurred fetching findings. Please try again.",
@@ -110,7 +110,7 @@ function QuickCapAssignmentComponent({refetchData}: {refetchData: () => void}) {
     setGetLoading(true);
     try {
       const res = await Requests.Audit.getUsers();
-      setUsers(res.data);
+      setUsers(res);
     } catch (er) {
       addAlert({
         title: "An error occurred fetching users. Please try again.",
@@ -144,7 +144,7 @@ function QuickCapAssignmentComponent({refetchData}: {refetchData: () => void}) {
               <SelectValue placeholder="Choose finding..." />
             </SelectTrigger>
             <SelectContent className="bg-page border-strong">
-              {findingsList.map((finding: any) => (
+              {findingsList &&findingsList?.map((finding: any) => (
                 <SelectItem className="bg-page" key={finding.id} value={finding.id}>
                   {finding.title}
                 </SelectItem>
@@ -161,7 +161,7 @@ function QuickCapAssignmentComponent({refetchData}: {refetchData: () => void}) {
               <SelectValue placeholder="Select owner..." />
             </SelectTrigger>
             <SelectContent className="bg-page border-strong">
-              {users.map((user: any) => (
+              {users && users?.map((user: any) => (
                 <SelectItem className="bg-page" key={user.id} value={user.id}>
                   {user.name}
                 </SelectItem>
