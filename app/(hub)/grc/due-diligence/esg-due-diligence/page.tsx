@@ -1,11 +1,11 @@
-import DDPageTitle from "../components/common/DDPageTitle";
+import DDPageTitle from '../components/common/DDPageTitle';
 
-const Page=()=> {
+const Page = () => {
   return (
     <div className="p-5">
-      <DDPageTitle title="ESG Due Diligence"/>
+      <DDPageTitle title="ESG Due Diligence" />
     </div>
-  )
-}
+  );
+};
 
 export default Page;

@@ -1,7 +1,7 @@
-import { Button } from "@/components/common";
-import { ANALYSIS_CARDS } from "@/data/DueDiligence";
-import { FaPlus } from "react-icons/fa";
-import AnalysisCard from "./AnalysisCard";
+import { Button } from '@/components/common';
+import { ANALYSIS_CARDS } from '@/data/DueDiligence';
+import { FaPlus } from 'react-icons/fa';
+import AnalysisCard from './AnalysisCard';
 
 function ValCreationAnalysis() {
   return (
@@ -17,7 +17,7 @@ function ValCreationAnalysis() {
             </p>
           </div>
 
-          <Button variant='PRIMARY' className='flex gap-2 items-center'>
+          <Button variant="PRIMARY" className="flex gap-2 items-center">
             <FaPlus size={13} /> New Screening
           </Button>
         </div>

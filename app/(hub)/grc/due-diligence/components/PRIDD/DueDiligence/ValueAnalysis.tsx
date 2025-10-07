@@ -1,5 +1,5 @@
-import AiValueBoard from "./AiValueBoard"
-import ValCreationAnalysis from "./ValCreationAnalysis"
+import AiValueBoard from './AiValueBoard';
+import ValCreationAnalysis from './ValCreationAnalysis';
 
 function ValueAnalysis() {
   return (
@@ -7,7 +7,7 @@ function ValueAnalysis() {
       <AiValueBoard />
       <ValCreationAnalysis />
     </>
-  )
+  );
 }
 
-export default ValueAnalysis
+export default ValueAnalysis;

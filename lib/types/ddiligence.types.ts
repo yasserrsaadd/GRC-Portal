@@ -1,4 +1,4 @@
-import { ComponentType } from "react";
+import { ComponentType } from 'react';
 
 export interface DDCardProps {
   link: string;
@@ -9,19 +9,19 @@ export interface DDCardProps {
   icon: ComponentType;
 }
 
-export type TabValue = "preInvestment" | "dueDiligence" | "aiInsights" | "priExport"
-export type DDTabValue = "analysis" | "assessment"
+export type TabValue = 'preInvestment' | 'dueDiligence' | 'aiInsights' | 'priExport';
+export type DDTabValue = 'analysis' | 'assessment';
 
 export interface ScreeningCardTypes {
-  id:number;
+  id: number;
   name: string;
   score: number;
   category: string;
-  priority: string
+  priority: string;
   sector: string;
   recommendation: string;
   greenFlags: string[];
   date: string;
   details: string[];
-  steps:string[]
+  steps: string[];
 }

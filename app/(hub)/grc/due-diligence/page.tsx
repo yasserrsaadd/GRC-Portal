@@ -1,6 +1,10 @@
-import { EsgDueDiligenceIcon, HumanRightsDueDiligenceIcon, PriAlignedDueDiligenceIcon } from "@/public/assets/GrcIcons";
-import DueDiligenceCard from "./components/common/DueDiligenceCard";
-import { ESGDDItems, HumanRightsItems, PRIDDItems } from "@/data/DueDiligence";
+import {
+  EsgDueDiligenceIcon,
+  HumanRightsDueDiligenceIcon,
+  PriAlignedDueDiligenceIcon,
+} from '@/public/assets/GrcIcons';
+import DueDiligenceCard from './components/common/DueDiligenceCard';
+import { ESGDDItems, HumanRightsItems, PRIDDItems } from '@/data/DueDiligence';
 
 const Page = () => {
   return (
@@ -8,7 +12,6 @@ const Page = () => {
       <h1 className="font-bold text-accent text-2xl">Due Diligence</h1>
 
       <div className="flex flex-col gap-5 mt-8">
-
         <DueDiligenceCard
           title="PRI-Aligned Responsible Investment Due Diligence"
           link="/grc/due-diligence/pri-due-diligence"
@@ -35,10 +38,9 @@ const Page = () => {
           btnText="Start Assessment"
           items={HumanRightsItems}
         />
-
       </div>
     </div>
-  )
-}
+  );
+};
 
 export default Page;
