@@ -146,7 +146,7 @@ export const GetStart: MenuSection[] = [
       {
         Icon: StakeholderEngagementIcon,
         title: 'Stakeholder Engagement',
-        url: '/Insights-reporing/stakholder-engagment',
+        url: '/Insights-reporing/stakeholder-engagement',
       },
       {
         Icon: DoubleMaterialityIcon,

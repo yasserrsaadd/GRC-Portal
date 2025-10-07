@@ -1,13 +1,17 @@
 {
   "compilerOptions": {
     "target": "ESNext",
-    "lib": ["dom", "dom.iterable", "esnext"],
+    "lib": [
+      "dom",
+      "dom.iterable",
+      "esnext"
+    ],
     "allowJs": true,
     "skipLibCheck": true,
     "strict": true,
     "noEmit": true,
     "esModuleInterop": true,
-    "module": "commonjs",
+    "module": "esnext",
     "moduleResolution": "bundler",
     "resolveJsonModule": true,
     "isolatedModules": true,
@@ -21,8 +25,12 @@
       }
     ],
     "paths": {
-      "@/*": ["./*"],
-      "@types/*": ["./lib/types/*"]
+      "@/*": [
+        "./*"
+      ],
+      "@types/*": [
+        "./lib/types/*"
+      ]
     }
   },
   "include": [
@@ -30,7 +38,12 @@
     "**/*.ts",
     "**/*.tsx",
     ".next/types/**/*.ts",
-    "next-sitemap.config.ts"
+    "next-sitemap.config.ts",
+    "examples/UserSelectExample.jsx"
   ],
-  "exclude": ["node_modules", "next-sitemap.config.ts", "dist-sitemap/**"]
+  "exclude": [
+    "node_modules",
+    "next-sitemap.config.ts",
+    "dist-sitemap/**"
+  ]
 }

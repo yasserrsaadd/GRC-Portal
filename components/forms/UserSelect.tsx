@@ -11,10 +11,12 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { useUsersStore } from '@/lib/stores/usersStore';
 import { useAuthStore } from '@/lib/stores/authStore';
-import { CompanyUser } from '@/lib/types/user';
+import { CompanyUser } from '@/lib/types/esg.types';
+
 
 interface UserSelectProps {
   value?: number | null;
+  // eslint-disable-next-line no-unused-vars
   onUserSelect: (user: CompanyUser | null) => void;
   placeholder?: string;
   disabled?: boolean;

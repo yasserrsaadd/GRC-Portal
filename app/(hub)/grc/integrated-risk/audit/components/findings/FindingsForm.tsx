@@ -1,5 +1,5 @@
 "use client";
-import { useState, useCallback, useMemo, memo } from "react";
+import { useState, useCallback, useMemo, memo, useEffect } from "react";
 import { Input } from "@/components/ui/input";
 import FormField from "../evaluation/FormField";
 import SelectField from "../evaluation/SelectField";
@@ -8,6 +8,8 @@ import { Button } from "@/components/ui/button";
 import ReusableDialog from "../common/ReusableDialog";
 import RcaForm from "./RcaForm";
 import WPForm from "./WPForm";
+import Requests from "@/lib/api";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 
 
@@ -29,20 +31,25 @@ import { Textarea } from "@/components/ui/textarea";
     setForm((prev) => ({ ...prev, [field]: value }));
   }, []);
 
-  // const handleClear = useCallback(() => {
-  //   setForm({
-  //     findingId: "Auto",
-  //     relatedMitigation: "",
-  //     description: "",
-  //     gap: "",
-  //     priority: "High",
-  //     status: "Open",
-  //     owner: "",
-  //     targetDate: "",
-  //     recommendations: "",
-  //     response: "",
-  //   });
-  // }, []);
+  const [relatedStrategies, setRelatedStrategies] = useState([]);
+  const [loading, setLoading] = useState(false);
+
+  // evaluations
+
+  const handleClear = useCallback(() => {
+    setForm({
+      findingId: "Auto",
+      relatedMitigation: "",
+      description: "",
+      gap: "",
+      priority: "High",
+      status: "Open",
+      owner: "",
+      targetDate: "",
+      recommendations: "",
+      response: "",
+    });
+  }, []);
 
   // const handleSave = useCallback(() => {
   //   console.log("Form Submitted:", form);
@@ -66,37 +73,64 @@ import { Textarea } from "@/components/ui/textarea";
     []
   );
 
-  return (
-    <div className="p-4 border rounded-md bg-white shadow-sm flex flex-col gap-y-4">
-      <h2 className="text-lg font-semibold mb-4">Findings</h2>
+  // Async function to get related strategies
+  const getRelatedStrategies = async () => {
+    setLoading(true);
+    try {
+      const res = await Requests.Audit.getRemediation('');
+      
+      setRelatedStrategies(res.remediations);
+    } catch (error) {
+      console.error("Failed to fetch related strategies:", error);
+    } finally {
+      setLoading(false);
+    }
+  };
 
+  // Fetch related strategies when component mounts
+  useEffect(() => {
+    getRelatedStrategies();
+  }, []);
+
+  return (
+    <div className="p-4 border rounded-md shadow-sm flex flex-col gap-y-4">
+      <h2 className="text-lg font-semibold mb-4">Findings</h2>
+{
+  JSON.stringify(form)
+}
       {/* Row 1: Finding ID + Related Mitigation */}
       <div className="grid grid-cols-2 gap-4">
         <FormField label="Finding ID">
           <Input value={form.findingId} disabled />
         </FormField>
 
-        <FormField label="Related Mitigation Strategy/Control">
-          <Input
-            value={form.relatedMitigation}
-            onChange={(e) =>
-              handleChange("relatedMitigation", e.target.value)
-            }
-            placeholder="Link to Control ID/Strategy"
-          />
-        </FormField>
+        <div>
+          <label className="text-sm font-medium">Related Mitigation Strategy/Control</label>
+          <Select onValueChange={(val) => handleChange("relatedMitigation", val)}>
+            <SelectTrigger className="bg-section border-strong w-full">
+              <SelectValue placeholder="Choose strategy" />
+            </SelectTrigger>
+            <SelectContent className="bg-page border-strong">
+              {relatedStrategies && relatedStrategies?.map((strategy: any) => (
+                <SelectItem className="bg-page" key={strategy.id} value={strategy.id}>
+                  {strategy.code}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
       </div>
 
       {/* Row 2: Finding Description */}
-<FormField label="Finding Description">
-            <Textarea
-              value={form.description}
-              onChange={(e) => handleChange("description", e.target.value)}
-              placeholder="Describe the finding..."
-              className="border rounded-md p-2 text-sm resize-none h-24"
-            />
-</FormField>
-
+      {/* <EvaluationTextArea /> */}
+      <FormField label="Evaluation">
+        <Textarea
+          placeholder="Enter Text"
+          className="resize-none"
+          value={form.description}
+          onChange={(e) => handleChange("description", e.target.value)}
+        />
+      </FormField>
       {/* Row 3: Gap Identified + Priority */}
       <div className="grid grid-cols-2 gap-4">
         {/* Gap Identified */}
