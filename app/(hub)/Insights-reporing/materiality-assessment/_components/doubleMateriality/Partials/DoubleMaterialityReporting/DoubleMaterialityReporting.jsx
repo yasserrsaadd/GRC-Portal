@@ -7,75 +7,113 @@ import Share from "../../../Share";
 import { btnStyle, linkStyle } from "../../../StaticData";
 import ViewPDF from "../../../ViewPDF";
 import { Button } from "@/components/ui/button";
+import { Area, AreaChart, CartesianGrid, XAxis, Label, Pie, PieChart } from "recharts";
 import {
-  Chart as ChartJS,
-  CategoryScale,
-  LinearScale,
-  PointElement,
-  LineElement,
-  Title,
-  Tooltip,
-  Legend,
-  ArcElement,
-  Filler,
-} from 'chart.js';
-import { Line, Doughnut } from 'react-chartjs-2';
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import {
+  ChartContainer,
+  ChartTooltip,
+  ChartTooltipContent,
+} from "@/components/ui/chart";
 import { useState } from "react";
 import { useEffect } from "react";
-import { useTranslation } from "react-i18next";
 import { FaCircle } from "react-icons/fa";
 import { FiDownload } from "react-icons/fi";
 import { MdHistory } from "react-icons/md";
-
-// Register Chart.js components
-ChartJS.register(
-  CategoryScale,
-  LinearScale,
-  PointElement,
-  LineElement,
-  Title,
-  Tooltip,
-  Legend,
-  ArcElement,
-  Filler
-);
 
 export default function DoubleMaterialityReporting() {
   const { getDynamicData, GetDynamicData, lineData } = useDoubleMateriality();
   const [historyOpened, setHistoryOpened] = useState(false);
   useEffect(() => {
     getDynamicData();
-  }, []);
+  }, [getDynamicData]);
 
-  const DonutData = [
+  // Chart configuration for Recharts
+  const areaChartConfig = {
+    Month: {
+      label: "Month",
+      color: "#2563eb",
+    },
+  };
+
+  // Overall readiness score chart data
+  const readinessChartData = [
+    {
+      name: "completed",
+      value: (GetDynamicData?.overall_score || 0) * 20,
+      fill: "#29919B",
+    },
+    {
+      name: "remaining",
+      value: 100 - (GetDynamicData?.overall_score || 0) * 20,
+      fill: "#D4E9EB",
+    },
+  ];
+
+  const readinessChartConfig = {
+    completed: {
+      label: "Completed",
+      color: "#29919B",
+    },
+    remaining: {
+      label: "Remaining",
+      color: "#D4E9EB",
+    },
+  };
+
+  // Categories chart data
+  const categoriesChartData = [
     {
       name: "Governance",
-      value: GetDynamicData?.categories.Governance,
-      color: "red",
+      value: GetDynamicData?.categories?.Governance || 0,
+      fill: "#ef4444",
     },
     {
       name: "Environment",
-      value: GetDynamicData?.categories.Environmental,
-      color: "yellow.5",
+      value: GetDynamicData?.categories?.Environmental || 0,
+      fill: "#eab308",
     },
     {
       name: "Social",
-      value: GetDynamicData?.categories.Social,
-      color: "green.5",
+      value: GetDynamicData?.categories?.Social || 0,
+      fill: "#22c55e",
     },
     {
       name: "Economic",
-      value: GetDynamicData?.categories.Economic,
-      color: "blue.5",
+      value: GetDynamicData?.categories?.Economic || 0,
+      fill: "#3b82f6",
     },
   ];
-  const { t } = useTranslation();
+
+  const categoriesChartConfig = {
+    Governance: {
+      label: "Governance",
+      color: "#ef4444",
+    },
+    Environment: {
+      label: "Environment",
+      color: "#eab308",
+    },
+    Social: {
+      label: "Social",
+      color: "#22c55e",
+    },
+    Economic: {
+      label: "Economic",
+      color: "#3b82f6",
+    },
+  };
   return (
     <div className="flex items-center justify-center h-screen">
       {!GetDynamicData ? (
         <Spinner className="size-8 text-[#00C0A9]" />
       ) : (
-        <div className="flex flex-col w-full left-section min-h-svh">
+        <div className="flex flex-col w-full left-section mt-5 min-h-svh">
           <div className="report-page flex flex-col lg:flex-row items-center lg:justify-between gap-y-3 flex-wrap mb-[38px]">
             <div>
               <HistoryPopUp
@@ -130,146 +168,157 @@ export default function DoubleMaterialityReporting() {
           </div>
 
           <div className="flex flex-wrap mt-5 mb-7 gap-9 md:flex-nowrap">
-            {/* donut chart */}
-            <div className="flex bg-white p-5 flex-grow md:w-1/2 justify-center flex-col items-center rounded-lg shadow-[0px_0px_10px_0px_#0000001A]">
-              <h5 className="font-bold mb-6">Overall readiness score</h5>
-              <div className="relative w-48 h-48 flex items-center justify-center">
-                <Doughnut
-                  data={{
-                    datasets: [
-                      {
-                        data: [
-                          (GetDynamicData?.overall_score || 0) * 20,
-                          100 - (GetDynamicData?.overall_score || 0) * 20
-                        ],
-                        backgroundColor: ['#29919B', '#D4E9EB'],
-                        borderWidth: 0,
-                        cutout: '70%',
-                      },
-                    ],
-                  }}
-                  options={{
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: {
-                      legend: { display: false },
-                      tooltip: { enabled: false },
-                    },
-                  }}
-                />
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <p className="text-3xl font-bold text-gray-800">
-                    {GetDynamicData?.overall_score || 0}
-                  </p>
-                </div>
-              </div>
-            </div>
+            {/* overall readiness score chart */}
+            <Card className="flex-grow md:w-1/2">
+              <CardHeader className="items-center pb-0">
+                <CardTitle>Overall readiness score</CardTitle>
+                <CardDescription>
+                  Current assessment score
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="flex-1 pb-0">
+                <ChartContainer
+                  config={readinessChartConfig}
+                  className="mx-auto aspect-square max-h-[250px]"
+                >
+                  <PieChart>
+                    <ChartTooltip
+                      cursor={false}
+                      content={<ChartTooltipContent hideLabel />}
+                    />
+                    <Pie
+                      data={readinessChartData}
+                      dataKey="value"
+                      nameKey="name"
+                      innerRadius={60}
+                      strokeWidth={0}
+                    >
+                      <Label
+                        content={({ viewBox }) => {
+                          if (viewBox && "cx" in viewBox && "cy" in viewBox) {
+                            return (
+                              <text
+                                x={viewBox.cx}
+                                y={viewBox.cy}
+                                textAnchor="middle"
+                                dominantBaseline="middle"
+                              >
+                                <tspan
+                                  x={viewBox.cx}
+                                  y={viewBox.cy}
+                                  className="fill-foreground text-3xl font-bold"
+                                >
+                                  {GetDynamicData?.overall_score || 0}
+                                </tspan>
+                                <tspan
+                                  x={viewBox.cx}
+                                  y={(viewBox.cy || 0) + 24}
+                                  className="fill-muted-foreground"
+                                >
+                                  Score
+                                </tspan>
+                              </text>
+                            )
+                          }
+                        }}
+                      />
+                    </Pie>
+                  </PieChart>
+                </ChartContainer>
+              </CardContent>
+            </Card>
 
-            {/* line chart */}
+            {/* progress tracker chart */}
             {lineData?.length > 0 ? (
-              <div className="bg-white flex-grow md:w-1/2 text-center p-5 rounded-lg shadow-[0px_0px_10px_0px_#0000001A]">
-                <h5 className="mb-6 font-bold">Progress Tracker</h5>
-                <div className="h-[200px]">
-                  <Line
-                    data={{
-                      labels: lineData.map(item => item.date),
-                      datasets: [
-                        {
-                          label: 'Month',
-                          data: lineData.map(item => item.Month),
-                          borderColor: '#2563eb',
-                          backgroundColor: 'rgba(37, 99, 235, 0.1)',
-                          fill: true,
-                          tension: 0.4,
-                          pointRadius: 0,
-                          pointHoverRadius: 5,
-                        },
-                      ],
-                    }}
-                    options={{
-                      responsive: true,
-                      maintainAspectRatio: false,
-                      plugins: {
-                        legend: { display: false },
-                        tooltip: {
-                          mode: 'index',
-                          intersect: false,
-                        },
-                      },
-                      scales: {
-                        x: {
-                          display: true,
-                          grid: { display: false },
-                        },
-                        y: {
-                          display: true,
-                          grid: { color: 'rgba(0, 0, 0, 0.1)' },
-                        },
-                      },
-                      interaction: {
-                        mode: 'nearest',
-                        axis: 'x',
-                        intersect: false,
-                      },
-                    }}
-                  />
-                </div>
-              </div>
+              <Card className="flex-grow md:w-1/2">
+                <CardHeader>
+                  <CardTitle>Progress Tracker</CardTitle>
+                  <CardDescription>
+                    Showing progress over time
+                  </CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <ChartContainer config={areaChartConfig}>
+                    <AreaChart
+                      accessibilityLayer
+                      data={lineData}
+                      margin={{
+                        left: 12,
+                        right: 12,
+                      }}
+                    >
+                      <CartesianGrid vertical={false} />
+                      <XAxis
+                        dataKey="date"
+                        tickLine={false}
+                        axisLine={false}
+                        tickMargin={8}
+                        tickFormatter={(value) => {
+                          // Format the date to show just the month
+                          const date = new Date(value);
+                          return date.toLocaleDateString('en-US', { month: 'short' });
+                        }}
+                      />
+                      <ChartTooltip
+                        cursor={false}
+                        content={<ChartTooltipContent indicator="line" />}
+                      />
+                      <Area
+                        dataKey="Month"
+                        type="natural"
+                        fill="var(--color-Month)"
+                        fillOpacity={0.4}
+                        stroke="var(--color-Month)"
+                      />
+                    </AreaChart>
+                  </ChartContainer>
+                </CardContent>
+              </Card>
             ) : (
-              <Spinner />
+              <div className="flex-grow md:w-1/2 flex items-center justify-center">
+                <Spinner />
+              </div>
             )}
           </div>
-          <div className="grid md:grid-cols-3 gap-5 justify-center w-full bg-white rounded-lg p-5">
+          <div className="grid md:grid-cols-3 gap-5 justify-center w-full rounded-lg p-5 border">
             <div className="col-span-1 border-e-2 border-gray-400 ">
               <h1 className="text-center font-bold text-base">Topics - Category</h1>
               <div className="md:flex justify-around items-center mt-5">
                 <div className="">
                   <p className="flex items-center text-base font-bold">
-                    <FaCircle className="text-[#EF4444] me-2" /> {t("governance")}
+                    <FaCircle className="text-[#EF4444] me-2" /> governance
                   </p>
                   <p className="flex items-center text-base font-bold">
-                    <FaCircle className="text-[#EAB308] me-2" /> {t("environment")}
+                    <FaCircle className="text-[#EAB308] me-2" /> environment
                   </p>
                   <p className="flex items-center text-base font-bold">
-                    <FaCircle className="text-[#22C55E] me-2" /> {t("social")}
+                    <FaCircle className="text-[#22C55E] me-2" /> social
                   </p>
                   <p className="flex items-center text-base font-bold">
-                    <FaCircle className="text-[#3B82F6] me-2" /> {t("economic")}
+                    <FaCircle className="text-[#3B82F6] me-2" /> economic
                   </p>
                 </div>
 
                 <div className="mt-5 md:mt-0 w-32 h-32">
-                  <Doughnut
-                    data={{
-                      labels: DonutData.map(item => item.name),
-                      datasets: [
-                        {
-                          data: DonutData.map(item => item.value),
-                          backgroundColor: [
-                            '#ef4444', // red for Governance
-                            '#eab308', // yellow for Environment
-                            '#22c55e', // green for Social
-                            '#3b82f6', // blue for Economic
-                          ],
-                          borderWidth: 0,
-                        },
-                      ],
-                    }}
-                    options={{
-                      responsive: true,
-                      maintainAspectRatio: false,
-                      plugins: {
-                        legend: { display: false },
-                        tooltip: {
-                          callbacks: {
-                            label: function (context) {
-                              return `${context.label}: ${context.parsed}`;
-                            },
-                          },
-                        },
-                      },
-                    }}
-                  />
+                  <ChartContainer
+                    config={categoriesChartConfig}
+                    className="w-full h-full"
+                  >
+                    <PieChart>
+                      <ChartTooltip
+                        cursor={false}
+                        content={<ChartTooltipContent hideLabel />}
+                        className="bg-black"
+                      />
+                      <Pie
+                        data={categoriesChartData}
+                        dataKey="value"
+                        nameKey="name"
+                        innerRadius={30}
+                        strokeWidth={0}
+                      />
+                    </PieChart>
+                  </ChartContainer>
                 </div>
               </div>
             </div>
@@ -278,7 +327,7 @@ export default function DoubleMaterialityReporting() {
               <div>
                 {GetDynamicData?.top_5_topics?.map((item, idx) => (
                   <p className="flex items-center text-base font-bold" key={idx}>
-                    {`${idx + 1} - ${t(item)}`}
+                    {`${idx + 1} - ${item}`}
                   </p>
                 ))}
               </div>
