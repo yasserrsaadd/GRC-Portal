@@ -19,7 +19,7 @@ const tabComponents: Record<PRITabValue, React.ReactElement> = {
 
 function PRILayout() {
   return (
-    <Tabs defaultValue="environment" className="w-full mt-5">
+    <Tabs defaultValue="environment" className="w-full mt-6">
       <TabsList className="grid grid-cols-1 sm:grid-cols-3 w-full h-full gap-5 border border-subtle p-2 bg-white dark:bg-[#161616] text-muted">
         {tabs.map((tab) => (
           <TabsTrigger

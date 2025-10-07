@@ -150,3 +150,9 @@ export const ANALYSIS_CARDS = [
     ],
   },
 ];
+export const PRI_CARDS_DATA = [
+  { id: 0, label: 'Total Assessments', value: 10 },
+  { id: 1, label: 'Completed', value: 2 },
+  { id: 2, label: 'In Progress', value: 6 },
+  { id: 3, label: 'Not Started', value: 2 },
+];
