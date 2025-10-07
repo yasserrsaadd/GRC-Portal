@@ -20,7 +20,7 @@ export default function layout({ children }: Props) {
         <SidebarProvider
             style={
                 {
-                    '--sidebar-width': '360px',
+                    '--sidebar-width': '280px',
                 } as React.CSSProperties
             }
             className="w-full border-strong"
