@@ -37,7 +37,7 @@ const ViewPDF = ({ pdfUrl, btnStyle, text, disabled }) => {
         </DialogHeader>
         <div className="flex-1 overflow-hidden h-full">
           <div className="w-full h-[calc(99vh-80px)] overflow-auto rounded-md border">
-            <Worker workerUrl="/pdf.worker.min.js">
+            <Worker workerUrl="https://unpkg.com/pdfjs-dist@3.11.174/build/pdf.worker.min.js">
               <Viewer
                 fileUrl={pdfUrl}
                 plugins={[defaultLayoutPluginInstance]}

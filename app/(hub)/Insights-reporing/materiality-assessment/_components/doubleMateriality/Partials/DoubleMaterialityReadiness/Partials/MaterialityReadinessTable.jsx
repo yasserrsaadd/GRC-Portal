@@ -661,10 +661,10 @@ export default function MaterialityReadinessTable() {
               To scroll Right and left Hold Shift and Scroll using your mouse
             </h1>
 
-            <div className="p-2 my-1 shadow-lg grid items-center  xl:justify-between px-4 bg-white xl:grid-cols-3 rounded-lg w-full">
+            <div className="p-2 my-1 shadow-lg grid items-center  xl:justify-between px-4 bg-white dark:bg-[#1E1E1E] xl:grid-cols-3 rounded-lg w-full">
               <div className="xl:col-span-1 w-full flex justify-center xl:justify-start">
                 <Button
-                  className="text-black dark:text-white dark:hover:bg-[#d4d6d5] bg-transparent hover:bg-transparent hover:text-black border border-[#EBEBEB] w-full xl:w-auto"
+                  className="text-black dark:text-white dark:bg-[#1E1E1E] dark:hover:bg-[#d4d6d5] bg-transparent hover:bg-transparent hover:text-black border border-[#EBEBEB] w-full xl:w-auto"
                   onClick={updateEditState}
                 >
                   <MdModeEdit className="me-1" />
@@ -680,7 +680,7 @@ export default function MaterialityReadinessTable() {
 
                 <InputGroup className="w-full col-span-2">
                   <InputGroupInput
-                    className="dark:bg-[#2d2d2d] dark:text-white"
+                    className=" dark:text-white"
                     placeholder="Search by Topic Area or Assessment Question"
                     value={search}
                     onChange={handleSearchChange}
