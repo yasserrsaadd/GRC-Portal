@@ -66,7 +66,7 @@ const modulesData = [
     icon: <IntegratedRiskHomeIcon />,
     category: ["Module", "GRC"],
     fullCategoryNames: ["Module", "GRC"],
-    link: "/grc/integrated-risk-management",
+    link: "/grc/integrated-risk/audit",
     own: true
   },
   {
