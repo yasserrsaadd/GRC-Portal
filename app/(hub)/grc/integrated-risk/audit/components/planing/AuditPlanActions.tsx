@@ -2,7 +2,6 @@
 "use client";
 import { Button } from "@/components/common";
 
-
 export function AuditPlanActions() {
   return (
     <div className="flex items-center justify-end gap-3 mt-6">

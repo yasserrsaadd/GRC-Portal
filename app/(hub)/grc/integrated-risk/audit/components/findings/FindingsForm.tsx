@@ -3,7 +3,6 @@ import { useState, useCallback, useMemo, memo, useEffect } from "react";
 import { Input } from "@/components/ui/input";
 import FormField from "../evaluation/FormField";
 import SelectField from "../evaluation/SelectField";
-import EvaluationTextArea from "../evaluation/EvaluationTextArea";
 import FormActions from "../evaluation/FormActions";
 import { Button } from "@/components/ui/button";
 import ReusableDialog from "../common/ReusableDialog";
@@ -52,9 +51,9 @@ import { Textarea } from "@/components/ui/textarea";
     });
   }, []);
 
-  const handleSave = useCallback(() => {
-    console.log("Form Submitted:", form);
-  }, [form]);
+  // const handleSave = useCallback(() => {
+  //   console.log("Form Submitted:", form);
+  // }, [form]);
 
   const priorityOptions = useMemo(
     () => [

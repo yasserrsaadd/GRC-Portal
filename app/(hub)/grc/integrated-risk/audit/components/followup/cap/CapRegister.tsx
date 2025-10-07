@@ -75,7 +75,7 @@ function CapRegisterComponent({ refetchState }: { refetchState?: boolean }) {
     } catch (er) {
       // alert("An error occurred. Please try again.");
       addAlert({
-        title: "An error occurred. Please try again.",
+        title: "An error occurred. Please try again." + er,
         type: "error",
         duration: 5000,
       })

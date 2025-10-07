@@ -59,11 +59,11 @@ function QuickCapAssignmentComponent({refetchData}: {refetchData: () => void}) {
     setSubmitLoading(true);
     try {
       await Requests.Audit.createRemediation({ ...form });
-      addAlert({
-        title: "CAP created successfully!",
-        type: "success",
-        duration: 5000,
-      });
+        addAlert({
+          title: "CAP created successfully!",
+          type: "success",
+          duration: 5000,
+        })
       refetchData()
       // alert("CAP created successfully!");
       // getRemediation();
@@ -100,14 +100,13 @@ function QuickCapAssignmentComponent({refetchData}: {refetchData: () => void}) {
       // alert("An error occurred. Please try again.");
       console.log("🚀 ~ aiFuncExposure ~ er:", er);
     } finally {
-
       setGetLoading(false);
     }
   };
 
 
   const getUsers = async () => {
-    setGetLoading(true);
+    // setGetLoading(true);
     try {
       const res = await Requests.Audit.getUsers();
       setUsers(res);
@@ -120,7 +119,7 @@ function QuickCapAssignmentComponent({refetchData}: {refetchData: () => void}) {
       // alert("An error occurred. Please try again.");
       console.log("🚀 ~ aiFuncExposure ~ er:", er);
     } finally {
-      setGetLoading(false);
+      // setGetLoading(false);
     }
   };
 
