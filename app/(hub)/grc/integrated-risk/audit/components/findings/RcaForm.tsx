@@ -12,14 +12,15 @@ import {
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { FiTrash2 } from "react-icons/fi";
+import { useAlert } from "@/context/alert-context";
 
 type AnalysisRow = {
   id: string;
-  type: string;
+  approach: string;
   description: string;
 };
 
-const ANALYSIS_TYPES = ["Root Cause", "Success Cause", "Other"];
+const ANALYSIS_APPROACHES = ["Root Cause", "Success Cause", '5-Whys', 'Fishbone', "Other"];
 
 const AnalysisRowComponent = memo(
   ({
@@ -46,16 +47,16 @@ const AnalysisRowComponent = memo(
         {/* Select */}
         <div className="w-1/3">
           <Select
-            value={row.type}
-            onValueChange={(value) => onChange(row.id, "type", value)}
+            value={row.approach}
+            onValueChange={(value) => onChange(row.id, "approach", value)}
           >
             <SelectTrigger className="w-full bg-section border border-strong">
-              <SelectValue placeholder="Select type" />
+              <SelectValue placeholder="Select approach" />
             </SelectTrigger>
             <SelectContent className="bg-page border border-strong">
-              {ANALYSIS_TYPES.map((type) => (
-                <SelectItem key={type} value={type} className="bg-page">
-                  {type}
+              {ANALYSIS_APPROACHES.map((approach) => (
+                <SelectItem key={approach} value={approach} className="bg-page">
+                  {approach}
                 </SelectItem>
               ))}
             </SelectContent>
@@ -77,10 +78,13 @@ const AnalysisRowComponent = memo(
 
 AnalysisRowComponent.displayName = "AnalysisRowComponent";
 
-export default function RcaForm() {
+export default function RcaForm({handleChangeApproach} : {handleChangeApproach: (data: AnalysisRow[]) => void}) {
+  
+  const { addAlert} = useAlert();
+  
   const [rows, setRows] = useState<AnalysisRow[]>([
-    { id: "1", type: "Root Cause", description: "" },
-    { id: "2", type: "Success Cause", description: "" },
+    { id: "1", approach: "Root Cause", description: "" },
+    // { id: "2", approach: "Success Cause", description: "" },
   ]);
 
   const handleChange = useCallback(
@@ -93,21 +97,36 @@ export default function RcaForm() {
   );
 
   const handleDelete = useCallback((id: string) => {
-  setRows((prev) => {
-    if (prev.length <= 2) return prev; 
-    return prev.filter((row) => row.id !== id);
-  });
+    setRows((prev) => {
+      if (prev.length <= 2) return prev;
+      return prev.filter((row) => row.id !== id);
+    });
   }, []);
 
   const handleAdd = () => {
     setRows((prev) => [
       ...prev,
-      { id: Date.now().toString(), type: "", description: "" },
+      { id: Date.now().toString(), approach: "", description: "" },
     ]);
   };
 
   const handleSubmit = () => {
-    console.log("RCA Data:", rows);
+    handleChangeApproach(rows);
+    // Validate that all rows have a non-empty description
+    const hasEmptyDescription = rows.some(row => !row.description.trim());
+    if (hasEmptyDescription) {
+      addAlert({
+        title: "Please fill in the description for all analysis rows.",
+        type: "error",
+        duration: 4000,
+      });
+      return;
+    }
+    addAlert({
+      title: "RCA saved successfully! you can close and continue.",
+      type: "success",
+      duration: 5000,
+    });
   };
 
   return (
