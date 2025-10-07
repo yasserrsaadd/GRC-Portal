@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { API_AUDIT, NEXT_PUBLIC_API_TOKEN } from "../cap/QuickCapAssignment";
 import { useAlert } from "@/context/alert-context";
 import LoadingSpinner from "@/components/ui/LoadingSpinner";
+import Requests from "@/lib/api";
 
 interface Owner {
   id?: string | number;
@@ -48,13 +49,7 @@ export default function CapEditModal({ close, data, users ,getRemediation}: CapE
 
     setLoading(true);
     try {
-      const res = await axios.patch(`${API_AUDIT}/remediations/${data.id}`, form,
-        {
-          headers: {
-            Authorization: `Bearer ${NEXT_PUBLIC_API_TOKEN}`,
-          },
-        }
-      );
+      // const res = await Requests.Audit.updateRemediation(data.id, form);
       addAlert({
         title: "CAP updated successfully!",
         type: "success",
@@ -108,10 +103,10 @@ export default function CapEditModal({ close, data, users ,getRemediation}: CapE
                     value={form.status}
                     onValueChange={(val) => setForm({ ...form, status: val })}
                   >
-                    <SelectTrigger className="w-full bg-section">
+                    <SelectTrigger className="w-full bg-section border-strong">
                       <SelectValue placeholder="Select status..." />
                     </SelectTrigger>
-                    <SelectContent className="bg-page">
+                    <SelectContent className="bg-page border-strong">
                       {["In Progress", "Completed", "Pending"].map((status) => (
                         <SelectItem className="bg-page" key={status} value={status}>
                           {status}
@@ -128,10 +123,10 @@ export default function CapEditModal({ close, data, users ,getRemediation}: CapE
                     value={form.priority}
                     onValueChange={(val) => setForm({ ...form, priority: val })}
                   >
-                    <SelectTrigger className="w-full bg-section">
+                    <SelectTrigger className="w-full bg-section border-strong">
                       <SelectValue placeholder="Select priority..." />
                     </SelectTrigger>
-                    <SelectContent className="bg-page">
+                    <SelectContent className="bg-page border-strong">
                       {["High", "Medium", "Low"].map((priority) => (
                         <SelectItem className="bg-page" key={priority} value={priority}>
                           {priority}
@@ -149,10 +144,10 @@ export default function CapEditModal({ close, data, users ,getRemediation}: CapE
                     // value={ownerName || ''}
                     onValueChange={(val) => setForm({ ...form, owner_id: val })}
                   >
-                    <SelectTrigger className="w-full bg-section">
+                    <SelectTrigger className="w-full bg-section border-strong">
                       <SelectValue placeholder="Select Owner..." />
                     </SelectTrigger>
-                    <SelectContent className="bg-page">
+                    <SelectContent className="bg-page border-strong">
                       {users.map((value) => (
                         <SelectItem className="bg-page" key={value.id} value={value.name}>
                           {value.name}
@@ -165,7 +160,7 @@ export default function CapEditModal({ close, data, users ,getRemediation}: CapE
                 {/* Due Date */}
                 <div>
                   <label className="text-sm font-medium">Due Date</label>
-                  <Input className="w-full bg-section"
+                  <Input className="w-full bg-section border-strong"
                     type="date"
                     value={form.due_at ? form.due_at.toISOString().split('T')[0] : ''}
                     onChange={(e) => setForm({ ...form, due_at: new Date(e.target.value) })}

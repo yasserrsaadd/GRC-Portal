@@ -6,6 +6,7 @@ import FollowUps from "./FollowUps";
 import OverdueAlert from "./OverdueAlert";
 import QuickActions from "./QuickActions";
 import { useEffect, useState } from "react";
+import Requests from "@/lib/api";
 
 
 
@@ -31,11 +32,9 @@ export default function Overdue() {
   const getRemediation = async () => {
     setGetLoading(true);
     try {
-      const res = await axios.get(`${API_AUDIT}/remediations`, {
-        headers: { Authorization: `Bearer ${NEXT_PUBLIC_API_TOKEN}` }
-      });
+      const res = await Requests.Audit.getRemediation('');
       console.log("🚀 ~ getRemediation ~ res:", res);
-      setFollowUpDetails(res.data.summary);
+      setFollowUpDetails(res.summary);
     } catch (er) {
       console.log("🚀 ~ aiFuncExposure ~ er:", er);
       alert("An error occurred. Please try again.");

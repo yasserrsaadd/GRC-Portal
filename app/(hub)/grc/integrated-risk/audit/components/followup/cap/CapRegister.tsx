@@ -2,13 +2,12 @@
 
 import { memo, useCallback, useEffect, useState } from "react";
 import CapTableRow from "./CapTableRow";
-import axios from "axios";
-import { API_AUDIT, NEXT_PUBLIC_API_TOKEN } from "./QuickCapAssignment";
 import LoadingSpinner from "@/components/ui/LoadingSpinner";
 import CapReviewModal from "../components/CapReviewModal";
 import CapEditModal from "../components/CapEditModal";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useAlert } from "@/context/alert-context";
+import Requests from "@/lib/api";
 
 interface CapSummaryProps {
     all?: number;
@@ -39,14 +38,9 @@ function CapRegisterComponent({ refetchState }: { refetchState?: boolean }) {
   const getRemediation = useCallback(async () => {
     setGetLoading(true);
     try {
-      const res = await axios.get(
-        `${API_AUDIT}/remediations${quries}`,
-        {
-          headers: { Authorization: `Bearer ${NEXT_PUBLIC_API_TOKEN}` }
-        }
-      );
-      setRemediation(res.data.remediations);
-      setFollowUpDetails(res.data.summary);
+      const res = await Requests.Audit.getRemediation(quries);
+      setRemediation(res.remediations);
+      setFollowUpDetails(res.summary);
     } catch (er) {
       console.log("🚀 ~ aiFuncExposure ~ er:", er);
         addAlert({
@@ -75,10 +69,9 @@ function CapRegisterComponent({ refetchState }: { refetchState?: boolean }) {
   const getUsers = async () => {
     setGetLoading(true);
     try {
-      const res = await axios.get(`${API_AUDIT}/suggestions/users`, {
-        headers: { Authorization: `Bearer ${NEXT_PUBLIC_API_TOKEN}` }
-      });
-      setUsers(res.data);
+      const res = await Requests.Audit.getUsers();
+      console.log("🚀 ~ getUsers ~ res:", res)
+      setUsers(res);
     } catch (er) {
       // alert("An error occurred. Please try again.");
       addAlert({
@@ -113,9 +106,7 @@ function CapRegisterComponent({ refetchState }: { refetchState?: boolean }) {
     setLoading(true);
 
     try {
-      await axios.put(`${API_AUDIT}/remediations/bulk/status`, remediationsIds, {
-        headers: { Authorization: `Bearer ${NEXT_PUBLIC_API_TOKEN}` }
-      });
+      await Requests.Audit.updateRemediationStatus(remediationsIds);
         addAlert({
           title: `CAPs marked as ${status}`,
           type: "success",
@@ -140,10 +131,7 @@ duration: 5000,
 
     setLoading(true);
     try {
-      await axios.post(`${API_AUDIT}/remediations/bulk/delete`,remediationsIds, {
-        headers: { Authorization: `Bearer ${NEXT_PUBLIC_API_TOKEN}` },
-       
-      });
+      await Requests.Audit.deleteRemediations(remediationsIds);
       addAlert({
         title: `Selected CAPs deleted`,
         type: "success",

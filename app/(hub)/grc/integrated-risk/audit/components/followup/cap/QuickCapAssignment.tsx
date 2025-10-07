@@ -10,9 +10,9 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import axios from "axios";
 import LoadingSpinner from "@/components/ui/LoadingSpinner";
 import { useAlert } from "@/context/alert-context";
+import Requests from "@/lib/api";
 
 export const API_AUDIT = process.env.NEXT_PUBLIC_API_AUDIT;
 export const NEXT_PUBLIC_API_TOKEN = process.env.NEXT_PUBLIC_API_TOKEN;
@@ -58,13 +58,7 @@ function QuickCapAssignmentComponent({refetchData}: {refetchData: () => void}) {
 
     setSubmitLoading(true);
     try {
-       await axios.post(
-        `${API_AUDIT}/remediations`,
-        { ...form },
-        {
-          headers: { Authorization: `Bearer ${NEXT_PUBLIC_API_TOKEN}` }
-        }
-      );
+      await Requests.Audit.createRemediation({ ...form });
         addAlert({
           title: "CAP created successfully!",
           type: "success",
@@ -89,23 +83,24 @@ function QuickCapAssignmentComponent({refetchData}: {refetchData: () => void}) {
   const [findingsList, setFindingsList] = useState([]);
   const [users, setUsers] = useState([]);
 
-  // const [getLoading, setGetLoading] = useState(false);
+  const [getLoading, setGetLoading] = useState(false);
   const [submitLoading, setSubmitLoading] = useState(false);
 
   const getFinings = async () => {
-    // setGetLoading(true);
+    setGetLoading(true);
     try {
-      const res = await axios.get(`${API_AUDIT}/findings`,
-        {
-          headers: { Authorization: `Bearer ${NEXT_PUBLIC_API_TOKEN}` }
-        }
-      );
-      setFindingsList(res.data.findings);
+      const res = await Requests.Audit.getFinings()
+      setFindingsList(res.findings);
     } catch (er) {
+      addAlert({
+        title: "An error occurred fetching findings. Please try again.",
+        type: "error",
+        duration: 4000,
+      })
       // alert("An error occurred. Please try again.");
       console.log("🚀 ~ aiFuncExposure ~ er:", er);
     } finally {
-      // setGetLoading(false);
+      setGetLoading(false);
     }
   };
 
@@ -113,12 +108,14 @@ function QuickCapAssignmentComponent({refetchData}: {refetchData: () => void}) {
   const getUsers = async () => {
     // setGetLoading(true);
     try {
-      const res = await axios.get(`${API_AUDIT}/suggestions/users`, {
-        headers: { Authorization: `Bearer ${NEXT_PUBLIC_API_TOKEN}` }
-      });
-      console.log("🚀 ~ getFinings ~ res:", res.data.findings);
-      setUsers(res.data);
+      const res = await Requests.Audit.getUsers();
+      setUsers(res);
     } catch (er) {
+      addAlert({
+        title: "An error occurred fetching users. Please try again.",
+        type: "error",
+        duration: 4000,
+      })
       // alert("An error occurred. Please try again.");
       console.log("🚀 ~ aiFuncExposure ~ er:", er);
     } finally {
@@ -141,12 +138,12 @@ function QuickCapAssignmentComponent({refetchData}: {refetchData: () => void}) {
         {/* Finding */}
         <div>
           <label className="text-sm font-medium">Select Finding to Address</label>
-          <Select onValueChange={(val) => handleChange("finding_id", val)}>
-            <SelectTrigger className="bg-section">
+          <Select disabled={getLoading} onValueChange={(val) => handleChange("finding_id", val)}>
+            <SelectTrigger className="bg-section border-strong">
               <SelectValue placeholder="Choose finding..." />
             </SelectTrigger>
-            <SelectContent className="bg-page">
-              {findingsList.map((finding: any) => (
+            <SelectContent className="bg-page border-strong">
+              {findingsList &&findingsList?.map((finding: any) => (
                 <SelectItem className="bg-page" key={finding.id} value={finding.id}>
                   {finding.title}
                 </SelectItem>
@@ -158,12 +155,12 @@ function QuickCapAssignmentComponent({refetchData}: {refetchData: () => void}) {
         {/* Owner */}
         <div>
           <label className="text-sm font-medium">Responsible Owner</label>
-          <Select onValueChange={(val) => handleChange("owner_id", val)}>
-            <SelectTrigger className="bg-section">
+          <Select disabled={getLoading} onValueChange={(val) => handleChange("owner_id", val)}>
+            <SelectTrigger className="bg-section border-strong">
               <SelectValue placeholder="Select owner..." />
             </SelectTrigger>
-            <SelectContent className="bg-page">
-              {users.map((user: any) => (
+            <SelectContent className="bg-page border-strong">
+              {users && users?.map((user: any) => (
                 <SelectItem className="bg-page" key={user.id} value={user.id}>
                   {user.name}
                 </SelectItem>
@@ -179,10 +176,10 @@ function QuickCapAssignmentComponent({refetchData}: {refetchData: () => void}) {
             defaultValue={form.priority}
             onValueChange={(val) => handleChange("priority", val)}
           >
-            <SelectTrigger className="bg-section">
+            <SelectTrigger className="bg-section border-strong">
               <SelectValue placeholder='Select Priority' />
             </SelectTrigger>
-            <SelectContent className="bg-page">
+            <SelectContent className="bg-page border-strong">
               <SelectItem className="bg-page" value="High">High</SelectItem>
               <SelectItem className="bg-page" value="Medium">Medium</SelectItem>
               <SelectItem className="bg-page" value="Low">Low</SelectItem>
@@ -194,7 +191,7 @@ function QuickCapAssignmentComponent({refetchData}: {refetchData: () => void}) {
         <div>
           <label className="text-sm font-medium">Due Date</label>
           <Input
-            className="bg-section"
+            className="bg-section border-strong"
             type="date"
             value={form.due_at}
             onChange={(e) => handleChange("due_at", e.target.value)}
