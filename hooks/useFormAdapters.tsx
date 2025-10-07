@@ -24,8 +24,8 @@ export const ControlledDate = React.memo(
   ({ field, ...props }: { field: ControllerRenderProps<any, any> } & any) => (
     <DatePicker
       {...props}
-      value={field.value}
-      onChange={(date: Date | null) => field.onChange(date)}
+      date={field.value}
+      onDateChange={(date: Date | undefined) => field.onChange(date)}
     />
   )
 );
