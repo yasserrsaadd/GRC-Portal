@@ -68,7 +68,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
               >
                 <div className='cursor-pointer' onClick={(e) => ClickLogo(e)}>
                   <div className="flex aspect-square size-15 items-center justify-center rounded-lg">
-                    <Image src="/assets/images/logo/light.png" alt="Logo" className='max-w-[50%]' width={45} height={45} />
+                    <Image src="/new-portal-logo.png" alt="Logo" className='max-w-[50%]' width={45} height={45} />
                   </div>
                 </div>
               </SidebarMenuButton>
