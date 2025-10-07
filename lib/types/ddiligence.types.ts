@@ -25,3 +25,18 @@ export interface ScreeningCardTypes {
   details: string[];
   steps: string[];
 }
+
+export interface DDAnalysisCard {
+  id: number;
+  title: string;
+  score: number;
+  category: string;
+  priority: string;
+  sector: string;
+  valuePotential: string;
+  recommendation: string;
+  valueCreationLevers: { id: number; name: string; timeFrame: string; potentialValue: string }[];
+  date: string;
+  details: string[];
+  steps: string[];
+}

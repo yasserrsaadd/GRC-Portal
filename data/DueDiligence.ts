@@ -110,7 +110,7 @@ export const ANALYSIS_CARDS = [
   {
     id: 0,
     title: 'GreenManufacturing Ltd',
-    score: '7.2/10',
+    score: 7.2,
     category: 'Due Diligence',
     priority: 'Medium Risk',
     sector: 'Manufacturing',

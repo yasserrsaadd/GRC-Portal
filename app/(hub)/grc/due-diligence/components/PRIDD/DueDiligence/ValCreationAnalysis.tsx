@@ -6,13 +6,13 @@ import AnalysisCard from './AnalysisCard';
 function ValCreationAnalysis() {
   return (
     <>
-      <div className="mt-5 bg-white dark:bg-[#282828] rounded-xl p-5 border">
+      <div className="mt-5 bg-white dark:bg-[#161616] rounded-md p-5 border border-subtle">
         <div className="flex flex-col gap-5 sm:flex-row items-center justify-between">
           <div className="text-center sm:text-start">
-            <h2 className="font-bold text-2xl text-[#272727] dark:text-white">
+            <h2 className="font-bold text-2xl">
               AI Value Creation Analysis
             </h2>
-            <p className="text-[#8D8D8D] font-semibold">
+            <p className="text-secondery">
               Upload documents for AI-powered value opportunity identification
             </p>
           </div>
