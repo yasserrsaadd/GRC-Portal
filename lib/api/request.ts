@@ -291,6 +291,21 @@ export class Request {
       return Request.handleError(error);
     }
   }
+  
+  @getInstance
+  public static async patch<T = any>(
+    url: string,
+    data?: any,
+    config?: AxiosRequestConfig,
+  ): Promise<ApiResponse<T>> {
+    try {
+      Request.cache.clearByPattern(url.split('/')[1] || url);
+      const response = await Request.axiosInstance.patch<T>(url, data, config);
+      return { data: response.data, success: true };
+    } catch (error: any) {
+      return Request.handleError(error);
+    }
+  }
 
   @getInstance
   public static async delete<T = any>(url: string, config?: AxiosRequestConfig): Promise<ApiResponse<T>> {
