@@ -1,46 +1,63 @@
-/* eslint-disable no-unused-vars */
 "use client";
-import { FiCalendar } from "react-icons/fi";
+import React, { useState } from "react";
+import { CalendarIcon } from "lucide-react";
+import { format } from "date-fns";
+
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
+import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
-import { Button } from "@/components/common";
-import React from "react";
 
-type DatePickerProps = {
-  value?: Date | null;
-  onChange?: (date: Date | null) => void;
+interface DatePickerProps {
+  date?: Date | null;
+  // eslint-disable-next-line no-unused-vars
+  onDateChange?: (selectedDate: Date | undefined) => void;
   placeholder?: string;
-};
+  disabled?: boolean;
+  className?: string;
+}
 
-function DatePickerComponent({ value, onChange, placeholder = "Select date" }: DatePickerProps) {
-  const [open, setOpen] = React.useState(false);
+function DatePicker({
+  date,
+  onDateChange,
+  placeholder = "Select a date",
+  disabled = false,
+  className = ""
+}: DatePickerProps) {
+  const [opened, setOpened] = useState(false);
 
-  const handleSelect = (selectedDate: Date | undefined) => {
-    onChange?.(selectedDate ?? null);
-    setOpen(false);
+  const handleDateChange = (selectedDate: Date | undefined) => {
+    onDateChange?.(selectedDate);
+    setOpened(false);
   };
 
   return (
-    <Popover open={open} onOpenChange={setOpen}>
-      <PopoverTrigger asChild>
-        <Button
-          variant="outlined"
-          className="justify-start text-left font-normal w-full">
-          <span className="text-sm">
-            {value ? value.toLocaleDateString() : placeholder}
-          </span>
-          <FiCalendar className="h-4 w-4 text-gray-600" />
-        </Button>
-      </PopoverTrigger>
-      <PopoverContent align="start" className="p-0 bg-[#fff]">
-        <Calendar mode="single" selected={value ?? undefined} onSelect={handleSelect} />
-      </PopoverContent>
-    </Popover>
+    <div className={`flex gap-2 items-center ${className}`}>
+      <Popover open={opened} onOpenChange={setOpened}>
+        <PopoverTrigger asChild>
+          <Button
+            variant="outline"
+            className="w-auto justify-start text-left font-normal"
+            disabled={disabled}
+          >
+            <CalendarIcon className="mr-2 h-4 w-4" />
+            {date ? format(date, "dd/MM/yyyy") : placeholder}
+          </Button>
+        </PopoverTrigger>
+        <PopoverContent className="w-auto p-0 bg-white dark:bg-[#282828]" align="start">
+          <Calendar
+            mode="single"
+            selected={date ?? undefined}
+            onSelect={handleDateChange}
+            disabled={(date) => date < new Date()}
+          />
+        </PopoverContent>
+      </Popover>
+    </div>
   );
 }
 
-export default React.memo(DatePickerComponent);
+export default DatePicker;

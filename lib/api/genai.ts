@@ -1,4 +1,5 @@
 import { Request } from './request';
+
 export class GenAI {
   // Add your GenAI API methods here
   // Example:
