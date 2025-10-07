@@ -1,22 +1,21 @@
-"use client"
+'use client';
 
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { ResultsTabValue } from "@/lib/types/questionnaire.types";
-import { useEffect, useState } from "react";
-import Loading from "../common/loading";
-import Analytics from "./Analytics";
-import Response from "./Response";
-import { useParams } from "next/navigation";
-
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { ResultsTabValue } from '@/lib/types/questionnaire.types';
+import { useEffect, useState } from 'react';
+import Loading from '../common/loading';
+import Analytics from './Analytics';
+import Response from './Response';
+import { useParams } from 'next/navigation';
 
 // API client using environment variables
 const API_URL = process.env.NEXT_PUBLIC_S3_URL;
 const AUTH_TOKEN = process.env.NEXT_PUBLIC_TOKEN;
 
 const tabs: { value: ResultsTabValue; label: string }[] = [
-  { value: "analytics", label: "Analytics" },
-  { value: "response", label: "Response" },
-]
+  { value: 'analytics', label: 'Analytics' },
+  { value: 'response', label: 'Response' },
+];
 
 function SurveyResults() {
   const params = useParams();
@@ -24,7 +23,12 @@ function SurveyResults() {
 
   const [response, setResponse] = useState<any>(null);
   const [analytics, setAnalytics] = useState<any>(null);
-  const [surveyInfo, setSurveyInfo] = useState<{ title: string; target: string; createdAt: string; totalResponses: number } | null>(null);
+  const [surveyInfo, setSurveyInfo] = useState<{
+    title: string;
+    target: string;
+    createdAt: string;
+    totalResponses: number;
+  } | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -39,20 +43,20 @@ function SurveyResults() {
         const [responsesRes, analyticsRes] = await Promise.all([
           fetch(`${API_URL}/surveys/${surveyId}/responses`, {
             headers: {
-              "Content-Type": "application/json",
-              "Authorization": `Bearer ${AUTH_TOKEN}`
-            }
+              'Content-Type': 'application/json',
+              Authorization: `Bearer ${AUTH_TOKEN}`,
+            },
           }),
           fetch(`${API_URL}/analytics/${surveyId}/completion`, {
             headers: {
-              "Content-Type": "application/json",
-              "Authorization": `Bearer ${AUTH_TOKEN}`
-            }
-          })
+              'Content-Type': 'application/json',
+              Authorization: `Bearer ${AUTH_TOKEN}`,
+            },
+          }),
         ]);
 
-        if (!responsesRes.ok) throw new Error("Failed to fetch responses");
-        if (!analyticsRes.ok) throw new Error("Failed to fetch analytics");
+        if (!responsesRes.ok) throw new Error('Failed to fetch responses');
+        if (!analyticsRes.ok) throw new Error('Failed to fetch analytics');
 
         const responsesData = await responsesRes.json();
         const analyticsData = await analyticsRes.json();
@@ -69,7 +73,6 @@ function SurveyResults() {
             totalResponses: responsesData.length,
           });
         } else {
-
           setSurveyInfo({
             title: 'Survey Is Not Available',
             target: '',
@@ -101,9 +104,9 @@ function SurveyResults() {
 
   const renderTabContent = (value: ResultsTabValue) => {
     switch (value) {
-      case "analytics":
+      case 'analytics':
         return <Analytics survey={response} analytics={analytics} surveyInfo={surveyInfo} />;
-      case "response":
+      case 'response':
         return <Response survey={response} analytics={analytics} surveyInfo={surveyInfo} />;
       default:
         return null;
@@ -111,12 +114,17 @@ function SurveyResults() {
   };
 
   const formattedDate = surveyInfo.createdAt
-    ? new Date(surveyInfo.createdAt).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })
+    ? new Date(surveyInfo.createdAt).toLocaleDateString('en-US', {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric',
+      })
     : 'Date not available';
 
-  const noResponsesMessage = surveyInfo.totalResponses === 0 ? (
-    <p className="text-muted mt-4">No responses yet. Share the survey to collect data!</p>
-  ) : null;
+  const noResponsesMessage =
+    surveyInfo.totalResponses === 0 ? (
+      <p className="text-muted mt-4">No responses yet. Share the survey to collect data!</p>
+    ) : null;
 
   return (
     <Tabs defaultValue="analytics" className="mt-8 flex flex-col">
@@ -126,7 +134,8 @@ function SurveyResults() {
             {surveyInfo.title}
           </h2>
           <p suppressHydrationWarning className="text-secondery">
-            {formattedDate} • {surveyInfo.totalResponses} {surveyInfo.totalResponses === 1 ? 'response' : 'responses'}
+            {formattedDate} • {surveyInfo.totalResponses}{' '}
+            {surveyInfo.totalResponses === 1 ? 'response' : 'responses'}
           </p>
           {noResponsesMessage}
         </div>

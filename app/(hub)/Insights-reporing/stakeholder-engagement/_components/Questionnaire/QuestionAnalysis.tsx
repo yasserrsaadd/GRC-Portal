@@ -1,31 +1,14 @@
-"use client"
+'use client';
 
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card"
-import {
-  ChartConfig,
-  ChartContainer,
-  ChartTooltip,
-} from "@/components/ui/chart"
-import {
-  Bar,
-  BarChart,
-  CartesianGrid,
-  XAxis,
-  YAxis,
-  ResponsiveContainer,
-} from "recharts"
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import { useState } from "react";
-import { Button } from "@/components/common";
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { BsStars } from "react-icons/bs";
-import { Question } from "@/lib/types/questionnaire.types";
-
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { ChartConfig, ChartContainer, ChartTooltip } from '@/components/ui/chart';
+import { Bar, BarChart, CartesianGrid, XAxis, YAxis, ResponsiveContainer } from 'recharts';
+import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+import { useState } from 'react';
+import { Button } from '@/components/common';
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import { BsStars } from 'react-icons/bs';
+import { Question } from '@/lib/types/questionnaire.types';
 
 const AUTH_TOKEN = process.env.NEXT_PUBLIC_TOKEN;
 
@@ -40,9 +23,9 @@ interface QuestionAnalysisProps {
 function QuestionAnalysis({ analytics }: QuestionAnalysisProps) {
   const { questionWiseAnalysis } = analytics || { questionWiseAnalysis: [] };
 
-  const [aiSummary, setAiSummary] = useState("");
+  const [aiSummary, setAiSummary] = useState('');
   const [open, setOpen] = useState(false);
-  const [currentQuestionText, setCurrentQuestionText] = useState("");
+  const [currentQuestionText, setCurrentQuestionText] = useState('');
 
   if (!questionWiseAnalysis || questionWiseAnalysis.length === 0) {
     return (
@@ -55,24 +38,24 @@ function QuestionAnalysis({ analytics }: QuestionAnalysisProps) {
   const getAISummary = async (question: string, answers: string[]) => {
     try {
       if (!answers || !Array.isArray(answers)) {
-        throw new Error("Answers must be provided as an array");
+        throw new Error('Answers must be provided as an array');
       }
 
       // Prepare the request body
       const requestBody = {
-        processor: "survey",
+        processor: 'survey',
         resources: {
           question: question,
           answers: answers,
-          output_type: "shorten",
+          output_type: 'shorten',
         },
       };
 
-      const response = await fetch("https://gen-ai0-staging.azurewebsites.net/process_request", {
-        method: "POST",
+      const response = await fetch('https://gen-ai0-staging.azurewebsites.net/process_request', {
+        method: 'POST',
         headers: {
-          "Authorization": `Bearer ${AUTH_TOKEN}`,
-          "Content-Type": "application/json",
+          Authorization: `Bearer ${AUTH_TOKEN}`,
+          'Content-Type': 'application/json',
         },
         body: JSON.stringify(requestBody),
       });
@@ -84,17 +67,17 @@ function QuestionAnalysis({ analytics }: QuestionAnalysisProps) {
       const data = await response.json();
 
       if (!data?.ai_response?.overview) {
-        throw new Error("Invalid response structure from AI service");
+        throw new Error('Invalid response structure from AI service');
       }
 
       const summary = data.ai_response.overview;
       setAiSummary(summary);
-      console.log("AI Summary:", summary);
+      console.log('AI Summary:', summary);
       return summary;
     } catch (error) {
-      console.error("Error getting AI summary:", error);
+      console.error('Error getting AI summary:', error);
 
-      setAiSummary("Unable to generate summary at this time. Please try again later.");
+      setAiSummary('Unable to generate summary at this time. Please try again later.');
       return null;
     }
   };
@@ -106,10 +89,9 @@ function QuestionAnalysis({ analytics }: QuestionAnalysisProps) {
     setOpen(true);
   };
 
-
   const renderQuestionCard = (question: Question, index: number) => {
     const chartConfig: ChartConfig = {
-      responses: { label: "Responses", color: "#07838F" },
+      responses: { label: 'Responses', color: '#07838F' },
     };
 
     const CustomTooltipContent = ({ active, payload, label }: any) => {
@@ -117,9 +99,7 @@ function QuestionAnalysis({ analytics }: QuestionAnalysisProps) {
         return (
           <div className="border border-border rounded-md p-2 bg-white shadow-sm">
             <p className="text-sm font-medium text-foreground">{label}</p>
-            <p className="text-sm text-accent">
-              {payload[0].value} responses
-            </p>
+            <p className="text-sm text-accent">{payload[0].value} responses</p>
           </div>
         );
       }
@@ -136,10 +116,12 @@ function QuestionAnalysis({ analytics }: QuestionAnalysisProps) {
           {question.textResponses.map((response, idx) => (
             <li key={idx} className="flex items-center space-x-3">
               <Avatar className="h-6 w-6 flex-shrink-0  bg-[#E8F3FC]">
-                <AvatarFallback className="h-6 w-6 text-sm text-[#228BE6]">{idx + 1}</AvatarFallback>
+                <AvatarFallback className="h-6 w-6 text-sm text-[#228BE6]">
+                  {idx + 1}
+                </AvatarFallback>
               </Avatar>
               <div className="flex-1">
-                <p className="text-sm">{response || "No response provided"}</p>
+                <p className="text-sm">{response || 'No response provided'}</p>
               </div>
             </li>
           ))}
@@ -190,18 +172,23 @@ function QuestionAnalysis({ analytics }: QuestionAnalysisProps) {
     };
 
     return (
-      <Card key={question.questionId} className="mb-6 bg-white shadow-sm rounded-md border-subtle p-4 dark:bg-[#161616]">
+      <Card
+        key={question.questionId}
+        className="mb-6 bg-white shadow-sm rounded-md border-subtle p-4 dark:bg-[#161616]"
+      >
         <CardHeader className="p-0">
           <div className="flex items-center gap-4">
             <Avatar className="h-8 w-8 flex-shrink-0 bg-[#E8F3FC]">
-              <AvatarFallback className="h-8 w-8 text-lg text-[#228BE6]">{index + 1}</AvatarFallback>
+              <AvatarFallback className="h-8 w-8 text-lg text-[#228BE6]">
+                {index + 1}
+              </AvatarFallback>
             </Avatar>
             <CardTitle className="text-lg">{question.questionText}</CardTitle>
           </div>
         </CardHeader>
         <hr className="border-subtle" />
         <CardContent className="pt-6">
-          {question.type === "text" ? (
+          {question.type === 'text' ? (
             <>
               {/* Generate AI Summary */}
               <div className="flex justify-end mb-4">
@@ -209,16 +196,18 @@ function QuestionAnalysis({ analytics }: QuestionAnalysisProps) {
                   variant="PRIMARY"
                   size="sm"
                   className="flex items-center gap-2 bg-[#cfe8e6] text-[#1C889C] hover:bg-[#cfe8e6]/90"
-                  onClick={() => handleGenerateSummary(question.questionText, question.textResponses || [])}
+                  onClick={() =>
+                    handleGenerateSummary(question.questionText, question.textResponses || [])
+                  }
                 >
                   <BsStars />
                   <span>Generate AI Summary</span>
                 </Button>
               </div>
-              <h4 className="text-sm font-semibold mb-3">Text Responses ({question.responseCount})</h4>
-              <div className="max-h-64 overflow-y-auto">
-                {renderTextResponses()}
-              </div>
+              <h4 className="text-sm font-semibold mb-3">
+                Text Responses ({question.responseCount})
+              </h4>
+              <div className="max-h-64 overflow-y-auto">{renderTextResponses()}</div>
             </>
           ) : (
             renderBarChart()
@@ -248,7 +237,7 @@ function QuestionAnalysis({ analytics }: QuestionAnalysisProps) {
         <p className="text-muted mb-8">Detailed breakdown of responses by question</p>
         <div>
           {questionWiseAnalysis.map((question: Question, index: number) =>
-            renderQuestionCard(question, index)
+            renderQuestionCard(question, index),
           )}
         </div>
       </div>
@@ -256,4 +245,4 @@ function QuestionAnalysis({ analytics }: QuestionAnalysisProps) {
   );
 }
 
-export default QuestionAnalysis
+export default QuestionAnalysis;

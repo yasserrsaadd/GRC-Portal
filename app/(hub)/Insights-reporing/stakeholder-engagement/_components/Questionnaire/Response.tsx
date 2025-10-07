@@ -1,28 +1,17 @@
-"use client"
+'use client';
 
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
-} from "@/components/ui/accordion"
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card"
-import { Avatar, AvatarFallback } from "@/components/ui/avatar"
-import { Badge } from "@/components/ui/badge"
-import {
-  Alert,
-  AlertDescription,
-} from "@/components/ui/alert"
-import {
-  CalendarIcon,
-} from "lucide-react"
-import { AnalyticsProps } from "@/lib/types/questionnaire.types"
+} from '@/components/ui/accordion';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+import { Badge } from '@/components/ui/badge';
+import { Alert, AlertDescription } from '@/components/ui/alert';
+import { CalendarIcon } from 'lucide-react';
+import { AnalyticsProps } from '@/lib/types/questionnaire.types';
 
 function Response({ survey, analytics }: AnalyticsProps) {
   const responses = survey || [];
@@ -32,7 +21,8 @@ function Response({ survey, analytics }: AnalyticsProps) {
       <Alert className="mt-5 bg-[#228BE6] text-white font-semibold p-4">
         <AlertDescription className="flex items-center gap-2">
           <CalendarIcon size={24} />
-          This survey hasn&apos;t received any responses yet. Check back later or share the survey with more participants.
+          This survey hasn&apos;t received any responses yet. Check back later or share the survey
+          with more participants.
         </AlertDescription>
       </Alert>
     );
@@ -44,7 +34,7 @@ function Response({ survey, analytics }: AnalyticsProps) {
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
           <h3 className="text-xl font-semibold">
-            {responses.length} {responses.length === 1 ? "Response" : "Responses"}
+            {responses.length} {responses.length === 1 ? 'Response' : 'Responses'}
           </h3>
         </div>
         <Badge variant="default" className="bg-[#40C057] text-white">
@@ -58,7 +48,7 @@ function Response({ survey, analytics }: AnalyticsProps) {
             <div className="flex items-center gap-3">
               <Avatar className="h-10 w-10  bg-[#E8F3FC]">
                 <AvatarFallback className="text-[#228BE6]">
-                  {response.whoResponse ? response.whoResponse.charAt(0).toUpperCase() : "R"}
+                  {response.whoResponse ? response.whoResponse.charAt(0).toUpperCase() : 'R'}
                 </AvatarFallback>
               </Avatar>
               <div>
@@ -67,12 +57,19 @@ function Response({ survey, analytics }: AnalyticsProps) {
                 </CardTitle>
                 <CardDescription className="flex items-center gap-1 text-xs">
                   <CalendarIcon className="h-3 w-3" />
-                  {new Date(response.createdAt).toLocaleDateString()} at {new Date(response.createdAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
+                  {new Date(response.createdAt).toLocaleDateString()} at{' '}
+                  {new Date(response.createdAt).toLocaleTimeString([], {
+                    hour: '2-digit',
+                    minute: '2-digit',
+                  })}
                 </CardDescription>
               </div>
             </div>
-            <Badge variant="outline" className="text-sm bg-[#228BE6] border-none text-white uppercase">
-              {response.survey?.target || "General"}
+            <Badge
+              variant="outline"
+              className="text-sm bg-[#228BE6] border-none text-white uppercase"
+            >
+              {response.survey?.target || 'General'}
             </Badge>
           </CardHeader>
           <CardContent className="p-0">
@@ -84,19 +81,25 @@ function Response({ survey, analytics }: AnalyticsProps) {
                     <div className="flex items-center justify-between w-full">
                       <span className="text-left text-sm font-medium">{answer.question?.text}</span>
                       <Badge
-                        variant={answer.response ? "default" : "secondary"}
-                        className={answer.response ? "bg-[#40C057] text-white" : "border-subtle"}
+                        variant={answer.response ? 'default' : 'secondary'}
+                        className={answer.response ? 'bg-[#40C057] text-white' : 'border-subtle'}
                       >
-                        {answer.response ? "Answered" : "No answer"}
+                        {answer.response ? 'Answered' : 'No answer'}
                       </Badge>
                     </div>
                   </AccordionTrigger>
                   <AccordionContent className="px-4 py-3 space-y-2 bg-[#E8F3FC] dark:bg-[#161619]">
                     <div className="flex items-center gap-2">
-                      <Badge variant={answer.question?.required ? "destructive" : "secondary"} className="text-xs bg-[#FA5252] text-white uppercase">
-                        {answer.question?.required ? "Required" : "Optional"}
+                      <Badge
+                        variant={answer.question?.required ? 'destructive' : 'secondary'}
+                        className="text-xs bg-[#FA5252] text-white uppercase"
+                      >
+                        {answer.question?.required ? 'Required' : 'Optional'}
                       </Badge>
-                      <Badge variant="outline" className="text-xs bg-[#868E96] uppercase text-white border-none">
+                      <Badge
+                        variant="outline"
+                        className="text-xs bg-[#868E96] uppercase text-white border-none"
+                      >
                         {answer.question?.type}
                       </Badge>
                     </div>
@@ -118,4 +121,4 @@ function Response({ survey, analytics }: AnalyticsProps) {
   );
 }
 
-export default Response
+export default Response;

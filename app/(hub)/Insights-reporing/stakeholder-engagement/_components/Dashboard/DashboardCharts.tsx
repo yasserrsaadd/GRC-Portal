@@ -1,12 +1,7 @@
-"use client"
+'use client';
 
-import { Bar, BarChart, CartesianGrid, XAxis } from "recharts"
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card"
+import { Bar, BarChart, CartesianGrid, XAxis } from 'recharts';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import {
   ChartConfig,
   ChartContainer,
@@ -14,9 +9,8 @@ import {
   ChartLegendContent,
   ChartTooltip,
   ChartTooltipContent,
-} from "@/components/ui/chart"
-import { MonthlyInfo } from "@/lib/types/stakeholder.types"
-
+} from '@/components/ui/chart';
+import { MonthlyInfo } from '@/lib/types/stakeholder.types';
 
 type DashboardChartsProps = {
   data: MonthlyInfo[];
@@ -24,33 +18,43 @@ type DashboardChartsProps = {
 
 const chartConfig = {
   total: {
-    label: "Total",
-    color: "#25E7A1",
+    label: 'Total',
+    color: '#25E7A1',
   },
   closed: {
-    label: "Closed",
-    color: "var(--chart-2)",
+    label: 'Closed',
+    color: 'var(--chart-2)',
   },
-} satisfies ChartConfig
+} satisfies ChartConfig;
 
 // Helper function to convert month number to short month name
 const getMonthName = (month: number): string => {
   const monthNames = [
-    "Jan", "Feb", "Mar", "Apr", "May", "Jun",
-    "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"
-  ]
-  return monthNames[month - 1] || "Unknown"
-}
+    'Jan',
+    'Feb',
+    'Mar',
+    'Apr',
+    'May',
+    'Jun',
+    'Jul',
+    'Aug',
+    'Sep',
+    'Oct',
+    'Nov',
+    'Dec',
+  ];
+  return monthNames[month - 1] || 'Unknown';
+};
 
-function DashboardCharts({data}:DashboardChartsProps) {
-    const chartData = data.map((item) => ({
+function DashboardCharts({ data }: DashboardChartsProps) {
+  const chartData = data.map((item) => ({
     month: getMonthName(item.month),
     total: item.total,
     closed: item.closed,
-  }))
-  
+  }));
+
   return (
-    <div className='mt-8 bg-white dark:bg-[#161616] rounded-md shadow-md'>
+    <div className="mt-8 bg-white dark:bg-[#161616] rounded-md shadow-md">
       <Card className="border-0 shadow-none h-[300px]">
         <CardHeader>
           <CardTitle>Total Interactions</CardTitle>
@@ -66,10 +70,7 @@ function DashboardCharts({data}:DashboardChartsProps) {
                 axisLine={false}
                 tickFormatter={(value) => value.slice(0, 3)}
               />
-              <ChartTooltip
-                cursor={false}
-                content={<ChartTooltipContent indicator="dashed" />}
-              />
+              <ChartTooltip cursor={false} content={<ChartTooltipContent indicator="dashed" />} />
               <ChartLegend content={<ChartLegendContent />} />
               <Bar dataKey="total" fill="#25E7A1" radius={4} />
               <Bar dataKey="closed" fill="#00C0A9" radius={4} />
@@ -77,9 +78,8 @@ function DashboardCharts({data}:DashboardChartsProps) {
           </ChartContainer>
         </CardContent>
       </Card>
-
     </div>
-  )
+  );
 }
 
-export default DashboardCharts
+export default DashboardCharts;

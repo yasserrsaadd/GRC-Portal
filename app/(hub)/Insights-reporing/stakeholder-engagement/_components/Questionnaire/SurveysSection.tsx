@@ -1,7 +1,7 @@
-"use client"
+'use client';
 
-import { Survey } from "@/lib/types/questionnaire.types";
-import Link from "next/link"
+import { Survey } from '@/lib/types/questionnaire.types';
+import Link from 'next/link';
 
 interface SurveysSectionProps {
   surveys: Survey[];
@@ -21,15 +21,13 @@ function SurveysSection({ surveys }: SurveysSectionProps) {
             <p className="text-secondery mt-2">{survey.description}</p>
             <p className="text-secondery mt-2">Target: {survey.target}</p>
             <p className="text-secondery mt-2">
-              One Time Response: {survey.oneTimeresponse ? "Yes" : "No"}
+              One Time Response: {survey.oneTimeresponse ? 'Yes' : 'No'}
             </p>
-            <p className="text-secondery mt-2">
-              Active: {survey.isActive ? "Yes" : "No"}
-            </p>
+            <p className="text-secondery mt-2">Active: {survey.isActive ? 'Yes' : 'No'}</p>
           </Link>
         ))}
     </div>
-  )
+  );
 }
 
-export default SurveysSection
+export default SurveysSection;

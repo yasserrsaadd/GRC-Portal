@@ -1,20 +1,20 @@
-"use client"
+'use client';
 
-import { useState } from "react";
-import { useForm } from "react-hook-form";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { useAlert } from "@/context/alert-context";
-import { CreateQuesTabValue, QuestGroup } from "@/lib/types/questionnaire.types";
-import SurveyBuilder from "../_components/Questionnaire/SurveyBuilder";
-import SurveyPreview from "../_components/Questionnaire/SurveyPreview";
+import { useState } from 'react';
+import { useForm } from 'react-hook-form';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { useAlert } from '@/context/alert-context';
+import { CreateQuesTabValue, QuestGroup } from '@/lib/types/questionnaire.types';
+import SurveyBuilder from '../_components/Questionnaire/SurveyBuilder';
+import SurveyPreview from '../_components/Questionnaire/SurveyPreview';
 
 // API client using environment variables
 const API_URL = process.env.NEXT_PUBLIC_S3_URL;
 const AUTH_TOKEN = process.env.NEXT_PUBLIC_TOKEN;
 
 const tabs: { value: CreateQuesTabValue; label: string }[] = [
-  { value: "builder", label: "Builder" },
-  { value: "preview", label: "Preview" },
+  { value: 'builder', label: 'Builder' },
+  { value: 'preview', label: 'Preview' },
 ];
 
 interface FormData {
@@ -26,15 +26,13 @@ interface FormData {
 
 const Page = () => {
   const { addAlert } = useAlert();
-  const [activeTab, setActiveTab] = useState<CreateQuesTabValue>("builder");
+  const [activeTab, setActiveTab] = useState<CreateQuesTabValue>('builder');
   const [groups, setGroups] = useState<QuestGroup[]>([
     {
       id: Date.now(),
-      groupTitle: "",
-      groupDescription: "",
-      questions: [
-        { text: "", type: "checkbox" as const, options: [""], required: false },
-      ],
+      groupTitle: '',
+      groupDescription: '',
+      questions: [{ text: '', type: 'checkbox' as const, options: [''], required: false }],
     },
   ]);
 
@@ -48,43 +46,42 @@ const Page = () => {
     reset,
   } = useForm<FormData>({
     defaultValues: {
-      title: "",
-      description: "",
+      title: '',
+      description: '',
       oneTimeresponse: true,
-      target: "",
+      target: '',
     },
   });
 
-  const oneTimeresponse = watch("oneTimeresponse");
+  const oneTimeresponse = watch('oneTimeresponse');
 
   // onSubmit handler
   const onSubmit = async (data: FormData) => {
     try {
       const validGroups = groups.map((group) => ({
-        groupTitle: group.groupTitle || "",
-        groupDescription: group.groupDescription || "",
+        groupTitle: group.groupTitle || '',
+        groupDescription: group.groupDescription || '',
         questions: (group.questions || []).map((q) => ({
-          text: q.text || "",
+          text: q.text || '',
           type: q.type,
           required: q.required || false,
-          ...(q.type !== "text" && { options: q.options || [] }),
+          ...(q.type !== 'text' && { options: q.options || [] }),
         })),
       }));
 
       const payload = {
-        title: data.title || "",
-        description: data.description || "",
-        target: data.target || "",
+        title: data.title || '',
+        description: data.description || '',
+        target: data.target || '',
         oneTimeresponse: !!data.oneTimeresponse,
         groups: validGroups,
       };
 
-
       const response = await fetch(`${API_URL}/surveys`, {
-        method: "POST",
+        method: 'POST',
         headers: {
-          "Content-Type": "application/json",
-          "Authorization": `Bearer ${AUTH_TOKEN}`,
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${AUTH_TOKEN}`,
         },
         body: JSON.stringify(payload),
       });
@@ -95,26 +92,24 @@ const Page = () => {
 
       addAlert({
         type: 'success',
-        title: "Success!",
-        description: "Survey created successfully.",
+        title: 'Success!',
+        description: 'Survey created successfully.',
       });
 
       reset();
       setGroups([
         {
           id: Date.now(),
-          groupTitle: "",
-          groupDescription: "",
-          questions: [
-            { text: "", type: "checkbox" as const, options: [""], required: false },
-          ],
+          groupTitle: '',
+          groupDescription: '',
+          questions: [{ text: '', type: 'checkbox' as const, options: [''], required: false }],
         },
       ]);
     } catch (error) {
       addAlert({
         type: 'error',
-        title: "Error!",
-        description: "Failed to create survey. Please, add a group of questions.",
+        title: 'Error!',
+        description: 'Failed to create survey. Please, add a group of questions.',
       });
     }
   };
@@ -122,28 +117,22 @@ const Page = () => {
   const handleAddGroup = () => {
     const newGroup = {
       id: Date.now(),
-      groupTitle: "",
-      groupDescription: "",
-      questions: [
-        { text: "", type: "checkbox" as const, options: [""], required: false },
-      ],
+      groupTitle: '',
+      groupDescription: '',
+      questions: [{ text: '', type: 'checkbox' as const, options: [''], required: false }],
     };
     setGroups([...groups, newGroup]);
   };
 
   const handleGroupTitleChange = (groupId: number, value: string) => {
     setGroups(
-      groups.map((group) =>
-        group.id === groupId ? { ...group, groupTitle: value } : group
-      )
+      groups.map((group) => (group.id === groupId ? { ...group, groupTitle: value } : group)),
     );
   };
 
   const handleGroupDescriptionChange = (groupId: number, value: string) => {
     setGroups(
-      groups.map((group) =>
-        group.id === groupId ? { ...group, groupDescription: value } : group
-      )
+      groups.map((group) => (group.id === groupId ? { ...group, groupDescription: value } : group)),
     );
   };
 
@@ -151,8 +140,8 @@ const Page = () => {
     if (groups.length === 1) {
       addAlert({
         type: 'error',
-        title: "Warning",
-        description: "You need at least one group in your survey.",
+        title: 'Warning',
+        description: 'You need at least one group in your survey.',
       });
       return;
     }
@@ -164,23 +153,22 @@ const Page = () => {
       groups.map((group) =>
         group.id === groupId
           ? {
-            ...group,
-            questions: [
-              ...group.questions,
-              { text: "", type: "checkbox" as const, options: [""], required: false },
-            ],
-          }
-          : group
-      )
+              ...group,
+              questions: [
+                ...group.questions,
+                { text: '', type: 'checkbox' as const, options: [''], required: false },
+              ],
+            }
+          : group,
+      ),
     );
   };
-
 
   const handleQuestionChange = (
     groupId: number,
     questionIndex: number,
     field: string,
-    value: any
+    value: any,
   ) => {
     setGroups(
       groups.map((group) => {
@@ -188,22 +176,22 @@ const Page = () => {
           const newQuestions = [...group.questions];
           newQuestions[questionIndex][field] = value;
 
-          if (field === "type" && value === "text") {
+          if (field === 'type' && value === 'text') {
             newQuestions[questionIndex].options = [];
           }
           if (
-            field === "type" &&
-            (value === "radio" || value === "checkbox") &&
+            field === 'type' &&
+            (value === 'radio' || value === 'checkbox') &&
             (!newQuestions[questionIndex].options ||
               newQuestions[questionIndex].options.length === 0)
           ) {
-            newQuestions[questionIndex].options = [""];
+            newQuestions[questionIndex].options = [''];
           }
 
           return { ...group, questions: newQuestions };
         }
         return group;
-      })
+      }),
     );
   };
 
@@ -211,7 +199,7 @@ const Page = () => {
     groupId: number,
     questionIndex: number,
     optionIndex: number,
-    value: string
+    value: string,
   ) => {
     setGroups(
       groups.map((group) => {
@@ -221,7 +209,7 @@ const Page = () => {
           return { ...group, questions: newQuestions };
         }
         return group;
-      })
+      }),
     );
   };
 
@@ -230,11 +218,11 @@ const Page = () => {
       groups.map((group) => {
         if (group.id === groupId) {
           const newQuestions = [...group.questions];
-          newQuestions[questionIndex].options.push("");
+          newQuestions[questionIndex].options.push('');
           return { ...group, questions: newQuestions };
         }
         return group;
-      })
+      }),
     );
   };
 
@@ -247,12 +235,12 @@ const Page = () => {
 
           const updatedQuestions = newQuestions.length
             ? newQuestions
-            : [{ text: "", type: "checkbox" as const, options: [""], required: false }];
+            : [{ text: '', type: 'checkbox' as const, options: [''], required: false }];
 
           return { ...group, questions: updatedQuestions };
         }
         return group;
-      })
+      }),
     );
   };
 
@@ -269,7 +257,7 @@ const Page = () => {
           return { ...group, questions: newQuestions };
         }
         return group;
-      })
+      }),
     );
   };
 
@@ -287,14 +275,14 @@ const Page = () => {
           return { ...group, questions: newQuestions };
         }
         return group;
-      })
+      }),
     );
   };
 
   // Render tab content
   const renderTabContent = () => {
     switch (activeTab) {
-      case "builder":
+      case 'builder':
         return (
           <SurveyBuilder
             id="new-survey"
@@ -318,11 +306,11 @@ const Page = () => {
             onSubmit={handleSubmit(onSubmit)}
           />
         );
-      case "preview":
+      case 'preview':
         return (
           <SurveyPreview
-            surveyTitle={watch("title")}
-            surveyDescription={watch("description")}
+            surveyTitle={watch('title')}
+            surveyDescription={watch('description')}
             groups={groups}
           />
         );
@@ -332,7 +320,11 @@ const Page = () => {
   };
 
   return (
-    <Tabs value={activeTab} onValueChange={(value: string) => setActiveTab(value as CreateQuesTabValue)} className="mt-8 flex flex-col">
+    <Tabs
+      value={activeTab}
+      onValueChange={(value: string) => setActiveTab(value as CreateQuesTabValue)}
+      className="mt-8 flex flex-col"
+    >
       <TabsList className="flex justify-between w-full h-auto gap-4 items-start">
         <h1 className="font-bold text-3xl text-accent flex-1">Survey System</h1>
         <div className="flex gap-4 flex-shrink-0">

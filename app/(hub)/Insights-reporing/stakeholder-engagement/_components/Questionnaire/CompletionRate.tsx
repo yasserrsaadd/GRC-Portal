@@ -1,27 +1,10 @@
-"use client"
+'use client';
 
-import { Badge } from "@/components/ui/badge";
-import { Progress } from "@/components/ui/progress";
-import {
-  Line,
-  LineChart,
-  CartesianGrid,
-  XAxis,
-  YAxis,
-  ResponsiveContainer,
-} from "recharts"
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card"
-import {
-  ChartConfig,
-  ChartContainer,
-  ChartTooltip,
-} from "@/components/ui/chart"
+import { Badge } from '@/components/ui/badge';
+import { Progress } from '@/components/ui/progress';
+import { Line, LineChart, CartesianGrid, XAxis, YAxis, ResponsiveContainer } from 'recharts';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { ChartConfig, ChartContainer, ChartTooltip } from '@/components/ui/chart';
 
 interface CompletionRateProps {
   analytics: any;
@@ -32,17 +15,16 @@ function CompletionRate({ analytics }: CompletionRateProps) {
   const averageCompletion = completionStats?.averageCompletion || 0;
 
   // Prepare data for the line chart
-  const completionData = completionStats?.completionDistribution?.map(
-    (item: any, index: number) => ({
+  const completionData =
+    completionStats?.completionDistribution?.map((item: any, index: number) => ({
       respondent: `Response #${index + 1}`,
       completion: item.percentage || 0,
-    })
-  ) || [];
+    })) || [];
 
   const chartConfig: ChartConfig = {
     completion: {
-      label: "Completion %",
-      color: "#4DABF7",
+      label: 'Completion %',
+      color: '#4DABF7',
     },
   };
 
@@ -52,9 +34,7 @@ function CompletionRate({ analytics }: CompletionRateProps) {
       return (
         <div className="border rounded-md p-2 shadow-sm">
           <p className="text-sm font-medium">{label}</p>
-          <p className="text-sm font-semibold text-[#4DABF7]">
-            {payload[0].value}% completed
-          </p>
+          <p className="text-sm font-semibold text-[#4DABF7]">{payload[0].value}% completed</p>
         </div>
       );
     }
@@ -65,10 +45,12 @@ function CompletionRate({ analytics }: CompletionRateProps) {
     <div className="mt-8 border border-subtle rounded-md bg-white dark:bg-[#161616] overflow-hidden shadow-sm">
       <div className=" p-4">
         <div className="flex justify-between items-center pb-2">
-          <span className="text-xs font-medium uppercase text-muted-foreground">Completion Rate</span>
+          <span className="text-xs font-medium uppercase text-muted-foreground">
+            Completion Rate
+          </span>
           <Badge
-            variant={averageCompletion >= 80 ? "default" : "secondary"}
-            className={`text-xs text-white ${averageCompletion >= 80 ? "bg-[#40C057]" : "bg-[#228BE6]"}`}
+            variant={averageCompletion >= 80 ? 'default' : 'secondary'}
+            className={`text-xs text-white ${averageCompletion >= 80 ? 'bg-[#40C057]' : 'bg-[#228BE6]'}`}
           >
             {averageCompletion}%
           </Badge>
@@ -84,7 +66,9 @@ function CompletionRate({ analytics }: CompletionRateProps) {
         <Card className="border-0 rounded-none">
           <CardHeader>
             <CardTitle>Completion by Respondent</CardTitle>
-            <CardDescription className="text-muted">Percentage completed per response</CardDescription>
+            <CardDescription className="text-muted">
+              Percentage completed per response
+            </CardDescription>
           </CardHeader>
           <CardContent>
             <ChartContainer config={chartConfig} className="h-[200px] w-full">
@@ -115,7 +99,7 @@ function CompletionRate({ analytics }: CompletionRateProps) {
                     dataKey="completion"
                     stroke="var(--color-completion)"
                     strokeWidth={2}
-                    dot={{ fill: "var(--color-completion)", r: 4 }}
+                    dot={{ fill: 'var(--color-completion)', r: 4 }}
                     activeDot={{ r: 6 }}
                   />
                 </LineChart>
@@ -125,7 +109,7 @@ function CompletionRate({ analytics }: CompletionRateProps) {
         </Card>
       </div>
     </div>
-  )
+  );
 }
 
-export default CompletionRate
+export default CompletionRate;
