@@ -207,6 +207,7 @@
   --bg-color-success-soft: var(--bg-success-soft);
   --bg-color-warning-soft: var(--bg-warning-soft);
   --bg-color-brand-light: var(--bg-brand-light);
+  --bg-color-error: #c92f41;
 
   /****** Borders (pick subtle → default → strong based on needed contrast) ******/
   --border-color-default: var(--border-default); /* Standard container/input borders. Cards, panels, fields at rest. */

@@ -2,20 +2,38 @@ import Request from "./request";
 
 export interface QuickCapAssignmentForm {
   title?: string;
-  description?: string;
+  evaluation?: string;
   evidence?: any | null;
   finding_id?: string;
-  due_at: string;
-  priority: string;
-  owner_id: string;
-  id?: number | string;
-  status?: string;
+  due_at: string | Date | null;
+  priority: string | undefined;
+  owner_id: number | string| undefined;
+  id?: number | undefined;
+  status?: string | undefined
 }
 
 export interface RemediationStatusUpdate {
   remediation_ids: number[];
   status?: string;
 }
+
+interface FindingFormData {
+  title: string;
+  description: string;
+  controlDescription: string;
+  evaluation_id: string;
+  owner: string | number;
+  evidence?: any | null;
+  gapIdentified: string;
+  riskLevel: string;
+  recommendations: string;
+  recommendationPlan: string;
+  status: string;
+  dueDate: string;
+}
+
+
+
 
 
 class Audit {
@@ -51,16 +69,36 @@ class Audit {
   }
 
 
-  // async updateRemediationData(data: RemediationStatusUpdate) {
-  //   const response = await Request.patch(`/audit-management/remediations/bulk/status`,data);
-  //   return response.data;
-  // }
+  async updateRemediationData(id: number,data: QuickCapAssignmentForm) {
+    const response = await Request.patch(`/audit-management/remediations/${id}`,data);
+    return response.data;
+  }
 
   
   async deleteRemediations(data: RemediationStatusUpdate) {
     const response = await Request.post(`/audit-management/remediations/bulk/delete`,data);
     return response.data;
   }
+  
+  async createFinding(data: FindingFormData) {
+    try {
+      const response = await Request.post(`/audit-management/findings`, data);
+      return response.data;
+    } catch (error) {
+      return error;
+    }
+  }
+  
+  async getFinding() {
+    const response = await Request.get(`/audit-management/findings`);
+    return response.data;
+  }
+  
+  async getRelatedStrategiesData() {
+    const response = await Request.get(`/audit-management/evaluations`);
+    return response.data;
+  }
+
   
 }
 
