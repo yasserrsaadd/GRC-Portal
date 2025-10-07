@@ -40,7 +40,7 @@ import MultiselectFilter from "./MultiselectFilter";
 import { IoIosCheckmarkCircleOutline } from "react-icons/io";
 import { toast } from "sonner";
 import axios from "axios";
-import { TagsInput } from "@/components/ui/tags-input";
+// import { TagsInput } from "@/components/ui/tags-input";
 
 export default function MaterialityReadinessTable() {
   // Custom scrollbar styles
@@ -561,7 +561,7 @@ export default function MaterialityReadinessTable() {
               </div>
             </TableCell>
             {/* Action Items columns */}
-            <TableCell
+            {/* <TableCell
               className={`px-3 align-top ${!value.includes("Action Items") ? "hidden" : ""
                 }`}
             >
@@ -593,7 +593,7 @@ export default function MaterialityReadinessTable() {
                   ""
                 )}
               </div>
-            </TableCell>
+            </TableCell> */}
 
             <TableCell
               className={`px-3 align-top ${!value.includes("Owner") ? "hidden" : ""
@@ -611,7 +611,7 @@ export default function MaterialityReadinessTable() {
               </div>
             </TableCell>
             {/* DueDate input */}
-            <TableCell
+            {/* <TableCell
               className={`px-3 align-top ${!value.includes("DueDate") ? "hidden" : ""
                 }`}
             >
@@ -640,7 +640,7 @@ export default function MaterialityReadinessTable() {
                   ""
                 )}
               </div>
-            </TableCell>
+            </TableCell> */}
           </TableRow>
         </React.Fragment>
       );
@@ -652,7 +652,9 @@ export default function MaterialityReadinessTable() {
       <div className="w-full">
         <style dangerouslySetInnerHTML={{ __html: scrollbarStyles }} />
         {!sortedData ? (
-          <Spinner />
+          <div className="w-full flex items-center justify-center h-screen">
+            <Spinner className="size-8 text-[#07838F]" />
+          </div>
         ) : (
           <div className="flex flex-col">
             <h1 className="hidden mb-3 text-center capitalize md:block">
@@ -700,21 +702,6 @@ export default function MaterialityReadinessTable() {
                   <Table className=" min-w-max dark:bg-[#282828] dark:text-white border-collapse border-spacing-0">
                     <TableHeader className="pb-6 dark:bg-[#282828] ">
                       <TableRow className="text-[#9C9C9C]">
-                        {/* <Table.Th className="">
-                        <Checkbox
-                          onChange={toggleAll}
-                          checked={
-                            selection.length ===
-                            DoubleMaterialityData?.topicTitle?.length
-                          }
-                          indeterminate={
-                            selection.length > 0 &&
-                            selection.length !==
-                              DoubleMaterialityData?.topicTitle?.length
-                          }
-                          color="#07838F"
-                        />
-                      </Table.Th> */}
                         <TableHead
                           className="text-center cursor-pointer bg-white dark:bg-[#282828]"
                           onClick={() => {
@@ -772,7 +759,7 @@ export default function MaterialityReadinessTable() {
                             Priority <FaArrowDown className="ms-1 text-[#00C0A9]" />
                           </h1>
                         </TableHead>
-                        <TableHead
+                        {/* <TableHead
                           className={`text-center ${!value.includes("Action Items") ? "hidden" : ""
                             }`}
                         >
@@ -780,7 +767,7 @@ export default function MaterialityReadinessTable() {
                             Action Items
                             <FaArrowDown className="ms-1 text-[#00C0A9]" />
                           </h1>
-                        </TableHead>
+                        </TableHead> */}
                         <TableHead
                           className={`text-center ${!value.includes("Owner") ? "hidden" : ""
                             }`}
@@ -790,7 +777,7 @@ export default function MaterialityReadinessTable() {
                             <FaArrowDown className="ms-1 text-[#00C0A9]" />
                           </h1>
                         </TableHead>
-                        <TableHead
+                        {/* <TableHead
                           className={`text-center ${!value.includes("DueDate") ? "hidden" : ""
                             }`}
                         >
@@ -798,7 +785,7 @@ export default function MaterialityReadinessTable() {
                             Due Date
                             <FaArrowDown className="ms-1 text-[#00C0A9]" />
                           </h1>
-                        </TableHead>
+                        </TableHead> */}
                       </TableRow>
                     </TableHeader>
                     <TableBody className="text-base font-semibold text-gray-600">
@@ -807,19 +794,6 @@ export default function MaterialityReadinessTable() {
                   </Table>
                 </div>
                 <div className="flex items-center justify-end gap-5">
-                  {/* <Pagination
-                  page={currentPage}
-                  onChange={(e) => {
-                    setCurrentPage(e);
-                    setEdit(false);
-                  }}
-                  total={totalPages}
-                  className={`mt-5 ${
-                    ""
-                    // DueDateError || actionItemsError ? "cursor-not-allowed" : ""
-                  }`}
-                  disabled={DueDateError || actionItemsError}
-                /> */}
                   <Tooltip>
                     <TooltipTrigger asChild>
                       <Button
