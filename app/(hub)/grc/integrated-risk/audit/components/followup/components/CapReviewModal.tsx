@@ -44,31 +44,14 @@
     openEdit: () => void;
   }
 
-// interface CapReviewModalProps {
-//   opened: boolean;
-//   close: () => void;
-//   data: {
-//     status?: string;
-//     priority?: string;
-//     owner?: {
-//       name?: string;
-//       [key: string]: any;
-//     };
-//     due_at?: string;
-//     [key: string]: any;
-//   };
-//   openEdit: () => void;
-// }
-  
   export default function CapReviewModal({ close,data,openEdit }: CapReviewModalProps) {
-    console.log("🚀 ~ CapReviewModal ~ data:", data)
     return (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-overlay"
           onClick={close}
         >
           <div
-            className="bg-page rounded-lg shadow-lg max-w-2xl w-full max-h-[90vh] overflow-y-auto border p-6 relative"
+            className="bg-page rounded-lg shadow-lg max-w-2xl w-full max-h-[90vh] overflow-y-auto border border-strong p-6 relative"
             onClick={e => e.stopPropagation()}
           >
             <button
@@ -81,7 +64,7 @@
             </button>
             <div className="flex flex-col gap-y-2">
               {/* CAP Details */}
-              <div className="p-4 border rounded-md">
+              <div className="p-4 border border-strong rounded-md">
                 <h5 className="text-sm font-medium mb-2">
                   CAP Details
                 </h5>
@@ -128,7 +111,7 @@
                   Related Finding
                 </h5>
                 <div
-                  className="p-4 border rounded-md"
+                  className="p-4 border border-strong rounded-md"
                   style={{
                     backgroundColor: "#D9EBFF33",
                     borderLeft: "8px solid #1A7DD2",
@@ -151,7 +134,7 @@
                   Corrective Action
                 </h5>
                 <div
-                  className="p-4 border rounded-md"
+                  className="p-4 border border-strong rounded-md"
                   style={{
                     backgroundColor: "#E7ECF166",
                     borderLeft: "8px solid #556262",
@@ -177,7 +160,7 @@
                   </div>
                 </div>
                 {/* Auditor Notes Box */}
-                <div className="p-4 border rounded-md">
+                <div className="p-4 border border-strong rounded-md">
                   <div className="text-sm font-medium mb-2">
                     Auditor Notes
                   </div>
@@ -202,7 +185,7 @@
                 <h5 className="text-sm font-medium mb-2">
                   Success Criteria
                 </h5>
-                <div className="p-4 border rounded-md">
+                <div className="p-4 border border-strong rounded-md">
                   <ul className="text-sm">
                     <li>Automated review system operational for all critical apps</li>
                     <li>Quarterly certification process documented</li>
@@ -219,7 +202,7 @@
                 </h5>
                 <div className="flex flex-col gap-y-2">
                   {updates.map((item, index) => (
-                    <div className="p-4 border rounded-md" key={index}>
+                    <div className="p-4 border border-strong rounded-md" key={index}>
                       <div className="text-sm font-medium mb-2">
                         {item.date}
                       </div>
@@ -249,7 +232,7 @@
                 </div>
               </div>
               {/* Follow-up Strategy */}
-              <div className="p-4 border rounded-md">
+              <div className="p-4 border border-strong rounded-md">
                 <h5 className="text-sm font-medium mb-2">
                   Follow-up Strategy
                 </h5>
