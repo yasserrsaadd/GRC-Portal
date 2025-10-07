@@ -1,4 +1,4 @@
-import { FeedbackTrend } from "@/lib/types/stakeholder.types";
+import { FeedbackTrend } from '@/lib/types/stakeholder.types';
 
 interface FeedbackTrendCardProps {
   card: FeedbackTrend;
@@ -18,4 +18,4 @@ function FeedbackTrendCard({ card }: FeedbackTrendCardProps) {
   );
 }
 
-export default FeedbackTrendCard
+export default FeedbackTrendCard;

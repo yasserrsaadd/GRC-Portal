@@ -1,7 +1,7 @@
-"use client"
+'use client';
 
-import * as React from "react"
-import { MdOutlineFileDownload } from "react-icons/md";
+import * as React from 'react';
+import { MdOutlineFileDownload } from 'react-icons/md';
 import {
   ColumnDef,
   ColumnFiltersState,
@@ -11,7 +11,7 @@ import {
   getPaginationRowModel,
   PaginationState,
   useReactTable,
-} from "@tanstack/react-table"
+} from '@tanstack/react-table';
 import {
   Table,
   TableBody,
@@ -19,14 +19,14 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table"
+} from '@/components/ui/table';
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select"
+} from '@/components/ui/select';
 import {
   Pagination,
   PaginationContent,
@@ -34,13 +34,9 @@ import {
   PaginationLink,
   PaginationNext,
   PaginationPrevious,
-} from "@/components/ui/pagination"
-import { Button } from "@/components/common"
-import {
-  Dialog,
-  DialogContent,
-  DialogTrigger,
-} from "@/components/ui/dialog"
+} from '@/components/ui/pagination';
+import { Button } from '@/components/common';
+import { Dialog, DialogContent, DialogTrigger } from '@/components/ui/dialog';
 
 type FilterConfig = {
   column: string;
@@ -50,8 +46,8 @@ type FilterConfig = {
 };
 
 interface DataTableProps<TData, TValue> {
-  columns: ColumnDef<TData, any>[]
-  data: TData[]
+  columns: ColumnDef<TData, any>[];
+  data: TData[];
   filterConfigs?: FilterConfig[];
   onExport?: () => void;
   dialogs?: {
@@ -70,11 +66,11 @@ export function DataTable<TData, TValue>({
   onExport,
   filterConfigs = [],
 }: DataTableProps<TData, TValue>) {
-  const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>([])
+  const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>([]);
   const [pagination, setPagination] = React.useState<PaginationState>({
     pageIndex: 0,
     pageSize: 5,
-  })
+  });
 
   const table = useReactTable({
     data,
@@ -86,41 +82,52 @@ export function DataTable<TData, TValue>({
     onPaginationChange: setPagination,
     state: {
       pagination,
-      columnFilters
+      columnFilters,
     },
     initialState: {
       pagination: {
-        pageSize: 5
-      }
-    }
-  })
+        pageSize: 5,
+      },
+    },
+  });
 
-  const pageCount = Math.ceil(table.getFilteredRowModel().rows.length / pagination.pageSize)
+  const pageCount = Math.ceil(table.getFilteredRowModel().rows.length / pagination.pageSize);
 
   return (
     <div className="border border-subtle p-4 rounded-md bg-white dark:bg-[#161616]">
-
       <div className="flex flex-col gap-5 md:flex-row justify-between items-center">
         {/* Filters */}
         <div className="flex items-center space-x-4">
           {filterConfigs.map((config) => (
             <div key={config.column} className="flex flex-col">
-
               {config.label && <label className="text-sm font-medium mb-1">{config.label}</label>}
 
               <Select
-                value={(table.getColumn(config.column)?.getFilterValue() as string | undefined) ?? ""}
+                value={
+                  (table.getColumn(config.column)?.getFilterValue() as string | undefined) ?? ''
+                }
                 onValueChange={(value) => {
-                  table.getColumn(config.column)?.setFilterValue(value === "all" ? undefined : value);
+                  table
+                    .getColumn(config.column)
+                    ?.setFilterValue(value === 'all' ? undefined : value);
                 }}
               >
                 <SelectTrigger className="w-[120px] border-subtle text-muted">
-                  <SelectValue placeholder={config.placeholder || "Select..."} />
+                  <SelectValue placeholder={config.placeholder || 'Select...'} />
                 </SelectTrigger>
                 <SelectContent className="bg-white dark:bg-[#161619] border-subtle">
-                  <SelectItem value="all" className="hover:text-on-accent focus:text-on-accent cursor-pointer">All</SelectItem>
+                  <SelectItem
+                    value="all"
+                    className="hover:text-on-accent focus:text-on-accent cursor-pointer"
+                  >
+                    All
+                  </SelectItem>
                   {config.options.map((option) => (
-                    <SelectItem key={option.value} value={option.value} className="hover:text-on-accent cursor-pointer data-[state=checked]:bg-white dark:data-[state=checked]:bg-[#161619] hover:data-[state=checked]:bg-accent">
+                    <SelectItem
+                      key={option.value}
+                      value={option.value}
+                      className="hover:text-on-accent cursor-pointer data-[state=checked]:bg-white dark:data-[state=checked]:bg-[#161619] hover:data-[state=checked]:bg-accent"
+                    >
                       {option.label}
                     </SelectItem>
                   ))}
@@ -132,12 +139,11 @@ export function DataTable<TData, TValue>({
 
         {/* Buttons */}
         <div className="flex gap-2 items-center">
-
           {/* Dialogs here*/}
           {dialogs?.map((dialog, index) => (
             <Dialog key={index} open={dialog.open} onOpenChange={dialog.onOpenChange}>
               <DialogTrigger asChild>{dialog.trigger}</DialogTrigger>
-              <DialogContent className={`bg-white dark:bg-[#161616] w-full ${dialog.width || ""}`}>
+              <DialogContent className={`bg-white dark:bg-[#161616] w-full ${dialog.width || ''}`}>
                 {dialog.content}
               </DialogContent>
             </Dialog>
@@ -152,7 +158,6 @@ export function DataTable<TData, TValue>({
               <MdOutlineFileDownload size={18} /> Export
             </Button>
           )}
-
         </div>
       </div>
 
@@ -166,12 +171,9 @@ export function DataTable<TData, TValue>({
                     <TableHead key={header.id} className="p-4 text-center">
                       {header.isPlaceholder
                         ? null
-                        : flexRender(
-                          header.column.columnDef.header,
-                          header.getContext()
-                        )}
+                        : flexRender(header.column.columnDef.header, header.getContext())}
                     </TableHead>
-                  )
+                  );
                 })}
               </TableRow>
             ))}
@@ -182,7 +184,7 @@ export function DataTable<TData, TValue>({
                 <TableRow
                   className="border-subtle text-muted  hover:bg-[#F8F9FA] dark:hover:bg-[#161619]"
                   key={row.id}
-                  data-state={row.getIsSelected() && "selected"}
+                  data-state={row.getIsSelected() && 'selected'}
                 >
                   {row.getVisibleCells().map((cell) => (
                     <TableCell key={cell.id} className="py-7 px-3 text-center whitespace-normal">
@@ -210,7 +212,11 @@ export function DataTable<TData, TValue>({
             <PaginationItem>
               <PaginationPrevious
                 onClick={() => table.previousPage()}
-                className={table.getCanPreviousPage() ? "cursor-pointer hover:text-on-accent text-muted  text-[13px]" : "pointer-events-none opacity-50"}
+                className={
+                  table.getCanPreviousPage()
+                    ? 'cursor-pointer hover:text-on-accent text-muted  text-[13px]'
+                    : 'pointer-events-none opacity-50'
+                }
               />
             </PaginationItem>
 
@@ -220,11 +226,11 @@ export function DataTable<TData, TValue>({
                 <PaginationLink
                   onClick={() => table.setPageIndex(pageNum - 1)}
                   isActive={table.getState().pagination.pageIndex === pageNum - 1}
-                  className={
-                    `${table.getState().pagination.pageIndex === pageNum - 1
-                      ? "border-0 bg-accent text-on-accent hover:bg-accent-hover"
-                      : "border-0 bg-transparent text-muted hover:bg-accent-hover hover:text-on-accent"} text-[13px]`
-                  }
+                  className={`${
+                    table.getState().pagination.pageIndex === pageNum - 1
+                      ? 'border-0 bg-accent text-on-accent hover:bg-accent-hover'
+                      : 'border-0 bg-transparent text-muted hover:bg-accent-hover hover:text-on-accent'
+                  } text-[13px]`}
                 >
                   {pageNum}
                 </PaginationLink>
@@ -235,12 +241,16 @@ export function DataTable<TData, TValue>({
             <PaginationItem>
               <PaginationNext
                 onClick={() => table.nextPage()}
-                className={table.getCanNextPage() ? "cursor-pointer hover:text-on-accent text-muted  text-[13px]" : "pointer-events-none opacity-50"}
+                className={
+                  table.getCanNextPage()
+                    ? 'cursor-pointer hover:text-on-accent text-muted  text-[13px]'
+                    : 'pointer-events-none opacity-50'
+                }
               />
             </PaginationItem>
           </PaginationContent>
         </Pagination>
       </div>
     </div>
-  )
+  );
 }

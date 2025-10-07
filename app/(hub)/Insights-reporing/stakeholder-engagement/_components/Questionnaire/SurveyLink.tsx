@@ -1,24 +1,24 @@
-"use client"
+'use client';
 
-import React, { useState } from "react";
-import { useParams } from "next/navigation";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Button } from "@/components/common";
-import { Clipboard, Check } from "lucide-react";
+import React, { useState } from 'react';
+import { useParams } from 'next/navigation';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Button } from '@/components/common';
+import { Clipboard, Check } from 'lucide-react';
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select";
+} from '@/components/ui/select';
 import {
   INPUT_CLASS,
   SELECT_CONTENT_CLASS,
   SELECT_ITEM_CLASS,
-  SELECT_TRIGGER_CLASS
-} from "../../utils/styles";
+  SELECT_TRIGGER_CLASS,
+} from '../../utils/styles';
 
 const API_URL = process.env.NEXT_PUBLIC_S3_URL;
 const AUTH_TOKEN = process.env.NEXT_PUBLIC_TOKEN;
@@ -28,8 +28,8 @@ interface SurveyLinkProps {
 }
 
 function SurveyLink({ setSurveyLink }: SurveyLinkProps) {
-  const [duration, setDuration] = useState("");
-  const [unit, setUnit] = useState("");
+  const [duration, setDuration] = useState('');
+  const [unit, setUnit] = useState('');
   const [surveyLink, setLocalSurveyLink] = useState<{ url: string } | null>(null);
   const [copied, setCopied] = useState(false);
 
@@ -42,8 +42,8 @@ function SurveyLink({ setSurveyLink }: SurveyLinkProps) {
   }));
 
   const timeUnits = [
-    { value: "days", label: "Days" },
-    { value: "hours", label: "Hours" },
+    { value: 'days', label: 'Days' },
+    { value: 'hours', label: 'Hours' },
   ];
 
   const generateSurveyLink = async () => {
@@ -56,7 +56,7 @@ function SurveyLink({ setSurveyLink }: SurveyLinkProps) {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'Authorization': `Bearer ${AUTH_TOKEN}`,
+          Authorization: `Bearer ${AUTH_TOKEN}`,
         },
         body: JSON.stringify({
           expiresIn: Number(duration) || 0,
@@ -71,9 +71,7 @@ function SurveyLink({ setSurveyLink }: SurveyLinkProps) {
       const data = await response.json();
       setLocalSurveyLink(data);
       setSurveyLink(data);
-    } catch (error) {
-
-    }
+    } catch (error) {}
   };
 
   const handleCopy = async (text: string) => {
@@ -81,9 +79,7 @@ function SurveyLink({ setSurveyLink }: SurveyLinkProps) {
       await navigator.clipboard.writeText(text);
       setCopied(true);
       setTimeout(() => setCopied(false), 3000);
-    } catch (error) {
-
-    }
+    } catch (error) {}
   };
 
   return (
@@ -124,7 +120,6 @@ function SurveyLink({ setSurveyLink }: SurveyLinkProps) {
         </div>
       </div>
 
-
       <Button
         className={`mt-5 ${!duration || !unit ? 'cursor-not-allowed opacity-50' : ''}`}
         variant="PRIMARY"
@@ -134,7 +129,6 @@ function SurveyLink({ setSurveyLink }: SurveyLinkProps) {
         Generate Survey Link
       </Button>
 
-
       <div className="mt-4 py-4 border-t border-subtle">
         {surveyLink?.url && (
           <div className="space-y-2">
@@ -142,11 +136,7 @@ function SurveyLink({ setSurveyLink }: SurveyLinkProps) {
               Your survey is accessible via the following link:
             </p>
             <div className="flex items-center gap-2">
-              <Input
-                value={surveyLink.url}
-                readOnly
-                className={INPUT_CLASS}
-              />
+              <Input value={surveyLink.url} readOnly className={INPUT_CLASS} />
               <Button
                 className="flex items-center gap-1"
                 variant="PRIMARY"

@@ -1,27 +1,24 @@
-import IncidentsTable from "./IncidentsTable";
+import IncidentsTable from './IncidentsTable';
 
 // API client using environment variables
 const API_URL = process.env.NEXT_PUBLIC_S3_URL;
 const AUTH_TOKEN = process.env.NEXT_PUBLIC_TOKEN;
 
 async function Incidents() {
-
   //fetch incidents data
   const response = await fetch(`${API_URL}/stakeholder-interactions/incidents`, {
     headers: {
-      "Content-Type": "application/json",
-      "Authorization": `Bearer ${AUTH_TOKEN}`
-    }
-  })
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${AUTH_TOKEN}`,
+    },
+  });
 
   if (!response.ok) {
-    throw new Error("Faild to fetch data")
+    throw new Error('Faild to fetch data');
   }
-  const incidents = await response.json()
+  const incidents = await response.json();
 
-  return (
-    <IncidentsTable incidents={incidents}/>
-  )
+  return <IncidentsTable incidents={incidents} />;
 }
 
-export default Incidents
+export default Incidents;

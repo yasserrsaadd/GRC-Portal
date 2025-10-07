@@ -1,13 +1,26 @@
-"use client"
+'use client';
 
-import * as React from "react"
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { Button } from "@/components/common"
-import { INPUT_CLASS, SELECT_CONTENT_CLASS, SELECT_ITEM_ALL_CLASS, SELECT_ITEM_CLASS, SELECT_TRIGGER_CLASS, TEXT_AREA_CLASS } from "../../utils/styles"
-import { Textarea } from "@/components/ui/textarea"
-import { useAlert } from "@/context/alert-context"
+import * as React from 'react';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
+import { Button } from '@/components/common';
+import {
+  INPUT_CLASS,
+  SELECT_CONTENT_CLASS,
+  SELECT_ITEM_ALL_CLASS,
+  SELECT_ITEM_CLASS,
+  SELECT_TRIGGER_CLASS,
+  TEXT_AREA_CLASS,
+} from '../../utils/styles';
+import { Textarea } from '@/components/ui/textarea';
+import { useAlert } from '@/context/alert-context';
 
 interface InteractionFormProps {
   onClose: () => void;
@@ -18,255 +31,251 @@ const API_URL = process.env.NEXT_PUBLIC_S3_URL;
 const AUTH_TOKEN = process.env.NEXT_PUBLIC_TOKEN;
 
 function InteractionForm({ onClose }: InteractionFormProps) {
-  const { addAlert } = useAlert()
-  const [isSubmiting, setIsSubmiting] = React.useState(false)
+  const { addAlert } = useAlert();
+  const [isSubmiting, setIsSubmiting] = React.useState(false);
 
   const [formData, setFormData] = React.useState({
-    type: "",
-    title: "",
-    impact: "",
-    relationship: "",
-    priority: "",
-    category: "",
-    team: "",
-    regulatory: "",
-    location: "",
-    description: "",
+    type: '',
+    title: '',
+    impact: '',
+    relationship: '',
+    priority: '',
+    category: '',
+    team: '',
+    regulatory: '',
+    location: '',
+    description: '',
     reporter: {
-      name: "",
-      email: "",
-      phone: "",
+      name: '',
+      email: '',
+      phone: '',
     },
     involvedPersons: [] as { name: string; email: string; role: string; phone: string }[],
-    anonymous: true
-  })
-  
+    anonymous: true,
+  });
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    const { name, value } = e.target
-    setFormData((prev) => ({ ...prev, [name]: value }))
-  }
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+  };
 
   const handleReporterChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const { name, value } = e.target
+    const { name, value } = e.target;
     setFormData((prev) => ({
       ...prev,
       reporter: {
         ...prev.reporter,
-        [name]: value
-      }
-    }))
-  }
+        [name]: value,
+      },
+    }));
+  };
 
   const handleSelectChange = (name: string, value: string) => {
-    setFormData((prev) => ({ ...prev, [name]: value }))
-  }
+    setFormData((prev) => ({ ...prev, [name]: value }));
+  };
 
   // add involvedPersons
   const handleAddPerson = () => {
     setFormData((prev) => ({
       ...prev,
-      involvedPersons: [...prev.involvedPersons, { name: "", email: "", role: "", phone: "" }]
-    }))
-  }
+      involvedPersons: [...prev.involvedPersons, { name: '', email: '', role: '', phone: '' }],
+    }));
+  };
 
   // involvedPersons
   const handlePersonChange = (index: number, field: string, value: string) => {
     setFormData((prev) => {
-      const updatedPersons = [...prev.involvedPersons]
-      updatedPersons[index] = { ...updatedPersons[index], [field]: value }
-      return { ...prev, involvedPersons: updatedPersons }
-    })
-  }
+      const updatedPersons = [...prev.involvedPersons];
+      updatedPersons[index] = { ...updatedPersons[index], [field]: value };
+      return { ...prev, involvedPersons: updatedPersons };
+    });
+  };
 
   // delete involvedPersons
   const handleRemovePerson = (index: number) => {
     setFormData((prev) => ({
       ...prev,
-      involvedPersons: prev.involvedPersons.filter((_, i) => i !== index)
-    }))
-  }
+      involvedPersons: prev.involvedPersons.filter((_, i) => i !== index),
+    }));
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
-    setIsSubmiting(true)
+    e.preventDefault();
+    setIsSubmiting(true);
 
     const invalidPerson = formData.involvedPersons.find((person, index) => {
       if (person.role || person.phone) {
-        return !person.name || !person.email
+        return !person.name || !person.email;
       }
-      return false
-    })
+      return false;
+    });
 
     if (invalidPerson) {
       addAlert({
         type: 'error',
-        title: "Validation Error",
-        description: "Please provide both name and email for all involved persons who have a role or phone number.",
-      })
-      setIsSubmiting(false)
-      return
+        title: 'Validation Error',
+        description:
+          'Please provide both name and email for all involved persons who have a role or phone number.',
+      });
+      setIsSubmiting(false);
+      return;
     }
 
     if ((formData.reporter.email || formData.reporter.phone) && !formData.reporter.name) {
       addAlert({
         type: 'error',
-        title: "Validation Error",
-        description: "Please provide your name.",
-      })
-      setIsSubmiting(false)
-      return
+        title: 'Validation Error',
+        description: 'Please provide your name.',
+      });
+      setIsSubmiting(false);
+      return;
     }
 
     const updatedFormData = {
       ...formData,
-      reporter: formData.reporter.name || formData.reporter.email || formData.reporter.phone
-        ? formData.reporter
-        : null,
-      anonymous: !(formData.reporter.name || formData.reporter.email || formData.reporter.phone)
-    }
+      reporter:
+        formData.reporter.name || formData.reporter.email || formData.reporter.phone
+          ? formData.reporter
+          : null,
+      anonymous: !(formData.reporter.name || formData.reporter.email || formData.reporter.phone),
+    };
 
-
-    console.log("Form Data:", updatedFormData)
+    console.log('Form Data:', updatedFormData);
 
     try {
-
       const response = await fetch(`${API_URL}/stakeholder-interactions`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'Authorization': `Bearer ${AUTH_TOKEN}`
+          Authorization: `Bearer ${AUTH_TOKEN}`,
         },
-        body: JSON.stringify(updatedFormData)
-      })
-
+        body: JSON.stringify(updatedFormData),
+      });
 
       if (response.ok) {
         addAlert({
           type: 'success',
-          title: "Success",
-          description: "Interaction added successfully",
-        })
-
+          title: 'Success',
+          description: 'Interaction added successfully',
+        });
 
         setFormData({
-          type: "",
-          title: "",
-          impact: "",
-          relationship: "",
-          priority: "",
-          category: "",
-          team: "",
-          regulatory: "",
-          location: "",
-          description: "",
+          type: '',
+          title: '',
+          impact: '',
+          relationship: '',
+          priority: '',
+          category: '',
+          team: '',
+          regulatory: '',
+          location: '',
+          description: '',
           reporter: {
-            name: "",
-            email: "",
-            phone: "",
+            name: '',
+            email: '',
+            phone: '',
           },
           involvedPersons: [],
-          anonymous: true
-        })
-        onClose()
+          anonymous: true,
+        });
+        onClose();
       } else {
-
-        let errorMessage = "Failed to submit interaction";
+        let errorMessage = 'Failed to submit interaction';
         try {
-          const errorData = await response.json()
-          errorMessage = errorData.message || errorMessage
-        } catch {
-
-        }
+          const errorData = await response.json();
+          errorMessage = errorData.message || errorMessage;
+        } catch {}
         addAlert({
           type: 'error',
-          title: "Submission Error",
+          title: 'Submission Error',
           description: errorMessage,
-        })
+        });
       }
     } catch (error) {
-
       addAlert({
         type: 'error',
-        title: "Network Error",
-        description: "An error occurred while submitting the form. Please try again later.",
-      })
+        title: 'Network Error',
+        description: 'An error occurred while submitting the form. Please try again later.',
+      });
     } finally {
-      setIsSubmiting(false)
+      setIsSubmiting(false);
     }
-  }
+  };
 
   const typeOptions = [
-    { value: "environmental", label: "Environmental Concern" },
-    { value: "social", label: "Social Responsibility" },
-    { value: "governance", label: "Governance & Compliance" },
-    { value: "general-inquiry-feedback", label: "General Inquiry & Feedback" },
-    { value: "ict-it-incident", label: "ICT/IT Incident" },
-    { value: "site-facility-incident", label: "Site/Facility Incident" },
-    { value: "safety-incident", label: "Safety Incident" },
+    { value: 'environmental', label: 'Environmental Concern' },
+    { value: 'social', label: 'Social Responsibility' },
+    { value: 'governance', label: 'Governance & Compliance' },
+    { value: 'general-inquiry-feedback', label: 'General Inquiry & Feedback' },
+    { value: 'ict-it-incident', label: 'ICT/IT Incident' },
+    { value: 'site-facility-incident', label: 'Site/Facility Incident' },
+    { value: 'safety-incident', label: 'Safety Incident' },
   ];
 
   const categoryOptions = [
-    { value: "general-inquiry", label: "General Inquiry" },
-    { value: "complaint-concern", label: "Complaint or Concern" },
-    { value: "suggestion-idea", label: "Suggestion or Idea" },
-    { value: "praise-positive", label: "Praise & Positive Feedback" },
-    { value: "esg-environmental-impact", label: "ESG Environmental Impact" },
-    { value: "esg-social-responsibility", label: "ESG Social Responsibility" },
-    { value: "esg-governance-ethics", label: "ESG Governance & Ethics" },
-    { value: "supply-chain-vendor-risk", label: "Supply Chain/Vendor Risk" },
-    { value: "whistleblowing-fraud", label: "Whistleblowing Fraud" },
-    { value: "whistleblowing-corruption", label: "Whistleblowing Corruption" },
-    { value: "whistleblowing-ethics-breach", label: "Whistleblowing Ethics Breach" },
-    { value: "whistleblowing-esg-misrepresentation", label: "Whistleblowing ESG Misrepresentation" },
+    { value: 'general-inquiry', label: 'General Inquiry' },
+    { value: 'complaint-concern', label: 'Complaint or Concern' },
+    { value: 'suggestion-idea', label: 'Suggestion or Idea' },
+    { value: 'praise-positive', label: 'Praise & Positive Feedback' },
+    { value: 'esg-environmental-impact', label: 'ESG Environmental Impact' },
+    { value: 'esg-social-responsibility', label: 'ESG Social Responsibility' },
+    { value: 'esg-governance-ethics', label: 'ESG Governance & Ethics' },
+    { value: 'supply-chain-vendor-risk', label: 'Supply Chain/Vendor Risk' },
+    { value: 'whistleblowing-fraud', label: 'Whistleblowing Fraud' },
+    { value: 'whistleblowing-corruption', label: 'Whistleblowing Corruption' },
+    { value: 'whistleblowing-ethics-breach', label: 'Whistleblowing Ethics Breach' },
+    {
+      value: 'whistleblowing-esg-misrepresentation',
+      label: 'Whistleblowing ESG Misrepresentation',
+    },
   ];
 
   const priorityOptions = [
-    { value: "low", label: "Low" },
-    { value: "medium", label: "Medium" },
-    { value: "high", label: "High" },
-    { value: "critical", label: "Critical" },
+    { value: 'low', label: 'Low' },
+    { value: 'medium', label: 'Medium' },
+    { value: 'high', label: 'High' },
+    { value: 'critical', label: 'Critical' },
   ];
 
   const impactOptions = [
-    { value: "low", label: "Low" },
-    { value: "medium", label: "Medium" },
-    { value: "high", label: "High" },
-    { value: "critical", label: "Critical" },
+    { value: 'low', label: 'Low' },
+    { value: 'medium', label: 'Medium' },
+    { value: 'high', label: 'High' },
+    { value: 'critical', label: 'Critical' },
   ];
 
   const relationshipOptions = [
-    { value: "shareholders", label: "Shareholders" },
-    { value: "investors", label: "Investors" },
-    { value: "employees", label: "Employees" },
-    { value: "customers", label: "Customers" },
-    { value: "suppliers", label: "Suppliers" },
-    { value: "communities", label: "Communities" },
-    { value: "government", label: "Government" },
-    { value: "other", label: "Other" },
+    { value: 'shareholders', label: 'Shareholders' },
+    { value: 'investors', label: 'Investors' },
+    { value: 'employees', label: 'Employees' },
+    { value: 'customers', label: 'Customers' },
+    { value: 'suppliers', label: 'Suppliers' },
+    { value: 'communities', label: 'Communities' },
+    { value: 'government', label: 'Government' },
+    { value: 'other', label: 'Other' },
   ];
 
   const teamOptions = [
-    { value: "it-security", label: "IT Security" },
-    { value: "ehs", label: "Environmental Health & Safety" },
-    { value: "facilities", label: "Facilities Management" },
-    { value: "risk-management", label: "Risk Management" },
-    { value: "finance-internal-audit", label: "Finance & Internal Audit" },
-    { value: "esg-team", label: "ESG Team" },
-    { value: "legal-compliance", label: "Legal & Compliance" },
-    { value: "safeguarding", label: "Safeguarding" },
-    { value: "insurance", label: "Insurance" },
-    { value: "executive-hs", label: "Executive Health & Safety" },
-    { value: "customer-success", label: "Customer Success" },
+    { value: 'it-security', label: 'IT Security' },
+    { value: 'ehs', label: 'Environmental Health & Safety' },
+    { value: 'facilities', label: 'Facilities Management' },
+    { value: 'risk-management', label: 'Risk Management' },
+    { value: 'finance-internal-audit', label: 'Finance & Internal Audit' },
+    { value: 'esg-team', label: 'ESG Team' },
+    { value: 'legal-compliance', label: 'Legal & Compliance' },
+    { value: 'safeguarding', label: 'Safeguarding' },
+    { value: 'insurance', label: 'Insurance' },
+    { value: 'executive-hs', label: 'Executive Health & Safety' },
+    { value: 'customer-success', label: 'Customer Success' },
   ];
 
   const regulatoryOptions = [
-    { value: "hiqa", label: "HIQA", className: SELECT_ITEM_CLASS },
-    { value: "hsa", label: "HSA" },
-    { value: "tusla", label: "Tusla" },
-    { value: "safeguarding", label: "Safeguarding" },
-    { value: "insurance", label: "Insurance" },
-    { value: "dora", label: "DORA" },
+    { value: 'hiqa', label: 'HIQA', className: SELECT_ITEM_CLASS },
+    { value: 'hsa', label: 'HSA' },
+    { value: 'tusla', label: 'Tusla' },
+    { value: 'safeguarding', label: 'Safeguarding' },
+    { value: 'insurance', label: 'Insurance' },
+    { value: 'dora', label: 'DORA' },
   ];
 
   return (
@@ -274,7 +283,9 @@ function InteractionForm({ onClose }: InteractionFormProps) {
       <form onSubmit={handleSubmit} className="space-y-5">
         <>
           <div className="flex flex-col flex-1 gap-2">
-            <Label htmlFor="title" className="text-secondery">Interaction Title</Label>
+            <Label htmlFor="title" className="text-secondery">
+              Interaction Title
+            </Label>
             <Input
               required
               id="title"
@@ -289,13 +300,14 @@ function InteractionForm({ onClose }: InteractionFormProps) {
           </div>
         </>
 
-
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div className="flex flex-col gap-2">
-            <Label htmlFor="interactionType" className="text-secondery">Interaction Type</Label>
+            <Label htmlFor="interactionType" className="text-secondery">
+              Interaction Type
+            </Label>
             <Select
               name="type"
-              onValueChange={(value) => handleSelectChange("type", value)}
+              onValueChange={(value) => handleSelectChange('type', value)}
               disabled={isSubmiting}
               required
             >
@@ -313,10 +325,12 @@ function InteractionForm({ onClose }: InteractionFormProps) {
           </div>
 
           <div className="flex flex-col gap-2">
-            <Label htmlFor="category" className="text-secondery">Category</Label>
+            <Label htmlFor="category" className="text-secondery">
+              Category
+            </Label>
             <Select
               name="category"
-              onValueChange={(value) => handleSelectChange("category", value)}
+              onValueChange={(value) => handleSelectChange('category', value)}
               disabled={isSubmiting}
               required
             >
@@ -334,10 +348,12 @@ function InteractionForm({ onClose }: InteractionFormProps) {
           </div>
 
           <div className="flex flex-col gap-2">
-            <Label htmlFor="priority" className="text-secondery">Priority</Label>
+            <Label htmlFor="priority" className="text-secondery">
+              Priority
+            </Label>
             <Select
               name="priority"
-              onValueChange={(value) => handleSelectChange("priority", value)}
+              onValueChange={(value) => handleSelectChange('priority', value)}
               disabled={isSubmiting}
               required
             >
@@ -356,18 +372,29 @@ function InteractionForm({ onClose }: InteractionFormProps) {
         </div>
 
         <div className="flex flex-col gap-2">
-          <Label htmlFor="description" className="text-secondery">Interaction Description</Label>
-          <Textarea id="description" name="description" value={formData.description} onChange={handleInputChange} placeholder="Enter detais..." disabled={isSubmiting} className={TEXT_AREA_CLASS} required />
+          <Label htmlFor="description" className="text-secondery">
+            Interaction Description
+          </Label>
+          <Textarea
+            id="description"
+            name="description"
+            value={formData.description}
+            onChange={handleInputChange}
+            placeholder="Enter detais..."
+            disabled={isSubmiting}
+            className={TEXT_AREA_CLASS}
+            required
+          />
         </div>
 
-
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-
           <div className="flex flex-col gap-2">
-            <Label htmlFor="impact" className="text-secondery">Impact Level</Label>
+            <Label htmlFor="impact" className="text-secondery">
+              Impact Level
+            </Label>
             <Select
               name="impact"
-              onValueChange={(value) => handleSelectChange("impact", value)}
+              onValueChange={(value) => handleSelectChange('impact', value)}
               disabled={isSubmiting}
               required
             >
@@ -385,10 +412,12 @@ function InteractionForm({ onClose }: InteractionFormProps) {
           </div>
 
           <div className="flex flex-col gap-2">
-            <Label htmlFor="relationship" className="text-secondery">Relationship</Label>
+            <Label htmlFor="relationship" className="text-secondery">
+              Relationship
+            </Label>
             <Select
               name="relationship"
-              onValueChange={(value) => handleSelectChange("relationship", value)}
+              onValueChange={(value) => handleSelectChange('relationship', value)}
               disabled={isSubmiting}
               required
             >
@@ -406,10 +435,12 @@ function InteractionForm({ onClose }: InteractionFormProps) {
           </div>
 
           <div className="flex flex-col gap-2">
-            <Label htmlFor="team" className="text-secondery">Team</Label>
+            <Label htmlFor="team" className="text-secondery">
+              Team
+            </Label>
             <Select
               name="team"
-              onValueChange={(value) => handleSelectChange("team", value)}
+              onValueChange={(value) => handleSelectChange('team', value)}
               disabled={isSubmiting}
               required
             >
@@ -418,7 +449,11 @@ function InteractionForm({ onClose }: InteractionFormProps) {
               </SelectTrigger>
               <SelectContent className={SELECT_CONTENT_CLASS}>
                 {teamOptions.map((option) => (
-                  <SelectItem key={option.value} value={option.value} className={SELECT_ITEM_ALL_CLASS}>
+                  <SelectItem
+                    key={option.value}
+                    value={option.value}
+                    className={SELECT_ITEM_ALL_CLASS}
+                  >
                     {option.label}
                   </SelectItem>
                 ))}
@@ -429,10 +464,12 @@ function InteractionForm({ onClose }: InteractionFormProps) {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="flex flex-col gap-2">
-            <Label htmlFor="regulatory" className="text-secondery">Regulatory</Label>
+            <Label htmlFor="regulatory" className="text-secondery">
+              Regulatory
+            </Label>
             <Select
               name="regulatory"
-              onValueChange={(value) => handleSelectChange("regulatory", value)}
+              onValueChange={(value) => handleSelectChange('regulatory', value)}
               disabled={isSubmiting}
               required
             >
@@ -441,11 +478,7 @@ function InteractionForm({ onClose }: InteractionFormProps) {
               </SelectTrigger>
               <SelectContent className={SELECT_CONTENT_CLASS}>
                 {regulatoryOptions.map((option) => (
-                  <SelectItem
-                    key={option.value}
-                    value={option.value}
-                    className={SELECT_ITEM_CLASS}
-                  >
+                  <SelectItem key={option.value} value={option.value} className={SELECT_ITEM_CLASS}>
                     {option.label}
                   </SelectItem>
                 ))}
@@ -453,7 +486,9 @@ function InteractionForm({ onClose }: InteractionFormProps) {
             </Select>
           </div>
           <div className="flex flex-col gap-2">
-            <Label htmlFor="location" className="text-secondery">Location</Label>
+            <Label htmlFor="location" className="text-secondery">
+              Location
+            </Label>
             <Input
               id="location"
               name="location"
@@ -469,7 +504,9 @@ function InteractionForm({ onClose }: InteractionFormProps) {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div className="flex flex-col flex-1 gap-2">
-            <Label htmlFor="name" className="text-secondery">Name</Label>
+            <Label htmlFor="name" className="text-secondery">
+              Name
+            </Label>
             <Input
               id="name"
               name="name"
@@ -483,7 +520,9 @@ function InteractionForm({ onClose }: InteractionFormProps) {
           </div>
 
           <div className="flex flex-col flex-1 gap-2">
-            <Label htmlFor="email" className="text-secondery">Email Address</Label>
+            <Label htmlFor="email" className="text-secondery">
+              Email Address
+            </Label>
             <Input
               id="email"
               name="email"
@@ -497,7 +536,9 @@ function InteractionForm({ onClose }: InteractionFormProps) {
           </div>
 
           <div className="flex flex-col flex-1 gap-2">
-            <Label htmlFor="phone" className="text-secondery">Phone Number</Label>
+            <Label htmlFor="phone" className="text-secondery">
+              Phone Number
+            </Label>
             <Input
               id="phone"
               name="phone"
@@ -510,8 +551,6 @@ function InteractionForm({ onClose }: InteractionFormProps) {
             />
           </div>
         </div>
-
-
 
         {/* Involved Persons*/}
         <div className="flex flex-col gap-2 border-t border-subtle pt-4">
@@ -528,12 +567,14 @@ function InteractionForm({ onClose }: InteractionFormProps) {
           {formData.involvedPersons.map((person, index) => (
             <div key={index} className="grid grid-cols-1 md:grid-cols-4 gap-4 mt-4">
               <div className="flex flex-col gap-2">
-                <Label htmlFor={`person-name-${index}`} className="text-secondery">Name</Label>
+                <Label htmlFor={`person-name-${index}`} className="text-secondery">
+                  Name
+                </Label>
                 <Input
                   id={`person-name-${index}`}
                   type="text"
                   value={person.name}
-                  onChange={(e) => handlePersonChange(index, "name", e.target.value)}
+                  onChange={(e) => handlePersonChange(index, 'name', e.target.value)}
                   placeholder="Enter name"
                   disabled={isSubmiting}
                   className={INPUT_CLASS}
@@ -541,12 +582,14 @@ function InteractionForm({ onClose }: InteractionFormProps) {
                 />
               </div>
               <div className="flex flex-col gap-2">
-                <Label htmlFor={`person-email-${index}`} className="text-secondery">Email</Label>
+                <Label htmlFor={`person-email-${index}`} className="text-secondery">
+                  Email
+                </Label>
                 <Input
                   id={`person-email-${index}`}
                   type="email"
                   value={person.email}
-                  onChange={(e) => handlePersonChange(index, "email", e.target.value)}
+                  onChange={(e) => handlePersonChange(index, 'email', e.target.value)}
                   placeholder="Enter email"
                   disabled={isSubmiting}
                   className={INPUT_CLASS}
@@ -554,24 +597,28 @@ function InteractionForm({ onClose }: InteractionFormProps) {
                 />
               </div>
               <div className="flex flex-col gap-2">
-                <Label htmlFor={`person-role-${index}`} className="text-secondery">Role</Label>
+                <Label htmlFor={`person-role-${index}`} className="text-secondery">
+                  Role
+                </Label>
                 <Input
                   id={`person-role-${index}`}
                   type="text"
                   value={person.role}
-                  onChange={(e) => handlePersonChange(index, "role", e.target.value)}
+                  onChange={(e) => handlePersonChange(index, 'role', e.target.value)}
                   placeholder="Enter role"
                   disabled={isSubmiting}
                   className={INPUT_CLASS}
                 />
               </div>
               <div className="flex flex-col gap-2">
-                <Label htmlFor={`person-phone-${index}`} className="text-secondery">Phone</Label>
+                <Label htmlFor={`person-phone-${index}`} className="text-secondery">
+                  Phone
+                </Label>
                 <Input
                   id={`person-phone-${index}`}
                   type="number"
                   value={person.phone}
-                  onChange={(e) => handlePersonChange(index, "phone", e.target.value)}
+                  onChange={(e) => handlePersonChange(index, 'phone', e.target.value)}
                   placeholder="Enter phone"
                   disabled={isSubmiting}
                   className={INPUT_CLASS}
@@ -590,21 +637,16 @@ function InteractionForm({ onClose }: InteractionFormProps) {
         </div>
 
         <div className="flex justify-between">
-          <Button
-            type="button"
-            variant="outlined"
-            onClick={onClose}
-            disabled={isSubmiting}
-          >
+          <Button type="button" variant="outlined" onClick={onClose} disabled={isSubmiting}>
             Cancel
           </Button>
           <Button type="submit" variant="PRIMARY" disabled={isSubmiting}>
-            {isSubmiting ? "Submitting..." : "Submit"}
+            {isSubmiting ? 'Submitting...' : 'Submit'}
           </Button>
         </div>
       </form>
     </div>
-  )
+  );
 }
 
-export default InteractionForm
+export default InteractionForm;
