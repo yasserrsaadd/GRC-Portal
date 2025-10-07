@@ -58,7 +58,7 @@ function QuickCapAssignmentComponent({refetchData}: {refetchData: () => void}) {
 
     setSubmitLoading(true);
     try {
-      const res = await axios.post(
+       await axios.post(
         `${API_AUDIT}/remediations`,
         { ...form },
         {
@@ -89,11 +89,11 @@ function QuickCapAssignmentComponent({refetchData}: {refetchData: () => void}) {
   const [findingsList, setFindingsList] = useState([]);
   const [users, setUsers] = useState([]);
 
-  const [getLoading, setGetLoading] = useState(false);
+  // const [getLoading, setGetLoading] = useState(false);
   const [submitLoading, setSubmitLoading] = useState(false);
 
   const getFinings = async () => {
-    setGetLoading(true);
+    // setGetLoading(true);
     try {
       const res = await axios.get(`${API_AUDIT}/findings`,
         {
@@ -105,13 +105,13 @@ function QuickCapAssignmentComponent({refetchData}: {refetchData: () => void}) {
       // alert("An error occurred. Please try again.");
       console.log("🚀 ~ aiFuncExposure ~ er:", er);
     } finally {
-      setGetLoading(false);
+      // setGetLoading(false);
     }
   };
 
 
   const getUsers = async () => {
-    setGetLoading(true);
+    // setGetLoading(true);
     try {
       const res = await axios.get(`${API_AUDIT}/suggestions/users`, {
         headers: { Authorization: `Bearer ${NEXT_PUBLIC_API_TOKEN}` }
@@ -122,7 +122,7 @@ function QuickCapAssignmentComponent({refetchData}: {refetchData: () => void}) {
       // alert("An error occurred. Please try again.");
       console.log("🚀 ~ aiFuncExposure ~ er:", er);
     } finally {
-      setGetLoading(false);
+      // setGetLoading(false);
     }
   };
 

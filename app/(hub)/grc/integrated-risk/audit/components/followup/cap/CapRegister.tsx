@@ -1,6 +1,6 @@
 "use client";
 
-import { memo, useCallback, useEffect, useMemo, useState } from "react";
+import { memo, useCallback, useEffect, useState } from "react";
 import CapTableRow from "./CapTableRow";
 import axios from "axios";
 import { API_AUDIT, NEXT_PUBLIC_API_TOKEN } from "./QuickCapAssignment";
@@ -82,7 +82,7 @@ function CapRegisterComponent({ refetchState }: { refetchState?: boolean }) {
     } catch (er) {
       // alert("An error occurred. Please try again.");
       addAlert({
-        title: "An error occurred. Please try again.",
+        title: "An error occurred. Please try again." + er,
         type: "error",
         duration: 5000,
       })

@@ -1,5 +1,6 @@
 import axios from 'axios' ;
-import { AxiosInstance, AxiosRequestConfig, AxiosResponse, AxiosError } from 'axios'; 
+import { AxiosInstance, AxiosResponse, AxiosError } from 'axios'; 
+import type { AxiosRequestConfig } from 'axios';
 import Cookies from 'js-cookie';
 import envConfig from '../../config';
 
