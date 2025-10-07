@@ -45,6 +45,7 @@ interface Owner {
     evidence: null,
     status: "",
     dueDate: "",
+    rcas: [],
   });
 
   const handleChange = useCallback((field: string, value: string) => {
@@ -68,6 +69,7 @@ interface Owner {
       evidence: null,
       status: "",
       dueDate: "",
+      rcas: [],
     });
   }, []);
   const [users, setUsers] = useState([]);
@@ -163,6 +165,9 @@ interface Owner {
     }
   };
 
+  const handleApproach = (rcaArray: any) => {
+    setForm((prev) => ({ ...prev, rcas: rcaArray }));
+  };
 
   // Fetch related strategies when component mounts
   useEffect(() => {
@@ -269,7 +274,7 @@ interface Owner {
                 </Button>
               }
             >
-              <RcaForm />
+              <RcaForm  handleChangeApproach={handleApproach}/>
             </ReusableDialog>
 
             {/* <ReusableDialog
