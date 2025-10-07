@@ -1,14 +1,26 @@
-import React from "react";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Textarea } from "@/components/ui/textarea";
-import { Switch } from "@/components/ui/switch";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { ArrowUp, ArrowDown, Trash2, Plus } from "lucide-react";
-import { SurveyBuilderProps } from "@/lib/types/questionnaire.types";
-import { INPUT_CLASS, SELECT_CONTENT_CLASS, SELECT_ITEM_CLASS, SELECT_TRIGGER_CLASS, TEXT_AREA_CLASS } from "../../utils/styles";
-import { Button } from "@/components/common";
+import React from 'react';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
+import { Textarea } from '@/components/ui/textarea';
+import { Switch } from '@/components/ui/switch';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { ArrowUp, ArrowDown, Trash2, Plus } from 'lucide-react';
+import { SurveyBuilderProps } from '@/lib/types/questionnaire.types';
+import {
+  INPUT_CLASS,
+  SELECT_CONTENT_CLASS,
+  SELECT_ITEM_CLASS,
+  SELECT_TRIGGER_CLASS,
+  TEXT_AREA_CLASS,
+} from '../../utils/styles';
+import { Button } from '@/components/common';
 
 const SurveyBuilder: React.FC<SurveyBuilderProps> = ({
   register,
@@ -43,7 +55,7 @@ const SurveyBuilder: React.FC<SurveyBuilderProps> = ({
             <Input
               id="title"
               placeholder="My Survey"
-              {...register("title", { required: "Survey title is required" })}
+              {...register('title', { required: 'Survey title is required' })}
               className={INPUT_CLASS}
             />
             {errors.title && <p className="text-sm text-destructive">{errors.title.message}</p>}
@@ -54,21 +66,30 @@ const SurveyBuilder: React.FC<SurveyBuilderProps> = ({
             <Input
               id="description"
               placeholder="Please answer the following questions"
-              {...register("description", { required: "Description is required" })}
+              {...register('description', { required: 'Description is required' })}
               className={INPUT_CLASS}
             />
-            {errors.description && <p className="text-sm text-destructive">{errors.description.message}</p>}
+            {errors.description && (
+              <p className="text-sm text-destructive">{errors.description.message}</p>
+            )}
           </div>
 
           <div className="space-y-2">
             <Label htmlFor="target">Target Audience</Label>
-            <Select value={control._formValues.target || ""} onValueChange={(value) => setValue("target", value)}>
+            <Select
+              value={control._formValues.target || ''}
+              onValueChange={(value) => setValue('target', value)}
+            >
               <SelectTrigger className={SELECT_TRIGGER_CLASS}>
                 <SelectValue placeholder="Who is this survey for?" />
               </SelectTrigger>
               <SelectContent className={SELECT_CONTENT_CLASS}>
-                <SelectItem value="internal" className={SELECT_ITEM_CLASS}>Internal</SelectItem>
-                <SelectItem value="external" className={SELECT_ITEM_CLASS}>External</SelectItem>
+                <SelectItem value="internal" className={SELECT_ITEM_CLASS}>
+                  Internal
+                </SelectItem>
+                <SelectItem value="external" className={SELECT_ITEM_CLASS}>
+                  External
+                </SelectItem>
               </SelectContent>
             </Select>
             {errors.target && <p className="text-sm text-destructive">{errors.target.message}</p>}
@@ -78,7 +99,7 @@ const SurveyBuilder: React.FC<SurveyBuilderProps> = ({
             <Switch
               id="oneTimeresponse"
               checked={oneTimeresponse}
-              onCheckedChange={(checked) => setValue("oneTimeresponse", checked)}
+              onCheckedChange={(checked) => setValue('oneTimeresponse', checked)}
               className="data-[state=checked]:bg-accent cursor-pointer border-subtle"
             />
             <Label htmlFor="oneTimeresponse" className="font-medium">
@@ -86,8 +107,8 @@ const SurveyBuilder: React.FC<SurveyBuilderProps> = ({
             </Label>
             <p className="text-sm text-muted-foreground">
               {oneTimeresponse
-                ? "This survey will accept one response per user"
-                : "This survey will accept multiple responses per user"}
+                ? 'This survey will accept one response per user'
+                : 'This survey will accept multiple responses per user'}
             </p>
           </div>
         </CardContent>
@@ -166,36 +187,58 @@ const SurveyBuilder: React.FC<SurveyBuilderProps> = ({
                         placeholder="Enter Question"
                         value={q.text}
                         onChange={(e) =>
-                          handleQuestionChange(group.id, questionIndex, "text", e.target.value)
+                          handleQuestionChange(group.id, questionIndex, 'text', e.target.value)
                         }
                         className={INPUT_CLASS}
                       />
                     </div>
                     <div className="w-full md:w-48 space-y-2">
                       <Label>Question Type</Label>
-                      <Select value={q.type} onValueChange={(value) => handleQuestionChange(group.id, questionIndex, "type", value)}>
+                      <Select
+                        value={q.type}
+                        onValueChange={(value) =>
+                          handleQuestionChange(group.id, questionIndex, 'type', value)
+                        }
+                      >
                         <SelectTrigger className={SELECT_TRIGGER_CLASS}>
                           <SelectValue />
                         </SelectTrigger>
                         <SelectContent className={SELECT_CONTENT_CLASS}>
-                          <SelectItem value="radio" className={SELECT_ITEM_CLASS}>Radio</SelectItem>
-                          <SelectItem value="text" className={SELECT_ITEM_CLASS}>Text</SelectItem>
-                          <SelectItem value="checkbox" className={SELECT_ITEM_CLASS}>Checkbox</SelectItem>
+                          <SelectItem value="radio" className={SELECT_ITEM_CLASS}>
+                            Radio
+                          </SelectItem>
+                          <SelectItem value="text" className={SELECT_ITEM_CLASS}>
+                            Text
+                          </SelectItem>
+                          <SelectItem value="checkbox" className={SELECT_ITEM_CLASS}>
+                            Checkbox
+                          </SelectItem>
                         </SelectContent>
                       </Select>
                     </div>
                   </div>
 
-                  {(q.type === "radio" || q.type === "checkbox") && (
+                  {(q.type === 'radio' || q.type === 'checkbox') && (
                     <div className="space-y-2">
                       {q.options.map((opt, optIndex) => (
                         <div key={optIndex} className="flex items-center gap-2">
-                          {q.type === "checkbox" && <input type="checkbox" disabled className="w-4 h-4 rounded" />}
-                          {q.type === "radio" && <input type="radio" disabled className="w-4 h-4 rounded-full" name={`opt-${group.id}-${questionIndex}`} />}
+                          {q.type === 'checkbox' && (
+                            <input type="checkbox" disabled className="w-4 h-4 rounded" />
+                          )}
+                          {q.type === 'radio' && (
+                            <input
+                              type="radio"
+                              disabled
+                              className="w-4 h-4 rounded-full"
+                              name={`opt-${group.id}-${questionIndex}`}
+                            />
+                          )}
                           <Input
                             value={opt}
                             placeholder={`Option ${optIndex + 1}`}
-                            onChange={(e) => handleOptionChange(group.id, questionIndex, optIndex, e.target.value)}
+                            onChange={(e) =>
+                              handleOptionChange(group.id, questionIndex, optIndex, e.target.value)
+                            }
                             className={INPUT_CLASS}
                           />
                         </div>
@@ -247,7 +290,9 @@ const SurveyBuilder: React.FC<SurveyBuilderProps> = ({
                       <Switch
                         className="data-[state=checked]:bg-accent cursor-pointer border-subtle"
                         checked={q.required}
-                        onCheckedChange={(checked) => handleQuestionChange(group.id, questionIndex, "required", checked)}
+                        onCheckedChange={(checked) =>
+                          handleQuestionChange(group.id, questionIndex, 'required', checked)
+                        }
                       />
                     </div>
                   </div>

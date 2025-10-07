@@ -1,11 +1,11 @@
-import React from "react";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Checkbox } from "@/components/ui/checkbox";
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import { Asterisk } from "lucide-react";
-import { Button } from "@/components/common";
-import { QuestGroup } from "@/lib/types/questionnaire.types";
+import React from 'react';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
+import { Checkbox } from '@/components/ui/checkbox';
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
+import { Asterisk } from 'lucide-react';
+import { Button } from '@/components/common';
+import { QuestGroup } from '@/lib/types/questionnaire.types';
 
 interface SurveyPreviewProps {
   surveyTitle: string;
@@ -13,18 +13,28 @@ interface SurveyPreviewProps {
   groups: QuestGroup[];
 }
 
-const SurveyPreview: React.FC<SurveyPreviewProps> = ({ surveyTitle, surveyDescription, groups }) => {
+const SurveyPreview: React.FC<SurveyPreviewProps> = ({
+  surveyTitle,
+  surveyDescription,
+  groups,
+}) => {
   return (
     <Card className="bg-white dark:bg-[#161616] border-subtle">
       <CardHeader>
-        <CardTitle className="text-accent text-2xl font-bold">{surveyTitle || "Survey Preview"}</CardTitle>
-        <CardDescription className="text-secondery">{surveyDescription || "Please answer the following questions"}</CardDescription>
+        <CardTitle className="text-accent text-2xl font-bold">
+          {surveyTitle || 'Survey Preview'}
+        </CardTitle>
+        <CardDescription className="text-secondery">
+          {surveyDescription || 'Please answer the following questions'}
+        </CardDescription>
       </CardHeader>
       <CardContent className="space-y-6">
         {groups.map((group, groupIndex) => (
           <Card key={group.id} className="p-6 border-subtle">
             <CardTitle>{group.groupTitle || `Group ${groupIndex + 1}`}</CardTitle>
-            {group.groupDescription && <p className="text-muted-foreground mt-2">{group.groupDescription}</p>}
+            {group.groupDescription && (
+              <p className="text-muted-foreground mt-2">{group.groupDescription}</p>
+            )}
             <div className="space-y-4 mt-4">
               {group.questions.map((question, questionIndex) => (
                 <div key={questionIndex} className="p-4 bg-muted rounded-lg">
@@ -35,16 +45,22 @@ const SurveyPreview: React.FC<SurveyPreviewProps> = ({ surveyTitle, surveyDescri
                     </h4>
                   </div>
 
-                  {question.type === "text" && (
+                  {question.type === 'text' && (
                     <Input placeholder="Your answer" disabled className="h-20" />
                   )}
 
-                  {question.type === "radio" && question.options && (
+                  {question.type === 'radio' && question.options && (
                     <RadioGroup disabled className="space-y-2">
                       {question.options.map((option, optIndex) => (
                         <div key={optIndex} className="flex items-center gap-2">
-                          <RadioGroupItem value={`opt-${optIndex}`} id={`radio-${group.id}-${questionIndex}-${optIndex}`} />
-                          <label htmlFor={`radio-${group.id}-${questionIndex}-${optIndex}`} className="text-sm">
+                          <RadioGroupItem
+                            value={`opt-${optIndex}`}
+                            id={`radio-${group.id}-${questionIndex}-${optIndex}`}
+                          />
+                          <label
+                            htmlFor={`radio-${group.id}-${questionIndex}-${optIndex}`}
+                            className="text-sm"
+                          >
                             {option || `Option ${optIndex + 1}`}
                           </label>
                         </div>
@@ -52,12 +68,18 @@ const SurveyPreview: React.FC<SurveyPreviewProps> = ({ surveyTitle, surveyDescri
                     </RadioGroup>
                   )}
 
-                  {question.type === "checkbox" && question.options && (
+                  {question.type === 'checkbox' && question.options && (
                     <div className="space-y-2">
                       {question.options.map((option, optIndex) => (
                         <div key={optIndex} className="flex items-center gap-2">
-                          <Checkbox id={`checkbox-${group.id}-${questionIndex}-${optIndex}`} disabled />
-                          <label htmlFor={`checkbox-${group.id}-${questionIndex}-${optIndex}`} className="text-sm">
+                          <Checkbox
+                            id={`checkbox-${group.id}-${questionIndex}-${optIndex}`}
+                            disabled
+                          />
+                          <label
+                            htmlFor={`checkbox-${group.id}-${questionIndex}-${optIndex}`}
+                            className="text-sm"
+                          >
                             {option || `Option ${optIndex + 1}`}
                           </label>
                         </div>
@@ -80,7 +102,9 @@ const SurveyPreview: React.FC<SurveyPreviewProps> = ({ surveyTitle, surveyDescri
         </div>
 
         <div className="text-center mt-8 text-muted-foreground">
-          <p className="text-sm">This is a preview of how your survey will appear to respondents.</p>
+          <p className="text-sm">
+            This is a preview of how your survey will appear to respondents.
+          </p>
           <p className="text-sm">Submit buttons are disabled in preview mode.</p>
         </div>
       </CardContent>

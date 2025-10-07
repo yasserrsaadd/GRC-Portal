@@ -1,7 +1,7 @@
 const statsData = [
-  { label: "Incidents (MTD)", value: "0" },
-  { label: "New RAs", value: "0" },
-  { label: "Reviewed RAs", value: "0" },
+  { label: 'Incidents (MTD)', value: '0' },
+  { label: 'New RAs', value: '0' },
+  { label: 'Reviewed RAs', value: '0' },
 ];
 
 function IncidentStatics() {
@@ -15,21 +15,17 @@ function IncidentStatics() {
         {statsData.map((card, i) => (
           <div
             key={i}
-            className={`p-3 text-center flex flex-col ${i !== 0 ? "sm:border-l border-subtle" : ""
-              } ${i < statsData.length - 1 ? "border-b border-subtle sm:border-b-0" : ""
-              }`}
+            className={`p-3 text-center flex flex-col ${
+              i !== 0 ? 'sm:border-l border-subtle' : ''
+            } ${i < statsData.length - 1 ? 'border-b border-subtle sm:border-b-0' : ''}`}
           >
-            <p className="text-accent text-[35px] font-semibold">
-              {card.value}
-            </p>
-            <span className="text-[#525252] dark:text-white">
-              {card.label}
-            </span>
+            <p className="text-accent text-[35px] font-semibold">{card.value}</p>
+            <span className="text-[#525252] dark:text-white">{card.label}</span>
           </div>
         ))}
       </div>
     </div>
-  )
+  );
 }
 
-export default IncidentStatics
+export default IncidentStatics;

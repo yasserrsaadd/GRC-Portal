@@ -1,5 +1,5 @@
-import { FeedbackStatics } from "@/lib/types/stakeholder.types";
-import StaticsCard from "./StaticsCard";
+import { FeedbackStatics } from '@/lib/types/stakeholder.types';
+import StaticsCard from './StaticsCard';
 
 interface StaticsSectionProps {
   staticsData: FeedbackStatics;
@@ -8,34 +8,34 @@ interface StaticsSectionProps {
 function StaticsSection({ staticsData }: StaticsSectionProps) {
   const statics = [
     {
-      title: "Total Feedback Items",
+      title: 'Total Feedback Items',
       number: staticsData?.totalFeedbacks,
-      label: "",
+      label: '',
     },
     {
-      title: "Pending Response",
+      title: 'Pending Response',
       number: staticsData.pendingResponse,
-      label: "",
+      label: '',
     },
     {
-      title: "Avg Statisfaction Score",
+      title: 'Avg Statisfaction Score',
       number: `${staticsData.avgSatisfactionScore}/5`,
-      label: "",
+      label: '',
     },
     {
-      title: "Positive Sentiment",
+      title: 'Positive Sentiment',
       number: staticsData.positiveSentiment,
-      label: "%",
+      label: '%',
     },
     {
-      title: "Improvements Implemented",
+      title: 'Improvements Implemented',
       number: staticsData.improvementsImplemented,
-      label: "",
+      label: '',
     },
     {
-      title: "Avg Response Time",
+      title: 'Avg Response Time',
       number: staticsData.avgResponseTime,
-      label: "days",
+      label: 'days',
     },
   ];
 
@@ -45,7 +45,7 @@ function StaticsSection({ staticsData }: StaticsSectionProps) {
         <StaticsCard key={i} stat={stat} />
       ))}
     </div>
-  )
+  );
 }
 
-export default StaticsSection
+export default StaticsSection;
