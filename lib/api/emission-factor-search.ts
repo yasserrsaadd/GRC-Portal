@@ -1,5 +1,4 @@
-import { Request } from '../utils/request';
-
+import { Request } from './request';
 export class EmissionFactorSearch {
 
   // Add your EmissionFactorSearch API methods here

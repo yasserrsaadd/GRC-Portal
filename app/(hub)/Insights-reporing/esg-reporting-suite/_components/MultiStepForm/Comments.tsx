@@ -215,7 +215,7 @@ const Comments = ({ topicId, topicCommentsAttr }: CommentsProps) => {
     setTimeout(() => {
       getCaretPosition(inputElement);
       const text = inputElement.textContent;
-      const textBeforeCaret = text.slice(0, caretStartPos);
+      const textBeforeCaret = text?.slice(0, caretStartPos);
 
       if (event.key === "@") {
         const rect = inputElement.getBoundingClientRect();
@@ -225,17 +225,20 @@ const Comments = ({ topicId, topicCommentsAttr }: CommentsProps) => {
         setSelectedMentionIndex(0);
       } else if (event.ctrlKey && event.code === "Space") {
         event.preventDefault();
-        const lastAt = textBeforeCaret.lastIndexOf("@");
-        if (lastAt !== -1 && caretStartPos > lastAt) {
-          setShowMentionsDropdown(true);
-          setMentionSearchTerm(textBeforeCaret.slice(lastAt + 1));
-          setSelectedMentionIndex(0);
+        const lastAt = textBeforeCaret?.lastIndexOf("@");
+        if(lastAt && textBeforeCaret){
+          if (lastAt !== -1 && caretStartPos > lastAt) {
+            setShowMentionsDropdown(true);
+            setMentionSearchTerm(textBeforeCaret.slice(lastAt + 1));
+            setSelectedMentionIndex(0);
+          }
         }
       }
 
       // Update search term if typing after @
       if (showMentionsDropdown) {
-        const lastAt = textBeforeCaret.lastIndexOf("@");
+        const lastAt = textBeforeCaret?.lastIndexOf("@");
+        if(lastAt && textBeforeCaret){
         if (lastAt !== -1) {
           const searchTerm = textBeforeCaret.slice(lastAt + 1);
           setMentionSearchTerm(searchTerm);
@@ -249,7 +252,7 @@ const Comments = ({ topicId, topicCommentsAttr }: CommentsProps) => {
           setShowMentionsDropdown(false);
         }
       }
-    }, 0);
+    }}, 0);
   };
 
   const handleCommentButtonClick = async (): Promise<void> => {
@@ -276,8 +279,8 @@ const Comments = ({ topicId, topicCommentsAttr }: CommentsProps) => {
     if (!inputElement) return;
 
     const text = inputElement.textContent;
-    const textBeforeCaret = text.slice(0, caretStartPos);
-    const lastAtIndex = textBeforeCaret.lastIndexOf("@");
+    const textBeforeCaret = text?.slice(0, caretStartPos);
+    const lastAtIndex = textBeforeCaret?.lastIndexOf("@");
     if (lastAtIndex === -1) return;
 
     // The mention text that will be sent to backend in the required format
@@ -304,7 +307,7 @@ const Comments = ({ topicId, topicCommentsAttr }: CommentsProps) => {
       const nodeStartIndex = cumulativeLength;
       const nodeEndIndex = cumulativeLength + nodeLength;
 
-      if (lastAtIndex >= nodeStartIndex && lastAtIndex < nodeEndIndex) {
+      if (lastAtIndex && nodeStartIndex && nodeEndIndex && lastAtIndex >= nodeStartIndex && lastAtIndex < nodeEndIndex) {
         matchNode = currentNode;
         matchStartOffset = lastAtIndex - nodeStartIndex;
         break;
@@ -316,9 +319,17 @@ const Comments = ({ topicId, topicCommentsAttr }: CommentsProps) => {
     if (!matchNode) return;
 
     // Calculate end position (@ symbol + any typed characters after it)
-    const textAfterAt = textBeforeCaret.slice(lastAtIndex + 1);
-    const matchEndOffset = matchStartOffset + 1 + textAfterAt.length;
-
+    let textAfterAt;
+    if(lastAtIndex){
+      textAfterAt = textBeforeCaret?.slice(lastAtIndex + 1);
+    }
+    let matchEndOffset;
+    if (!textAfterAt){
+      matchEndOffset = matchStartOffset + 1;
+    }else{
+      matchEndOffset = matchStartOffset + 1 + textAfterAt.length;
+    }
+    
     // Create mention span
     const span = document.createElement("span");
     span.setAttribute("data-mention", mentionText); // Full backend format

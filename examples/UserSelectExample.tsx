@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { UserSelect } from '@/components/forms/UserSelect';
-import { CompanyUser } from '@/lib/types/user';
+import { CompanyUser } from '@/lib/types';
 
 export function UserSelectExample() {
   const [selectedUser, setSelectedUser] = useState<CompanyUser | null>(null);

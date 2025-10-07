@@ -1,5 +1,4 @@
-import { Request } from '../utils/request';
-
+import { Request } from './request';
 export class FinanceGuard {
 
   // Add your FinanceGuard API methods here
