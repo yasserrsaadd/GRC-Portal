@@ -1,5 +1,4 @@
-import type { Metadata } from "next";
-import React from 'react'
+'use client';
 import AuditSystemSteps from './components/AuditSystemSteps'
 
 export default function AuditSystem() {
