@@ -95,7 +95,7 @@ export function DataTable<TData, TValue>({
 
   return (
     <div className="border border-subtle p-4 rounded-md bg-white dark:bg-[#161616]">
-      <div className="flex flex-col gap-5 md:flex-row justify-between items-center">
+      <div className="flex flex-col gap-5 sm:flex-row justify-between items-center">
         {/* Filters */}
         <div className="flex items-center space-x-4">
           {filterConfigs.map((config) => (
@@ -138,7 +138,7 @@ export function DataTable<TData, TValue>({
         </div>
 
         {/* Buttons */}
-        <div className="flex gap-2 items-center">
+        <div className="flex gap-4 items-center">
           {/* Dialogs here*/}
           {dialogs?.map((dialog, index) => (
             <Dialog key={index} open={dialog.open} onOpenChange={dialog.onOpenChange}>
