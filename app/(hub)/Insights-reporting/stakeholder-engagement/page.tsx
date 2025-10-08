@@ -4,7 +4,6 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import type { TabValue } from '@/lib/types/stakeholder.types';
 import NextDynamic from 'next/dynamic';
 import React from 'react';
-import Loading from './_components/common/loading';
 import { triggerClass } from './utils/styles';
 
 // Dynamically load panels; choose which ones need SSR
@@ -19,15 +18,12 @@ const Incidents = NextDynamic(() => import('./_components/Incidents/Incidents'),
   ssr: false,
 });
 const Feedback = NextDynamic(() => import('./_components/Feedback/Feedback'), {
-  loading: () => <Loading />,
   ssr: false,
 });
 const Questionnaire = NextDynamic(() => import('./_components/Questionnaire/Questionnaire'), {
-  loading: () => <Loading />,
   ssr: false,
 });
 const Analytics = NextDynamic(() => import('./_components/Analytics/Analytics'), {
-  loading: () => <Loading />,
   ssr: false,
 });
 
