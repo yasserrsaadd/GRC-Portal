@@ -31,7 +31,7 @@ export default function ReusableDialog({
       <DialogTrigger asChild>{trigger}</DialogTrigger>
 
       {/* Content */}
-      <DialogContent className="max-w-3xl bg-page">
+      <DialogContent className="max-w-3xl bg-page max-h-[80%] overflow-y-scroll">
         <DialogHeader>
           <DialogTitle>{title}</DialogTitle>
         </DialogHeader>
