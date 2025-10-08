@@ -34,7 +34,7 @@ const frameworkData = [
       "Global applicability"
     ],
     icon: <ISSB />,
-    link: "/Insights-reporing/esg-reporting-suite/issb"
+    link: "/Insights-reporting/esg-reporting-suite/issb"
   },
   {
     id: 2,
@@ -48,7 +48,7 @@ const frameworkData = [
       "Scenario analysis requirements"
     ],
     icon: <GRI />,
-    link: "/Insights-reporing/esg-reporting-suite/gri"
+    link: "/Insights-reporting/esg-reporting-suite/gri"
   },
   {
     id: 3,
@@ -62,7 +62,7 @@ const frameworkData = [
       "Stakeholder engagement focus"
     ],
     icon: <TNFD />,
-    link: "/Insights-reporing/esg-reporting-suite/tnfd"
+    link: "/Insights-reporting/esg-reporting-suite/tnfd"
   },
   {
     id: 4,
@@ -76,7 +76,7 @@ const frameworkData = [
       "Third-party assurancez"
     ],
     icon: <CSRD />,
-    link: "/Insights-reporing/esg-reporting-suite/csrd"
+    link: "/Insights-reporting/esg-reporting-suite/csrd"
   }
 ];
 

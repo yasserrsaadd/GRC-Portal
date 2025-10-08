@@ -23,7 +23,7 @@ async function Questionnaire() {
   return (
     <div className="">
       <div className="w-full flex justify-end pr-10">
-        <Link href="/Insights-reporing/stakeholder-engagement/create-survey">
+        <Link href="/Insights-reporting/stakeholder-engagement/create-survey">
           <Button variant="PRIMARY">Create Questionnaire</Button>
         </Link>
       </div>

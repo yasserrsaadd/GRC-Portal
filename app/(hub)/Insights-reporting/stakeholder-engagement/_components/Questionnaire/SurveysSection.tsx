@@ -13,7 +13,7 @@ function SurveysSection({ surveys }: SurveysSectionProps) {
       {surveys.length > 0 &&
         surveys.map((survey) => (
           <Link
-            href={`/Insights-reporing/stakeholder-engagement/survey-details/${survey._id}`}
+            href={`/Insights-reporting/stakeholder-engagement/survey-details/${survey._id}`}
             key={survey._id}
             className="block bg-white dark:bg-[#161616] p-4 rounded-lg shadow-md mb-4 cursor-pointer hover:bg-[#DEEDF0] transition-all duration-200 dark:hover:bg-accent-hover"
           >
