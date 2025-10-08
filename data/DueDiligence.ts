@@ -156,3 +156,30 @@ export const PRI_CARDS_DATA = [
   { id: 2, label: 'In Progress', value: 6 },
   { id: 3, label: 'Not Started', value: 2 },
 ];
+export const DATA_EXPORT = [
+  {
+    title: '2025 PRI Reporting Framework',
+    data: [
+      'Senior Leadership Statement (SLS)',
+      'Policy, Governance & Strategy (PGS)',
+      'Investment & Stewardship Activities',
+      'Sustainability Outcomes (SO)',
+      'Other RI Reporting Obligations (ORO)',
+    ],
+  },
+  {
+    title: 'Export Options',
+    data: [
+      'Anonymized assessment data',
+      'Financial correlation metrics',
+      'Value creation opportunities',
+      'Benchmark comparison data',
+    ],
+  },
+];
+
+export const alignmentStatus = [
+  { label: 'ESG Integration Score:', value: '85%' },
+  { label: 'Policy Coverage:', value: 'Comprehensive' },
+  { label: 'Data Quality:', value: 'High' },
+];

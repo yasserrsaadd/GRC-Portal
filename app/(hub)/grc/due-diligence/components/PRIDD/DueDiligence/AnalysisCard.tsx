@@ -108,13 +108,13 @@ function AnalysisCard({ card }: AnalysisCardProps) {
       </div>
       {showDetails && (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mt-4">
-          <div className="border-2 border-[#07838F] p-4 rounded-2xl">
+          <div className="border-2 border-accent p-4 rounded-lg">
             <h4 className="font-semibold text-start">Analysis Details</h4>
             <ul className="mt-3 pl-2 flex flex-col gap-2">
               {details.map((item) => (
                 <li key={item} className="flex gap-2 items-center font-semibold">
                   <span className="p-1">
-                    <IoMdCheckmark className="text-white bg-[#07838F] rounded-full p-0.5" />
+                    <IoMdCheckmark className="text-white bg-accent rounded-full p-0.5" />
                   </span>
                   {item}
                 </li>
@@ -122,13 +122,13 @@ function AnalysisCard({ card }: AnalysisCardProps) {
             </ul>
           </div>
 
-          <div className="border-2 border-[#07838F] p-4 rounded-2xl">
+          <div className="border-2 border-accent p-4 rounded-lg">
             <h4 className="font-semibold text-start">Next Steps</h4>
             <ul className="mt-3 pl-2 flex flex-col gap-2">
               {steps.map((item) => (
                 <li key={item} className="flex gap-2 items-center font-semibold">
                   <span className="p-1">
-                    <IoMdCheckmark className="text-white bg-[#07838F] rounded-full p-0.5" />
+                    <IoMdCheckmark className="text-white bg-accent rounded-full p-0.5" />
                   </span>
                   {item}
                 </li>

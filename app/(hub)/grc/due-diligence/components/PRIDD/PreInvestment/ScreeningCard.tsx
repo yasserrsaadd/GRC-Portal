@@ -88,7 +88,7 @@ function ScreeningCard({ card }: ScreeningCardProps) {
       </div>
       {showDetails && (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mt-4">
-          <div className="border-2 border-accent p-4 rounded-md">
+          <div className="border-2 border-accent p-4 rounded-lg">
             <h4 className="font-semibold text-start">Analysis Details</h4>
             <ul className="mt-3 pl-2 flex flex-col gap-2">
               {details.map((item) => (
@@ -102,7 +102,7 @@ function ScreeningCard({ card }: ScreeningCardProps) {
             </ul>
           </div>
 
-          <div className="border-2 border-accent p-4 rounded-md">
+          <div className="border-2 border-accent p-4 rounded-lg">
             <h4 className="font-semibold text-start">Next Steps</h4>
             <ul className="mt-3 pl-2 flex flex-col gap-2">
               {steps.map((item) => (
