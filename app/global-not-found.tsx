@@ -20,7 +20,7 @@ export default function GlobalNotFound() {
         {/* Organization logo */}
         <div className="mb-6">
           <Image
-            src="/logo.svg" // place your logo in /public/logo.svg
+            src="/new-portal-logo.png" // place your logo in /public/logo.svg
             alt="Organization Logo"
             width={80}
             height={80}
