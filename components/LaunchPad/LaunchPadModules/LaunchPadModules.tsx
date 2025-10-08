@@ -1,31 +1,31 @@
-import {
-  IntegratedRiskHomeIcon,
-  StrategyManagementHomeIcon,
-  BoardGovernanceHomeIcon,
-  AntiGreenwashingHomeIcon,
-  ESGDueDiligenceHomeIcon,
-  EmissionsCalculationHomeIcon,
-  ConnectorsHomeIcon,
-  DecarbonisationHomeIcon,
-  FinancedEmissionsHomeIcon,
-  GreenSightHomeIcon,
-  StakeholderEngagementHomeIcon,
-  DoubleMaterialityHomeIcon,
-  NewIssbReportingSuiteIcon,
-  SDGAlignmentHomeIcon,
-  FinanceGuardIcon,
-  IntegratedBcdrpHomeIcon,
-  SupplyChainHomeIcon,
-  ChainSightIcon,
-  DocVaultHomeIcon
-
-} from '@/public/assets/launchPadIcons';
-import React from 'react'
+import type React from 'react'
 import { FaClipboardCheck } from 'react-icons/fa';
 import { FiGlobe } from "react-icons/fi";
 import { IoMdStarOutline } from 'react-icons/io';
 import { LuShieldCheck } from "react-icons/lu";
 import { SlLayers } from "react-icons/sl";
+import {
+  AntiGreenwashingHomeIcon,
+  BoardGovernanceHomeIcon,
+  ChainSightIcon,
+  ConnectorsHomeIcon,
+  DecarbonisationHomeIcon,
+  DocVaultHomeIcon, 
+  DoubleMaterialityHomeIcon,
+  EmissionsCalculationHomeIcon,
+  ESGDueDiligenceHomeIcon,
+  FinancedEmissionsHomeIcon,
+  FinanceGuardIcon,
+  GreenSightHomeIcon,
+  IntegratedBcdrpHomeIcon,
+  IntegratedRiskHomeIcon,
+  NewIssbReportingSuiteIcon,
+  SDGAlignmentHomeIcon,
+  StakeholderEngagementHomeIcon,
+  StrategyManagementHomeIcon,
+  SupplyChainHomeIcon
+
+} from '@/public/assets/launchPadIcons';
 import ModulCard from '../ModulCard/ModulCard';
 
 

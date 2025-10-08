@@ -1,3 +1,4 @@
+import type React from "react";
 import {
     AlertDialog,
     AlertDialogAction,
@@ -9,7 +10,6 @@ import {
     AlertDialogTitle,
     AlertDialogTrigger,
   } from "@/components/ui/alert-dialog"
-import React from "react";
   
 export function SimpleModal({
   children,

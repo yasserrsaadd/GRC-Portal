@@ -2,6 +2,7 @@
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import React from 'react'
+
 const tabs = ['Core', 'Insights', 'Data', 'Knowledge'];
 
 const NavBarNavigationTabs = () => {

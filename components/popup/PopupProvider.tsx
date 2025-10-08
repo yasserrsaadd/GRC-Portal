@@ -3,8 +3,8 @@
 
 import { AnimatePresence } from 'framer-motion';
 import { usePopupStore } from '@/lib/stores/popupStore';
+import type { PopupItem } from '@/lib/types/popup.types';
 import Popup from './Popup';
-import { PopupItem } from '@/lib/types/popup.types';
 
 export function PopupProvider() {
   const { popups } = usePopupStore();

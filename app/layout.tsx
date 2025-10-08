@@ -1,20 +1,17 @@
-import React from 'react';
 import { Geist, Geist_Mono } from 'next/font/google';
+import type React from 'react';
 import '@/styles/globals.css';
 
+
+import type { Metadata } from 'next';
+import NextTopLoader from 'nextjs-toploader';
+import { AlertContainer } from '@/components/layout/alerts';
 import { ProtectedRoute } from '@/components/layout/auth';
-import { AuthProvider } from '@/context';
-import { setupCustomLogger } from '@/lib/utils/customLogger';
 import { PopupProvider } from '@/components/popup/PopupProvider';
 import { ThemeProvider } from '@/components/theme-provider';
+import { AuthProvider } from '@/context';
 import { AlertProvider } from '@/context/alert-context';
-import { AlertContainer } from '@/components/layout/alerts';
-import { GlobalLoading } from '@/components/layout/GlobalLoading';
-import type { Metadata } from 'next';
 
-import NextTopLoader from 'nextjs-toploader';
-
-setupCustomLogger();
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -29,6 +26,8 @@ const geistMono = Geist_Mono({
 type Props = {
   children: React.ReactNode;
 };
+
+console.log("New Version 1.0.0");
 
 export const metadata: Metadata = {
   title: 'Sustaingrc',
@@ -96,12 +95,10 @@ export default function layout({ children }: Props) {
           >
             <ProtectedRoute>
               <ThemeProvider>
-                <GlobalLoading>
-                  <main className="w-full">
-                    <div className="flex flex-1 flex-col gap-4 w-full">{children}</div>
-                    <PopupProvider />
-                  </main>
-                </GlobalLoading>
+                <main className="w-full">
+                  <div className="flex flex-1 flex-col gap-4 w-full">{children}</div>
+                  <PopupProvider />
+                </main>
               </ThemeProvider>
             </ProtectedRoute>
           </AuthProvider>

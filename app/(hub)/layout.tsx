@@ -1,6 +1,5 @@
-import React from 'react';
+import type React from 'react';
 import { AppSidebar } from '@/components/app-sidebar';
-import { SidebarInset, SidebarProvider } from '@/components/ui/sidebar';
 // import {
 //     Breadcrumb,
 //     BreadcrumbItem,
@@ -10,6 +9,7 @@ import { SidebarInset, SidebarProvider } from '@/components/ui/sidebar';
 //     BreadcrumbSeparator,
 // } from '@/components/ui/breadcrumb';
 import NavBar from '@/components/NavBar/NavBar';
+import { SidebarInset, SidebarProvider } from '@/components/ui/sidebar';
 
 type Props = {
     children: React.ReactNode;
@@ -26,7 +26,7 @@ export default function layout({ children }: Props) {
             className="w-full border-strong"
         >
             <AppSidebar />
-            <SidebarInset>
+            <SidebarInset className='overflow-x-hidden'>
                 <div className="h-[50px] bg-page sticky z-50 top-0 flex shrink-0 items-center gap-2 border-b border-strong shadow-sm p-4">
                     {/* <Breadcrumb>
                         <BreadcrumbList>

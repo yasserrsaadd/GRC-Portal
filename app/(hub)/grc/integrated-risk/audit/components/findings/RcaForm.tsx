@@ -1,8 +1,8 @@
 /* eslint-disable no-unused-vars */
 "use client";
 
-import React, { useState, memo, useCallback } from "react";
 import { Button } from "@/components/ui/button";
+import LoadingSpinner from "@/components/ui/LoadingSpinner";
 import {
   Select,
   SelectContent,
@@ -11,10 +11,10 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
-import { FiTrash2 } from "react-icons/fi";
 import { useAlert } from "@/context/alert-context";
-import LoadingSpinner from "@/components/ui/LoadingSpinner";
 import Requests from "@/lib/api";
+import { memo, useCallback, useState } from "react";
+import { FiTrash2 } from "react-icons/fi";
 
 // Replace approach and description with details
 type AnalysisRow = {

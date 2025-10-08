@@ -1,6 +1,6 @@
+import React, { useState } from 'react'
 import { useAlert } from '@/context/alert-context';
 import Requests from '@/lib/api';
-import React, { useState } from 'react'
 
 interface GapIdentifiedAIProps {
   handleChange: (field: string, value: string) => void;

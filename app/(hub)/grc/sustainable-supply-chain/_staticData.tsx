@@ -1,13 +1,10 @@
 import { BiLeaf } from "react-icons/bi";
-import { RiGlobalLine } from "react-icons/ri";
-import { MdInsertChartOutlined } from "react-icons/md";
-
-import { IoMdCheckmarkCircleOutline } from "react-icons/io";
 import { CiShare2 } from "react-icons/ci";
-import { FaChartBar } from "react-icons/fa";
+import { FaChartBar, FaRegFileAlt } from "react-icons/fa";
+import { IoMdCheckmarkCircleOutline } from "react-icons/io";
 import { IoShieldOutline } from "react-icons/io5";
-import { FaRegFileAlt } from "react-icons/fa";
-import { MdOutlineFileDownload } from "react-icons/md";
+import { MdInsertChartOutlined, MdOutlineFileDownload } from "react-icons/md";
+import { RiGlobalLine } from "react-icons/ri";
 
 export const frameWorks = [
     {
@@ -93,8 +90,7 @@ export const KeyPlatformFeatures = [
 ];
 
 
-import { PiBuildingApartmentLight } from "react-icons/pi";
-import { PiUsersThree } from "react-icons/pi";
+import { PiBuildingApartmentLight, PiUsersThree } from "react-icons/pi";
 export const AssessmentTypeData = [
   {
     type: "internal",

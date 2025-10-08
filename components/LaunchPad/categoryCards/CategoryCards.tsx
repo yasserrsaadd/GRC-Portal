@@ -1,8 +1,7 @@
+import type React from 'react'
 import { FiGlobe } from "react-icons/fi";
 import { LuShieldCheck } from "react-icons/lu";
 import { SlLayers } from "react-icons/sl";
-
-import React from 'react'
 
 const cards = [
     {

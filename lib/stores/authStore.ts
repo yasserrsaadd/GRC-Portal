@@ -2,19 +2,19 @@
 'use client';
 
 import { create } from 'zustand';
-import { persist, createJSONStorage } from 'zustand/middleware';
+import { createJSONStorage, persist } from 'zustand/middleware';
 import Requests from '@/lib/api'; // your API singleton with login(), setTokens(), clearTokens()
-import { CurrentUser } from '@/lib/types/user.types';
-import { getCurrentUser } from '@/services/currentUserService';
 
+
+type User = { id: string; email: string; name?: string } | null;
 interface AuthState {
-    user: CurrentUser | null;
     accessToken: string | null;
     isAuthenticated: boolean;
     isLoading: boolean;
     error: string | null;
+    user: User;
+    // eslint-disable-next-line no-unused-vars
     login: (email: string, password: string, rememberMe?: boolean) => Promise<void>;
-    fetchCurrentUser: () => Promise<void>;
     logout: () => void;
     clearError: () => void;
 }
@@ -71,12 +71,7 @@ export const useAuthStore = create<AuthState>()(
                         rememberMe
                     );
 
-                    // Store access token temporarily in state
-                    set({ accessToken: res.data.access_token });
 
-                    // Fetch current user data from the API
-                    await useAuthStore.getState().fetchCurrentUser();
-                    
                     set({
                         isAuthenticated: true,
                         isLoading: false,
@@ -91,25 +86,6 @@ export const useAuthStore = create<AuthState>()(
                 }
             },
 
-            fetchCurrentUser: async () => {
-                try {
-                    const accessToken = useAuthStore.getState().accessToken;
-                    if (!accessToken) {
-                        throw new Error('No access token available');
-                    }
-
-                    const userData = await getCurrentUser(accessToken);
-                    
-                    set({
-                        user: userData.user,
-                    });
-                } catch (e: any) {
-                    console.error('Failed to fetch current user:', e);
-                    set({
-                        error: e?.message || 'Failed to fetch user data',
-                    });
-                }
-            },
 
             logout: () => {
                 Requests.Auth.clearTokens();

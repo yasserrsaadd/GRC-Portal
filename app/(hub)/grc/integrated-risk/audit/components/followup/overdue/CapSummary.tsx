@@ -1,7 +1,7 @@
 "use client";
 
-import { memo } from "react";
 import { BarChart3 } from "lucide-react";
+import { memo } from "react";
 import { Card } from "@/components/ui/card";
 
 interface SummaryItem {

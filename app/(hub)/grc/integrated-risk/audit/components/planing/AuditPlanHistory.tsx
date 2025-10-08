@@ -1,11 +1,11 @@
 "use client";
 
+import { FiChevronDown } from "react-icons/fi";
 import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
 } from "@/components/ui/collapsible";
-import { FiChevronDown } from "react-icons/fi";
 
 import { AuditPlanCard } from "./AuditPlanCard";
 

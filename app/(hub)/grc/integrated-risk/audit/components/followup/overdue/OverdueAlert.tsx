@@ -1,9 +1,9 @@
 "use client";
 
-import { JSX, memo } from "react";
 import { AlertCircle } from "lucide-react";
-import { Card } from "@/components/ui/card";
+import { type JSX, memo } from "react";
 import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 
 // Define the correct prop interface for the component
 interface OverdueAlertProps {

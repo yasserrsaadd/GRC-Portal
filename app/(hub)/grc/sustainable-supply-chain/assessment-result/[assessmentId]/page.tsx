@@ -1,14 +1,13 @@
 'use client'
+import axios from "axios";
+import Link from "next/link";
+import { useParams, useSearchParams } from "next/navigation";
+
+import { useEffect, useState } from "react";
 import { BsDownload } from "react-icons/bs";
 import { FaCheckCircle, FaRegClock, FaSpinner } from "react-icons/fa";
 import { GoPlus } from "react-icons/go";
 import { IoShareSocialSharp } from "react-icons/io5";
-
-import { useState, useEffect } from "react";
-import { useSearchParams } from "next/navigation";
-import Link from "next/link";
-import { useParams } from "next/navigation";
-import axios from "axios";
 import { NEXT_PUBLIC_API_KEY, NEXT_PUBLIC_API_TOKEN } from "../../components/InternalForm";
 
 interface CategoryScore {

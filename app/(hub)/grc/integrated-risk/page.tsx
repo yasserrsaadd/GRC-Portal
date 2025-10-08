@@ -1,6 +1,6 @@
 import React from 'react'
-import SwitcherCard from './components/SwitcherCard'
 import { IoIosWarning } from '@/public/assets/ImageSVG'
+import SwitcherCard from './components/SwitcherCard'
 
 export default function page() {
   return (

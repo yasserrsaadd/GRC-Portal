@@ -1,8 +1,8 @@
 // pages/example.tsx
 'use client';
 
-import { usePopupStore } from '@/lib/stores/popupStore';
 import { Popup } from '@/components/popup/Popup';
+import { usePopupStore } from '@/lib/stores/popupStore';
 
 export default function ExamplePage() {
   const { openPopup } = usePopupStore();
