@@ -6,7 +6,7 @@ import axios from 'axios';
 import { LucideFileText } from 'lucide-react';
 import Link from 'next/link';
 import { useParams, useSearchParams } from 'next/navigation';
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useState, Suspense } from 'react'
 import { FaRegFileAlt } from 'react-icons/fa';
 import { IoIosArrowRoundForward } from 'react-icons/io';
 import { IoEyeOutline } from 'react-icons/io5';
@@ -406,4 +406,17 @@ const SupplierAssessment = () => {
 }
 }
 
-export default SupplierAssessment
+// Wrapper component with Suspense boundary
+const SupplierAssessmentPage = () => {
+  return (
+    <Suspense fallback={
+      <div className="flex items-center justify-center min-h-screen">
+        <PiSpinner className="animate-spin text-4xl text-primary" />
+      </div>
+    }>
+      <SupplierAssessment />
+    </Suspense>
+  )
+}
+
+export default SupplierAssessmentPage

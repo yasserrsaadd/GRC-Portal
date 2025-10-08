@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { Suspense } from 'react'
 import NavBarNavigationTabs from './NavBarNavigationTabs'
 
 const NavBar = () => {
@@ -15,7 +15,13 @@ const NavBar = () => {
 
 
             <div className=''>
-                <NavBarNavigationTabs />
+                <Suspense fallback={
+                    <div className="inline-flex gap-3 bg-brand-light border-2 border-strong rounded-2xl p-1 px-3">
+                        <div className="py-1 px-2 rounded-lg text-sm">Loading...</div>
+                    </div>
+                }>
+                    <NavBarNavigationTabs />
+                </Suspense>
                 
             </div>
 
