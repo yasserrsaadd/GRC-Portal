@@ -15,6 +15,7 @@ const Page = () => {
 
   return (
     <div className='bg-page text-1 text-xl h-full px-10'>
+      <h1 className="text-9xl text-destructive ">This is TEST TEXT</h1>
       {(query === 'Core' || query === null) && <CoreView />}
       {query === 'Insights' && <InsightsHubView />}
       {query === 'Data' && <DataFoundationView />}
