@@ -1,10 +1,11 @@
-import React, { useEffect, useRef, useState } from "react";
-import { Button } from "@/components/ui/button";
-import { FaUser } from "react-icons/fa";
-import { CalendarIcon, MapPinIcon, PhoneIcon, MailIcon } from "lucide-react";
 import axios from "axios";
+import { CalendarIcon, MailIcon, MapPinIcon, PhoneIcon } from "lucide-react";
 import Image from "next/image";
+import type React from "react";
+import { useEffect, useRef, useState } from "react";
+import { FaUser } from "react-icons/fa";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Button } from "@/components/ui/button";
 import {
   HoverCard,
   HoverCardContent,

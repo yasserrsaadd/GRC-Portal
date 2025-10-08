@@ -1,13 +1,14 @@
 'use client';
 
+import mammoth from 'mammoth';
+import type React from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Button } from '@/components/common';
+import { MultiSelect } from '@/components/Multiselect';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import React, { useEffect, useState, useRef } from 'react';
-import { INPUT_CLASS } from '../../utils/styles';
-import { MultiSelect } from '@/components/Multiselect';
-import mammoth from 'mammoth';
 import { useAlert } from '@/context/alert-context';
+import { INPUT_CLASS } from '../../utils/styles';
 
 const API_URL = process.env.NEXT_PUBLIC_S3_URL;
 const AUTH_TOKEN = process.env.NEXT_PUBLIC_TOKEN;
@@ -52,11 +53,12 @@ function SendInvitations({ surveyLink }: SendInvitationsProps) {
         case 'csv':
           extractedText = await file.text();
           break;
-        case 'docx':
+        case 'docx': {
           const arrayBuffer = await file.arrayBuffer();
           const result = await mammoth.extractRawText({ arrayBuffer });
           extractedText = result.value;
           break;
+        }
         default:
           addAlert({
             type: 'error',

@@ -1,37 +1,36 @@
-import { IRequests } from "../types/request.types";
-
+import type { IRequests } from "../types/request.types";
+import Audit from "./audit";
 // Import all API services
 import Auth from "./auth";
+import BoardGovernance from "./board-governance";
 import ChainSight from "./chain-sight";
+import Chatbot from "./chatbot";
 import Connectors from "./connectors";
 import CSRD from "./csrd";
-import Notification from "./notification";
-import S1 from "./s1";
-import S2 from "./s2";
-import S3 from "./s3";
-import ReportSystem from "./report-system";
-import Support from "./support";
-import Sustain360 from "./sustain360";
-import Task from "./task";
-import Chatbot from "./chatbot";
-import BoardGovernance from "./board-governance";
 import DataQuality from "./data-quality";
-import S2Debug from "./s2-debug";
 import Decarbonization from "./decarbonization";
+import DecisionSight from "./decision-sight";
 import DocumentAnalyzer from "./document-analyzer";
+import DocVault from "./docvault";
+import EmissionFactorSearch from "./emission-factor-search";
+import FinanceGuard from "./finance-guard";
+import GenAI from "./genai";
+import ISSB from "./issb";
 import LLMDeployment from "./llm-deployment";
+import Notification from "./notification";
 import PCAF from "./pcaf";
 import PDFExtraction from "./pdf-extraction";
 import PredictEmission from "./predict-emission";
+import ReportSystem from "./report-system";
+import S1 from "./s1";
+import S2 from "./s2";
+import S2Debug from "./s2-debug";
+import S3 from "./s3";
 import StrategyManagement from "./strategy-management";
+import Support from "./support";
+import Sustain360 from "./sustain360";
 import SustainableSupplyChain from "./sustainable-supply-chain";
-import DecisionSight from "./decision-sight";
-import DocVault from "./docvault";
-import ISSB from "./issb";
-import GenAI from "./genai";
-import FinanceGuard from "./finance-guard";
-import EmissionFactorSearch from "./emission-factor-search";
-import Audit from "./audit";
+import Task from "./task";
 
 export const Requests: IRequests = {
   Auth: new Auth(),

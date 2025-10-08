@@ -1,7 +1,7 @@
 'use client';
 
-import { Survey } from '@/lib/types/questionnaire.types';
 import Link from 'next/link';
+import type { Survey } from '@/lib/types/questionnaire.types';
 
 interface SurveysSectionProps {
   surveys: Survey[];

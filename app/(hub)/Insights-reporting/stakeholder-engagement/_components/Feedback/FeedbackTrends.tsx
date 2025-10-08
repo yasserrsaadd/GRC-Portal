@@ -1,7 +1,7 @@
-import { FeedbackStatics } from '@/lib/types/stakeholder.types';
-import { PiTarget } from 'react-icons/pi';
 import { AiOutlineLineChart } from 'react-icons/ai';
+import { PiTarget } from 'react-icons/pi';
 import { SlEnergy } from 'react-icons/sl';
+import type { FeedbackStatics } from '@/lib/types/stakeholder.types';
 import FeedbackTrendCard from './FeedbackTrendCard';
 
 interface TrendsProps {

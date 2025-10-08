@@ -1,7 +1,7 @@
 "use client";
 
-import { Button } from "@/components/common";
 import { Settings } from "lucide-react";
+import { Button } from "@/components/common";
 
 export function AuditPlanInsights() {
   return (

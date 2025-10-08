@@ -1,6 +1,6 @@
+import Link from 'next/link';
 import { Button } from '@/components/common';
 import SurveysSection from './SurveysSection';
-import Link from 'next/link';
 
 // API client using environment variables
 const API_URL = process.env.NEXT_PUBLIC_S3_URL;

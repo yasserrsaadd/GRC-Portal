@@ -1,6 +1,6 @@
 "use client";
-import React from 'react'
 import dynamic from "next/dynamic";
+import React from 'react'
 
 const FindingsForm = dynamic(() => import("./FindingsForm"), { ssr: false });
 const FindingsTable = dynamic(() => import("./FindingsTable"), { ssr: false });

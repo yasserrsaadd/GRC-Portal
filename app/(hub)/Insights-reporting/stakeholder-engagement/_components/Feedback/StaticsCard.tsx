@@ -1,4 +1,4 @@
-import { Stat } from '@/lib/types/stakeholder.types';
+import type { Stat } from '@/lib/types/stakeholder.types';
 
 interface StaticsCardProps {
   stat: Stat;

@@ -2,8 +2,8 @@ import Link from "next/link";
 import { FaArrowRightLong } from "react-icons/fa6";
 import { TbClipboardText } from "react-icons/tb";
 import { WiTime4 } from "react-icons/wi";
+import type { ReportCardProps } from "@/lib/types";
 import { ReportID } from "@/public/assets/icons";
-import { ReportCardProps } from "@/lib/types";
 
 
 const ReportCard = ({

@@ -1,4 +1,4 @@
-import { FrameworkProps } from '@/lib/types';
+import type { FrameworkProps } from '@/lib/types';
 
 
 const Framework = ({ framework_requirements }: FrameworkProps) => {

@@ -1,8 +1,8 @@
 import React, { useState } from "react";
 import { CiFilter } from "react-icons/ci";
+import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { Button } from "@/components/ui/button";
 
 const options = ["Evidence", "Action Items", "Owner", "Due Date"];
 

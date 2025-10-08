@@ -6,10 +6,10 @@ import React, { useEffect, useState } from 'react'
 import { FaRegFileAlt } from 'react-icons/fa';
 import { IoIosArrowRoundForward } from 'react-icons/io';
 import { IoEyeOutline } from 'react-icons/io5';
-import { NEXT_PUBLIC_API_KEY, NEXT_PUBLIC_API_TOKEN } from '../../components/InternalForm';
-import SupplyChainAssessmentEvidence from '../_components/SupplyChainAssessmentEvidence';
-import DeleteAndConfirmBtnsWithIcon from '../_components/DeleteAndConfirmBtnsWithIcon';
 import { PiSpinner } from 'react-icons/pi';
+import { NEXT_PUBLIC_API_KEY, NEXT_PUBLIC_API_TOKEN } from '../../components/InternalForm';
+import DeleteAndConfirmBtnsWithIcon from '../_components/DeleteAndConfirmBtnsWithIcon';
+import SupplyChainAssessmentEvidence from '../_components/SupplyChainAssessmentEvidence';
 
 interface AssessmentComment {
   id: string;

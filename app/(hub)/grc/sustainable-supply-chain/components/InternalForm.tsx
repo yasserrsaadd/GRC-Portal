@@ -1,6 +1,6 @@
-import { Input } from '@/components/common';
+import axios from 'axios';
 import React from 'react';
-
+import { Input } from '@/components/common';
 import {
   Select,
   SelectContent,
@@ -9,7 +9,6 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import { sustainableCompanySizeData, sustainableRelationshipData, sustainableSectorsData } from '../_staticData';
-import axios from 'axios';
 
 interface InternalFormProps {
   framework: string;

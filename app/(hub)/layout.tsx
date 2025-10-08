@@ -1,6 +1,5 @@
-import React from 'react';
+import type React from 'react';
 import { AppSidebar } from '@/components/app-sidebar';
-import { SidebarInset, SidebarProvider } from '@/components/ui/sidebar';
 // import {
 //     Breadcrumb,
 //     BreadcrumbItem,
@@ -10,6 +9,7 @@ import { SidebarInset, SidebarProvider } from '@/components/ui/sidebar';
 //     BreadcrumbSeparator,
 // } from '@/components/ui/breadcrumb';
 import NavBar from '@/components/NavBar/NavBar';
+import { SidebarInset, SidebarProvider } from '@/components/ui/sidebar';
 
 type Props = {
     children: React.ReactNode;

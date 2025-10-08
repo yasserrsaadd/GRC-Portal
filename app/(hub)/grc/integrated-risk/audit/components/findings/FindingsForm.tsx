@@ -1,20 +1,21 @@
 "use client";
-import { useState, useCallback, useMemo, memo, useEffect } from "react";
-import { Input } from "@/components/ui/input";
-import FormField from "../evaluation/FormField";
+import { memo, useCallback, useEffect, useMemo, useState } from "react";
+import { FiSave, FiXCircle } from "react-icons/fi";
 import { Button } from "@/components/ui/button";
-import ReusableDialog from "../common/ReusableDialog";
-import RcaForm from "./RcaForm";
-import WPForm from "./WPForm";
-import Requests from "@/lib/api";
+import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { useAlert } from "@/context/alert-context";
-import { FiSave, FiXCircle } from "react-icons/fi";
-import useToggleStore from "@/store/sharedStore";
-import GapIdentifiedAI from "./GapIdentifiedAI";
+import Requests from "@/lib/api";
 import { AIIcon } from "@/public/assets/launchPadIcons";
+import useToggleStore from "@/store/sharedStore";
+import ReusableDialog from "../common/ReusableDialog";
+import FormActions from "../evaluation/FormActions";
+import FormField from "../evaluation/FormField";
+import GapIdentifiedAI from "./GapIdentifiedAI";
+import RcaForm from "./RcaForm";
 import RecommendationAI from "./RecommendationAI";
+import WPForm from "./WPForm";
 
 
 interface Owner {
@@ -23,9 +24,9 @@ interface Owner {
 }
 
 
- function FindingsForm() {
-  const { addAlert} = useAlert();
-  const {toggle} = useToggleStore();
+function FindingsForm() {
+  const { addAlert } = useAlert();
+  const { toggle } = useToggleStore();
 
   const [gapIdentifiedAiModal, setGapIdentifiedAiModal] = useState(false);
   const [recommendationsAiModal, setRecommendationsAiModal] = useState(false);
@@ -109,15 +110,15 @@ interface Owner {
       try {
         const res = await Requests.Audit.createFinding(form);
 
-        if(res == null){
+        if (res == null) {
           addAlert({
             title: "An error occurred while creating the finding.",
             type: "error",
             duration: 5000,
           });
-          return 
+          return
         }
-        
+
         toggle();
         addAlert({
           title: "Finding created successfully!",
@@ -156,7 +157,7 @@ interface Owner {
     setLoading(true);
     try {
       const res = await Requests.Audit.getRelatedStrategiesData();
-      
+
       setRelatedStrategies(res.evaluations);
     } catch (error) {
       console.error("Failed to fetch related strategies:", error);
@@ -181,14 +182,14 @@ interface Owner {
       {/* Row 1: Finding ID + Related Mitigation */}
       <div className="grid grid-cols-3 gap-4">
         <FormField label="Finding ID">
-          <Input disabled value={'auto'} className="border-strong"/>
+          <Input disabled value={'auto'} className="border-strong" />
         </FormField>
 
 
         <FormField label="Title">
-          <Input 
-           onChange={(e) => handleChange("title", e.target.value)} 
-                     value={form.title} className="border-strong"/>
+          <Input
+            onChange={(e) => handleChange("title", e.target.value)}
+            value={form.title} className="border-strong" />
         </FormField>
 
         <div>
@@ -220,7 +221,7 @@ interface Owner {
       </FormField>
       {/* Row 3: Gap Identified + Priority */}
       {
-        gapIdentifiedAiModal && <GapIdentifiedAI close={()=> setGapIdentifiedAiModal(false)} aiPrompt={form.gapIdentified} handleChange={(f,v)=> handleChange(f, v)} />
+        gapIdentifiedAiModal && <GapIdentifiedAI close={() => setGapIdentifiedAiModal(false)} aiPrompt={form.gapIdentified} handleChange={(f, v) => handleChange(f, v)} />
       }
       <div className="grid grid-cols-2 gap-4">
         {/* Gap Identified */}
@@ -235,12 +236,12 @@ interface Owner {
             className="border border-strong rounded-md p-2 text-sm resize-none h-24"
           />
           <button
-              title="Ai Suggestion"
-              onClick={() => setGapIdentifiedAiModal(true)}
-              className={`absolute right-2 top-8 z-40 group cursor-pointer`}
-            >
-              <AIIcon  />
-            </button>
+            title="Ai Suggestion"
+            onClick={() => setGapIdentifiedAiModal(true)}
+            className={`absolute right-2 top-8 z-40 group cursor-pointer`}
+          >
+            <AIIcon />
+          </button>
         </div>
 
         {/* Priority + Buttons */}
@@ -274,7 +275,7 @@ interface Owner {
                 </Button>
               }
             >
-              <RcaForm  handleChangeApproach={handleApproach}/>
+              <RcaForm handleChangeApproach={handleApproach} />
             </ReusableDialog>
 
             {/* <ReusableDialog
@@ -313,25 +314,25 @@ interface Owner {
         </div>
 
         <div>
-                  <label className="text-sm font-medium">
-                    Owner
-                  </label>
-                  <Select
-                    // value={ownerName || ''}
-                    onValueChange={(val) => handleChange("owner", val)}
-                  >
-                    <SelectTrigger className="w-full bg-section border-strong">
-                      <SelectValue placeholder="Select Owner..." />
-                    </SelectTrigger>
-                    <SelectContent className="bg-page border-strong">
-                      {users && users.map((value: Owner) => (
-                        <SelectItem className="bg-page" key={value.id} value={value.name}>
-                          {value.name}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                </div>
+          <label className="text-sm font-medium">
+            Owner
+          </label>
+          <Select
+            // value={ownerName || ''}
+            onValueChange={(val) => handleChange("owner", val)}
+          >
+            <SelectTrigger className="w-full bg-section border-strong">
+              <SelectValue placeholder="Select Owner..." />
+            </SelectTrigger>
+            <SelectContent className="bg-page border-strong">
+              {users && users.map((value: Owner) => (
+                <SelectItem className="bg-page" key={value.id} value={value.name}>
+                  {value.name}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
 
         <FormField label="Target Completion Date">
           <Input
@@ -345,7 +346,7 @@ interface Owner {
 
       {/* Row 5: Internal Audit Recommendations */}
       {
-        recommendationsAiModal && <RecommendationAI close={()=> setRecommendationsAiModal(false)} aiPrompt={form.recommendations} handleChange={(f,v)=> handleChange(f, v)} />
+        recommendationsAiModal && <RecommendationAI close={() => setRecommendationsAiModal(false)} aiPrompt={form.recommendations} handleChange={(f, v) => handleChange(f, v)} />
       }
       <div className="relative w-full flex flex-col">
         <label className="text-sm font-medium mb-1 block">
@@ -358,12 +359,12 @@ interface Owner {
           className="border border-strong rounded-md p-2 text-sm resize-none h-24"
         />
         <button
-              title="Ai Suggestion"
-              onClick={() => setRecommendationsAiModal(true)}
-              className={`absolute right-2 top-8 z-40 group cursor-pointer`}
-            >
-              <AIIcon  />
-            </button>
+          title="Ai Suggestion"
+          onClick={() => setRecommendationsAiModal(true)}
+          className={`absolute right-2 top-8 z-40 group cursor-pointer`}
+        >
+          <AIIcon />
+        </button>
       </div>
 
       {/* Row 6: Management Action Plan & Response */}
@@ -379,24 +380,24 @@ interface Owner {
       {/* Row 8: Actions */}
       {/* <FormActions /> */}
       <div className="flex justify-between mt-4">
-      <Button
-        type="button"
-        variant="secondary"
-        className="border-warning border text-warning cursor-pointer"
-        onClick={handleClear}
-      >
-        <FiXCircle className="mr-2 size-4" /> Clear
-      </Button>
-      <Button
-      onClick={handleSave}
-        type="submit"
-        disabled={loading}
-        className="bg-accent text-white cursor-pointer"
-      >
-        <FiSave className="mr-2 size-4" />{" "}
-        {loading ? "Saving..." : "Save"}
-      </Button>
-    </div>
+        <Button
+          type="button"
+          variant="secondary"
+          className="border-warning border text-warning cursor-pointer"
+          onClick={handleClear}
+        >
+          <FiXCircle className="mr-2 size-4" /> Clear
+        </Button>
+        <Button
+          onClick={handleSave}
+          type="submit"
+          disabled={loading}
+          className="bg-accent text-white cursor-pointer"
+        >
+          <FiSave className="mr-2 size-4" />{" "}
+          {loading ? "Saving..." : "Save"}
+        </Button>
+      </div>
     </div>
   );
 }

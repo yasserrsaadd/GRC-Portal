@@ -1,13 +1,11 @@
 "use client"
 
-import { Spinner } from "@/components/ui/spinner";
-import { useDoubleMateriality } from "@/context/DoubleMaterialityContext";
-import HistoryPopUp from "../../../HistoryPopUp";
-import Share from "../../../Share";
-import { btnStyle, linkStyle } from "../../../StaticData";
-import ViewPDF from "../../../ViewPDF";
+import { useEffect, useState } from "react";
+import { FaCircle } from "react-icons/fa";
+import { FiDownload } from "react-icons/fi";
+import { MdHistory } from "react-icons/md";
+import { Area, AreaChart, CartesianGrid, Label, Pie, PieChart, XAxis } from "recharts";
 import { Button } from "@/components/ui/button";
-import { Area, AreaChart, CartesianGrid, XAxis, Label, Pie, PieChart } from "recharts";
 import {
   Card,
   CardContent,
@@ -20,11 +18,12 @@ import {
   ChartTooltip,
   ChartTooltipContent,
 } from "@/components/ui/chart";
-import { useState } from "react";
-import { useEffect } from "react";
-import { FaCircle } from "react-icons/fa";
-import { FiDownload } from "react-icons/fi";
-import { MdHistory } from "react-icons/md";
+import { Spinner } from "@/components/ui/spinner";
+import { useDoubleMateriality } from "@/context/DoubleMaterialityContext";
+import HistoryPopUp from "../../../HistoryPopUp";
+import Share from "../../../Share";
+import { btnStyle, linkStyle } from "../../../StaticData";
+import ViewPDF from "../../../ViewPDF";
 
 export default function DoubleMaterialityReporting() {
   const { getDynamicData, GetDynamicData, lineData } = useDoubleMateriality();

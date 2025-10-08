@@ -1,13 +1,14 @@
-import React, { forwardRef, useId } from "react";
-import { cn, normalizeVariant } from "@/lib/utils";
+import type React from "react";
+import { forwardRef, useId } from "react";
 import {
-  TextInputProps,
-  TextareaProps,
-  InputVariant,
   InputSize,
-  InputType,
   InputTone,
+  InputType,
+  InputVariant,
+  type TextareaProps,
+  type TextInputProps,
 } from "@/lib/types/input.types";
+import { cn, normalizeVariant } from "@/lib/utils";
 
 const sizeStyles: Record<InputSize, string> = {
   [InputSize.Small]: "h-8 px-3 text-sm",

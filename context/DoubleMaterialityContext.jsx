@@ -1,5 +1,8 @@
 "use client"
 
+import axios from "axios";
+import _ from "lodash";
+import { useRouter } from "next/navigation";
 import {
   createContext,
   useCallback,
@@ -8,10 +11,7 @@ import {
   useMemo,
   useState,
 } from "react";
-import _ from "lodash";
 import { toast } from "sonner";
-import { useRouter } from "next/navigation";
-import axios from "axios";
 
 const DoubleMaterialityContext = createContext();
 
@@ -170,7 +170,7 @@ const DoubleMaterialityProvider = ({ children }) => {
         .then((response) => response.data.all_assessment_summaries)
         .then((assessmentData) => {
           const data = assessmentData.map((item) => {
-            let name = item?.name?.split(" ").slice(0, -1).join(" ");
+            const name = item?.name?.split(" ").slice(0, -1).join(" ");
             const Day = name?.split(" ")[0];
             const Month = name?.split(" ")[1].slice(0, 3);
             return {

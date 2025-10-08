@@ -3,14 +3,14 @@
 import { Bar, BarChart, CartesianGrid, XAxis } from 'recharts';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import {
-  ChartConfig,
+  type ChartConfig,
   ChartContainer,
   ChartLegend,
   ChartLegendContent,
   ChartTooltip,
   ChartTooltipContent,
 } from '@/components/ui/chart';
-import { MonthlyInfo } from '@/lib/types/stakeholder.types';
+import type { MonthlyInfo } from '@/lib/types/stakeholder.types';
 
 type DashboardChartsProps = {
   data: MonthlyInfo[];

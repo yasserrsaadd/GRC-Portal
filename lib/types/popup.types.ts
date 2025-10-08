@@ -1,5 +1,5 @@
 // src/lib/types/popup.ts
-import { ReactNode, HTMLAttributes, ButtonHTMLAttributes } from 'react';
+import type { ButtonHTMLAttributes, HTMLAttributes, ReactNode } from 'react';
 
 export type PopupSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full';
 export type PopupType = 'modal' | 'confirmation' | 'alert' | 'drawer';

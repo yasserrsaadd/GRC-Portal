@@ -1,8 +1,9 @@
-import { useState, useEffect, useCallback, useRef } from "react";
-import { AIIcon } from "@/public/assets/icons";
+import { debounce } from "lodash";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { CiCircleInfo } from "react-icons/ci";
 import { HiSparkles } from "react-icons/hi2";
-import { IoIosArrowRoundForward, IoIosArrowRoundBack } from "react-icons/io";
+import { IoIosArrowRoundBack, IoIosArrowRoundForward } from "react-icons/io";
+import { Button } from "@/components/ui/button";
 // import { useUserStore } from "@/lib/stores/useUser";
 import {
   Dialog,
@@ -10,8 +11,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog"
-import { Button } from "@/components/ui/button";
-import { debounce } from "lodash";
+import { AIIcon } from "@/public/assets/icons";
 
 let cachedUserId = null;
 

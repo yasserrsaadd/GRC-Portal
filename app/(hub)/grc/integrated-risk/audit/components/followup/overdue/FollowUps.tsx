@@ -1,7 +1,7 @@
 "use client";
 
-import { JSX, memo } from "react";
 import { CalendarDays } from "lucide-react";
+import { type JSX, memo } from "react";
 import { Card } from "@/components/ui/card";
 
 interface FollowUpItem {

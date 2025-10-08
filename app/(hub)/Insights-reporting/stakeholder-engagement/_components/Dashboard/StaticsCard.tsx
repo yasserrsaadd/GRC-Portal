@@ -1,5 +1,5 @@
-import { StaticsCardProps } from '@/lib/types/stakeholder.types';
 import { FaArrowUpLong } from 'react-icons/fa6';
+import type { StaticsCardProps } from '@/lib/types/stakeholder.types';
 
 function StaticsCard({ card }: { card: StaticsCardProps }) {
   const Icon = card.icon;

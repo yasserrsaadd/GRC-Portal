@@ -1,4 +1,5 @@
 import Request from "./request";
+
 class Auth {
   clearTokens() { Request.clearTokens(); }
 

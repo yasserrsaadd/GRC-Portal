@@ -1,4 +1,4 @@
-import { FeedbackStatics } from '@/lib/types/stakeholder.types';
+import type { FeedbackStatics } from '@/lib/types/stakeholder.types';
 import StaticsCard from './StaticsCard';
 
 interface StaticsSectionProps {

@@ -1,10 +1,6 @@
-import { Spinner } from "@/components/ui/spinner";
-import Share from "./Share";
-import ViewPDF from "./ViewPDF";
 import axios from "axios";
 import { useEffect, useState } from "react";
 import { FiDownload } from "react-icons/fi";
-import { ScrollArea } from "@/components/ui/scroll-area";
 import {
   Dialog,
   DialogContent,
@@ -13,6 +9,8 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
+import { ScrollArea } from "@/components/ui/scroll-area";
+import { Spinner } from "@/components/ui/spinner";
 import {
   Table,
   TableBody,
@@ -21,6 +19,8 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import Share from "./Share";
+import ViewPDF from "./ViewPDF";
 
 function HistoryPopUp({ open, onOpenChange, assessmentType, children }) {
   const [loading, setLoading] = useState(false);
