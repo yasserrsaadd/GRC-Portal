@@ -26,8 +26,8 @@ function Incidents() {
         }
         const data = await response.json();
         setIncidentsData(data);
-      } catch (error) {
-        setError(error);
+      } catch (error:any) {
+        setError(error.message);
       } finally {
         setLoading(false);
       }
@@ -36,7 +36,7 @@ function Incidents() {
     fetchIncidentsData();
   }, []);
 
-  if (loading) return <Loading />;
+  if (loading || !incidentsData) return <Loading />;
   if (error) return <div>Error: {error}</div>;
 
   return <IncidentsTable incidentsData={incidentsData} />;

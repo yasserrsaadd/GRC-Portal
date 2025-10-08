@@ -1,3 +1,4 @@
+import { Interaction } from '@/lib/types/stakeholder.types';
 import { useEffect, useState } from 'react';
 import Loading from '../common/loading';
 import InteractionsTable from './InteractionsTable';
@@ -7,7 +8,7 @@ const API_URL = process.env.NEXT_PUBLIC_S3_URL;
 const AUTH_TOKEN = process.env.NEXT_PUBLIC_TOKEN;
 
 function Interactions() {
-  const [interactionsData, setInteractionsData] = useState(null);
+  const [interactionsData, setInteractionsData] = useState<Interaction[] | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
@@ -27,7 +28,7 @@ function Interactions() {
         }
         const data = await response.json();
         setInteractionsData(data);
-      } catch (error) {
+      } catch (error: any) {
         setError(error.message);
       } finally {
         setLoading(false);
@@ -37,7 +38,7 @@ function Interactions() {
     fetchInteractions();
   }, []);
 
-  if (loading) return <Loading />;
+  if (loading || !interactionsData) return <Loading />;
   if (error) return <div>Error: {error}</div>;
 
   return (

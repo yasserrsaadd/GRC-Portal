@@ -30,23 +30,23 @@
 
 // export default Dashboard;
 
-
 'use client';
 
-import { useState, useEffect } from 'react';
+import { DashboardInfo } from '@/lib/types/stakeholder.types';
+import { useEffect, useState } from 'react';
+import Loading from '../common/loading';
 import DashboardCharts from './DashboardCharts';
 import IncidentStatics from './IncidentStatics';
 import Statics from './Statics';
-import Loading from '../common/loading';
 
 // API client using environment variables
 const API_URL = process.env.NEXT_PUBLIC_S3_URL;
 const AUTH_TOKEN = process.env.NEXT_PUBLIC_TOKEN;
 
 function Dashboard() {
-  const [info, setInfo] = useState(null);
+  const [info, setInfo] = useState<DashboardInfo | null>(null);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     async function fetchData() {
@@ -63,8 +63,8 @@ function Dashboard() {
         }
         const data = await response.json();
         setInfo(data);
-      } catch (err) {
-        setError(err.message);
+      } catch (error: any) {
+        setError(error.message);
       } finally {
         setLoading(false);
       }
@@ -74,7 +74,7 @@ function Dashboard() {
   }, []);
 
   // Handle loading and error states
-  if (loading) return <Loading/>
+  if (loading || !info) return <Loading />;
   if (error) return <div>Error: {error}</div>;
 
   return (
