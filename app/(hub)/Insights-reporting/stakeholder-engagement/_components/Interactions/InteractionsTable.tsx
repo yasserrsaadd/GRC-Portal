@@ -1,8 +1,5 @@
 'use client';
 
-import { createColumnHelper } from '@tanstack/react-table';
-import * as React from 'react';
-import { FaEye, FaPlus } from 'react-icons/fa';
 import { Button } from '@/components/common';
 import {
   Dialog,
@@ -12,6 +9,9 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 import type { Interaction } from '@/lib/types/stakeholder.types';
+import { createColumnHelper } from '@tanstack/react-table';
+import * as React from 'react';
+import { FaEye, FaPlus } from 'react-icons/fa';
 import { impactStyles, priorityStyles, statusStyles } from '../../utils/styles';
 import { DataTable } from '../common/data-table';
 import InteractionDetails from '../common/InteractionDetails';
@@ -44,7 +44,7 @@ const filterConfigs = [
   },
 ];
 
-function InteractionsTable({ interactions }: { interactions: Interaction[] }) {
+function InteractionsTable({ interactionsData }: { interactionsData: Interaction[] }) {
   const [isDialogOpen, setIsDialogOpen] = React.useState(false);
   const [selectedInteraction, setSelectedInteraction] = React.useState<Interaction | null>(null);
   const [isDetailsOpen, setIsDetailsOpen] = React.useState(false);
@@ -213,7 +213,7 @@ function InteractionsTable({ interactions }: { interactions: Interaction[] }) {
     <>
       <DataTable
         columns={columns}
-        data={interactions}
+        data={interactionsData}
         filterConfigs={filterConfigs}
         dialogs={popUp}
         onExport={handleExport}

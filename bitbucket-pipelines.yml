@@ -57,8 +57,8 @@ pipelines:
             - gcloud auth activate-service-account --key-file=key.json
             - gcloud config set project mythic-origin-469721-d7
             - gcloud auth configure-docker europe-west2-docker.pkg.dev --quiet
-            - docker tag $IMAGE_NAME europe-west2-docker.pkg.dev/mythic-origin-469721-d7/sustaingrcregistry/portal-ui:staging
-            - docker push europe-west2-docker.pkg.dev/mythic-origin-469721-d7/sustaingrcregistry/portal-ui:staging
+            - docker tag $IMAGE_NAME europe-west2-docker.pkg.dev/mythic-origin-469721-d7/sustaingrcregistry/portal-ui:stagingg
+            - docker push europe-west2-docker.pkg.dev/mythic-origin-469721-d7/sustaingrcregistry/portal-ui:stagingg
     #  - step:
      #     name: Restart Azure Web App
       #    script:
