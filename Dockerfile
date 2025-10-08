@@ -1,7 +1,7 @@
 FROM node:18-bullseye AS base
 
 FROM base AS deps
-RUN apk add --no-cache libc6-compat
+RUN apt-get update && apt-get install -y libc6
 WORKDIR /app
 
 COPY package.json ./
