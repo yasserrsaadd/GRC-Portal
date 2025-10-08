@@ -1,4 +1,4 @@
-FROM node:18-bullseye AS base
+FROM node:22-bookworm-slim AS base
 
 FROM base AS deps
 RUN apt-get update && apt-get install -y libc6
