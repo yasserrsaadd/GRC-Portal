@@ -27,6 +27,8 @@ type Props = {
   children: React.ReactNode;
 };
 
+console.log("New Version 1.0.0");
+
 export const metadata: Metadata = {
   title: 'Sustaingrc',
   description: 'Sustaingrc Portal',
