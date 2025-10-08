@@ -45,6 +45,8 @@ pipelines:
               --build-arg VITE_API_CSRD_URL="$VITE_API_CSRD_URL" \
               --build-arg VITE_API_POLICY_URL="$VITE_API_POLICY_URL" \
               --build-arg NEXT_PUBLIC_GATEWAY_URL="$NEXT_PUBLIC_GATEWAY_URL" \
+              --build-arg NEXT_PUBLIC_TOKEN="$NEXT_PUBLIC_TOKEN" \
+              --build-arg NEXT_PUBLIC_API_TOKEN="$NEXT_PUBLIC_API_TOKEN" \
                  .
 
             - docker tag $IMAGE_NAME $ACR_USERNAME.azurecr.io/portal-ui:staging
@@ -111,6 +113,8 @@ pipelines:
               --build-arg VITE_API_CSRD_URL="$VITE_API_CSRD_URL" \
               --build-arg VITE_API_POLICY_URL="$VITE_API_POLICY_URL" \
               --build-arg NEXT_PUBLIC_GATEWAY_URL="$NEXT_PUBLIC_GATEWAY_URL" \
+              --build-arg NEXT_PUBLIC_TOKEN="$NEXT_PUBLIC_TOKEN" \
+              --build-arg NEXT_PUBLIC_API_TOKEN="$NEXT_PUBLIC_API_TOKEN" \
                 .
 
             - docker tag $IMAGE_NAME $ACR_USERNAME.azurecr.io/portal-ui:production
