@@ -1,11 +1,14 @@
 "use client";
+
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { FiCheckCircle, FiClipboard, FiSearch, FiRefreshCcw } from "react-icons/fi";
-import AuditPlanningPage from "./planing";
-import ControlsEvaluationForm from "./evaluation/ControlsEvaluationForm";
-import Findings from "./findings";
-import Followup from "./followup";
+import dynamic from "next/dynamic";
+
+const AuditPlanningPage = dynamic(() => import("./planing"), { ssr: false });
+const ControlsEvaluationForm = dynamic(() => import("./evaluation/ControlsEvaluationForm"), { ssr: false });
+const Findings = dynamic(() => import("./findings"), { ssr: false });
+const Followup = dynamic(() => import("./followup"), { ssr: false });
 
 const steps = [
   { title: "Audit Planning", icon: <FiCheckCircle className="h-6 w-6" /> },
@@ -31,18 +34,13 @@ function StepContent({ stepIndex }: { stepIndex: number }) {
 
 export default function AuditSystemSteps() {
   const [activeStep, setActiveStep] = useState(0);
-
   const progress = [10, 10, 10, 10];
 
   return (
     <div className="w-full flex flex-col items-center bg-color-primary p-0">
-      {/* Steps Navbar */}
       <div className="flex w-full justify-between gap-4 overflow-x-auto">
         {steps.map((step, index) => (
-          <div
-            key={index}
-            className="flex flex-col items-center w-full md:flex-1 relative"
-          >
+          <div key={index} className="flex flex-col items-center w-full md:flex-1 relative">
             <button
               type="button"
               onClick={() => setActiveStep(index)}
@@ -54,7 +52,6 @@ export default function AuditSystemSteps() {
                 }
                 focus:outline-color-default`}
             >
-              {/* Left Border Highlight */}
               {activeStep === index && (
                 <motion.div
                   layoutId="active-border"
@@ -62,7 +59,6 @@ export default function AuditSystemSteps() {
                   transition={{ type: "spring", stiffness: 300, damping: 30 }}
                 />
               )}
-
               <div
                 className={`flex h-10 w-10 items-center justify-center rounded-full z-10
                   ${
@@ -98,7 +94,6 @@ export default function AuditSystemSteps() {
         ))}
       </div>
 
-      {/* Step Content */}
       <motion.div
         key={activeStep}
         initial={{ opacity: 0, y: 10 }}
