@@ -1,15 +1,19 @@
+'use client';
+
 import React from 'react';
+import dynamicImport from 'next/dynamic';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import Dashboard from './_components/Dashboard/Dashboard';
-import Interactions from './_components/Interactions/Interactions';
-import Incidents from './_components/Incidents/Incidents';
-import { Suspense } from 'react';
-import Feedback from './_components/Feedback/Feedback';
-import Questionnaire from './_components/Questionnaire/Questionnaire';
-import Analytics from './_components/Analytics/Analytics';
 import Loading from './_components/common/loading';
 import { triggerClass } from './utils/styles';
 import { TabValue } from '@/lib/types/stakeholder.types';
+
+// dynamic imports with SSR disabled
+const Dashboard = dynamicImport(() => import('./_components/Dashboard/Dashboard'), { ssr: false, loading: () => <Loading /> });
+const Interactions = dynamicImport(() => import('./_components/Interactions/Interactions'), { ssr: false, loading: () => <Loading /> });
+const Incidents = dynamicImport(() => import('./_components/Incidents/Incidents'), { ssr: false, loading: () => <Loading /> });
+const Feedback = dynamicImport(() => import('./_components/Feedback/Feedback'), { ssr: false, loading: () => <Loading /> });
+const Questionnaire = dynamicImport(() => import('./_components/Questionnaire/Questionnaire'), { ssr: false, loading: () => <Loading /> });
+const Analytics = dynamicImport(() => import('./_components/Analytics/Analytics'), { ssr: false, loading: () => <Loading /> });
 
 const tabs: { value: TabValue; label: string }[] = [
   { value: 'dashboard', label: 'Dashboard' },
@@ -19,39 +23,6 @@ const tabs: { value: TabValue; label: string }[] = [
   { value: 'questionnaire', label: 'Questionnaire' },
   { value: 'analytics', label: 'Interactions Analytics' },
 ];
-
-const tabComponents: Record<TabValue, React.ReactElement> = {
-  dashboard: (
-    <Suspense fallback={<Loading />}>
-      <Dashboard />
-    </Suspense>
-  ),
-  interactions: (
-    <Suspense fallback={<Loading />}>
-      <Interactions />
-    </Suspense>
-  ),
-  incidents: (
-    <Suspense fallback={<Loading />}>
-      <Incidents />
-    </Suspense>
-  ),
-  feedback: (
-    <Suspense fallback={<Loading />}>
-      <Feedback />
-    </Suspense>
-  ),
-  questionnaire: (
-    <Suspense fallback={<Loading />}>
-      <Questionnaire />
-    </Suspense>
-  ),
-  analytics: (
-    <Suspense fallback={<Loading />}>
-      <Analytics />
-    </Suspense>
-  ),
-};
 
 const Page = () => {
   return (
@@ -66,15 +37,18 @@ const Page = () => {
               </TabsTrigger>
             ))}
           </TabsList>
-          {tabs.map((tab) => (
-            <TabsContent key={tab.value} value={tab.value} className="mt-5">
-              {tabComponents[tab.value]}
-            </TabsContent>
-          ))}
+
+          <TabsContent value="dashboard"><Dashboard /></TabsContent>
+          <TabsContent value="interactions"><Interactions /></TabsContent>
+          <TabsContent value="incidents"><Incidents /></TabsContent>
+          <TabsContent value="feedback"><Feedback /></TabsContent>
+          <TabsContent value="questionnaire"><Questionnaire /></TabsContent>
+          <TabsContent value="analytics"><Analytics /></TabsContent>
         </Tabs>
       </div>
     </div>
   );
 };
 
+export const dynamic = 'force-dynamic';
 export default Page;
