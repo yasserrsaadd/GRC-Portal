@@ -13,15 +13,6 @@ WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 
-ENV NEXT_TELEMETRY_DISABLED=1
-
-RUN mkdir -p public
-
-RUN  npm run build
-
-FROM base AS runner
-WORKDIR /app
-
 
 # ---- Build Arguments ----
 ARG NEXT_PUBLIC_AUTH_URL
@@ -84,6 +75,17 @@ ENV NEXT_PUBLIC_API_TOKEN=${NEXT_PUBLIC_API_TOKEN}
 ENV NEXT_ENV=${NEXT_ENV}
 ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
+
+ENV NEXT_TELEMETRY_DISABLED=1
+
+RUN mkdir -p public
+
+RUN  npm run build
+
+FROM base AS runner
+WORKDIR /app
+
+
 
 RUN addgroup --system --gid 1001 nodejs
 RUN adduser --system --uid 1001 nextjs
