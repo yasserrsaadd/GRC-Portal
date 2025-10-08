@@ -141,32 +141,32 @@ export const GetStart: MenuSection[] = [
       {
         Icon: GreenSightIcon,
         title: 'Sustain360',
-        url: '/Insights-reporing/greensight',
+        url: '/Insights-Insights-reporting/greensight',
       },
       {
         Icon: StakeholderEngagementIcon,
         title: 'Stakeholder Engagement',
-        url: '/Insights-reporing/stakeholder-engagement',
+        url: '/Insights-reporting/stakeholder-engagement',
       },
       {
         Icon: DoubleMaterialityIcon,
         title: 'Materiality Assessment',
-        url: '/Insights-reporing/materiality-assessment',
+        url: '/Insights-reporting/materiality-assessment',
       },
       {
         Icon: NewIssbReportingSuiteIcon,
         title: 'ESG Reporting Suite',
-        url: '/Insights-reporing/esg-reporting-suite',
+        url: '/Insights-reporting/esg-reporting-suite',
       },
       {
         Icon: CSRDReadinessIcon,
         title: 'FinanceGuard',
-        url: '/Insights-reporing/financeguard',
+        url: '/Insights-reporting/financeguard',
       },
       {
         Icon: CSRDReadinessIcon,
         title: 'SDG & Impact',
-        url: '/Insights-reporing/sdg-impact',
+        url: '/Insights-reporting/sdg-impact',
       },
     ],
   },
