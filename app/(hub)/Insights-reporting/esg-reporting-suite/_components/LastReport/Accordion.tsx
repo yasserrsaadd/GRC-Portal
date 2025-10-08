@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import { Accordion } from "@/components/ui/accordion";
 import { AccordionItemComponent } from "./AccordionItemComponent";
-import { ProgressBar } from "@/app/(hub)/Insights-reporing/esg-reporting-suite/_components/MultiStepForm/ProgressBar";
+import { ProgressBar } from "@/app/(hub)/Insights-reporting/esg-reporting-suite/_components/MultiStepForm/ProgressBar";
 import { CiEdit } from "react-icons/ci";
 import { IoIosArrowDown } from "react-icons/io";
 import { IoSettingsOutline } from "react-icons/io5";

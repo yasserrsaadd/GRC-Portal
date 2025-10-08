@@ -86,9 +86,9 @@ function getInstance(
   const originalMethod = descriptor.value;
   
   descriptor.value = async function(...args: any[]) {
-    console.log(envConfig.GETWAY_URL);
+    console.log(envConfig.GATEWAY_URL);
     const config = {
-      baseURL: envConfig.GETWAY_URL || '',
+      baseURL: envConfig.GATEWAY_URL || '',
       cacheEnabled: true,
       cacheTTL: 1000 * 60 * 2, // 2 minutes
       timeout: 30000,
