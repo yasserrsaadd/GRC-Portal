@@ -21,14 +21,14 @@ const Page = () => {
       }
 
       {
-        query === 'Insights'  && <InsightsHubView />
+        query === 'Insights' && <InsightsHubView />
       }
 
       {
-        query === 'Data'  && <DataFoundationView  />
+        query === 'Data' && <DataFoundationView />
       }
       {
-        query === 'Knowledge'  && <KnowledgeHubView  />
+        query === 'Knowledge' && <KnowledgeHubView />
       }
 
 
