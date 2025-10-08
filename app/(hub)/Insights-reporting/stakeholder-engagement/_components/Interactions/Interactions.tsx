@@ -1,3 +1,4 @@
+'use client';
 import { Interaction } from '@/lib/types/stakeholder.types';
 import { useEffect, useState } from 'react';
 import Loading from '../common/loading';
@@ -28,6 +29,7 @@ function Interactions() {
         }
         const data = await response.json();
         setInteractionsData(data);
+        
       } catch (error: any) {
         setError(error.message);
       } finally {

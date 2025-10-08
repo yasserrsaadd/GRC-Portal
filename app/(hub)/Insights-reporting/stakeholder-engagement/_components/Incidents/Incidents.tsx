@@ -1,3 +1,4 @@
+'use client';
 import { useEffect, useState } from 'react';
 import Loading from '../common/loading';
 import IncidentsTable from './IncidentsTable';
