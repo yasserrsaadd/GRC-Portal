@@ -4,7 +4,6 @@ import '@/styles/globals.css';
 
 import { ProtectedRoute } from '@/components/layout/auth';
 import { AuthProvider } from '@/context';
-import { setupCustomLogger } from '@/lib/utils/customLogger';
 import { PopupProvider } from '@/components/popup/PopupProvider';
 import { ThemeProvider } from '@/components/theme-provider';
 import { AlertProvider } from '@/context/alert-context';
@@ -13,7 +12,6 @@ import type { Metadata } from 'next';
 
 import NextTopLoader from 'nextjs-toploader';
 
-setupCustomLogger();
 
 const geistSans = Geist({
   variable: '--font-geist-sans',

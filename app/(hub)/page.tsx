@@ -5,7 +5,7 @@ import InsightsHubView from "@/components/LaunchPad/Views/InsightsHubView";
 import KnowledgeHubView from "@/components/LaunchPad/Views/KnowledgeHubView";
 import { useSearchParams } from "next/navigation";
 
-import React from "react";
+import React, { Suspense } from "react";
 
 
 const Page = () => {
@@ -21,14 +21,14 @@ const Page = () => {
       }
 
       {
-        query === 'Insights'  && <InsightsHubView />
+        query === 'Insights' && <InsightsHubView />
       }
 
       {
-        query === 'Data'  && <DataFoundationView  />
+        query === 'Data' && <DataFoundationView />
       }
       {
-        query === 'Knowledge'  && <KnowledgeHubView  />
+        query === 'Knowledge' && <KnowledgeHubView />
       }
 
 
@@ -36,4 +36,17 @@ const Page = () => {
   );
 };
 
-export default Page;
+// Wrapper component with Suspense boundary
+const HomePage = () => {
+  return (
+    <Suspense fallback={
+      <div className="flex items-center justify-center min-h-screen">
+        <div className="text-lg">Loading...</div>
+      </div>
+    }>
+      <Page />
+    </Suspense>
+  )
+}
+
+export default HomePage;
