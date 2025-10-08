@@ -20,16 +20,15 @@ export interface RemediationStatusUpdate {
 interface FindingFormData {
   title: string;
   description: string;
-  controlDescription: string;
   evaluation_id: string;
-  owner: string | number;
+  owner_id?: string | number | undefined;
   evidence?: any | null;
-  gapIdentified: string;
+  gap: string;
   riskLevel: string;
   recommendations: string;
-  recommendationPlan: string;
+  remediation_actions: string;
   status: string;
-  dueDate: string;
+  due_date: string;
 }
 
 
@@ -83,6 +82,24 @@ class Audit {
   async createFinding(data: FindingFormData) {
     try {
       const response = await Request.post(`/audit-management/findings`, data);
+      return response.data;
+    } catch (error) {
+      return error;
+    }
+  }
+  
+  async createWorkPaper(data: FormData) {
+    try {
+      const response = await Request.post(`/audit-management/working-papers`, data);
+      return response.data;
+    } catch (error) {
+      return error;
+    }
+  }
+  
+  async getWorkPaper() {
+    try {
+      const response = await Request.get(`/audit-management/working-papers`);
       return response.data;
     } catch (error) {
       return error;

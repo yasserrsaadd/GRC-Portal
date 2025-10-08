@@ -2,46 +2,13 @@
 
 import React, { useEffect, useState } from "react";
 import { ReusableTable } from "../common/ReusableTable";
-import { Badge } from "@/components/ui/badge";
 
 import useToggleStore from "@/store/sharedStore";
 import { useAlert } from "@/context/alert-context";
 import Requests from "@/lib/api";
+import LoadingSpinner from "@/components/ui/LoadingSpinner";
 
 
-type Finding = {
-  id: string;
-  engagement: string;
-  description: string;
-  owner: string;
-  priority: "High" | "Medium" | "Low";
-  status: "Open" | "In Progress" | "Closed";
-  due: string;
-  age: number;
-};
-
-const mockData: Finding[] = [
-  {
-    id: "FIND-2025-01",
-    engagement: "Audit 1",
-    description: "Access reviews not automated",
-    owner: "alex@company.com",
-    priority: "High",
-    status: "Open",
-    due: "2025-03-30",
-    age: 120,
-  },
-  {
-    id: "FIND-2025-02",
-    engagement: "Audit 2",
-    description: "Critical apps not reviewed",
-    owner: "jane@company.com",
-    priority: "Medium",
-    status: "In Progress",
-    due: "2025-04-10",
-    age: 60,
-  },
-];
 
 export default function FindingsTable() {
 
@@ -50,7 +17,6 @@ export default function FindingsTable() {
 
   const [loading, setLoading] = useState(false);
   const [findingsData, setFindingsData] = useState([]);
-  console.log("🚀 ~ findingsData:", findingsData)
 
 
   useEffect(() => {
@@ -70,6 +36,9 @@ export default function FindingsTable() {
   }, [isToggled]);
 
   return <div className="mt-10">
+            {
+            loading && <LoadingSpinner/>
+        }
     <ReusableTable data={findingsData || []} />
   </div>;
 }

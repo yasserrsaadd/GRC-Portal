@@ -18,36 +18,37 @@ import RecommendationAI from "./RecommendationAI";
 
 
 interface Owner {
-  id?: number | string;
+  id: number | string | undefined;
   name: string;
 }
 
 
- function FindingsForm() {
-  const { addAlert} = useAlert();
-  const {toggle} = useToggleStore();
+function FindingsForm() {
+  const { addAlert } = useAlert();
+  const { toggle } = useToggleStore();
 
   const [gapIdentifiedAiModal, setGapIdentifiedAiModal] = useState(false);
   const [recommendationsAiModal, setRecommendationsAiModal] = useState(false);
 
-
+  // Updated field names: owner_id, gap, due_date
   const [form, setForm] = useState({
     title: '',
     // id: "Auto",
-    controlDescription: "",
     description: "",
     evaluation_id: "",
-    gapIdentified: "",
+    gap: "",
     riskLevel: "",
     recommendations: "",
-    recommendationPlan: "",
-    owner: 0,
+    remediation_actions: "",
+    owner_id: 0,
     evidence: null,
     status: "",
-    dueDate: "",
+    due_date: "",
     rcas: [],
+    priority: "",
   });
 
+  // Update handleChange to support new field names
   const handleChange = useCallback((field: string, value: string) => {
     setForm((prev) => ({ ...prev, [field]: value }));
   }, []);
@@ -55,30 +56,31 @@ interface Owner {
   const [relatedStrategies, setRelatedStrategies] = useState([]);
   const [loading, setLoading] = useState(false);
 
+  // Update handleClear to use new field names
   const handleClear = useCallback(() => {
     setForm({
       title: '',
-      controlDescription: "c description",
       description: "",
       evaluation_id: "",
-      gapIdentified: "",
+      gap: "",
       riskLevel: "",
       recommendations: "",
-      recommendationPlan: "",
-      owner: 0,
+      remediation_actions: "",
+      owner_id: 0,
       evidence: null,
       status: "",
-      dueDate: "",
+      due_date: "",
       rcas: [],
+      priority: "",
     });
   }, []);
+
   const [users, setUsers] = useState([]);
   const getUsers = async () => {
     try {
       const res = await Requests.Audit.getUsers();
       setUsers(res);
     } catch (er) {
-      // alert("An error occurred. Please try again.");
       addAlert({
         title: "An error occurred. Please try again." + er,
         type: "error",
@@ -87,14 +89,15 @@ interface Owner {
     } finally {
     }
   };
-  const handleSave = useCallback(() => {
 
-    // Validate required fields: title, description, evaluation_id, owner
+  // Update validation to use owner_id
+  const handleSave = useCallback(() => {
+    // Validate required fields: title, description, evaluation_id, owner_id
     if (
       !form.title.trim() ||
       !form.description.trim() ||
       !form.evaluation_id ||
-      !form.owner
+      !form.owner_id
     ) {
       addAlert({
         title: "Please fill in all required fields: Title, Description, Related Mitigation Strategy/Control, and Owner.",
@@ -109,15 +112,15 @@ interface Owner {
       try {
         const res = await Requests.Audit.createFinding(form);
 
-        if(res == null){
+        if (res == null) {
           addAlert({
             title: "An error occurred while creating the finding.",
             type: "error",
             duration: 5000,
           });
-          return 
+          return
         }
-        
+
         toggle();
         addAlert({
           title: "Finding created successfully!",
@@ -156,7 +159,7 @@ interface Owner {
     setLoading(true);
     try {
       const res = await Requests.Audit.getRelatedStrategiesData();
-      
+
       setRelatedStrategies(res.evaluations);
     } catch (error) {
       console.error("Failed to fetch related strategies:", error);
@@ -181,14 +184,13 @@ interface Owner {
       {/* Row 1: Finding ID + Related Mitigation */}
       <div className="grid grid-cols-3 gap-4">
         <FormField label="Finding ID">
-          <Input disabled value={'auto'} className="border-strong"/>
+          <Input disabled value={'auto'} className="border-strong" />
         </FormField>
 
-
         <FormField label="Title">
-          <Input 
-           onChange={(e) => handleChange("title", e.target.value)} 
-                     value={form.title} className="border-strong"/>
+          <Input
+            onChange={(e) => handleChange("title", e.target.value)}
+            value={form.title} className="border-strong" />
         </FormField>
 
         <div>
@@ -210,7 +212,7 @@ interface Owner {
 
       {/* Row 2: Finding Description */}
       {/* <EvaluationTextArea /> */}
-      <FormField label="Evaluation">
+      <FormField label="Finding Description">
         <Textarea
           placeholder="Enter Text"
           className="resize-none border-strong"
@@ -220,7 +222,7 @@ interface Owner {
       </FormField>
       {/* Row 3: Gap Identified + Priority */}
       {
-        gapIdentifiedAiModal && <GapIdentifiedAI close={()=> setGapIdentifiedAiModal(false)} aiPrompt={form.gapIdentified} handleChange={(f,v)=> handleChange(f, v)} />
+        gapIdentifiedAiModal && <GapIdentifiedAI close={() => setGapIdentifiedAiModal(false)} aiPrompt={form.gap} handleChange={(f, v) => handleChange(f, v)} />
       }
       <div className="grid grid-cols-2 gap-4">
         {/* Gap Identified */}
@@ -229,18 +231,18 @@ interface Owner {
             Gap Identified
           </label>
           <textarea
-            value={form.gapIdentified}
-            onChange={(e) => handleChange("gapIdentified", e.target.value)}
+            value={form.gap}
+            onChange={(e) => handleChange("gap", e.target.value)}
             placeholder="Summarise the control deficiency..."
             className="border border-strong rounded-md p-2 text-sm resize-none h-24"
           />
           <button
-              title="Ai Suggestion"
-              onClick={() => setGapIdentifiedAiModal(true)}
-              className={`absolute right-2 top-8 z-40 group cursor-pointer`}
-            >
-              <AIIcon  />
-            </button>
+            title="Ai Suggestion"
+            onClick={() => setGapIdentifiedAiModal(true)}
+            className={`absolute right-2 top-8 z-40 group cursor-pointer`}
+          >
+            <AIIcon />
+          </button>
         </div>
 
         {/* Priority + Buttons */}
@@ -274,22 +276,22 @@ interface Owner {
                 </Button>
               }
             >
-              <RcaForm  handleChangeApproach={handleApproach}/>
+              <RcaForm handleChangeApproach={handleApproach} />
             </ReusableDialog>
 
-            {/* <ReusableDialog
+            <ReusableDialog
               title="Working Paper"
               trigger={
                 <Button
                   variant="default"
-                  className="px-3 py-1 rounded-md transition"
+                  className="px-3 py-1 rounded-md transition bg-accent cursor-pointer text-white"
                 >
                   +WP
                 </Button>
               }
             >
               <WPForm />
-            </ReusableDialog> */}
+            </ReusableDialog>
           </div>
         </div>
       </div>
@@ -313,31 +315,30 @@ interface Owner {
         </div>
 
         <div>
-                  <label className="text-sm font-medium">
-                    Owner
-                  </label>
-                  <Select
-                    // value={ownerName || ''}
-                    onValueChange={(val) => handleChange("owner", val)}
-                  >
-                    <SelectTrigger className="w-full bg-section border-strong">
-                      <SelectValue placeholder="Select Owner..." />
-                    </SelectTrigger>
-                    <SelectContent className="bg-page border-strong">
-                      {users && users.map((value: Owner) => (
-                        <SelectItem className="bg-page" key={value.id} value={value.name}>
-                          {value.name}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                </div>
+          <label className="text-sm font-medium">
+            Owner
+          </label>
+          <Select
+            onValueChange={(val) => handleChange("owner_id", val)}
+          >
+            <SelectTrigger className="w-full bg-section border-strong">
+              <SelectValue placeholder="Select Owner..." />
+            </SelectTrigger>
+            <SelectContent className="bg-page border-strong">
+              {users && users.map((value: Owner) => (
+                <SelectItem className="bg-page" key={value.id} value={value.id as string}>
+                  {value.name}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
 
         <FormField label="Target Completion Date">
           <Input
             type="date"
-            value={form.dueDate}
-            onChange={(e) => handleChange("dueDate", e.target.value)}
+            value={form.due_date}
+            onChange={(e) => handleChange("due_date", e.target.value)}
             className="border border-strong"
           />
         </FormField>
@@ -345,7 +346,7 @@ interface Owner {
 
       {/* Row 5: Internal Audit Recommendations */}
       {
-        recommendationsAiModal && <RecommendationAI close={()=> setRecommendationsAiModal(false)} aiPrompt={form.recommendations} handleChange={(f,v)=> handleChange(f, v)} />
+        recommendationsAiModal && <RecommendationAI close={() => setRecommendationsAiModal(false)} aiPrompt={form.recommendations} handleChange={(f, v) => handleChange(f, v)} />
       }
       <div className="relative w-full flex flex-col">
         <label className="text-sm font-medium mb-1 block">
@@ -358,19 +359,19 @@ interface Owner {
           className="border border-strong rounded-md p-2 text-sm resize-none h-24"
         />
         <button
-              title="Ai Suggestion"
-              onClick={() => setRecommendationsAiModal(true)}
-              className={`absolute right-2 top-8 z-40 group cursor-pointer`}
-            >
-              <AIIcon  />
-            </button>
+          title="Ai Suggestion"
+          onClick={() => setRecommendationsAiModal(true)}
+          className={`absolute right-2 top-8 z-40 group cursor-pointer`}
+        >
+          <AIIcon />
+        </button>
       </div>
 
       {/* Row 6: Management Action Plan & Response */}
       <FormField label="Management Action Plan & Response">
         <textarea
-          value={form.recommendationPlan}
-          onChange={(e) => handleChange("recommendationPlan", e.target.value)}
+          value={form.remediation_actions}
+          onChange={(e) => handleChange("remediation_actions", e.target.value)}
           placeholder={`For each recommendation provide: ...`}
           className="border border-strong rounded-md p-2 text-sm resize-none h-24"
         />
@@ -379,24 +380,24 @@ interface Owner {
       {/* Row 8: Actions */}
       {/* <FormActions /> */}
       <div className="flex justify-between mt-4">
-      <Button
-        type="button"
-        variant="secondary"
-        className="border-warning border text-warning cursor-pointer"
-        onClick={handleClear}
-      >
-        <FiXCircle className="mr-2 size-4" /> Clear
-      </Button>
-      <Button
-      onClick={handleSave}
-        type="submit"
-        disabled={loading}
-        className="bg-accent text-white cursor-pointer"
-      >
-        <FiSave className="mr-2 size-4" />{" "}
-        {loading ? "Saving..." : "Save"}
-      </Button>
-    </div>
+        <Button
+          type="button"
+          variant="secondary"
+          className="border-warning border text-warning cursor-pointer"
+          onClick={handleClear}
+        >
+          <FiXCircle className="mr-2 size-4" /> Clear
+        </Button>
+        <Button
+          onClick={handleSave}
+          type="submit"
+          disabled={loading}
+          className="bg-accent text-white cursor-pointer"
+        >
+          <FiSave className="mr-2 size-4" />{" "}
+          {loading ? "Saving..." : "Save"}
+        </Button>
+      </div>
     </div>
   );
 }
