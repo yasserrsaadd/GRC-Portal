@@ -9,7 +9,6 @@ import { PopupProvider } from '@/components/popup/PopupProvider';
 import { ThemeProvider } from '@/components/theme-provider';
 import { AlertProvider } from '@/context/alert-context';
 import { AlertContainer } from '@/components/layout/alerts';
-import { GlobalLoading } from '@/components/layout/GlobalLoading';
 import type { Metadata } from 'next';
 
 import NextTopLoader from 'nextjs-toploader';
@@ -96,12 +95,10 @@ export default function layout({ children }: Props) {
           >
             <ProtectedRoute>
               <ThemeProvider>
-                <GlobalLoading>
                   <main className="w-full">
                     <div className="flex flex-1 flex-col gap-4 w-full">{children}</div>
                     <PopupProvider />
                   </main>
-                </GlobalLoading>
               </ThemeProvider>
             </ProtectedRoute>
           </AuthProvider>
