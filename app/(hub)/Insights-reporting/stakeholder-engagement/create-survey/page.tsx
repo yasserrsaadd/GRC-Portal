@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useAlert } from '@/context/alert-context';
-import { CreateQuesTabValue, QuestGroup } from '@/lib/types/questionnaire.types';
+import type { CreateQuesTabValue, QuestGroup } from '@/lib/types/questionnaire.types';
 import SurveyBuilder from '../_components/Questionnaire/SurveyBuilder';
 import SurveyPreview from '../_components/Questionnaire/SurveyPreview';
 

@@ -1,8 +1,8 @@
 
 "use client";
-import { FC, ReactNode } from "react";
-import { ArrowCircleIcon } from "@/public/assets/ImageSVG";
 import Link from "next/link";
+import type { FC, ReactNode } from "react";
+import { ArrowCircleIcon } from "@/public/assets/ImageSVG";
 
 interface SwitcherCardProps {
   icon: ReactNode;

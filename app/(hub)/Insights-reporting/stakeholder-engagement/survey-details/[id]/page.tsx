@@ -1,6 +1,6 @@
-import React from 'react';
+import type React from 'react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { SurveyTabValue } from '@/lib/types/questionnaire.types';
+import type { SurveyTabValue } from '@/lib/types/questionnaire.types';
 import SurveyDistribute from '../../_components/Questionnaire/SurveyDistribute';
 import SurveyResults from '../../_components/Questionnaire/SurveyResults';
 

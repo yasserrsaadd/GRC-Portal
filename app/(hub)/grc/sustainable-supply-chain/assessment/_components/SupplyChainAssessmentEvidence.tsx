@@ -1,6 +1,7 @@
 'use client';
 import axios from "axios";
-import React, { useState } from "react";
+import type React from "react";
+import { useState } from "react";
 import { NEXT_PUBLIC_API_KEY, NEXT_PUBLIC_API_TOKEN } from "../../components/InternalForm";
 import DeleteAndConfirmBtnsWithIcon from "./DeleteAndConfirmBtnsWithIcon";
 

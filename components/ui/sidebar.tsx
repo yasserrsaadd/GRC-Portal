@@ -1,14 +1,13 @@
 'use client';
 
-import * as React from 'react';
 import { Slot } from '@radix-ui/react-slot';
-import { cva, VariantProps } from 'class-variance-authority';
+import { cva, type VariantProps } from 'class-variance-authority';
 import { PanelLeftIcon } from 'lucide-react';
-
-import { cn } from '@/lib/utils';
+import * as React from 'react';
 import { Button } from '@/components/common';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/core/tooltip/tooltip';
 import { ButtonProps } from '@/lib/types';
+import { cn } from '@/lib/utils';
 
 
 const SIDEBAR_COOKIE_NAME = 'sidebar_state';

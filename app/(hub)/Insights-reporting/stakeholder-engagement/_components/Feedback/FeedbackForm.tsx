@@ -1,17 +1,9 @@
 'use client';
 
 import * as React from 'react';
-import { useAlert } from '@/context/alert-context';
 import { Button } from '@/components/common';
-import {
-  INPUT_CLASS,
-  SELECT_CONTENT_CLASS,
-  SELECT_ITEM_CLASS,
-  SELECT_TRIGGER_CLASS,
-  TEXT_AREA_CLASS,
-} from '../../utils/styles';
-import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 import {
   Select,
   SelectContent,
@@ -20,6 +12,14 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
+import { useAlert } from '@/context/alert-context';
+import {
+  INPUT_CLASS,
+  SELECT_CONTENT_CLASS,
+  SELECT_ITEM_CLASS,
+  SELECT_TRIGGER_CLASS,
+  TEXT_AREA_CLASS,
+} from '../../utils/styles';
 
 interface FeedbackFormProps {
   onClose: () => void;

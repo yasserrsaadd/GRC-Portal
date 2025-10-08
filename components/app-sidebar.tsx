@@ -1,5 +1,7 @@
 'use client';
 
+import Image from 'next/image';
+import Link from 'next/link';
 import * as React from 'react';
 import { NavUser } from '@/components/nav-user';
 import { ThemeToggle } from '@/components/theme-toggle';
@@ -16,8 +18,6 @@ import {
   SidebarTrigger,
   useSidebar,
 } from '@/components/ui/sidebar';
-import Image from 'next/image';
-import Link from 'next/link';
 
 // This is sample data
 const data = {
@@ -29,6 +29,7 @@ const data = {
 };
 
 import { GetStart } from '@/lib/constants/SideBarComponents';
+
 function ClickLogo(e: React.MouseEvent<HTMLDivElement>) {
   // If not on home page, navigate to it
   if (window.location.pathname !== '/') {

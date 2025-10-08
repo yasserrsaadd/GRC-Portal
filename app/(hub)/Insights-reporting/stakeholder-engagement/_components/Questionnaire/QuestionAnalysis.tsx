@@ -1,14 +1,14 @@
 'use client';
 
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { ChartConfig, ChartContainer, ChartTooltip } from '@/components/ui/chart';
-import { Bar, BarChart, CartesianGrid, XAxis, YAxis, ResponsiveContainer } from 'recharts';
-import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { useState } from 'react';
-import { Button } from '@/components/common';
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { BsStars } from 'react-icons/bs';
-import { Question } from '@/lib/types/questionnaire.types';
+import { Bar, BarChart, CartesianGrid, ResponsiveContainer, XAxis, YAxis } from 'recharts';
+import { Button } from '@/components/common';
+import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { type ChartConfig, ChartContainer, ChartTooltip } from '@/components/ui/chart';
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import type { Question } from '@/lib/types/questionnaire.types';
 
 const AUTH_TOKEN = process.env.NEXT_PUBLIC_TOKEN;
 

@@ -1,7 +1,7 @@
 "use client"
 
+import { useParams, useSearchParams } from 'next/navigation';
 import AccordionDemo from "../../_components/LastReport/Accordion";
-import { useSearchParams, useParams } from 'next/navigation';
 
 const PreviousReport = () => {
   const searchParams = useSearchParams();

@@ -1,4 +1,4 @@
-import { AnalyticsProps } from '@/lib/types/questionnaire.types';
+import type { AnalyticsProps } from '@/lib/types/questionnaire.types';
 import CompletionRate from './CompletionRate';
 import QuestionAnalysis from './QuestionAnalysis';
 import SurveyOverview from './SurveyOverview';

@@ -1,22 +1,19 @@
-import React, { useState, useMemo, useEffect } from "react";
-import { TbXboxXFilled } from "react-icons/tb";
 import axios from "axios";
-import { DeleteIcon } from "@/public/assets/icons";
-import { FileSavedIcon } from "@/public/assets/icons";
-import { UploadFileIcon } from "@/public/assets/icons";
+import type React from "react";
+import { useEffect, useMemo, useState } from "react";
+import { TbXboxXFilled } from "react-icons/tb";
+import { MultiSelect } from "@/components/Multiselect";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { MultiSelect } from "@/components/Multiselect";
-import { EvidenceProps } from "@/lib/types";
-import {
-  FileUploadData,
-  UserOption,
+import type { 
+  CompanyUsersResponse, 
   DocVaultUploadResponse,
-  EvidenceApiResponse,
-  CompanyUsersResponse
-} from '@/lib/types';
-import { CompanyUser } from '@/lib/types/esg.types';
+  EvidenceApiResponse,EvidenceProps, 
+  FileUploadData,
+  UserOption} from "@/lib/types";
+import type { CompanyUser } from '@/lib/types/esg.types';
+import { DeleteIcon, FileSavedIcon, UploadFileIcon } from "@/public/assets/icons";
 
 // Helper function to safely extract error message
 const getErrorMessage = (error: unknown): string => {

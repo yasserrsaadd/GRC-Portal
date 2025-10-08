@@ -1,13 +1,12 @@
 "use client"
 
-import { useState, useEffect } from "react";
-import { Accordion } from "@/components/ui/accordion";
-import { AccordionItemComponent } from "./AccordionItemComponent";
-import { ProgressBar } from "@/app/(hub)/Insights-reporting/esg-reporting-suite/_components/MultiStepForm/ProgressBar";
+import axios from "axios";
+import { useEffect, useState } from "react";
 import { CiEdit } from "react-icons/ci";
 import { IoIosArrowDown } from "react-icons/io";
 import { IoSettingsOutline } from "react-icons/io5";
-import { Checkbox } from "@/components/ui/checkbox"
+import { Accordion } from "@/components/ui/accordion";
+import { Checkbox } from "@/components/ui/checkbox";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -15,8 +14,9 @@ import {
   DropdownMenuLabel,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import axios from "axios";
-import { Question, Topic, Section, AccordionDemoProps } from "@/lib/types/index";
+import type { AccordionDemoProps, Question, Section, Topic } from "@/lib/types/index";
+import { ProgressBar } from "../MultiStepForm/ProgressBar";
+import { AccordionItemComponent } from "./AccordionItemComponent";
 
 const ISSB_API_URL = process.env.NEXT_PUBLIC_ISSB_URL;
 const S1_API_URL = process.env.NEXT_PUBLIC_S1_URL || process.env.NEXT_PUBLIC_API_BASE_URL;

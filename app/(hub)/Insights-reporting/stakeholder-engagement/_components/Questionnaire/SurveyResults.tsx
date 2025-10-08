@@ -1,12 +1,12 @@
 'use client';
 
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { ResultsTabValue } from '@/lib/types/questionnaire.types';
+import { useParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import type { ResultsTabValue } from '@/lib/types/questionnaire.types';
 import Loading from '../common/loading';
 import Analytics from './Analytics';
 import Response from './Response';
-import { useParams } from 'next/navigation';
 
 // API client using environment variables
 const API_URL = process.env.NEXT_PUBLIC_S3_URL;

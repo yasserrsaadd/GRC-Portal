@@ -1,7 +1,8 @@
 /* eslint-disable no-unused-vars */
 "use client";
 
-import React, { useState, memo, useCallback } from "react";
+import React, { memo, useCallback, useState } from "react";
+import { FiTrash2 } from "react-icons/fi";
 import { Button } from "@/components/ui/button";
 import {
   Select,
@@ -11,7 +12,6 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
-import { FiTrash2 } from "react-icons/fi";
 import { useAlert } from "@/context/alert-context";
 
 type AnalysisRow = {
@@ -78,10 +78,10 @@ const AnalysisRowComponent = memo(
 
 AnalysisRowComponent.displayName = "AnalysisRowComponent";
 
-export default function RcaForm({handleChangeApproach} : {handleChangeApproach: (data: AnalysisRow[]) => void}) {
-  
-  const { addAlert} = useAlert();
-  
+export default function RcaForm({ handleChangeApproach }: { handleChangeApproach: (data: AnalysisRow[]) => void }) {
+
+  const { addAlert } = useAlert();
+
   const [rows, setRows] = useState<AnalysisRow[]>([
     { id: "1", approach: "Root Cause", description: "" },
     // { id: "2", approach: "Success Cause", description: "" },

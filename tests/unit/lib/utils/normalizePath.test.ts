@@ -1,3 +1,4 @@
+import { describe, expect, test } from '@jest/globals';
 import { normalizePath } from '@/lib/utils';
 
 describe('normalizePath', () => {

@@ -1,11 +1,17 @@
-import { useState, useEffect } from "react";
+import axios from "axios";
+import { useEffect, useState } from "react";
+import { FaRegCheckCircle, FaRegTrashAlt } from "react-icons/fa";
 import { FiPlus } from "react-icons/fi";
-import { FaRegTrashAlt } from "react-icons/fa";
-import { FaRegCheckCircle } from "react-icons/fa";
-import Quantitative from "@/data/Quantitative";
-import Qualitative from "@/data/Qualitative";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import {
   Table,
   TableBody,
@@ -14,17 +20,10 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
-import { Badge } from "@/components/ui/badge";
-import axios from "axios";
 import { useAlertActions } from '@/context/alert-context';
-import { PerformanceProps } from "@/lib/types";
+import Qualitative from "@/data/Qualitative";
+import Quantitative from "@/data/Quantitative";
+import type { PerformanceProps } from "@/lib/types";
 
 // Type definitions for the component
 type MetricData = {

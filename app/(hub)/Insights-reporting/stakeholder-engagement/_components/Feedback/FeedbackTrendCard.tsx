@@ -1,4 +1,4 @@
-import { FeedbackTrend } from '@/lib/types/stakeholder.types';
+import type { FeedbackTrend } from '@/lib/types/stakeholder.types';
 
 interface FeedbackTrendCardProps {
   card: FeedbackTrend;

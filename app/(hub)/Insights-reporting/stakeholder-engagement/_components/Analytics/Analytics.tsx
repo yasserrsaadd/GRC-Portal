@@ -1,5 +1,5 @@
-import FeedbacksCharts from './FeedbacksCharts';
 import DistributionCharts from './DistributionCharts';
+import FeedbacksCharts from './FeedbacksCharts';
 import SentimentTrend from './SentimentTrend';
 import StaticsCards from './StaticsCards';
 

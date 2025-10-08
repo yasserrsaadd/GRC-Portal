@@ -1,6 +1,6 @@
 import React from 'react'
-import QuickCapAssignment from './QuickCapAssignment'
 import CapRegister from './CapRegister'
+import QuickCapAssignment from './QuickCapAssignment'
 
 export default function Cap() {
     const [refetchState, setRefetchState] = React.useState(false);

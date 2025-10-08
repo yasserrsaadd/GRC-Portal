@@ -1,10 +1,10 @@
 'use client';
 
+import { CartesianGrid, Line, LineChart, ResponsiveContainer, XAxis, YAxis } from 'recharts';
 import { Badge } from '@/components/ui/badge';
-import { Progress } from '@/components/ui/progress';
-import { Line, LineChart, CartesianGrid, XAxis, YAxis, ResponsiveContainer } from 'recharts';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { ChartConfig, ChartContainer, ChartTooltip } from '@/components/ui/chart';
+import { type ChartConfig, ChartContainer, ChartTooltip } from '@/components/ui/chart';
+import { Progress } from '@/components/ui/progress';
 
 interface CompletionRateProps {
   analytics: any;

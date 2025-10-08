@@ -1,17 +1,17 @@
 'use client';
 
+import { CalendarIcon } from 'lucide-react';
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
 } from '@/components/ui/accordion';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
-import { Alert, AlertDescription } from '@/components/ui/alert';
-import { CalendarIcon } from 'lucide-react';
-import { AnalyticsProps } from '@/lib/types/questionnaire.types';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import type { AnalyticsProps } from '@/lib/types/questionnaire.types';
 
 function Response({ survey, analytics }: AnalyticsProps) {
   const responses = survey || [];

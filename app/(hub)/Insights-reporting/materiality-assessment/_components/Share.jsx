@@ -1,8 +1,7 @@
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { CiShare2 } from "react-icons/ci";
+import { Button } from "@/components/ui/button"
 import {
   Dialog,
   DialogContent,
@@ -11,6 +10,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
 
 const Share = ({ link, btnStyle, disabled }) => {
 

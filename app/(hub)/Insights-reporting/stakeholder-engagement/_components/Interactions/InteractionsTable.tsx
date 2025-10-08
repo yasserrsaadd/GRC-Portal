@@ -1,8 +1,8 @@
 'use client';
 
-import * as React from 'react';
 import { createColumnHelper } from '@tanstack/react-table';
-import { DataTable } from '../common/data-table';
+import * as React from 'react';
+import { FaEye, FaPlus } from 'react-icons/fa';
 import { Button } from '@/components/common';
 import {
   Dialog,
@@ -11,11 +11,11 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog';
-import InteractionForm from './InteractionForm';
-import { FaPlus, FaEye } from 'react-icons/fa';
-import InteractionDetails from '../common/InteractionDetails';
-import { Interaction } from '@/lib/types/stakeholder.types';
+import type { Interaction } from '@/lib/types/stakeholder.types';
 import { impactStyles, priorityStyles, statusStyles } from '../../utils/styles';
+import { DataTable } from '../common/data-table';
+import InteractionDetails from '../common/InteractionDetails';
+import InteractionForm from './InteractionForm';
 
 const filterConfigs = [
   {

@@ -1,10 +1,11 @@
 import React from 'react'
-import { MdDashboard } from 'react-icons/md';
-import { GrDirections } from "react-icons/gr";
-import { SupplyChainHomeIcon } from '@/public/assets/launchPadIcons';
 import { CgPerformance } from "react-icons/cg";
+import { GrDirections } from "react-icons/gr";
+import { MdDashboard } from 'react-icons/md';
 import { TbCopyCheckFilled } from "react-icons/tb";
+import { SupplyChainHomeIcon } from '@/public/assets/launchPadIcons';
 import ModulCard from '../ModulCard/ModulCard';
+
 const insightsHubData = [
     {
         id: 1,

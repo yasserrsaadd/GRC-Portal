@@ -1,8 +1,8 @@
 'use client';
-import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
-import { Button } from "@/components/ui/button"; // optional if using shadcn/ui
 import Image from "next/image";
+import { useRouter } from "next/navigation";
+import { Button } from "@/components/ui/button"; // optional if using shadcn/ui
 
 export default function GlobalNotFound() {
   const router = useRouter();

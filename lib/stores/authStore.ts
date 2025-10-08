@@ -2,7 +2,7 @@
 'use client';
 
 import { create } from 'zustand';
-import { persist, createJSONStorage } from 'zustand/middleware';
+import { createJSONStorage, persist } from 'zustand/middleware';
 import Requests from '@/lib/api'; // your API singleton with login(), setTokens(), clearTokens()
 
 
@@ -71,7 +71,7 @@ export const useAuthStore = create<AuthState>()(
                         rememberMe
                     );
 
-                    
+
                     set({
                         isAuthenticated: true,
                         isLoading: false,

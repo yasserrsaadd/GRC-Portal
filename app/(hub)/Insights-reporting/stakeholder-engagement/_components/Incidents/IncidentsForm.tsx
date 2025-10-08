@@ -1,6 +1,7 @@
 'use client';
 
 import * as React from 'react';
+import { Button } from '@/components/common';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import {
@@ -10,7 +11,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { Button } from '@/components/common';
+import { Textarea } from '@/components/ui/textarea';
+import { useAlert } from '@/context/alert-context';
 import {
   INPUT_CLASS,
   SELECT_CONTENT_CLASS,
@@ -18,8 +20,6 @@ import {
   SELECT_TRIGGER_CLASS,
   TEXT_AREA_CLASS,
 } from '../../utils/styles';
-import { Textarea } from '@/components/ui/textarea';
-import { useAlert } from '@/context/alert-context';
 
 interface InteractionFormProps {
   onClose: () => void;

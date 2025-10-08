@@ -1,13 +1,13 @@
 "use client";
 
 import { memo, useCallback, useEffect, useState } from "react";
-import CapTableRow from "./CapTableRow";
 import LoadingSpinner from "@/components/ui/LoadingSpinner";
-import CapReviewModal from "../components/CapReviewModal";
-import CapEditModal from "../components/CapEditModal";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useAlert } from "@/context/alert-context";
 import Requests from "@/lib/api";
+import CapEditModal from "../components/CapEditModal";
+import CapReviewModal from "../components/CapReviewModal";
+import CapTableRow from "./CapTableRow";
 
 interface CapSummaryProps {
     all?: number;

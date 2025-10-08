@@ -1,7 +1,7 @@
 import React from 'react';
-import StaticsSection from './StaticsSection';
 import FeedbackTable from './FeedbackTable';
 import FeedbackTrends from './FeedbackTrends';
+import StaticsSection from './StaticsSection';
 
 // API client using environment variables
 const API_URL = process.env.NEXT_PUBLIC_S3_URL;

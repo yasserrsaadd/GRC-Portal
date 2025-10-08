@@ -1,10 +1,10 @@
-import { useState, useEffect } from "react";
-import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from "@/components/ui/select";
-import { Label } from "@/components/ui/label";
-import { Input } from "@/components/ui/input";
 import axios from "axios";
+import { useEffect, useState } from "react";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useAlertActions } from '@/context/alert-context';
-import { QualityAssuranceProps } from "@/lib/types";
+import type { QualityAssuranceProps } from "@/lib/types";
 
 
 const DATA_SOURCE_OPTIONS = [

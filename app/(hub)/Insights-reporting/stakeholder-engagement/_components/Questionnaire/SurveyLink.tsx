@@ -1,11 +1,12 @@
 'use client';
 
-import React, { useState } from 'react';
+import { Check, Clipboard } from 'lucide-react';
 import { useParams } from 'next/navigation';
+import type React from 'react';
+import { useState } from 'react';
+import { Button } from '@/components/common';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Button } from '@/components/common';
-import { Clipboard, Check } from 'lucide-react';
 import {
   Select,
   SelectContent,

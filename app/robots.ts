@@ -13,7 +13,7 @@
 import type { MetadataRoute } from 'next';
 
 const BASE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000').replace(/\/$/, '');
-const INTERNAL_CRAWLER_USER_AGENT = process.env.INTERNAL_CRAWLER_USER_AGENT ?? 'InternalSearchBot';
+const INTERNAL_CRAWLER_USER_AGENT = process.env.NEXT_INTERNAL_CRAWLER_USER_AGENT ?? 'InternalSearchBot';
 
 export default function robots(): MetadataRoute.Robots {
   return {

@@ -1,9 +1,9 @@
 "use client"
 
-import { Button } from "@/components/ui/button";
 import { GoShare } from "react-icons/go";
-import MaterialityReadinessTable from "./Partials/MaterialityReadinessTable";
+import { Button } from "@/components/ui/button";
 import GuideModalButton from "../../../GuideModalButton";
+import MaterialityReadinessTable from "./Partials/MaterialityReadinessTable";
 import ReadinessGuide from "./ReadinessGuide";
 
 export default function DoubleMaterialityReadiness() {

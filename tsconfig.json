@@ -1,5 +1,6 @@
 {
   "compilerOptions": {
+    "types": ["jest", "node", "@testing-library/jest-dom"],
     "target": "ESNext",
     "lib": [
       "dom",
@@ -44,6 +45,7 @@
   "exclude": [
     "node_modules",
     "next-sitemap.config.ts",
-    "dist-sitemap/**"
+    "dist-sitemap/**",
+    "cypress/**"
   ]
 }

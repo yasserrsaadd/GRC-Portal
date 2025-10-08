@@ -1,21 +1,21 @@
-import { useMemo, useEffect, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
+import {
+  IoIosCheckmarkCircle,
+  IoIosCheckmarkCircleOutline,
+} from "react-icons/io";
+import io from "socket.io-client";
 import {
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion"
-import {
-  IoIosCheckmarkCircle,
-  IoIosCheckmarkCircleOutline,
-} from "react-icons/io";
-import { TextAreaGroup } from "./TextAreaGroup";
-import Performance from "./Performance";
-import Framework from "./Framework";
 import Comments from "./Comments";
-import Evidence from "./Evidence";
 import Details from "./Details";
+import Evidence from "./Evidence";
+import Framework from "./Framework";
+import Performance from "./Performance";
 import QualityAssurance from "./QualityAssurance";
-import io from "socket.io-client";
+import { TextAreaGroup } from "./TextAreaGroup";
 
 const ISSB_API_URL = process.env.NEXT_PUBLIC_ISSB_URL;
 const AUTH_TOKEN = process.env.NEXT_PUBLIC_TOKEN;

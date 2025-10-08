@@ -1,8 +1,13 @@
-import { pathsToModuleNameMapper } from 'ts-jest';
-import { compilerOptions } from './tsconfig.json';
+// jest.config.mjs
 
-/** @type {import("jest").Config} **/
-module.exports = {
+import { createRequire } from 'node:module';
+import { pathsToModuleNameMapper } from 'ts-jest';
+
+const require = createRequire(import.meta.url);
+const { compilerOptions } = require('./tsconfig.json');
+
+/** @type {import('jest').Config} */
+export default {
   preset: 'ts-jest/presets/default-esm',
   testEnvironment: 'jsdom',
   transform: {

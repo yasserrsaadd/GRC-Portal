@@ -1,14 +1,15 @@
 'use client';
 
-import React, { createContext, useContext, useReducer, useCallback, useRef, useEffect } from 'react';
+import type React from 'react';
+import { createContext, useCallback, useContext, useEffect, useReducer, useRef } from 'react';
 
-import {
+import type {
     Alert,
-    AlertInput,
     AlertContextType,
+    AlertInput,
+    AlertPosition,
     AlertProviderProps,
     AlertType,
-    AlertPosition,
 } from '@/lib/types/alert.types';
 
 const generateId = (): string =>

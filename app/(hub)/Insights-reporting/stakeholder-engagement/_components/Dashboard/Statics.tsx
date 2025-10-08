@@ -1,8 +1,8 @@
-import { FaCalendar } from 'react-icons/fa';
 import { BiSolidBellRing } from 'react-icons/bi';
+import { FaCalendar } from 'react-icons/fa';
 import { PiSigmaBold } from 'react-icons/pi';
+import type { StaticsCardProps, StaticsProps } from '@/lib/types/stakeholder.types';
 import StaticsCard from './StaticsCard';
-import { StaticsCardProps, StaticsProps } from '@/lib/types/stakeholder.types';
 
 function Statics({ data }: StaticsProps) {
   const DATA: StaticsCardProps[] = [

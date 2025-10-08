@@ -1,8 +1,7 @@
-import { StakeholderEngagementHomeIcon } from '@/public/assets/launchPadIcons';
 import React from 'react'
-
 import { HiMiniAcademicCap } from "react-icons/hi2";
 import { IoFileTrayFull } from 'react-icons/io5';
+import { StakeholderEngagementHomeIcon } from '@/public/assets/launchPadIcons';
 import ModulCard from '../ModulCard/ModulCard';
 
 const knowledgeHubData = [

@@ -1,4 +1,7 @@
-import React from 'react';
+import { ArrowDown, ArrowUp, Plus, Trash2 } from 'lucide-react';
+import type React from 'react';
+import { Button } from '@/components/common';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import {
@@ -8,11 +11,9 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { Textarea } from '@/components/ui/textarea';
 import { Switch } from '@/components/ui/switch';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { ArrowUp, ArrowDown, Trash2, Plus } from 'lucide-react';
-import { SurveyBuilderProps } from '@/lib/types/questionnaire.types';
+import { Textarea } from '@/components/ui/textarea';
+import type { SurveyBuilderProps } from '@/lib/types/questionnaire.types';
 import {
   INPUT_CLASS,
   SELECT_CONTENT_CLASS,
@@ -20,7 +21,6 @@ import {
   SELECT_TRIGGER_CLASS,
   TEXT_AREA_CLASS,
 } from '../../utils/styles';
-import { Button } from '@/components/common';
 
 const SurveyBuilder: React.FC<SurveyBuilderProps> = ({
   register,

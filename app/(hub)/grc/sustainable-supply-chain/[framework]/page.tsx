@@ -1,14 +1,14 @@
 'use client';
-import React from 'react'
-import { overviewCards } from '../_staticData'
-import InternalForm from '../components/InternalForm';
 
 import { useParams } from 'next/navigation';
+import React from 'react'
 import { FaCheckCircle } from 'react-icons/fa';
-import AssessmentDataTable from '../components/AssessmentDataTable';
-import { SimpleModal } from '@/components/SimpleModal';
 import { FaArrowRightLong } from 'react-icons/fa6';
 import { PiBuildingApartmentLight, PiUsersThree } from 'react-icons/pi';
+import { SimpleModal } from '@/components/SimpleModal';
+import { overviewCards } from '../_staticData'
+import AssessmentDataTable from '../components/AssessmentDataTable';
+import InternalForm from '../components/InternalForm';
 import SupplierInformationForm from '../components/SupplierInformationForm';
 
 const SustinableSupplyChainFramWork = () => {

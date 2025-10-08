@@ -1,8 +1,8 @@
 "use client";
-import { Textarea } from "@/components/ui/textarea";
-import { ControllerRenderProps } from "react-hook-form";
-import { EvaluationFormValues } from "@/schemas/audit-system/evaluationSchema";
 import React from "react";
+import type { ControllerRenderProps } from "react-hook-form";
+import { Textarea } from "@/components/ui/textarea";
+import type { EvaluationFormValues } from "@/schemas/audit-system/evaluationSchema";
 
 type EvaluationTextAreaProps = ControllerRenderProps<EvaluationFormValues, "evaluation"> & {
   placeholder?: string;

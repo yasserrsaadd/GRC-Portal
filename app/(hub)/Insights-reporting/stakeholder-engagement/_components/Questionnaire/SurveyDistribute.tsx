@@ -1,11 +1,11 @@
 'use client';
 
-import React, { ReactNode, useState } from 'react';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import SurveyLink from './SurveyLink';
-import SendInvitations from './SendInvitations';
-import { DistributeTabValue } from '@/lib/types/questionnaire.types';
+import React, { type ReactNode, useState } from 'react';
 import { HiLink, HiOutlineEnvelope } from 'react-icons/hi2';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import type { DistributeTabValue } from '@/lib/types/questionnaire.types';
+import SendInvitations from './SendInvitations';
+import SurveyLink from './SurveyLink';
 
 const tabs: { value: DistributeTabValue; label: string; icon: ReactNode }[] = [
   { value: 'surveyLink', label: 'Survey Link', icon: <HiLink /> },

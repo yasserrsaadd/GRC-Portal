@@ -1,7 +1,7 @@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import DoubleMaterialityReporting from "./_components/doubleMateriality/Partials/DoubleMaterialityReporting/DoubleMaterialityReporting";
 import DoubleMaterialityProvider from "@/context/DoubleMaterialityContext";
 import DoubleMaterialityReadiness from "./_components/doubleMateriality/Partials/DoubleMaterialityReadiness/DoubleMaterialityReadiness";
+import DoubleMaterialityReporting from "./_components/doubleMateriality/Partials/DoubleMaterialityReporting/DoubleMaterialityReporting";
 
 const MaterialityAssessmentPage = () => {
   return (

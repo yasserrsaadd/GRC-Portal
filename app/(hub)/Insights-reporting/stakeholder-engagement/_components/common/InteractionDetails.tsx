@@ -1,7 +1,7 @@
 'use client';
 
 import * as React from 'react';
-import { Interaction } from '@/lib/types/stakeholder.types';
+import { Button } from '@/components/common';
 import { Label } from '@/components/ui/label';
 import {
   Select,
@@ -11,15 +11,14 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
-import { Button } from '@/components/common';
+import { useAlert } from '@/context/alert-context';
+import type { Interaction } from '@/lib/types/stakeholder.types';
 import {
-  INPUT_CLASS,
+  INPUT_CLASS,impactStyles, priorityStyles, 
   SELECT_CONTENT_CLASS,
   SELECT_ITEM_CLASS,
-  SELECT_TRIGGER_CLASS,
+  SELECT_TRIGGER_CLASS,statusStyles 
 } from '../../utils/styles';
-import { useAlert } from '@/context/alert-context';
-import { impactStyles, priorityStyles, statusStyles } from '../../utils/styles';
 
 // API client using environment variables
 const API_URL = process.env.NEXT_PUBLIC_S3_URL;
