@@ -37,7 +37,7 @@ const filterConfigs = [
   },
 ];
 
-function IncidentsTable({ incidents }: { incidents: Interaction[] }) {
+function IncidentsTable({ incidentsData }: { incidentsData: Interaction[] }) {
   const [isDialogOpen, setIsDialogOpen] = React.useState(false);
   const [selectedInteraction, setSelectedInteraction] = React.useState<Interaction | null>(null);
   const [isDetailsOpen, setIsDetailsOpen] = React.useState(false);
@@ -205,7 +205,7 @@ function IncidentsTable({ incidents }: { incidents: Interaction[] }) {
     <>
       <DataTable
         columns={columns}
-        data={incidents}
+        data={incidentsData}
         filterConfigs={filterConfigs}
         dialogs={popUp}
         onExport={handleExport}
