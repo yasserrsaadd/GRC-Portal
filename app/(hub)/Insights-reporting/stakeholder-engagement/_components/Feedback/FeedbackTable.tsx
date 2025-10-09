@@ -1,11 +1,11 @@
 'use client';
 
-import { createColumnHelper } from '@tanstack/react-table';
-import * as React from 'react';
-import { FaEye, FaPlus } from 'react-icons/fa';
 import { Button } from '@/components/common';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import type { Feedback } from '@/lib/types/stakeholder.types';
+import { createColumnHelper } from '@tanstack/react-table';
+import * as React from 'react';
+import { FaEye, FaPlus } from 'react-icons/fa';
 import { feedStatusStyles } from '../../utils/styles';
 import { DataTable } from '../common/data-table';
 import FeedbackDetails from './FeedbackDetails';
@@ -155,7 +155,7 @@ function FeedbackTable({ feedbacks }: FeedbackTableProps) {
             setIsDetailsOpen(true);
           }}
         >
-          <FaEye size={16} className="text-blue-500" />
+          <FaEye size={16} />
         </Button>
       ),
     }),
