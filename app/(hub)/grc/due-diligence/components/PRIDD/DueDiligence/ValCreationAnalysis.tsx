@@ -1,7 +1,5 @@
+'use client';
 import { Button } from '@/components/common';
-import { ANALYSIS_CARDS } from '@/data/DueDiligence';
-import { FaPlus } from 'react-icons/fa';
-import AnalysisCard from './AnalysisCard';
 import {
   Dialog,
   DialogContent,
@@ -9,8 +7,14 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '@/components/ui/dialog';
+import { ANALYSIS_CARDS } from '@/data/DueDiligence';
+import { useState } from 'react';
+import { FaPlus } from 'react-icons/fa';
+import AnalysisCard from './AnalysisCard';
+import NewAnalysisForm from './NewAnalysisForm';
 
 function ValCreationAnalysis() {
+  const [isOpen, setIsOpen] = useState(false);
   return (
     <>
       <div className="mt-5 bg-white dark:bg-[#161616] rounded-md p-5 border border-subtle">
@@ -24,18 +28,18 @@ function ValCreationAnalysis() {
 
           {/* PopUP */}
           <>
-            <Dialog>
+            <Dialog open={isOpen} onOpenChange={setIsOpen}>
               <DialogTrigger>
                 <Button variant="PRIMARY" className="flex gap-2 items-center">
                   <FaPlus size={13} /> New Analysis
                 </Button>
               </DialogTrigger>
-              <DialogContent className="bg-white dark:bg-[#161616] border-subtle">
+              <DialogContent className="bg-white dark:bg-[#161616] border-subtle sm:max-w-2xl md:max-w-3xl">
                 <DialogHeader className="border-b-2 border-subtle pb-5">
                   <DialogTitle>Due Diligence Value Creation Analysis</DialogTitle>
                 </DialogHeader>
                 {/* content */}
-                this is a form
+                <NewAnalysisForm onClose={() => setIsOpen(false)} />
               </DialogContent>
             </Dialog>
           </>

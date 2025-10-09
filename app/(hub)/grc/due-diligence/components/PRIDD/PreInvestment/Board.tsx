@@ -1,8 +1,4 @@
 import { Button } from '@/components/common';
-import { BOARD_DATA, SCREENING_CARDS } from '@/data/DueDiligence';
-import { FaPlus } from 'react-icons/fa';
-import BoardCard from './BoardCard';
-import ScreeningCard from './ScreeningCard';
 import {
   Dialog,
   DialogContent,
@@ -10,6 +6,11 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '@/components/ui/dialog';
+import { BOARD_DATA, SCREENING_CARDS } from '@/data/DueDiligence';
+import { FaPlus } from 'react-icons/fa';
+import BoardCard from './BoardCard';
+import NewScreeningForm from './NewScreeningForm';
+import ScreeningCard from './ScreeningCard';
 
 function Board() {
   return (
@@ -32,7 +33,7 @@ function Board() {
                 <DialogTitle>Pre-Investment AI Analysis</DialogTitle>
               </DialogHeader>
               {/* content */}
-              this is a form
+              <NewScreeningForm />
             </DialogContent>
           </Dialog>
         </>

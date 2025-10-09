@@ -10,7 +10,7 @@ const BOARD = [
 
 function AiInsights() {
   return (
-    <div className='mb-8'>
+    <>
       <div className="flex items-center justify-between">
         <h2 className="font-semibold text-2xl text-start">AI Market Insights</h2>
 
@@ -63,7 +63,7 @@ function AiInsights() {
           </div>
         ))}
       </div>
-    </div>
+    </>
   );
 }
 

@@ -388,3 +388,29 @@ export const social = {
     },
   ],
 };
+export const FORM_CARDS_DATA = [
+  {
+    title: 'Financial Analysis',
+    data: [
+      'Cost structure optimization',
+      'Revenue enhancement opportunities',
+      'Working capital efficiency',
+    ],
+  },
+  {
+    title: 'Operational Improvements',
+    data: ['Process automation potential', 'Supply chain optimization', 'Technology upgrade ROI'],
+  },
+  {
+    title: 'ESG Value Creation',
+    data: ['Energy efficiency savings', 'Governance premium', 'Social impact monetization'],
+  },
+];
+
+export const capabilities = [
+  'Extract financial metrics and identify cost reduction opportunities',
+  'Benchmark against industry peers for value creation potential',
+  'Identify ESG improvements that drive financial returns',
+  'Calculate ROI and payback periods for identified opportunities',
+  'Prioritize value levers by impact and feasibility',
+];

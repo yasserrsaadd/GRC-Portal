@@ -8,11 +8,13 @@ import { FaRegFolderOpen, FaXmark } from 'react-icons/fa6';
 interface UploadEvidenceProps {
   title?: string;
   description?: string;
+  onFileSelect?: (file: File) => void;
 }
 
 function UploadEvidence({
   title = 'Upload evidence',
   description = 'AI will analyze these documents to identify value creation opportunities',
+  onFileSelect,
 }: UploadEvidenceProps) {
   const { addAlert } = useAlert();
   const [file, setFile] = useState<File | null>(null);
@@ -69,13 +71,14 @@ function UploadEvidence({
             title: 'Success',
             description: 'File uploaded successfully.',
           });
+          onFileSelect?.(newFile);
         } else {
           setIsReject(true);
           setTimeout(() => setIsReject(false), 1000);
         }
       }
     },
-    [validateFile, addAlert],
+    [validateFile, addAlert, onFileSelect],
   );
 
   // Handle drag events
@@ -103,6 +106,7 @@ function UploadEvidence({
           title: 'Success',
           description: 'File uploaded successfully.',
         });
+        onFileSelect?.(selectedFile);
       } else {
         setIsReject(true);
         setTimeout(() => setIsReject(false), 1000);
@@ -110,7 +114,7 @@ function UploadEvidence({
       // Clear input value
       e.target.value = '';
     },
-    [validateFile, addAlert],
+    [validateFile, addAlert, onFileSelect],
   );
 
   // Setup event listeners
