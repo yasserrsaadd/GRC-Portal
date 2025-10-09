@@ -17,6 +17,7 @@ import {
 import type { AccordionDemoProps, Question, Section, Topic } from "@/lib/types/index";
 import { ProgressBar } from "../MultiStepForm/ProgressBar";
 import { AccordionItemComponent } from "./AccordionItemComponent";
+import { useAlertActions } from '@/context/alert-context';
 
 const ISSB_API_URL = process.env.NEXT_PUBLIC_ISSB_URL;
 const S1_API_URL = process.env.NEXT_PUBLIC_S1_URL || process.env.NEXT_PUBLIC_API_BASE_URL;
@@ -30,7 +31,7 @@ export default function AccordionDemo({ previousReportid, framework }: Accordion
   const [reportId, setReportId] = useState<string | null>(null);
   const [isAssessmentCompleted, setIsAssessmentCompleted] = useState<boolean>(false);
   const [detailsData, setDetailsData] = useState<any>(null);
-
+  const { addAlert } = useAlertActions();
   const [visibility, setVisibility] = useState({
     details: true,
     evidence: true,
@@ -54,11 +55,10 @@ export default function AccordionDemo({ previousReportid, framework }: Accordion
           );
           setSections(sections);
           setReportId(id || previousReportid);
-          console.log("previousReportid:", previousReportid);
           setLoading(false);
         } catch (error) {
           console.error("Error fetching assessment data:", error);
-          alert("Failed to fetch assessment data");
+          addAlert({ type: 'error', title: 'Data Fetch Error', description: `Failed to fetch assessment data: ${error || 'Unknown error'}`, duration: 3000 });
           setLoading(false);
         }
       }
@@ -92,7 +92,7 @@ export default function AccordionDemo({ previousReportid, framework }: Accordion
 
   const saveAssessment = async () => {
     if (!AUTH_TOKEN) {
-      alert("Authorization token is missing");
+      addAlert({ type: 'error', title: 'Authorization Error', description: 'Authorization token is missing', duration: 3000 });
       return;
     }
 
@@ -105,8 +105,7 @@ export default function AccordionDemo({ previousReportid, framework }: Accordion
           },
         });
       setIsAssessmentCompleted(true);
-      alert("Assessment completed successfully!");
-
+      addAlert({ type: 'success', title: 'Success', description: 'Assessment completed successfully!', duration: 3000 });
     } catch (error) {
       console.error("Error saving assessment:", error);
     }
@@ -114,7 +113,7 @@ export default function AccordionDemo({ previousReportid, framework }: Accordion
 
   const generateAndDownloadFile = async (format: string) => {
     if (!AUTH_TOKEN) {
-      console.error("Authorization token is missing");
+      addAlert({ type: 'error', title: 'Authorization Error', description: 'Authorization token is missing', duration: 3000 });
       return;
     }
 
@@ -162,23 +161,22 @@ export default function AccordionDemo({ previousReportid, framework }: Accordion
       link.remove();
       window.URL.revokeObjectURL(url);
 
-      console.log(`${format.toUpperCase()} generated and downloaded successfully`);
     } catch (error: any) {
       console.error(
         `Error generating or downloading ${format.toUpperCase()}:`,
         error
       );
-      console.error(
-        `Failed to generate or download ${format.toUpperCase()}: ${error.message || 'Unknown error'
-        }`
-      );
+      addAlert({
+        type: 'error', title: 'Authorization Error', description: `Failed to generate or download ${format.toUpperCase()}: ${error.message || 'Unknown error'
+          }`, duration: 3000
+      });
     }
   };
 
   const detailsSection = async () => {
     const token = AUTH_TOKEN;
     if (!token) {
-      console.error("Authorization token is missing");
+      addAlert({ type: 'error', title: 'Authorization Error', description: 'Authorization token is missing', duration: 3000 });
       return;
     }
     try {
@@ -203,7 +201,7 @@ export default function AccordionDemo({ previousReportid, framework }: Accordion
 
       setDetailsData(data);
     } catch (error: any) {
-      console.error("Error fetching details data:", error);
+      addAlert({ type: 'error', title: 'Data Fetch Error', description: `Failed to fetch details data: ${error.message || 'Unknown error'}`, duration: 3000 });
     }
   };
 
