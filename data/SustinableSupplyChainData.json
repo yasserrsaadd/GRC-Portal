@@ -1,0 +1,175 @@
+{
+    "frameworks": [
+      {
+        "id": "CSP",
+        "iconKey": "leaf",
+        "title": "ChainSight Sustainable Procurement",
+        "description": "Comprehensive sustainable procurement assessment aligned with ISO 20400 and GRI standards",
+        "categories": 6,
+        "questions": 30,
+        "time": "45-60 minutes",
+        "compliance": null,
+        "link": "/grc/sustainable-supply-chain/CSP"
+      },
+      {
+        "id": "EUDR",
+        "iconKey": "shield",
+        "title": "EU Deforestation Regulation (EUDR)",
+        "description": "Comprehensive EUDR compliance assessment for deforestation-free supply chains",
+        "categories": 7,
+        "questions": 25,
+        "time": "60-90 minutes",
+        "compliance": {
+          "deadline": "Large companies: 30 Dec 2025 | SMEs: 30 Jun 2026"
+        },
+        "link": "/grc/sustainable-supply-chain/EUDR"
+      },
+      {
+        "id": "CSDDD",
+        "iconKey": "globe",
+        "title": "Corporate Sustainability Due Diligence Directive (CSDDD)",
+        "description": "EU Corporate Sustainability Due Diligence assessment for human rights and environmental impacts",
+        "categories": 9,
+        "questions": 35,
+        "time": "90-120 minutes",
+        "compliance": {
+          "deadline": "Group 1: 2027 | Group 2: 2028 | Group 3: 2029"
+        },
+        "link": "/grc/sustainable-supply-chain/CSDDD"
+      },
+      {
+        "id": "CBAM",
+        "iconKey": "chart",
+        "title": "Carbon Border Adjustment Mechanism (CBAM)",
+        "description": "EU CBAM compliance assessment for carbon-intensive imports (cement, iron/steel, aluminum, fertilizers, electricity, hydrogen)",
+        "categories": 5,
+        "questions": 20,
+        "time": "45-75 minutes",
+        "compliance": {
+          "deadline": "Transitional reporting: Oct 2023 | Full implementation: 2026"
+        },
+        "link": "/grc/sustainable-supply-chain/CBAM"
+      }
+    ],
+    "platformFeatures": [
+      {
+        "id": "risk-analysis",
+        "iconKey": "checkmarkCircle",
+        "label": "AI-powered risk analysis"
+      },
+      {
+        "id": "supplier-urls",
+        "iconKey": "share",
+        "label": "Supplier self-assessment URLs"
+      },
+      {
+        "id": "scoring",
+        "iconKey": "chartBar",
+        "label": "Consistent scoring methodology"
+      },
+      {
+        "id": "compliance-tracking",
+        "iconKey": "shield",
+        "label": "Regulatory compliance tracking"
+      },
+      {
+        "id": "evidence",
+        "iconKey": "file",
+        "label": "Evidence collection system"
+      },
+      {
+        "id": "reporting",
+        "iconKey": "download",
+        "label": "Automated reporting"
+      }
+    ],
+    "assessmentTypes": [
+      {
+        "type": "internal",
+        "title": "Internal Assessment",
+        "subtitle": "Assess your own organization's compliance and readiness for ChainSight Sustainable Procurement requirements.",
+        "iconKey": "building",
+        "details": [
+          "Self-evaluation mode",
+          "Internal compliance tracking",
+          "Strategic planning support"
+        ]
+      },
+      {
+        "type": "supplier",
+        "title": "Supplier Assessment",
+        "subtitle": "Evaluate supplier compliance and capabilities for ChainSight Sustainable Procurement requirements.",
+        "iconKey": "users",
+        "details": [
+          "Supplier evaluation mode",
+          "Shareable assessment URLs",
+          "Risk categorization"
+        ]
+      }
+    ],
+    "sectors": [
+      "Agriculture",
+      "Automotive",
+      "Aerospace & Defense",
+      "Chemicals",
+      "Construction",
+      "Consumer Goods",
+      "Education",
+      "Energy & Utilities",
+      "Financial Services",
+      "Food & Beverage",
+      "Government",
+      "Healthcare",
+      "Hospitality & Leisure",
+      "Industrial Manufacturing",
+      "IT & Technology",
+      "Logistics & Transportation",
+      "Media & Communications",
+      "Mining & Metals",
+      "Pharmaceuticals",
+      "Real Estate",
+      "Retail & Wholesale",
+      "Other"
+    ],
+    "companySizes": [
+      "Micro",
+      "Small",
+      "Medium",
+      "Large",
+      "Enterprise"
+    ],
+    "relationships": [
+      "Strategic",
+      "Preferred",
+      "Approved",
+      "Potential",
+      "High-Risk"
+    ],
+    "maturityLevels": [
+      {
+        "level": 1,
+        "range": "1-2",
+        "name": "Beginning"
+      },
+      {
+        "level": 2,
+        "range": "2-3",
+        "name": "Developing"
+      },
+      {
+        "level": 3,
+        "range": "3-4",
+        "name": "Maturing"
+      },
+      {
+        "level": 4,
+        "range": "4-5",
+        "name": "Advanced"
+      },
+      {
+        "level": 5,
+        "range": "5",
+        "name": "Leading"
+      }
+    ]
+  }

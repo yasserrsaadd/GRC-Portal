@@ -1,5 +1,4 @@
 'use client'
-import axios from "axios";
 import Link from "next/link";
 import { useParams, useSearchParams } from "next/navigation";
 
@@ -8,7 +7,6 @@ import { BsDownload } from "react-icons/bs";
 import { FaCheckCircle, FaRegClock, FaSpinner } from "react-icons/fa";
 import { GoPlus } from "react-icons/go";
 import { IoShareSocialSharp } from "react-icons/io5";
-import { NEXT_PUBLIC_API_KEY, NEXT_PUBLIC_API_TOKEN } from "../../components/InternalForm";
 
 interface CategoryScore {
   category: string;
@@ -21,8 +19,6 @@ interface AssessmentData {
   category_scores?: CategoryScore[];
   score_text?: string;
   progress?: number;
-  // Add any other fields as needed based on your API response
-  // [key: string]: any;
 }
 
 
@@ -43,15 +39,15 @@ const AssessmentResults = () => {
   const getAssessmentDataById = async () => {
     try {
       setLoading(true);
-      const response = await axios.get(
-        `${NEXT_PUBLIC_API_KEY}/assessments/${assessmentId}`,
-        {
-          headers: {
-            Authorization: `Bearer ${NEXT_PUBLIC_API_TOKEN}`
-          }
-        }
-      );
-      setAssessmentData(response.data.assessment);
+      // const response = await axios.get(
+      //   `${NEXT_PUBLIC_API_KEY}/assessments/${assessmentId}`,
+      //   {
+      //     headers: {
+      //       Authorization: `Bearer ${NEXT_PUBLIC_API_TOKEN}`
+      //     }
+      //   }
+      // );
+      // setAssessmentData(response.data.assessment);
     } catch (error) {
         alert( "Failed to fetch assessment data");
     } finally {
@@ -62,23 +58,22 @@ const AssessmentResults = () => {
   const generateReport = async () => {
     try {
       setLoading(true);
-      const response = await axios.post(
-        `${NEXT_PUBLIC_API_KEY}/reports/${assessmentId}`,
-        {},
-        {
-          headers: {
-            Authorization: `Bearer ${NEXT_PUBLIC_API_TOKEN}`
-          }
-        }
-      );
-      // setReportUrl(response.data.url)
-      const link = document.createElement("a");
-      link.href = response.data.url;
-      link.setAttribute("download", "Assessment Report.pdf");
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      alert("Report generated successfully");
+      // const response = await axios.post(
+      //   `${NEXT_PUBLIC_API_KEY}/reports/${assessmentId}`,
+      //   {},
+      //   {
+      //     headers: {
+      //       Authorization: `Bearer ${NEXT_PUBLIC_API_TOKEN}`
+      //     }
+      //   }
+      // );
+      // // setReportUrl(response.data.url)
+      // const link = document.createElement("a");
+      // link.href = response.data.url;
+      // link.setAttribute("download", "Assessment Report.pdf");
+      // document.body.appendChild(link);
+      // link.click();
+      // document.body.removeChild(link);
     } catch (error) {
       
     } finally {
@@ -89,17 +84,16 @@ const AssessmentResults = () => {
   const generateAndShare = async () => {
     try {
       setLoading(true);
-      const response = await axios.post(
-        `${NEXT_PUBLIC_API_KEY}/reports/${assessmentId}`,
-        {},
-        {
-          headers: {
-            Authorization: `Bearer ${NEXT_PUBLIC_API_TOKEN}`
-          }
-        }
-      );
-      await navigator.clipboard.writeText(response.data.url);
-    alert("Report link copied to clipboard!");
+      // const response = await axios.post(
+      //   `${NEXT_PUBLIC_API_KEY}/reports/${assessmentId}`,
+      //   {},
+      //   {
+      //     headers: {
+      //       Authorization: `Bearer ${NEXT_PUBLIC_API_TOKEN}`
+      //     }
+      //   }
+      // );
+      // await navigator.clipboard.writeText(response.data.url);
     } catch (error) {
 
     } finally {
@@ -160,19 +154,19 @@ const AssessmentResults = () => {
         <h3 className="text-xl font-bold mb-4 text-gray-900 dark:text-gray-100">
           Category Breakdown
         </h3>
-        {category_scores?.map((item, index:number) => (
+        {category_scores?.map(({ category, score }, index: number) => (
           <div key={index}>
             <div className="grid grid-cols-4 my-3">
               <h4 className="col-span-3 font-semibold text-lg text-gray-800 dark:text-gray-200">
                 {" "}
-                {item.category}{" "}
+                {category}{" "}
               </h4>
               <div className="flex items-center gap-2">
                 <div className="flex-1">
-                  {item.score}
+                  {score}
                 </div>
                 <span className="text-gray-700 dark:text-gray-300">
-                  {item.score}
+                  {score}
                 </span>
               </div>
             </div>
