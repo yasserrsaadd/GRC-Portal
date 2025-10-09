@@ -577,12 +577,12 @@ const Comments = ({ topicId, topicCommentsAttr }: CommentsProps) => {
     <div className="mt-4">
       <h3 className="font-semibold mb-2">Remarks</h3>
       <label className="font-medium mb-2">Comments</label>
-      <div className="w-full border border-accent rounded p-2 bg-[#F8F8F8] dark:bg-[#2c2c2c]">
+      <div className="w-full border border-border rounded p-2 bg-[#F8F8F8] dark:bg-[#2c2c2c]">
         <div className="flex items-center gap-2">
           <div className="relative w-full">
             <div
               ref={inputRef}
-              className="w-full bg-white dark:bg-[#2c2c2c] rounded px-1 py-2 focus:outline-none border border-accent focus:border-slate-400"
+              className="w-full bg-white dark:bg-[#2c2c2c] rounded px-1 py-2 focus:outline-none border border-border focus:border-slate-400"
               contentEditable
               data-placeholder="Enter any additional remarks or comments here..."
               onKeyDown={handleCommentInputKeyDown}
