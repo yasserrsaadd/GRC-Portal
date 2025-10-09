@@ -100,18 +100,18 @@ export function AccordionItemComponent({
 
   return (
     <AccordionItem value={value} className="border-0">
-      <AccordionTrigger className="font-semibold text-[#272727] bg-[#E6F2F4] p-2 mb-2 cursor-pointer hover:no-underline">
+      <AccordionTrigger className="font-semibold text-[#272727] dark:text-[#E6F2F4] bg-[#E6F2F4] dark:bg-[#555555] p-2 mb-2 cursor-pointer hover:no-underline">
         <span className="w-full flex gap-2 items-center">
           {isComplete ? (
             <IoIosCheckmarkCircle className="inline text-[#07838F]" />
           ) : (
-            <IoIosCheckmarkCircleOutline className="inline text-[#07838FCC]" />
+            <IoIosCheckmarkCircleOutline className="inline text-[#07838FCC] dark:text-[#E6F2F4]" />
           )}
           {titleID} {title}
         </span>
       </AccordionTrigger>
       <AccordionContent>
-        {subtitle && <p className="text-[#494949] font-semibold">{subtitle}</p>}
+        {subtitle && <p className="text-[#494949] dark:text-white font-semibold">{subtitle}</p>}
         <div className="gap-4 flex flex-col text-[#272727]">
           {questions.map((question) => (
             <TextAreaGroup
