@@ -177,9 +177,214 @@ export const DATA_EXPORT = [
     ],
   },
 ];
-
 export const alignmentStatus = [
   { label: 'ESG Integration Score:', value: '85%' },
   { label: 'Policy Coverage:', value: 'Comprehensive' },
   { label: 'Data Quality:', value: 'High' },
 ];
+export const PRIALIGNMENT = [
+  {
+    id: 0,
+    title: 'Principle 1: ESG Integration',
+    items: [
+      'Incorporate ESG issues into investment analysis',
+      'Address ESG issues in investment policy statements',
+      'Support development of ESG-related tools and metrics',
+    ],
+  },
+  {
+    id: 1,
+    title: 'Assessment Framework Benefits',
+    items: [
+      'Standardized ESG due diligence process',
+      'Risk-based materiality assessment',
+      'Regulatory compliance verification',
+      'Value creation opportunity identification',
+    ],
+  },
+];
+export const environment = {
+  id: 0,
+  category: 'Environment Assessment - PRI Principle 1 Integration',
+  description: 'ESG factors integrated into investment analysis and decision-making processes',
+  topics: [
+    {
+      id: 0,
+      title: 'Environmental Governance',
+      criteria: [
+        {
+          id: 0,
+          reference: 'E1.1',
+          question:
+            'Does the company have a comprehensive environmental policy that is board-approved and regularly reviewed?',
+          subCriteria: 'Policy scope, board oversight, review frequency, stakeholder consultation',
+          evidenceRequired: 'Environmental policy document, board minutes, review records',
+          regulatoryReference: 'ISO 14001, EU Taxonomy Regulation',
+          status: ['Medium Risk', 'High'],
+          level: ['Initial Planning', 'In Development', 'Partially Implemented'],
+          owner: ['Owner 1', 'Owner 2'],
+        },
+        {
+          id: 1,
+          reference: 'E1.2',
+          question:
+            'Is there a designated senior executive responsible for environmental matters with clear accountability?',
+          subCriteria: 'Role definition, reporting lines, performance metrics, resources',
+          evidenceRequired: 'Job descriptions, organizational charts, performance reviews',
+          regulatoryReference: 'EU Corporate Sustainability Reporting Directive (CSRD)',
+          status: ['Medium Risk', 'High'],
+          level: ['Initial Planning', 'In Development', 'Partially Implemented'],
+          owner: ['Owner 1', 'Owner 2'],
+        },
+      ],
+    },
+    {
+      id: 0,
+      title: 'Climate Risk Management',
+      criteria: [
+        {
+          id: 0,
+          reference: 'E2.1',
+          question:
+            'Has the company conducted climate risk assessments aligned with TCFD recommendations covering both physical and transition risks?',
+          subCriteria:
+            'Physical risk scenarios, transition risk pathways, financial impact quantification',
+          evidenceRequired: 'TCFD report, scenario analysis, financial impact assessments',
+          regulatoryReference: 'TCFD Recommendations, EU Taxonomy',
+          status: ['Medium Risk', 'High'],
+          level: ['Initial Planning', 'In Development', 'Partially Implemented'],
+          owner: ['Owner 1', 'Owner 2'],
+        },
+        {
+          id: 1,
+          reference: 'E2.2',
+          question:
+            'Does the company have a science-based carbon reduction strategy with interim and long-term targets?',
+          subCriteria: 'SBTi validation, target timeline, decoupling strategy, progress tracking',
+          evidenceRequired: 'SBTi commitment letter, carbon reduction strategy, progress reports',
+          regulatoryReference: 'Paris Agreement, SBTi Standard',
+          status: ['Medium Risk', 'High'],
+          level: ['Initial Planning', 'In Development', 'Partially Implemented'],
+          owner: ['Owner 1', 'Owner 2'],
+        },
+      ],
+    },
+  ],
+};
+export const governance = {
+  id: 0,
+  category: 'Governance Assessment - PRI Principle 1 Integration',
+  description: 'ESG factors integrated into investment analysis and decision-making processes',
+  topics: [
+    {
+      id: 0,
+      title: 'Board Governance',
+      criteria: [
+        {
+          id: 0,
+          reference: 'G1.1',
+          question: 'Does the board have appropriate independence, diversity, and ESG expertise?',
+          subCriteria:
+            'Independent director ratio, diversity metrics, ESG competencies, tenure policies',
+          evidenceRequired:
+            'Board composition matrix, director biographies, competency assessments',
+          regulatoryReference: 'Corporate governance codes, listing requirements',
+          status: ['Medium Risk', 'High'],
+          level: ['Initial Planning', 'In Development', 'Partially Implemented'],
+          owner: ['Owner 1', 'Owner 2'],
+        },
+        {
+          id: 1,
+          reference: 'G1.2',
+          question:
+            'Is there dedicated board oversight of ESG matters through a committee or designated directors?',
+          subCriteria: 'ESG committee charter, meeting frequency, reporting mechanisms, expertise',
+          evidenceRequired: 'Committee charters, meeting minutes, ESG reports to board',
+          regulatoryReference: 'Corporate governance best practices',
+          status: ['Medium Risk', 'High'],
+          level: ['Initial Planning', 'In Development', 'Partially Implemented'],
+          owner: ['Owner 1', 'Owner 2'],
+        },
+      ],
+    },
+    {
+      id: 0,
+      title: 'Risk Management',
+      criteria: [
+        {
+          id: 0,
+          reference: 'G2.1',
+          question:
+            'Is there a comprehensive enterprise risk management framework that integrates ESG risks?',
+          subCriteria:
+            'Risk taxonomy, ESG risk identification, assessment methodology, mitigation strategies',
+          evidenceRequired: 'ERM framework, risk registers, assessment reports, mitigation plans',
+          regulatoryReference: 'COSO ERM Framework, ISO 31000',
+          status: ['Medium Risk', 'High'],
+          level: ['Initial Planning', 'In Development', 'Partially Implemented'],
+          owner: ['Owner 1', 'Owner 2'],
+        },
+      ],
+    },
+  ],
+};
+export const social = {
+  id: 0,
+  category: 'Social Assessment - PRI Principle 1 Integration',
+  description: 'ESG factors integrated into investment analysis and decision-making processes',
+  topics: [
+    {
+      id: 0,
+      title: 'Human Rights',
+      criteria: [
+        {
+          id: 0,
+          reference: 'S1.1',
+          question:
+            'Does the company have a comprehensive human rights policy covering all operations and supply chains?',
+          subCriteria:
+            'Policy scope, due diligence processes, grievance mechanisms, remedy procedures',
+          evidenceRequired: 'Human rights policy, due diligence reports, grievance logs',
+          regulatoryReference:
+            'UN Guiding Principles on Business and Human Rights, ILO Core Conventions',
+          status: ['Medium Risk', 'High'],
+          level: ['Initial Planning', 'In Development', 'Partially Implemented'],
+          owner: ['Owner 1', 'Owner 2'],
+        },
+        {
+          id: 1,
+          reference: 'S1.2',
+          question:
+            'Are there robust systems to prevent forced labor, child labor, and human trafficking across operations and supply chains?',
+          subCriteria: 'Risk assessment, monitoring systems, supplier audits, corrective actions',
+          evidenceRequired:
+            'Risk assessments, audit reports, supplier agreements, training records',
+          regulatoryReference: 'UK Modern Slavery Act, EU Due Diligence Directive',
+          status: ['Medium Risk', 'High'],
+          level: ['Initial Planning', 'In Development', 'Partially Implemented'],
+          owner: ['Owner 1', 'Owner 2'],
+        },
+      ],
+    },
+    {
+      id: 0,
+      title: 'Diversity & Inclusion',
+      criteria: [
+        {
+          id: 0,
+          reference: 'S2.1',
+          question:
+            'Does the company have comprehensive diversity, equity, and inclusion (DEI) policies with measurable targets?',
+          subCriteria:
+            'DEI strategy, representation targets, pay equity analysis, inclusive culture programs',
+          evidenceRequired:
+            'DEI policy, representation data, pay equity reports, program documentation',
+          regulatoryReference: 'EU Gender Pay Gap Directive, local anti-discrimination laws',
+          status: ['Medium Risk', 'High'],
+          level: ['Initial Planning', 'In Development', 'Partially Implemented'],
+          owner: ['Owner 1', 'Owner 2'],
+        },
+      ],
+    },
+  ],
+};

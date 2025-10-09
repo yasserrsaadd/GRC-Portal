@@ -28,7 +28,7 @@ function ScreeningCard({ card }: ScreeningCardProps) {
   } = card;
 
   return (
-    <div className="border-2 border-subtle p-4 rounded-md shadow-md">
+    <div className="border border-subtle p-4 rounded-md shadow-md">
       <div className="flex justify-between items-center">
         <div>
           <h3 className="font-bold text-[22px]">{name}</h3>
