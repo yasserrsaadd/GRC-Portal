@@ -3,7 +3,7 @@ import AccordionDemo from '../_components/MultiStepForm/Accordion'
 
 function page() {
   return (
-    <div>
+    <div className="min-h-screen">
       <AccordionDemo framework="TNFD" />
     </div>
   )

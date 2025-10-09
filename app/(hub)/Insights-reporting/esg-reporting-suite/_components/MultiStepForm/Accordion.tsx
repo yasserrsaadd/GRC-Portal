@@ -1,22 +1,21 @@
 "use client"
 
+import DisplayOptionsDropdown from "../MultiStepForm/DisplayOptionsDropdown";
 import axios from "axios";
 import { useEffect, useState } from "react";
 import { CiEdit } from "react-icons/ci";
 import { IoIosArrowDown } from "react-icons/io";
-import { IoSettingsOutline } from "react-icons/io5";
 import { Accordion } from "@/components/ui/accordion";
-import { Checkbox } from "@/components/ui/checkbox"
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
-  DropdownMenuLabel,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import type { AccordionDemoProps, Question, Section, Topic } from "@/lib/types/index"
 import { AccordionItemComponent } from "./AccordionItemComponent";
 import { ProgressBar } from "./ProgressBar";
+import { useAlertActions } from '@/context/alert-context';
 
 
 
@@ -33,7 +32,7 @@ export default function AccordionDemo({ framework }: AccordionDemoProps) {
   const [reportId, setReportId] = useState<string | null>(null);
   const [isAssessmentCompleted, setIsAssessmentCompleted] = useState<boolean>(false);
   const [detailsData, setDetailsData] = useState<any>(null);
-
+  const { addAlert } = useAlertActions();
   const [visibility, setVisibility] = useState({
     details: true,
     evidence: true,
@@ -102,7 +101,7 @@ export default function AccordionDemo({ framework }: AccordionDemoProps) {
 
   const saveAssessment = async () => {
     if (!AUTH_TOKEN) {
-      console.error("Authorization token is missing");
+      addAlert({ type: 'error', title: 'Authorization Error', description: 'Authorization token is missing', duration: 3000 });
       return;
     }
 
@@ -130,7 +129,7 @@ export default function AccordionDemo({ framework }: AccordionDemoProps) {
 
   const generateAndDownloadFile = async (format: string) => {
     if (!AUTH_TOKEN) {
-      console.error("Authorization token is missing");
+      addAlert({ type: 'error', title: 'Authorization Error', description: 'Authorization token is missing', duration: 3000 });
       return;
     }
 
@@ -184,17 +183,17 @@ export default function AccordionDemo({ framework }: AccordionDemoProps) {
         `Error generating or downloading ${format.toUpperCase()}:`,
         error
       );
-      console.error(
-        `Failed to generate or download ${format.toUpperCase()}: ${error.message || 'Unknown error'
-        }`
-      );
+      addAlert({
+        type: 'error', title: 'Authorization Error', description: `Failed to generate or download ${format.toUpperCase()}: ${error.message || 'Unknown error'
+          }`, duration: 3000
+      });
     }
   };
 
   const detailsSection = async () => {
     const token = AUTH_TOKEN;
     if (!token) {
-      console.error("Authorization token is missing");
+      addAlert({ type: 'error', title: 'Authorization Error', description: 'Authorization token is missing', duration: 3000 });
       return;
     }
     try {
@@ -219,7 +218,7 @@ export default function AccordionDemo({ framework }: AccordionDemoProps) {
 
       setDetailsData(data);
     } catch (error: any) {
-      console.error("Error fetching details data:", error);
+        addAlert({ type: 'error', title: 'Data Fetch Error', description: `Failed to fetch details data: ${error.message || 'Unknown error'}`, duration: 3000 });
     }
   };
 
@@ -244,7 +243,7 @@ export default function AccordionDemo({ framework }: AccordionDemoProps) {
 
   return (
     <div className="w-full flex flex-col gap-4 mx-auto">
-      <div className="p-6 bg-[#FFFFFF] rounded-lg border-2 border-[#E8E7EA] dark:bg-[#282828] dark:text-white dark:border-gray-700">
+      <div className="p-6 bg-[#FFFFFF] rounded-lg border-2 border-[#E8E7EA] dark:bg-[#282828] dark:text-white dark:border-[#374151]">
         <div className="flex max-md:flex-col gap-4 items-center justify-between mb-4">
           <div>
             <div className="flex gap-2 items-center">
@@ -280,80 +279,10 @@ export default function AccordionDemo({ framework }: AccordionDemoProps) {
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
-            <DropdownMenu>
-              <DropdownMenuTrigger className="bg-[#07838F] hover:bg-[#07838fce] text-white px-2 py-2 rounded-md flex items-center gap-2">
-                <IoSettingsOutline className="text-xl text-white" />
-              </DropdownMenuTrigger>
-              <DropdownMenuContent>
-                <DropdownMenuLabel>Display Options</DropdownMenuLabel>
-                <DropdownMenuItem
-                  className="flex items-center space-x-2 cursor-pointer"
-                  onSelect={(e) => e.preventDefault()}
-                >
-                  <Checkbox
-                    checked={visibility.details}
-                    onCheckedChange={() => handleVisibilityChange("details")}
-                    id="details"
-                  />
-                  <label htmlFor="details" className="cursor-pointer">Show details</label>
-                </DropdownMenuItem>
-                <DropdownMenuItem
-                  className="flex items-center space-x-2 cursor-pointer"
-                  onSelect={(e) => e.preventDefault()}
-                >
-                  <Checkbox
-                    checked={visibility.framework}
-                    onCheckedChange={() => handleVisibilityChange("framework")}
-                    id="framework"
-                  />
-                  <label htmlFor="framework" className="cursor-pointer">Show framework requirements</label>
-                </DropdownMenuItem>
-                <DropdownMenuItem
-                  className="flex items-center space-x-2 cursor-pointer"
-                  onSelect={(e) => e.preventDefault()}
-                >
-                  <Checkbox
-                    checked={visibility.remarks}
-                    onCheckedChange={() => handleVisibilityChange("remarks")}
-                    id="remarks"
-                  />
-                  <label htmlFor="remarks" className="cursor-pointer">Show remarks</label>
-                </DropdownMenuItem>
-                <DropdownMenuItem
-                  className="flex items-center space-x-2 cursor-pointer"
-                  onSelect={(e) => e.preventDefault()}
-                >
-                  <Checkbox
-                    checked={visibility.evidence}
-                    onCheckedChange={() => handleVisibilityChange("evidence")}
-                    id="evidence"
-                  />
-                  <label htmlFor="evidence" className="cursor-pointer">Show evidence</label>
-                </DropdownMenuItem>
-                <DropdownMenuItem
-                  className="flex items-center space-x-2 cursor-pointer"
-                  onSelect={(e) => e.preventDefault()}
-                >
-                  <Checkbox
-                    checked={visibility.performance}
-                    onCheckedChange={() => handleVisibilityChange("performance")}
-                    id="performance"
-                  />
-                  <label htmlFor="performance" className="cursor-pointer">Show performance</label>
-                </DropdownMenuItem>
-                <DropdownMenuItem
-                  className="flex items-center space-x-2 cursor-pointer"
-                  onSelect={(e) => e.preventDefault()}
-                >
-                  <Checkbox
-                    checked={visibility.qualityAssurance}
-                    onCheckedChange={() => handleVisibilityChange("qualityAssurance")}
-                    id="quality"
-                  />
-                  <label htmlFor="quality" className="cursor-pointer">Show quality assurance</label>
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
+                        <DisplayOptionsDropdown
+                          visibility={visibility}
+                          onVisibilityChange={handleVisibilityChange}
+                        />
           </div>
         </div>
         <ProgressBar
@@ -362,7 +291,7 @@ export default function AccordionDemo({ framework }: AccordionDemoProps) {
         />
       </div>
 
-      <div className="bg-[#FFFFFF] dark:bg-[#272727] p-6 rounded-lg max-md:text-start border-2 border-[#E8E7EA]">
+      <div className="bg-[#FFFFFF] dark:bg-[#272727] p-6 rounded-lg max-md:text-start border-2 border-[#E8E7EA] dark:border-[#374151]">
         <div className="mb-4">
           <h1 className="text-2xl md:text-center dark:text-white font-bold flex items-center gap-2 justify-center">
             {currentSection.title}
