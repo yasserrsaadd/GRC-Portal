@@ -496,8 +496,8 @@ const Evidence = ({ topicId, evidences: initialEvidences }: EvidenceProps) => {
               className={`bg-[${files.length > 0 ||
                 (url.trim() !== "" && inputName.trim() !== "")
                 ? "#07838F"
-                : "#B1A9AE"
-                }] w-full text-white`}
+                : "#A2A9AE"
+                }] w-full border`}
             >
               Submit Evidence
             </Button>
