@@ -1,9 +1,9 @@
 'use client';
 
-import { useParams } from 'next/navigation';
-import { useEffect, useState } from 'react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import type { ResultsTabValue } from '@/lib/types/questionnaire.types';
+import { useParams } from 'next/navigation';
+import { useEffect, useState } from 'react';
 import Loading from '../common/loading';
 import Analytics from './Analytics';
 import Response from './Response';
@@ -113,13 +113,13 @@ function SurveyResults() {
     }
   };
 
-  const formattedDate = surveyInfo.createdAt
-    ? new Date(surveyInfo.createdAt).toLocaleDateString('en-US', {
-        year: 'numeric',
-        month: 'long',
-        day: 'numeric',
-      })
-    : 'Date not available';
+  // const formattedDate = surveyInfo.createdAt
+  //   ? new Date(surveyInfo.createdAt).toLocaleDateString('en-US', {
+  //       year: 'numeric',
+  //       month: 'long',
+  //       day: 'numeric',
+  //     })
+  //   : 'Date not available';
 
   const noResponsesMessage =
     surveyInfo.totalResponses === 0 ? (
@@ -134,8 +134,7 @@ function SurveyResults() {
             {surveyInfo.title}
           </h2>
           <p suppressHydrationWarning className="text-secondery">
-            {formattedDate} • {surveyInfo.totalResponses}{' '}
-            {surveyInfo.totalResponses === 1 ? 'response' : 'responses'}
+            {surveyInfo.totalResponses} {surveyInfo.totalResponses === 1 ? 'response' : 'responses'}
           </p>
           {noResponsesMessage}
         </div>
