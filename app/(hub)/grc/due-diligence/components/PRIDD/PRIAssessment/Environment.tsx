@@ -20,10 +20,10 @@ function Environment() {
               </span>
             </div>
 
-            <div className="border border-subtle rounded-md p-4 mt-4 overflow-x-auto">
+            <div className="border border-subtle rounded-md p-4 mt-4">
               {item.criteria.map((cer, i) => (
-                <div key={i}>
-                  <table className="w-[1700px] border mb-5 text-start">
+                <div key={i} className='rounded-md overflow-x-auto border border-subtle mb-5'>
+                  <table className="w-[1700px] text-start">
                     <thead className="bg-[#F5F4F5] dark:bg-[#161619] border-b border-subtle">
                       <tr>
                         <th className="text-start px-4 py-3 font-medium max-w-[350px]">

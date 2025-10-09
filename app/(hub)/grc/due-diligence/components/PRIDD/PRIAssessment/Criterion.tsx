@@ -8,6 +8,7 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import UploadEvidence from '../../common/UploadEvidence';
+import { INPUT_CLASS, SELECT_CONTENT_CLASS, SELECT_ITEM_CLASS, SELECT_TRIGGER_CLASS } from '../../DueDiliStyles';
 
 function Criterion({ criterion }: any) {
   const { question, subCriteria, evidenceRequired, regulatoryReference, status, level, owner } =
@@ -46,13 +47,13 @@ function Criterion({ criterion }: any) {
       </td>
       <td className="p-4">
         <Select>
-          <SelectTrigger className="w-[180px]">
+          <SelectTrigger className={`w-[180px] ${SELECT_TRIGGER_CLASS}`}>
             <SelectValue placeholder="Select Level" />
           </SelectTrigger>
-          <SelectContent>
+          <SelectContent className={SELECT_CONTENT_CLASS}>
             <SelectGroup>
               {level.map((level: any, i: number) => (
-                <SelectItem key={i} value={level}>
+                <SelectItem key={i} value={level} className={SELECT_ITEM_CLASS}>
                   {level}
                 </SelectItem>
               ))}
@@ -64,18 +65,17 @@ function Criterion({ criterion }: any) {
         <div className="mb-4">
           <UploadEvidence />
         </div>
-
-        <Input placeholder="Enter action items or notes" />
+        <Input placeholder="Enter action items or notes" className={INPUT_CLASS}/>
       </td>
       <td className="p-4">
         <Select>
-          <SelectTrigger className="w-[180px]">
+          <SelectTrigger className={`w-[180px] ${SELECT_TRIGGER_CLASS}`}>
             <SelectValue placeholder="Assign owner" />
           </SelectTrigger>
-          <SelectContent>
+          <SelectContent className={SELECT_CONTENT_CLASS}>
             <SelectGroup>
               {owner.map((item: any, i: number) => (
-                <SelectItem key={i} value={item}>
+                <SelectItem key={i} value={item} className={SELECT_ITEM_CLASS}>
                   {item}
                 </SelectItem>
               ))}
