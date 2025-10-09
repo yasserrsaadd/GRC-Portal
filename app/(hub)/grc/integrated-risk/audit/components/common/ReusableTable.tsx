@@ -20,7 +20,7 @@ export function ReusableTable({data }: {data: any[]}) {
       <TableHead className="font-semibold">Owner</TableHead>
       <TableHead className="font-semibold">Priority</TableHead>
       <TableHead className="font-semibold">Status</TableHead>
-      <TableHead className="font-semibold">Evidence</TableHead>
+      {/* <TableHead className="font-semibold">Evidence</TableHead> */}
       <TableHead className="font-semibold">Remediation Actions</TableHead>
     </TableRow>
   </TableHeader>
@@ -43,9 +43,9 @@ export function ReusableTable({data }: {data: any[]}) {
         <TableCell>
           {row.status}
         </TableCell>
-        <TableCell>
+        {/* <TableCell>
           {row.evidence || "-"}
-        </TableCell>
+        </TableCell> */}
         <TableCell>
           {row.remediation_actions || "-"}
         </TableCell>
