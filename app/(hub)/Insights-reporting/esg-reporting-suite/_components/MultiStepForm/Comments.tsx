@@ -1,9 +1,3 @@
-import axios from "axios";
-import { CalendarIcon, MailIcon, MapPinIcon, PhoneIcon } from "lucide-react";
-import Image from "next/image";
-import type React from "react";
-import { useEffect, useRef, useState } from "react";
-import { FaUser } from "react-icons/fa";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import {
@@ -11,6 +5,13 @@ import {
   HoverCardContent,
   HoverCardTrigger,
 } from "@/components/ui/hover-card";
+import { useAlertActions } from '@/context/alert-context';
+import axios from "axios";
+import { CalendarIcon, MailIcon, MapPinIcon, PhoneIcon } from "lucide-react";
+import Image from "next/image";
+import type React from "react";
+import { useEffect, useRef, useState } from "react";
+import { FaUser } from "react-icons/fa";
 
 // Type definitions for the Comments component
 interface User {
@@ -145,6 +146,7 @@ const Comments = ({ topicId, topicCommentsAttr }: CommentsProps) => {
     left: 0,
   });
   const inputRef = useRef<HTMLDivElement>(null);
+  const { addAlert } = useAlertActions();
 
   useEffect(() => {
     (async () => setUsers(await getAllCompanyUsers()))();
@@ -167,7 +169,7 @@ const Comments = ({ topicId, topicCommentsAttr }: CommentsProps) => {
       inputElement.innerHTML = ""; // Clear input
     } catch (error) {
       console.error("Error adding comment:", error);
-      alert(`Failed to add comment: ${getErrorMessage(error)}`);
+      addAlert({ type: 'error', title: 'Comment Error', description: `Failed to add comment: ${getErrorMessage(error)}`, duration: 5000 });
     }
   };
 
@@ -229,33 +231,26 @@ const Comments = ({ topicId, topicCommentsAttr }: CommentsProps) => {
       } else if (event.ctrlKey && event.code === "Space") {
         event.preventDefault();
         const lastAt = textBeforeCaret?.lastIndexOf("@");
-        if(lastAt && textBeforeCaret){
-          if (lastAt !== -1 && caretStartPos > lastAt) {
-            setShowMentionsDropdown(true);
-            setMentionSearchTerm(textBeforeCaret.slice(lastAt + 1));
-            setSelectedMentionIndex(0);
-          }
+        if (lastAt !== undefined && lastAt !== -1 && textBeforeCaret && caretStartPos > lastAt) {
+          setShowMentionsDropdown(true);
+          setMentionSearchTerm(textBeforeCaret.slice(lastAt + 1));
+          setSelectedMentionIndex(0);
         }
       }
 
       // Update search term if typing after @
       if (showMentionsDropdown) {
         const lastAt = textBeforeCaret?.lastIndexOf("@");
-        if(lastAt && textBeforeCaret){
-        if (lastAt !== -1) {
+        if (lastAt !== undefined && lastAt !== -1 && textBeforeCaret) {
           const searchTerm = textBeforeCaret.slice(lastAt + 1);
           setMentionSearchTerm(searchTerm);
           setSelectedMentionIndex(0); // Reset selection when searching
-
-          // If backspace removes the @ symbol, hide dropdown
-          if (lastAt === -1) {
-            setShowMentionsDropdown(false);
-          }
         } else {
+          // If @ symbol not found, hide dropdown
           setShowMentionsDropdown(false);
         }
       }
-    }}, 0);
+    }, 0);
   };
 
   const handleCommentButtonClick = async (): Promise<void> => {
@@ -280,7 +275,6 @@ const Comments = ({ topicId, topicCommentsAttr }: CommentsProps) => {
   const handleMentionSelect = (user: User): void => {
     const inputElement = inputRef.current;
     if (!inputElement) return;
-
 
     const text = inputElement.textContent || "";
     const textBeforeCaret = text.slice(0, caretStartPos);
@@ -312,7 +306,7 @@ const Comments = ({ topicId, topicCommentsAttr }: CommentsProps) => {
       const nodeStartIndex = cumulativeLength;
       const nodeEndIndex = cumulativeLength + nodeLength;
 
-      if (lastAtIndex && nodeStartIndex && nodeEndIndex && lastAtIndex >= nodeStartIndex && lastAtIndex < nodeEndIndex) {
+      if (lastAtIndex >= nodeStartIndex && lastAtIndex < nodeEndIndex) {
         matchNode = currentNode;
         matchStartOffset = lastAtIndex - nodeStartIndex;
         break;
@@ -324,17 +318,9 @@ const Comments = ({ topicId, topicCommentsAttr }: CommentsProps) => {
     if (!matchNode) return;
 
     // Calculate end position (@ symbol + any typed characters after it)
-    let textAfterAt;
-    if(lastAtIndex){
-      textAfterAt = textBeforeCaret?.slice(lastAtIndex + 1);
-    }
-    let matchEndOffset;
-    if (!textAfterAt){
-      matchEndOffset = matchStartOffset + 1;
-    }else{
-      matchEndOffset = matchStartOffset + 1 + textAfterAt.length;
-    }
-    
+    const textAfterAt = textBeforeCaret.slice(lastAtIndex + 1);
+    const matchEndOffset = matchStartOffset + 1 + textAfterAt.length;
+
     // Create mention span
     const span = document.createElement("span");
     span.setAttribute("data-mention", mentionText); // Full backend format
@@ -591,12 +577,12 @@ const Comments = ({ topicId, topicCommentsAttr }: CommentsProps) => {
     <div className="mt-4">
       <h3 className="font-semibold mb-2">Remarks</h3>
       <label className="font-medium mb-2">Comments</label>
-      <div className="w-full border border-accent rounded p-2 bg-[#F8F8F8] dark:bg-[#2c2c2c]">
+      <div className="w-full border border-border rounded p-2 bg-[#F8F8F8] dark:bg-[#2c2c2c]">
         <div className="flex items-center gap-2">
           <div className="relative w-full">
             <div
               ref={inputRef}
-              className="w-full bg-white dark:bg-[#2c2c2c] rounded px-1 py-2 focus:outline-none border border-accent focus:border-slate-400"
+              className="w-full bg-white dark:bg-[#2c2c2c] rounded px-1 py-2 focus:outline-none border border-border focus:border-slate-400"
               contentEditable
               data-placeholder="Enter any additional remarks or comments here..."
               onKeyDown={handleCommentInputKeyDown}
@@ -631,7 +617,7 @@ const Comments = ({ topicId, topicCommentsAttr }: CommentsProps) => {
                       <li
                         key={index}
                         className={`px-4 py-2 cursor-pointer hover:bg-accent-hover ${index === selectedMentionIndex
-                          ? 'bg-blue-100 dark:bg-blue-800'
+                          ? 'bg-[#DBEAFE] dark:bg-[#1E40AF]'
                           : ''
                           }`}
                         onClick={() => handleMentionSelect(user)}
@@ -645,7 +631,7 @@ const Comments = ({ topicId, topicCommentsAttr }: CommentsProps) => {
                       .toLowerCase()
                       .includes(mentionSearchTerm.toLowerCase())
                   ).length === 0 && (
-                      <li className="px-4 py-2 text-gray-500">
+                      <li className="px-4 py-2 text-[#6B7280]">
                         No users found
                       </li>
                     )}
@@ -661,36 +647,44 @@ const Comments = ({ topicId, topicCommentsAttr }: CommentsProps) => {
           </Button>
         </div>
         <div className="py-2">
-          {topicComments.map((comment) => (
-            <div key={comment.id} className="flex gap-2 p-2 w-full">
-              <div className="py-1">
-                {comment.author.image ? (
-                  <Image
-                    src={comment.author.image}
-                    alt="User Avatar"
-                    className="h-8 w-8 rounded-full"
-                  />
-                ) : (
-                  <div className="h-8 w-8 rounded-full bg-[#d1d1d1a8] flex items-center justify-center">
-                    <FaUser className="" size={16} />
+          {topicComments && topicComments.length > 0 ? (
+            topicComments.map((comment) => (
+              <div key={comment.id} className="flex gap-2 p-2 w-full">
+                <div className="py-1">
+                  {comment.author.image ? (
+                    <Image
+                      src={comment.author.image}
+                      alt="User Avatar"
+                      className="h-8 w-8 rounded-full"
+                    />
+                  ) : (
+                    <div className="h-8 w-8 rounded-full bg-[#d1d1d1a8] flex items-center justify-center">
+                      <FaUser className="" size={16} />
+                    </div>
+                  )}
+                </div>
+                <div className="flex flex-col w-[90%] gap-2">
+                  <div className="flex items-center gap-2">
+                    <div className="font-bold text-xl text-[#07838F]">
+                      {comment.author.name}
+                    </div>
+                    <div className="text-[#272727]  dark:text-white">
+                      {formatDate(comment.created_at)}
+                    </div>
                   </div>
-                )}
-              </div>
-              <div className="flex flex-col w-[90%] gap-2">
-                <div className="flex items-center gap-2">
-                  <div className="font-bold text-xl text-[#07838F]">
-                    {comment.author.name}
-                  </div>
-                  <div className="text-[#272727]  dark:text-white">
-                    {formatDate(comment.created_at)}
+                  <div className="text-[#272727] dark:text-white">
+                    {formatCommentText(comment.comment_text)}
                   </div>
                 </div>
-                <div className="text-[#272727] dark:text-white">
-                  {formatCommentText(comment.comment_text)}
-                </div>
               </div>
+            ))
+          ) : (
+            <div className="flex items-center justify-center">
+              <span className="text-[#6B7280] dark:text-[#9CA3AF] text-sm">
+                No comments yet
+              </span>
             </div>
-          ))}
+          )}
         </div>
       </div>
     </div>

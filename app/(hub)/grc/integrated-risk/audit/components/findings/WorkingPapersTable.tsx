@@ -10,8 +10,6 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import useToggleStore from '@/store/sharedStore';
-import { useAlert } from '@/context/alert-context';
-import Loading from '@/app/(hub)/Insights-reporing/stakeholder-engagement/_components/common/loading';
 import LoadingSpinner from '@/components/ui/LoadingSpinner';
 
 
@@ -20,7 +18,7 @@ const WorkingPapersTable = () => {
   const [loading, setLoading] = React.useState<boolean>(false);
 
   const {isToggled} = useToggleStore();
-  const { addAlert} = useAlert();
+
 
   const fetchWorkPapers = async () => {
     setLoading(true);

@@ -16,6 +16,7 @@ interface Option {
 interface MultiSelectProps {
   data: Option[];
   value: string[];
+  // eslint-disable-next-line no-unused-vars
   onChange: (values: string[]) => void;
   placeholder?: string;
 }
@@ -48,7 +49,7 @@ export function MultiSelect({ data, value, onChange, placeholder }: MultiSelectP
                   <Badge
                     key={val}
                     variant="secondary"
-                    className="flex items-center gap-1"
+                    className="flex items-center gap-1 bg-[#E0E0E0] dark:bg-[#3B3B3B] text-[#1F1F1F] dark:text-[#E5E5E5] px-2 py-1"
                   >
                     {opt?.label ?? val}
                     <X
