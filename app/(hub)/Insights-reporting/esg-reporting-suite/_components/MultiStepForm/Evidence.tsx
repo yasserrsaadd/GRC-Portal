@@ -14,6 +14,7 @@ import type {
   UserOption} from "@/lib/types";
 import type { CompanyUser } from '@/lib/types/esg.types';
 import { DeleteIcon, FileSavedIcon, UploadFileIcon } from "@/public/assets/icons";
+import { useAlertActions } from '@/context/alert-context';
 
 // Helper function to safely extract error message
 const getErrorMessage = (error: unknown): string => {
@@ -41,6 +42,7 @@ const Evidence = ({ topicId, evidences: initialEvidences }: EvidenceProps) => {
   const [companyUsers, setCompanyUsers] = useState<CompanyUser[]>([]);
   const [selectedCollaborators, setSelectedCollaborators] = useState<string[]>([]);
   const [evidences, setEvidences] = useState(initialEvidences || []);
+  const { addAlert } = useAlertActions();
 
   const docVaultBaseUrl = DOCVAULT;
   const baseUrl = ISSB_API_URL;
@@ -67,7 +69,7 @@ const Evidence = ({ topicId, evidences: initialEvidences }: EvidenceProps) => {
     console.log("Starting upload for:", file.name);
 
     if (!AUTH_TOKEN) {
-      alert("Authorization token is missing");
+      addAlert({ type: 'error', title: 'Authorization Error', description: 'Authorization token is missing', duration: 3000 });
       setFiles((prevFiles) => {
         const updatedFiles = [...prevFiles];
         updatedFiles[fileIndex] = {
@@ -128,7 +130,7 @@ const Evidence = ({ topicId, evidences: initialEvidences }: EvidenceProps) => {
         };
         return updatedFiles;
       });
-      alert(`Upload failed for ${file.name}: ${getErrorMessage(error)}`);
+      addAlert({ type: 'error', title: 'Upload Error', description: `Upload failed for ${file.name}: ${getErrorMessage(error)}`, duration: 5000 });
     }
   };
 
@@ -142,14 +144,14 @@ const Evidence = ({ topicId, evidences: initialEvidences }: EvidenceProps) => {
         "Current files:",
         files
       );
-      alert("File not found");
+      addAlert({ type: 'error', title: 'File Error', description: 'File not found', duration: 3000 });
       return;
     }
 
     const file = files[fileIndex];
     if (!file.id) {
       console.error("File has not been uploaded yet:", file.name);
-      alert("Cannot delete file: Not uploaded");
+      addAlert({ type: 'error', title: 'File Error', description: 'Cannot delete file: Not uploaded', duration: 3000 });
       return;
     }
 
@@ -161,7 +163,7 @@ const Evidence = ({ topicId, evidences: initialEvidences }: EvidenceProps) => {
     console.log("Starting deletion for:", file.name);
 
     if (!AUTH_TOKEN) {
-      alert("Authorization token is missing");
+      addAlert({ type: 'error', title: 'Authorization Error', description: 'Authorization token is missing', duration: 3000 });
       setFiles((prevFiles) => {
         const updatedFiles = [...prevFiles];
         updatedFiles[fileIndex] = {
@@ -179,7 +181,6 @@ const Evidence = ({ topicId, evidences: initialEvidences }: EvidenceProps) => {
           Authorization: `Bearer ${AUTH_TOKEN}`,
         },
       });
-      console.log("Deletion successful for:", file.name);
 
       // Remove the file from state
       setFiles((prevFiles) => {
@@ -202,14 +203,14 @@ const Evidence = ({ topicId, evidences: initialEvidences }: EvidenceProps) => {
         };
         return updatedFiles;
       });
-      alert(`Failed to delete ${file.name}: ${getErrorMessage(error)}`);
+      addAlert({ type: 'error', title: 'Deletion Error', description: `Failed to delete ${file.name}: ${getErrorMessage(error)}`, duration: 5000 });
     }
   };
 
   // Handle evidence deletion
   const handleEvidenceDelete = async (evidenceId: string): Promise<void> => {
     if (!AUTH_TOKEN) {
-      alert("Authorization token is missing");
+      addAlert({ type: 'error', title: 'Authorization Error', description: 'Authorization token is missing', duration: 3000 });
       return;
     }
 
@@ -222,7 +223,6 @@ const Evidence = ({ topicId, evidences: initialEvidences }: EvidenceProps) => {
           },
         }
       );
-      console.log("Evidence deletion successful for ID:", evidenceId);
 
       // Remove the evidence from state
       setEvidences((prevEvidences) =>
@@ -235,14 +235,14 @@ const Evidence = ({ topicId, evidences: initialEvidences }: EvidenceProps) => {
         ":",
         error
       );
-      alert(`Failed to delete evidence: ${getErrorMessage(error)}`);
+      addAlert({ type: 'error', title: 'Deletion Error', description: `Failed to delete evidence: ${getErrorMessage(error)}`, duration: 5000 });
     }
   };
 
   // Send evidence to backend
   const sendEvidenceToBackend = async (evidenceName: string, evidenceUrl: string) => {
     if (!AUTH_TOKEN) {
-      alert("Authorization token is missing");
+      addAlert({ type: 'error', title: 'Authorization Error', description: 'Authorization token is missing', duration: 3000 });
       return null;
     }
 
@@ -268,7 +268,7 @@ const Evidence = ({ topicId, evidences: initialEvidences }: EvidenceProps) => {
         "Failed to send evidence to backend:",
         error
       );
-      alert(`Failed to register evidence: ${getErrorMessage(error)}`);
+      addAlert({ type: 'error', title: 'Submission Error', description: `Failed to register evidence: ${getErrorMessage(error)}`, duration: 5000 });
       return null;
     }
   };
@@ -276,14 +276,12 @@ const Evidence = ({ topicId, evidences: initialEvidences }: EvidenceProps) => {
   // Handle manual evidence submission
   const handleSubmit = async (): Promise<void> => {
     if (!inputName.trim() && files.length === 0) {
-      alert(
-        "Evidence name is required or at least one file must be uploaded"
-      );
+      addAlert({ type: 'error', title: 'Submission Error', description: "Evidence name is required or at least one file must be uploaded", duration: 5000 });
       return;
     }
 
     if (!AUTH_TOKEN) {
-      alert("Authorization token is missing");
+      addAlert({ type: 'error', title: 'Authorization Error', description: 'Authorization token is missing', duration: 3000 });
       return;
     }
 
@@ -318,7 +316,7 @@ const Evidence = ({ topicId, evidences: initialEvidences }: EvidenceProps) => {
       setFiles(updatedFiles); // Update the state with the filtered list
     } catch (error) {
       console.error("Submit failed:", error);
-      alert(`Failed to submit evidence: ${getErrorMessage(error)}`);
+      addAlert({ type: 'error', title: 'Submission Error', description: `Failed to submit evidence: ${getErrorMessage(error)}`, duration: 5000 });
     }
   };
 
@@ -352,7 +350,7 @@ const Evidence = ({ topicId, evidences: initialEvidences }: EvidenceProps) => {
   // Fetch company users
   const fetchCompanyUsers = async (): Promise<void> => {
     if (!AUTH_TOKEN) {
-      alert("Authorization token is missing");
+      addAlert({ type: 'error', title: 'Authorization Error', description: 'Authorization token is missing', duration: 3000 });
       return;
     }
 
@@ -369,7 +367,7 @@ const Evidence = ({ topicId, evidences: initialEvidences }: EvidenceProps) => {
       setCompanyUsers(response.data.users);
     } catch (error) {
       console.error("Error fetching company users:", error);
-      alert("Failed to fetch company users");
+      addAlert({ type: 'error', title: 'Fetch Error', description: 'Failed to fetch company users', duration: 3000 });
     }
   };
 
@@ -455,13 +453,13 @@ const Evidence = ({ topicId, evidences: initialEvidences }: EvidenceProps) => {
                         <div className="flex flex-col gap-2">
                           <div className="flex items-center gap-2">
                             {file.loading && (
-                              <div className="w-4 h-4 border-2 border-blue-500 border-t-transparent rounded-full animate-spin"></div>
+                              <div className="w-4 h-4 border-2 border-[#3B82F6] border-t-transparent rounded-full animate-spin"></div>
                             )}
                             {file.success && !file.loading && <FileSavedIcon />}
                             {!file.success && !file.loading && (
                               <TbXboxXFilled size={16} color="red" />
                             )}
-                            <span className="text-ellipsis inline-block text-[#525252] dark:text-gray-200 overflow-hidden h-5">
+                            <span className="text-ellipsis inline-block text-[#525252] dark:text-[#E5E7EB] overflow-hidden h-5">
                               <span className="font-bold">File Name: </span>
                               {file.name}
                             </span>
