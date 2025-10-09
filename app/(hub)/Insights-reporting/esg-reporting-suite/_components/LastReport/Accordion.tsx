@@ -1,23 +1,21 @@
 "use client"
 
-import axios from "axios";
-import { useEffect, useState } from "react";
-import { CiEdit } from "react-icons/ci";
-import { IoIosArrowDown } from "react-icons/io";
-import { IoSettingsOutline } from "react-icons/io5";
+import DisplayOptionsDropdown from "../MultiStepForm/DisplayOptionsDropdown";
 import { Accordion } from "@/components/ui/accordion";
-import { Checkbox } from "@/components/ui/checkbox";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
-  DropdownMenuLabel,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { useAlertActions } from '@/context/alert-context';
 import type { AccordionDemoProps, Question, Section, Topic } from "@/lib/types/index";
+import axios from "axios";
+import { useEffect, useState } from "react";
+import { CiEdit } from "react-icons/ci";
+import { IoIosArrowDown } from "react-icons/io";
 import { ProgressBar } from "../MultiStepForm/ProgressBar";
 import { AccordionItemComponent } from "./AccordionItemComponent";
-import { useAlertActions } from '@/context/alert-context';
 
 const ISSB_API_URL = process.env.NEXT_PUBLIC_ISSB_URL;
 const S1_API_URL = process.env.NEXT_PUBLIC_S1_URL || process.env.NEXT_PUBLIC_API_BASE_URL;
@@ -226,7 +224,7 @@ export default function AccordionDemo({ previousReportid, framework }: Accordion
 
   return (
     <div className="w-full flex flex-col gap-4 mx-auto">
-      <div className="p-6 bg-[#FFFFFF] rounded-lg border-2 border-[#E8E7EA] dark:bg-[#282828] dark:text-white dark:border-gray-700">
+      <div className="p-6 bg-[#FFFFFF] rounded-lg border-2 border-[#E8E7EA] dark:bg-[#282828] dark:text-white dark:border-[#374151]">
         <div className="flex max-md:flex-col gap-4 items-center justify-between mb-4">
           <div>
             <div className="flex gap-2 items-center">
@@ -262,80 +260,10 @@ export default function AccordionDemo({ previousReportid, framework }: Accordion
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
-            <DropdownMenu>
-              <DropdownMenuTrigger className="bg-[#07838F] hover:bg-[#07838fce] text-white px-2 py-2 rounded-md flex items-center gap-2">
-                <IoSettingsOutline className="text-xl text-white" />
-              </DropdownMenuTrigger>
-              <DropdownMenuContent>
-                <DropdownMenuLabel>Display Options</DropdownMenuLabel>
-                <DropdownMenuItem
-                  className="flex items-center space-x-2 cursor-pointer"
-                  onSelect={(e) => e.preventDefault()}
-                >
-                  <Checkbox
-                    checked={visibility.details}
-                    onCheckedChange={() => handleVisibilityChange("details")}
-                    id="details"
-                  />
-                  <label htmlFor="details" className="cursor-pointer">Show details</label>
-                </DropdownMenuItem>
-                <DropdownMenuItem
-                  className="flex items-center space-x-2 cursor-pointer"
-                  onSelect={(e) => e.preventDefault()}
-                >
-                  <Checkbox
-                    checked={visibility.framework}
-                    onCheckedChange={() => handleVisibilityChange("framework")}
-                    id="framework"
-                  />
-                  <label htmlFor="framework" className="cursor-pointer">Show framework requirements</label>
-                </DropdownMenuItem>
-                <DropdownMenuItem
-                  className="flex items-center space-x-2 cursor-pointer"
-                  onSelect={(e) => e.preventDefault()}
-                >
-                  <Checkbox
-                    checked={visibility.remarks}
-                    onCheckedChange={() => handleVisibilityChange("remarks")}
-                    id="remarks"
-                  />
-                  <label htmlFor="remarks" className="cursor-pointer">Show remarks</label>
-                </DropdownMenuItem>
-                <DropdownMenuItem
-                  className="flex items-center space-x-2 cursor-pointer"
-                  onSelect={(e) => e.preventDefault()}
-                >
-                  <Checkbox
-                    checked={visibility.evidence}
-                    onCheckedChange={() => handleVisibilityChange("evidence")}
-                    id="evidence"
-                  />
-                  <label htmlFor="evidence" className="cursor-pointer">Show evidence</label>
-                </DropdownMenuItem>
-                <DropdownMenuItem
-                  className="flex items-center space-x-2 cursor-pointer"
-                  onSelect={(e) => e.preventDefault()}
-                >
-                  <Checkbox
-                    checked={visibility.performance}
-                    onCheckedChange={() => handleVisibilityChange("performance")}
-                    id="performance"
-                  />
-                  <label htmlFor="performance" className="cursor-pointer">Show performance</label>
-                </DropdownMenuItem>
-                <DropdownMenuItem
-                  className="flex items-center space-x-2 cursor-pointer"
-                  onSelect={(e) => e.preventDefault()}
-                >
-                  <Checkbox
-                    checked={visibility.qualityAssurance}
-                    onCheckedChange={() => handleVisibilityChange("qualityAssurance")}
-                    id="quality"
-                  />
-                  <label htmlFor="quality" className="cursor-pointer">Show quality assurance</label>
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
+            <DisplayOptionsDropdown
+              visibility={visibility}
+              onVisibilityChange={handleVisibilityChange}
+            />
           </div>
         </div>
         <ProgressBar
@@ -344,7 +272,7 @@ export default function AccordionDemo({ previousReportid, framework }: Accordion
         />
       </div>
 
-      <div className="bg-[#FFFFFF] p-6 rounded-l max-md:text-start border-2 border-[#E8E7EA] dark:bg-[#282828] dark:text-white dark:border-gray-700">
+      <div className="bg-[#FFFFFF] p-6 rounded-lg max-md:text-start border-2 border-[#E8E7EA] dark:bg-[#282828] dark:text-white dark:border-[#374151]">
         <div className="mb-4">
           <h1 className="text-2xl md:text-center font-bold flex items-center gap-2 justify-center dark:text-white">
             {currentSection.title}
