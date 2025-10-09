@@ -170,7 +170,7 @@ function IncidentsTable({ incidentsData }: { incidentsData: Interaction[] }) {
             setIsDetailsOpen(true);
           }}
         >
-          <FaEye size={16} className="text-blue-500" />
+          <FaEye size={16} />
         </Button>
       ),
     }),
