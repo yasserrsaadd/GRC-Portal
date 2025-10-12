@@ -41,7 +41,6 @@ import {
 import { useDoubleMateriality } from "@/context/DoubleMaterialityContext";
 import useTableSearchingAndSorting from "@/hooks/useTableSearchingAndSorting";
 import MultiselectFilter from "./MultiselectFilter";
-// import { TagsInput } from "@/components/ui/tags-input";
 
 export default function MaterialityReadinessTable() {
   // Custom scrollbar styles
