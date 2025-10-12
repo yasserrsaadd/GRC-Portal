@@ -1,10 +1,5 @@
 "use client"
 
-import { useEffect, useState } from "react";
-import { FaCircle } from "react-icons/fa";
-import { FiDownload } from "react-icons/fi";
-import { MdHistory } from "react-icons/md";
-import { Area, AreaChart, CartesianGrid, Label, Pie, PieChart, XAxis } from "recharts";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -20,6 +15,11 @@ import {
 } from "@/components/ui/chart";
 import { Spinner } from "@/components/ui/spinner";
 import { useDoubleMateriality } from "@/context/DoubleMaterialityContext";
+import { useEffect, useState } from "react";
+import { FaCircle } from "react-icons/fa";
+import { FiDownload } from "react-icons/fi";
+import { MdHistory } from "react-icons/md";
+import { Area, AreaChart, CartesianGrid, Label, Pie, PieChart, XAxis } from "recharts";
 import HistoryPopUp from "../../../HistoryPopUp";
 import Share from "../../../Share";
 import { btnStyle, linkStyle } from "../../../StaticData";
@@ -30,7 +30,7 @@ export default function DoubleMaterialityReporting() {
   const [historyOpened, setHistoryOpened] = useState(false);
   useEffect(() => {
     getDynamicData();
-  }, [getDynamicData]);
+  }, []);
 
   // Chart configuration for Recharts
   const areaChartConfig = {
