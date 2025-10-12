@@ -43,11 +43,11 @@ export function MultiSelect({ data, value, onChange, placeholder }: MultiSelectP
         >
           <div className="flex flex-wrap gap-1">
             {value.length > 0 ? (
-              value.map((val) => {
+              value.map((val, index) => {
                 const opt = data.find((d) => d.value === val);
                 return (
                   <Badge
-                    key={val}
+                    key={`${val}-${index}`}
                     variant="secondary"
                     className="flex items-center gap-1 bg-bg-4 text-text px-2 py-1"
                   >
