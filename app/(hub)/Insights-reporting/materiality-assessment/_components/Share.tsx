@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { useTranslation } from "react-i18next";
 import { CiShare2 } from "react-icons/ci";
 import { Button } from "@/components/ui/button"
 import {
@@ -12,9 +11,13 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 
-const Share = ({ link, btnStyle, disabled }) => {
+interface ShareProps {
+  link: string;
+  btnStyle?: string;
+  disabled?: boolean;
+}
 
-  const { t } = useTranslation();
+const Share = ({ link, btnStyle, disabled }: ShareProps) => {
 
   const [open, setOpen] = useState(false);
 
@@ -28,7 +31,7 @@ const Share = ({ link, btnStyle, disabled }) => {
             className={btnStyle || "border-[1px] flex items-center px-4 justify-between w-[195px] h-[56px] text-[17px] font-bold rounded-lg text-secondary-300 border-secondary-300 bg-white hover:text-white hover:bg-secondary-300"}
             disabled={disabled}
           >
-            <span>{t("share")}</span>
+            <span>share</span>
             <span>
               <CiShare2 className="text-lg ms-2" />
             </span>
@@ -36,7 +39,7 @@ const Share = ({ link, btnStyle, disabled }) => {
         </DialogTrigger>
         <DialogContent className="sm:max-w-[425px] dark:bg-bg-3 bg-white">
           <DialogHeader>
-            <DialogTitle className="dark:text-white text-black">{t("share")}</DialogTitle>
+            <DialogTitle className="dark:text-white text-black">share</DialogTitle>
             <DialogDescription className="dark:text-gray-300 text-gray-600">
               Share the sustainability assessment results via email
             </DialogDescription>
