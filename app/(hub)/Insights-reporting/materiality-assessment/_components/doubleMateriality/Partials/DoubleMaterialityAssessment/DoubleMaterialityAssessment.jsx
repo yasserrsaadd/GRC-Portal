@@ -118,7 +118,6 @@ const DoubleMaterialityAssessment = () => {
                 <CiSearch className="w-5 h-5" />
               </InputGroupAddon>
               <InputGroupInput
-                
                 placeholder="Search by Topic Area or category"
                 value={searchTerm}
                 onChange={handleSearchChange}
@@ -153,7 +152,6 @@ const DoubleMaterialityAssessment = () => {
                 <CiSearch className="w-5 h-5" />
               </InputGroupAddon>
               <InputGroupInput
-                className="dark:bg-[#2d2d2d] dark:text-white dark:border-gray-700"
                 placeholder="Search by Topic Area or category"
                 value={searchTerm}
                 onChange={handleSearchChange}
@@ -161,14 +159,13 @@ const DoubleMaterialityAssessment = () => {
             </InputGroup>
 
             <Button
-              className="border-[1px] relative z-0 w-[105px] h-[42px] text-sm font-bold rounded-lg text-secondary-300 border-secondary-300 bg-white px-1 hover:bg-gray-50"
-              size="sm"
+              className="border-[1px] relative z-0 w-[105px] h-[42px] text-sm font-bold rounded-lg text-[#07838F] border-[#07838F] bg-white dark:bg-[#3B3B3B] px-1 hover:bg-[#E6F2F4]"
               onClick={() => exportToExcel(filteredSingleMTData, 'Single Materiality Assessment')}
             >
               <span className="me-1">
                 <PiExportLight className="text-lg" />
               </span>
-              <span>export</span>
+              <span>Export</span>
             </Button>
           </div>
           {SingleMTData ? (

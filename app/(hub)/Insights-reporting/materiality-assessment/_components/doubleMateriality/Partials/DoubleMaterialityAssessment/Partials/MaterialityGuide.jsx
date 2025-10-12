@@ -42,7 +42,7 @@ const MaterialityGuide = () => {
   ];
 
   return (
-    <div className="flex justify-end mb-5">
+    <div className="flex justify-start my-5">
       <Dialog>
         <DialogTrigger asChild>
           <Button

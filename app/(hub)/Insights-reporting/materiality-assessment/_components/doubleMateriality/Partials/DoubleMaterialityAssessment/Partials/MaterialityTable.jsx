@@ -1,12 +1,5 @@
 "use client"
 
-import { useDoubleMateriality } from "@/context/DoubleMaterialityContext";
-import { cn } from "@/lib/utils";
-import priorityLevelColor from "@/lib/utils/priorityLevel";
-import _ from "lodash";
-import { useEffect, useState } from "react";
-import { useTranslation } from "react-i18next";
-import { GoDotFill } from "react-icons/go";
 import { MultiSelect } from "@/components/Multiselect";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -27,6 +20,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { Spinner } from "@/components/ui/spinner";
 import {
   Table,
   TableBody,
@@ -36,8 +30,14 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { TagsInput } from "@/components/ui/tags-input";
-import { Spinner } from "@/components/ui/spinner";
+import { useDoubleMateriality } from "@/context/DoubleMaterialityContext";
+import { cn } from "@/lib/utils";
+import priorityLevelColor from "@/lib/utils/priorityLevel";
 import axios from "axios";
+import _ from "lodash";
+import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { GoDotFill } from "react-icons/go";
 
 
 
@@ -97,7 +97,7 @@ export default function MaterialityTable({
       ];
       setAssignees(uniqueNames);
     } catch (error) {
-      //console.error(error);
+      console.error(error);
     }
   };
 
@@ -211,14 +211,14 @@ export default function MaterialityTable({
         <TableCell>
           {assignees.length == 0 ? (
             <>
-              <Spinner className="ml-2 text-white size-1" />
+              <Spinner className="ml-2 text-white size-5" />
             </>
           ) : (
             <MultiSelect
               onChange={(selectedNames) => {
                 const selectedIds = selectedNames.map((name) =>
-                  assigneesArray.find((item) => item.user_name === name)
-                );
+                  assigneesArray.find((item) => item.name === name)
+                ).filter(Boolean); // Remove any undefined values
                 handleComments(item.id, "owner", selectedIds, "double");
               }}
               placeholder="Select Owner"
@@ -234,44 +234,44 @@ export default function MaterialityTable({
   const { t } = useTranslation();
 
   return (
-    <div className="bg-white mt-7">
+    <div className=" mt-7">
       <div className="min-w-[800px] overflow-x-auto">
         <Table className="border border-border">
-          <TableHeader className="pb-6 text-base font-bold text-center border-b-2 border-primary text-primary">
+          <TableHeader className="pb-6 text-base font-bold text-center border-b-2 border-[#07838F] text-[#07838F]">
             <TableRow>
               <TableHead className="w-10"></TableHead>
               <TableHead>
                 <br />
                 <br />
-                {t("UID")}
+                UID
               </TableHead>
               <TableHead>
                 <br />
                 <br />
-                {t("topic")}
+                Topic
               </TableHead>
               <TableHead className="text-center">
                 <br />
                 <br />
-                {t("category")}
+                Category
               </TableHead>
               <TableHead className="text-center min-w-[200px]">
                 <br />
                 <br />
-                {t("Financial Impact")}
+                Financial Impact
               </TableHead>
               <TableHead className="text-center relative min-w-[200px]">
-                <span className="w-[599px] bg-white absolute -left-[200px] text-black dark:text-white -top-0 z-10 text-center border-b-[1px] block py-5">
+                <span className="w-[599px]  absolute -left-[200px] text-black dark:text-white -top-0 z-10 text-center border-b-[1px] block py-5">
                   Impact to Business
                 </span>
                 <br />
                 <br />
-                {t("Impact to People/ Planet")}
+                Impact to People/ Planet
               </TableHead>
               <TableHead className="text-center min-w-[200px]">
                 <br />
                 <br />
-                {t("Total Impact to Business")}
+                Total Impact to Business
               </TableHead>
               <TableHead className="text-center h-[140px] min-w-[200px] relative">
                 <span className="w-[200px] absolute left-0 text-black dark:text-white -top-0 z-50 text-center border-b-[1px] block py-5">
@@ -279,7 +279,7 @@ export default function MaterialityTable({
                 </span>
                 <br />
                 <br />
-                {t("Importance to Stakeholder")}
+                Importance to Stakeholder
               </TableHead>
               <TableHead className="text-center relative min-w-[200px]">
                 <span className="w-[199px] absolute left-0 text-black dark:text-white -top-0 z-50 text-center border-b-[1px] block py-5">
@@ -287,17 +287,17 @@ export default function MaterialityTable({
                 </span>
                 <br />
                 <br />
-                {t("Overall Materiality ")}
+                Overall Materiality
               </TableHead>
               <TableHead className="text-center">
                 <br />
                 <br />
-                {t("Comments")}
+                Comments
               </TableHead>
               <TableHead className="text-center min-w-[250px]">
                 <br />
                 <br />
-                {t("Owner")}
+                Owner
               </TableHead>
             </TableRow>
           </TableHeader>
@@ -309,22 +309,22 @@ export default function MaterialityTable({
         onClick={() => handleSubmitChanges("double")}
         disabled={postLoading}
         className={cn(
-          "flex-1 ml-auto mr-2 flex gap-2 items-center justify-center text-white py-2 px-4 text-center",
-          postLoading ? "cursor-not-allowed bg-gray-400" : "bg-primary hover:bg-primary/90"
+          "flex-1 ml-auto mr-2 mt-5 flex gap-2 items-center justify-center text-white py-2 px-4 text-center",
+          postLoading ? "cursor-not-allowed bg-gray-400" : "bg-[#07838F] hover:bg-[#07848fd3]"
         )}
       >
         Save Changes
-        {postLoading && <LoadingSpinner className="ml-2 text-white size-1" />}
+        {postLoading && <Spinner className="ml-2 text-white size-4" />}
       </Button>
 
       <div className="flex justify-between mt-4 items-center">
         <div className="flex flex-col gap-2">
-          <label className="text-sm font-medium">{t("rowsPerPage")}</label>
+          <label className="text-sm font-medium">Rows Per Page</label>
           <Select value={String(rowsPerPage)} onValueChange={(value) => setRowsPerPage(Number(value))}>
             <SelectTrigger className="w-[180px]">
-              <SelectValue placeholder={t("selectRowsPerPage")} />
+              <SelectValue placeholder="Select Rows Per Page" />
             </SelectTrigger>
-            <SelectContent>
+            <SelectContent className="bg-white dark:bg-[#2d2d2d] dark:text-white">
               <SelectItem value="10">10</SelectItem>
               <SelectItem value="20">20</SelectItem>
               <SelectItem value="50">50</SelectItem>

@@ -1,18 +1,10 @@
 "use client"
 
-import { useDoubleMateriality } from "@/context/DoubleMaterialityContext";
-import { cn } from "@/lib/utils";
-import priorityLevelColor from "@/lib/utils/priorityLevel";
-import _ from "lodash";
-import { useEffect, useState } from "react";
-import { useTranslation } from "react-i18next";
-import { GoDotFill } from "react-icons/go";
 import { MultiSelect } from "@/components/Multiselect";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
-import { Spinner } from "@/components/ui/spinner";
 import {
   Pagination,
   PaginationContent,
@@ -28,6 +20,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { Spinner } from "@/components/ui/spinner";
 import {
   Table,
   TableBody,
@@ -37,6 +30,13 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { TagsInput } from "@/components/ui/tags-input";
+import { useDoubleMateriality } from "@/context/DoubleMaterialityContext";
+import { cn } from "@/lib/utils";
+import priorityLevelColor from "@/lib/utils/priorityLevel";
+import axios from "axios";
+import _ from "lodash";
+import { useEffect, useState } from "react";
+import { GoDotFill } from "react-icons/go";
 
 export default function SingleMaterialityTable({
   data,
@@ -90,7 +90,7 @@ export default function SingleMaterialityTable({
       ];
       setAssignees(uniqueNames);
     } catch (error) {
-      //console.log(error);
+      console.log(error);
     }
   };
   useEffect(() => {
@@ -98,10 +98,10 @@ export default function SingleMaterialityTable({
   }, [])
 
   const rows = currentData.map((item) => {
-    const ownerStrings = item.owner?.map(o => o?.user_name)
-    const defaultAssignees = ownerStrings.map(
+    const ownerStrings = item.owner?.map(o => o?.name)
+    const defaultAssignees = ownerStrings?.map(
       (name) =>
-        assigneesArray.find((item) => item?.user_name === name)?.user_name
+        assigneesArray.find((item) => item?.name === name)?.name
     )
       .filter(Boolean)
     return (
@@ -184,15 +184,15 @@ export default function SingleMaterialityTable({
         <TableCell>
           {assignees.length == 0 ? (
             <>
-              <Spinner className="ml-2 text-white size-1" />
+              <Spinner className="ml-2 text-white size-5" />
             </>
           ) : (
             <MultiSelect
               onChange={(selectedNames) => {
                 const selectedIds = selectedNames.map(
                   (name) =>
-                    assigneesArray.find((item) => item.user_name === name)
-                );
+                    assigneesArray.find((item) => item.name === name)
+                ).filter(Boolean);
                 handleComments(item.id, "owner", selectedIds, 'single')
               }}
               placeholder="Select Owner"
@@ -201,53 +201,61 @@ export default function SingleMaterialityTable({
             />
           )}
         </TableCell>
-
       </TableRow>
     )
   });
 
-  const { t } = useTranslation();
+
+
+
+
+
+
+
+
+
+
 
   return (
-    <div className="bg-white mt-7">
+    <div className="mt-7">
       <div className="min-w-[500px] overflow-x-auto">
         <Table className="min-w-[800px] border border-border">
-          <TableHeader className="pb-6 text-base font-bold text-center border-b-2 border-primary text-primary">
+          <TableHeader className="pb-6 text-base font-bold text-center border-b-2 border-[#07838F] text-[#07838F]">
             <TableRow>
               <TableHead className="w-10">
               </TableHead>
               <TableHead>
                 <br />
                 <br />
-                {t("UID")}
+                UID
               </TableHead>
               <TableHead>
                 <br />
                 <br />
-                {t("topic")}
+                Topic
               </TableHead>
               <TableHead className="text-center">
                 <br />
                 <br />
-                {t("category")}
+                Category
               </TableHead>
               <TableHead className="text-center min-w-[200px]">
                 <br />
                 <br />
-                {t("Financial Impact")}
+                Financial Impact
               </TableHead>
               <TableHead className="text-center relative min-w-[200px] h-[140px]">
-                <span className="w-[599px] bg-white absolute -left-[200px] text-black dark:text-white -top-0 z-10 text-center border-b-[1px] block py-5">
+                <span className="w-[599px] absolute -left-[200px] text-black dark:text-white -top-0 z-10 text-center border-b-[1px] block py-5">
                   Impact to Business
                 </span>
                 <br />
                 <br />
-                {t("Impact to People/ Planet")}
+                Impact to People/ Planet
               </TableHead>
               <TableHead className="text-center min-w-[200px]">
                 <br />
                 <br />
-                {t("Total Impact to Business")}
+                Total Impact to Business
               </TableHead>
               <TableHead className="text-center relative min-w-[200px]">
                 <span className="w-[200px] absolute left-0 text-black dark:text-white -top-0 z-50 text-center border-b-[1px] block py-5">
@@ -255,16 +263,16 @@ export default function SingleMaterialityTable({
                 </span>
                 <br />
                 <br />
-                {t("Overall Materiality ")}
+                Overall Materiality
               </TableHead>
               <TableHead className="text-center">
                 <br />
                 <br />
-                {t("Comments")}</TableHead>
+                Comments</TableHead>
               <TableHead className="text-center min-w-[250px]">
                 <br />
                 <br />
-                {t("Owner")}</TableHead>
+                Owner</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>{rows}</TableBody>
@@ -275,22 +283,22 @@ export default function SingleMaterialityTable({
         onClick={() => handleSubmitChanges('single')}
         disabled={postLoading}
         className={cn(
-          "flex-1 ml-auto mr-2 flex gap-2 items-center justify-center text-white py-2 px-4 text-center",
-          postLoading ? "cursor-not-allowed bg-gray-400" : "bg-primary hover:bg-primary/90"
+          "flex-1 ml-auto mt-5 mr-2 flex gap-2 items-center justify-center text-white py-2 px-4 text-center",
+          postLoading ? "cursor-not-allowed bg-gray-400" : "bg-[#07838F] hover:bg-[#07848fd7]"
         )}
       >
         Save Changes
-        {postLoading && <LoadingSpinner className="ml-2 text-white size-1" />}
+        {postLoading && <Spinner className="ml-2 text-white size-4" />}
       </Button>
 
       <div className="flex justify-between mt-4 items-center">
         <div className="flex flex-col gap-2">
-          <label className="text-sm font-medium">{t("rowsPerPage")}</label>
+          <label className="text-sm font-medium">Rows Per Page</label>
           <Select value={String(rowsPerPage)} onValueChange={(value) => setRowsPerPage(Number(value))}>
             <SelectTrigger className="w-[180px]">
-              <SelectValue placeholder={t("selectRowsPerPage")} />
+              <SelectValue placeholder="Select Rows Per Page" />
             </SelectTrigger>
-            <SelectContent>
+            <SelectContent className="bg-white dark:bg-[#2d2d2d] dark:text-white">
               <SelectItem value="10">10</SelectItem>
               <SelectItem value="20">20</SelectItem>
               <SelectItem value="50">50</SelectItem>
