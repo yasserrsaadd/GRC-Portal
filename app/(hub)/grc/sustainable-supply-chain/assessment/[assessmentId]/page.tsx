@@ -243,7 +243,7 @@ const Assessment = () => {
               {currentQuestion.text}
             </h5>
   
-            <p className="">
+            <p>
               <b>Assessment Criteria : </b>{" "}
               {currentQuestion.criteria.join(", ")}
             </p>

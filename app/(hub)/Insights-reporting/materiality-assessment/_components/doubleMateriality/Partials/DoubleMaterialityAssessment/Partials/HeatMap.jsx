@@ -227,7 +227,7 @@ const HeatMap = ({
     <>
       <div className="grid grid-cols-1 p-5 bg-white dark:bg-[#2d2d2d] rounded-lg shadow-md lg:grid-cols-4 ">
         <div className="col-span-3 ">
-          <ScrollArea style={{ width: "100%" }} className="">
+          <ScrollArea style={{ width: "100%" }}>
             <canvas
               ref={canvasRef}
               width={650}
