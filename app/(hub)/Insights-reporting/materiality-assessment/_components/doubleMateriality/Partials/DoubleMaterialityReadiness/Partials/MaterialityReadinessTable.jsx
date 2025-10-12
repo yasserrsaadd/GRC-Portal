@@ -40,7 +40,6 @@ import { IoCloseCircleOutline, IoLink } from "react-icons/io5";
 import { MdModeEdit, MdOutlineFileDownload } from "react-icons/md";
 import { toast } from "sonner";
 import MultiselectFilter from "./MultiselectFilter";
-// import { TagsInput } from "@/components/ui/tags-input";
 
 export default function MaterialityReadinessTable() {
   // Custom scrollbar styles
