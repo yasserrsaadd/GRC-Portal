@@ -38,7 +38,7 @@
     "reinstall:bun": "npm run clean && bun install"
   },
   "dependencies": {
-    "@hookform/resolvers": "^5.x.x",
+    "@hookform/resolvers": "^5.2.2",
     "@radix-ui/react-accordion": "^1.2.12",
     "@radix-ui/react-alert-dialog": "^1.1.15",
     "@radix-ui/react-avatar": "^1.1.10",
@@ -87,7 +87,7 @@
     "react-chartjs-2": "^5.3.0",
     "react-day-picker": "^9.11.0",
     "react-dom": "^19.x.x",
-    "react-hook-form": "^7.x.x",
+    "react-hook-form": "^7.64.0",
     "react-i18next": "^15.x.x",
     "react-icons": "^5.5.0",
     "recharts": "^2.15.4",
@@ -96,7 +96,7 @@
     "sonner": "^2.0.7",
     "tailwind-merge": "^3.3.1",
     "tailwindcss": "^4.1.13",
-    "zod": "^3.x.x",
+    "zod": "^3.25.76",
     "zustand": "^5.x.x"
   },
   "devDependencies": {
