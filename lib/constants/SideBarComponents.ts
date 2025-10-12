@@ -106,7 +106,7 @@ export const GetStart: MenuSection[] = [
       {
         Icon: MitigationStrategies,
         title: 'Due Diligence',
-        url: '/Grc/due-diligence',
+        url: '/grc/due-diligence',
       },
       // csrd readniess + issb readniess
       {
