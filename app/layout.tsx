@@ -84,13 +84,7 @@ export default function layout({ children }: Props) {
         />
 
         <AlertProvider position="bottom-right" /* defaultDuration left undefined => persist by default */>
-          <AuthProvider
-            mockUser={{
-              id: '0',
-              email: 'test@levelupesg.co',
-              permissions: ['[hub]:[view-hub]@[platform]', '[hub]:[view-test-component]@[platform]'],
-            }}
-          >
+          <AuthProvider>
             <ProtectedRoute>
               <ThemeProvider>
                 <main className="w-full">

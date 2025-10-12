@@ -3,8 +3,8 @@
 import routePermissions from '@/config/route-permissions.json';
 import { useAuth } from '@/context';
 import { normalizePath } from '@/lib/utils';
-import { usePathname } from 'next/navigation';
-import { type ReactNode } from 'react';
+import { usePathname, useRouter } from 'next/navigation';
+import { type ReactNode, useEffect } from 'react';
 
 function findMatchingPath(path: string): string | undefined {
   const paths = Object.keys(routePermissions);
@@ -13,8 +13,39 @@ function findMatchingPath(path: string): string | undefined {
 
 function ProtectedRoute({ children }: { children: ReactNode }) {
   const pathname = normalizePath(usePathname() || '');
-  const { user } = useAuth(); // ✅
+  const router = useRouter();
+  const { user } = useAuth();
 
+  useEffect(() => {
+    const isLoginPage = pathname === '/login';
+
+    // If user is not logged in and not on login page, redirect to login
+    if (!user && !isLoginPage) {
+      // Save the intended destination URL
+      localStorage.setItem('redirectAfterLogin', pathname);
+      router.push('/login');
+      return;
+    }
+
+    // If user is logged in and on login page, redirect to main page
+    if (user && isLoginPage) {
+      const redirectUrl = localStorage.getItem('redirectAfterLogin') || '/';
+      localStorage.removeItem('redirectAfterLogin');
+      router.push(redirectUrl);
+      return;
+    }
+  }, [user, pathname, router]);
+
+  // Don't render anything while redirecting
+  if (!user && pathname !== '/login') {
+    return null;
+  }
+
+  if (user && pathname === '/login') {
+    return null;
+  }
+
+  // Now check permissions for authenticated users
   const permissions = user?.permissions || [];
   const matchedPath = findMatchingPath(pathname);
   const required = matchedPath ? (routePermissions as Record<string, string[]>)[matchedPath] : [];
@@ -25,7 +56,7 @@ function ProtectedRoute({ children }: { children: ReactNode }) {
   if (!hasAccess) {
     // TODO: Design you don't have permetion component.
     return (
-      <div className="p-10 text-center text-danger">🚫 You don't have access to this page.</div>
+      <div className="p-10 text-center text-red-600">🚫 You don't have access to this page.</div>
     );
   }
 
