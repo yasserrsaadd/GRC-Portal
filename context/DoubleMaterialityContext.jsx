@@ -275,6 +275,7 @@ const DoubleMaterialityProvider = ({ children }) => {
       assessmentName: "Double Materiality",
       toolName: "Double Materiality Assessment",
       scopeName: scopeName,
+      Authorization: `Bearer ${process.env.NEXT_PUBLIC_TOKEN}`,
     };
 
     setPostLoading(true);
