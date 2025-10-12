@@ -99,8 +99,8 @@ function HistoryPopUp({ open, onOpenChange, assessmentType, children }) {
           <ViewPDF
             btnStyle={
               item?.report_url
-                ? "border-[1px] flex items-center px-2 justify-between h-[40px] text-[17px] font-bold rounded-lg text-secondary-300 border-secondary-300 bg-white hover:text-white hover:bg-secondary-300"
-                : "border-[1px] flex items-center px-2 justify-between h-[40px] text-[17px] font-bold rounded-lg text-white border-[#D1D5DB] bg-[#D1D5DB] hover:text-white hover:bg-[#D1D5DB] cursor-not-allowed"
+                ? "border flex items-center px-2 justify-between h-[40px] text-[17px] font-bold rounded-lg text-[#00C0A9] border-[#00C0A9] bg-white dark:bg-[#2d2d2d] hover:text-white hover:bg-[#00C0A9] ease-out duration-200"
+                : "flex items-center px-2 justify-between h-[40px] text-[17px] font-bold rounded-lg text-white border-[#D1D5DB] bg-[#D1D5DB] hover:text-white hover:bg-[#D1D5DB] cursor-not-allowed"
             }
             pdfUrl={item?.report_url}
             text={"View Report"}
@@ -114,8 +114,8 @@ function HistoryPopUp({ open, onOpenChange, assessmentType, children }) {
             link={item?.report_url}
             btnStyle={
               item?.report_url
-                ? "border-[1px] flex items-center px-2 justify-between h-[40px] text-[17px] font-bold rounded-lg text-secondary-300 border-secondary-300 bg-white hover:text-white hover:bg-secondary-300"
-                : "border-[1px] flex items-center px-2 justify-between h-[40px] text-[17px] font-bold rounded-lg text-white border-[#D1D5DB] bg-[#D1D5DB] hover:text-white hover:bg-[#D1D5DB] cursor-not-allowed"
+                ? "border flex items-center px-2 justify-between h-[40px] text-[17px] font-bold rounded-lg text-[#00C0A9] border-[#00C0A9] bg-white dark:bg-[#2d2d2d] hover:text-white hover:bg-[#00C0A9] ease-out duration-200"
+                : "flex items-center px-2 justify-between h-[40px] text-[17px] font-bold rounded-lg bg-[#D1D5DB] cursor-not-allowed"
             }
             disabled={!item?.report_url && true}
           />
@@ -128,8 +128,8 @@ function HistoryPopUp({ open, onOpenChange, assessmentType, children }) {
             download
             className={
               item?.report_url
-                ? "border-[1px] flex items-center px-4 justify-between h-[40px] text-sm font-bold rounded-lg text-white bg-[#00C0A9] ease-out duration-200 hover:translate-y-2 hover:bg-[#07838F] no-underline"
-                : "border-[1px] flex items-center px-2 justify-between h-[40px] text-[17px] font-bold rounded-lg text-white border-[#D1D5DB] bg-[#D1D5DB] hover:text-white hover:bg-[#D1D5DB] cursor-not-allowed pointer-events-none"
+                ? "flex items-center px-4 justify-between h-[40px] text-sm font-bold rounded-lg text-white bg-[#00C0A9] ease-out duration-200 hover:translate-y-2 hover:bg-[#07838F] no-underline"
+                : "flex items-center px-4 justify-between h-[40px] text-sm font-bold rounded-lg text-white border-[#D1D5DB] bg-[#D1D5DB] hover:text-white hover:bg-[#D1D5DB] cursor-not-allowed pointer-events-none"
             }
           >
             Download Report
@@ -161,7 +161,7 @@ function HistoryPopUp({ open, onOpenChange, assessmentType, children }) {
           </div>
         ) : (
           <ScrollArea className="h-[70vh] w-full">
-            <Table className="p-2 my-1 bg-white rounded-xl">
+            <Table className="p-2 my-1 rounded-xl">
               <TableHeader className="border-b-2 border pb-6 text-secondary-500 font-bold text-base text-center">
                 <TableRow>
                   <TableHead className="text-center">Date</TableHead>
