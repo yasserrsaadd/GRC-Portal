@@ -15,7 +15,6 @@ import MaterialityTable from "./Partials/MaterialityTable";
 import SingleMaterialityTable from "./Partials/SingleMaterialityTable";
 
 const DoubleMaterialityAssessment = () => {
-  const [active, setActive] = useState("Double Materiality Assessment");
   const [selectedItems, setSelectedItems] = useState([]);
   const [searchTerm, setSearchTerm] = useState("");
 
@@ -95,7 +94,6 @@ const DoubleMaterialityAssessment = () => {
       <Tabs
         defaultValue="Double Materiality Assessment"
         className="pt-10"
-        onValueChange={setActive}
       >
         <TabsList className="w-full flex items-center border-2 border-[#E8E7EA] h-auto p-2 gap-2 mb-6">
           <TabsTrigger
