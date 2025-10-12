@@ -36,7 +36,6 @@ import priorityLevelColor from "@/lib/utils/priorityLevel";
 import axios from "axios";
 import _ from "lodash";
 import { useEffect, useState } from "react";
-import { useTranslation } from "react-i18next";
 import { GoDotFill } from "react-icons/go";
 
 
@@ -230,8 +229,6 @@ export default function MaterialityTable({
       </TableRow>
     );
   });
-
-  const { t } = useTranslation();
 
   return (
     <div className=" mt-7">
