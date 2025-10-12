@@ -3,7 +3,6 @@
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { useEffect, useRef, useState } from "react";
-import { useTranslation } from "react-i18next";
 import { FaCircle } from "react-icons/fa";
 import { MdOutlineFileUpload } from "react-icons/md";
 const DMMatriex = "/assets/svg/heatmap.svg";
@@ -224,8 +223,6 @@ const HeatMap = ({
     link.click();
   };
 
-  const { t } = useTranslation();
-
   return (
     <>
       <div className="grid grid-cols-1 p-5 bg-white dark:bg-[#2d2d2d] rounded-lg shadow-md lg:grid-cols-4 ">
@@ -311,20 +308,20 @@ const HeatMap = ({
             className="bg-transparent border-2 border-[#00C0A9] text-[#00C0A9] text-xl flex items-center rounded-xl hover:bg-transparent hover:text-[#00C0A9]"
           >
             <MdOutlineFileUpload className="me-2" />
-            {t("png Export")}
+            PNG Export
           </Button>
           <div className="mb-20">
             <p className="flex items-center text-base font-bold">
-              <FaCircle className="text-red-500 me-2" /> {t("governance")}
+              <FaCircle className="text-red-500 me-2" /> Governance
             </p>
             <p className="flex items-center text-base font-bold">
-              <FaCircle className="text-green-500 me-2" /> {t("environment")}
+              <FaCircle className="text-green-500 me-2" /> Environment
             </p>
             <p className="flex items-center text-base font-bold">
-              <FaCircle className="text-yellow-500 me-2" /> {t("social")}
+              <FaCircle className="text-yellow-500 me-2" /> Social
             </p>
             <p className="flex items-center text-base font-bold">
-              <FaCircle className="text-blue-500 me-2" /> {t("economic")}
+              <FaCircle className="text-blue-500 me-2" /> Economic
             </p>
           </div>
         </div>
