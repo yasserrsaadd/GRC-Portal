@@ -28,18 +28,18 @@ const Share = ({ link, btnStyle, disabled }: ShareProps) => {
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogTrigger asChild>
           <Button
-            className={btnStyle || "border-[1px] flex items-center px-4 justify-between w-[195px] h-[56px] text-[17px] font-bold rounded-lg text-secondary-300 border-secondary-300 bg-white hover:text-white hover:bg-secondary-300"}
+            className={btnStyle || "border-[1px] flex items-center px-4 justify-between w-[195px] h-[56px] text-[17px] font-bold rounded-lg text-secondary-300 border-secondary-300 bg-white dark:bg-[#2d2d2d] hover:text-white hover:bg-[#00C0A9] ease-out duration-200"}
             disabled={disabled}
           >
             <span>share</span>
             <span>
-              <CiShare2 className="text-lg ms-2" />
+              <CiShare2 className="text-lg" />
             </span>
           </Button>
         </DialogTrigger>
         <DialogContent className="sm:max-w-[425px] dark:bg-bg-3 bg-white">
           <DialogHeader>
-            <DialogTitle className="dark:text-white text-black">share</DialogTitle>
+            <DialogTitle>share</DialogTitle>
             <DialogDescription className="dark:text-gray-300 text-gray-600">
               Share the sustainability assessment results via email
             </DialogDescription>
@@ -55,7 +55,7 @@ const Share = ({ link, btnStyle, disabled }: ShareProps) => {
               href={`mailto:${shareTo}?subject=Sustainability%20Maturity%20Assessment%20Results&body=Here%20is%20the%20link%20to%20the%20report:%20${link}`}
               target="_blank"
               className={`${shareTo
-                ? "bg-[#2b939c] border-primary text-primary dark:text-white"
+                ? "bg-[#2b939c] border-[#29919B] text-[#29919B] dark:text-white"
                 : "pointer-events-none bg-gray-400"
                 } inline-block mt-4 border-2  mx-3  bg-opacity-10 px-10 py-2 rounded-lg active:scale-95 transition-all`}
             >
