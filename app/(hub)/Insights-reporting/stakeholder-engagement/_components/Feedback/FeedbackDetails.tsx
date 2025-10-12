@@ -121,7 +121,7 @@ function FeedbackDetails({ data, onClose }: FeedbackDetailsProps) {
         {/* Description */}
         <div className="flex flex-col gap-2 shadow p-2 rounded border border-subtle">
           <Label className="text-secondery">Details:</Label>
-          <div className="">{data.details}</div>
+          <div>{data.details}</div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">

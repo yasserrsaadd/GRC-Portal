@@ -184,7 +184,7 @@ export default function MaterialityTable({
           />
         </TableCell>
 
-        <TableCell className="">
+        <TableCell>
           <Badge
             variant="secondary"
             className={cn(

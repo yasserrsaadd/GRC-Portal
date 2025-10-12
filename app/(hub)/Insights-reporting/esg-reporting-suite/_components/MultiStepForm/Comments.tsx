@@ -659,7 +659,7 @@ const Comments = ({ topicId, topicCommentsAttr }: CommentsProps) => {
                     />
                   ) : (
                     <div className="h-8 w-8 rounded-full bg-[#d1d1d1a8] flex items-center justify-center">
-                      <FaUser className="" size={16} />
+                      <FaUser size={16} />
                     </div>
                   )}
                 </div>

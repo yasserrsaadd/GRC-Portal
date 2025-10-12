@@ -10,8 +10,8 @@ export default function GlobalNotFound() {
 
   return (
     <html>
-      <body className="">
-        <div className="flex flex-col items-center justify-center min-h-screen bg-bg-2 text-center px-6">
+      <body>
+        <div className="flex flex-col items-center justify-center min-h-screen bg-[#F9FAFB] text-center px-6">
           <motion.div
             initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}

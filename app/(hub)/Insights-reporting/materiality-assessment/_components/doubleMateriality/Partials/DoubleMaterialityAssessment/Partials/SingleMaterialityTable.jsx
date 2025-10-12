@@ -158,7 +158,7 @@ export default function SingleMaterialityTable({
 
         <TableCell className="text-center">{item.Total_Impact}</TableCell>
 
-        <TableCell className="">
+        <TableCell>
           <Badge
             variant="secondary"
             className={cn(

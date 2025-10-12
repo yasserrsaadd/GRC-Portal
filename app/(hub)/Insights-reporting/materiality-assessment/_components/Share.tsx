@@ -24,7 +24,7 @@ const Share = ({ link, btnStyle, disabled }: ShareProps) => {
   const [shareTo, setShareTo] = useState("");
 
   return (
-    <div className="">
+    <div>
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogTrigger asChild>
           <Button

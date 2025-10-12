@@ -283,7 +283,7 @@ export default function DoubleMaterialityReporting() {
             <div className="col-span-1 border-e-2 border-gray-400 ">
               <h1 className="text-center font-bold text-base">Topics - Category</h1>
               <div className="md:flex justify-around items-center mt-5">
-                <div className="">
+                <div>
                   <p className="flex items-center text-base font-bold">
                     <FaCircle className="text-[#EF4444] me-2" /> governance
                   </p>

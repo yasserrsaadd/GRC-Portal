@@ -330,7 +330,6 @@ export default function WPForm({ onSubmit }: WPFormProps) {
           </span>
           <input
             type="file"
-            className=""
             onChange={handleFileChange}
             accept=".pdf,.doc,.docx,.png,.jpg,.jpeg"
           />
