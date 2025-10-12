@@ -8,7 +8,7 @@ import PRIExport from '../components/PRIDD/PRIExport/PRIExport';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 
 const tabs: { value: TabValue; label: string }[] = [
-  { value: 'preInvestment', label: 'Pre Investment' },
+  { value: 'preInvestment', label: 'Pre-Investment' },
   { value: 'dueDiligence', label: 'Due Diligence' },
   { value: 'aiInsights', label: 'Ai Insights' },
   { value: 'priExport', label: 'Pri Export' },
