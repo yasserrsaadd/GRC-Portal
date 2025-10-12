@@ -115,7 +115,7 @@ const HeatMap = ({
   const toggle = () => setLoading(!loading);
 
   useEffect(() => {
-    setImgCanvas(loading ? DMMatriex2 : DMMatriex);
+    setImgCanvas(loading ? DMMatriex : DMMatriex2);
   }, [loading]);
 
 
@@ -189,7 +189,7 @@ const HeatMap = ({
         setTooltip({
           x: mouseX,
           y: mouseY,
-          data: tooltipData, // مجموعة البيانات المرتبطة بالنقاط
+          data: tooltipData,
         });
       } else {
         setTooltip(null);
@@ -268,7 +268,7 @@ const HeatMap = ({
             )}
           </ScrollArea>
           <div className="flex justify-center items-center gap-4 mt-6">
-            <span className="text-sm font-medium text-gray-600">Gray</span>
+            <span className="text-sm font-medium text-gray-500">Gray</span>
 
             <button
               onClick={toggle}
