@@ -160,11 +160,13 @@ export default function SingleMaterialityTable({
 
         <TableCell>
           <Badge
-            variant="secondary"
             className={cn(
-              "flex items-center justify-center w-full h-full gap-1",
-              priorityLevelColor(propertyLevelMap[item.Priority])
+              "flex items-center rounded-full h-full w-full text-[15px] justify-center gap-1 font-bold px-16",
             )}
+            style={{
+              backgroundColor: priorityLevelColor(propertyLevelMap[item.Priority]) + '18',
+              color: priorityLevelColor(propertyLevelMap[item.Priority])
+            }}
           >
             <GoDotFill />
             <span>{propertyLevelMap[item.Priority]}</span>
@@ -224,27 +226,27 @@ export default function SingleMaterialityTable({
             <TableRow>
               <TableHead className="w-10">
               </TableHead>
-              <TableHead>
+              <TableHead className="font-bold">
                 <br />
                 <br />
                 UID
               </TableHead>
-              <TableHead>
+              <TableHead className="font-bold">
                 <br />
                 <br />
                 Topic
               </TableHead>
-              <TableHead className="text-center">
+              <TableHead className="text-center font-bold">
                 <br />
                 <br />
                 Category
               </TableHead>
-              <TableHead className="text-center min-w-[200px]">
+              <TableHead className="text-center min-w-[200px] font-bold">
                 <br />
                 <br />
                 Financial Impact
               </TableHead>
-              <TableHead className="text-center relative min-w-[200px] h-[140px]">
+              <TableHead className="text-center relative min-w-[200px] h-[140px] font-bold">
                 <span className="w-[599px] absolute -left-[200px] text-black dark:text-white -top-0 z-10 text-center border-b-[1px] block py-5">
                   Impact to Business
                 </span>
@@ -252,12 +254,12 @@ export default function SingleMaterialityTable({
                 <br />
                 Impact to People/ Planet
               </TableHead>
-              <TableHead className="text-center min-w-[200px]">
+              <TableHead className="text-center min-w-[200px] font-bold">
                 <br />
                 <br />
                 Total Impact to Business
               </TableHead>
-              <TableHead className="text-center relative min-w-[200px]">
+              <TableHead className="text-center relative min-w-[200px] font-bold">
                 <span className="w-[200px] absolute left-0 text-black dark:text-white -top-0 z-50 text-center border-b-[1px] block py-5">
                   Materiality Calculation
                 </span>
@@ -265,11 +267,11 @@ export default function SingleMaterialityTable({
                 <br />
                 Overall Materiality
               </TableHead>
-              <TableHead className="text-center">
+              <TableHead className="text-center min-w-[250px] font-bold">
                 <br />
                 <br />
                 Comments</TableHead>
-              <TableHead className="text-center min-w-[250px]">
+              <TableHead className="text-center min-w-[250px] font-bold">
                 <br />
                 <br />
                 Owner</TableHead>
