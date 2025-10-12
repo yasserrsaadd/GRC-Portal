@@ -360,7 +360,7 @@ export default function MaterialityReadinessTable() {
 
             {/* Readiness Level column */}
             <TableCell className="px-2 align-top">
-              <div className="w-full">
+              <div className="w-full py-3">
                 <Select
                   value={Financial[rowId] || ReadinessLevel[question.Financial_Materiality] || ""}
                   disabled={!edit && isDisabled}
@@ -393,7 +393,7 @@ export default function MaterialityReadinessTable() {
             </TableCell>
             {/* Readiness Level column */}
             <TableCell className="px-3 align-top">
-              <div className="w-full py-2">
+              <div className="w-full py-3">
                 <Select
                   value={selectedReadinessLevel[rowId] || ReadinessLevel[question.Impact_Materiality] || ""}
                   disabled={!edit && isDisabled}
@@ -431,7 +431,7 @@ export default function MaterialityReadinessTable() {
                 }  ${!edit && isDisabled ? "cursor-not-allowed opacity-50" : ""}`}
             >
               <div
-                className={`w-full flex flex-col py-2 ${!edit && isDisabled ? "cursor-not-allowed opacity-50" : ""
+                className={`w-full flex flex-col py-3 ${!edit && isDisabled ? "cursor-not-allowed opacity-50" : ""
                   }`}
               >
                 {!backEndEvidences[rowId] &&
@@ -531,7 +531,7 @@ export default function MaterialityReadinessTable() {
 
             {/* Priority column */}
             <TableCell className="px-2 align-top">
-              <div className="w-full">
+              <div className="w-full py-3">
                 <Select
                   value={selectedPriorityState[rowId] || PriorityLevels[question.priority] || ""}
                   disabled={!edit && isDisabled}
@@ -565,7 +565,7 @@ export default function MaterialityReadinessTable() {
               className={`px-3 align-top ${!value.includes("Action Items") ? "hidden" : ""
                 }`}
             >
-              <div className="w-full py-2">
+              <div className="w-full py-3">
                 <TagsInput
                   placeholder="Press Enter to add item"
                   // maxTags={4}
@@ -599,7 +599,7 @@ export default function MaterialityReadinessTable() {
               className={`px-3 align-top ${!value.includes("Owner") ? "hidden" : ""
                 }`}
             >
-              <div className="w-full py-2">
+              <div className="w-full py-3">
                 <Textarea
                   placeholder="Enter Owner"
                   className="w-full text-sm"
@@ -615,7 +615,7 @@ export default function MaterialityReadinessTable() {
               className={`px-3 align-top ${!value.includes("DueDate") ? "hidden" : ""
                 }`}
             >
-              <div className="w-full py-2">
+              <div className="w-full py-3">
                 <TagsInput
                   placeholder="Press Enter to add a item"
                   disabled={!edit && isDisabled ? isDisabled : ""}

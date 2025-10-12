@@ -16,6 +16,16 @@ const nextConfig: NextConfig = {
 
     return config;
   },
+
+  turbopack: {
+    resolveAlias: {
+      "@/utils": "./lib/utils",
+      "@/api": "./lib/api",
+      "@/types": "./lib/types",
+      "@/stores": "./lib/stores",
+      "@/constants": "./lib/constants",
+    },
+  },
 };
 
 export default nextConfig;
