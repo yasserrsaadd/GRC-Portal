@@ -1,12 +1,12 @@
 "use client";
 
-import { Check, ChevronsUpDown, X } from "lucide-react";
-import * as React from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Command, CommandEmpty, CommandInput, CommandItem, CommandList } from "@/components/ui/command";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
+import { Check, ChevronsUpDown, X } from "lucide-react";
+import * as React from "react";
 
 interface Option {
   value: string;
@@ -43,11 +43,11 @@ export function MultiSelect({ data, value, onChange, placeholder }: MultiSelectP
         >
           <div className="flex flex-wrap gap-1">
             {value.length > 0 ? (
-              value.map((val) => {
+              value.map((val, index) => {
                 const opt = data.find((d) => d.value === val);
                 return (
                   <Badge
-                    key={val}
+                    key={`${val}-${index}`}
                     variant="secondary"
                     className="flex items-center gap-1 bg-[#E0E0E0] dark:bg-[#3B3B3B] text-[#1F1F1F] dark:text-[#E5E5E5] px-2 py-1"
                   >

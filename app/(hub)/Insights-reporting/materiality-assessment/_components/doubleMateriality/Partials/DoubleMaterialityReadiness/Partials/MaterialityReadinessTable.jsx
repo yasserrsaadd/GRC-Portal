@@ -41,7 +41,6 @@ import {
 import { useDoubleMateriality } from "@/context/DoubleMaterialityContext";
 import useTableSearchingAndSorting from "@/hooks/useTableSearchingAndSorting";
 import MultiselectFilter from "./MultiselectFilter";
-// import { TagsInput } from "@/components/ui/tags-input";
 
 export default function MaterialityReadinessTable() {
   // Custom scrollbar styles
@@ -665,7 +664,7 @@ export default function MaterialityReadinessTable() {
             <div className="p-2 my-1 shadow-lg grid items-center  xl:justify-between px-4 bg-white dark:bg-[#1E1E1E] xl:grid-cols-3 rounded-lg w-full">
               <div className="xl:col-span-1 w-full flex justify-center xl:justify-start">
                 <Button
-                  className="text-black dark:text-white dark:bg-[#1E1E1E] dark:hover:bg-[#d4d6d5] bg-transparent hover:bg-transparent hover:text-black border border-[#EBEBEB] w-full xl:w-auto"
+                  className="dark:bg-[#1E1E1E] dark:hover:bg-[#d4d6d5] bg-transparent hover:bg-transparent hover:text-black border w-full xl:w-auto"
                   onClick={updateEditState}
                 >
                   <MdModeEdit className="me-1" />
@@ -673,9 +672,9 @@ export default function MaterialityReadinessTable() {
                 </Button>
               </div>
               <div className="xl:col-span-2 grid items-start  justify-center grid-cols-1 lg:grid-cols-3 xl:grid-cols-4 sm:items-center w-full lg:gap-5">
-                <div className="md:col-span-1 hidden xl:flex justify-center items-center m-3  p-2 rounded-lg shadow-sm ms-auto "></div>
+                <div className="md:col-span-1 hidden xl:flex justify-center items-center m-3  p-2 rounded-lg ms-auto "></div>
 
-                <div className=" md:col-span-1 m-3  bg-[#EBEBEB] rounded-lg shadow-sm md:ms-auto mx-auto w-full">
+                <div className=" md:col-span-1 m-3  bg-[#EBEBEB] rounded-lg md:ms-auto mx-auto w-full">
                   <MultiselectFilter setValue={setValue} value={value} />
                 </div>
 
