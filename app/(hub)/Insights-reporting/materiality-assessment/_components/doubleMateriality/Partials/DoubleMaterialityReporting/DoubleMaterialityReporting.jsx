@@ -22,24 +22,6 @@ export default function DoubleMaterialityReporting() {
     getDynamicData();
   }, []);
 
-  const categoriesChartConfig = {
-    Governance: {
-      label: "Governance",
-      color: "#ef4444",
-    },
-    Environment: {
-      label: "Environment",
-      color: "#eab308",
-    },
-    Social: {
-      label: "Social",
-      color: "#22c55e",
-    },
-    Economic: {
-      label: "Economic",
-      color: "#3b82f6",
-    },
-  };
   return (
     <div className="flex items-center justify-center h-screen">
       {!GetDynamicData ? (
@@ -81,6 +63,7 @@ export default function DoubleMaterialityReporting() {
                 }
                 disabled={!GetDynamicData?.pdf_url && true}
               />
+              
               <Button
                 className={
                   GetDynamicData?.pdf_url
