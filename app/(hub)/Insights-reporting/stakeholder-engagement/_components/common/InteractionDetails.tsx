@@ -167,7 +167,7 @@ function InteractionDetails({ data, onClose }: InteractionDetailsProps) {
           <div className="flex flex-col gap-2 shadow p-2 rounded border border-subtle">
             <Label className="text-secondery mb-2">Regulatory:</Label>
             <div className="capitalize">
-              <span className="px-6 py-1 text-white  rounded-full bg-[#218D39] uppercase">
+              <span className="px-6 py-1 text-white  rounded-full bg-success uppercase">
                 {data.regulatory}
               </span>
             </div>

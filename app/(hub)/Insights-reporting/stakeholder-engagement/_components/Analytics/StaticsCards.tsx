@@ -15,7 +15,7 @@ const BOARD = [
 
 function StaticsCards() {
   return (
-    <div className="mt-8 bg-white dark:bg-[#161616] rounded-md shadow-md">
+    <div className="mt-8 bg-white dark:bg-bg-2 rounded-md shadow-md">
       <div className="border border-subtle rounded-md grid grid-cols-1 lg:grid-cols-3">
         {BOARD.map((item, i) => (
           <div

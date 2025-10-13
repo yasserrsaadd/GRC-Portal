@@ -1,10 +1,10 @@
 'use client';
 
-import { usePathname } from 'next/navigation';
-import React, { type ReactNode } from 'react';
 import routePermissions from '@/config/route-permissions.json';
 import { useAuth } from '@/context';
 import { normalizePath } from '@/lib/utils';
+import { usePathname } from 'next/navigation';
+import { type ReactNode } from 'react';
 
 function findMatchingPath(path: string): string | undefined {
   const paths = Object.keys(routePermissions);
@@ -25,7 +25,7 @@ function ProtectedRoute({ children }: { children: ReactNode }) {
   if (!hasAccess) {
     // TODO: Design you don't have permetion component.
     return (
-      <div className="p-10 text-center text-red-600">🚫 You don’t have access to this page.</div>
+      <div className="p-10 text-center text-danger">🚫 You don't have access to this page.</div>
     );
   }
 

@@ -345,7 +345,7 @@ export default function MaterialityReadinessTable() {
             })}`}
           >
             {isFirstQuestion && (
-              <TableCell rowSpan={item.questions.length} className=" bg-white dark:bg-[#282828] border-r border-border align-top">
+              <TableCell rowSpan={item.questions.length} className=" bg-white dark:bg-bg-3 border-r border-border align-top">
                 <p className="text-left text-sm font-medium break-words whitespace-normal py-3">{item.name}</p>
               </TableCell>
             )}
@@ -654,7 +654,7 @@ export default function MaterialityReadinessTable() {
         <style dangerouslySetInnerHTML={{ __html: scrollbarStyles }} />
         {!sortedData ? (
           <div className="w-full flex items-center justify-center h-screen">
-            <Spinner className="size-8 text-[#07838F]" />
+            <Spinner className="size-8 text-primary" />
           </div>
         ) : (
           <div className="flex flex-col">
@@ -662,10 +662,10 @@ export default function MaterialityReadinessTable() {
               To scroll Right and left Hold Shift and Scroll using your mouse
             </h1>
 
-            <div className="p-2 my-1 shadow-lg grid items-center  xl:justify-between px-4 bg-white dark:bg-[#1E1E1E] xl:grid-cols-3 rounded-lg w-full">
+            <div className="p-2 my-1 shadow-lg grid items-center  xl:justify-between px-4 bg-white dark:bg-bg-3 xl:grid-cols-3 rounded-lg w-full">
               <div className="xl:col-span-1 w-full flex justify-center xl:justify-start">
                 <Button
-                  className="text-black dark:text-white dark:bg-[#1E1E1E] dark:hover:bg-[#d4d6d5] bg-transparent hover:bg-transparent hover:text-black border border-[#EBEBEB] w-full xl:w-auto"
+                  className="text-black dark:text-white dark:bg-bg-3 dark:hover:bg-[#d4d6d5] bg-transparent hover:bg-transparent hover:text-black border border-[#EBEBEB] w-full xl:w-auto"
                   onClick={updateEditState}
                 >
                   <MdModeEdit className="me-1" />
@@ -696,15 +696,15 @@ export default function MaterialityReadinessTable() {
             {search && sortedData?.length === 0 ? (
               <h1 className="mt-5 text-center capitalize">Your Search is not Found</h1>
             ) : (
-              <div className="p-2 my-1 bg-white shadow-lg rounded-xl dark:bg-[#282828] ">
+              <div className="p-2 my-1 bg-white shadow-lg rounded-xl dark:bg-bg-3 ">
                 <div
                   className="w-full overflow-x-auto border rounded-lg"
                 >
-                  <Table className=" min-w-max dark:bg-[#282828] dark:text-white border-collapse border-spacing-0">
-                    <TableHeader className="pb-6 dark:bg-[#282828] ">
+                  <Table className=" min-w-max dark:bg-bg-3 dark:text-white border-collapse border-spacing-0">
+                    <TableHeader className="pb-6 dark:bg-bg-3 ">
                       <TableRow className="text-[#9C9C9C]">
                         <TableHead
-                          className="text-center cursor-pointer bg-white dark:bg-[#282828]"
+                          className="text-center cursor-pointer bg-white dark:bg-bg-3"
                           onClick={() => {
                             handleSort("name");
                             setReverseSortDirection((prev) => !prev);
@@ -713,9 +713,9 @@ export default function MaterialityReadinessTable() {
                           <h1 className="flex items-center justify-center gap-3 text-sm font-medium">
                             Topic Area
                             {reverseSortDirection === true ? (
-                              <FaArrowUp className="ms-1 text-[#00C0A9]" />
+                              <FaArrowUp className="ms-1 text-primary" />
                             ) : (
-                              <FaArrowDown className="ms-1 text-[#00C0A9]" />
+                              <FaArrowDown className="ms-1 text-primary" />
                             )}
                           </h1>
                         </TableHead>
@@ -729,22 +729,22 @@ export default function MaterialityReadinessTable() {
                           <h1 className="flex items-center justify-center gap-3 text-sm font-medium">
                             Assessment Question
                             {reverseSortDirection === true ? (
-                              <FaArrowUp className="ms-1 text-[#00C0A9]" />
+                              <FaArrowUp className="ms-1 text-primary" />
                             ) : (
-                              <FaArrowDown className="ms-1 text-[#00C0A9]" />
+                              <FaArrowDown className="ms-1 text-primary" />
                             )}
                           </h1>
                         </TableHead>
                         <TableHead className="text-center">
                           <h1 className="flex items-center justify-center gap-3 text-sm font-medium">
                             Financial Materiality
-                            <FaArrowDown className="ms-1 text-[#00C0A9]" />
+                            <FaArrowDown className="ms-1 text-primary" />
                           </h1>
                         </TableHead>
                         <TableHead className="text-center">
                           <h1 className="flex items-center justify-center gap-3 text-sm font-medium">
                             Impact Materiality
-                            <FaArrowDown className="ms-1 text-[#00C0A9]" />
+                            <FaArrowDown className="ms-1 text-primary" />
                           </h1>
                         </TableHead>
                         <TableHead
@@ -752,12 +752,12 @@ export default function MaterialityReadinessTable() {
                             }`}
                         >
                           <h1 className="flex items-center justify-center gap-3 text-sm font-medium">
-                            Evidence/Notes <FaArrowDown className="ms-1 text-[#00C0A9]" />
+                            Evidence/Notes <FaArrowDown className="ms-1 text-primary" />
                           </h1>
                         </TableHead>
                         <TableHead className="text-center">
                           <h1 className="flex items-center justify-center gap-3 text-sm font-medium">
-                            Priority <FaArrowDown className="ms-1 text-[#00C0A9]" />
+                            Priority <FaArrowDown className="ms-1 text-primary" />
                           </h1>
                         </TableHead>
                         {/* <TableHead
@@ -766,7 +766,7 @@ export default function MaterialityReadinessTable() {
                         >
                           <h1 className="flex items-center justify-center gap-3 text-sm font-medium">
                             Action Items
-                            <FaArrowDown className="ms-1 text-[#00C0A9]" />
+                            <FaArrowDown className="ms-1 text-primary" />
                           </h1>
                         </TableHead> */}
                         <TableHead
@@ -775,7 +775,7 @@ export default function MaterialityReadinessTable() {
                         >
                           <h1 className="flex items-center justify-center gap-3 text-sm font-medium">
                             Owner
-                            <FaArrowDown className="ms-1 text-[#00C0A9]" />
+                            <FaArrowDown className="ms-1 text-primary" />
                           </h1>
                         </TableHead>
                         {/* <TableHead
@@ -784,7 +784,7 @@ export default function MaterialityReadinessTable() {
                         >
                           <h1 className="flex items-center justify-center gap-3 text-sm font-medium">
                             Due Date
-                            <FaArrowDown className="ms-1 text-[#00C0A9]" />
+                            <FaArrowDown className="ms-1 text-primary" />
                           </h1>
                         </TableHead> */}
                       </TableRow>

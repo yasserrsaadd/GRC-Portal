@@ -110,7 +110,7 @@ export default function DoubleMaterialityReporting() {
   return (
     <div className="flex items-center justify-center h-screen">
       {!GetDynamicData ? (
-        <Spinner className="size-8 text-[#00C0A9]" />
+        <Spinner className="size-8 text-primary" />
       ) : (
         <div className="flex flex-col w-full left-section mt-5 min-h-svh">
           <div className="report-page flex flex-col lg:flex-row items-center lg:justify-between gap-y-3 flex-wrap mb-[38px]">

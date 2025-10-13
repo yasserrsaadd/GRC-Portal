@@ -665,7 +665,7 @@ const Comments = ({ topicId, topicCommentsAttr }: CommentsProps) => {
                 </div>
                 <div className="flex flex-col w-[90%] gap-2">
                   <div className="flex items-center gap-2">
-                    <div className="font-bold text-xl text-[#07838F]">
+                    <div className="font-bold text-xl text-primary">
                       {comment.author.name}
                     </div>
                     <div className="text-[#272727]  dark:text-white">

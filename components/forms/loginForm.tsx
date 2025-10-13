@@ -1,5 +1,6 @@
 'use client';
 
+import { useAuthStore } from '@/lib/stores/authStore';
 import { AnimatePresence, motion, type Variants } from 'framer-motion';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -7,7 +8,6 @@ import { useRouter } from 'next/navigation';
 import type React from 'react';
 import { useEffect, useState } from 'react';
 import { FaRegEye, FaRegEyeSlash } from 'react-icons/fa';
-import { useAuthStore } from '@/lib/stores/authStore';
 
 export default function LoginForm() {
     const router = useRouter();
@@ -125,10 +125,10 @@ export default function LoginForm() {
     };
 
     return (
-        <section className="flex items-center justify-center min-h-screen px-4 py-8 bg-white relative overflow-x-hidden overflow-y-auto">
+        <section className="flex items-center justify-center min-h-screen px-4 py-8 bg-bg-2 relative overflow-x-hidden overflow-y-auto">
             {/* Subtle animated background grid */}
             <motion.div
-                className="absolute inset-0 bg-[linear-gradient(#1C889C_1px,transparent_1px),linear-gradient(90deg,#1C889C_1px,transparent_1px)] bg-[size:100px_100px] opacity-10"
+                className="absolute inset-0 bg-[linear-gradient(var(--primary)_1px,transparent_1px),linear-gradient(90deg,var(--primary)_1px,transparent_1px)] bg-[size:100px_100px] opacity-10"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 0.1 }}
                 transition={{ duration: 0.6 }}
@@ -143,7 +143,7 @@ export default function LoginForm() {
                         initial="hidden"
                         animate="visible"
                         exit="exit"
-                        className="w-full md:w-1/3 basis-full md:basis-2/5 rounded-xl shadow-lg m-4 bg-white p-6 md:p-10"
+                        className="w-full md:w-1/3 basis-full md:basis-2/5 rounded-xl shadow-lg m-4 bg-bg-1 p-6 md:p-10"
                     >
                         <motion.div variants={fieldVariants} className="flex items-center gap-2">
                             <Image
@@ -161,7 +161,7 @@ export default function LoginForm() {
 
                         <motion.h2
                             variants={fieldVariants}
-                            className="my-4 md:my-6 pb-2 md:pb-4 text-xl md:text-2xl font-medium text-center text-[#525252]"
+                            className="my-4 md:my-6 pb-2 md:pb-4 text-xl md:text-2xl font-medium text-center text-text-muted"
                         >
                             Connect to Your SustainGrc <sup>&reg;</sup> <br /> Intelligent Platform
                         </motion.h2>
@@ -174,7 +174,7 @@ export default function LoginForm() {
                                     initial="hidden"
                                     animate="visible"
                                     exit="exit"
-                                    className="bg-red-50 border border-red-200 text-red-700 rounded-md p-3 mb-4"
+                                    className="bg-danger-muted/20 border border-danger text-danger rounded-md p-3 mb-4"
                                     role="alert"
                                 >
                                     <motion.div
@@ -190,11 +190,11 @@ export default function LoginForm() {
 
                         <form onSubmit={onSubmit} className="flex flex-col">
                             <motion.div variants={fieldVariants} className="flex flex-col mb-4">
-                                <label className="font-bold text-[#272727]" htmlFor="email">
+                                <label className="font-bold text-text" htmlFor="email">
                                     Email
                                 </label>
                                 <motion.input
-                                    whileFocus={{ scale: 1.01, borderColor: '#1C889C' }}
+                                    whileFocus={{ scale: 1.01 }}
                                     transition={{ duration: 0.12 }}
                                     className="p-3 mt-1 border rounded-md focus:border-primary outline-0"
                                     type="email"
@@ -208,12 +208,12 @@ export default function LoginForm() {
                             </motion.div>
 
                             <motion.div variants={fieldVariants} className="flex flex-col mb-4">
-                                <label className="font-bold text-[#272727]" htmlFor="password">
+                                <label className="font-bold text-text" htmlFor="password">
                                     Password
                                 </label>
                                 <div className="flex border rounded-md items-center justify-between">
                                     <motion.input
-                                        whileFocus={{ scale: 1.01, borderColor: '#1C889C' }}
+                                        whileFocus={{ scale: 1.01 }}
                                         transition={{ duration: 0.12 }}
                                         className="p-3 w-full rounded-md focus:border-primary outline-0"
                                         type={showPassword ? 'text' : 'password'}
@@ -233,13 +233,13 @@ export default function LoginForm() {
                                         {showPassword ? (
                                             <FaRegEye className="w-5 h-5 md:w-6 md:h-6 text-primary" />
                                         ) : (
-                                            <FaRegEyeSlash className="w-5 h-5 md:w-6 md:h-6 text-gray-600" />
+                                            <FaRegEyeSlash className="w-5 h-5 md:w-6 md:h-6 text-text-muted" />
                                         )}
                                     </button>
                                 </div>
                             </motion.div>
 
-                            <motion.div variants={fieldVariants} className="flex items-center justify-between text-base text-[#666666]">
+                            <motion.div variants={fieldVariants} className="flex items-center justify-between text-base text-text-muted">
                                 <label className="flex items-center gap-2 cursor-pointer">
                                     <input
                                         type="checkbox"
@@ -247,10 +247,10 @@ export default function LoginForm() {
                                         checked={rememberMe}
                                         onChange={(e) => setRememberMe(e.target.checked)}
                                     />
-                                    <span className="font-medium text-[#666666]">Remember me</span>
+                                    <span className="font-medium text-text-muted">Remember me</span>
                                 </label>
 
-                                <Link href="/forgot-password" className="underline text-[#666666] hover:text-secondary">
+                                <Link href="/forgot-password" className="underline text-text-muted hover:text-secondary">
                                     Forgot Password?
                                 </Link>
                             </motion.div>
@@ -259,7 +259,7 @@ export default function LoginForm() {
                                 <motion.button
                                     id="login-submit-btn"
                                     type="submit"
-                                    className={`w-full text-lg text-white rounded-md px-5 py-3 ${isLoading ? 'bg-primary/70 cursor-not-allowed' : 'bg-primary hover:bg-secondary'
+                                    className={`w-full text-lg rounded-md px-5 py-3 ${isLoading ? 'bg-primary-muted cursor-not-allowed' : 'bg-primary hover:bg-primary-hover text-bg-1'
                                         }`}
                                     variants={buttonVariants}
                                     initial="idle"

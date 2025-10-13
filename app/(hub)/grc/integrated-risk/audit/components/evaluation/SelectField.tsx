@@ -42,7 +42,7 @@ export default function SelectField({
         <SelectValue placeholder={placeholder} />
       </SelectTrigger>
       {hasLabels ? (
-        <SelectContent className="bg-[#fff]">
+        <SelectContent className="bg-bg-2">
           {options.map((opt) => (
             <SelectItem key={opt.value} value={opt.value}>
               {opt.label}
@@ -50,7 +50,7 @@ export default function SelectField({
           ))}
         </SelectContent>
       ) : (
-        <SelectContent className="bg-[#fff]">
+        <SelectContent className="bg-bg-2">
           <SelectItem value="">No data</SelectItem>
         </SelectContent>
       )}

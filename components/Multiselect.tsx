@@ -1,12 +1,12 @@
 "use client";
 
-import { Check, ChevronsUpDown, X } from "lucide-react";
-import * as React from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Command, CommandEmpty, CommandInput, CommandItem, CommandList } from "@/components/ui/command";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
+import { Check, ChevronsUpDown, X } from "lucide-react";
+import * as React from "react";
 
 interface Option {
   value: string;
@@ -49,7 +49,7 @@ export function MultiSelect({ data, value, onChange, placeholder }: MultiSelectP
                   <Badge
                     key={val}
                     variant="secondary"
-                    className="flex items-center gap-1 bg-[#E0E0E0] dark:bg-[#3B3B3B] text-[#1F1F1F] dark:text-[#E5E5E5] px-2 py-1"
+                    className="flex items-center gap-1 bg-bg-4 text-text px-2 py-1"
                   >
                     {opt?.label ?? val}
                     <X
@@ -69,7 +69,7 @@ export function MultiSelect({ data, value, onChange, placeholder }: MultiSelectP
           <ChevronsUpDown className="ml-2 h-4 w-4 opacity-50 shrink-0" />
         </Button>
       </PopoverTrigger>
-      <PopoverContent className="w-[250px] bg-white dark:bg-[#1F1F1F] p-0">
+      <PopoverContent className="w-[250px] bg-bg-2 p-0">
         <Command>
           <CommandInput placeholder="Search..." />
           <CommandList>

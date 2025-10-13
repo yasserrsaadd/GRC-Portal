@@ -48,7 +48,7 @@ const Page = () => {
           onValueChange={(v) => setActive(v as TabValue)}
           className="w-full mt-2"
         >
-          <TabsList className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 w-full h-full gap-2 border border-subtle p-2 bg-white dark:bg-[#161616] text-muted">
+          <TabsList className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 w-full h-full gap-2 border border-subtle p-2 bg-white dark:bg-bg-2 text-muted">
             {tabs.map((tab) => (
               <TabsTrigger key={tab.value} value={tab.value} className={triggerClass}>
                 {tab.label}

@@ -1,14 +1,14 @@
 'use client';
 
-import { useState } from 'react';
-import { BsStars } from 'react-icons/bs';
-import { Bar, BarChart, CartesianGrid, ResponsiveContainer, XAxis, YAxis } from 'recharts';
 import { Button } from '@/components/common';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { type ChartConfig, ChartContainer, ChartTooltip } from '@/components/ui/chart';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import type { Question } from '@/lib/types/questionnaire.types';
+import { useState } from 'react';
+import { BsStars } from 'react-icons/bs';
+import { Bar, BarChart, CartesianGrid, ResponsiveContainer, XAxis, YAxis } from 'recharts';
 
 const AUTH_TOKEN = process.env.NEXT_PUBLIC_TOKEN;
 
@@ -91,7 +91,7 @@ function QuestionAnalysis({ analytics }: QuestionAnalysisProps) {
 
   const renderQuestionCard = (question: Question, index: number) => {
     const chartConfig: ChartConfig = {
-      responses: { label: 'Responses', color: '#07838F' },
+      responses: { label: 'Responses', color: 'var(--primary)' },
     };
 
     const CustomTooltipContent = ({ active, payload, label }: any) => {
@@ -115,8 +115,8 @@ function QuestionAnalysis({ analytics }: QuestionAnalysisProps) {
         <ul className="space-y-2">
           {question.textResponses.map((response, idx) => (
             <li key={idx} className="flex items-center space-x-3">
-              <Avatar className="h-6 w-6 flex-shrink-0  bg-[#E8F3FC]">
-                <AvatarFallback className="h-6 w-6 text-sm text-[#228BE6]">
+              <Avatar className="h-6 w-6 flex-shrink-0 bg-info-muted/20">
+                <AvatarFallback className="h-6 w-6 text-sm text-info">
                   {idx + 1}
                 </AvatarFallback>
               </Avatar>
@@ -149,7 +149,7 @@ function QuestionAnalysis({ analytics }: QuestionAnalysisProps) {
             <ChartContainer config={chartConfig} className="h-[300px] w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={chartData} margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
+                  <CartesianGrid strokeDasharray="3 3" stroke="var(--border-muted)" />
                   <XAxis
                     dataKey="option"
                     tickLine={false}
@@ -174,12 +174,12 @@ function QuestionAnalysis({ analytics }: QuestionAnalysisProps) {
     return (
       <Card
         key={question.questionId}
-        className="mb-6 bg-white shadow-sm rounded-md border-subtle p-4 dark:bg-[#161616]"
+        className="mb-6 bg-white shadow-sm rounded-md border-subtle p-4 dark:bg-bg-2"
       >
         <CardHeader className="p-0">
           <div className="flex items-center gap-4">
-            <Avatar className="h-8 w-8 flex-shrink-0 bg-[#E8F3FC]">
-              <AvatarFallback className="h-8 w-8 text-lg text-[#228BE6]">
+            <Avatar className="h-8 w-8 flex-shrink-0 bg-info-muted/20">
+              <AvatarFallback className="h-8 w-8 text-lg text-info">
                 {index + 1}
               </AvatarFallback>
             </Avatar>
@@ -195,7 +195,7 @@ function QuestionAnalysis({ analytics }: QuestionAnalysisProps) {
                 <Button
                   variant="PRIMARY"
                   size="sm"
-                  className="flex items-center gap-2 bg-[#cfe8e6] text-[#1C889C] hover:bg-[#cfe8e6]/90"
+                  className="flex items-center gap-2 bg-primary-muted/30 text-primary hover:bg-primary-muted/30/90"
                   onClick={() =>
                     handleGenerateSummary(question.questionText, question.textResponses || [])
                   }
@@ -220,11 +220,11 @@ function QuestionAnalysis({ analytics }: QuestionAnalysisProps) {
   return (
     <>
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="max-w-md bg-white dark:bg-[#161616]">
+        <DialogContent className="max-w-md bg-white dark:bg-bg-2">
           <DialogHeader>
             <DialogTitle>AI Summary for: {currentQuestionText}</DialogTitle>
           </DialogHeader>
-          <div className="bg-[#cfe8e6] rounded-md p-4">
+          <div className="bg-primary-muted/30 rounded-md p-4">
             <p className="text-sm dark:text-black">{aiSummary}</p>
           </div>
         </DialogContent>

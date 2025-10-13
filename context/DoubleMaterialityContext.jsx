@@ -4,12 +4,12 @@ import axios from "axios";
 import _ from "lodash";
 import { useRouter } from "next/navigation";
 import {
-  createContext,
-  useCallback,
-  useContext,
-  useEffect,
-  useMemo,
-  useState,
+    createContext,
+    useCallback,
+    useContext,
+    useEffect,
+    useMemo,
+    useState,
 } from "react";
 import { toast } from "sonner";
 
@@ -28,57 +28,57 @@ const DoubleMaterialityProvider = ({ children }) => {
 
   const readinessColorMap = {
     "Not Started": {
-      bg: "#AB020233",
-      border: "#AB0202",
-      text: "#AB0202",
+      bg: "var(--danger-muted)",
+      border: "var(--danger)",
+      text: "var(--danger)",
     },
     "Not Applicable": {
-      bg: "#e0e2e7",
-      border: "#667085",
-      text: "#667085",
+      bg: "var(--bg-4)",
+      border: "var(--border-strong)",
+      text: "var(--text-muted)",
     },
     "Initial Planning": {
-      bg: "#e9dff3",
-      border: "#9160C1",
-      text: "#9160C1",
+      bg: "var(--secondary-muted)",
+      border: "var(--secondary)",
+      text: "var(--secondary)",
     },
     "In Development": {
-      bg: "#ffeecd",
-      border: "#FFAB07",
-      text: "#FFAB07",
+      bg: "var(--warning-muted)",
+      border: "var(--warning)",
+      text: "var(--warning)",
     },
     "Partially Implemented": {
-      bg: "#d4e8fb",
-      border: "#298BED",
-      text: "#298BED",
+      bg: "var(--info-muted)",
+      border: "var(--info)",
+      text: "var(--info)",
     },
     "Fully Implemented": {
-      bg: "#e2f6e7",
-      border: "#01BD36",
-      text: "#01BD36",
+      bg: "var(--success-muted)",
+      border: "var(--success)",
+      text: "var(--success)",
     },
   };
 
   const prioritySelectColorMap = {
     Top: {
-      bg: "#AB02024D",
+      bg: "var(--danger-muted)",
       border: "",
-      text: "#AB0202",
+      text: "var(--danger)",
     },
     High: {
-      bg: "#ffd0b5",
-      border: "#ffedca",
-      text: "#ff6e1d",
+      bg: "var(--warning-muted)",
+      border: "var(--warning-muted)",
+      text: "var(--warning)",
     },
     Medium: {
-      bg: "#ffe6b5",
-      border: "#00C0A9",
-      text: "#ffb932",
+      bg: "var(--warning-muted)",
+      border: "var(--primary)",
+      text: "var(--warning)",
     },
     Low: {
-      bg: "#c7f1d3",
-      border: "#01BD36",
-      text: "#01BD36",
+      bg: "var(--success-muted)",
+      border: "var(--success)",
+      text: "var(--success)",
     },
   };
   const router = useRouter();

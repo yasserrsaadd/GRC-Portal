@@ -33,21 +33,21 @@ function ScreeningCard({ card }: ScreeningCardProps) {
         <div>
           <h3 className="font-bold text-[22px]">{name}</h3>
           <div className="flex gap-2 mt-2">
-            <p className="px-3 py-1.5 text-[#EA0B0B] bg-[#FFE9E9] rounded-full text-[12px]">
+            <p className="px-3 py-1.5 text-danger bg-danger-muted/20 rounded-full text-[12px]">
               {category}
             </p>
             <p
               className={`px-3 py-1.5 ${
                 priority === 'Low Risk'
-                  ? 'text-[#FBB90D] bg-[#FFF8E7]'
+                  ? 'text-warning bg-warning-muted/20'
                   : priority === 'High Risk'
-                    ? 'bg-[#007AFF26] text-[#0088FF]'
+                    ? 'bg-info-muted/20 text-info'
                     : ''
               } rounded-full text-[12px]`}
             >
               {priority}
             </p>
-            <p className="px-3 py-1.5 text-secondery bg-[#F2F2F7] rounded-full text-[12px]">
+            <p className="px-3 py-1.5 text-secondery bg-bg-4 rounded-full text-[12px]">
               {sector}
             </p>
           </div>
@@ -60,14 +60,14 @@ function ScreeningCard({ card }: ScreeningCardProps) {
 
       <div className="mt-4">
         <h4 className="font-bold text-[22px] text-start">AI Recommendation</h4>
-        <span className="block bg-[#E6F3F4] p-3 rounded-md mt-2 dark:text-black">
+        <span className="block bg-primary-muted/20 p-3 rounded-md mt-2 dark:text-black">
           {recommendation}
         </span>
       </div>
 
       <div className="mt-4">
         <h4 className="font-bold text-[22px] text-start">Green Flags</h4>
-        <ul className="bg-[#E6F3F4] p-3 rounded-md mt-2 dark:text-[#272727] flex flex-col gap-2">
+        <ul className="bg-primary-muted/20 p-3 rounded-md mt-2 dark:text-text flex flex-col gap-2">
           {greenFlags.map((item) => (
             <li key={item} className="flex gap-2 items-center font-semibold">
               <span className="p-1">

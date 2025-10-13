@@ -12,7 +12,7 @@ export default function QualityAssuranceSection() {
     <div className="border rounded-md">
       {/* Header */}
       <div
-        className="flex items-center justify-between bg-gray-50 px-4 py-2 cursor-pointer"
+        className="flex items-center justify-between bg-bg-4 px-4 py-2 cursor-pointer"
         onClick={() => setOpen(!open)}
       >
         <div className="flex items-center gap-2">

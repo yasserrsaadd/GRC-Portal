@@ -1,15 +1,15 @@
 'use client';
 
-import { Bar, BarChart, CartesianGrid, XAxis } from 'recharts';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import {
-  type ChartConfig,
-  ChartContainer,
-  ChartLegend,
-  ChartLegendContent,
-  ChartTooltip,
-  ChartTooltipContent,
+    type ChartConfig,
+    ChartContainer,
+    ChartLegend,
+    ChartLegendContent,
+    ChartTooltip,
+    ChartTooltipContent,
 } from '@/components/ui/chart';
+import { Bar, BarChart, CartesianGrid, XAxis } from 'recharts';
 
 const chartData = [
   { month: 'January', environmental: 15, social: 9, governance: 7 },
@@ -23,21 +23,21 @@ const chartData = [
 const chartConfig = {
   environmental: {
     label: 'Environmental',
-    color: '#00A69C',
+    color: 'var(--chart-1)',
   },
   social: {
     label: 'Social',
-    color: '#0074D9',
+    color: 'var(--chart-2)',
   },
   governance: {
     label: 'Governance',
-    color: '#FF851B',
+    color: 'var(--chart-3)',
   },
 } satisfies ChartConfig;
 
 function FeedbacksCharts() {
   return (
-    <div className="bg-white dark:bg-[#161616] rounded-md shadow-md">
+    <div className="bg-white dark:bg-bg-2 rounded-md shadow-md">
       <Card className="border-0 shadow-none h-[400px]">
         <CardHeader>
           <CardTitle>Feedback by Month</CardTitle>

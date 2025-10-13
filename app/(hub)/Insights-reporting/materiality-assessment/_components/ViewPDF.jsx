@@ -29,7 +29,7 @@
 //           </span>
 //         </Button>
 //       </DialogTrigger>
-//       <DialogContent className="!max-w-none !w-[90vw] !h-[90vh] !max-h-none bg-white dark:bg-[#2d2d2d] p-2 m-0">
+//       <DialogContent className="!max-w-none !w-[90vw] !h-[90vh] !max-h-none bg-white dark:bg-bg-3 p-2 m-0">
 //         <DialogHeader className="pb-2">
 //           <DialogTitle className="dark:text-white text-black text-lg">
 //             View Report

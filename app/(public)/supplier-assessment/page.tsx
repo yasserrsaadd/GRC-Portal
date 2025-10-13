@@ -198,11 +198,11 @@ const SupplierAssessment = () => {
           <div className="bg-white border-2 rounded-xl p-3">
             <div className="flex items-center w-full gap-2">
               <span
-                className="w-full h-4 bg-[#C7DDE0] rounded-md overflow-hidden relative block"
+                className="w-full h-4 bg-primary-muted rounded-md overflow-hidden relative block"
                 style={{ minWidth: 100 }}
               >
                 <span
-                  className="absolute left-0 top-0 h-full bg-[#07838F] rounded-md transition-all duration-300"
+                  className="absolute left-0 top-0 h-full bg-primary rounded-md transition-all duration-300"
                   style={{
                     width: `${((currentPage + 1) / totalQuestions) * 100}%`,
                     minWidth: 8,
@@ -246,8 +246,8 @@ const SupplierAssessment = () => {
                         text-left w-full rounded-lg border px-4 py-3 transition ${submitLoading ? "cursor-not-allowed bg-gray-400" : ""
                         }
                         ${currentQuestion?.answer === idx + 1
-                          ? "bg-[#F3FAFC] border-[#29919B] shadow-[0_0_0_2px_#29919B33]"
-                          : "bg-white border-gray-200 hover:border-[#29919B]"
+                          ? "bg-primary-muted/20 border-primary shadow-[0_0_0_2px_var(--primary-muted)]"
+                          : "bg-white border-gray-200 hover:border-primary"
                         }
                         flex flex-col focus:outline-none
                       `}
@@ -257,7 +257,7 @@ const SupplierAssessment = () => {
                           className={`
                             w-4 h-4 rounded-full border-2 flex-shrink-0 flex items-center justify-center mr-2
                             ${currentQuestion?.answer === idx + 1
-                              ? "border-[#29919B] bg-[#29919B]"
+                              ? "border-primary bg-primary"
                               : "border-gray-300 bg-white"
                             }
                           `}
@@ -266,7 +266,7 @@ const SupplierAssessment = () => {
                             <span className="block w-2 h-2 rounded-full bg-white" />
                           )}
                         </span>
-                        <span className="font-medium text-base text-[#222]">
+                        <span className="font-medium text-base text-text">
                           {option}
                         </span>
                       </div>

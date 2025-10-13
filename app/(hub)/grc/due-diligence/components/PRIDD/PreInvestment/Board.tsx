@@ -29,7 +29,7 @@ function Board() {
                 <FaPlus size={13} /> New Screening
               </Button>
             </DialogTrigger>
-            <DialogContent className="bg-white dark:bg-[#161616] border-subtle sm:max-w-2xl md:max-w-3xl">
+            <DialogContent className="bg-white dark:bg-bg-2 border-subtle sm:max-w-2xl md:max-w-3xl">
               <DialogHeader className="border-b-2 border-subtle pb-5">
                 <DialogTitle>Pre-Investment AI Analysis</DialogTitle>
               </DialogHeader>
