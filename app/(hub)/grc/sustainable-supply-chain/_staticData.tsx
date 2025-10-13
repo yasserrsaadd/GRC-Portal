@@ -1,13 +1,10 @@
 import { BiLeaf } from "react-icons/bi";
-import { RiGlobalLine } from "react-icons/ri";
-import { MdInsertChartOutlined } from "react-icons/md";
-
-import { IoMdCheckmarkCircleOutline } from "react-icons/io";
 import { CiShare2 } from "react-icons/ci";
-import { FaChartBar } from "react-icons/fa";
+import { FaChartBar, FaRegFileAlt } from "react-icons/fa";
+import { IoMdCheckmarkCircleOutline } from "react-icons/io";
 import { IoShieldOutline } from "react-icons/io5";
-import { FaRegFileAlt } from "react-icons/fa";
-import { MdOutlineFileDownload } from "react-icons/md";
+import { MdInsertChartOutlined, MdOutlineFileDownload } from "react-icons/md";
+import { RiGlobalLine } from "react-icons/ri";
 
 export const frameWorks = [
     {
@@ -93,15 +90,14 @@ export const KeyPlatformFeatures = [
 ];
 
 
-import { PiBuildingApartmentLight } from "react-icons/pi";
-import { PiUsersThree } from "react-icons/pi";
+import { PiBuildingApartmentLight, PiUsersThree } from "react-icons/pi";
 export const AssessmentTypeData = [
   {
     type: "internal",
     title: "Internal Assessment",
     subTitle:
       "Assess your own organization’s compliance and readiness for ChainSight Sustainable Procurement requirements.",
-    icon: <PiBuildingApartmentLight />,
+    icon: <PiBuildingApartmentLight size={24}/>,
     detailsList: [
       "Self-evaluation mode",
       "Internal compliance tracking",
@@ -113,7 +109,7 @@ export const AssessmentTypeData = [
     title: "Supplier Assessment",
     subTitle:
       "Evaluate supplier compliance and capabilities for ChainSight Sustainable Procurement requirements.",
-    icon: <PiUsersThree />,
+    icon: <PiUsersThree size={24}/>,
     detailsList: [
       "Supplier evaluation mode",
       "Shareable assessment URLs",
@@ -121,3 +117,61 @@ export const AssessmentTypeData = [
     ],
   },
 ];
+
+
+export const sustainableSectorsData = [
+    "Agriculture",
+    "Automotive",
+    "Aerospace & Defense",
+    "Chemicals",
+    "Construction",
+    "Consumer Goods",
+    "Education",
+    "Energy & Utilities",
+    "Financial Services",
+    "Food & Beverage",
+    "Government",
+    "Healthcare",
+    "Hospitality & Leisure",
+    "Industrial Manufacturing",
+    "IT & Technology",
+    "Logistics & Transportation",
+    "Media & Communications",
+    "Mining & Metals",
+    "Pharmaceuticals",
+    "Real Estate",
+    "Retail & Wholesale",
+    "Other",
+  ]
+
+export const sustainableCompanySizeData = ["Micro", "Small", "Medium", "Large", "Enterprise"]
+export const sustainableRelationshipData = [
+    "Strategic",
+    "Preferred",
+    "Approved",
+    "Potential",
+    "High-Risk",
+  ]
+
+
+export  const overviewCards = [
+    {
+      title: "Framework Details",
+      items: [
+        "Categories: 6",
+        "Questions: 30",
+        "Estimated Time: 45-60 minutes",
+        "Applicability: All industries and supplier types",
+      ],
+    },
+    {
+      title: "Maturity Levels",
+      items: [
+        "Beginning (1-2)",
+        "Developing (2-3)",
+        "Maturing (3-4)",
+        "Advanced (4-5)",
+        "Leading (5)",
+      ],
+    },
+  ];

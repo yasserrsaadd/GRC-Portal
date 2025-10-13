@@ -1,7 +1,12 @@
 {
   "compilerOptions": {
-    "target": "ES2017",
-    "lib": ["dom", "dom.iterable", "esnext"],
+    "types": ["jest", "node", "@testing-library/jest-dom"],
+    "target": "ESNext",
+    "lib": [
+      "dom",
+      "dom.iterable",
+      "esnext"
+    ],
     "allowJs": true,
     "skipLibCheck": true,
     "strict": true,
@@ -11,6 +16,8 @@
     "moduleResolution": "bundler",
     "resolveJsonModule": true,
     "isolatedModules": true,
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
     "jsx": "preserve",
     "incremental": true,
     "plugins": [
@@ -19,8 +26,12 @@
       }
     ],
     "paths": {
-      "@/*": ["./*"],
-      "@types/*": ["./lib/types/*"]
+      "@/*": [
+        "./*"
+      ],
+      "@types/*": [
+        "./lib/types/*"
+      ]
     }
   },
   "include": [
@@ -28,7 +39,13 @@
     "**/*.ts",
     "**/*.tsx",
     ".next/types/**/*.ts",
-    "next-sitemap.config.ts"
+    "next-sitemap.config.ts",
+    "examples/UserSelectExample.jsx"
   ],
-  "exclude": ["node_modules", "next-sitemap.config.ts", "dist-sitemap/**"]
+  "exclude": [
+    "node_modules",
+    "next-sitemap.config.ts",
+    "dist-sitemap/**",
+    "cypress/**"
+  ]
 }

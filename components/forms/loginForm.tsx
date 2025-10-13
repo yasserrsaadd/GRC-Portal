@@ -1,13 +1,13 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import { AnimatePresence, motion, type Variants } from 'framer-motion';
 import Image from 'next/image';
 import Link from 'next/link';
-import { motion, AnimatePresence } from 'framer-motion';
-import { FaRegEye, FaRegEyeSlash } from 'react-icons/fa';
 import { useRouter } from 'next/navigation';
+import type React from 'react';
+import { useEffect, useState } from 'react';
+import { FaRegEye, FaRegEyeSlash } from 'react-icons/fa';
 import { useAuthStore } from '@/lib/stores/authStore';
-import { Variants } from 'framer-motion';
 
 export default function LoginForm() {
     const router = useRouter();
@@ -20,7 +20,7 @@ export default function LoginForm() {
 
     // Redirect when already authenticated
     useEffect(() => {
-        if (isAuthenticated) router.replace('/hub');
+        if (isAuthenticated) router.replace('/');
     }, [isAuthenticated, router]);
 
     // Enter key to submit (when focus is not inside form)

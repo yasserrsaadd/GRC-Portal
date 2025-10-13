@@ -1,9 +1,11 @@
 "use client";
-import { useState } from "react";
 import { motion } from "framer-motion";
-import { FiCheckCircle, FiClipboard, FiSearch, FiRefreshCcw } from "react-icons/fi";
-import AuditPlanningPage from "./planing";
+import { useState } from "react";
+import { FiCheckCircle, FiClipboard, FiRefreshCcw, FiSearch } from "react-icons/fi";
 import ControlsEvaluationForm from "./evaluation/ControlsEvaluationForm";
+import Findings from "./findings";
+import Followup from "./followup";
+import AuditPlanningPage from "./planing";
 
 const steps = [
   { title: "Audit Planning", icon: <FiCheckCircle className="h-6 w-6" /> },
@@ -19,64 +21,54 @@ function StepContent({ stepIndex }: { stepIndex: number }) {
     case 1:
       return <ControlsEvaluationForm />;
     case 2:
-      return <div className="p-6">✅ Content of Findings</div>;
+      return <Findings />;
     case 3:
-      return <div className="p-6">🔄 Content of Follow-Up Management</div>;
+      return <Followup />;
     default:
-      return <div className="p-6">Select a step</div>;
+      return <AuditPlanningPage />;
   }
 }
 
 export default function AuditSystemSteps() {
   const [activeStep, setActiveStep] = useState(0);
-
   const progress = [10, 10, 10, 10];
 
   return (
     <div className="w-full flex flex-col items-center bg-color-primary p-0">
-      {/* Steps Navbar */}
-      <div className="flex w-full max-w-6xl justify-between gap-4">
+      <div className="flex w-full justify-between gap-4 overflow-x-auto">
         {steps.map((step, index) => (
-          <div
-            key={index}
-            className="flex flex-col items-center w-full relative"
-          >
+          <div key={index} className="flex flex-col items-center w-full md:flex-1 relative">
             <button
               type="button"
               onClick={() => setActiveStep(index)}
-              className={`relative border-color-default cursor-pointer flex items-center gap-3 rounded-xl px-5 py-3 shadow-sm border w-full text-left
-                ${
-                  activeStep === index
-                    ? "bg-color-section"
-                    : "border border-color-default bg-color-page"
+              className={`relative border-[#07838f] cursor-pointer flex items-center gap-3 rounded-xl px-5 py-3 shadow-sm border w-full text-left
+                ${activeStep === index
+                  ? "bg-color-section"
+                  : "border border-color-default bg-color-page"
                 }
                 focus:outline-color-default`}
             >
-              {/* Left Border Highlight */}
               {activeStep === index && (
                 <motion.div
                   layoutId="active-border"
-                  className="absolute inset-0 border-l-6 border-color-default rounded-l-xl"
+                  className="absolute inset-0 border-l-8 border-[#07838f] rounded-l-xl"
                   transition={{ type: "spring", stiffness: 300, damping: 30 }}
                 />
               )}
-
               <div
                 className={`flex h-10 w-10 items-center justify-center rounded-full z-10
-                  ${
-                    activeStep === index
-                      ? "bg-color-page text-color-primary"
-                      : "bg-color-section text-color-secondery"
+                  ${activeStep === index
+                    ? "bg-color-page text-color-primary"
+                    : "bg-color-section text-[#07838f]"
                   }`}
               >
                 {step.icon}
               </div>
               <span
-                className={`font-medium whitespace-nowrap z-10
-                  ${
-                    activeStep === index
-                      ? "text-color-primary"
-                      : "text-color-secondery"
+                className={`font-medium whitespace-nowrap z-10 text-[#07838f]
+                  ${activeStep === index
+                    ? "text-color-primary"
+                    : "text-color-secondery"
                   }`}
               >
                 {step.title}
@@ -96,13 +88,12 @@ export default function AuditSystemSteps() {
         ))}
       </div>
 
-      {/* Step Content */}
       <motion.div
         key={activeStep}
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.3 }}
-        className="w-full max-w-6xl mt-8 border rounded-xl shadow-sm"
+        className="w-full mt-8 rounded-xl"
       >
         <StepContent stepIndex={activeStep} />
       </motion.div>

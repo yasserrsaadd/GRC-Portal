@@ -1,22 +1,19 @@
-'use client';
+import Request from "./request";
 
-import APIClient from "./client";
-
-class Auth extends APIClient {
-  token: string | null = null;  
-  constructor() {
-    super({ baseURL: process.env.NEXT_PUBLIC_AUTH_URL || 'http://localhost:3000' });
-  }
-  clearTokens() { this.token = null; }
+class Auth {
+  clearTokens() { Request.clearTokens(); }
 
   async login(credentials: { email: string; password: string }) {
-    const res = await this.post(`/auth/token`, credentials);
+    const res = await Request.post(`auth/api/v1/auth/token`, credentials);
     return { success: res.success, data: res.data, error: res.message };
   }
   async logout() {
-    const res = await this.post(`/auth/logout`);
+    const res = await Request.post(`auth/api/v1/auth/logout`);
     return { success: res.success, data: res.data, error: res.message };
   }
+  async setTokens(tokens: { accessToken: string; refreshToken: string }, rememberMe: boolean) {
+    Request.setTokens(tokens, rememberMe);
+  }
 }
-const auth = new Auth();
-export default auth;
+
+export default Auth;

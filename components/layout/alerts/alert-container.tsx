@@ -1,6 +1,6 @@
 'use client';
 
-import { FC, MouseEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { type FC, type MouseEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useAlert } from '@/context/alert-context';
 import { AlertItem } from './alert-item';
 

@@ -1,0 +1,122 @@
+import Request from "./request";
+
+export interface QuickCapAssignmentForm {
+  title?: string;
+  evaluation?: string;
+  evidence?: any | null;
+  finding_id?: string;
+  due_at: string | Date | null;
+  priority: string | undefined;
+  owner_id: number | string| undefined;
+  id?: number | undefined;
+  status?: string | undefined
+}
+
+export interface RemediationStatusUpdate {
+  remediation_ids: number[];
+  status?: string;
+}
+
+interface FindingFormData {
+  title: string;
+  description: string;
+  evaluation_id: string;
+  owner_id?: string | number | undefined;
+  evidence?: any | null;
+  gap: string;
+  riskLevel: string;
+  recommendations: string;
+  remediation_actions: string;
+  status: string;
+  due_date: string;
+}
+
+
+
+
+
+class Audit {
+  // Add your API methods here
+  // Example:
+  async getFinings() {
+    const response = await Request.get('/audit-management/findings');
+    return response.data;
+  }
+
+
+  async getUsers() {
+    const response = await Request.get('/audit-management/suggestions/users');
+    return response.data;
+  }
+
+
+  async createRemediation(data: QuickCapAssignmentForm,queryParams?: string) {
+    const response = await Request.post(`/audit-management/remediations${queryParams}`, data);
+    return response.data;
+  }
+
+
+  async getRemediation(queryParams?: string) {
+    const response = await Request.get(`/audit-management/remediations${queryParams || ''}`);
+    return response.data;
+  }
+  
+  
+  async updateRemediationStatus(data: RemediationStatusUpdate) {
+    const response = await Request.put(`/audit-management/remediations/bulk/status`,data);
+    return response.data;
+  }
+
+
+  async updateRemediationData(id: number,data: QuickCapAssignmentForm) {
+    const response = await Request.patch(`/audit-management/remediations/${id}`,data);
+    return response.data;
+  }
+
+  
+  async deleteRemediations(data: RemediationStatusUpdate) {
+    const response = await Request.post(`/audit-management/remediations/bulk/delete`,data);
+    return response.data;
+  }
+  
+  async createFinding(data: FindingFormData) {
+    try {
+      const response = await Request.post(`/audit-management/findings`, data);
+      return response.data;
+    } catch (error) {
+      return error;
+    }
+  }
+  
+  async createWorkPaper(data: FormData) {
+    try {
+      const response = await Request.post(`/audit-management/working-papers`, data);
+      return response.data;
+    } catch (error) {
+      return error;
+    }
+  }
+  
+  async getWorkPaper() {
+    try {
+      const response = await Request.get(`/audit-management/working-papers`);
+      return response.data;
+    } catch (error) {
+      return error;
+    }
+  }
+  
+  async getFinding() {
+    const response = await Request.get(`/audit-management/findings`);
+    return response.data;
+  }
+  
+  async getRelatedStrategiesData() {
+    const response = await Request.get(`/audit-management/evaluations`);
+    return response.data;
+  }
+
+  
+}
+
+export default Audit;

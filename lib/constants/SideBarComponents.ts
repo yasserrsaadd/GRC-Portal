@@ -1,30 +1,30 @@
-import { FC, SVGProps } from 'react';
+import type { FC, SVGProps } from 'react';
 import {
+  AnalyticsReporting,
+  Auditicon,
+  CarbonIcon,
   ConnectorsIcon,
   CSRDReadinessIcon,
+  DataFoundationIcon,
+  DataValidationIcon,
   DecarbonisationIcon,
+  DocumentCenterIcon,
   DocVaultIcon,
   DoubleMaterialityIcon,
   EmissionsCalculationIcon,
+  FinancedEmissionsIcon,
+  GrcIcon,
+  GreenHubIcons,
   GreenSightIcon,
+  IoIosWarning,
+  IROIdentification,
+  MitigationStrategies,
   NewIssbReportingSuiteIcon,
+  ReportingIcon,
   SDGAlignmentIcon,
   StakeholderEngagementIcon,
   SupplyChainIcon,
-  FinancedEmissionsIcon,
-  DataValidationIcon,
   UserDashboardIcon,
-  CarbonIcon,
-  GrcIcon,
-  MitigationStrategies,
-  IROIdentification,
-  Auditicon,
-  AnalyticsReporting,
-  DataFoundationIcon,
-  DocumentCenterIcon,
-  GreenHubIcons,
-  ReportingIcon,
-  IoIosWarning,
 } from '@/public/assets/ImageSVG';
 
 // Define a type for SVG components that require a color prop
@@ -106,7 +106,7 @@ export const GetStart: MenuSection[] = [
       {
         Icon: MitigationStrategies,
         title: 'Due Diligence',
-        url: '/Grc/due-diligence',
+        url: '/grc/due-diligence',
       },
       // csrd readniess + issb readniess
       {
@@ -127,7 +127,7 @@ export const GetStart: MenuSection[] = [
       {
         Icon: AnalyticsReporting,
         title: 'Sustainable Supply Chain',
-        url: '/Grc/sustainableSupplyChain',
+        url: '/grc/sustainable-supply-chain',
       },
     ],
   },
@@ -141,32 +141,32 @@ export const GetStart: MenuSection[] = [
       {
         Icon: GreenSightIcon,
         title: 'Sustain360',
-        url: '/Insights-reporing/greensight',
+        url: '/Insights-Insights-reporting/greensight',
       },
       {
         Icon: StakeholderEngagementIcon,
         title: 'Stakeholder Engagement',
-        url: '/Insights-reporing/stakholder-engagment',
+        url: '/Insights-reporting/stakeholder-engagement',
       },
       {
         Icon: DoubleMaterialityIcon,
         title: 'Materiality Assessment',
-        url: '/Insights-reporing/materiality-assessment',
+        url: '/Insights-reporting/materiality-assessment',
       },
       {
         Icon: NewIssbReportingSuiteIcon,
         title: 'ESG Reporting Suite',
-        url: '/Insights-reporing/esg-reporting-suite',
+        url: '/Insights-reporting/esg-reporting-suite',
       },
       {
         Icon: CSRDReadinessIcon,
         title: 'FinanceGuard',
-        url: '/Insights-reporing/financeguard',
+        url: '/Insights-reporting/financeguard',
       },
       {
         Icon: CSRDReadinessIcon,
         title: 'SDG & Impact',
-        url: '/Insights-reporing/sdg-impact',
+        url: '/Insights-reporting/sdg-impact',
       },
     ],
   },

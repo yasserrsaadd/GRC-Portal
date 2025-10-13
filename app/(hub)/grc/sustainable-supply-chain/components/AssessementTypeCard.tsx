@@ -1,4 +1,4 @@
-import React from 'react'
+import type React from 'react'
 import { FaCheckCircle } from 'react-icons/fa'
 import { FaArrowRightLong } from "react-icons/fa6";
 
@@ -16,7 +16,7 @@ const AssessementTypeCard: React.FC<AssessementTypeCardProps> = ({ clickFunction
       onClick={() => clickFunction(type)}
       className="relative cursor-pointer rounded-3xl w-full border-2 p-6 shadow-sm transition-all text-left"
     >
-      <div className="flex justify-center items-center w-16 h-16 rounded-full mb-4">
+      <div className="flex bg-inset justify-center items-center w-16 h-16 rounded-full mb-4">
         {icon}
       </div>
       <h2 className="text-[22px] font-semibold mb-1">

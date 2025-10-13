@@ -1,0 +1,167 @@
+import { useEffect, useMemo, useRef } from "react";
+import {
+  IoIosCheckmarkCircle,
+  IoIosCheckmarkCircleOutline,
+} from "react-icons/io";
+import io from "socket.io-client";
+import {
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion"
+import Comments from "./Comments";
+import Details from "./Details";
+import Evidence from "./Evidence";
+import Framework from "./Framework";
+import Performance from "./Performance";
+import QualityAssurance from "./QualityAssurance";
+import { TextAreaGroup } from "./TextAreaGroup";
+
+const ISSB_API_URL = process.env.NEXT_PUBLIC_ISSB_URL;
+const AUTH_TOKEN = process.env.NEXT_PUBLIC_TOKEN;
+
+export function AccordionItemComponent({
+  value,
+  title,
+  reportId,
+  subtitle,
+  questions,
+  titleID,
+  setSections,
+  visibility = {
+    details: true,
+    evidence: true,
+    framework: true,
+    remarks: true,
+    performance: true,
+    qualityAssurance: true,
+  },
+  detailsData,
+  topicId,
+  topicReviewers,
+  topicDueDate,
+  double_materiality_uid,
+  topicComments,
+  quantitative_metrics,
+  qualitative_metrics,
+  quality_assurance,
+  framework_requirements,
+  xbrl_tags,
+  evidences,
+}) {
+  const isComplete = useMemo(() => {
+    return questions.every((disclosure) => disclosure.disclosure_text?.trim());
+  }, [questions]);
+  const socketRef = useRef(null);
+
+  // Set up Socket.IO
+  useEffect(() => {
+    if (!AUTH_TOKEN) {
+      return;
+    }
+
+    const initialize = async () => {
+      socketRef.current = io(
+        ISSB_API_URL,
+        {
+          path: "/socket.io/",
+          reconnection: true,
+          reconnectionAttempts: Infinity,
+          randomizationFactor: 0.5,
+          auth: { token: `Bearer ${AUTH_TOKEN}` },
+          withCredentials: true,
+          extraHeaders: { Authorization: `Bearer ${AUTH_TOKEN}` },
+        }
+      );
+
+      socketRef.current.on("connect", () => {
+        // socketRef.current.emit("join_disclosure", { disclosure_id: id });
+      });
+
+      socketRef.current.on("connect_error", (error) => {
+        console.error("[Socket.IO] Connection error:", error.message);
+      });
+
+      socketRef.current.on("disconnect", (reason) => {
+        console.log("[Socket.IO] Disconnected from server:", reason);
+      });
+    };
+
+    initialize();
+
+    return () => {
+      if (socketRef.current) {
+        socketRef.current.disconnect();
+        socketRef.current = null;
+      }
+    };
+  }, []);
+
+  return (
+    <AccordionItem value={value} className="border-0">
+      <AccordionTrigger className="font-semibold text-[#272727] dark:text-[#E6F2F4] bg-[#E6F2F4] dark:bg-[#555555] p-2 mb-2 cursor-pointer hover:no-underline">
+        <span className="w-full flex gap-2 items-center">
+          {isComplete ? (
+            <IoIosCheckmarkCircle className="inline text-[#07838F]" />
+          ) : (
+            <IoIosCheckmarkCircleOutline className="inline text-[#07838FCC] dark:text-[#E6F2F4]" />
+          )}
+          {titleID} {title}
+        </span>
+      </AccordionTrigger>
+      <AccordionContent>
+        {subtitle && <p className="text-[#494949] dark:text-white font-semibold">{subtitle}</p>}
+        <div className="gap-4 flex flex-col text-[#272727]">
+          {questions.map((question) => (
+            <TextAreaGroup
+              socketRef={socketRef}
+              key={question.id}
+              id={question.id}
+              reportId={reportId}
+              label={question.requirement_text}
+              question={question}
+              value={question.disclosure_text || ""}
+              setSections={setSections}
+            />
+          ))}
+        </div>
+
+        {visibility.details && (
+          <Details
+            topicId={topicId}
+            topicReviewers={topicReviewers}
+            detailsData={detailsData}
+            topicDueDate={topicDueDate}
+            double_materiality_uid={double_materiality_uid}
+            xbrl_tags={xbrl_tags}
+          />
+        )}
+
+        {visibility.remarks && (
+          <Comments topicId={topicId} topicCommentsAttr={topicComments} />
+        )}
+
+        {visibility.evidence && <Evidence topicId={topicId} evidences={evidences} />}
+
+        {visibility.performance && (
+          <Performance
+            topicId={topicId}
+            quantitative_metrics={quantitative_metrics}
+            qualitative_metrics={qualitative_metrics}
+          />
+        )}
+
+        {visibility.qualityAssurance && (
+          <QualityAssurance
+            topicId={topicId}
+            quality_assurance={quality_assurance}
+          />
+        )}
+
+        {visibility.framework && (
+          <Framework framework_requirements={framework_requirements} />
+        )}
+      </AccordionContent>
+    </AccordionItem>
+  );
+}

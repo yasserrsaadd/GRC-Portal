@@ -1,8 +1,8 @@
 'use client';
 
 import { Moon, Sun } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 import { useTheme } from './theme-provider';
-import { Button } from '@/components/common';
 
 export function ThemeToggle() {
   const { setTheme, theme } = useTheme();
@@ -13,10 +13,8 @@ export function ThemeToggle() {
 
   return (
     <Button
-      variant="ghost"
-      size="icon"
       onClick={toggleTheme}
-      className="w-9 h-9 transition-colors"
+      className="w-full h-8 transition-colors flex items-center justify-center text-[#07838F] dark:text-[#0FC1C8] cursor-pointer"
     >
       <Moon className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[1.2rem] w-[1.2rem] rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
       <Sun className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[1.2rem] w-[1.2rem] rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />

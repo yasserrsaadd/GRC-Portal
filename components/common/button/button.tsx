@@ -1,5 +1,5 @@
+import { type ButtonProps, ButtonVariant } from "@/lib/types";
 import { cn, normalizeVariant } from "@/lib/utils";
-import { ButtonProps, ButtonVariant } from "@/lib/types";
 
 const variantStyles: Record<ButtonVariant, string> = {
   [ButtonVariant.Primary]: "bg-accent text-on-accent hover:bg-accent-hover",

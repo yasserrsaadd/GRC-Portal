@@ -1,4 +1,5 @@
-import React from 'react';
+import type React from 'react';
+
 type FormFieldProps = {
   label: string;
   children: React.ReactNode;

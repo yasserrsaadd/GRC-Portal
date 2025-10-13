@@ -2,19 +2,19 @@
 'use client';
 
 import { create } from 'zustand';
-import { persist, createJSONStorage } from 'zustand/middleware';
-import { Auth } from '@/lib/api'; // your API singleton with login(), setTokens(), clearTokens()
-import { CurrentUser } from '@/lib/types/user';
-import { getCurrentUser } from '@/services/currentUserService';
+import { createJSONStorage, persist } from 'zustand/middleware';
+import Requests from '@/lib/api'; // your API singleton with login(), setTokens(), clearTokens()
 
+
+type User = { id: string; email: string; name?: string } | null;
 interface AuthState {
-    user: CurrentUser | null;
     accessToken: string | null;
     isAuthenticated: boolean;
     isLoading: boolean;
     error: string | null;
+    user: User;
+    // eslint-disable-next-line no-unused-vars
     login: (email: string, password: string, rememberMe?: boolean) => Promise<void>;
-    fetchCurrentUser: () => Promise<void>;
     logout: () => void;
     clearError: () => void;
 }
@@ -59,24 +59,19 @@ export const useAuthStore = create<AuthState>()(
                     }
 
                     // Call your backend for login
-                    const res = await Auth.login({ email, password });
+                    const res = await Requests.Auth.login({ email, password });
                     console.log(res);
                     if (!res.success || !res.data?.access_token) {
                         throw new Error((res as any)?.error?.message || 'Invalid credentials');
                     }
 
                     // Save tokens in API client for subsequent requests
-                    Auth.setTokens(
+                    Requests.Auth.setTokens(
                         { accessToken: res.data.access_token, refreshToken: res.data.refresh_token },
                         rememberMe
                     );
 
-                    // Store access token temporarily in state
-                    set({ accessToken: res.data.access_token });
 
-                    // Fetch current user data from the API
-                    await useAuthStore.getState().fetchCurrentUser();
-                    
                     set({
                         isAuthenticated: true,
                         isLoading: false,
@@ -91,28 +86,9 @@ export const useAuthStore = create<AuthState>()(
                 }
             },
 
-            fetchCurrentUser: async () => {
-                try {
-                    const accessToken = useAuthStore.getState().accessToken;
-                    if (!accessToken) {
-                        throw new Error('No access token available');
-                    }
-
-                    const userData = await getCurrentUser(accessToken);
-                    
-                    set({
-                        user: userData.user,
-                    });
-                } catch (e: any) {
-                    console.error('Failed to fetch current user:', e);
-                    set({
-                        error: e?.message || 'Failed to fetch user data',
-                    });
-                }
-            },
 
             logout: () => {
-                Auth.clearTokens();
+                Requests.Auth.clearTokens();
                 if (typeof window !== 'undefined') {
                     localStorage.removeItem('auth:remember');
                 }

@@ -1,11 +1,11 @@
 // src/lib/stores/popupStore.ts
 'use client';
 
+import { nanoid } from 'nanoid';
+import type { ReactNode } from 'react';
 import { create } from 'zustand';
 import { subscribeWithSelector } from 'zustand/middleware';
-import { nanoid } from 'nanoid';
-import { ReactNode } from 'react';
-import { PopupOptions, PopupConfig, PopupItem } from '@/lib/types/popup.types';
+import type { PopupConfig, PopupItem, PopupOptions } from '@/lib/types/popup.types';
 
 interface PopupStoreState {
   popups: PopupItem[];

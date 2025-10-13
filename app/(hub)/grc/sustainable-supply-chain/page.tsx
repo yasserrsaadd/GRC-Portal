@@ -1,7 +1,8 @@
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import React from 'react'
-import FrameWorkCard from './components/FrameWorkCard'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { frameWorks, KeyPlatformFeatures } from './_staticData'
+import FrameWorkCard from './components/FrameWorkCard'
+import SustinableSupplyChainReporting from './components/SustinableSupplyChainReporting'
 
 const SustinableSupplyChain = () => {
   return (
@@ -52,7 +53,9 @@ const SustinableSupplyChain = () => {
             </div>
           </div>
         </TabsContent>
-        <TabsContent value="Reporting">Change your password here.</TabsContent>
+        <TabsContent value="Reporting">
+          <SustinableSupplyChainReporting />
+        </TabsContent>
       </Tabs>
     </div>
   )
