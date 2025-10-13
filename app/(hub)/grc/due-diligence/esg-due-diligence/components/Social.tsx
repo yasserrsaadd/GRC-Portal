@@ -37,8 +37,8 @@ function Social({ data, isLoading, onUpdate }: SocialProps) {
           </div>
         </div>
         <p className="text-sm text-muted-foreground">
-          {data.topics.length} topics •{' '}
-          {data.topics.reduce((acc, t) => acc + t.questions.length, 0)} questions
+          {data.topics.length} Topics •{' '}
+          {data.topics.reduce((acc, t) => acc + t.questions.length, 0)} Questions
         </p>
       </div>
 

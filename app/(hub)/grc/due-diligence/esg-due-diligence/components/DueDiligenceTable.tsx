@@ -15,6 +15,7 @@ import { ReadinessLevel } from '@/lib/constants/readiness-config';
 import { Category } from '@/lib/types/ddiligence.types';
 import { ArrowDown, Loader2, Search } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { INPUT_CLASS } from '../../components/DueDiliStyles';
 import { EvidenceUpload } from './EvidenceUpload';
 import { OwnerSelect } from './OwnerSelect';
 import { ReadinessSelect } from './ReadinessSelect';
@@ -164,10 +165,12 @@ export function DueDiligenceTable({ data, categoryName, onDataUpdate }: DueDilig
         description: 'Evidence uploaded successfully',
       });
 
-      const fileArray = Object.entries(uploadedFiles).map(([name, url]) => ({
-        name,
-        url: url as string,
-      }));
+      const fileArray: { name: string; url: string }[] = Object.entries(uploadedFiles).map(
+        ([name, url]) => ({
+          name,
+          url: url as string,
+        }),
+      );
 
       const updatedTopics = modifiedData.topics.map((topic) => {
         if (topic.id === topicId) {
@@ -176,7 +179,13 @@ export function DueDiligenceTable({ data, categoryName, onDataUpdate }: DueDilig
             questions: topic.questions.map((q) => {
               if (q.id === questionId) {
                 const existingUrl = q.evidence?.[1] || null;
-                return { ...q, evidence: [fileArray, existingUrl] };
+                return {
+                  ...q,
+                  evidence: [fileArray, existingUrl] as [
+                    { name: string; url: string }[] | null,
+                    string | null,
+                  ],
+                };
               }
               return q;
             }),
@@ -212,7 +221,12 @@ export function DueDiligenceTable({ data, categoryName, onDataUpdate }: DueDilig
         return {
           ...topic,
           questions: topic.questions.map((q) =>
-            q.id === questionId ? { ...q, evidence: null } : q,
+            q.id === questionId
+              ? {
+                  ...q,
+                  evidence: [null, null] as [{ name: string; url: string }[] | null, string | null],
+                }
+              : q,
           ),
         };
       }
@@ -310,7 +324,7 @@ export function DueDiligenceTable({ data, categoryName, onDataUpdate }: DueDilig
             placeholder="Search by Topic Area..."
             value={searchValue}
             onChange={(e) => setSearchValue(e.target.value)}
-            className="pl-10"
+            className={`${INPUT_CLASS} pl-10`}
           />
           <Search size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
         </div>
@@ -320,7 +334,7 @@ export function DueDiligenceTable({ data, categoryName, onDataUpdate }: DueDilig
       <div className="bg-white dark:bg-[#161616] border border-subtle rounded-lg p-4 overflow-x-auto">
         <div className="w-full">
           <Table className="w-full">
-            <TableHeader>
+            <TableHeader className="[&_tr]:border-subtle">
               <TableRow>
                 <TableHead className="w-[200px]">
                   <div className="flex items-center gap-2">
@@ -374,7 +388,7 @@ export function DueDiligenceTable({ data, categoryName, onDataUpdate }: DueDilig
                   const ownerNames = question.owner?.map((o) => o.user_name) || [];
 
                   return (
-                    <TableRow key={rowId}>
+                    <TableRow key={rowId} className="border-subtle">
                       {isFirstQuestion && (
                         <TableCell rowSpan={topic.questions.length} className="font-medium">
                           {topic.name}
@@ -448,7 +462,7 @@ export function DueDiligenceTable({ data, categoryName, onDataUpdate }: DueDilig
             variant="PRIMARY"
             onClick={saveData}
             disabled={isSaving}
-            className="min-w-[120px]"
+            className="min-w-[120px] flex gap-2 items-center justify-center text-lg"
           >
             {isSaving ? (
               <>

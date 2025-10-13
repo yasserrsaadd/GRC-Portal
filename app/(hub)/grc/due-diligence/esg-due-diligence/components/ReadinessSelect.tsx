@@ -8,6 +8,11 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { ReadinessLevel } from '@/lib/constants/readiness-config';
+import {
+  SELECT_CONTENT_CLASS,
+  SELECT_ITEM_CLASS,
+  SELECT_TRIGGER_CLASS,
+} from '../../components/DueDiliStyles';
 
 interface ReadinessSelectProps {
   value: number | null;
@@ -21,7 +26,7 @@ export function ReadinessSelect({ value, onChange }: ReadinessSelectProps) {
   return (
     <Select value={displayValue} onValueChange={onChange}>
       <SelectTrigger
-        className="w-[220px] border-2"
+        className={`${SELECT_TRIGGER_CLASS} w-[220px] border-2`}
         style={{
           backgroundColor: currentLevel?.bg || '#F3F4F6',
           color: currentLevel?.text || '#374151',
@@ -32,9 +37,9 @@ export function ReadinessSelect({ value, onChange }: ReadinessSelectProps) {
       >
         <SelectValue placeholder="Select level" />
       </SelectTrigger>
-      <SelectContent>
+      <SelectContent className={SELECT_CONTENT_CLASS}>
         {ReadinessLevel.map((level) => (
-          <SelectItem key={level.id} value={level.level} className="cursor-pointer">
+          <SelectItem key={level.id} value={level.level} className={SELECT_ITEM_CLASS}>
             <div className="flex items-center gap-2">
               <div className="w-3 h-3 rounded-full" style={{ backgroundColor: level.text }} />
               {level.level}
