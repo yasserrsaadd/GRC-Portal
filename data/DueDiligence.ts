@@ -414,3 +414,36 @@ export const capabilities = [
   'Calculate ROI and payback periods for identified opportunities',
   'Prioritize value levers by impact and feasibility',
 ];
+
+export const excludedSectors = [
+  'Tobacco',
+  'Adult Entertainment',
+  'Weapons Manufacturing',
+  'Gambling',
+  'Fossil Fuels (Coal)',
+  'Child Labor Industries',
+  'Conflict Minerals',
+];
+
+export const ESGAnalysis = [
+  {
+    value: 'environmental',
+    label: 'Environmental (Carbon footprint, resource usage, waste management)',
+  },
+  {
+    value: 'social',
+    label: 'Social (Labor practices, human rights, community impact)',
+  },
+  {
+    value: 'governance',
+    label: 'Governance (Board structure, executive compensation, ethics)',
+  },
+];
+
+export const AiAnalysis = [
+  'Sector exclusion screening against your criteria',
+  'Supply chain risk assessment from public sources',
+  'ESG compliance verification',
+  'Red flag identification (governance, legal, operational)',
+  'Preliminary value creation opportunity assessment',
+];

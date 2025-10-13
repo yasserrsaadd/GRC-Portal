@@ -11,7 +11,6 @@ import { FaPlus } from 'react-icons/fa';
 import BoardCard from './BoardCard';
 import NewScreeningForm from './NewScreeningForm';
 import ScreeningCard from './ScreeningCard';
-import NewAnalysisForm from '../DueDiligence/NewAnalysisForm';
 
 function Board() {
   return (
@@ -29,13 +28,12 @@ function Board() {
                 <FaPlus size={13} /> New Screening
               </Button>
             </DialogTrigger>
-            <DialogContent className="bg-white dark:bg-[#161616] border-subtle sm:max-w-2xl md:max-w-3xl">
+            <DialogContent className="bg-white dark:bg-[#161616] border-subtle sm:max-w-lg md:max-w-xl">
               <DialogHeader className="border-b-2 border-subtle pb-5">
                 <DialogTitle>Pre-Investment AI Analysis</DialogTitle>
               </DialogHeader>
               {/* content */}
-              {/* <NewScreeningForm /> */}
-              <NewAnalysisForm/>
+              <NewScreeningForm />
             </DialogContent>
           </Dialog>
         </>
