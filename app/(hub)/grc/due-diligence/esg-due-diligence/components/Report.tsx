@@ -1,5 +1,5 @@
 function Report() {
-  return <div>Report</div>;
+  return <div>Report coming soon...</div>;
 }
 
 export default Report;

@@ -59,7 +59,8 @@ export interface Question {
   solved: boolean;
   actionItems: string[];
   dueDate: string[];
-  evidence: [{ name: string; url: string }[] | null, string | null] | null;
+  // evidence: [{ name: string; url: string }[] | null, string | null] | null;
+  evidence: [{ name: string; url: string }[] | null, string | null];
   owner: { user_name: string }[];
   taged: string[];
 }

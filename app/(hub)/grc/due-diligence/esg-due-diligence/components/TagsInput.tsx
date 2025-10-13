@@ -4,6 +4,7 @@ import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
 import { X } from 'lucide-react';
 import { KeyboardEvent, useState } from 'react';
+import { INPUT_CLASS } from '../../components/DueDiliStyles';
 
 interface TagsInputProps {
   value: string[];
@@ -41,7 +42,7 @@ export function TagsInput({
         onChange={(e) => setInputValue(e.target.value)}
         onKeyDown={handleKeyDown}
         placeholder={placeholder}
-        className="w-full min-w-[170px]"
+        className={`${INPUT_CLASS} w-full min-w-[170px]`}
       />
       {value.length > 0 && (
         <div className="flex flex-wrap gap-2">

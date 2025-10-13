@@ -1,7 +1,6 @@
 'use client';
 
-import { Input } from '@/components/ui/input';
-import { Check, Link, Loader2, Upload, X } from 'lucide-react';
+import { Check, Loader2, Upload, X } from 'lucide-react';
 import { useState } from 'react';
 
 interface EvidenceUploadProps {

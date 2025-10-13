@@ -1,8 +1,8 @@
 'use client';
 
 import { Category } from '@/lib/types/ddiligence.types';
-import { DueDiligenceTable } from './DueDiligenceTable';
 import { Loader2 } from 'lucide-react';
+import { DueDiligenceTable } from './DueDiligenceTable';
 
 interface EnvironmentProps {
   data: Category | null;
@@ -37,15 +37,12 @@ function Environment({ data, isLoading, onUpdate }: EnvironmentProps) {
           </div>
         </div>
         <p className="text-sm text-muted-foreground">
-          {data.topics.length} topics • {data.topics.reduce((acc, t) => acc + t.questions.length, 0)} questions
+          {data.topics.length} Topics •{' '}
+          {data.topics.reduce((acc, t) => acc + t.questions.length, 0)} Questions
         </p>
       </div>
 
-      <DueDiligenceTable
-        data={data}
-        categoryName="Environment"
-        onDataUpdate={onUpdate}
-      />
+      <DueDiligenceTable data={data} categoryName="Environment" onDataUpdate={onUpdate} />
     </div>
   );
 }
