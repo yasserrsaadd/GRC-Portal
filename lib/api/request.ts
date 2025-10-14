@@ -1,5 +1,5 @@
 import type { AxiosRequestConfig } from 'axios';
-import axios, { type AxiosError, type AxiosInstance, type AxiosResponse } from 'axios'; 
+import axios, { type AxiosError, type AxiosInstance, type AxiosResponse } from 'axios';
 import Cookies from 'js-cookie';
 import envConfig from '../../config';
 
@@ -219,16 +219,18 @@ export class Request {
   }
 
   public static setTokens(tokens: AuthTokens, rememberMe?: boolean) {
-    Cookies.set('accessToken', tokens.accessToken, {
-      expires: 1,
+    const cookieOptions = {
+      expires: rememberMe ? 7 : 1,
       secure: process.env.NODE_ENV === 'production',
-      sameSite: 'strict',
-    });
-    if (rememberMe && tokens.refreshToken) {
+      sameSite: 'strict' as const,
+    };
+
+    Cookies.set('accessToken', tokens.accessToken, cookieOptions);
+    
+    if (tokens.refreshToken) {
       Cookies.set('refreshToken', tokens.refreshToken, {
-        expires: 7,
-        secure: process.env.NODE_ENV === 'production',
-        sameSite: 'strict',
+        ...cookieOptions,
+        expires: 30, // Refresh token lasts longer
       });
     }
   }

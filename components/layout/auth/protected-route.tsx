@@ -1,11 +1,11 @@
 'use client';
 
 import routePermissions from '@/config/route-permissions.json';
-import { useAuth } from '@/context';
 import { useAuthStore } from '@/lib/stores/authStore';
 import { normalizePath } from '@/lib/utils';
 import { usePathname, useRouter } from 'next/navigation';
 import { type ReactNode, useEffect } from 'react';
+import { useAuth } from '@/context';
 
 function findMatchingPath(path: string): string | undefined {
   const paths = Object.keys(routePermissions);
@@ -15,36 +15,43 @@ function findMatchingPath(path: string): string | undefined {
 function ProtectedRoute({ children }: { children: ReactNode }) {
   const pathname = normalizePath(usePathname() || '');
   const router = useRouter();
-  const { user } = useAuth();
+  const { user, isInitialized, isAuthenticated } = useAuth();
   const { logout } = useAuthStore();
 
   useEffect(() => {
-    const isLoginPage = pathname === '/login';
+    // Wait for initialization to complete
+    if (!isInitialized) return;
 
+    const isLoginPage = pathname === '/login';
+    console.log(user);
     // If user is not logged in and not on login page, redirect to login
-    if (!user && !isLoginPage) {
+    if (!isAuthenticated && !isLoginPage) {
       // Save the intended destination URL
       localStorage.setItem('redirectAfterLogin', pathname);
-      logout();
       router.push('/login');
       return;
     }
 
     // If user is logged in and on login page, redirect to main page
-    if (user && isLoginPage) {
+    if (isAuthenticated && isLoginPage) {
       const redirectUrl = localStorage.getItem('redirectAfterLogin') || '/';
       localStorage.removeItem('redirectAfterLogin');
       router.push(redirectUrl);
       return;
     }
-  }, [user, pathname, router]);
+  }, [isAuthenticated, isInitialized, pathname, router]);
 
-  // Don't render anything while redirecting
-  if (!user && pathname !== '/login') {
+  // Wait for initialization
+  if (!isInitialized) {
     return null;
   }
 
-  if (user && pathname === '/login') {
+  // Don't render anything while redirecting
+  if (!isAuthenticated && pathname !== '/login') {
+    return null;
+  }
+
+  if (isAuthenticated && pathname === '/login') {
     return null;
   }
 
