@@ -4,8 +4,7 @@
   "private": true,
   "scripts": {
     "// dev & serve": "─────────────────────────────────────────",
-    "dev": "next dev",
-    "dev:turbo": "next dev --turbopack",
+    "dev": "next dev --turbopack",
     "build": "next build",
     "postbuild": "npm run sitemap",
     "start": "next start",
@@ -96,6 +95,7 @@
     "sonner": "^2.0.7",
     "tailwind-merge": "^3.3.1",
     "tailwindcss": "^4.1.13",
+    "xlsx": "^0.18.5",
     "zod": "^3.25.76",
     "zustand": "^5.x.x"
   },

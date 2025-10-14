@@ -35,7 +35,7 @@ export function AuditPlanForm() {
               <SelectTrigger className="w-full">
                 <SelectValue placeholder="Select Year" />
               </SelectTrigger>
-              <SelectContent className="">
+              <SelectContent>
                 <SelectItem value="2025">Plan Year 2025</SelectItem>
               </SelectContent>
             </Select>

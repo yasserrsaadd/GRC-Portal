@@ -86,7 +86,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                       isActive={activeItem?.menuTitle === item.menuTitle}
                       className="px-2.5 md:px-2 justify-center [&>svg]:!size-7"
                     >
-                      <item.systemIcon className="" color="" />
+                      <item.systemIcon color="" />
                     </SidebarMenuButton>
                   </SidebarMenuItem>
                 ))}

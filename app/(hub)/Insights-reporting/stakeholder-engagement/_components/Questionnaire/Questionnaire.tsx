@@ -44,7 +44,7 @@ function Questionnaire() {
   if (error) return <div>Error: {error}</div>;
 
   return (
-    <div className="">
+    <div>
       <div className="w-full flex justify-end pr-10">
         <Link href="/Insights-reporting/stakeholder-engagement/create-survey">
           <Button variant="PRIMARY">Create Questionnaire</Button>

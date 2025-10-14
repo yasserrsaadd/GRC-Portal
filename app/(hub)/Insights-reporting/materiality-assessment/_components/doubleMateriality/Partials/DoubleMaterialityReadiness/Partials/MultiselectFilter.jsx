@@ -22,13 +22,13 @@ export default function MultiselectFilter({ setValue, value }) {
       <PopoverTrigger asChild className="bg-white dark:bg-[#1E1E1E] border">
         <Button
           variant="ghost"
-          className="font-semibold w-full flex justify-center items-center cursor-pointer py-1 text-nowrap hover:bg-transparent"
+          className="font-semibold w-full hover:text-black hover:bg-[#d4d6d5] flex justify-center items-center cursor-pointer py-1 text-nowrap"
         >
           <CiFilter className="mx-2" />
           Filter Columns
         </Button>
       </PopoverTrigger>
-      <PopoverContent className="w-56 p-3 bg-white" align="center">
+      <PopoverContent className="w-56 p-3 bg-white dark:bg-[#1E1E1E]" align="center">
         <div className="space-y-2">
           <h4 className="text-sm font-medium">Filter Columns</h4>
           <div className="space-y-2">

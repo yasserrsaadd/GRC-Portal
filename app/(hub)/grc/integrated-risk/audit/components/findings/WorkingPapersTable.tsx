@@ -56,7 +56,7 @@ const WorkingPapersTable = () => {
     {workPapers.map((row) => (
       <TableRow key={row.id} className="border-strong">
         <TableCell className="py-4">{row.reference}</TableCell>
-        <TableCell className="">{row.title}</TableCell>
+        <TableCell>{row.title}</TableCell>
         <TableCell>{row.folder || '-'}</TableCell>
         {/* <TableCell>{row.owner.name || 'Owner'}</TableCell> */}
         <TableCell>{row.version || 'Version'}</TableCell>
