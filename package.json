@@ -4,8 +4,7 @@
   "private": true,
   "scripts": {
     "// dev & serve": "─────────────────────────────────────────",
-    "dev": "next dev",
-    "dev:turbo": "next dev --turbopack",
+    "dev": "next dev --turbopack",
     "build": "next build",
     "postbuild": "npm run sitemap",
     "start": "next start",
