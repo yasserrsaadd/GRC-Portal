@@ -1,4 +1,3 @@
-import type { FC, SVGProps } from 'react';
 import {
   AnalyticsReporting,
   Auditicon,
@@ -26,6 +25,7 @@ import {
   SupplyChainIcon,
   UserDashboardIcon,
 } from '@/public/assets/ImageSVG';
+import type { FC, SVGProps } from 'react';
 
 // Define a type for SVG components that require a color prop
 type ColorSVGComponent = FC<{ color: string }>;
@@ -77,7 +77,7 @@ export const GetStart: MenuSection[] = [
       {
         Icon: SupplyChainIcon,
         title: 'Scope3Connect',
-        url: '/net-zero/suppliers/Add-Supplier',
+        url: '/supplier',
       },
       {
         Icon: DecarbonisationIcon,
