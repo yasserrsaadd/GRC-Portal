@@ -1,18 +1,17 @@
 // src/lib/store/auth.ts
 'use client';
 
+import Requests from '@/lib/api'; // your API singleton with login(), setTokens(), clearTokens()
+import { CurrentUser } from '@/lib/types/user.types';
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
-import Requests from '@/lib/api'; // your API singleton with login(), setTokens(), clearTokens()
 
-
-type User = { id: string; email: string; name?: string } | null;
 interface AuthState {
     accessToken: string | null;
     isAuthenticated: boolean;
     isLoading: boolean;
     error: string | null;
-    user: User;
+    user: CurrentUser | null;
     // eslint-disable-next-line no-unused-vars
     login: (email: string, password: string, rememberMe?: boolean) => Promise<void>;
     logout: () => void;
@@ -70,9 +69,10 @@ export const useAuthStore = create<AuthState>()(
                         { accessToken: res.data.access_token, refreshToken: res.data.refresh_token },
                         rememberMe
                     );
-
-
+                    const user = await Requests.Auth.getUser();
+                    console.log(user);
                     set({
+                        user: user.data.user,
                         isAuthenticated: true,
                         isLoading: false,
                         error: null,
@@ -98,6 +98,7 @@ export const useAuthStore = create<AuthState>()(
                     isAuthenticated: false,
                     error: null,
                 });
+                console.log('logout');
             },
 
             clearError: () => set({ error: null }),
