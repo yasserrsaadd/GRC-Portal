@@ -8,6 +8,7 @@ import { useRouter } from 'next/navigation';
 import type React from 'react';
 import { useEffect, useState } from 'react';
 import { FaRegEye, FaRegEyeSlash } from 'react-icons/fa';
+import { Button } from '../ui/button';
 
 export default function LoginForm() {
     const router = useRouter();
@@ -256,17 +257,13 @@ export default function LoginForm() {
                             </motion.div>
 
                             <motion.div variants={fieldVariants} className="flex items-center justify-center gap-3 mt-6">
-                                <motion.button
+                                <Button
                                     id="login-submit-btn"
                                     type="submit"
-                                    className={`w-full text-lg rounded-md px-5 py-3 ${isLoading ? 'bg-primary-muted cursor-not-allowed' : 'bg-primary hover:bg-primary-hover text-bg-1'
+                                    className={`w-full text-lg rounded-md px-5 py-3 ${isLoading ? 'cursor-not-allowed' : 'hover:bg-secondary'
                                         }`}
-                                    variants={buttonVariants}
-                                    initial="idle"
-                                    animate={isLoading ? 'loading' : 'idle'}
-                                    whileHover={!isLoading ? 'hover' : undefined}
-                                    whileTap={!isLoading ? 'tap' : undefined}
                                     disabled={isLoading}
+                                    variant={"ghost"}
                                 >
                                     <AnimatePresence mode="wait">
                                         {isLoading ? (
@@ -291,7 +288,7 @@ export default function LoginForm() {
                                             </motion.span>
                                         )}
                                     </AnimatePresence>
-                                </motion.button>
+                                </Button>
                             </motion.div>
                         </form>
 
