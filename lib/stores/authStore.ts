@@ -16,6 +16,7 @@ interface AuthState {
     login: (email: string, password: string, rememberMe?: boolean) => Promise<void>;
     logout: () => void;
     clearError: () => void;
+    initializeFromStorage: () => Promise<void>;
 }
 
 /**
@@ -42,7 +43,7 @@ const dynamicStorage = {
 
 export const useAuthStore = create<AuthState>()(
     persist(
-        (set) => ({
+        (set, get) => ({
             user: null,
             accessToken: null,
             isAuthenticated: false,
@@ -73,6 +74,7 @@ export const useAuthStore = create<AuthState>()(
                     console.log(user);
                     set({
                         user: user.data.user,
+                        accessToken: res.data.access_token,
                         isAuthenticated: true,
                         isLoading: false,
                         error: null,
@@ -102,16 +104,76 @@ export const useAuthStore = create<AuthState>()(
             },
 
             clearError: () => set({ error: null }),
+
+            initializeFromStorage: async () => {
+                try {
+                    const state = get();
+                    // If we have stored user and access token but not authenticated, try to validate
+                    if (state.accessToken && state.user && !state.isAuthenticated) {
+                        set({ isLoading: true });
+                        
+                        // Try to get current user to validate token
+                        const userResponse = await Requests.Auth.getUser();
+                        if (userResponse.success && userResponse.data?.user) {
+                            set({
+                                user: userResponse.data.user,
+                                isAuthenticated: true,
+                                isLoading: false,
+                            });
+                        } else {
+                            // Token is invalid, clear everything
+                            set({
+                                user: null,
+                                accessToken: null,
+                                isAuthenticated: false,
+                                isLoading: false,
+                            });
+                            Requests.Auth.clearTokens();
+                            if (typeof window !== 'undefined') {
+                                localStorage.removeItem('auth:remember');
+                            }
+                        }
+                    } else if (state.accessToken && state.user && state.isAuthenticated) {
+                        // Already authenticated, no need to validate
+                        set({ isLoading: false });
+                    } else {
+                        // No stored auth data
+                        set({ isLoading: false });
+                    }
+                } catch (error) {
+                    console.error('Auth initialization error:', error);
+                    // Token validation failed, clear everything
+                    set({
+                        user: null,
+                        accessToken: null,
+                        isAuthenticated: false,
+                        isLoading: false,
+                    });
+                    Requests.Auth.clearTokens();
+                    if (typeof window !== 'undefined') {
+                        localStorage.removeItem('auth:remember');
+                    }
+                }
+            },
         }),
         {
             name: 'auth-storage',
-            storage: createJSONStorage(() => localStorage),
-            // Only persist what’s safe/needed. Avoid persisting transient errors/loading flags.
+            storage: createJSONStorage(() => dynamicStorage),
+            // Only persist what's safe/needed. Avoid persisting transient errors/loading flags.
             partialize: (s) => ({
                 user: s.user,
                 accessToken: s.accessToken,
                 isAuthenticated: s.isAuthenticated,
             }),
+            // Add hydration to restore tokens on page load
+            onRehydrateStorage: () => (state) => {
+                if (state?.accessToken && state?.user && state?.isAuthenticated) {
+                    // Restore tokens to cookies when rehydrating
+                    const rememberMe = typeof window !== 'undefined' && localStorage.getItem('auth:remember') === '1';
+                    // Only restore access token if we have it, refresh token will be handled by API calls
+                    Requests.Auth.setTokens({ accessToken: state.accessToken, refreshToken: '' }, rememberMe);
+                }
+            },
         }
     )
 );
