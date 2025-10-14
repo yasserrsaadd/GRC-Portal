@@ -1,10 +1,11 @@
 'use client';
 
-import { createContext, type ReactNode, useContext, useState } from 'react';
-import type { User } from '@/lib/types';
+import { useAuthStore } from '@/lib/stores/authStore';
+import type { CurrentUser } from '@/lib/types';
+import { createContext, type ReactNode, useContext } from 'react';
 
 interface AuthContextType {
-  user: User | null;
+  user: CurrentUser | null;
 }
 
 const AuthContext = createContext<AuthContextType>({ user: null });
@@ -15,13 +16,13 @@ function useAuth() {
 
 interface AuthProviderProps {
   children: ReactNode;
-  mockUser?: User; // ✅ for testing
 }
 
-function AuthProvider({ children, mockUser }: AuthProviderProps) {
-  const [user] = useState<User | null>(mockUser ?? null); // ✅ set user for test
+function AuthProvider({ children }: AuthProviderProps) {
+  const { user } = useAuthStore();
 
   return <AuthContext.Provider value={{ user }}>{children}</AuthContext.Provider>;
 }
 
-export { useAuth, AuthProvider };
+export { AuthProvider, useAuth };
+
