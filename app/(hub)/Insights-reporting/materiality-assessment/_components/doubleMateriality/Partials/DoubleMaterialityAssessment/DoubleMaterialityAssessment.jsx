@@ -15,7 +15,6 @@ import MaterialityTable from "./Partials/MaterialityTable";
 import SingleMaterialityTable from "./Partials/SingleMaterialityTable";
 
 const DoubleMaterialityAssessment = () => {
-  const [active, setActive] = useState("Double Materiality Assessment");
   const [selectedItems, setSelectedItems] = useState([]);
   const [searchTerm, setSearchTerm] = useState("");
 
@@ -95,7 +94,6 @@ const DoubleMaterialityAssessment = () => {
       <Tabs
         defaultValue="Double Materiality Assessment"
         className="pt-10"
-        onValueChange={setActive}
       >
         <TabsList className="w-full flex items-center border-2 border-[#E8E7EA] h-auto p-2 gap-2 mb-6">
           <TabsTrigger
@@ -120,7 +118,6 @@ const DoubleMaterialityAssessment = () => {
                 <CiSearch className="w-5 h-5" />
               </InputGroupAddon>
               <InputGroupInput
-                
                 placeholder="Search by Topic Area or category"
                 value={searchTerm}
                 onChange={handleSearchChange}
@@ -155,7 +152,6 @@ const DoubleMaterialityAssessment = () => {
                 <CiSearch className="w-5 h-5" />
               </InputGroupAddon>
               <InputGroupInput
-                className="dark:bg-[#2d2d2d] dark:text-white dark:border-gray-700"
                 placeholder="Search by Topic Area or category"
                 value={searchTerm}
                 onChange={handleSearchChange}
@@ -163,14 +159,13 @@ const DoubleMaterialityAssessment = () => {
             </InputGroup>
 
             <Button
-              className="border-[1px] relative z-0 w-[105px] h-[42px] text-sm font-bold rounded-lg text-secondary-300 border-secondary-300 bg-white px-1 hover:bg-gray-50"
-              size="sm"
+              className="border-[1px] relative z-0 w-[105px] h-[42px] text-sm font-bold rounded-lg text-[#07838F] border-[#07838F] bg-white dark:bg-[#3B3B3B] px-1 hover:bg-[#E6F2F4]"
               onClick={() => exportToExcel(filteredSingleMTData, 'Single Materiality Assessment')}
             >
               <span className="me-1">
                 <PiExportLight className="text-lg" />
               </span>
-              <span>export</span>
+              <span>Export</span>
             </Button>
           </div>
           {SingleMTData ? (

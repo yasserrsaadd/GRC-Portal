@@ -42,7 +42,7 @@ const ModulCard: React.FC<ModulCardProps> = ({ module }) => {
                 {/* Title section */}
                 <div className='w-full'>
                     <div className="flex-1 w-full">
-                        <div className="">
+                        <div>
                             <h1 className="text-lg w-[85%] font-bold mb-2 leading-tight flex-1">
                                 {module.title}
                             </h1>

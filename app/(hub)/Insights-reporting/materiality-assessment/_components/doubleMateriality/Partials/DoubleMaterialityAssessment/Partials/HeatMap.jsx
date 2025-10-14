@@ -1,13 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-const DMMatriex = "/assets/svg/heatmap.svg";
-const DMMatriex2 = "/assets/svg/heatmapblack.svg";
-import { FaCircle, FaPlus } from "react-icons/fa";
-import { MdOutlineFileUpload } from "react-icons/md";
-import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { useEffect, useRef, useState } from "react";
+import { FaCircle } from "react-icons/fa";
+import { MdOutlineFileUpload } from "react-icons/md";
+const DMMatriex = "/assets/svg/heatmap.svg";
+const DMMatriex2 = "/assets/svg/heatmapblack.svg";
 
 // Helper functions moved outside component to avoid re-creation
 const getPriorityLimits = (priority) => {
@@ -111,22 +110,28 @@ const HeatMap = ({
 
 
 
-  const [loading, setLoading] = useState(false);
-  const toggle = () => setLoading(!loading);
+  const [isGreenTheme, setIsGreenTheme] = useState(true);
+
+  const toggleTheme = () => {
+    setIsGreenTheme(!isGreenTheme);
+  };
 
   useEffect(() => {
-    setImgCanvas(loading ? DMMatriex2 : DMMatriex);
-  }, [loading]);
+    setImgCanvas(isGreenTheme ? DMMatriex : DMMatriex2);
+  }, [isGreenTheme]);
 
 
 
   useEffect(() => {
     const canvas = canvasRef.current;
+    if (!canvas) return;
+
     const ctx = canvas.getContext("2d");
     const img = new Image();
     img.src = imgCanvas;
     const groupedPoints = {};
-    img.onload = () => {
+
+    const drawCanvas = () => {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
 
@@ -165,6 +170,13 @@ const HeatMap = ({
       });
     };
 
+    img.onload = drawCanvas;
+
+    // If image is already loaded, draw immediately
+    if (img.complete) {
+      drawCanvas();
+    }
+
     const handleMouseMove = (event) => {
       const rect = canvas.getBoundingClientRect();
       const mouseX = event.clientX - rect.left;
@@ -189,7 +201,7 @@ const HeatMap = ({
         setTooltip({
           x: mouseX,
           y: mouseY,
-          data: tooltipData, // مجموعة البيانات المرتبطة بالنقاط
+          data: tooltipData,
         });
       } else {
         setTooltip(null);
@@ -211,13 +223,11 @@ const HeatMap = ({
     link.click();
   };
 
-  const { t } = useTranslation();
-
   return (
     <>
       <div className="grid grid-cols-1 p-5 bg-white dark:bg-[#2d2d2d] rounded-lg shadow-md lg:grid-cols-4 ">
         <div className="col-span-3 ">
-          <ScrollArea style={{ width: "100%" }} className="">
+          <ScrollArea style={{ width: "100%" }}>
             <canvas
               ref={canvasRef}
               width={650}
@@ -268,43 +278,50 @@ const HeatMap = ({
             )}
           </ScrollArea>
           <div className="flex justify-center items-center gap-4 mt-6">
-            <span className="text-sm font-medium text-gray-600">Gray</span>
+            <span className={`text-sm font-medium transition-colors ${!isGreenTheme ? "text-gray-600 font-semibold" : "text-gray-400"}`}>
+              Gray
+            </span>
 
             <button
-              onClick={toggle}
-              className={`relative inline-flex h-7 w-14 rounded-full transition-colors duration-300 ease-in-out ${loading ? "bg-green-500" : "bg-gray-300"
+              onClick={toggleTheme}
+              className={`relative inline-flex h-8 w-16 rounded-full transition-all duration-300 ease-in-out focus:outline-none focus:ring-2 focus:ring-offset-2 ${isGreenTheme
+                ? "bg-green-500 focus:ring-green-500"
+                : "bg-gray-300 focus:ring-gray-300 hover:bg-gray-400"
                 }`}
+              title={`Switch to ${isGreenTheme ? 'Gray' : 'Green'} theme`}
             >
               <span
-                className={`absolute left-1 top-1 h-5 w-5 rounded-full bg-white cursor-pointer shadow-md transform transition-transform duration-300 ease-in-out ${loading ? "translate-x-7" : "translate-x-0"
+                className={`absolute left-1 top-1 h-6 w-6 rounded-full bg-white shadow-md transform transition-transform duration-300 ease-in-out ${isGreenTheme ? "translate-x-8" : "translate-x-0"
                   }`}
               />
             </button>
 
-            <span className="text-sm font-medium text-green-600">Green</span>
+            <span className={`text-sm font-medium transition-colors ${isGreenTheme ? "text-green-600 font-semibold" : "text-green-400"}`}>
+              Green
+            </span>
           </div>
 
         </div>
         <div className="flex flex-col items-start justify-between col-span-1 gap-5 mt-5 lg:mt-0">
-            <Button
-              onClick={exportImage}
-              className="bg-transparent border-2 border-[#00C0A9] text-[#00C0A9] text-xl flex items-center rounded-xl hover:bg-transparent hover:text-[#00C0A9]"
-            >
-              <MdOutlineFileUpload className="me-2" />
-              {t("png Export")}
-            </Button>
+          <Button
+            onClick={exportImage}
+            className="bg-transparent border-2 border-[#00C0A9] text-[#00C0A9] text-xl flex items-center rounded-xl hover:bg-transparent hover:text-[#00C0A9]"
+          >
+            <MdOutlineFileUpload className="me-2" />
+            PNG Export
+          </Button>
           <div className="mb-20">
             <p className="flex items-center text-base font-bold">
-              <FaCircle className="text-red-500 me-2" /> {t("governance")}
+              <FaCircle className="text-red-500 me-2" /> Governance
             </p>
             <p className="flex items-center text-base font-bold">
-              <FaCircle className="text-green-500 me-2" /> {t("environment")}
+              <FaCircle className="text-green-500 me-2" /> Environment
             </p>
             <p className="flex items-center text-base font-bold">
-              <FaCircle className="text-yellow-500 me-2" /> {t("social")}
+              <FaCircle className="text-yellow-500 me-2" /> Social
             </p>
             <p className="flex items-center text-base font-bold">
-              <FaCircle className="text-blue-500 me-2" /> {t("economic")}
+              <FaCircle className="text-blue-500 me-2" /> Economic
             </p>
           </div>
         </div>
