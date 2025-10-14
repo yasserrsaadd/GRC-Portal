@@ -23,7 +23,6 @@ export default function Topbar({ title }: { title: string }) {
                         className="hidden sm:block border rounded-md px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30"
                         placeholder="Search…"
                     />
-                    <div className="w-8 h-8 rounded-full bg-primary/10 grid place-items-center text-primary">U</div>
                 </div>
             </div>
         </header>

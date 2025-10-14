@@ -1,6 +1,6 @@
 'use client';
 
-import { BadgeCheck, Bell, ChevronsUpDown, CreditCard, LogOut, Sparkles } from 'lucide-react';
+import { BadgeCheck, Bell, CreditCard, LogOut, Sparkles } from 'lucide-react';
 
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/core/avatar/avatar';
 import {
@@ -17,17 +17,19 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from '@/components/ui/sidebar';
+import Requests from '@/lib/api';
+import { CurrentUser } from '@/lib/types/user.types';
+import { useRouter } from 'next/navigation';
+import { useState } from 'react';
 
 export function NavUser({
   user,
 }: {
-  user: {
-    name: string;
-    email: string;
-    avatar: string;
-  };
+  user: CurrentUser | null;
 }) {
-
+  const [isSuperAdmin, setIsSuperAdmin] = useState(user?.roles.some(role => role.name === "Platform Admin") || false);
+  // const [isCompanyAdmin, setIsCompanyAdmin] = useState(false);
+  const router = useRouter();
   return (
     <SidebarMenu>
       <SidebarMenuItem>
@@ -38,7 +40,7 @@ export function NavUser({
               className="hover:bg-transparent md:h-8 md:p-0 flex justify-center"
             >
               <Avatar className="h-8 w-8 rounded-lg">
-                <AvatarImage src={user.avatar} alt={user.name} />
+                <AvatarImage src={user?.profile_image || '/avatars/shadcn.jpg'} alt={user?.name || 'User'} />
                 <AvatarFallback className="rounded-lg">MA</AvatarFallback>
               </Avatar>
             </SidebarMenuButton>
@@ -52,23 +54,24 @@ export function NavUser({
             <DropdownMenuLabel className="p-0 font-normal">
               <div className="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
                 <Avatar className="h-8 w-8 rounded-lg">
-                  <AvatarImage src={user.avatar} alt={user.name} />
+                  <AvatarImage src={user?.profile_image || '/avatars/shadcn.jpg'} alt={user?.name || 'User'} />
                   <AvatarFallback className="rounded-lg">MA</AvatarFallback>
                 </Avatar>
                 <div className="grid flex-1 text-left text-sm leading-tight">
-                  <span className="truncate font-medium">{user.name}</span>
-                  <span className="truncate text-xs">{user.email}</span>
+                  <span className="truncate font-medium">{user?.name || 'User'}</span>
+                  <span className="truncate text-xs">{user?.email || 'User@user.com'}</span>
                 </div>
               </div>
             </DropdownMenuLabel>
-            <DropdownMenuSeparator />
-            <DropdownMenuGroup>
-              <DropdownMenuItem>
-                <Sparkles />
-                Upgrade to Pro
-              </DropdownMenuItem>
-            </DropdownMenuGroup>
-            <DropdownMenuSeparator />
+            {isSuperAdmin && (<>
+              <DropdownMenuSeparator />
+              <DropdownMenuGroup>
+                <DropdownMenuItem onClick={() => router.push('/platform-administration')}>
+                  <Sparkles />
+                  Platform Administration
+                </DropdownMenuItem>
+              </DropdownMenuGroup>
+              <DropdownMenuSeparator /> </>)}
             <DropdownMenuGroup>
               <DropdownMenuItem>
                 <BadgeCheck />
@@ -84,7 +87,7 @@ export function NavUser({
               </DropdownMenuItem>
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
-            <DropdownMenuItem>
+            <DropdownMenuItem onClick={() => Requests.Auth.logout()}>
               <LogOut />
               Log out
             </DropdownMenuItem>
