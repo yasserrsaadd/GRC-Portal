@@ -122,7 +122,7 @@ function InteractionDetails({ data, onClose }: InteractionDetailsProps) {
         {/* Description */}
         <div className="flex flex-col gap-2 shadow p-2 rounded border border-subtle">
           <Label className="text-secondery">Interaction Description:</Label>
-          <div className="">{data.description}</div>
+          <div>{data.description}</div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">

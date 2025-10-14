@@ -42,7 +42,7 @@ const MaterialityGuide = () => {
   ];
 
   return (
-    <div className="flex justify-end mb-5">
+    <div className="flex justify-start my-5">
       <Dialog>
         <DialogTrigger asChild>
           <Button
@@ -55,14 +55,14 @@ const MaterialityGuide = () => {
         
         <DialogContent className="max-w-[90vw] w-[75vw] min-w-[1140px] max-h-[90vh] overflow-y-auto bg-white dark:bg-[#282828] dark:text-white">
             <DialogHeader>
-              <DialogTitle className="text-3xl font-bold text-gray-800 mb-6">
+              <DialogTitle className="text-3xl font-bold text-gray-800 dark:text-gray-500 mb-6">
                 Double Materiality Assessment User Guide
               </DialogTitle>
             </DialogHeader>
 
             <section className="mb-8">
-              <h2 className="text-xl font-semibold text-gray-700 mb-4">Overview</h2>
-              <p className="text-gray-600 mb-4">
+              <h2 className="text-xl font-semibold text-gray-700 dark:text-gray-500 mb-4">Overview</h2>
+              <p className="text-gray-600 dark:text-gray-500 mb-4">
                 The Materiality Assessment tool helps organisations identify and prioritize sustainability topics
                 based on their impact on the business and importance to stakeholders. This guide explains how to use
                 the Double Materiality Assessment tool effectively.
@@ -70,13 +70,13 @@ const MaterialityGuide = () => {
             </section>
 
             <section className="mb-8">
-              <h2 className="text-xl font-semibold text-gray-700 mb-4">Getting Started</h2>
-              <h3 className="text-lg font-medium text-gray-700 mb-3">Understanding the Matrix</h3>
-              <p className="text-gray-600 mb-4">
+              <h2 className="text-xl font-semibold text-gray-700 dark:text-gray-500 mb-4">Getting Started</h2>
+              <h3 className="text-lg font-medium text-gray-700 dark:text-gray-500 mb-3">Understanding the Matrix</h3>
+              <p className="text-gray-600 dark:text-gray-500 mb-4">
                 The Double Materiality Assessment is presented as an interactive matrix where each topic receives
                 assessment <strong>scores from 0 to 100</strong>:
               </p>
-              <ul className="list-disc pl-6 text-gray-600 mb-4">
+              <ul className="list-disc pl-6 text-gray-600 dark:text-gray-500 mb-4">
                 <li className="mb-1"><strong>X-axis:</strong> Impact on Environment, Social and Governance (Low to High)</li>
                 <li className="mb-1"><strong>Y-axis:</strong> Impact on Business (Low to High)</li>
                 <li className="mb-1"><strong>Colour coding:</strong> Topics are represented by coloured dots based on category:</li>
@@ -86,32 +86,34 @@ const MaterialityGuide = () => {
                 {colorCodes.map((item, index) => (
                   <div key={index} className="flex items-center">
                     <div className={`w-3 h-3 rounded-full ${item.color} mr-2`} />
-                    <span className="text-gray-600">{item.label}</span>
+                    <span className="text-gray-600 dark:text-gray-500">{item.label}</span>
                   </div>
                 ))}
               </div>
             </section>
 
             <section className="mb-8">
-              <h2 className="text-xl font-semibold text-gray-700 mb-4">Priority Calculation Table</h2>
+              <h2 className="text-xl font-semibold text-gray-700 dark:text-gray-500 mb-4">Priority Calculation Table</h2>
               <table className="w-full border-collapse mb-6 text-sm">
                 <thead>
                   <tr className="bg-gray-100">
-                    <th className="border border-gray-300 p-3 text-left text-gray-700">
+                    <th className="border border-gray-300 p-3 text-left text-gray-700 dark:text-gray-500">
                       Total Score Range - Single Materiality
                     </th>
-                    <th className="border border-gray-300 p-3 text-left text-gray-700">
+                    <th className="border border-gray-300 p-3 text-left text-gray-700 dark:text-gray-500">
                       Total Score Range - Double Materiality
                     </th>
-                    <th className="border border-gray-300 p-3 text-left text-gray-700">Priority Level</th>
+                    <th className="border border-gray-300 p-3 text-left text-gray-700 dark:text-gray-500">
+                      Priority Level
+                    </th>
                   </tr>
                 </thead>
                 <tbody>
                   {priorityLevels.map((item, index) => (
                     <tr key={index}>
-                      <td className="border border-gray-300 p-3 text-gray-600">{item.singleRange}</td>
-                      <td className="border border-gray-300 p-3 text-gray-600">{item.doubleRange}</td>
-                      <td className="border border-gray-300 p-3 font-medium text-gray-700">{item.level}</td>
+                      <td className="border border-gray-300 p-3 text-gray-600 dark:text-gray-500">{item.singleRange}</td>
+                      <td className="border border-gray-300 p-3 text-gray-600 dark:text-gray-500">{item.doubleRange}</td>
+                      <td className="border border-gray-300 p-3 font-medium text-gray-700 dark:text-gray-500">{item.level}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -119,9 +121,9 @@ const MaterialityGuide = () => {
             </section>
 
             <section className="mb-8">
-              <h2 className="text-xl font-semibold text-gray-700 mb-4">Key Features</h2>
-              <h3 className="text-lg font-medium text-gray-700 mb-3">Topic Management</h3>
-              <ul className="list-disc pl-6 text-gray-600 mb-4">
+              <h2 className="text-xl font-semibold text-gray-700 dark:text-gray-500 mb-4">Key Features</h2>
+              <h3 className="text-lg font-medium text-gray-700 dark:text-gray-500 mb-3">Topic Management</h3>
+              <ul className="list-disc pl-6 text-gray-600 dark:text-gray-500 mb-4">
                 {features.map((item, index) => (
                   <li key={index} className="mb-1">{item}</li>
                 ))}
@@ -129,8 +131,8 @@ const MaterialityGuide = () => {
             </section>
 
             <section className="mb-8">
-              <h2 className="text-xl font-semibold text-gray-700 mb-4">Best Practices</h2>
-              <ul className="list-disc pl-6 text-gray-600">
+              <h2 className="text-xl font-semibold text-gray-700 dark:text-gray-500 mb-4">Best Practices</h2>
+              <ul className="list-disc pl-6 text-gray-600 dark:text-gray-500">
                 {bestPractices.map((item, index) => (
                   <li key={index} className="mb-1">{item}</li>
                 ))}

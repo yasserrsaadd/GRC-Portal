@@ -91,7 +91,7 @@ function DistributionCharts({ data }: { data: AnalyticsData }) {
           </CardHeader>
           <CardContent className="flex-1 pb-0">
             <ChartContainer config={chartConfig} className="mx-auto  max-h-[340px]">
-              <PieChart className="">
+              <PieChart >
                 <ChartTooltip content={<ChartTooltipContent nameKey="name" />} />
                 <Pie
                   data={stakeholderChartData(data)}
