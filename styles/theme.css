@@ -88,7 +88,7 @@
   --error-900: #300a10;
 
   /* Semantics — Surfaces */
-  --bg-page: var(--gray-0);
+  --bg-page: #ffffff;
   --bg-section: var(--gray-50);
   --bg-inset: var(--gray-100);
   --bg-elevated: var(--gray-0);
@@ -131,7 +131,7 @@
 }
 
 :root[data-theme="dark"] {
-  --bg-page: var(--gray-950);
+  --bg-page: #1E1E1E;
   --bg-section: var(--gray-900);
   --bg-inset: var(--gray-800);
   --bg-elevated: var(--gray-900);

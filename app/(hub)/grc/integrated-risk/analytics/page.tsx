@@ -1,7 +1,8 @@
-import React from 'react'
 
 export default function page() {
   return (
-    <div>GRC</div>
+    <div>
+      <h1>Analytics</h1>
+    </div>
   )
 }
