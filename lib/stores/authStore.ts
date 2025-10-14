@@ -105,7 +105,7 @@ export const useAuthStore = create<AuthState>()(
         }),
         {
             name: 'auth-storage',
-            storage: createJSONStorage(() => dynamicStorage),
+            storage: createJSONStorage(() => localStorage),
             // Only persist what’s safe/needed. Avoid persisting transient errors/loading flags.
             partialize: (s) => ({
                 user: s.user,
