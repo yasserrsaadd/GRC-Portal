@@ -1,7 +1,6 @@
 'use client';
 
 import routePermissions from '@/config/route-permissions.json';
-import { useAuth } from '@/context';
 import { useAuthStore } from '@/lib/stores/authStore';
 import { normalizePath } from '@/lib/utils';
 import { usePathname, useRouter } from 'next/navigation';
@@ -15,12 +14,16 @@ function findMatchingPath(path: string): string | undefined {
 function ProtectedRoute({ children }: { children: ReactNode }) {
   const pathname = normalizePath(usePathname() || '');
   const router = useRouter();
-  const { user } = useAuth();
-  const { logout } = useAuthStore();
+  const { logout, user } = useAuthStore();
+  const { rehydrate } = useAuthStore.persist;
+
+  useEffect(() => {
+    rehydrate();
+  }, [rehydrate]);
 
   useEffect(() => {
     const isLoginPage = pathname === '/login';
-
+    console.log(user);
     // If user is not logged in and not on login page, redirect to login
     if (!user && !isLoginPage) {
       // Save the intended destination URL
