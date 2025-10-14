@@ -1,8 +1,5 @@
 'use client';
 
-import Image from 'next/image';
-import Link from 'next/link';
-import * as React from 'react';
 import { NavUser } from '@/components/nav-user';
 import { ThemeToggle } from '@/components/theme-toggle';
 import {
@@ -18,6 +15,9 @@ import {
   SidebarTrigger,
   useSidebar,
 } from '@/components/ui/sidebar';
+import Image from 'next/image';
+import Link from 'next/link';
+import * as React from 'react';
 
 // This is sample data
 const data = {
@@ -83,6 +83,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                 {GetStart.map((item) => (
                   <SidebarMenuItem key={item.menuTitle} className="my-2">
                     <SidebarMenuButton
+                      data-cy={`nav-icon-${item.menuTitle.toLowerCase().replace(/\s+/g, '-')}`}
                       tooltip={{
                         children: item.menuTitle,
                         hidden: false,
@@ -132,6 +133,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                 <Link
                   href={item.url}
                   key={item.title}
+                  data-cy={`nav-link-${item.title.toLowerCase().replace(/\s+/g, '-')}`}
                   className="hover:bg-accent hover:text-on-accent flex p-2 text-sm whitespace-nowrap w-full"
                 >
                   <div className="flex w-full">
