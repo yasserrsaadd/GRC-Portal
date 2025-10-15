@@ -17,6 +17,7 @@ import {
 } from '@/components/ui/sidebar';
 import Image from 'next/image';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import * as React from 'react';
 
 // This is sample data
@@ -31,21 +32,13 @@ const data = {
 import { GetStart } from '@/lib/constants/SideBarComponents';
 import { useAuthStore } from '@/lib/stores/authStore';
 
-function ClickLogo(e: React.MouseEvent<HTMLDivElement>) {
-  // If not on home page, navigate to it
-  if (window.location.pathname !== '/') {
-    window.location.href = '/';
-  }
-  // Always prevent default to handle navigation ourselves
-  e.preventDefault();
-  return false;
-}
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   // Note: I'm using state to show active item.
   // IRL you should use the url/router.
   const [activeItem, setActiveItem] = React.useState<(typeof GetStart)[0] | null>(GetStart[0]);
   const { setOpen } = useSidebar();
   const { user } = useAuthStore();
+  const router = useRouter();
 
   return (
     <Sidebar
@@ -69,7 +62,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                 asChild
                 className="md:h-12 md:p-0 justify-center"
               >
-                <div className='cursor-pointer' onClick={(e) => ClickLogo(e)}>
+                <div className='cursor-pointer' onClick={(e) => router.replace('/')}>
                   <div className="flex aspect-square size-15 items-center justify-center rounded-lg">
                     <Image src="/new-portal-logo.png" alt="Logo" className='max-w-[50%]' width={45} height={45} />
                   </div>
