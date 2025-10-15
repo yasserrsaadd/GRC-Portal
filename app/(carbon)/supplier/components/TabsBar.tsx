@@ -29,7 +29,7 @@ export const TabsBar = memo(function TabsBar() {
         "before:absolute before:left-1 before:top-1/2 before:-translate-y-1/2",
         "before:h-8 before:w-1 before:rounded-full before:bg-[#1d8b50]",
         "before:opacity-0 before:transition-opacity before:duration-200",
-        "data-[state=active]:before:opacity-100",
+        "data-[state=active]:before:opacity-100 data-[state=active]:cursor-pointer",
     ].join(" ");
 
     const tabs = useMemo(
@@ -58,7 +58,7 @@ export const TabsBar = memo(function TabsBar() {
     };
 
     return (
-        <div className="w-full max-w-4xl mx-auto">
+        <div className="w-full">
             {/* Tabs header */}
             <Tabs value={value} onValueChange={onChange} className="w-full">
                 <TabsList className={listClass}>

@@ -2,7 +2,7 @@
 import type { SupplierFormValues } from "@/lib/validations/suppliers";
 import { memo, useCallback, useState } from "react";
 import { AddSupplierForm } from "./AddSupplierForm";
-import { AITransparency } from "./AITransparency";
+import AITransparency from "./AITransparency";
 import { StatsRow } from "./StatsRow";
 const initialStats = { totalSuppliers: 3, dataReceived: 1, estimatedCO2e: 58500 };
 

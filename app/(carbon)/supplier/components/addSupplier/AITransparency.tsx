@@ -1,40 +1,61 @@
 "use client";
-import { Badge } from "@/components/ui/badge";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Separator } from "@/components/ui/separator";
-import { Info } from "lucide-react";
-import { memo } from "react";
+import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card";
+import { FaRegCircleCheck } from "react-icons/fa6";
 
 
-export const AITransparency = memo(function AITransparency() {
-return (
-<Card className="border border-muted/60">
-<CardHeader className="pb-2 flex flex-row items-center justify-between">
-<CardTitle className="text-base flex items-center gap-2">
-<Info className="h-4 w-4" /> AI transparency
-</CardTitle>
-<Badge variant="secondary" className="rounded-full">No black-box</Badge>
-</CardHeader>
-<Separator />
-<CardContent className="pt-6">
-<ul className="space-y-3 text-sm text-muted-foreground">
-<li className="leading-relaxed">
-<strong>Spend-based calculation:</strong> Uses your annual spend amount × verified emission factors for each supplier category.
-</li>
-<li className="leading-relaxed">
-<strong>Regional carbon intensity:</strong> Applies grid electricity factors by country (e.g., China: 0.644, US: 0.386 kgCO₂/kWh).
-</li>
-<li className="leading-relaxed">
-<strong>Sector adjustments:</strong> Multiplies by industry-specific factors (manufacturing: 1.2×, technology: 0.7×).
-</li>
-<li className="leading-relaxed">
-<strong>Confidence scoring:</strong> Higher scores for suppliers with complete data (sector, region, spend).
-</li>
-</ul>
-<p className="mt-4 text-xs text-muted-foreground">
-All factors are transparent and based on established methodologies — no “black box” algorithms.
-</p>
-</CardContent>
-</Card>
-);
-});
+export default function AITransparency() {
+    const items = [
+        {
+            title: "Spend-based calculation",
+            desc: "Uses your annual spend amount × verified emission factors for each supplier category",
+        },
+        {
+            title: "Regional carbon intensity",
+            desc: "Applies grid electricity factors by country (e.g., China: 0.644, US: 0.386 kgCO₂/kWh)",
+        },
+        {
+            title: "Sector adjustments",
+            desc: "Multiplies by industry-specific factors (manufacturing: 1.2×, technology: 0.7×)",
+        },
+        {
+            title: "Confidence scoring",
+            desc: "Higher scores for suppliers with complete data (sector, region, actual spend provided)",
+        },
+    ];
+
+    return (
+        <Card className="border border-dashed border-emerald-200  shadow-none">
+            <CardHeader>
+                {/* Header */}
+                <div className="flex items-center gap-2 p-0">
+                    <FaRegCircleCheck className="text-emerald-600 w-5 h-5" />
+                    <h2 className="font-semibold text-emerald-700 text-base">
+                        AI transparency
+                    </h2>
+                </div>
+            </CardHeader>
+            <CardContent className="p-5 bg-emerald-50/40">
+                {/* List */}
+                <ul className="space-y-3 text-[14px] text-gray-700">
+                    {items.map((item, i) => (
+                        <li key={i} className="flex items-start gap-2">
+                            <div className="mt-1 h-2.5 w-2.5 rounded-full bg-emerald-300 shrink-0" />
+                            <p>
+                                <strong>{item.title}:</strong> {item.desc}.
+                            </p>
+                        </li>
+                    ))}
+                </ul>
+
+            </CardContent>
+            <CardFooter>
+
+                {/* Footer text */}
+                <p className="mt-4 text-xs text-gray-600">
+                    All factors are transparent and based on established methodologies — no
+                    “black box” algorithms.
+                </p>
+            </CardFooter>
+        </Card>
+    );
+}

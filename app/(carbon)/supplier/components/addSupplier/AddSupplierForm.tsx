@@ -1,16 +1,5 @@
 /* eslint-disable no-unused-vars */
 "use client";
-import { companySizes, scope3Categories, sectorOptions } from "@/lib/constants/suppliers";
-import {
-  SupplierFormInputs,
-  SupplierFormValues,
-  supplierFormSchema,
-  supplierSchema,
-} from "@/lib/validations/suppliers";
-import { zodResolver } from "@hookform/resolvers/zod";
-import React, { memo, useMemo } from "react";
-import { useForm } from "react-hook-form";
-
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
@@ -32,7 +21,18 @@ import {
 } from "@/components/ui/select";
 import { Separator } from "@/components/ui/separator";
 import { Textarea } from "@/components/ui/textarea";
-import { FaCloudUploadAlt } from "react-icons/fa";
+import { useAlertActions } from "@/context/alert-context";
+import { companySizes, scope3Categories, sectorOptions } from "@/lib/constants/suppliers";
+import {
+  SupplierFormInputs,
+  SupplierFormValues,
+  supplierFormSchema,
+  supplierSchema,
+} from "@/lib/validations/suppliers";
+import { zodResolver } from "@hookform/resolvers/zod";
+import axios from "axios";
+import React, { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useForm } from "react-hook-form";
 
 export type { SupplierFormInputs, SupplierFormValues };
 
@@ -85,18 +85,138 @@ export const AddSupplierForm = memo(function AddSupplierForm({
 
   const { errors } = form.formState;
 
+  const { addAlert } = useAlertActions();
+
+  // memoize lists (prevents recreation on every render)
   const sectors = useMemo(() => sectorOptions, []);
   const sizes = useMemo(() => companySizes, []);
   const scope3 = useMemo(() => scope3Categories, []);
 
-  const submit = form.handleSubmit((formValues) => {
+  // loading state for UI (disables buttons while sending)
+  const [loading, setLoading] = useState(false);
+
+  // abort controller ref so we can cancel axios request on unmount
+  const abortControllerRef = useRef<AbortController | null>(null);
+
+  // cleanup on unmount: abort outstanding request
+  useEffect(() => {
+    return () => {
+      if (abortControllerRef.current) {
+        abortControllerRef.current.abort();
+      }
+    };
+  }, []);
+
+  // helper: serialize form values to payload (convert dates to ISO if present)
+  const buildPayload = useCallback((values: SupplierFormInputs) => {
+    const payload: Record<string, any> = {
+      name: values.name,
+      contact: values.contact || null,
+      sector: values.sector || null,
+      annualSpend: values.annualSpend || null,
+      companySize: values.companySize || null,
+      scope3Category: values.scope3Category || null,
+      goods: values.goods || null,
+      // convert date inputs to ISO if filled, otherwise null
+      periodFrom: values.periodFrom ? new Date(values.periodFrom).toISOString() : null,
+      periodTo: values.periodTo ? new Date(values.periodTo).toISOString() : null,
+      // metadata example (timestamp client-side)
+      createdAtClient: new Date().toISOString(),
+    };
+    return payload;
+  }, []);
+
+  // submit handler (uses axios + AbortController)
+  const submit = form.handleSubmit(async (formValues) => {
+    // validate with the more strict schema (already using zod resolver; this is defensive)
     const result = supplierSchema.safeParse(formValues);
-    if (!result.success) return;
-    onSubmitted(result.data);
+if (!result.success) {
+  const flat = result.error.flatten();
+  const firstFieldMsg =
+    Object.values(flat.fieldErrors).flat().filter(Boolean)[0] as string | undefined;
+  const firstFormMsg = flat.formErrors?.[0];
+
+  const message = firstFieldMsg || firstFormMsg || "Please fix the highlighted fields.";
+
+  addAlert({
+    type: "warning",       
+    title: "Validation error",
+    description: message,
+    duration: 5000,
   });
 
+  return;
+}
+    const payload = buildPayload(formValues);
+
+    // example endpoint (replace with real one)
+    const ENDPOINT = "https://apigetaway-staging.sustaingrc.com/carbon-system/suppliers/";
+
+    // create new controller for this request and store ref
+    const controller = new AbortController();
+    abortControllerRef.current = controller;
+
+    try {
+      setLoading(true);
+
+      const resp = await axios.post(ENDPOINT, payload, {
+        signal: controller.signal,
+        headers: {
+          "Content-Type": "application/json",
+        },
+      });
+
+      if (resp.status >= 200 && resp.status < 300) {
+        onSubmitted(result.data);
+        form.reset();
+
+        addAlert({
+          type: "success",
+          title: "Supplier added",
+          description: "Supplier added successfully.",
+          duration: 3000, 
+        });
+      } else {
+        addAlert({
+          type: "error",
+          title: "Request failed",
+          description: `Server returned status ${resp.status}.`,
+          duration: 5000,
+        });
+      }
+    } catch (err: any) {
+      if (axios.isCancel?.(err) || err?.name === "CanceledError") {
+        console.warn("Request cancelled:", err?.message || err);
+      } else if (err?.response) {
+        const msg = err.response?.data?.message || `Request failed: ${err.response.status}`;
+        addAlert({
+          type: "error",
+          title: "Error",
+          description: String(msg),
+          duration: 6000,
+        });
+      } else {
+        addAlert({
+          type: "error",
+          title: "Network error",
+          description: String(err?.message || err),
+          duration: 6000,
+        });
+      }
+      console.error(err);
+    } finally {
+      setLoading(false);
+      abortControllerRef.current = null;
+    }
+  });
+
+  // reset callback memoized
+  const onReset = useCallback(() => {
+    form.reset();
+  }, [form]);
+
   return (
-    <Card className="border border-muted/60 shadow-sm">
+    <Card className="border border-strong shadow-sm">
       <CardHeader className="">
         <CardTitle className="text-lg">Add New Supplier</CardTitle>
       </CardHeader>
@@ -111,7 +231,7 @@ export const AddSupplierForm = memo(function AddSupplierForm({
               render={({ field }) => (
                 <FormItem className={fieldItemBase}>
                   <FormLabel>Name</FormLabel>
-                  <FormControl>
+                  <FormControl className="border border-strong">
                     <Input
                       placeholder="Enter supplier name"
                       {...field}
@@ -302,19 +422,22 @@ export const AddSupplierForm = memo(function AddSupplierForm({
 
             {/* Footer Row */}
             <div className="md:col-span-2 flex items-center justify-between gap-3 pt-2">
-              <div className="flex items-center gap-2 text-muted-foreground">
-                <FaCloudUploadAlt className="h-4 w-4" />
-                <span className="text-sm">Import CSV</span>
-              </div>
-              <div className="flex gap-2">
+              <div className="flex gap-2 ml-auto">
                 <Button
                   type="button"
                   variant="secondary"
-                  onClick={() => form.reset()}
+                  onClick={onReset}
+                  disabled={loading}
                 >
                   Reset
                 </Button>
-                <Button type="submit">Add Supplier</Button>
+                <Button
+                  type="submit"
+                  className="text-white bg-accent cursor-pointer"
+                  disabled={loading}
+                >
+                  {loading ? "Adding…" : "Add Supplier"}
+                </Button>
               </div>
             </div>
           </form>
