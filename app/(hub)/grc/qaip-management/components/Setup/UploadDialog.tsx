@@ -173,14 +173,14 @@ export function UploadDialog({ onUploadComplete }: UploadDialogProps) {
           {isComplete && (
             <div className="space-y-6">
               <div className="flex flex-col items-center justify-center py-8 space-y-4 animate-in fade-in zoom-in duration-500">
-                <div className="w-16 h-16 rounded-full bg-green-100 dark:bg-green-900/30 flex items-center justify-center">
-                  <CheckCircle2 className="w-10 h-10 text-green-600 dark:text-green-400" />
+                <div className="w-18 h-18 rounded-full bg-green-100 dark:bg-green-900/30 flex items-center justify-center">
+                  <CheckCircle2 className="w-14 h-14 text-[#22C55E]" />
                 </div>
                 <div className="text-center space-y-1">
-                  <h3 className="text-xl font-semibold text-gray-900 dark:text-gray-100">
+                  <h3 className="text-2xl font-semibold text-[#22C55E]">
                     Upload Complete!
                   </h3>
-                  <p className="text-sm text-gray-600 dark:text-gray-400">{file?.name}</p>
+                  <p className="text-md text-gray-600 dark:text-gray-400">{file?.name}</p>
                 </div>
               </div>
 

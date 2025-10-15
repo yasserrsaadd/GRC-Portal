@@ -161,7 +161,7 @@ export function ImportDialog({ onImportComplete }: ImportDialogProps) {
                       </div>
                     ) : step.status === 'completed' ? (
                       <div className="w-8 h-8 flex items-center justify-center">
-                        <div className="w-7 h-7 rounded-full bg-green-500 flex items-center justify-center text-white font-semibold text-sm">
+                        <div className="w-7 h-7 rounded-full bg-[#22C55E] flex items-center justify-center text-white font-semibold text-sm">
                           {step.number}
                         </div>
                       </div>
@@ -209,15 +209,15 @@ export function ImportDialog({ onImportComplete }: ImportDialogProps) {
         <div className="py-8 space-y-6">
           <div className="flex flex-col items-center justify-center space-y-4 animate-in fade-in zoom-in duration-500">
             <div className="w-20 h-20 rounded-full bg-green-100 dark:bg-green-900/30 flex items-center justify-center">
-              <CheckCircle2 className="w-12 h-12 text-green-600 dark:text-green-400" />
+              <CheckCircle2 className="w-12 h-12 text-[#22C55E]" />
             </div>
             <div className="text-center space-y-1">
-              <h3 className="text-2xl font-bold text-gray-900 dark:text-gray-100">
+              <h3 className="text-2xl font-bold text-[#22C55E] dark:text-gray-100">
                 Import Complete!
               </h3>
-              <p className="text-sm text-gray-600 dark:text-gray-400">
+              {/* <p className="text-sm text-gray-600 dark:text-gray-400">
                 Your custom framework has been successfully imported
-              </p>
+              </p> */}
             </div>
           </div>
 
