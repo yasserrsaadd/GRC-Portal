@@ -184,9 +184,11 @@ export function UploadDialog({ onUploadComplete }: UploadDialogProps) {
                 </div>
               </div>
 
-              <Button variant="PRIMARY" className="w-full py-3 font-medium" onClick={handleDone}>
-                Done
-              </Button>
+              <div className="flex justify-center">
+                <Button variant="PRIMARY" className="py-3 font-medium px-15" onClick={handleDone}>
+                  Done
+                </Button>
+              </div>
             </div>
           )}
         </div>

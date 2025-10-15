@@ -32,9 +32,9 @@ function FileRequirements() {
           <div>
             <div className="flex items-center gap-3 mb-2">
               <div className="p-2 rounded">
-                <MdInsertChart size={25} />
+                <MdInsertChart size={25} color="#565E5E" />
               </div>
-              <h3 className="text-lg font-semibold text-gray-800">
+              <h3 className="text-lg font-semibold text-[#565E5E]">
                 {fileRequirements.excelCsv.title}
               </h3>
             </div>
@@ -52,9 +52,9 @@ function FileRequirements() {
           <div>
             <div className="flex items-center gap-3 mb-2">
               <div className=" p-2 rounded">
-                <BiSolidFilePdf size={25} />
+                <BiSolidFilePdf size={25} color="#565E5E" />
               </div>
-              <h3 className="text-lg font-semibold text-gray-800">{fileRequirements.pdf.title}</h3>
+              <h3 className="text-lg font-semibold text-[#565E5E]">{fileRequirements.pdf.title}</h3>
             </div>
 
             <ul className="space-y-2 ml-10">

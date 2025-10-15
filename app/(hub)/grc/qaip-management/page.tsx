@@ -40,9 +40,9 @@ const Page = () => {
             <TabsTrigger
               key={tab.value}
               value={tab.value}
-              className={`data-[state=active]:shadow-none data-[state=active]:text-accent cursor-pointer text-[19px] ${i === 0 || i === 1 ? ' sm:border-2 border-b-subtle sm:border-r-accent sm:border-b-0 rounded-none ' : ''}  group`}
+              className={`data-[state=active]:shadow-none data-[state=active]:text-accent cursor-pointer text-[19px] ${i === 0 || i === 1 ? ' sm:border-2 border-b-subtle sm:border-r-accent sm:border-b-0 rounded-none' : ''}  group`}
             >
-              <div className="w-[90%] p-3 rounded-lg transition-all duration-300 group-hover:bg-[#F3F4F6] group-hover:text-accent">
+              <div className="w-[90%] p-3 rounded-lg transition-all duration-300 group-hover:bg-[#F3F4F6] dark:hover:bg-[#253133] group-hover:text-accent">
                 {tab.label}
               </div>
             </TabsTrigger>

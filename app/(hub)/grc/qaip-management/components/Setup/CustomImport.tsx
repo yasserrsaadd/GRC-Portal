@@ -1,20 +1,12 @@
 'use client';
 import { Button } from '@/components/common';
 import { Dialog, DialogTrigger } from '@/components/ui/dialog';
+import { data } from '@/data/QAIP';
 import { CheckCircle2 } from 'lucide-react';
 import { useState } from 'react';
 import { ImportDialog } from './ImportDialog';
 import InfoCard from './InfoCard';
 import { UploadDialog } from './UploadDialog';
-
-const data = [
-  'Upload any standards framework (Excel, CSV, PDF)',
-  'AI extraction and parsing of your documents',
-  'Custom evidence mapping based on your content',
-  'Organizational-specific templates',
-  'Regulatory compliance support',
-  'Industry-specific standard adaptation',
-];
 
 interface CustomImportProps {
   onImportComplete?: () => void;
@@ -58,12 +50,12 @@ function CustomImport({ onImportComplete }: CustomImportProps) {
           <DialogTrigger asChild>
             <Button
               variant="PRIMARY"
-              className="min-w-[326px] py-3 min-h-[52px] px-10 font-medium relative"
+              className="min-w-[326px] py-3 min-h-[52px] px-10 font-medium relative flex justify-center items-center"
             >
               <span className="flex items-center gap-2">
                 Upload Custom File
                 {hasUploadedFile && (
-                  <CheckCircle2 className="w-5 h-5 text-green-400 animate-in zoom-in duration-300" />
+                  <CheckCircle2 className="w-5 h-5 animate-in zoom-in duration-300" />
                 )}
               </span>
             </Button>
