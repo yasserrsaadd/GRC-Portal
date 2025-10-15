@@ -1,12 +1,14 @@
+"use client"
+import { useState } from 'react';
+import { CheckCircle2 } from 'lucide-react';
 import { Button } from '@/components/common';
 import {
   Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
   DialogTrigger,
 } from '@/components/ui/dialog';
 import InfoCard from './InfoCard';
+import { UploadDialog } from './UploadDialog';
+import { ImportDialog } from './ImportDialog';
 
 const data = [
   'Upload any standards framework (Excel, CSV, PDF)',
@@ -18,40 +20,53 @@ const data = [
 ];
 
 function CustomImport() {
+  const [isUploadOpen, setIsUploadOpen] = useState(false);
+  const [isImportOpen, setIsImportOpen] = useState(false);
+  const [hasUploadedFile, setHasUploadedFile] = useState(false);
+
+  const handleUploadComplete = () => {
+    setHasUploadedFile(true);
+    setIsUploadOpen(false);
+  };
+
+  const handleImportComplete = () => {
+    setIsImportOpen(false);
+    // Add any additional logic needed after import completes
+  };
+
   return (
     <>
       <div className="mt-2 mb-8 flex flex-col lg:flex-row justify-center items-center gap-4">
-        <Dialog>
-          <DialogTrigger>
+        {/* Import Dialog */}
+        <Dialog open={isImportOpen} onOpenChange={setIsImportOpen}>
+          <DialogTrigger asChild>
             <Button
               variant="OUTLINED"
               className="min-w-[326px] py-3 min-h-[52px] px-10 font-medium"
+              disabled={!hasUploadedFile}
             >
               Import Selected Framework
             </Button>
           </DialogTrigger>
-          <DialogContent className="bg-white dark:bg-[#161616] border-subtle">
-            <DialogHeader>
-              <DialogTitle>Importing Custom Import</DialogTitle>
-            </DialogHeader>
-            content
-          </DialogContent>
+          <ImportDialog onImportComplete={handleImportComplete} />
         </Dialog>
 
-        {/* dialog 2 */}
-
-        <Dialog>
-          <DialogTrigger>
-            <Button variant="PRIMARY" className="min-w-[326px] py-3 min-h-[52px] px-10 font-medium">
-              Upload Custom File
+        {/* Upload Dialog */}
+        <Dialog open={isUploadOpen} onOpenChange={setIsUploadOpen}>
+          <DialogTrigger asChild>
+            <Button 
+              variant="PRIMARY" 
+              className="min-w-[326px] py-3 min-h-[52px] px-10 font-medium relative"
+            >
+              <span className="flex items-center gap-2">
+                Upload Custom File
+                {hasUploadedFile && (
+                  <CheckCircle2 className="w-5 h-5 text-green-400 animate-in zoom-in duration-300" />
+                )}
+              </span>
             </Button>
           </DialogTrigger>
-          <DialogContent className="bg-white dark:bg-[#161616] border-subtle">
-            <DialogHeader>
-              <DialogTitle>Upload Custom Framework</DialogTitle>
-            </DialogHeader>
-            content
-          </DialogContent>
+          <UploadDialog onUploadComplete={handleUploadComplete} />
         </Dialog>
       </div>
       <InfoCard data={data} />
