@@ -56,24 +56,53 @@ const Page = () => {
             ))}
           </TabsList>
 
-          {/* Only mount the active panel */}
-          <TabsContent value="dashboard" className="mt-5">
-            {active === 'dashboard' ? <Dashboard /> : null}
+          <TabsContent
+            value="dashboard"
+            forceMount={true}
+            hidden={active !== 'dashboard'}
+            className="mt-5"
+          >
+            <Dashboard />
           </TabsContent>
-          <TabsContent value="interactions" className="mt-5">
-            {active === 'interactions' ? <Interactions /> : null}
+          <TabsContent
+            value="interactions"
+            forceMount={true}
+            hidden={active !== 'interactions'}
+            className="mt-5"
+          >
+            <Interactions />
           </TabsContent>
-          <TabsContent value="incidents" className="mt-5">
-            {active === 'incidents' ? <Incidents /> : null}
+          <TabsContent
+            value="incidents"
+            forceMount={true}
+            hidden={active !== 'incidents'}
+            className="mt-5"
+          >
+            <Incidents />
           </TabsContent>
-          <TabsContent value="feedback" className="mt-5">
-            {active === 'feedback' ? <Feedback /> : null}
+          <TabsContent
+            value="feedback"
+            forceMount={true}
+            hidden={active !== 'feedback'}
+            className="mt-5"
+          >
+            <Feedback />
           </TabsContent>
-          <TabsContent value="questionnaire" className="mt-5">
-            {active === 'questionnaire' ? <Questionnaire /> : null}
+          <TabsContent
+            value="questionnaire"
+            forceMount={true}
+            hidden={active !== 'questionnaire'}
+            className="mt-5"
+          >
+            <Questionnaire />
           </TabsContent>
-          <TabsContent value="analytics" className="mt-5">
-            {active === 'analytics' ? <Analytics /> : null}
+          <TabsContent
+            value="analytics"
+            forceMount={true}
+            hidden={active !== 'analytics'}
+            className="mt-5"
+          >
+            <Analytics />
           </TabsContent>
         </Tabs>
       </div>

@@ -145,19 +145,16 @@ export default function WPForm({ onSubmit }: WPFormProps) {
     const formData = new FormData();
 
     // Required fields
-    formData.append("title", form.title);
-    formData.append("description", form.description);
-    formData.append("reference", form.reference);
-    formData.append("note", form.note || "");
-    formData.append("sample1", String(form.sample1 ?? 0));
-    formData.append("description", form.note);
-    formData.append("evaluation_id", form.evaluation_id ?? "");
-    if(form.finding_id) formData.append("finding_id", form.finding_id);
+    if (form.title) formData.append("title", form.title);
+    if (form.description) formData.append("description", form.description);
+    if (form.reference) formData.append("reference", form.reference);
+    if (form.note) formData.append("note", form.note);
+    if (form.sample1 !== undefined && form.sample1 !== null && String(form.sample1).trim() !== "") formData.append("sample1", String(form.sample1));
+    if (form.evaluation_id) formData.append("evaluation_id", form.evaluation_id);
+    if (form.finding_id) formData.append("finding_id", form.finding_id);
 
-    // Optional fields
     if (form.owner_id) formData.append("owner_id", form.owner_id);
     if (form.stage_folder) formData.append("stage_folder", form.stage_folder);
-    if (form.reference) formData.append("reference", form.reference);
 
     if (form.audit_lead_date) {
       formData.append(
@@ -182,16 +179,11 @@ export default function WPForm({ onSubmit }: WPFormProps) {
     if (form.audit_reviewer && form.audit_reviewer.trim() !== "") {
       formData.append("audit_reviewer", form.audit_reviewer);
     }
-    if (form.note && form.note.trim() !== "") {
-      formData.append("notes", form.note);
-    }
-    if (form.sample1 && String(form.sample1).trim() !== "") {
-      formData.append("sample1", String(form.sample1));
-    }
-    if (form.sample2 && String(form.sample2).trim() !== "") {
+
+    if (form.sample2 !== undefined && form.sample2 !== null && String(form.sample2).trim() !== "") {
       formData.append("sample2", String(form.sample2));
     }
-    if (form.sample3 && String(form.sample3).trim() !== "") {
+    if (form.sample3 !== undefined && form.sample3 !== null && String(form.sample3).trim() !== "") {
       formData.append("sample3", String(form.sample3));
     }
     if (form.sample_list && form.sample_list.trim() !== "") {
@@ -338,7 +330,6 @@ export default function WPForm({ onSubmit }: WPFormProps) {
           </span>
           <input
             type="file"
-            className=""
             onChange={handleFileChange}
             accept=".pdf,.doc,.docx,.png,.jpg,.jpeg"
           />

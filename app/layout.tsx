@@ -27,8 +27,6 @@ type Props = {
   children: React.ReactNode;
 };
 
-console.log("New Version 1.0.0");
-
 export const metadata: Metadata = {
   title: 'Sustaingrc',
   description: 'Sustaingrc Portal',
@@ -86,13 +84,7 @@ export default function layout({ children }: Props) {
         />
 
         <AlertProvider position="bottom-right" /* defaultDuration left undefined => persist by default */>
-          <AuthProvider
-            mockUser={{
-              id: '0',
-              email: 'test@levelupesg.co',
-              permissions: ['[hub]:[view-hub]@[platform]', '[hub]:[view-test-component]@[platform]'],
-            }}
-          >
+          <AuthProvider>
             <ProtectedRoute>
               <ThemeProvider>
                 <main className="w-full">

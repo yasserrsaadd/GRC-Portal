@@ -18,16 +18,7 @@ import {
   SidebarTrigger,
   useSidebar,
 } from '@/components/ui/sidebar';
-
-// This is sample data
-const data = {
-  user: {
-    name: 'Mohamed Ali',
-    email: 'm@example.com',
-    avatar: '/avatars/shadcn.jpg',
-  },
-};
-
+import { useAuthStore } from '@/lib/stores/authStore';
 import { GetStart } from '@/lib/constants/SideBarComponents';
 
 function ClickLogo(e: React.MouseEvent<HTMLDivElement>) {
@@ -44,6 +35,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   // IRL you should use the url/router.
   const [activeItem, setActiveItem] = React.useState<(typeof GetStart)[0] | null>(GetStart[0]);
   const { setOpen } = useSidebar();
+  const { user } = useAuthStore();
 
   return (
     <Sidebar
@@ -94,7 +86,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                       isActive={activeItem?.menuTitle === item.menuTitle}
                       className="px-2.5 md:px-2 justify-center [&>svg]:!size-7"
                     >
-                      <item.systemIcon className="" color="" />
+                      <item.systemIcon color="" />
                     </SidebarMenuButton>
                   </SidebarMenuItem>
                 ))}
@@ -108,7 +100,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
               <ThemeToggle />
             </SidebarMenuItem>
           </SidebarMenu>
-          <NavUser user={data.user} />
+          <NavUser user={user} />
         </SidebarFooter>
       </Sidebar>
 
