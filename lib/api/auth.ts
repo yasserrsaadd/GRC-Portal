@@ -1,3 +1,4 @@
+import { useAuthStore } from "@/lib/stores/authStore";
 import Request from "./request";
 
 class Auth {
@@ -8,11 +9,60 @@ class Auth {
     return { success: res.success, data: res.data, error: res.message };
   }
   async logout() {
-    const res = await Request.post(`auth/api/v1/auth/logout`);
-    return { success: res.success, data: res.data, error: res.message };
+    useAuthStore.getState().logout();
   }
   async setTokens(tokens: { accessToken: string; refreshToken: string }, rememberMe: boolean) {
     Request.setTokens(tokens, rememberMe);
+  }
+  async getUser() {
+    const res = await Request.get(`auth/api/v1/users/current`, { include_permissions: true, include_roles: true, include_organizations: true });
+
+    return { success: res.success, data: res.data, error: res.message };
+  }
+  async getOrganizationCompanies() {
+    const res = await Request.get(`auth/api/v1/organizations`);
+    return { success: res.success, data: res.data, error: res.message };
+  }
+  async updateCompanyAccess(companyId: string, status: string) {
+    const res = await Request.post(`auth/api/v1/organizations/${companyId}/status`, { status });
+    return { success: res.success, data: res.data, error: res.message };
+  }
+  async updateCompany(companyId: string, company: { name: string; country: string }) {
+    const res = await Request.put(`auth/api/v1/organizations/${companyId}`, company);
+    return { success: res.success, data: res.data, error: res.message };
+  }
+  async addNewUser(user: { name: string; email: string; country: string }) {
+    const editValue = {
+      name: user.name,
+      email: user.email,
+      country: user.country,
+    };
+    const res = await Request.post(`auth/api/v1/organizations`, editValue);
+    return { success: res.success, data: res.data, error: res.message };
+  }
+  async getOrginationUsers(companyId: string, page: number, rowsPerPage: number) {
+    const res = await Request.get(`auth/api/v1/organizations/${companyId}/users`,
+      {
+        page,
+        limit: rowsPerPage,
+        include_roles: true,
+      });
+    return { success: res.success, data: res.data, error: res.message };
+  }
+  async deleteUser(companyId: string, userId: string) {
+    const res = await Request.delete(`auth/api/v1/organizations/${companyId}/users/${userId}`);
+    return { success: res.success, data: res.data, error: res.message };
+  }
+
+  async getCompanyTree() {
+    const res = await Request.get(`auth/api/v1/components/tree`);
+    return { success: res.success, data: res.data, error: res.message };
+  }
+
+  async getLogs(page: number, limit: number, action?: string) {
+    const params = { page, limit, action, all: true };
+    const res = await Request.get(`auth/api/v1/logs`, params);
+    return { success: res.success, data: res.data, error: res.message };
   }
 }
 

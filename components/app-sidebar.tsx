@@ -29,6 +29,7 @@ const data = {
 };
 
 import { GetStart } from '@/lib/constants/SideBarComponents';
+import { useAuthStore } from '@/lib/stores/authStore';
 
 function ClickLogo(e: React.MouseEvent<HTMLDivElement>) {
   // If not on home page, navigate to it
@@ -44,6 +45,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   // IRL you should use the url/router.
   const [activeItem, setActiveItem] = React.useState<(typeof GetStart)[0] | null>(GetStart[0]);
   const { setOpen } = useSidebar();
+  const { user } = useAuthStore();
 
   return (
     <Sidebar
@@ -109,7 +111,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
               <ThemeToggle />
             </SidebarMenuItem>
           </SidebarMenu>
-          <NavUser user={data.user} />
+          <NavUser user={user} />
         </SidebarFooter>
       </Sidebar>
 

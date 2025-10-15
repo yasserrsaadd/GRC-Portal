@@ -1,18 +1,18 @@
 // src/lib/stores/popupStore.ts
 'use client';
 
+import type { PopupConfig, PopupItem, PopupOptions } from '@/lib/types/popup.types';
 import { nanoid } from 'nanoid';
 import type { ReactNode } from 'react';
 import { create } from 'zustand';
 import { subscribeWithSelector } from 'zustand/middleware';
-import type { PopupConfig, PopupItem, PopupOptions } from '@/lib/types/popup.types';
 
 interface PopupStoreState {
   popups: PopupItem[];
   maxPopups: number;
   globalZIndexBase: number;
 
-  openPopup: (content: ReactNode, config?: PopupConfig) => string | null;
+  openPopup: (content: ReactNode, config?: PopupConfig) => string;
   closePopup: (id: string, force?: boolean) => Promise<boolean>;
   closeAllPopups: (force?: boolean) => Promise<boolean>;
   closeLastPopup: () => Promise<boolean>;
@@ -65,10 +65,10 @@ export const usePopupStore = create<PopupStoreState>()(
         }));
       } else if (popups.length >= maxPopups && stackBehavior === 'stack') {
         console.warn(`Maximum number of popups reached (${maxPopups})`);
-        return null;
+        return '';
       }
 
-      const id = config.id || nanoid();
+      const id: string = config.id || nanoid();
       const priority = config.priority || Date.now();
 
       const newPopup: PopupItem = {

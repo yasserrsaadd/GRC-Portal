@@ -1,5 +1,6 @@
 'use client';
 
+import { useAuthStore } from '@/lib/stores/authStore';
 import { AnimatePresence, motion, type Variants } from 'framer-motion';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -7,7 +8,7 @@ import { useRouter } from 'next/navigation';
 import type React from 'react';
 import { useEffect, useState } from 'react';
 import { FaRegEye, FaRegEyeSlash } from 'react-icons/fa';
-import { useAuthStore } from '@/lib/stores/authStore';
+import { Button } from '../ui/button';
 
 export default function LoginForm() {
     const router = useRouter();
@@ -20,7 +21,16 @@ export default function LoginForm() {
 
     // Redirect when already authenticated
     useEffect(() => {
-        if (isAuthenticated) router.replace('/');
+        if (isAuthenticated) {
+            // Check if there's a redirect URL saved
+            const redirectUrl = localStorage.getItem('redirectAfterLogin');
+            if (redirectUrl) {
+                localStorage.removeItem('redirectAfterLogin');
+                router.replace(redirectUrl);
+            } else {
+                router.replace('/');
+            }
+        }
     }, [isAuthenticated, router]);
 
     // Enter key to submit (when focus is not inside form)
@@ -256,17 +266,13 @@ export default function LoginForm() {
                             </motion.div>
 
                             <motion.div variants={fieldVariants} className="flex items-center justify-center gap-3 mt-6">
-                                <motion.button
+                                <Button
                                     id="login-submit-btn"
                                     type="submit"
-                                    className={`w-full text-lg text-white rounded-md px-5 py-3 ${isLoading ? 'bg-primary/70 cursor-not-allowed' : 'bg-primary hover:bg-secondary'
+                                    className={`w-full text-lg rounded-md px-5 py-3 ${isLoading ? 'cursor-not-allowed' : 'hover:bg-secondary'
                                         }`}
-                                    variants={buttonVariants}
-                                    initial="idle"
-                                    animate={isLoading ? 'loading' : 'idle'}
-                                    whileHover={!isLoading ? 'hover' : undefined}
-                                    whileTap={!isLoading ? 'tap' : undefined}
                                     disabled={isLoading}
+                                    variant={"ghost"}
                                 >
                                     <AnimatePresence mode="wait">
                                         {isLoading ? (
@@ -291,7 +297,7 @@ export default function LoginForm() {
                                             </motion.span>
                                         )}
                                     </AnimatePresence>
-                                </motion.button>
+                                </Button>
                             </motion.div>
                         </form>
 

@@ -1,13 +1,21 @@
 'use client';
 
-import { createContext, type ReactNode, useContext, useState } from 'react';
-import type { User } from '@/lib/types';
+import { useAuthInitialization } from '@/hooks/use-auth-initialization';
+import type { CurrentUser } from '@/lib/types';
+import { createContext, type ReactNode, useContext } from 'react';
+import { Spinner } from '@/components/ui/spinner';
 
 interface AuthContextType {
-  user: User | null;
+  user: CurrentUser | null;
+  isInitialized: boolean;
+  isAuthenticated: boolean;
 }
 
-const AuthContext = createContext<AuthContextType>({ user: null });
+const AuthContext = createContext<AuthContextType>({
+  user: null,
+  isInitialized: false,
+  isAuthenticated: false
+});
 
 function useAuth() {
   return useContext(AuthContext);
@@ -15,13 +23,26 @@ function useAuth() {
 
 interface AuthProviderProps {
   children: ReactNode;
-  mockUser?: User; // ✅ for testing
 }
 
-function AuthProvider({ children, mockUser }: AuthProviderProps) {
-  const [user] = useState<User | null>(mockUser ?? null); // ✅ set user for test
+function AuthProvider({ children }: AuthProviderProps) {
+  const { user, isInitialized, isAuthenticated } = useAuthInitialization();
 
-  return <AuthContext.Provider value={{ user }}>{children}</AuthContext.Provider>;
+  // Show loading state while initializing
+  if (!isInitialized) {
+    return (
+      <div className='flex h-screen w-full items-center justify-center'>
+        <Spinner className='size-8' />
+      </div>
+    );
+  }
+
+  return (
+    <AuthContext.Provider value={{ user, isInitialized, isAuthenticated }}>
+      {children}
+    </AuthContext.Provider>
+  );
 }
 
-export { useAuth, AuthProvider };
+export { AuthProvider, useAuth };
+
