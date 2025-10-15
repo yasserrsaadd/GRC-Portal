@@ -27,7 +27,6 @@ const Page = () => {
             <TabsTrigger
               key={tab.value}
               value={tab.value}
-              // className="border-subtle data-[state=active]:border-0 text-[18px] p-3 cursor-pointer hover:bg-[#F8F9FA] dark:hover:bg-[#253133] data-[state=active]:bg-[#E6F2F4] data-[state=active]:dark:bg-[#253133] data-[state=active]:border-l-4 data-[state=active]:border-l-accent data-[state=active]:text-accent data-[state=active]:shadow-none"
               className={`data-[state=active]:shadow-none data-[state=active]:text-accent cursor-pointer text-[19px] ${i === 0 || i === 1 ? ' sm:border-2 border-b-subtle sm:border-r-accent sm:border-b-0 rounded-none ' : ''}  group`}
             >
               <div className="w-[90%] p-3 rounded-lg transition-all duration-300 group-hover:bg-[#F3F4F6] group-hover:text-accent">
