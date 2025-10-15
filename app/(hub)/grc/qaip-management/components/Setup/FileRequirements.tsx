@@ -1,5 +1,5 @@
-import { BiSolidFilePdf } from "react-icons/bi";
-import { MdInsertChart } from "react-icons/md";
+import { BiSolidFilePdf } from 'react-icons/bi';
+import { MdInsertChart } from 'react-icons/md';
 
 const fileRequirements = {
   title: 'File Requirements:',
@@ -26,11 +26,9 @@ function FileRequirements() {
   return (
     <div className="mt-8">
       <div className="bg-[#FFF8E7] border-l-6 border-[#FBB90D] p-4">
-        {/* Header */}
         <h2 className="text-xl font-bold text-gray-800 mb-4">{fileRequirements.title}</h2>
 
         <div className="space-y-8">
-          {/* Excel/CSV Section */}
           <div>
             <div className="flex items-center gap-3 mb-2">
               <div className="p-2 rounded">
@@ -51,7 +49,6 @@ function FileRequirements() {
             </ul>
           </div>
 
-          {/* PDF Section */}
           <div>
             <div className="flex items-center gap-3 mb-2">
               <div className=" p-2 rounded">

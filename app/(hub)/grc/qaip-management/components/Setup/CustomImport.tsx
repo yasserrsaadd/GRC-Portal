@@ -1,14 +1,11 @@
-"use client"
-import { useState } from 'react';
-import { CheckCircle2 } from 'lucide-react';
+'use client';
 import { Button } from '@/components/common';
-import {
-  Dialog,
-  DialogTrigger,
-} from '@/components/ui/dialog';
+import { Dialog, DialogTrigger } from '@/components/ui/dialog';
+import { CheckCircle2 } from 'lucide-react';
+import { useState } from 'react';
+import { ImportDialog } from './ImportDialog';
 import InfoCard from './InfoCard';
 import { UploadDialog } from './UploadDialog';
-import { ImportDialog } from './ImportDialog';
 
 const data = [
   'Upload any standards framework (Excel, CSV, PDF)',
@@ -19,7 +16,11 @@ const data = [
   'Industry-specific standard adaptation',
 ];
 
-function CustomImport() {
+interface CustomImportProps {
+  onImportComplete?: () => void;
+}
+
+function CustomImport({ onImportComplete }: CustomImportProps) {
   const [isUploadOpen, setIsUploadOpen] = useState(false);
   const [isImportOpen, setIsImportOpen] = useState(false);
   const [hasUploadedFile, setHasUploadedFile] = useState(false);
@@ -31,7 +32,8 @@ function CustomImport() {
 
   const handleImportComplete = () => {
     setIsImportOpen(false);
-    // Add any additional logic needed after import completes
+    // Call the parent callback to switch to standards tab
+    onImportComplete?.();
   };
 
   return (
@@ -54,8 +56,8 @@ function CustomImport() {
         {/* Upload Dialog */}
         <Dialog open={isUploadOpen} onOpenChange={setIsUploadOpen}>
           <DialogTrigger asChild>
-            <Button 
-              variant="PRIMARY" 
+            <Button
+              variant="PRIMARY"
               className="min-w-[326px] py-3 min-h-[52px] px-10 font-medium relative"
             >
               <span className="flex items-center gap-2">

@@ -1,5 +1,7 @@
+'use client';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { QAIPTabValue } from '@/lib/types/qaip.types';
+import { useState } from 'react';
 import Dashboard from './components/Dashboard/Dashboard';
 import Setup from './components/Setup/Setup';
 import Standards from './components/Standards/Standards';
@@ -10,18 +12,29 @@ const tabs: { value: QAIPTabValue; label: string }[] = [
   { value: 'dashboard', label: 'Dashboard' },
 ];
 
-const tabComponents: Record<QAIPTabValue, React.ReactElement> = {
-  setup: <Setup />,
-  standards: <Standards />,
-  dashboard: <Dashboard />,
-};
-
 const Page = () => {
+  const [activeTab, setActiveTab] = useState<QAIPTabValue>('setup');
+
+  const handleImportComplete = () => {
+    // Switch to standards tab after import completes
+    setActiveTab('standards');
+  };
+
+  const tabComponents: Record<QAIPTabValue, React.ReactElement> = {
+    setup: <Setup onImportComplete={handleImportComplete} />,
+    standards: <Standards />,
+    dashboard: <Dashboard />,
+  };
+
   return (
     <div className="px-8 pt-8">
       <h1 className="text-accent text-2xl font-bold">QAIP Management</h1>
 
-      <Tabs defaultValue="setup" className="w-full mt-8">
+      <Tabs
+        value={activeTab}
+        onValueChange={(value) => setActiveTab(value as QAIPTabValue)}
+        className="w-full mt-8"
+      >
         <TabsList className="grid grid-cols-1 sm:grid-cols-3 w-full h-full border border-subtle p-1 bg-white dark:bg-[#161616] text-muted">
           {tabs.map((tab, i) => (
             <TabsTrigger

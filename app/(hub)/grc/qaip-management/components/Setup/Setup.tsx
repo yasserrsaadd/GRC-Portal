@@ -5,6 +5,10 @@ import CustomImport from './CustomImport';
 import GIASAssessment from './GIASAssessment';
 import PracticeAssessment from './PracticeAssessment';
 
+interface SetupProps {
+  onImportComplete?: () => void;
+}
+
 const tabs: { value: StepTabValue; label: { title: string; text: string } }[] = [
   {
     value: 'giasAssessment',
@@ -29,13 +33,13 @@ const tabs: { value: StepTabValue; label: { title: string; text: string } }[] = 
   },
 ];
 
-const tabComponents: Record<StepTabValue, React.ReactElement> = {
-  giasAssessment: <GIASAssessment />,
-  practiceAssessment: <PracticeAssessment />,
-  customImport: <CustomImport />,
-};
+function Setup({ onImportComplete }: SetupProps) {
+  const tabComponents: Record<StepTabValue, React.ReactElement> = {
+    giasAssessment: <GIASAssessment />,
+    practiceAssessment: <PracticeAssessment />,
+    customImport: <CustomImport onImportComplete={onImportComplete} />,
+  };
 
-function Setup() {
   return (
     <div className="bg-white dark:bg-[#161616] p-4 rounded-md border border-subtle pb-30">
       <Guide />
