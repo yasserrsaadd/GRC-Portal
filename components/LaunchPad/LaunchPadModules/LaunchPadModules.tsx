@@ -66,7 +66,7 @@ const modulesData = [
     icon: <IntegratedRiskHomeIcon />,
     category: ["Module", "GRC"],
     fullCategoryNames: ["Module", "GRC"],
-    link: "/grc/integrated-risk/audit",
+    link: "/grc/integrated-risk",
     own: true
   },
   {
@@ -177,7 +177,7 @@ const modulesData = [
     icon: <StakeholderEngagementHomeIcon />,
     category: ["Module", "Sustainability"],
     fullCategoryNames: ["Module", "Sustainability"],
-    link: "",
+    link: "/Insights-reporting/materiality-assessment",
     own: false
   },
   {

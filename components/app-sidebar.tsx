@@ -1,8 +1,5 @@
 'use client';
 
-import Image from 'next/image';
-import Link from 'next/link';
-import * as React from 'react';
 import { NavUser } from '@/components/nav-user';
 import { ThemeToggle } from '@/components/theme-toggle';
 import {
@@ -18,6 +15,9 @@ import {
   SidebarTrigger,
   useSidebar,
 } from '@/components/ui/sidebar';
+import Image from 'next/image';
+import Link from 'next/link';
+import * as React from 'react';
 
 // This is sample data
 const data = {
@@ -29,6 +29,7 @@ const data = {
 };
 
 import { GetStart } from '@/lib/constants/SideBarComponents';
+import { useAuthStore } from '@/lib/stores/authStore';
 
 function ClickLogo(e: React.MouseEvent<HTMLDivElement>) {
   // If not on home page, navigate to it
@@ -44,6 +45,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   // IRL you should use the url/router.
   const [activeItem, setActiveItem] = React.useState<(typeof GetStart)[0] | null>(GetStart[0]);
   const { setOpen } = useSidebar();
+  const { user } = useAuthStore();
 
   return (
     <Sidebar
@@ -83,6 +85,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                 {GetStart.map((item) => (
                   <SidebarMenuItem key={item.menuTitle} className="my-2">
                     <SidebarMenuButton
+                      data-cy={`nav-icon-${item.menuTitle.toLowerCase().replace(/\s+/g, '-')}`}
                       tooltip={{
                         children: item.menuTitle,
                         hidden: false,
@@ -94,7 +97,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                       isActive={activeItem?.menuTitle === item.menuTitle}
                       className="px-2.5 md:px-2 justify-center [&>svg]:!size-7"
                     >
-                      <item.systemIcon className="" color="" />
+                      <item.systemIcon color="" />
                     </SidebarMenuButton>
                   </SidebarMenuItem>
                 ))}
@@ -108,7 +111,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
               <ThemeToggle />
             </SidebarMenuItem>
           </SidebarMenu>
-          <NavUser user={data.user} />
+          <NavUser user={user} />
         </SidebarFooter>
       </Sidebar>
 
@@ -132,6 +135,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                 <Link
                   href={item.url}
                   key={item.title}
+                  data-cy={`nav-link-${item.title.toLowerCase().replace(/\s+/g, '-')}`}
                   className="hover:bg-accent hover:text-on-accent flex p-2 text-sm whitespace-nowrap w-full"
                 >
                   <div className="flex w-full">

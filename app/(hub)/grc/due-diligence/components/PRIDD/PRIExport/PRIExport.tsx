@@ -89,7 +89,7 @@ function PRIExport() {
               <h4 className="font-semibold">PRI Principle 1 Alignment Status</h4>
               <div className="grid sm:grid-cols-3 gap-4 mt-3">
                 {alignmentStatus.map((ele, i) => (
-                  <div key={i} className="">
+                  <div key={i}>
                     <p>{ele.label}</p>
                     <span className="font-semibold">{ele.value}</span>
                   </div>

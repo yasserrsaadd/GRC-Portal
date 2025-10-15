@@ -68,7 +68,7 @@ export function TagsInput({
               <button
                 type="button"
                 onClick={() => removeTag(tag)}
-                className="ml-1 hover:bg-secondary-foreground/20 rounded-full p-0.5"
+                className="ml-1 cursor-pointer rounded-full p-0.5"
               >
                 <X className="h-3 w-3" />
               </button>
@@ -83,7 +83,7 @@ export function TagsInput({
           placeholder={tags.length === 0 ? placeholder : ""}
           disabled={disabled}
           className={cn(
-            "border-0 p-0 h-auto flex-1 min-w-[120px] focus-visible:ring-0 focus-visible:ring-offset-0",
+            "border-0 p-0 h-auto flex-1 min-w-[120px] focus-visible:ring-0 focus-visible:ring-offset-0 shadow-none",
             classNames.input
           )}
         />
