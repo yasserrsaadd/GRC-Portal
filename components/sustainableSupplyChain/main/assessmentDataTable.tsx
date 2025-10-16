@@ -1,18 +1,16 @@
-import axios from 'axios';
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 import Link from 'next/link';
-import React, { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react';
 import { CiShare2 } from 'react-icons/ci';
 import { FaRegEdit } from 'react-icons/fa';
 import { IoEyeOutline } from 'react-icons/io5';
-import {
-    Table,
-    TableBody,
-    TableCell,
-    TableHead,
-    TableHeader,
-    TableRow,
-} from "@/components/ui/table"
-import { NEXT_PUBLIC_API_KEY, NEXT_PUBLIC_API_TOKEN } from './InternalForm';
 
 
 
@@ -21,22 +19,22 @@ const AssessmentDataTable = ({refetch}:{refetch: boolean}) => {
     const [assessmentData, setAssessmentData] = useState<any[]>([]);
     // const [assessmentOverView, setAssessmentOverView] = useState<any>(null);
     const getAssessmentData = async () => {
-        try {
-          setLoading(true);
-          const response = await axios.get(`${NEXT_PUBLIC_API_KEY}/assessments`,
-            {
-                headers: { Authorization: `Bearer ${NEXT_PUBLIC_API_TOKEN}` }
-              }
-          );
-          setAssessmentData(response.data.assessments);
-          // setAssessmentOverView(response.data.overview);
-        } catch (error) {
-        console.log("🚀 ~ getAssessmentData ~ error:", error)
-        // Show an alert if fetching assessment data fails
-        alert("Failed to fetch assessment data. Please try again later.");
-        } finally {
-          setLoading(false);
-        }
+        // try {
+        //   setLoading(true);
+        //   const response = await axios.get(`${NEXT_PUBLIC_API_KEY}/assessments`,
+        //     {
+        //         headers: { Authorization: `Bearer ${NEXT_PUBLIC_API_TOKEN}` }
+        //       }
+        //   );
+        //   setAssessmentData(response.data.assessments);
+        //   // setAssessmentOverView(response.data.overview);
+        // } catch (error) {
+        // console.log("🚀 ~ getAssessmentData ~ error:", error)
+        // // Show an alert if fetching assessment data fails
+        // alert("Failed to fetch assessment data. Please try again later.");
+        // } finally {
+        //   setLoading(false);
+        // }
       };
       useEffect(() => {
         getAssessmentData();
@@ -69,49 +67,47 @@ const AssessmentDataTable = ({refetch}:{refetch: boolean}) => {
                 <TableBody>
                    
                     {assessmentData && assessmentData.length > 0 ? (
-                      assessmentData.map((ass: any) => (
-                        <TableRow key={ass.id}>
+                      assessmentData.map(({id,supplier,type,status,score,progress,}: any) => (
+                        <TableRow key={id}>
                           <TableCell className="text-left">
-                            {ass.supplier?.name}
+                            {supplier?.name}
                           </TableCell>
                           <TableCell className="text-left">
-                            {ass.type}
+                            {type}
                           </TableCell>
                           <TableCell className="text-left">
-                            {/* <DynamicBadges text={ass.status} /> */}
+                            {/* <DynamicBadges text={status} /> */}
                             <span>
-                                {ass.status}
+                                {status}
                             </span>
                           </TableCell>
                           <TableCell className="text-left">
-                            {/* <DynamicBadges text={typeof ass.score === "number" ? ass.score : 0} /> */}
-                          <span>
-                            {typeof ass.score === "number" ? ass.score : 0}
-                          </span>
+                            <span>
+                              {typeof score === "number" ? score : 0}
+                            </span>
                           </TableCell>
                           <TableCell className="text-left">
-                            {/* <Progress value={typeof ass.progress === "number" ? ass.progress : 0} /> */}
-                          <span>
-                            {typeof ass.progress === "number" ? `${ass.progress}%` : "0%"}
-                          </span>
+                            <span>
+                              {typeof progress === "number" ? `${progress}%` : "0%"}
+                            </span>
                           </TableCell>
                           <TableCell className="text-left">
                             <div className="flex items-center gap-4">
-                              {ass.type !== 'Internal' && (
+                              {type !== 'Internal' && (
                                 <button 
-                                // onClick={() => handleCopyLink(ass.id)}
+                                // onClick={() => handleCopyLink(id)}
                                 >
                                   <CiShare2 size={22} />
                                 </button>
                               )}
-                              <Link href={`/grc/sustainable-supply-chain/assessment/${ass.id}`}>
+                              <Link href={`/grc/sustainable-supply-chain/assessment/${id}`}>
                                 <FaRegEdit
                                   size={22}
                                   className="hover:text-primary"
                                 />
                               </Link>
                               <Link
-                                href={`/grc/sustainable-supply-chain/assessment-result/${ass.id}?assessmentType=internal`}
+                                href={`/grc/sustainable-supply-chain/assessment-result/${id}?assessmentType=internal`}
                               >
                                 <IoEyeOutline
                                   size={27}
