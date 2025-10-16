@@ -55,9 +55,8 @@ const cards = [
     title: "Supply & Resilience",
     active: "bg-warning",
     bgColor: "bg-warning/10",
-    textColor: "text-warning",      
     borderColor: "border-warning",
-    textColor: "text-warning",
+    textColor: "text-warning",      
   }
 ];
 
