@@ -383,6 +383,10 @@
   --color-shadow-md: var(--shadow-md);
   --color-shadow-lg: var(--shadow-lg);
 
+  --shadow-sm: 0 1px 2px 0 var(--shadow-sm);
+  --shadow-md: 0 4px 6px -1px var(--shadow-md), 0 2px 4px -2px var(--shadow-md);
+  --shadow-lg: 0 10px 15px -3px var(--shadow-lg), 0 4px 6px -4px var(--shadow-lg);
+
   /* ──────────────────────────────────────────────────────────────────────
      INTERACTIVE STATES
      Usage: ring-focus-ring, bg-selection-bg, etc.

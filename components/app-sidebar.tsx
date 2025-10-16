@@ -15,9 +15,11 @@ import {
   SidebarTrigger,
   useSidebar,
 } from '@/components/ui/sidebar';
-import { useAuthStore } from '@/lib/stores/authStore';
 import { GetStart } from '@/lib/constants/SideBarComponents';
 import { useAuthStore } from '@/lib/stores/authStore';
+import Image from 'next/image';
+import Link from 'next/link';
+import { useState } from 'react';
 
 function ClickLogo(e: React.MouseEvent<HTMLDivElement>) {
   // If not on home page, navigate to it
@@ -31,7 +33,7 @@ function ClickLogo(e: React.MouseEvent<HTMLDivElement>) {
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   // Note: I'm using state to show active item.
   // IRL you should use the url/router.
-  const [activeItem, setActiveItem] = React.useState<(typeof GetStart)[0] | null>(GetStart[0]);
+  const [activeItem, setActiveItem] = useState<(typeof GetStart)[0] | null>(GetStart[0]);
   const { setOpen } = useSidebar();
   const { user } = useAuthStore();
 
@@ -44,7 +46,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
       {/* This is the first sidebar */}
       {/* We disable collapsible and adjust width to icon. */}
       {/* This will make the sidebar appear as icons. */}
-      <Sidebar collapsible="none" className="w-[calc(var(--sidebar-width-icon)+25px)]! border-r">
+      <Sidebar collapsible="none" className="w-[calc(var(--sidebar-width-icon)+25px)]! border-r border-border">
         <SidebarHeader>
           <SidebarMenu>
             <SidebarMenuItem>

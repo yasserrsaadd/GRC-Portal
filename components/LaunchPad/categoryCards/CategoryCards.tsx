@@ -1,4 +1,4 @@
-import type React from 'react'
+import type React from 'react';
 import { FiGlobe } from "react-icons/fi";
 import { LuShieldCheck } from "react-icons/lu";
 import { SlLayers } from "react-icons/sl";
@@ -9,16 +9,16 @@ const cards = [
       title: "GRC",
       subtitle: "Governance, Risk & Compliance",
       modules: "6 modules",
-      bgColor: "bg-brand-light",
-      borderColor: "border-accent",
-      textColor: "text-accent"
+      bgColor: "bg-primary/5",
+      borderColor: "border-primary",
+      textColor: "text-primary"
     },
     {
       icon: <FiGlobe />,
       title: "Sustainability",
       subtitle: "ESG reporting & performance",
       modules: "10 modules",
-      bgColor: "bg-success-soft",
+      bgColor: "bg-success/5",
       borderColor: "border-success",
       textColor: "text-success"
     },
@@ -27,7 +27,7 @@ const cards = [
       title: "Supply & Resilience",
       subtitle: "Continuity & supply chain",
       modules: "4 modules",
-      bgColor: "bg-warning-soft",
+      bgColor: "bg-warning/5",
       borderColor: "border-warning",
       textColor: "text-warning"
     }
@@ -47,13 +47,13 @@ const CategoryCards: React.FC<CategoryCardsProps> = ({ setActiveCategory }) => {
           <button
             key={index}
             title={card.title}
-            className={`${card.bgColor} flex-1 min-w-80 p-6 rounded-xl border-2 ${card.borderColor} transition-all duration-200 hover:shadow-lg cursor-pointer`}
+            className={`${card.bgColor} ${card.textColor} flex-1 min-w-80 p-6 rounded-xl border-2 ${card.borderColor} transition-all duration-200 hover:shadow-lg cursor-pointer`}
             onClick={() => setActiveCategory(card.title)}
           >
             <div className="flex items-start justify-between mb-4">
               <div className="flex items-center gap-3">
                 <div 
-                  className={`${card.textColor} p-2 rounded-lg bg-page shadow-sm`}
+                  className={`p-2 rounded-lg bg-bg-lighter shadow-sm`}
                 >
                   {IconComponent}
                 </div>
@@ -66,10 +66,10 @@ const CategoryCards: React.FC<CategoryCardsProps> = ({ setActiveCategory }) => {
             </div>
             
             <div className="space-y-2 text-start">
-              <p className="text-sm font-medium">
+              <p className="text-sm font-medium text-text">
                 {card.subtitle}
               </p>
-              <p className="text-sm opacity-75">
+              <p className="text-sm text-text-muted">
                 {card.modules}
               </p>
             </div>
