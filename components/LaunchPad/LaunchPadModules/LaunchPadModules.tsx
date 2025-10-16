@@ -32,7 +32,6 @@ import { useState } from 'react';
 interface LaunchPadModulesProps {
   activeCategory: string | null;
   setActiveCategory: (category: string | null) => void;
-  setFilterOwn: (filterOwn: boolean) => void;
 }
 
 const cards = [
