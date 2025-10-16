@@ -16,7 +16,7 @@ const NavBarNavigationTabs = () => {
                     <Link
                         href={`/?tab=${tab}`}
                         key={tab}
-                        className={` ${isActive ? 'bg-primary/10' : ''} py-1 px-2 rounded-lg text-sm transition-all duration-200 ease-in-out`}
+                        className={` ${isActive ? 'bg-primary/10' : ''} py-1 px-4 rounded-lg text-lg transition-all duration-200 ease-in-out`}
                     >
                         {tab}
                     </Link>
