@@ -1,7 +1,6 @@
 // import { Viewer, Worker } from '@react-pdf-viewer/core';
 // import { defaultLayoutPlugin } from '@react-pdf-viewer/default-layout';
 // import { useState } from 'react';
-// import { useTranslation } from 'react-i18next';
 // import { MdOutlineRemoveRedEye } from 'react-icons/md';
 // import { Button } from '@/components/ui/button';
 // import {
@@ -15,7 +14,6 @@
 // import '@react-pdf-viewer/default-layout/lib/styles/index.css';
 
 // const ViewPDF = ({ pdfUrl, btnStyle, text, disabled }) => {
-//   const { t } = useTranslation();
 //   const defaultLayoutPluginInstance = defaultLayoutPlugin();
 //   const [open, setOpen] = useState(false);
 
@@ -23,7 +21,7 @@
 //     <Dialog open={open} onOpenChange={setOpen}>
 //       <DialogTrigger asChild>
 //         <Button className={btnStyle} disabled={disabled}>
-//           <span>{t(text)}</span>
+//           <span>{text}</span>
 //           <span>
 //             <MdOutlineRemoveRedEye className="text-2xl ms-1" />
 //           </span>

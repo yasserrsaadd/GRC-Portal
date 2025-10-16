@@ -41,7 +41,6 @@ import {
 import { useDoubleMateriality } from "@/context/DoubleMaterialityContext";
 import useTableSearchingAndSorting from "@/hooks/useTableSearchingAndSorting";
 import MultiselectFilter from "./MultiselectFilter";
-// import { TagsInput } from "@/components/ui/tags-input";
 
 export default function MaterialityReadinessTable() {
   // Custom scrollbar styles
@@ -361,7 +360,7 @@ export default function MaterialityReadinessTable() {
 
             {/* Readiness Level column */}
             <TableCell className="px-2 align-top">
-              <div className="w-full">
+              <div className="w-full py-3">
                 <Select
                   value={Financial[rowId] || ReadinessLevel[question.Financial_Materiality] || ""}
                   disabled={!edit && isDisabled}
@@ -372,7 +371,7 @@ export default function MaterialityReadinessTable() {
                   <SelectTrigger
                     className="w-full rounded-xl text-xs"
                     style={{
-                      backgroundColor: readinessColorMap[Financial[rowId] || ReadinessLevel[question.Financial_Materiality]]?.bg || "#f8f9fa",
+                      backgroundColor: readinessColorMap[Financial[rowId] || ReadinessLevel[question.Financial_Materiality]]?.bg || "#838383",
                       color: readinessColorMap[Financial[rowId] || ReadinessLevel[question.Financial_Materiality]]?.text || "#000",
                       border: `1px solid ${readinessColorMap[Financial[rowId] || ReadinessLevel[question.Financial_Materiality]]?.border || "#e9ecef"}`,
                       fontSize: "14px",
@@ -382,7 +381,7 @@ export default function MaterialityReadinessTable() {
                   >
                     <SelectValue placeholder="Select your level" />
                   </SelectTrigger>
-                  <SelectContent className="bg-white">
+                  <SelectContent className="bg-white dark:bg-[#1E1E1E]">
                     {Object.keys(readinessColorMap).map((level) => (
                       <SelectItem key={level} value={level}>
                         {level}
@@ -394,7 +393,7 @@ export default function MaterialityReadinessTable() {
             </TableCell>
             {/* Readiness Level column */}
             <TableCell className="px-3 align-top">
-              <div className="w-full py-2">
+              <div className="w-full py-3">
                 <Select
                   value={selectedReadinessLevel[rowId] || ReadinessLevel[question.Impact_Materiality] || ""}
                   disabled={!edit && isDisabled}
@@ -405,7 +404,7 @@ export default function MaterialityReadinessTable() {
                   <SelectTrigger
                     className="w-full rounded-xl text-xs"
                     style={{
-                      backgroundColor: readinessColorMap[selectedReadinessLevel[rowId] || ReadinessLevel[question.Impact_Materiality]]?.bg || "#f8f9fa",
+                      backgroundColor: readinessColorMap[selectedReadinessLevel[rowId] || ReadinessLevel[question.Impact_Materiality]]?.bg || "#838383",
                       color: readinessColorMap[selectedReadinessLevel[rowId] || ReadinessLevel[question.Impact_Materiality]]?.text || "#000",
                       border: `1px solid ${readinessColorMap[selectedReadinessLevel[rowId] || ReadinessLevel[question.Impact_Materiality]]?.border || "#e9ecef"}`,
                       fontSize: "14px",
@@ -415,7 +414,7 @@ export default function MaterialityReadinessTable() {
                   >
                     <SelectValue placeholder="Select your level" />
                   </SelectTrigger>
-                  <SelectContent className="bg-white">
+                  <SelectContent className="bg-white dark:bg-[#1E1E1E]">
                     {Object.keys(readinessColorMap).map((level) => (
                       <SelectItem key={level} value={level}>
                         {level}
@@ -432,7 +431,7 @@ export default function MaterialityReadinessTable() {
                 }  ${!edit && isDisabled ? "cursor-not-allowed opacity-50" : ""}`}
             >
               <div
-                className={`w-full flex flex-col py-2 ${!edit && isDisabled ? "cursor-not-allowed opacity-50" : ""
+                className={`w-full flex flex-col py-3 ${!edit && isDisabled ? "cursor-not-allowed opacity-50" : ""
                   }`}
               >
                 {!backEndEvidences[rowId] &&
@@ -444,7 +443,7 @@ export default function MaterialityReadinessTable() {
                     </InputGroupAddon>
                     <InputGroupInput
                       placeholder="Upload evidence"
-                      className=""
+                      className="dark:text-gray-400"
                       disabled={!edit && isDisabled ? isDisabled : ""}
                       onChange={(e) => handleFileInputChange(rowId, e.target.files[0])}
                       multiple
@@ -464,19 +463,19 @@ export default function MaterialityReadinessTable() {
                             component="a"
                             className="w-full py-0"
                           >
-                            <p key={indx} className="truncate py-0">
+                            <p key={indx} className="truncate py-0 dark:text-gray-400">
                               {item.name}
                             </p>
                           </Button>
                         ))) ||
                         (Array.isArray(evidenceFile[rowId])
                           ? evidenceFile[rowId]?.map((item, indx) => (
-                            <p key={indx} className="truncate ">
+                            <p key={indx} className="truncate dark:text-gray-400">
                               {item.name}
                             </p>
                           ))
                           : evidenceFile[rowId] && (
-                            <p className="truncate ">
+                            <p className="truncate dark:text-gray-400">
                               {evidenceFile[rowId].name}
                             </p>
                           )
@@ -520,8 +519,8 @@ export default function MaterialityReadinessTable() {
                     <IoLink className="w-5 h-5" />
                   </InputGroupAddon>
                   <InputGroupInput
-                    placeholder="enter an URL"
-                    className=""
+                    placeholder="Enter an URL"
+                    className="dark:text-gray-400"
                     disabled={!edit && isDisabled ? isDisabled : ""}
                     onChange={(e) => handleURLInputChange(rowId, e.target.value)}
                     defaultValue={question?.evidence && question?.evidence[1]}
@@ -532,7 +531,7 @@ export default function MaterialityReadinessTable() {
 
             {/* Priority column */}
             <TableCell className="px-2 align-top">
-              <div className="w-full">
+              <div className="w-full py-3">
                 <Select
                   value={selectedPriorityState[rowId] || PriorityLevels[question.priority] || ""}
                   disabled={!edit && isDisabled}
@@ -541,7 +540,7 @@ export default function MaterialityReadinessTable() {
                   <SelectTrigger
                     className="w-full rounded-xl text-xs"
                     style={{
-                      backgroundColor: prioritySelectColorMap[selectedPriorityState[rowId] || PriorityLevels[question.priority]]?.bg || "rgba(0, 0, 0, 0.1)",
+                      backgroundColor: prioritySelectColorMap[selectedPriorityState[rowId] || PriorityLevels[question.priority]]?.bg || "rgba(131, 131, 131, 1)",
                       color: prioritySelectColorMap[selectedPriorityState[rowId] || PriorityLevels[question.priority]]?.text || "#000",
                       border: "none",
                       fontWeight: "500",
@@ -551,7 +550,7 @@ export default function MaterialityReadinessTable() {
                   >
                     <SelectValue placeholder="Priority" />
                   </SelectTrigger>
-                  <SelectContent className="bg-white">
+                  <SelectContent className="bg-white dark:bg-[#1E1E1E]">
                     {Object.keys(prioritySelectColorMap).map((level) => (
                       <SelectItem key={level} value={level}>
                         {level}
@@ -566,7 +565,7 @@ export default function MaterialityReadinessTable() {
               className={`px-3 align-top ${!value.includes("Action Items") ? "hidden" : ""
                 }`}
             >
-              <div className="w-full py-2">
+              <div className="w-full py-3">
                 <TagsInput
                   placeholder="Press Enter to add item"
                   // maxTags={4}
@@ -600,7 +599,7 @@ export default function MaterialityReadinessTable() {
               className={`px-3 align-top ${!value.includes("Owner") ? "hidden" : ""
                 }`}
             >
-              <div className="w-full py-2">
+              <div className="w-full py-3">
                 <Textarea
                   placeholder="Enter Owner"
                   className="w-full text-sm"
@@ -616,7 +615,7 @@ export default function MaterialityReadinessTable() {
               className={`px-3 align-top ${!value.includes("DueDate") ? "hidden" : ""
                 }`}
             >
-              <div className="w-full py-2">
+              <div className="w-full py-3">
                 <TagsInput
                   placeholder="Press Enter to add a item"
                   disabled={!edit && isDisabled ? isDisabled : ""}
@@ -658,14 +657,14 @@ export default function MaterialityReadinessTable() {
           </div>
         ) : (
           <div className="flex flex-col">
-            <h1 className="hidden mb-3 text-center capitalize md:block">
+            <h1 className="hidden my-3 text-center capitalize md:block">
               To scroll Right and left Hold Shift and Scroll using your mouse
             </h1>
 
             <div className="p-2 my-1 shadow-lg grid items-center  xl:justify-between px-4 bg-white dark:bg-[#1E1E1E] xl:grid-cols-3 rounded-lg w-full">
               <div className="xl:col-span-1 w-full flex justify-center xl:justify-start">
                 <Button
-                  className="text-black dark:text-white dark:bg-[#1E1E1E] dark:hover:bg-[#d4d6d5] bg-transparent hover:bg-transparent hover:text-black border border-[#EBEBEB] w-full xl:w-auto"
+                  className="dark:bg-[#1E1E1E] dark:hover:bg-[#d4d6d5] bg-transparent hover:bg-transparent hover:text-black border w-full xl:w-auto"
                   onClick={updateEditState}
                 >
                   <MdModeEdit className="me-1" />
@@ -673,9 +672,9 @@ export default function MaterialityReadinessTable() {
                 </Button>
               </div>
               <div className="xl:col-span-2 grid items-start  justify-center grid-cols-1 lg:grid-cols-3 xl:grid-cols-4 sm:items-center w-full lg:gap-5">
-                <div className="md:col-span-1 hidden xl:flex justify-center items-center m-3  p-2 rounded-lg shadow-sm ms-auto "></div>
+                <div className="md:col-span-1 hidden xl:flex justify-center items-center m-3  p-2 rounded-lg ms-auto "></div>
 
-                <div className=" md:col-span-1 m-3  bg-[#EBEBEB] rounded-lg shadow-sm md:ms-auto mx-auto w-full">
+                <div className=" md:col-span-1 m-3  bg-[#EBEBEB] rounded-lg md:ms-auto mx-auto w-full">
                   <MultiselectFilter setValue={setValue} value={value} />
                 </div>
 

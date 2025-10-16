@@ -79,7 +79,7 @@ const GapIdentifiedAI = ({handleChange,aiPrompt,close}:GapIdentifiedAIProps) => 
           </button>
           <button
             onClick={() => {
-              handleChange("gapIdentified", aiTextgapIdentified);
+              handleChange("gap", aiTextgapIdentified);
                 close();
             }}
             className={`cursor-pointer px-3 py-1  ${

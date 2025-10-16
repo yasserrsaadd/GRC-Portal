@@ -1,7 +1,3 @@
-import axios from "axios";
-import { format, parseISO } from "date-fns";
-import { CalendarIcon } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
 import { MultiSelect } from "@/components/Multiselect";
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
@@ -16,13 +12,18 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select"
+} from "@/components/ui/select";
 import {
   Table,
   TableBody,
   TableCell,
   TableRow,
 } from "@/components/ui/table";
+import { useAlertActions } from '@/context/alert-context';
+import axios from "axios";
+import { format, parseISO } from "date-fns";
+import { CalendarIcon } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
 
 const ISSB_API_URL = process.env.NEXT_PUBLIC_ISSB_URL;
 const S1_API_URL = process.env.NEXT_PUBLIC_S1_URL;
@@ -48,6 +49,7 @@ const Details = ({
   );
   const [selectedOwners, setSelectedOwners] = useState([]);
   const [selectedReviewers, setSelectedReviewers] = useState([]);
+  const { addAlert } = useAlertActions();
 
   // Prepare dropdown data for UIDs
   const uidOptions = useMemo(() => {
@@ -79,7 +81,7 @@ const Details = ({
   // Fetch company users
   const fetchCompanyUsers = async () => {
     if (!AUTH_TOKEN) {
-      alert("Authorization token is missing");
+      addAlert({ type: 'error', title: 'Authorization Error', description: 'Authorization token is missing', duration: 3000 });
       return;
     }
 
@@ -92,7 +94,7 @@ const Details = ({
       setCompanyUsers(response.data.users);
     } catch (error) {
       console.error("Error fetching company users:", error);
-      alert("Failed to fetch company users");
+      addAlert({ type: 'error', title: 'Data Fetch Error', description: `Failed to fetch company users: ${error}`, duration: 3000 });
     }
   };
 
@@ -120,7 +122,7 @@ const Details = ({
       return true;
     } catch (error) {
       console.error("Error adding reviewer:", error);
-      alert(`Failed to add reviewer: ${error.message}`);
+      addAlert({ type: 'error', title: 'Reviewer Error', description: `Failed to add reviewer: ${error.message}`, duration: 3000 });
       return false;
     }
   };
@@ -147,7 +149,7 @@ const Details = ({
       return true;
     } catch (error) {
       console.error("Error removing reviewer:", error);
-      alert(`Failed to remove reviewer: ${error.message}`);
+      addAlert({ type: 'error', title: 'Reviewer Error', description: `Failed to remove reviewer: ${error.message}`, duration: 3000 });
       return false;
     }
   };
@@ -169,7 +171,7 @@ const Details = ({
       return true;
     } catch (error) {
       console.error("Error updating due date:", error);
-      alert(`Failed to update due date: ${error.message}`);
+      addAlert({ type: 'error', title: 'Due Date Error', description: `Failed to update due date: ${error.message}`, duration: 3000 });
       return false;
     }
   };
@@ -177,7 +179,7 @@ const Details = ({
   // Update double_materiality_uid via API
   const updateDoubleMaterialityUID = async (newUID) => {
     if (!AUTH_TOKEN) {
-      alert("Authorization token is missing");
+      addAlert({ type: 'error', title: 'Authorization Error', description: 'Authorization token is missing', duration: 3000 });
       return false;
     }
 
@@ -195,7 +197,7 @@ const Details = ({
       return true;
     } catch (error) {
       console.error("Error updating UID:", error);
-      alert(`Failed to update UID: ${error.message}`);
+      addAlert({ type: 'error', title: 'UID Update Error', description: `Failed to update UID: ${error.message}`, duration: 3000 });
       return false;
     }
   };
@@ -220,7 +222,7 @@ const Details = ({
       return true;
     } catch (error) {
       console.error("Error updating owners:", error);
-      alert(`Failed to update owners: ${error.message}`);
+      addAlert({ type: 'error', title: 'Owner Update Error', description: `Failed to update owners: ${error.message}`, duration: 3000 });
       return false;
     }
   };
@@ -253,7 +255,7 @@ const Details = ({
       });
       setSelectedOwners(newSelectedOwners);
     } else {
-      alert("Failed to update owners");
+      addAlert({ type: 'error', title: 'Owner Update Error', description: 'Failed to update owners', duration: 3000 });
     }
   };
 
@@ -266,12 +268,12 @@ const Details = ({
       const success = await updateDoubleMaterialityUID(newUID);
       if (!success) {
         setSelectedUID(previousUID);
-        alert("Failed to update UID. Reverted to previous UID.");
+        addAlert({ type: 'error', title: 'UID Update Error', description: 'Failed to update UID. Reverted to previous UID.', duration: 3000 });
       }
     } catch (error) {
       setSelectedUID(previousUID);
       console.error("Error updating UID:", error);
-      alert("Error updating UID. Reverted to previous UID.");
+      addAlert({ type: 'error', title: 'UID Update Error', description: 'Error updating UID. Reverted to previous UID.', duration: 3000 });
     }
   };
 
@@ -368,11 +370,11 @@ const Details = ({
       const success = await updateDueDate(selectedDate);
       if (!success) {
         setDate(previousDate);
-        alert("Failed to update due date. Reverted to previous date.");
+        addAlert({ type: 'error', title: 'Due Date Error', description: 'Failed to update due date. Reverted to previous date.', duration: 3000 });
       }
     } catch {
       setDate(previousDate);
-      alert("Error updating due date. Reverted to previous date.");
+      addAlert({ type: 'error', title: 'Due Date Error', description: 'Error updating due date. Reverted to previous date.', duration: 3000 });
     } finally {
       setOpened(false);
     }
@@ -391,7 +393,7 @@ const Details = ({
                   value={double_materiality_uid || selectedUID}
                   onValueChange={handleUIDChange}
                 >
-                  <SelectTrigger className="w-full border-none bg-transparent p-0">
+                  <SelectTrigger className="w-full">
                     <SelectValue placeholder="Choose a UID" />
                   </SelectTrigger>
                   <SelectContent className="z-[1000] bg-white dark:bg-[#282828]">
@@ -409,14 +411,20 @@ const Details = ({
               </TableCell>
               <TableCell className="p-3" style={{ maxWidth: "300px" }}>
                 <div className="flex flex-wrap gap-2">
-                  {xbrl_tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="bg-gray-200 text-black  dark:text-white text-[10px] px-4 py-1 rounded-full mr-2"
-                    >
-                      {tag}
+                  {xbrl_tags && xbrl_tags.length > 0 ? (
+                    xbrl_tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="bg-[#d8d8d8] text-black dark:text-white text-[10px] px-4 py-1 rounded-full mr-2"
+                      >
+                        {tag}
+                      </span>
+                    ))
+                  ) : (
+                    <span className="text-[#9CA3AF] dark:text-[#6B7280] text-sm">
+                      N/A
                     </span>
-                  ))}
+                  )}
                 </div>
               </TableCell>
             </TableRow>
@@ -467,7 +475,7 @@ const Details = ({
                     <PopoverTrigger asChild>
                       <Button
                         variant="outline"
-                        className="w-auto justify-start text-left font-normal"
+                        className="w-full justify-start text-left font-normal"
                       >
                         <CalendarIcon className="mr-2 h-4 w-4" />
                         {date ? format(date, "dd/MM/yyyy") : "Select a date"}

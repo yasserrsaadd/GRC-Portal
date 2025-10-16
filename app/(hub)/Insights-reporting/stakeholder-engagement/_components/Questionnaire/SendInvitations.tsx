@@ -291,6 +291,7 @@ function SendInvitations({ surveyLink }: SendInvitationsProps) {
         <Button variant="PRIMARY" className="mb-2" onClick={handleExtractButtonClick}>
           Extract Emails From File
         </Button>
+        <p className='text-muted text-sm'>Supported formats: .txt, .docx, .csv</p>
       </div>
 
       <div className="space-y-2 mb-6">

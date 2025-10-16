@@ -1,4 +1,4 @@
-FROM node:18-bullseye AS base
+FROM node:22-bookworm-slim AS base
 
 FROM base AS deps
 RUN apt-get update && apt-get install -y libc6
@@ -12,15 +12,6 @@ FROM base AS builder
 WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
-
-ENV NEXT_TELEMETRY_DISABLED=1
-
-RUN mkdir -p public
-
-RUN NODE_OPTIONS="--max-old-space-size=4096" npm run build
-
-FROM base AS runner
-WORKDIR /app
 
 
 # ---- Build Arguments ----
@@ -84,6 +75,17 @@ ENV NEXT_PUBLIC_API_TOKEN=${NEXT_PUBLIC_API_TOKEN}
 ENV NEXT_ENV=${NEXT_ENV}
 ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
+
+ENV NEXT_TELEMETRY_DISABLED=1
+
+RUN mkdir -p public
+
+RUN  npm run build
+
+FROM base AS runner
+WORKDIR /app
+
+
 
 RUN addgroup --system --gid 1001 nodejs
 RUN adduser --system --uid 1001 nextjs

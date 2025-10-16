@@ -4,32 +4,26 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import type { TabValue } from '@/lib/types/stakeholder.types';
 import NextDynamic from 'next/dynamic';
 import React from 'react';
-import Loading from './_components/common/loading';
 import { triggerClass } from './utils/styles';
 
 // Dynamically load panels; choose which ones need SSR
 const Dashboard = NextDynamic(() => import('./_components/Dashboard/Dashboard'), {
-  loading: () => <Loading />,
-  ssr: false,
+  ssr: true,
 });
 const Interactions = NextDynamic(() => import('./_components/Interactions/Interactions'), {
-  loading: () => <Loading />,
   ssr: false, // client-only to avoid build-time execution
 });
 const Incidents = NextDynamic(() => import('./_components/Incidents/Incidents'), {
-  loading: () => <Loading />,
+  // loading: () => <Loading />,
   ssr: false,
 });
 const Feedback = NextDynamic(() => import('./_components/Feedback/Feedback'), {
-  loading: () => <Loading />,
   ssr: false,
 });
 const Questionnaire = NextDynamic(() => import('./_components/Questionnaire/Questionnaire'), {
-  loading: () => <Loading />,
   ssr: false,
 });
 const Analytics = NextDynamic(() => import('./_components/Analytics/Analytics'), {
-  loading: () => <Loading />,
   ssr: false,
 });
 
@@ -49,7 +43,11 @@ const Page = () => {
     <div className="flex flex-col gap-5 px-2 py-4 w-full">
       <h1 className="font-bold text-2xl text-accent">Stakeholder Engagement</h1>
       <div className="w-full">
-        <Tabs value={active} onValueChange={(v) => setActive(v as TabValue)} className="w-full mt-2">
+        <Tabs
+          value={active}
+          onValueChange={(v) => setActive(v as TabValue)}
+          className="w-full mt-2"
+        >
           <TabsList className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 w-full h-full gap-2 border border-subtle p-2 bg-white dark:bg-[#161616] text-muted">
             {tabs.map((tab) => (
               <TabsTrigger key={tab.value} value={tab.value} className={triggerClass}>
@@ -58,24 +56,53 @@ const Page = () => {
             ))}
           </TabsList>
 
-          {/* Only mount the active panel */}
-          <TabsContent value="dashboard" className="mt-5">
-            {active === 'dashboard' ? <Dashboard /> : null}
+          <TabsContent
+            value="dashboard"
+            forceMount={true}
+            hidden={active !== 'dashboard'}
+            className="mt-5"
+          >
+            <Dashboard />
           </TabsContent>
-          <TabsContent value="interactions" className="mt-5">
-            {active === 'interactions' ? <Interactions /> : null}
+          <TabsContent
+            value="interactions"
+            forceMount={true}
+            hidden={active !== 'interactions'}
+            className="mt-5"
+          >
+            <Interactions />
           </TabsContent>
-          <TabsContent value="incidents" className="mt-5">
-            {active === 'incidents' ? <Incidents /> : null}
+          <TabsContent
+            value="incidents"
+            forceMount={true}
+            hidden={active !== 'incidents'}
+            className="mt-5"
+          >
+            <Incidents />
           </TabsContent>
-          <TabsContent value="feedback" className="mt-5">
-            {active === 'feedback' ? <Feedback /> : null}
+          <TabsContent
+            value="feedback"
+            forceMount={true}
+            hidden={active !== 'feedback'}
+            className="mt-5"
+          >
+            <Feedback />
           </TabsContent>
-          <TabsContent value="questionnaire" className="mt-5">
-            {active === 'questionnaire' ? <Questionnaire /> : null}
+          <TabsContent
+            value="questionnaire"
+            forceMount={true}
+            hidden={active !== 'questionnaire'}
+            className="mt-5"
+          >
+            <Questionnaire />
           </TabsContent>
-          <TabsContent value="analytics" className="mt-5">
-            {active === 'analytics' ? <Analytics /> : null}
+          <TabsContent
+            value="analytics"
+            forceMount={true}
+            hidden={active !== 'analytics'}
+            className="mt-5"
+          >
+            <Analytics />
           </TabsContent>
         </Tabs>
       </div>

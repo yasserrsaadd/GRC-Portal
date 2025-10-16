@@ -22,7 +22,7 @@ const PreviousReport = () => {
   }
 
   return (
-    <div className="min-h-screen p-4 md:p-10">
+    <div className="min-h-screen">
       <AccordionDemo
         previousReportid={previousReportid}
         framework={framework}

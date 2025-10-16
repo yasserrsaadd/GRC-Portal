@@ -1,16 +1,10 @@
-import type React from 'react'
-import { FaClipboardCheck } from 'react-icons/fa';
-import { FiGlobe } from "react-icons/fi";
-import { IoMdStarOutline } from 'react-icons/io';
-import { LuShieldCheck } from "react-icons/lu";
-import { SlLayers } from "react-icons/sl";
 import {
   AntiGreenwashingHomeIcon,
   BoardGovernanceHomeIcon,
   ChainSightIcon,
   ConnectorsHomeIcon,
   DecarbonisationHomeIcon,
-  DocVaultHomeIcon, 
+  DocVaultHomeIcon,
   DoubleMaterialityHomeIcon,
   EmissionsCalculationHomeIcon,
   ESGDueDiligenceHomeIcon,
@@ -24,8 +18,13 @@ import {
   StakeholderEngagementHomeIcon,
   StrategyManagementHomeIcon,
   SupplyChainHomeIcon
-
 } from '@/public/assets/launchPadIcons';
+import type React from 'react';
+import { FaClipboardCheck } from 'react-icons/fa';
+import { FiGlobe } from "react-icons/fi";
+import { IoMdStarOutline } from 'react-icons/io';
+import { LuShieldCheck } from "react-icons/lu";
+import { SlLayers } from "react-icons/sl";
 import ModulCard from '../ModulCard/ModulCard';
 
 
@@ -37,7 +36,7 @@ interface LaunchPadModulesProps {
 const cards = [
   {
     icon: <LuShieldCheck />,
-    title: "GRC",      bgColor: "bg-brand-light",
+    title: "GRC", bgColor: "bg-brand-light",
     borderColor: "border-accent"
     ,
     textColor: "text-accent",
@@ -52,7 +51,7 @@ const cards = [
   {
     icon: <SlLayers />,
     title: "Supply & Resilience",
-    textColor: "text-warning",      
+    textColor: "text-warning",
     bgColor: "bg-warning-soft",
     borderColor: "border-warning"
   }
@@ -66,7 +65,7 @@ const modulesData = [
     icon: <IntegratedRiskHomeIcon />,
     category: ["Module", "GRC"],
     fullCategoryNames: ["Module", "GRC"],
-    link: "/grc/integrated-risk/audit",
+    link: "/grc/integrated-risk",
     own: true
   },
   {
@@ -93,7 +92,7 @@ const modulesData = [
     id: 4,
     title: "Regulatory Readiness",
     subtitle: "ESG & CSRD compliance",
-    icon: <FaClipboardCheck size={24}/>,
+    icon: <FaClipboardCheck size={24} />,
     // icon: <CSRDReadinessHomeIcon />,
     category: ["Module", "GRC"],
     fullCategoryNames: ["Module", "GRC"],
@@ -177,7 +176,7 @@ const modulesData = [
     icon: <StakeholderEngagementHomeIcon />,
     category: ["Module", "Sustainability"],
     fullCategoryNames: ["Module", "Sustainability"],
-    link: "",
+    link: "/Insights-reporting/materiality-assessment",
     own: false
   },
   {
@@ -237,7 +236,7 @@ const modulesData = [
     icon: <SupplyChainHomeIcon />,
     category: ["Module", "Supply"],
     fullCategoryNames: ["Module", "Supply & Resilience"],
-    link: "",
+    link: "/grc/sustainable-supply-chain",
     own: false
   },
   {
@@ -276,13 +275,13 @@ const LaunchPadModules: React.FC<LaunchPadModulesProps> = ({ activeCategory, set
 
         {/* buttons */}
         <div className="flex ">
-        <button
+          <button
             title="Own"
             className={`flex items-center gap-2 px-3 py-2 rounded-2xl border-2 border-strong transition-all duration-200 hover:shadow-lg cursor-pointer ml-4`}
             style={{
               fontWeight: 500
             }}
-            // onClick handler can be added as needed
+          // onClick handler can be added as needed
           >
             <IoMdStarOutline className="text-xl" />
             <span className="text-sm">Own</span>
@@ -290,7 +289,7 @@ const LaunchPadModules: React.FC<LaunchPadModulesProps> = ({ activeCategory, set
 
           <button
             title="All"
-            className={`${activeCategory == null ? 'bg-accent text-white':''} border-strong flex items-center gap-3 px-4 py-2 rounded-2xl border-2 transition-all duration-200 hover:shadow-lg cursor-pointer ml-4`}
+            className={`${activeCategory == null ? 'bg-accent text-white' : ''} border-strong flex items-center gap-3 px-4 py-2 rounded-2xl border-2 transition-all duration-200 hover:shadow-lg cursor-pointer ml-4`}
             onClick={() => {
               setActiveCategory(null);
             }}
@@ -301,26 +300,28 @@ const LaunchPadModules: React.FC<LaunchPadModulesProps> = ({ activeCategory, set
           </button>
 
 
-          {cards.map((card, index) => {
+          {cards.map(({ title,
+            bgColor,
+            borderColor,
+            textColor,
+            icon }, index) => {
             return (
               <button
                 key={index}
-                title={card.title}
+                title={title}
                 className={`
-                  ${card.title == activeCategory ? 'bg-accent' : card.bgColor}
-                  ${card.borderColor}
-                  // ${card.title == activeCategory ? 'text-white' : card.textColor}
+                  ${title == activeCategory ? 'bg-accent' : bgColor}
+                  ${borderColor}
                   flex items-center gap-2 px-3 py-2 rounded-2xl border-2 transition-all duration-200 hover:shadow-lg cursor-pointer ml-4`}
                 onClick={() => {
-                  // setCurrentActiveModule(card.title);
-                  setActiveCategory(card.title);
+                  setActiveCategory(title);
                 }}
               >
-                <div className={`${card.title == activeCategory ? 'text-white' : card.textColor}`}>
-                  {card.icon}
+                <div className={`${title == activeCategory ? 'text-white' : textColor}`}>
+                  {icon}
                 </div>
                 <div className="text-sm">
-                  {card.title}
+                  {title}
                 </div>
               </button>
             )
@@ -336,9 +337,9 @@ const LaunchPadModules: React.FC<LaunchPadModulesProps> = ({ activeCategory, set
             return module.fullCategoryNames.includes(activeCategory || "") || activeCategory === null;
           }).map((module, index) => (
             <ModulCard
-            module={module}
-            key={index}
-            
+              module={module}
+              key={index}
+
             />
           ))
         }

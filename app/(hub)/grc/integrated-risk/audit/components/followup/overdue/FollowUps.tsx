@@ -4,19 +4,25 @@ import { CalendarDays } from "lucide-react";
 import { type JSX, memo } from "react";
 import { Card } from "@/components/ui/card";
 
-interface FollowUpItem {
-  id: string;
-  status: "due" | "missed";
-  date: string;
-  person: string;
+// Define the type for followUps for better type safety
+interface Owner {
+  id: number;
+  name: string;
 }
 
-const followUps: FollowUpItem[] = [
-  { id: "CAP-2025-001", status: "due", date: "07 Mar 2025", person: "L. Smith" },
-  { id: "CAP-2025-002", status: "missed", date: "01 Mar 2025", person: "M. Johnson" },
-];
+interface FollowUpItem {
+  id: number;
+  code: string;
+  due_at: string;
+  owner?: Owner | null;
+  status: string;
+}
 
-const FollowUps = (): JSX.Element => {
+interface FollowUpsProps {
+  followUps: FollowUpItem[];
+}
+
+const FollowUps = ({ followUps }: FollowUpsProps): JSX.Element => {
   return (
     <Card className="p-4 space-y-3 border-strong">
       <div className="flex items-center font-semibold">
@@ -25,15 +31,20 @@ const FollowUps = (): JSX.Element => {
       </div>
 
       <div className="space-y-2 text-sm">
-        {followUps.map((item) => (
-          <div
-            key={item.id}
-            className="p-2 border border-strong rounded"
-          >
-            <span className="font-medium">{item.id}</span> –{" "}
-            {item.status === "missed" ? "Missed:" : "Due:"} {item.date} ({item.person})
-          </div>
-        ))}
+        {followUps.length === 0 ? (
+          <div className="text-muted-foreground italic">No follow-ups due this month.</div>
+        ) : (
+          followUps.map((item) => (
+            <div
+              key={item.id}
+              className="p-2 border border-strong rounded"
+            >
+              <span className="font-medium">{item.code}</span> –{" "}
+              Due: {item.due_at ? new Date(item.due_at).toLocaleDateString() : "N/A"}{" "}
+              ({item.owner?.name || "Unknown"})
+            </div>
+          ))
+        )}
       </div>
     </Card>
   );
