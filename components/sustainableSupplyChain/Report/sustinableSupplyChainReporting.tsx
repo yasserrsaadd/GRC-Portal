@@ -1,9 +1,9 @@
 'use client'
-import React, { useState } from 'react'
+import { useState } from 'react';
 import { HiMiniSquares2X2 } from 'react-icons/hi2';
 import { MdOutlineAnalytics } from 'react-icons/md';
-import AssessmentManagement from './AssessmentManagement';
-import ReportsAndAnalytics from './ReportsAndAnalytics';
+import AssessmentManagement from '../main/assessmentManagement';
+import ReportsAndAnalytics from './reportsAndAnalytics';
 
 const SustinableSupplyChainReporting = () => {
     const [activeTab, setActiveTab] = useState("Dashboard");

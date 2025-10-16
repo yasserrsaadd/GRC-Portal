@@ -36,11 +36,10 @@ interface LaunchPadModulesProps {
 const cards = [
   {
     icon: <LuShieldCheck />,
-    title: "GRC",
-    active: "bg-primary",
-    bgColor: "bg-primary/10",
-    borderColor: "border-primary",
-    textColor: "text-primary",
+    title: "GRC", bgColor: "bg-brand-light",
+    borderColor: "border-accent"
+    ,
+    textColor: "text-accent",
   },
   {
     icon: <FiGlobe />,
@@ -53,10 +52,9 @@ const cards = [
   {
     icon: <SlLayers />,
     title: "Supply & Resilience",
-    active: "bg-warning",
-    bgColor: "bg-warning/10",
-    borderColor: "border-warning",
-    textColor: "text-warning",      
+    textColor: "text-warning",
+    bgColor: "bg-warning-soft",
+    borderColor: "border-warning"
   }
 ];
 
@@ -95,7 +93,7 @@ const modulesData = [
     id: 4,
     title: "Regulatory Readiness",
     subtitle: "ESG & CSRD compliance",
-    icon: <FaClipboardCheck size={24}/>,
+    icon: <FaClipboardCheck size={24} />,
     // icon: <CSRDReadinessHomeIcon />,
     category: ["Module", "GRC"],
     fullCategoryNames: ["Module", "GRC"],
@@ -239,7 +237,7 @@ const modulesData = [
     icon: <SupplyChainHomeIcon />,
     category: ["Module", "Supply"],
     fullCategoryNames: ["Module", "Supply & Resilience"],
-    link: "",
+    link: "/grc/sustainable-supply-chain",
     own: false
   },
   {
@@ -276,13 +274,13 @@ const LaunchPadModules: React.FC<LaunchPadModulesProps> = ({ activeCategory, set
 
         {/* buttons */}
         <div className="flex ">
-        <button
+          <button
             title="Own"
             className={`flex items-center gap-2 px-3 py-2 rounded-full dark:border dark:border-border dark:hover:border-t-bg-lighter shadow-sm hover:shadow-md transition-all duration-200 bg-gradient-to-t from-95% from-bg to-bg-light hover:from-50% cursor-pointer ml-4`}
             style={{
               fontWeight: 500
             }}
-            // onClick handler can be added as needed
+          // onClick handler can be added as needed
           >
             <IoMdStarOutline className="text-xl" />
             <span className="text-sm">Own</span>
@@ -290,7 +288,7 @@ const LaunchPadModules: React.FC<LaunchPadModulesProps> = ({ activeCategory, set
 
           <button
             title="All"
-            className={`${activeCategory == null ? 'bg-primary text-bg':'hover:bg-primary/10'} font-semibold flex items-center text-sm gap-3 px-4 py-2 rounded-full transition-all duration-200 cursor-pointer ml-4`}
+            className={`${activeCategory == null ? 'bg-accent text-white' : ''} border-strong flex items-center gap-3 px-4 py-2 rounded-2xl border-2 transition-all duration-200 hover:shadow-lg cursor-pointer ml-4`}
             onClick={() => {
               setActiveCategory(null);
             }}
@@ -298,25 +296,29 @@ const LaunchPadModules: React.FC<LaunchPadModulesProps> = ({ activeCategory, set
             All
           </button>
 
-          {cards.map((card, index) => {
+
+          {cards.map(({ title,
+            bgColor,
+            borderColor,
+            textColor,
+            icon }, index) => {
             return (
               <button
                 key={index}
-                title={card.title}
+                title={title}
                 className={`
-                  ${card.title == activeCategory ? card.active : card.bgColor}
-                  ${card.borderColor}
-                  flex items-center gap-2 px-3 py-2 rounded-full font-semibold border-2 transition-all duration-200 hover:opacity-80 cursor-pointer ml-4`}
+                  ${title == activeCategory ? 'bg-accent' : bgColor}
+                  ${borderColor}
+                  flex items-center gap-2 px-3 py-2 rounded-2xl border-2 transition-all duration-200 hover:shadow-lg cursor-pointer ml-4`}
                 onClick={() => {
-                  // setCurrentActiveModule(card.title);
-                  setActiveCategory(card.title);
+                  setActiveCategory(title);
                 }}
               >
-                <div className={`${card.title == activeCategory ? 'text-white' : card.textColor}`}>
-                  {card.icon}
+                <div className={`${title == activeCategory ? 'text-white' : textColor}`}>
+                  {icon}
                 </div>
-                <div className={`text-sm ${card.title == activeCategory ? 'text-white' : card.textColor}`}>
-                  {card.title}
+                <div className="text-sm">
+                  {title}
                 </div>
               </button>
             )
@@ -330,9 +332,9 @@ const LaunchPadModules: React.FC<LaunchPadModulesProps> = ({ activeCategory, set
             return module.fullCategoryNames.includes(activeCategory || "") || activeCategory === null;
           }).map((module, index) => (
             <ModulCard
-            module={module}
-            key={index}
-            
+              module={module}
+              key={index}
+
             />
           ))
         }

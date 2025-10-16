@@ -1,5 +1,3 @@
-import axios from 'axios';
-import React from 'react';
 import { Input } from '@/components/common';
 import {
   Select,
@@ -7,8 +5,13 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select"
-import { sustainableCompanySizeData, sustainableRelationshipData, sustainableSectorsData } from '../_staticData';
+} from "@/components/ui/select";
+import { FC, useState } from 'react';
+
+import { useAlert } from '@/context/alert-context';
+import Requests from '@/lib/api';
+import useToggleStore from '@/store/sharedStore';
+import SustinableSupplyChainData from '../../../data/SustinableSupplyChainData.json';
 
 interface InternalFormProps {
   framework: string;
@@ -24,17 +27,15 @@ interface FormState {
   email: string;
 }
 
-export const NEXT_PUBLIC_API_KEY = process.env.NEXT_PUBLIC_API_KEY;
-export const NEXT_PUBLIC_API_TOKEN = process.env.NEXT_PUBLIC_API_TOKEN;
-
-
-const InternalForm: React.FC<InternalFormProps> = ({ framework ,refetchFn}) => {
+const InternalForm: FC<InternalFormProps> = ({ framework ,refetchFn}) => {
+  const { addAlert } = useAlert();
+  const { toggle } = useToggleStore();
 
   const navigate = (url: string) => {
     window.location.href = url;
   };
-  const [submitLoading, setSubmitLoading] = React.useState<boolean>(false);
-  const [formState, setFormState] = React.useState<FormState>({
+  const [submitLoading, setSubmitLoading] = useState<boolean>(false);
+  const [formState, setFormState] = useState<FormState>({
     name: "",
     sector: "",
     size: "",
@@ -42,7 +43,6 @@ const InternalForm: React.FC<InternalFormProps> = ({ framework ,refetchFn}) => {
     relationship: "",
     email: "",
   });
-  console.log("🚀 ~ InternalForm ~ formState:", formState)
 
   const handleChange = (field: keyof FormState, value: string) => {
     setFormState((prev) => ({
@@ -73,18 +73,19 @@ const InternalForm: React.FC<InternalFormProps> = ({ framework ,refetchFn}) => {
         },
       }
     try {
-      const response = await axios.post(
-        `${NEXT_PUBLIC_API_KEY}/assessments`,
-        data,
-        {
-          headers: { Authorization: `Bearer ${NEXT_PUBLIC_API_TOKEN}` }
-        }
-      );
+      const res = await Requests.SustainableSupplyChain.createInternalAssessment(data);
+      console.log("🚀 ~ createAssessment ~ res:", res)
 
-      setSubmitLoading(true);
-      refetchFn();
+      addAlert({
+        title: "Failed to create workpaper.",
+        type: "error",
+        duration: 4000,
+      });
 
-      navigate(`/grc/sustainable-supply-chain/assessment/${response.data.assessment.id}`);
+      // setSubmitLoading(true);
+      // refetchFn();
+
+      // navigate(`/grc/sustainable-supply-chain/assessment/${response.data.assessment.id}`);
     } catch (error) {
       // handle error
     } finally {
@@ -102,6 +103,7 @@ const InternalForm: React.FC<InternalFormProps> = ({ framework ,refetchFn}) => {
           onChange={(e) => handleChange("name", e.target.value)}
           required
           placeholder="Enter your name"
+          className='border-strong'
         />
         <div>
           <label className="block font-medium mb-2" htmlFor="sector-select">Sector</label>
@@ -115,7 +117,7 @@ const InternalForm: React.FC<InternalFormProps> = ({ framework ,refetchFn}) => {
             </SelectTrigger>
             <SelectContent className='w-full'>
               {
-                sustainableSectorsData.map((sector, idx) => (
+                SustinableSupplyChainData.sectors.map((sector, idx) => (
                   <SelectItem key={idx} value={sector}>{sector}</SelectItem>
                 ))
               }
@@ -133,7 +135,7 @@ const InternalForm: React.FC<InternalFormProps> = ({ framework ,refetchFn}) => {
             </SelectTrigger>
             <SelectContent>
               {
-                sustainableCompanySizeData.map((size, idx) => (
+                SustinableSupplyChainData.companySizes.map((size, idx) => (
                   <SelectItem key={idx} value={size}>{size}</SelectItem>
                 ))
               }
@@ -160,7 +162,7 @@ const InternalForm: React.FC<InternalFormProps> = ({ framework ,refetchFn}) => {
             </SelectTrigger>
             <SelectContent>
               {
-                sustainableRelationshipData.map((relationship, idx) => (
+                SustinableSupplyChainData.relationships.map((relationship, idx) => (
                   <SelectItem key={idx} value={relationship}>{relationship}</SelectItem>
                 ))
               }
@@ -181,7 +183,7 @@ const InternalForm: React.FC<InternalFormProps> = ({ framework ,refetchFn}) => {
         disabled={submitLoading}
         onClick={createAssessment}
           type="submit"
-          className="mt-6 w-full bg-primary py-2 px-4 rounded hover:bg-primary-dark transition-colors"
+          className="mt-6 w-full bg-accent py-2 px-4 rounded transition-colors"
         >
           {submitLoading ? 'Loading ...' : 'Submit'}
         </button>

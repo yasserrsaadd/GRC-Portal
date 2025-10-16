@@ -1,16 +1,12 @@
 'use client'
+import NEXT_PUBLIC_API_KEY from '@/components/sustainableSupplyChain/forms/internalForm';
+import DeleteAndConfirmBtnsWithIcon from '@/components/sustainableSupplyChain/main/confirmDeleteButton';
+import SupplyChainAssessmentEvidence from '@/components/sustainableSupplyChain/main/supplyChainAssessmentEvidence';
 import axios from 'axios';
 import { LucideFileText } from 'lucide-react';
-import Link from 'next/link';
-import { useParams, useSearchParams } from 'next/navigation';
-import React, { Suspense, useEffect, useState } from 'react'
-import { FaRegFileAlt } from 'react-icons/fa';
-import { IoIosArrowRoundForward } from 'react-icons/io';
-import { IoEyeOutline } from 'react-icons/io5';
+import { useSearchParams } from 'next/navigation';
+import { Suspense, useEffect, useState } from 'react';
 import { PiSpinner } from 'react-icons/pi';
-import DeleteAndConfirmBtnsWithIcon from '@/app/(hub)/grc/sustainable-supply-chain/assessment/_components/DeleteAndConfirmBtnsWithIcon';
-import SupplyChainAssessmentEvidence from '@/app/(hub)/grc/sustainable-supply-chain/assessment/_components/SupplyChainAssessmentEvidence';
-import { NEXT_PUBLIC_API_KEY, NEXT_PUBLIC_API_TOKEN } from '@/app/(hub)/grc/sustainable-supply-chain/components/InternalForm';
 
 interface AssessmentComment {
   id: string;

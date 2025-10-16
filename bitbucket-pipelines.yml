@@ -67,14 +67,14 @@ pipelines:
          #   - echo "Restarting Azure Web App..."
           #  - az webapp restart --name new-portal --resource-group new-portal_group --slot staging
 
-     # - step:
-      #    name: SonarQube analysis
-       #   image: maven:3.3.9
-        #  script:
-         #   - pipe: sonarsource/sonarqube-scan:2.0.1
-          #    variables:
-           #     SONAR_HOST_URL: ${SONAR_HOST_URL}
-            #    SONAR_TOKEN: ${SONAR_TOKEN}
+      - step: &build-step
+          name: SonarQube analysis
+          size: 2x
+          script:
+            - pipe: sonarsource/sonarqube-scan:3.0.2
+              variables:
+                SONAR_HOST_URL: ${SONAR_HOST_URL} 
+                SONAR_TOKEN: ${SONAR_TOKEN}
  
     Deployed:
       - step:
