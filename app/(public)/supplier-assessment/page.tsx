@@ -1,5 +1,5 @@
 'use client'
-import { NEXT_PUBLIC_API_KEY } from '@/components/sustainableSupplyChain/forms/internalForm';
+import NEXT_PUBLIC_API_KEY from '@/components/sustainableSupplyChain/forms/internalForm';
 import DeleteAndConfirmBtnsWithIcon from '@/components/sustainableSupplyChain/main/confirmDeleteButton';
 import SupplyChainAssessmentEvidence from '@/components/sustainableSupplyChain/main/supplyChainAssessmentEvidence';
 import axios from 'axios';
