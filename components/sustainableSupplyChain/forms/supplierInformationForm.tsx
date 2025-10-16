@@ -1,8 +1,6 @@
-import axios from "axios";
-import React from "react";
-import { CiShare2 } from "react-icons/ci";
 import { Input } from "@/components/common";
-import { NEXT_PUBLIC_API_KEY, NEXT_PUBLIC_API_TOKEN } from "./InternalForm";
+import { FC, useState } from "react";
+import { CiShare2 } from "react-icons/ci";
 
 interface FormState {
   name: string;
@@ -19,13 +17,13 @@ interface InternalFormProps {
   refetchFn: () => void;
 }
 
-const SupplierInformationForm : React.FC<InternalFormProps> = ({ framework ,refetchFn}) => {
+const SupplierInformationForm : FC<InternalFormProps> = ({ framework ,refetchFn}) => {
   // supplier_name - industry - company_size - primary_location - relationship_type
-  const [submitLoading, setSubmitLoading] = React.useState(false);
-  const [responseLink, setResponseLink] = React.useState('');
+  const [submitLoading, setSubmitLoading] = useState(false);
+  const [responseLink, setResponseLink] = useState('');
 
 
-  const [formState, setFormState] = React.useState({
+  const [formState, setFormState] = useState({
     name: "",
     sector: "",
     size: "",
@@ -63,20 +61,20 @@ const SupplierInformationForm : React.FC<InternalFormProps> = ({ framework ,refe
     try {
       setSubmitLoading(true);
       // Use axios with url and header
-      const response = await axios.post(
-        `${NEXT_PUBLIC_API_KEY}/assessments`,
-        {
-          framework: framework,
-          type: "Supplier",
-          supplier: {
-            ...formState
-          }
-        },
-        {
-          headers: { Authorization: `Bearer ${NEXT_PUBLIC_API_TOKEN}` }
-        }
-      );
-      setResponseLink(response.data.assessment.id)
+      // const response = await axios.post(
+      //   `${NEXT_PUBLIC_API_KEY}/assessments`,
+      //   {
+      //     framework: framework,
+      //     type: "Supplier",
+      //     supplier: {
+      //       ...formState
+      //     }
+      //   },
+      //   {
+      //     headers: { Authorization: `Bearer ${NEXT_PUBLIC_API_TOKEN}` }
+      //   }
+      // );
+      // setResponseLink(response.data.assessment.id)
       refetchFn()
       // Optionally, refresh the data after creation
     } catch (error) {

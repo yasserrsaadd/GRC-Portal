@@ -1,7 +1,7 @@
-import type React from "react";
+import { FC } from "react";
 import { BiTrash } from "react-icons/bi";
 
-interface DeleteAndConfirmBtnsWithIconProps {
+interface ConfirmDeleteButtonProps {
   isDeleteOpen: boolean;
   setIsDeleteOpen: (open: boolean) => void;
   isDeleting: boolean;
@@ -9,7 +9,7 @@ interface DeleteAndConfirmBtnsWithIconProps {
 }
 
 
-const DeleteAndConfirmBtnsWithIcon: React.FC<DeleteAndConfirmBtnsWithIconProps> = ({
+const ConfirmDeleteButton: FC<ConfirmDeleteButtonProps> = ({
   isDeleteOpen,
   setIsDeleteOpen,
   isDeleting,
@@ -64,4 +64,4 @@ const DeleteAndConfirmBtnsWithIcon: React.FC<DeleteAndConfirmBtnsWithIconProps> 
   );
 };
 
-export default DeleteAndConfirmBtnsWithIcon;
+export default ConfirmDeleteButton;

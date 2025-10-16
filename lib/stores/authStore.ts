@@ -111,7 +111,7 @@ export const useAuthStore = create<AuthState>()(
                     // If we have stored user and access token but not authenticated, try to validate
                     if (state.accessToken && state.user && !state.isAuthenticated) {
                         set({ isLoading: true });
-                        
+
                         // Try to get current user to validate token
                         const userResponse = await Requests.Auth.getUser();
                         if (userResponse.success && userResponse.data?.user) {

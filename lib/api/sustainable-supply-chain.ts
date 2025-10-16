@@ -1,12 +1,28 @@
 import Request from './request';
 
+export interface Supplier {
+  name: string;
+  sector: string;
+  size: string;
+  location: string;
+  relationship: string;
+  email: string;
+}
+
+
+
+interface FormState {
+  type: string;
+  framework: string;
+  supplier: Supplier;
+
+}
+
 class SustainableSupplyChain {
 
-  // Add your API methods here
-  // Example:
-  // public async getSupplyChainData(params?: any) {
-  //   return this.request.get('/api/sustainable-supply-chain', { params });
-  // }
+  async createInternalAssessment(data :FormState) {
+    return Request.get('/sustainable-supply-chain', data);
+  }
 }
 
 export default SustainableSupplyChain;

@@ -1,8 +1,9 @@
-import React from 'react'
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
-import { frameWorks, KeyPlatformFeatures } from './_staticData'
-import FrameWorkCard from './components/FrameWorkCard'
-import SustinableSupplyChainReporting from './components/SustinableSupplyChainReporting'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import FrameWorkCard from '../../../../components/sustainableSupplyChain/main/frameWorkCard';
+import SustinableSupplyChainReporting from '../../../../components/sustainableSupplyChain/Report/sustinableSupplyChainReporting';
+
+import data from '@/data/SustinableSupplyChainData.json';
+import { getIcon, IconKey } from '@/data/sustinableSupplyChainiconMap';
 
 const SustinableSupplyChain = () => {
   return (
@@ -26,7 +27,7 @@ const SustinableSupplyChain = () => {
         <TabsContent value="Assessment">
           <div className="grid grid-cols-1 gap-6 py-6">
             {
-              frameWorks.map((fromwork, idx) => (
+              data.frameworks.map((fromwork, idx) => (
                 <FrameWorkCard key={idx} framework={fromwork} />
               ))
             }
@@ -38,14 +39,14 @@ const SustinableSupplyChain = () => {
             </h5>
             <div className="flex max-md:flex-col justify-between mt-4 bg- p-4 rounded-lg">
               <div>
-                {KeyPlatformFeatures.map((item, index) => (
+                {data.platformFeatures.map(({iconKey,label}, index) => (
                   <div
                     key={index}
                     className="flex items-center gap-2 text-primary mb-2 last:mb-0"
                   >
-                    {item.icon}
+                      {getIcon(iconKey as IconKey)}
                     <span className="text-lg max-md:text-start text-primary">
-                      {item.label}
+                      {label}
                     </span>
                   </div>
                 ))}
