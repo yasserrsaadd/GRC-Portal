@@ -1,9 +1,27 @@
-import React from 'react'
+import { Button } from '@/components/common';
+import Guide from '../common/Guide';
+import DomainPerformance from './DomainPerformance';
+import OverallConformance from './OverallConformance';
+import PriorityActions from './PriorityActions';
+import QAIPIntelligence from './QAIPIntelligence';
 
 function Dashboard() {
   return (
-    <div>Dashboard</div>
-  )
+    <div>
+      <Guide title="Conformance Intelligence" />
+      <div className="mt-5 flex justify-end gap-2">
+        <Button className='min-w-[130px] bg-[#055091] hover:bg-[#055091]/90'>Export</Button>
+        <Button className=' bg-[#0F842C] hover:bg-[#0F842C]/90'>Update Status</Button>
+      </div>
+
+      <div className="mt-5 grid lg:grid-cols-2 gap-5">
+        <OverallConformance />
+        <PriorityActions />
+        <DomainPerformance />
+        <QAIPIntelligence />
+      </div>
+    </div>
+  );
 }
 
-export default Dashboard
+export default Dashboard;

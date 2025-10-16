@@ -177,9 +177,7 @@ export function UploadDialog({ onUploadComplete }: UploadDialogProps) {
                   <CheckCircle2 className="w-14 h-14 text-[#22C55E]" />
                 </div>
                 <div className="text-center space-y-1">
-                  <h3 className="text-2xl font-semibold text-[#22C55E]">
-                    Upload Complete!
-                  </h3>
+                  <h3 className="text-2xl font-semibold text-[#22C55E]">Upload Complete!</h3>
                   <p className="text-md text-gray-600 dark:text-gray-400">{file?.name}</p>
                 </div>
               </div>
