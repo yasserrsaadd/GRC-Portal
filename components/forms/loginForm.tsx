@@ -158,14 +158,14 @@ export default function LoginForm() {
                         <motion.div variants={fieldVariants} className="flex items-center gap-2">
                             <Image
                                 className="w-12 md:w-16 h-auto"
-                                src="/assets/images/logo/light.png"
+                                src="/new-portal-logo.png"
                                 alt="Logo"
                                 width={64}
                                 height={64}
                                 priority
                             />
                             <span className="text-xl md:text-2xl font-bold text-primary">
-                                SustainGrc <sup>&reg;</sup>
+                                SustainGRC <sup>&reg;</sup>
                             </span>
                         </motion.div>
 
@@ -173,7 +173,7 @@ export default function LoginForm() {
                             variants={fieldVariants}
                             className="my-4 md:my-6 pb-2 md:pb-4 text-xl md:text-2xl font-medium text-center text-text-muted"
                         >
-                            Connect to Your SustainGrc <sup>&reg;</sup> <br /> Intelligent Platform
+                            Connect to Your SustainGRC <sup>&reg;</sup> <br /> Intelligent Platform
                         </motion.h2>
 
                         {/* Error banner */}
