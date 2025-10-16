@@ -37,8 +37,8 @@ const Page = () => {
 
   return <>
  
- <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100 p-8">
-      <div className="max-w-7xl mx-auto">
+ <div className="min-h-screen bg-white">
+      <div className="max-w-9xl mx-auto">
         <div className="  overflow-hidden">
           {/* Tabs Navigation */}
           <div className="flex gap-3 p-3 border border-slate-200 rounded-xl bg-white">
