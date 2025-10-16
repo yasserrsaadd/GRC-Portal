@@ -1,9 +1,12 @@
-import Link from 'next/link'
-import type React from 'react'
+import { getIcon, IconKey } from '@/data/sustinableSupplyChainiconMap';
+import Link from 'next/link';
+import { FC, ReactNode } from 'react';
+
+
 
 interface FrameWork {
   // icon is optional and can be a ReactNode or undefined
-  icon?: React.ReactNode;
+  icon?: ReactNode;
   title: string;
   description: string;
   categories: number;
@@ -13,6 +16,7 @@ interface FrameWork {
     deadline: string;
   } | null;
   link: string;
+  iconKey?: string;
 }
 
 
@@ -20,14 +24,14 @@ interface FrameWorkCardProps {
   framework: FrameWork;
 }
 
-const FrameWorkCard: React.FC<FrameWorkCardProps> = ({ framework }) => {
+const FrameWorkCard: FC<FrameWorkCardProps> = ({ framework }) => {
   return (
     <Link
       href={framework.link}
       className="rounded-3xl w-full border-2 p-6 transition-all"
     >
       <div className="flex bg-inset justify-center items-center w-16 h-16 rounded-full mb-4">
-        {framework.icon}
+        {getIcon(framework.iconKey as IconKey)}
       </div>
       <h2 className="text-[32px] max-md:text-start font-semibold">
         {framework.title}

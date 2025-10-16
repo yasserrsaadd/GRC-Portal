@@ -1,15 +1,12 @@
-import type React from "react";
 import {
-    AlertDialog,
-    AlertDialogAction,
-    AlertDialogCancel,
-    AlertDialogContent,
-    AlertDialogDescription,
-    AlertDialogFooter,
-    AlertDialogHeader,
-    AlertDialogTitle,
-    AlertDialogTrigger,
-  } from "@/components/ui/alert-dialog"
+  AlertDialog,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogFooter,
+  AlertDialogTitle,
+  AlertDialogTrigger
+} from "@/components/ui/alert-dialog";
+import type React from "react";
   
 export function SimpleModal({
   children,
@@ -26,14 +23,14 @@ export function SimpleModal({
       <AlertDialogTrigger asChild>
             {Button}
       </AlertDialogTrigger>
-      <AlertDialogContent className='bg-inset p-2'>
+      <AlertDialogContent className='bg-inset border-strong p-2'>
       <AlertDialogTitle>
             {modalTitle}
       </AlertDialogTitle>
         {/* You can pass custom content as children */}
         {children}
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogCancel className="border-strong">Cancel</AlertDialogCancel>
           {/* <AlertDialogAction>Continue</AlertDialogAction> */}
         </AlertDialogFooter>
       </AlertDialogContent>

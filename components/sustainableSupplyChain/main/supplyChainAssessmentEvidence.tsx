@@ -1,9 +1,7 @@
 'use client';
-import axios from "axios";
 import type React from "react";
 import { useState } from "react";
-import { NEXT_PUBLIC_API_KEY, NEXT_PUBLIC_API_TOKEN } from "../../components/InternalForm";
-import DeleteAndConfirmBtnsWithIcon from "./DeleteAndConfirmBtnsWithIcon";
+import DeleteAndConfirmButton from "./confirmDeleteButton";
 
 interface AssessmentEvidence {
   id: number;
@@ -32,7 +30,6 @@ const SupplyChainAssessmentEvidence: React.FC<SupplyChainAssessmentEvidenceProps
   refetchAssessment,
   assessmentType = 'internal'
 }) => {
-  console.log("🚀 ~ SupplyChainAssessmentEvidence ~ currentQuestion:", currentQuestion)
   const [submitLoading, setSubmitLoading] = useState(false);
 
   const [evidenceCategory, setEvidenceCategory] = useState("");
@@ -66,12 +63,12 @@ const SupplyChainAssessmentEvidence: React.FC<SupplyChainAssessmentEvidenceProps
 
     try {
       setSubmitLoading(true);
-      await axios.post(`${NEXT_PUBLIC_API_KEY}${assType}`, fData, {
-        headers: {
-          "Content-Type": "multipart/form-data",
-        Authorization: `Bearer ${NEXT_PUBLIC_API_TOKEN}`,
-        }
-      });
+      // await axios.post(`${NEXT_PUBLIC_API_KEY}${assType}`, fData, {
+      //   headers: {
+      //     "Content-Type": "multipart/form-data",
+      //   Authorization: `Bearer ${NEXT_PUBLIC_API_TOKEN}`,
+      //   }
+      // });
       setEvidenceCategory("");
       setEvidenceName("");
       setEvidenceUrl("");
@@ -106,15 +103,15 @@ const SupplyChainAssessmentEvidence: React.FC<SupplyChainAssessmentEvidenceProps
 
     try {
       setSubmitLoading(true);
-      await axios.post(
-        `${NEXT_PUBLIC_API_KEY}${assType}`, evidenceData,
-        {
-          headers: {
-            Authorization: `Bearer ${NEXT_PUBLIC_API_TOKEN}`,
-            "Content-Type": "application/json",
-          },
-        }
-      );
+      // await axios.post(
+      //   `${NEXT_PUBLIC_API_KEY}${assType}`, evidenceData,
+      //   {
+      //     headers: {
+      //       Authorization: `Bearer ${NEXT_PUBLIC_API_TOKEN}`,
+      //       "Content-Type": "application/json",
+      //     },
+      //   }
+      // );
       // Handle successful evidence submission
       setEvidenceCategory("");
       setEvidenceName("");
@@ -136,11 +133,11 @@ const SupplyChainAssessmentEvidence: React.FC<SupplyChainAssessmentEvidenceProps
     const assType = assessmentType == 'internal' ? 'evidences' : 'evidences/supplier'
 
     try {
-      await axios.delete(`${NEXT_PUBLIC_API_KEY}/${assType}/${evidenceId}`,
-        {
-          headers: { Authorization: `Bearer ${NEXT_PUBLIC_API_TOKEN}` }
-        }
-      );
+      // await axios.delete(`${NEXT_PUBLIC_API_KEY}/${assType}/${evidenceId}`,
+      //   {
+      //     headers: { Authorization: `Bearer ${NEXT_PUBLIC_API_TOKEN}` }
+      //   }
+      // );
       refetchAssessment()
       //   notifyMsg("Evidence deleted successfully!");
     } catch (err) {
@@ -238,22 +235,22 @@ const SupplyChainAssessmentEvidence: React.FC<SupplyChainAssessmentEvidenceProps
       {/* display evidence list */}
       <div className="mt-4">
         {storedEvidence.length > 0 &&
-          storedEvidence.map((ev) => (
+          storedEvidence.map(({id,name,category,url}) => (
             <div
-              key={ev.id}
+              key={id}
               className="flex flex-col gap-3 border-2 my-1 p-2 rounded-xl"
             >
               <div className="flex justify-between">
-                <h4>Evidence Name: {ev.name} </h4>
-                <DeleteAndConfirmBtnsWithIcon
-                  handleDelete={() => handleDelete(ev.id)}
+                <h4>Evidence Name: {name} </h4>
+                <DeleteAndConfirmButton
+                  handleDelete={() => handleDelete(id)}
                   isDeleteOpen={isDelete}
                   isDeleting={isDeleteLoad}
                   setIsDeleteOpen={setIsDelete}
                 />
               </div>
-              <h4>Evidence Category: {ev.category} </h4>
-              <h4>Evidence Url: {ev.url} </h4>
+              <h4>Evidence Category: {category} </h4>
+              <h4>Evidence Url: {url} </h4>
             </div>
           ))}
       </div>
