@@ -16,7 +16,7 @@ import { Link2, Upload } from 'lucide-react';
 import { useState } from 'react';
 
 const ratingColors: Record<RatingType, string> = {
-  Confirms:
+  Conforms:
     'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400 border-green-300 dark:border-green-700',
   'Not Assessed':
     'bg-gray-100 text-gray-800 dark:bg-gray-900/30 dark:text-gray-400 border-gray-300 dark:border-gray-700',
@@ -24,7 +24,7 @@ const ratingColors: Record<RatingType, string> = {
     'bg-orange-100 text-orange-800 dark:bg-orange-900/30 dark:text-orange-400 border-orange-300 dark:border-orange-700',
   Generally:
     'bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-400 border-blue-300 dark:border-blue-700',
-  'Not Confirm':
+  'Not Conform':
     'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-400 border-red-300 dark:border-red-700',
 };
 

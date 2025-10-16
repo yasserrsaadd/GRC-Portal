@@ -1,5 +1,4 @@
-import { Standard } from "@/lib/types/qaip.types";
-
+import { Standard } from '@/lib/types/qaip.types';
 
 export const data = [
   'Upload any standards framework (Excel, CSV, PDF)',
@@ -19,7 +18,7 @@ export const mockData: Standard[] = [
       'Annual charter approved by Board. Updated quarterly. Includes regulatory compliance requirements for healthcare.',
     evidenceFile: null,
     evidenceUrl: '',
-    rating: 'Confirms',
+    rating: 'Conforms',
     notes: '',
   },
   {
