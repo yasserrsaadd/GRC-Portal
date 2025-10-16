@@ -1,8 +1,5 @@
 'use client';
 
-import Image from 'next/image';
-import Link from 'next/link';
-import * as React from 'react';
 import { NavUser } from '@/components/nav-user';
 import { ThemeToggle } from '@/components/theme-toggle';
 import {
@@ -18,24 +15,30 @@ import {
   SidebarTrigger,
   useSidebar,
 } from '@/components/ui/sidebar';
-import { useAuthStore } from '@/lib/stores/authStore';
-import { GetStart } from '@/lib/constants/SideBarComponents';
+import Image from 'next/image';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import * as React from 'react';
 
-function ClickLogo(e: React.MouseEvent<HTMLDivElement>) {
-  // If not on home page, navigate to it
-  if (window.location.pathname !== '/') {
-    window.location.href = '/';
-  }
-  // Always prevent default to handle navigation ourselves
-  e.preventDefault();
-  return false;
-}
+// This is sample data
+const data = {
+  user: {
+    name: 'Mohamed Ali',
+    email: 'm@example.com',
+    avatar: '/avatars/shadcn.jpg',
+  },
+};
+
+import { GetStart } from '@/lib/constants/SideBarComponents';
+import { useAuthStore } from '@/lib/stores/authStore';
+
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   // Note: I'm using state to show active item.
   // IRL you should use the url/router.
   const [activeItem, setActiveItem] = React.useState<(typeof GetStart)[0] | null>(GetStart[0]);
   const { setOpen } = useSidebar();
   const { user } = useAuthStore();
+  const router = useRouter();
 
   return (
     <Sidebar
@@ -59,7 +62,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                 asChild
                 className="md:h-12 md:p-0 justify-center"
               >
-                <div className='cursor-pointer' onClick={(e) => ClickLogo(e)}>
+                <div className='cursor-pointer' onClick={(e) => router.replace('/')}>
                   <div className="flex aspect-square size-15 items-center justify-center rounded-lg">
                     <Image src="/new-portal-logo.png" alt="Logo" className='max-w-[50%]' width={45} height={45} />
                   </div>
@@ -75,6 +78,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                 {GetStart.map((item) => (
                   <SidebarMenuItem key={item.menuTitle} className="my-2">
                     <SidebarMenuButton
+                      data-cy={`nav-icon-${item.menuTitle.toLowerCase().replace(/\s+/g, '-')}`}
                       tooltip={{
                         children: item.menuTitle,
                         hidden: false,
@@ -124,6 +128,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                 <Link
                   href={item.url}
                   key={item.title}
+                  data-cy={`nav-link-${item.title.toLowerCase().replace(/\s+/g, '-')}`}
                   className="hover:bg-accent hover:text-on-accent flex p-2 text-sm whitespace-nowrap w-full"
                 >
                   <div className="flex w-full">
