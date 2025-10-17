@@ -383,7 +383,7 @@ const Details = ({
   return (
     <div>
       <h2 className="font-medium mb-2">Details</h2>
-      <div className="bg-[#F8F8F8] dark:bg-[#282828] w-full border rounded p-4 overflow-x-auto">
+      <div className="bg-[#F8F8F8] dark:bg-bg-3 w-full border rounded p-4 overflow-x-auto">
         <Table className="min-w-[1300px] w-full border border-border">
           <TableBody>
             <TableRow className="border-b border-border">
@@ -396,7 +396,7 @@ const Details = ({
                   <SelectTrigger className="w-full">
                     <SelectValue placeholder="Choose a UID" />
                   </SelectTrigger>
-                  <SelectContent className="z-[1000] bg-white dark:bg-[#282828]">
+                  <SelectContent className="z-[1000] bg-white dark:bg-bg-3">
                     {uidOptions.map((uid) => (
                       <SelectItem key={uid.value} value={uid.value}>
                         {uid.label}
@@ -481,7 +481,7 @@ const Details = ({
                         {date ? format(date, "dd/MM/yyyy") : "Select a date"}
                       </Button>
                     </PopoverTrigger>
-                    <PopoverContent className="w-auto p-0 bg-white dark:bg-[#282828]" align="start">
+                    <PopoverContent className="w-auto p-0 bg-white dark:bg-bg-3" align="start">
                       <Calendar
                         mode="single"
                         selected={date}

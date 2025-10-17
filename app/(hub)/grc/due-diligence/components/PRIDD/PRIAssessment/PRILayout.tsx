@@ -20,12 +20,12 @@ const tabComponents: Record<PRITabValue, React.ReactElement> = {
 function PRILayout() {
   return (
     <Tabs defaultValue="environment" className="w-full mt-6">
-      <TabsList className="grid grid-cols-1 sm:grid-cols-3 w-full h-full gap-5 border border-subtle p-2 bg-white dark:bg-[#161616] text-muted">
+      <TabsList className="grid grid-cols-1 sm:grid-cols-3 w-full h-full gap-5 border border-subtle p-2 bg-white dark:bg-bg-2 text-muted">
         {tabs.map((tab) => (
           <TabsTrigger
             key={tab.value}
             value={tab.value}
-            className="border-subtle data-[state=active]:border text-[14px] p-3 cursor-pointer hover:bg-[#F8F9FA] dark:hover:bg-[#253133] transition-all duration-300 data-[state=active]:border-accent data-[state=active]:text-accent data-[state=active]:shadow-none"
+            className="border-subtle data-[state=active]:border text-[14px] p-3 cursor-pointer hover:bg-bg-4 hover:bg-bg-4 transition-all duration-300 data-[state=active]:border-accent data-[state=active]:text-primary data-[state=active]:shadow-none"
           >
             {tab.label}
           </TabsTrigger>

@@ -1,11 +1,6 @@
 // components/Popup.tsx
 'use client';
 
-import * as Dialog from '@radix-ui/react-dialog';
-import { motion } from 'framer-motion';
-import { Loader2, X } from 'lucide-react';
-import type React from 'react';
-import { createContext, useContext, useEffect } from 'react';
 import { usePopupStore } from '@/lib/stores/popupStore';
 import type {
   PopupBodyProps,
@@ -16,6 +11,11 @@ import type {
   PopupOptions,
 } from '@/lib/types/popup.types';
 import { cn } from '@/lib/utils/cn';
+import * as Dialog from '@radix-ui/react-dialog';
+import { motion } from 'framer-motion';
+import { Loader2, X } from 'lucide-react';
+import type React from 'react';
+import { createContext, useContext, useEffect } from 'react';
 
 const PopupContext = createContext<PopupContextValue | null>(null);
 const usePopupContext = () => {
@@ -109,13 +109,13 @@ function PopupRoot({ id, options, children }: PopupProps) {
             <Dialog.Content asChild>
               <motion.div
                 className={cn(
-                  'fixed bg-white dark:bg-gray-900 rounded-lg shadow-xl',
-                  'border border-gray-200 dark:border-gray-700',
+                  'fixed bg-bg-2 rounded-lg shadow-xl',
+                  'border border-border',
                   'flex flex-col overflow-hidden',
                   sizeClasses[size],
                   positionClasses[position],
-                  type === 'confirmation' && 'border-amber-200 dark:border-amber-800',
-                  type === 'alert' && 'border-red-200 dark:border-red-800',
+                  type === 'confirmation' && 'border-warning',
+                  type === 'alert' && 'border-danger',
                   customClasses.content,
                 )}
                 style={{
@@ -154,7 +154,7 @@ function PopupHeader({
   return (
     <header
       className={cn(
-        'px-6 py-4 border-b border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800',
+        'px-6 py-4 border-b border-border bg-bg-4',
         'flex items-center justify-between',
         options.customClasses?.header,
         customClasses,
@@ -163,7 +163,7 @@ function PopupHeader({
       id={`popup-title-${id}`}
       {...props}
     >
-      <div className="flex-1 text-lg font-semibold text-gray-900 dark:text-gray-100">
+      <div className="flex-1 text-lg font-semibold text-text">
         {children}
       </div>
       {showCloseButton !== false && <CloseButton />}
@@ -176,7 +176,7 @@ function PopupBody({ children, customClasses = '', className = '', ...props }: P
   return (
     <div
       className={cn(
-        'flex-1 px-6 py-4 overflow-auto text-gray-700 dark:text-gray-300',
+        'flex-1 px-6 py-4 overflow-auto text-text-muted',
         options.customClasses?.body,
         customClasses,
         className,
@@ -206,7 +206,7 @@ function PopupFooter({
   return (
     <footer
       className={cn(
-        'px-6 py-4 border-t border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800',
+        'px-6 py-4 border-t border-border bg-bg-4',
         'flex items-center gap-3',
         alignMap[align],
         options.customClasses?.footer,
@@ -221,11 +221,11 @@ function PopupFooter({
 }
 
 const buttonVariants = {
-  primary: 'bg-blue-600 hover:bg-blue-700 text-white border-transparent',
-  secondary: 'bg-gray-200 hover:bg-gray-300 text-gray-900 border-gray-300',
-  danger: 'bg-red-600 hover:bg-red-700 text-white border-transparent',
-  success: 'bg-green-600 hover:bg-green-700 text-white border-transparent',
-  warning: 'bg-yellow-600 hover:bg-yellow-700 text-white border-transparent',
+  primary: 'bg-primary hover:bg-primary-hover text-white border-transparent',
+  secondary: 'bg-bg-4 hover:bg-bg-5 text-text border-border',
+  danger: 'bg-danger hover:bg-danger-hover text-white border-transparent',
+  success: 'bg-success hover:bg-success-hover text-white border-transparent',
+  warning: 'bg-warning hover:bg-warning-hover text-white border-transparent',
 } as const;
 
 const buttonSizes = {
@@ -325,8 +325,7 @@ function CloseButton() {
       <button
         className={cn(
           'absolute top-3 right-3 inline-flex items-center justify-center rounded-md p-1.5',
-          'text-gray-500 hover:text-gray-700 hover:bg-gray-100',
-          'dark:text-gray-400 dark:hover:text-gray-200 dark:hover:bg-gray-800',
+          'text-text-muted hover:text-text hover:bg-bg-5',
           // 'focus:outline-none focus:ring-2 focus:ring-offset-2',
           options.customClasses?.closeButton,
         )}

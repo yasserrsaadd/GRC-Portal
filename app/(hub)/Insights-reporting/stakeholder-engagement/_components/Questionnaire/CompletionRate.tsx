@@ -1,10 +1,10 @@
 'use client';
 
-import { CartesianGrid, Line, LineChart, ResponsiveContainer, XAxis, YAxis } from 'recharts';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { type ChartConfig, ChartContainer, ChartTooltip } from '@/components/ui/chart';
 import { Progress } from '@/components/ui/progress';
+import { CartesianGrid, Line, LineChart, ResponsiveContainer, XAxis, YAxis } from 'recharts';
 
 interface CompletionRateProps {
   analytics: any;
@@ -24,7 +24,7 @@ function CompletionRate({ analytics }: CompletionRateProps) {
   const chartConfig: ChartConfig = {
     completion: {
       label: 'Completion %',
-      color: '#4DABF7',
+      color: 'var(--info)',
     },
   };
 
@@ -34,7 +34,7 @@ function CompletionRate({ analytics }: CompletionRateProps) {
       return (
         <div className="border rounded-md p-2 shadow-sm">
           <p className="text-sm font-medium">{label}</p>
-          <p className="text-sm font-semibold text-[#4DABF7]">{payload[0].value}% completed</p>
+          <p className="text-sm font-semibold text-info">{payload[0].value}% completed</p>
         </div>
       );
     }
@@ -42,7 +42,7 @@ function CompletionRate({ analytics }: CompletionRateProps) {
   };
 
   return (
-    <div className="mt-8 border border-subtle rounded-md bg-white dark:bg-[#161616] overflow-hidden shadow-sm">
+    <div className="mt-8 border border-subtle rounded-md bg-white dark:bg-bg-2 overflow-hidden shadow-sm">
       <div className=" p-4">
         <div className="flex justify-between items-center pb-2">
           <span className="text-xs font-medium uppercase text-muted-foreground">
@@ -50,14 +50,14 @@ function CompletionRate({ analytics }: CompletionRateProps) {
           </span>
           <Badge
             variant={averageCompletion >= 80 ? 'default' : 'secondary'}
-            className={`text-xs text-white ${averageCompletion >= 80 ? 'bg-[#40C057]' : 'bg-[#228BE6]'}`}
+            className={`text-xs text-bg-1 ${averageCompletion >= 80 ? 'bg-success' : 'bg-info'}`}
           >
             {averageCompletion}%
           </Badge>
         </div>
         <Progress
           value={averageCompletion}
-          className="w-full h-3 bg-[#E9ECEF] [&_[data-slot=progress-indicator]]:bg-[#40C057]"
+          className="w-full h-3 bg-bg-4 [&_[data-slot=progress-indicator]]:bg-success"
         />
         <p className="mt-4 text-muted">Average completion across all responses</p>
       </div>
@@ -74,7 +74,7 @@ function CompletionRate({ analytics }: CompletionRateProps) {
             <ChartContainer config={chartConfig} className="h-[200px] w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={completionData}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" vertical={false} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="var(--border-muted)" vertical={false} />
                   <XAxis
                     dataKey="respondent"
                     tickLine={false}
@@ -91,7 +91,7 @@ function CompletionRate({ analytics }: CompletionRateProps) {
                     fontSize={12}
                   />
                   <ChartTooltip
-                    cursor={{ strokeDasharray: '3 3', stroke: '#f0f0f0' }}
+                    cursor={{ strokeDasharray: '3 3', stroke: 'var(--border-muted)' }}
                     content={<CustomTooltipContent />}
                   />
                   <Line

@@ -312,8 +312,8 @@ function IncidentsForm({ onClose }: InteractionFormProps) {
                 onClick={() => handleRegulatoryChange(option.value)}
                 className={`border border-subtle rounded-md px-1 py-0.5 text-[12px] cursor-pointer text-center transition-colors ${
                   formData.regulatory === option.value
-                    ? 'bg-[#1E7F33]  text-white'
-                    : 'bg-[#E9ECEF] hover:bg-[#E9Efee] dark:text-black'
+                    ? 'bg-success-active  text-white'
+                    : 'bg-bg-4 hover:bg-bg-5 dark:text-black'
                 }`}
                 disabled={isSubmiting}
               >

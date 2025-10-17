@@ -49,16 +49,18 @@ export function MultiSelect({ data, value, onChange, placeholder }: MultiSelectP
                   <Badge
                     key={`${val}-${index}`}
                     variant="secondary"
-                    className="flex items-center gap-1 bg-[#E0E0E0] dark:bg-[#3B3B3B] text-[#1F1F1F] dark:text-[#E5E5E5] px-2 py-1"
+                    className="flex items-center group gap-1 bg-[#E0E0E0] dark:bg-[#3B3B3B] text-[#1F1F1F] dark:text-[#E5E5E5] px-2 py-1"
                   >
                     {opt?.label ?? val}
-                    <X
-                      className="h-3 w-3 cursor-pointer"
+                    <div
+                      className="cursor-pointer hover:text-red-500 transition-colors"
                       onClick={(e) => {
                         e.stopPropagation();
                         toggleValue(val);
                       }}
-                    />
+                    >
+                      <X />
+                    </div>
                   </Badge>
                 );
               })
@@ -69,7 +71,7 @@ export function MultiSelect({ data, value, onChange, placeholder }: MultiSelectP
           <ChevronsUpDown className="ml-2 h-4 w-4 opacity-50 shrink-0" />
         </Button>
       </PopoverTrigger>
-      <PopoverContent className="w-[250px] bg-white dark:bg-[#1F1F1F] p-0">
+      <PopoverContent className="w-[250px] bg-bg-2 p-0">
         <Command>
           <CommandInput placeholder="Search..." />
           <CommandList>

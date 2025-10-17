@@ -1,45 +1,45 @@
 //tabs
 export const triggerClass =
-  'border-subtle data-[state=active]:border-0 text-[14px] p-3 cursor-pointer hover:bg-[#F8F9FA] dark:hover:bg-[#253133] data-[state=active]:bg-[#E6F2F4] data-[state=active]:dark:bg-[#253133] data-[state=active]:border-l-4 data-[state=active]:border-l-accent data-[state=active]:text-accent data-[state=active]:shadow-none';
+  'border-subtle data-[state=active]:border-0 text-[14px] p-3 cursor-pointer hover:bg-bg-4 data-[state=active]:bg-primary-muted data-[state=active]:border-l-4 data-[state=active]:border-l-primary data-[state=active]:text-primary data-[state=active]:shadow-none';
 
 // selectStyles
 export const SELECT_TRIGGER_CLASS =
-  'border-subtle text-muted w-full focus-visible:ring-1 focus-visible:ring-accent dark:border-strong';
-export const SELECT_CONTENT_CLASS = 'bg-white dark:bg-[#161619] border-subtle';
-export const SELECT_ITEM_ALL_CLASS = 'hover:text-on-accent focus:text-on-accent cursor-pointer';
+  'border-subtle text-text-muted w-full focus-visible:ring-1 focus-visible:ring-primary dark:border-strong';
+export const SELECT_CONTENT_CLASS = 'bg-bg-2 border-subtle';
+export const SELECT_ITEM_ALL_CLASS = 'hover:text-primary focus:text-primary cursor-pointer';
 export const SELECT_ITEM_CLASS =
-  'hover:text-on-accent cursor-pointer data-[state=checked]:bg-white dark:data-[state=checked]:bg-[#161619] hover:data-[state=checked]:bg-accent';
+  'hover:text-primary cursor-pointer data-[state=checked]:bg-bg-2 hover:data-[state=checked]:bg-primary-muted';
 export const INPUT_CLASS =
-  'border-subtle focus-visible:ring-1 focus-visible:ring-accent dark:border-strong';
+  'border-subtle focus-visible:ring-1 focus-visible:ring-primary dark:border-strong';
 export const TEXT_AREA_CLASS =
-  'border-subtle focus-visible:ring-1 focus-visible:ring-accent min-h-[70px] p-2 resize-none dark:border-strong';
+  'border-subtle focus-visible:ring-1 focus-visible:ring-primary min-h-[70px] p-2 resize-none dark:border-strong';
 
 //badges
 export const statusStyles: Record<string, string> = {
-  reported: 'bg-[#007AFF26] text-[#007AFF]',
-  'under-review': 'bg-[#F8CB5D59] text-[#9F651D]',
-  investigating: 'bg-[#FFE9E9] text-[#EA0B0B]',
-  resolving: 'bg-[#6750A414] text-[#CB30E0]',
-  resolved: 'bg-[#007AFF26] text-[#0088FF]',
-  closed: 'bg-[#F2F2F7] text-[#565E5E]',
+  reported: 'bg-info-muted/20 text-info',
+  'under-review': 'bg-warning-muted/30 text-warning',
+  investigating: 'bg-danger-muted/20 text-danger',
+  resolving: 'bg-secondary-muted/20 text-secondary',
+  resolved: 'bg-success-muted/20 text-success',
+  closed: 'bg-bg-4 text-text-muted',
 };
 export const priorityStyles: Record<string, string> = {
-  high: 'bg-[#007AFF26] text-[#0088FF]',
-  medium: 'bg-[#F8CB5D59] text-[#9F651D]',
-  low: 'bg-[#FFF8E7] text-[#FBB90D]',
-  critical: 'bg-[#FFE9E9] text-[#EA0B0B]',
+  high: 'bg-info-muted/20 text-info',
+  medium: 'bg-warning-muted/30 text-warning',
+  low: 'bg-warning-muted/20 text-warning',
+  critical: 'bg-danger-muted/20 text-danger',
 };
 export const impactStyles: Record<string, string> = {
-  high: 'bg-[#007AFF26] text-[#0088FF]',
-  medium: 'bg-[#F8CB5D59] text-[#9F651D]',
-  low: 'bg-[#FFF8E7] text-[#FBB90D]',
-  critical: 'bg-[#FFE9E9] text-[#EA0B0B]',
+  high: 'bg-info-muted/20 text-info',
+  medium: 'bg-warning-muted/30 text-warning',
+  low: 'bg-warning-muted/20 text-warning',
+  critical: 'bg-danger-muted/20 text-danger',
 };
 export const feedStatusStyles: Record<string, string> = {
-  open: 'bg-[#E6F7EA] text-[#08B12D]',
-  'in-progress': 'bg-[#F8CB5D59] text-[#9F651D]',
-  rejected: 'bg-[#FFE9E9] text-[#EA0B0B]',
-  resolved: 'bg-[#007AFF26] text-[#0088FF]',
-  closed: 'bg-[#F2F2F7] text-[#565E5E]',
-  default: 'bg-red-300 text-red-800',
+  open: 'bg-success-muted/20 text-success',
+  'in-progress': 'bg-info-muted/20 text-info',
+  rejected: 'bg-danger-muted/20 text-danger',
+  resolved: 'bg-success-muted/20 text-success',
+  closed: 'bg-bg-4 text-text-muted',
+  default: 'bg-danger-muted/20 text-danger',
 };

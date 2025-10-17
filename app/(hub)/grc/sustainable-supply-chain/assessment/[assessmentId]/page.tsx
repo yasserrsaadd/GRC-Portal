@@ -1,16 +1,15 @@
 'use client';
+import LoadingSpinner from '@/components/ui/LoadingSpinner';
 import axios from 'axios';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
-import React, { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react';
 import { FaRegFileAlt } from 'react-icons/fa';
 import { IoIosArrowRoundForward } from 'react-icons/io';
 import { IoEyeOutline } from 'react-icons/io5';
 import { PiSpinner } from 'react-icons/pi';
-import { NEXT_PUBLIC_API_KEY, NEXT_PUBLIC_API_TOKEN } from '../../components/InternalForm';
-import DeleteAndConfirmBtnsWithIcon from '../_components/DeleteAndConfirmBtnsWithIcon';
-import SupplyChainAssessmentEvidence from '../_components/SupplyChainAssessmentEvidence';
-
+import DeleteAndConfirmButton from '../../../../../../components/sustainableSupplyChain/main/confirmDeleteButton';
+import SupplyChainAssessmentEvidence from '../../../../../../components/sustainableSupplyChain/main/supplyChainAssessmentEvidence';
 interface AssessmentComment {
   id: string;
   type: string; // e.g., "Internal", "Supplier", "Improvement Action", etc.
@@ -90,10 +89,10 @@ const Assessment = () => {
   const getAssessmentDataById = async () => {
     try {
       setLoading(true);
-      const response = await axios.get(`${NEXT_PUBLIC_API_KEY}/assessments/${assessmentId}`, {
-        headers: { Authorization: `Bearer ${NEXT_PUBLIC_API_TOKEN}` }
-      });
-      setAssessmentData(response.data.assessment as AssessmentData);
+      // const response = await axios.get(`${NEXT_PUBLIC_API_KEY}/assessments/${assessmentId}`, {
+      //   headers: { Authorization: `Bearer ${NEXT_PUBLIC_API_TOKEN}` }
+      // });
+      // setAssessmentData(response.data.assessment as AssessmentData);
     } catch (error) {
       const errorMessage = axios.isAxiosError(error) 
       ? error.response?.data?.message ||
@@ -108,18 +107,17 @@ const Assessment = () => {
   const answerQuestion = async (question: AssessmentQuestion, optionIndex: number) => {
     try {
       setSubmitLoading(true);
-      await axios.put(
-        `${NEXT_PUBLIC_API_KEY}/questions/${question.id}/answer`,
-        {
-          answer: optionIndex + 1,
-        },
-        {
-          headers: { Authorization: `Bearer ${NEXT_PUBLIC_API_TOKEN}` }
-        }
-      );
+      // await axios.put(
+      //   `${NEXT_PUBLIC_API_KEY}/questions/${question.id}/answer`,
+      //   {
+      //     answer: optionIndex + 1,
+      //   },
+      //   {
+      //     headers: { Authorization: `Bearer ${NEXT_PUBLIC_API_TOKEN}` }
+      //   }
+      // );
       setInternalNotes("");
       setImprovementNotes("");
-      alert("Answer submitted successfully");
       getAssessmentDataById();
     } catch (error) {
       const errorMessage = axios.isAxiosError(error) 
@@ -140,17 +138,17 @@ const Assessment = () => {
     if(currentQuestion){
       try {
         setSubmitLoading(true);
-        await axios.post(
-          `${NEXT_PUBLIC_API_KEY}/comments${assessmentData?.type === 'Supplier' ? '/Supplier' : ''}`,
-          {
-            type: notType,
-            text: notType === "Internal" || notType === "Supplier" ? internalNotes : improvementNotes,
-            question_id: currentQuestion.id,
-          },
-          {
-            headers: { Authorization: `Bearer ${NEXT_PUBLIC_API_TOKEN}` }
-          }
-        );
+        // await axios.post(
+        //   `${NEXT_PUBLIC_API_KEY}/comments${assessmentData?.type === 'Supplier' ? '/Supplier' : ''}`,
+        //   {
+        //     type: notType,
+        //     text: notType === "Internal" || notType === "Supplier" ? internalNotes : improvementNotes,
+        //     question_id: currentQuestion.id,
+        //   },
+        //   {
+        //     headers: { Authorization: `Bearer ${NEXT_PUBLIC_API_TOKEN}` }
+        //   }
+        // );
         setInternalNotes("");
         setImprovementNotes("");
         // notifyMsg("comment submitted successfully");
@@ -175,13 +173,12 @@ const Assessment = () => {
   const handleDelete = async (commentId: string) => {
     setIsDeleteLoad(true);
     try {
-      await axios.delete(
-        `${NEXT_PUBLIC_API_KEY}/comments/${commentId}${assessmentData?.type === 'Supplier' ? '/Supplier' : ''}`,
-        {
-          headers: { Authorization: `Bearer ${NEXT_PUBLIC_API_TOKEN}` }
-        }
-      );
-      alert("Evidence deleted successfully");
+      // await axios.delete(
+      //   `${NEXT_PUBLIC_API_KEY}/comments/${commentId}${assessmentData?.type === 'Supplier' ? '/Supplier' : ''}`,
+      //   {
+      //     headers: { Authorization: `Bearer ${NEXT_PUBLIC_API_TOKEN}` }
+      //   }
+      // );
       setIsDelete(false);
       getAssessmentDataById();
     } catch (error) {
@@ -211,7 +208,7 @@ const Assessment = () => {
         <h1>Assessment Questions</h1>
 
         { loading && 
-        <PiSpinner className='animate-spin' />}
+        <LoadingSpinner />}
   
         <div className="border-2 rounded-xl p-3">
           <div className="flex items-center w-full gap-2">
@@ -267,8 +264,8 @@ const Assessment = () => {
                       : ""
                     }
                     ${currentQuestion?.answer === idx + 1
-                      ? "bg-[#F3FAFC] dark:bg-[#1A3A4A] border-[#29919B] shadow-[0_0_0_2px_#29919B33]"
-                      : "bg-white dark:bg-[#232323] border-gray-200 dark:border-gray-700 hover:border-[#29919B]"
+                      ? "bg-primary-muted/20 dark:bg-primary-active border-primary shadow-[0_0_0_2px_var(--primary-muted)]"
+                      : "bg-white dark:bg-bg-2 border-gray-200 dark:border-gray-700 hover:border-primary"
                     }
                     flex flex-col focus:outline-none
                   `}
@@ -278,8 +275,8 @@ const Assessment = () => {
                       className={`
                         w-4 h-4 rounded-full border-2 flex-shrink-0 flex items-center justify-center mr-2
                         ${currentQuestion?.answer === idx + 1
-                          ? "border-[#29919B] bg-[#29919B]"
-                          : "border-gray-300 dark:border-gray-600 bg-white dark:bg-[#232323]"
+                          ? "border-primary bg-primary"
+                          : "border-gray-300 dark:border-gray-600 bg-white dark:bg-bg-2"
                         }
                       `}
                     >
@@ -287,7 +284,7 @@ const Assessment = () => {
                         <span className="block w-2 h-2 rounded-full bg-white" />
                       )}
                     </span>
-                    <span className="font-medium text-base text-[#222] dark:text-white">
+                    <span className="font-medium text-base text-text dark:text-white">
                       {option}
                     </span>
                   </div>
@@ -369,24 +366,23 @@ const Assessment = () => {
                 View Comment History ({currentQuestion.comments.length}{" "}
                 previous comments)
               </h3>
-              {currentQuestion.comments.map((comment) => (
+              {currentQuestion.comments.map(({id,type,text,created_at}) => (
                 <div
-                  key={comment.id}
+                  key={id}
                   className="my-6 rounded-l flex items-stretch border-b-2"
                 >
                   <div className="w-2 rounded-l h-auto min-h-[40px]"></div>
                   <div className="flex-1 pl-3 py-1">
-                    <h3 className="font-semibold">{comment.type} Notes</h3>
-  
+                    <h3 className="font-semibold">{type} Notes</h3>
                     <h3 className="font-semibold">
-                      {comment.text}
+                      {text}
                     </h3>
                     <h3>
-                      {new Date(comment.created_at).toLocaleString()}
+                      {new Date(created_at).toLocaleString()}
                     </h3>
                   </div>
-                  <DeleteAndConfirmBtnsWithIcon
-                    handleDelete={() => handleDelete(comment.id)}
+                  <DeleteAndConfirmButton
+                    handleDelete={() => handleDelete(id)}
                     isDeleteOpen={isDelete}
                     isDeleting={isDeleteLoad}
                     setIsDeleteOpen={setIsDelete}

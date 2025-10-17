@@ -10,6 +10,9 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 
+
+
+
 interface DatePickerProps {
   date?: Date | null;
   // eslint-disable-next-line no-unused-vars
@@ -46,7 +49,7 @@ function DatePicker({
             {date ? format(date, "dd/MM/yyyy") : placeholder}
           </Button>
         </PopoverTrigger>
-        <PopoverContent className="w-auto p-0 bg-white dark:bg-[#282828]" align="start">
+        <PopoverContent className="w-auto p-0 bg-white dark:bg-bg-3" align="start">
           <Calendar
             mode="single"
             selected={date ?? undefined}

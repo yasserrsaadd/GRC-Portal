@@ -37,7 +37,7 @@ const Share = ({ link, btnStyle, disabled }: ShareProps) => {
             </span>
           </Button>
         </DialogTrigger>
-        <DialogContent className="sm:max-w-[425px] dark:bg-[#2d2d2d] bg-white">
+        <DialogContent className="sm:max-w-[425px] dark:bg-bg-3 bg-white">
           <DialogHeader>
             <DialogTitle>share</DialogTitle>
             <DialogDescription className="dark:text-gray-300 text-gray-600">

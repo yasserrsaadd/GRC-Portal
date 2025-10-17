@@ -1,13 +1,13 @@
 'use client';
 
-import { CartesianGrid, Line, LineChart, XAxis } from 'recharts';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import {
-  type ChartConfig,
-  ChartContainer,
-  ChartTooltip,
-  ChartTooltipContent,
+    type ChartConfig,
+    ChartContainer,
+    ChartTooltip,
+    ChartTooltipContent,
 } from '@/components/ui/chart';
+import { CartesianGrid, Line, LineChart, XAxis } from 'recharts';
 
 const chartData = [
   { month: 'January', sentiment: 0.6 },
@@ -27,13 +27,13 @@ const chartData = [
 const chartConfig = {
   sentiment: {
     label: 'Sentiment',
-    color: '#3B82F6',
+    color: 'var(--chart-2)',
   },
 } satisfies ChartConfig;
 
 function SentimentTrend() {
   return (
-    <div className="mt-8 bg-white dark:bg-[#161616] rounded-md shadow-md">
+    <div className="mt-8 bg-white dark:bg-bg-2 rounded-md shadow-md">
       <Card className="border-0 shadow-none h-[300px]">
         <CardHeader>
           <CardTitle>Sentiment Trend Over Time</CardTitle>
@@ -63,7 +63,7 @@ function SentimentTrend() {
                 stroke="var(--color-sentiment)"
                 strokeWidth={2}
                 dot={{
-                  fill: '#3B82F6',
+                  fill: 'var(--chart-2)',
                 }}
                 activeDot={{
                   r: 6,
