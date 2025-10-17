@@ -1,5 +1,5 @@
 
-export type Status = "Received" | "Sent" | "Ready";
+export type Status = "Received" | "Sent" | "Ready" | "Pending";
 
 export type Supplier = {
   readonly id: string;

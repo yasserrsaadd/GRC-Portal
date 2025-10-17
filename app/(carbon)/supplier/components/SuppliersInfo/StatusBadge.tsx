@@ -1,43 +1,43 @@
 "use client";
 
-import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
-import * as React from "react";
-import { FiSend } from "react-icons/fi";
 import { Status } from "../../lib/types";
 
-export const statusStyles: Record<
-  Status,
-  { badge: string; dot: string; icon?: React.ReactNode }
-> = {
+
+export const statusStyles = {
   Received: {
-    badge: "bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-50",
     dot: "bg-emerald-500",
+    badge: "bg-emerald-50 text-emerald-700 border-emerald-200",
+    label: "Received",
   },
   Sent: {
-    badge: "bg-blue-50 text-blue-800 border border-blue-200 hover:bg-blue-50",
-    dot: "bg-blue-600",
-    icon: <FiSend className="size-3.5" />,
+    dot: "bg-sky-500",
+    badge: "bg-sky-50 text-sky-700 border-sky-20",
+    label: "Sent",
+  },
+  Pending: {
+    dot: "bg-amber-500 animate-pulse",
+    badge: "bg-amber-50 text-amber-700 border-amber-200",
+    label: "Pending",
+
   },
   Ready: {
-    badge: "bg-zinc-50 text-zinc-800 border border-zinc-200 hover:bg-zinc-50",
-    dot: "bg-zinc-600",
+    dot: "bg-zinc-400",
+    badge: "bg-zinc-100 text-zinc-700 border-zinc-200",
+    label: "Ready",
   },
-};
+} satisfies Record<Status, { dot: string; badge: string; label: string }>;
 
 export default function StatusBadge({ status }: { status: Status }) {
-  const s = statusStyles[status];
+  const s = statusStyles[status] ?? statusStyles.Ready;
   return (
-    <Badge
-      variant="secondary"
+    <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium",
+        "inline-flex items-center rounded-full border px-2 py-0.5 text-xs font-medium",
         s.badge
       )}
     >
-      <span className={cn("size-2.5 rounded-full", s.dot)} />
-      {s.icon && <span className="ml-0.5">{s.icon}</span>}
-      {status}
-    </Badge>
+      {s.label}
+    </span>
   );
 }

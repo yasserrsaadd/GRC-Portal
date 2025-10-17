@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 "use client";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
@@ -6,7 +7,7 @@ import { AddSupplierSection } from "./addSupplier/AddSupplierSection";
 import EmissionsEstimator from "./emissions/EmissionsEstimator";
 import SupplierInfo from "./SuppliersInfo";
 
-type TabValue = "add" | "info" | "estimator";
+export type TabValue = "add" | "info" | "estimator";
 
 function LoadingOverlay() {
   return (
@@ -16,8 +17,12 @@ function LoadingOverlay() {
   );
 }
 
-export const TabsBar = memo(function TabsBar() {
-  const [value, setValue] = useState<TabValue>("add");
+export type TabsBarProps = {
+  value: TabValue;
+  onValueChange: (v: TabValue) => void;
+};
+
+export const TabsBar = memo(function TabsBar({ value, onValueChange }: TabsBarProps) {
   const [isSwitching, setIsSwitching] = useState(false);
   const prefersReducedMotion = useReducedMotion();
 
@@ -46,10 +51,13 @@ export const TabsBar = memo(function TabsBar() {
     []
   );
 
-  const onChange = useCallback((v: string) => {
-    setIsSwitching(true);
-    setValue(v as TabValue);
-  }, []);
+  const handleChange = useCallback(
+    (v: string) => {
+      setIsSwitching(true);
+      onValueChange(v as TabValue);
+    },
+    [onValueChange]
+  );
 
   const pageVariants = {
     enter: { x: prefersReducedMotion ? 0 : 16, opacity: 0 },
@@ -65,7 +73,7 @@ export const TabsBar = memo(function TabsBar() {
   return (
     <div className="w-full">
       {/* Tabs header */}
-      <Tabs value={value} onValueChange={onChange} className="w-full">
+      <Tabs value={value} onValueChange={handleChange} className="w-full">
         <TabsList className={listClass}>
           {tabs.map((t) => (
             <TabsTrigger key={t.key} value={t.key} className={triggerBase}>

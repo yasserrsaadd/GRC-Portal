@@ -4,10 +4,7 @@ import { Button } from "@/components/ui/button";
 import {
   Dialog,
   DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
+  DialogTrigger
 } from "@/components/ui/dialog";
 import {
   Popover,
@@ -18,26 +15,26 @@ import { cn } from "@/lib/utils";
 import * as React from "react";
 import { memo } from "react";
 import { HiOutlineQuestionMarkCircle } from "react-icons/hi";
+import { TabValue } from "../TabsBar";
 
 
 type Variant = "dialog" | "popover";
 
 export type GuideClientProps = {
-  label?: string;     
-  title?: string;        
-  description?: string;   
-  className?: string;      
-  variant?: Variant;       
+  label?: string;
+  title?: string;
+  description?: string;
+  className?: string;
+  variant?: Variant;
   popoverAlign?: "start" | "center" | "end";
   popoverSide?: "top" | "right" | "bottom" | "left";
-  children?: React.ReactNode; 
+  children?: React.ReactNode;
+  tab: TabValue;
 };
 
 
 export const GuideClient = memo(function GuideClient({
   label = "Guide",
-  title = "Quick Guide",
-  description = "Helpful tips & steps for this page.",
   className,
   variant = "dialog",
   popoverAlign = "center",
@@ -89,20 +86,10 @@ export const GuideClient = memo(function GuideClient({
           "max-w-2xl rounded-2xl border bg-background/90 backdrop-blur",
           "data-[state=open]:animate-in data-[state=closed]:animate-out",
           "data-[state=open]:fade-in-0 data-[state=closed]:fade-out-0",
-          "data-[state=open]:zoom-in-95 data-[state=closed]:zoom-out-95 bg-white"
+          "data-[state=open]:zoom-in-95 data-[state=closed]:zoom-out-95 bg-white",
+          "max-h-[85vh] overflow-y-auto"
         )}
       >
-        <DialogHeader>
-          <DialogTitle className="flex items-center gap-2">
-            <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-sky-600 text-white">
-              <HiOutlineQuestionMarkCircle aria-hidden="true" />
-            </span>
-            {title}
-          </DialogTitle>
-          {description ? (
-            <DialogDescription>{description}</DialogDescription>
-          ) : null}
-        </DialogHeader>
 
         <div className="mt-2">{children}</div>
       </DialogContent>

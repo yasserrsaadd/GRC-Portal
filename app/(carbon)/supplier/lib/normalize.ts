@@ -2,8 +2,10 @@
 import type { ApiSupplier, InvitationStatus, Status, Supplier } from "./types";
 
 export function mapInvitationToStatus(inv: InvitationStatus): Status {
+    console.log(inv)
     switch (inv) {
         case "Pending":
+             return "Pending";
         case "Sent":
             return "Sent";
         case "Accepted":
