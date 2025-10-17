@@ -1,5 +1,5 @@
+// normalize.ts
 import type { ApiSupplier, InvitationStatus, Status, Supplier } from "./types";
-
 
 export function mapInvitationToStatus(inv: InvitationStatus): Status {
     switch (inv) {
@@ -17,7 +17,6 @@ export function mapInvitationToStatus(inv: InvitationStatus): Status {
     }
 }
 
-
 export function normalizeSupplier(row: ApiSupplier): Supplier {
     const emissionsCandidate =
         typeof row.actual_emission === "number"
@@ -27,7 +26,6 @@ export function normalizeSupplier(row: ApiSupplier): Supplier {
                 : 0;
 
     const emissions = Number.isFinite(emissionsCandidate) ? emissionsCandidate : 0;
-
 
     return {
         id: row.id,
@@ -41,8 +39,15 @@ export function normalizeSupplier(row: ApiSupplier): Supplier {
 }
 
 
+export function hasActualEmission(row: ApiSupplier): row is ApiSupplier & { actual_emission: number } {
+    return typeof row.actual_emission === "number" && Number.isFinite(row.actual_emission);
+}
+
+
 export function normalizeSuppliers(
-    rows: ReadonlyArray<ApiSupplier>
+    rows: ReadonlyArray<ApiSupplier>,
+    options?: { requireActual?: boolean }
 ): ReadonlyArray<Supplier> {
-    return rows.map(normalizeSupplier);
+    const src = options?.requireActual ? rows.filter(hasActualEmission) : rows;
+    return src.map(normalizeSupplier);
 }

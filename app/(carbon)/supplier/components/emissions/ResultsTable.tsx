@@ -5,8 +5,8 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 
 import { formatNumber } from "@/app/(hub)/Insights-reporting/materiality-assessment/_components/StaticData";
 import * as React from "react";
+import { SupplierEstimate } from "../../lib/types";
 import { ConfidenceBar } from "./ConfidenceBar";
-import { SupplierEstimate } from "./types";
 
 
 export const ResultsTable = React.memo(function ResultsTable({ rows }: { rows: ReadonlyArray<SupplierEstimate> }) {

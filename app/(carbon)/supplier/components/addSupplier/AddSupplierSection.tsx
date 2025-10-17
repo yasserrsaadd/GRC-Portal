@@ -3,7 +3,7 @@ import type { SupplierFormValues } from "@/lib/validations/suppliers";
 import { memo, useCallback, useState } from "react";
 import { AddSupplierForm } from "./AddSupplierForm";
 import AITransparency from "./AITransparency";
-import { StatsRow } from "./StatsRow";
+import { SuppliersStatsSection } from "./SuppliersStatsSection";
 const initialStats = { totalSuppliers: 3, dataReceived: 1, estimatedCO2e: 58500 };
 
 export const AddSupplierSection = memo(function AddSupplierSection() {
@@ -23,7 +23,7 @@ export const AddSupplierSection = memo(function AddSupplierSection() {
     return (
         <div className="space-y-6">
             <AddSupplierForm onSubmitted={onSubmitted} />
-            <StatsRow stats={stats} />
+            <SuppliersStatsSection />
             <AITransparency />
         </div>
     );

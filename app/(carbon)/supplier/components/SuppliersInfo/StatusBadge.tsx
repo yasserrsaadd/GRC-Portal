@@ -4,7 +4,7 @@ import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import * as React from "react";
 import { FiSend } from "react-icons/fi";
-import { Status } from "./types";
+import { Status } from "../../lib/types";
 
 export const statusStyles: Record<
   Status,

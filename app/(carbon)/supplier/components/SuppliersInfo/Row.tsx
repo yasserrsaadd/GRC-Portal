@@ -4,9 +4,9 @@
 import { Checkbox } from "@/components/ui/checkbox";
 import { TableCell, TableRow } from "@/components/ui/table";
 import { cn } from "@/lib/utils";
+import { Supplier } from "../../lib/types";
 import RowActions from "./RowActions";
 import StatusBadge, { statusStyles } from "./StatusBadge";
-import { Supplier } from "./types";
 
 const formatEmissions = (n: number) => `${n.toLocaleString()} tCO2e`;
 

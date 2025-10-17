@@ -43,8 +43,8 @@ export type ApiSupplier = {
   readonly actual_emission: number | null;
   readonly confidence: number | null;
 
-  readonly created_at: string; // ISO
-  readonly updated_at: string; // ISO
+  readonly created_at: string;
+  readonly updated_at: string;
 };
 
 export interface ApiSuppliersResponse {
@@ -57,4 +57,19 @@ export interface ApiSuppliersResponse {
   };
 }
 
+
+export type SupplierEstimate = {
+  id: string;
+  supplier: string;
+  region: string;
+  sector: string;
+  aiEstimate: number;
+  confidence: number;
+};
+
+export type EmissionsEstimatorProps = {
+  endpoint?: string;
+  initialData?: ReadonlyArray<SupplierEstimate>;
+  className?: string;
+};
 

@@ -6,10 +6,10 @@ import { useAlertActions } from "@/context/alert-context";
 import axios from "axios";
 import Cookies from "js-cookie";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { normalizeSuppliers } from "./normalize";
+import { normalizeSuppliers } from "../../lib/normalize";
+import type { ApiSupplier, ApiSuppliersResponse, Status, Supplier } from "../../lib/types";
 import Row from "./Row";
 import Toolbar from "./Toolbar";
-import type { ApiSupplier, ApiSuppliersResponse, Status, Supplier } from "./types";
 
 const SAMPLE: Supplier[] = [
   { id: "1", name: "HADY", contact: "hady215@gmail.com", region: "Aruba", sector: "cars", status: "Received", emissions: 1250 },
@@ -112,7 +112,6 @@ try {
     };
   }, [endpoint, addAlert]);
 
-  // ====== مشتقات ======
   const regions = useMemo(() => Array.from(new Set(rows.map((d) => d.region))), [rows]);
   const sectors = useMemo(() => Array.from(new Set(rows.map((d) => d.sector))), [rows]);
 
