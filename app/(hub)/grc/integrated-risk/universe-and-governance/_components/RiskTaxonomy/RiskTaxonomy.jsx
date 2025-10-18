@@ -209,13 +209,6 @@ export default function ESGRiskTaxonomy() {
           <Plus size={16} />
           Add Column
         </Button>
-        <Button
-          onClick={handleAddRow}
-          className="bg-[#07838F] hover:bg-[#065e68] text-white rounded-lg flex items-center gap-2"
-        >
-          <Plus size={16} />
-          Add Row
-        </Button>
       </div>
 
       <div className="w-full overflow-x-auto">
@@ -335,6 +328,16 @@ export default function ESGRiskTaxonomy() {
           </tbody>
         </table>
       </div>
+      <div className="w-full flex items-center justify-start py-5 px-3 gap-2">
+        <Button
+          onClick={handleAddRow}
+          className="bg-[#07838F] hover:bg-[#065e68] text-white rounded-lg flex items-center gap-2"
+        >
+          <Plus size={16} />
+          Add Row
+        </Button>
+      </div>
+
     </div>
   );
 }
