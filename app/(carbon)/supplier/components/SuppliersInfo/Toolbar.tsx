@@ -77,6 +77,7 @@ export default function Toolbar({
           </SelectTrigger>
           <SelectContent>
             <SelectItem value="all">All status</SelectItem>
+            <SelectItem value="Pending">Pending</SelectItem>
             <SelectItem value="Received">Received</SelectItem>
             <SelectItem value="Sent">Sent</SelectItem>
             <SelectItem value="Ready">Ready</SelectItem>

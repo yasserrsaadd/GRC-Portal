@@ -18,18 +18,16 @@ export default function SuppliersPage() {
       </div>
 
       <div className="self-end">
-<GuideClient
-  label="Guide"
-  title="Dashboard Guide"
-  description="Helpful tips for this page."
-  variant="dialog"
-  tab={tab}
->
-  <GuideContent tab={tab} />
-</GuideClient>
+        <GuideClient
+          label="Guide"
+          title="Dashboard Guide"
+          description="Helpful tips for this page."
+          variant="dialog"
+          tab={tab}
+        >
+          <GuideContent tab={tab} />
+        </GuideClient>
       </div>
-
-
       <TabsBar value={tab} onValueChange={setTab} />
     </div>
   );

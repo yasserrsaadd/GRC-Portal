@@ -11,6 +11,13 @@ export type Supplier = {
   readonly emissions: number;
 };
 
+export const STATUS_OPTIONS: ReadonlyArray<Status> = [
+  "Ready",
+  "Sent",
+  "Received",
+  "Pending",
+] as const;
+
 export type InvitationStatus =
   | "Pending"
   | "Sent"

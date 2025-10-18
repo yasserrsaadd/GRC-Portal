@@ -84,7 +84,7 @@ try {
 
   if (!same) setRows(normalized);
 
-  console.log(normalized)
+
 
   addAlert({
     type: "success",
