@@ -1,12 +1,4 @@
-import { Button } from "@/components/ui/button";
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import {
   Table,
   TableBody,
@@ -15,9 +7,9 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { useState } from "react";
+import { useAlertActions } from "@/context/alert-context";
+import { useEffect, useRef, useState } from "react";
 import { IoAddCircleOutline } from "react-icons/io5";
-import { MdDelete, MdEdit } from "react-icons/md";
 import GuideModalButton from "./_components/GuideModalButton";
 import Guide from "./_components/ResponsibilitiesGuide";
 
@@ -39,6 +31,11 @@ export default function RolesAndResponsibilities() {
     { task: "Monitoring & Reporting", roles: ["", "", "", "", ""] },
   ]);
 
+  const [editingCell, setEditingCell] = useState(null); // { type: 'header'|'task'|'role', index, rowIndex, colIndex }
+  const { addAlert } = useAlertActions();
+  const saveTimeoutRef = useRef(null);
+  const lastSavedData = useRef(JSON.stringify({ headers, rows }));
+
   const headerColors = [
     "#298BEDC4",
     "#70D162AB",
@@ -46,6 +43,32 @@ export default function RolesAndResponsibilities() {
     "#FF9990",
     "#8B32E463",
   ];
+
+  // Auto-save every 3 seconds if data changed
+  useEffect(() => {
+    const currentData = JSON.stringify({ headers, rows });
+    if (currentData !== lastSavedData.current) {
+      if (saveTimeoutRef.current) {
+        clearTimeout(saveTimeoutRef.current);
+      }
+
+      saveTimeoutRef.current = setTimeout(() => {
+        handleAutoSave();
+      }, 3000);
+    }
+
+    return () => {
+      if (saveTimeoutRef.current) {
+        clearTimeout(saveTimeoutRef.current);
+      }
+    };
+  }, [headers, rows]);
+
+  const handleAutoSave = () => {
+    lastSavedData.current = JSON.stringify({ headers, rows });
+    // Here you can add API call to save data
+    console.log("Auto-saved:", { headers, rows });
+  };
 
   const addColumn = () => {
     const newColumnHeader = `New Column ${headers.length}`;
@@ -56,6 +79,7 @@ export default function RolesAndResponsibilities() {
         roles: [...row.roles, ""],
       }))
     );
+    addAlert({ type: "success", title: "Column Added", description: "New column added successfully", duration: 2000 });
   };
 
   const addRow = () => {
@@ -64,73 +88,79 @@ export default function RolesAndResponsibilities() {
       roles: Array(headers.length - 1).fill(""),
     };
     setRows((prevRows) => [...prevRows, newRow]);
+    addAlert({ type: "success", title: "Row Added", description: "New row added successfully", duration: 2000 });
   };
 
-  // Modal state management
-  const [modalOpened, setModalOpened] = useState(false);
-  const [editableHeaders, setEditableHeaders] = useState(headers); // State to store editable headers
-  const [editableRows, setEditableRows] = useState(
-    rows.map((row) => row.task)
-  ); // State to store editable row tasks
-
-  // State to track whether delete buttons should be visible
-  const [showDeleteButtons, setShowDeleteButtons] = useState(false);
-
-  // Function to handle opening the modal
-  const handleEditClick = () => {
-    setEditableHeaders(headers);
-    setEditableRows(rows.map((row) => row.task));
-    setModalOpened(true);
-  };
-
-  // Function to handle text input change for headers
+  // Handle header change
   const handleHeaderChange = (index, value) => {
-    const updatedHeaders = [...editableHeaders];
+    if (!value.trim() && index > 0) {
+      // Delete column if empty (but not the first empty header)
+      if (headers.length > 2) {
+        const updatedHeaders = headers.filter((_, i) => i !== index);
+        const updatedRows = rows.map((row) => ({
+          ...row,
+          roles: row.roles.filter((_, i) => i !== index - 1),
+        }));
+        setHeaders(updatedHeaders);
+        setRows(updatedRows);
+        addAlert({ type: "info", title: "Column Removed", description: "Empty column was removed", duration: 2000 });
+      } else {
+        addAlert({ type: "error", title: "Cannot Delete", description: "Must have at least one column", duration: 2000 });
+      }
+      setEditingCell(null);
+      return;
+    }
+    const updatedHeaders = [...headers];
     updatedHeaders[index] = value;
-    setEditableHeaders(updatedHeaders);
-  };
-
-  // Function to handle text input change for row tasks
-  const handleRowTaskChange = (index, value) => {
-    const updatedRows = [...editableRows];
-    updatedRows[index] = value;
-    setEditableRows(updatedRows);
-  };
-
-  // Function to save the new content to the headers and rows
-  const handleSave = () => {
-    setHeaders(editableHeaders);
-    setRows((prevRows) =>
-      prevRows.map((row, index) => ({
-        ...row,
-        task: editableRows[index],
-      }))
-    );
-    setModalOpened(false);
-  };
-
-  // Function to delete a column
-  const deleteColumn = (columnIndex) => {
-    const updatedHeaders = headers.filter(
-      (_, index) => index !== columnIndex
-    );
-    const updatedRows = rows.map((row) => ({
-      ...row,
-      roles: row.roles.filter((_, index) => index !== columnIndex - 1),
-    }));
     setHeaders(updatedHeaders);
+  };
+
+  // Handle task change
+  const handleTaskChange = (rowIndex, value) => {
+    if (!value.trim()) {
+      // Delete row if empty
+      if (rows.length > 1) {
+        const updatedRows = rows.filter((_, i) => i !== rowIndex);
+        setRows(updatedRows);
+        addAlert({ type: "info", title: "Row Removed", description: "Empty row was removed", duration: 2000 });
+      } else {
+        addAlert({ type: "error", title: "Cannot Delete", description: "Must have at least one row", duration: 2000 });
+      }
+      setEditingCell(null);
+      return;
+    }
+    const updatedRows = [...rows];
+    updatedRows[rowIndex] = { ...updatedRows[rowIndex], task: value };
     setRows(updatedRows);
   };
 
-  // Function to delete a row
-  const deleteRow = (rowIndex) => {
-    const updatedRows = rows.filter((_, index) => index !== rowIndex);
+  // Handle role change
+  const handleRoleChange = (rowIndex, colIndex, value) => {
+    const updatedRows = [...rows];
+    updatedRows[rowIndex].roles[colIndex] = value;
     setRows(updatedRows);
   };
 
-  // Toggle visibility of delete buttons
-  const toggleDeleteButtons = () => {
-    setShowDeleteButtons(!showDeleteButtons);
+  // Check if a cell is being edited
+  const isEditing = (type, index, rowIndex = null, colIndex = null) => {
+    if (!editingCell) return false;
+    return (
+      editingCell.type === type &&
+      editingCell.index === index &&
+      editingCell.rowIndex === rowIndex &&
+      editingCell.colIndex === colIndex
+    );
+  };
+
+  // Handle double click to enable editing
+  const handleDoubleClick = (type, index, rowIndex = null, colIndex = null) => {
+    setEditingCell({ type, index, rowIndex, colIndex });
+  };
+
+  // Handle blur to save and disable editing
+  const handleBlur = () => {
+    setEditingCell(null);
+    handleAutoSave();
   };
 
   return (
@@ -145,33 +175,35 @@ export default function RolesAndResponsibilities() {
           <Table className="min-w-full border-collapse table-fixed border border-gray-300 dark:border-gray-600">
             <TableHeader>
               <TableRow>
-                {/* Empty Header with Edit and Delete Icons */}
+                {/* Empty Header Cell */}
                 <TableHead className="p-3 bg-transparent border border-gray-300 dark:border-gray-600 text-center w-[120px]">
-                  <div className="flex justify-center items-center space-x-2">
-                    <button onClick={handleEditClick}>
-                      <MdEdit className="text-[#00C0A9] h-6 w-6 cursor-pointer" />
-                    </button>
-                    <MdDelete
-                      className="text-[#00C0A9] h-6 w-6 cursor-pointer"
-                      onClick={toggleDeleteButtons}
-                    />
-                  </div>
+                  {/* Empty cell for task column */}
                 </TableHead>
                 {headers.slice(1).map((header, index) => (
                   <TableHead
                     key={index}
-                    className="text-white text-center align-middle relative w-[100px] h-[100px] border border-gray-300 dark:border-gray-600"
+                    className="text-white text-center align-middle relative w-[150px] h-[100px] border border-gray-300 dark:border-gray-600"
                     style={{
                       backgroundColor: headerColors[index] || "#CCCCCC",
                     }}
                   >
-                    {header}
-                    {/* Conditionally render delete button */}
-                    {showDeleteButtons && (
-                      <MdDelete
-                        className="absolute top-1 right-1 text-red-600 cursor-pointer"
-                        onClick={() => deleteColumn(index + 1)}
+                    {isEditing('header', index + 1) ? (
+                      <Input
+                        value={header}
+                        onChange={(e) => handleHeaderChange(index + 1, e.target.value)}
+                        onBlur={handleBlur}
+                        autoFocus
+                        className="text-white text-center font-bold bg-transparent border-white"
+                        placeholder="Header (delete text to remove)"
                       />
+                    ) : (
+                      <div
+                        className="cursor-pointer hover:bg-black/10 px-2 py-1 rounded transition-colors"
+                        onDoubleClick={() => handleDoubleClick('header', index + 1)}
+                        title="Double click to edit (clear text to delete)"
+                      >
+                        {header}
+                      </div>
                     )}
                   </TableHead>
                 ))}
@@ -186,13 +218,23 @@ export default function RolesAndResponsibilities() {
                   <TableCell
                     className="p-3 bg-[#F4F4F4] dark:bg-[#2d2d2d] text-[#000000CC] dark:text-white whitespace-normal break-words font-bold text-center align-middle relative w-[120px] h-[80px] border border-gray-300 dark:border-gray-600"
                   >
-                    {row.task}
-                    {/* Conditionally render delete button */}
-                    {showDeleteButtons && (
-                      <MdDelete
-                        className="absolute top-1 right-1 text-red-600 cursor-pointer"
-                        onClick={() => deleteRow(rowIndex)}
+                    {isEditing('task', rowIndex, rowIndex) ? (
+                      <Input
+                        value={row.task}
+                        onChange={(e) => handleTaskChange(rowIndex, e.target.value)}
+                        onBlur={handleBlur}
+                        autoFocus
+                        className="font-bold bg-white dark:bg-[#3d3d3d]"
+                        placeholder="Task (delete text to remove)"
                       />
+                    ) : (
+                      <div
+                        className="cursor-pointer hover:bg-gray-300 dark:hover:bg-gray-600 px-2 py-1 rounded transition-colors"
+                        onDoubleClick={() => handleDoubleClick('task', rowIndex, rowIndex)}
+                        title="Double click to edit (clear text to delete)"
+                      >
+                        {row.task}
+                      </div>
                     )}
                   </TableCell>
                   {row.roles.map((role, colIndex) => (
@@ -200,7 +242,24 @@ export default function RolesAndResponsibilities() {
                       key={colIndex}
                       className="p-3 text-center align-middle w-[150px] h-[80px] border border-gray-300 dark:border-gray-600"
                     >
-                      {role}
+                      {isEditing('role', colIndex, rowIndex, colIndex) ? (
+                        <Input
+                          value={role}
+                          onChange={(e) => handleRoleChange(rowIndex, colIndex, e.target.value)}
+                          onBlur={handleBlur}
+                          autoFocus
+                          className="text-center"
+                          placeholder="Role description"
+                        />
+                      ) : (
+                        <div
+                          className="cursor-pointer hover:bg-gray-200 dark:hover:bg-gray-700 px-2 py-1 rounded transition-colors min-h-[40px] flex items-center justify-center"
+                          onDoubleClick={() => handleDoubleClick('role', colIndex, rowIndex, colIndex)}
+                          title="Double click to edit"
+                        >
+                          {role || ""}
+                        </div>
+                      )}
                     </TableCell>
                   ))}
                 </TableRow>
@@ -210,60 +269,25 @@ export default function RolesAndResponsibilities() {
         </div>
 
         {/* Add Column Button */}
-        <button className="flex justify-start ml-4" onClick={addColumn}>
-          <IoAddCircleOutline className="text-[#00C0A9] h-6 w-6" />
+        <button
+          className="flex justify-start ml-4 transition-transform"
+          onClick={addColumn}
+          title="Add new column"
+        >
+          <IoAddCircleOutline className="text-[#00C0A9] hover:scale-110 h-6 w-6" />
         </button>
       </div>
 
       {/* Add Row Button */}
       <div className="flex justify-start mt-4">
-        <button onClick={addRow}>
+        <button
+          onClick={addRow}
+          className="hover:scale-110 transition-transform"
+          title="Add new row"
+        >
           <IoAddCircleOutline className="text-[#00C0A9] h-6 w-6" />
         </button>
       </div>
-
-      {/* Dialog for editing headers and row tasks */}
-      <Dialog open={modalOpened} onOpenChange={setModalOpened}>
-        <DialogContent className="max-w-3xl max-h-[90vh] overflow-y-auto bg-white dark:bg-[#3d3d3d]">
-          <DialogHeader>
-            <DialogTitle>Edit Headers and Row Tasks</DialogTitle>
-          </DialogHeader>
-          <div className="space-y-4">
-            <h3 className="font-bold">Edit Column Headers</h3>
-            {editableHeaders.map((header, index) => (
-              <div key={index} className="space-y-2">
-                <Label htmlFor={`header-${index}`}>Header {index}</Label>
-                <Input
-                  id={`header-${index}`}
-                  value={header}
-                  onChange={(event) =>
-                    handleHeaderChange(index, event.target.value)
-                  }
-                  placeholder={`Header ${index}`}
-                />
-              </div>
-            ))}
-            <h3 className="font-bold mt-6">Edit Row Tasks</h3>
-            {editableRows.map((task, index) => (
-              <div key={index} className="space-y-2">
-                <Label htmlFor={`task-${index}`}>Task {index}</Label>
-                <Input
-                  id={`task-${index}`}
-                  value={task}
-                  onChange={(event) =>
-                    handleRowTaskChange(index, event.target.value)
-                  }
-                  placeholder={`Task ${index}`}
-                />
-              </div>
-            ))}
-          </div>
-
-          <Button onClick={handleSave} className="mt-4 bg-[#00C0A9] text-white hover:bg-[#00a896]">
-            Save
-          </Button>
-        </DialogContent>
-      </Dialog>
     </div>
   );
 }
