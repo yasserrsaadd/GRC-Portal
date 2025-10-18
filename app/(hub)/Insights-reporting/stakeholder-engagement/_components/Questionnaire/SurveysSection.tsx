@@ -15,7 +15,7 @@ function SurveysSection({ surveys }: SurveysSectionProps) {
           <Link
             href={`/Insights-reporting/stakeholder-engagement/survey-details/${survey._id}`}
             key={survey._id}
-            className="block bg-white dark:bg-[#161616] p-4 rounded-lg shadow-md mb-4 cursor-pointer hover:bg-[#DEEDF0] transition-all duration-200 dark:hover:bg-accent-hover"
+            className="block bg-white dark:bg-bg-2 p-4 rounded-lg shadow-md mb-4 cursor-pointer hover:bg-primary-muted/30 transition-all duration-200 dark:hover:bg-primary-hover"
           >
             <h3 className="text-lg font-semibold">{survey.title}</h3>
             <p className="text-secondery mt-2">{survey.description}</p>

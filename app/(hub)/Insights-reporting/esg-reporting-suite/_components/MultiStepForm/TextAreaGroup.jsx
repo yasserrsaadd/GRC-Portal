@@ -57,7 +57,7 @@ const AIModal = ({
       <DialogContent className="max-w-[600px] p-6 bg-white dark:bg-[#121212]">
         <DialogHeader className="space-y-0">
           <DialogTitle className="text-lg flex items-center gap-2 bg-gradient-to-r from-[#2C5085] via-[#236D8B] to-[#12B6AD] bg-clip-text text-transparent font-semibold">
-            <HiSparkles className="text-[#07838F]" />
+            <HiSparkles className="text-primary" />
             <span>Levelup AI</span>
           </DialogTitle>
         </DialogHeader>
@@ -143,7 +143,7 @@ const AIModal = ({
 
         <hr className="my-4" />
 
-        <div className="flex items-center w-fit gap-2 bg-[#07838F1A] px-3 py-1 text-[#07838F] rounded-full text-sm">
+        <div className="flex items-center w-fit gap-2 bg-[#07838F1A] px-3 py-1 text-primary rounded-full text-sm">
           <CiCircleInfo />
           <span className="underline">Verify responses before use.</span>
         </div>
@@ -423,7 +423,7 @@ export function TextAreaGroup({
           </button>
         )}
         {isSomeoneTyping && typingUser?.id !== currentUserId && (
-          <span className="absolute top-[-20px] right-2 text-[#07838F] text-sm">
+          <span className="absolute top-[-20px] right-2 text-primary text-sm">
             {typingUser?.name} is typing...
           </span>
         )}

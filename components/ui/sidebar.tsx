@@ -111,7 +111,7 @@ function SidebarProvider({
             } as React.CSSProperties
           }
           className={cn(
-            'group/sidebar-wrapper has-data-[variant=inset]:bg-primary flex min-h-svh w-full',
+            'group/sidebar-wrapper has-data-[variant=inset]:bg-bg flex min-h-svh w-full',
             className,
           )}
           {...props}
@@ -142,7 +142,7 @@ function Sidebar({
       <div
         data-slot="sidebar"
         className={cn(
-          'bg-primary text-primary flex h-full w-(--sidebar-width) flex-col border-strong',
+          'bg-bg text-text flex h-full w-(--sidebar-width) flex-col border-border-strong',
           className,
         )}
         {...props}
@@ -154,7 +154,7 @@ function Sidebar({
 
   return (
     <div
-      className="group peer text-primary hidden md:block"
+      className="group peer text-text hidden md:block"
       data-state={state}
       data-collapsible={state === 'collapsed' ? collapsible : ''}
       data-variant={variant}
@@ -176,7 +176,7 @@ function Sidebar({
       <div
         data-slot="sidebar-container"
         className={cn(
-          'border-strong fixed inset-y-0 z-10 hidden h-svh w-(--sidebar-width) transition-[left,right,width] duration-200 ease-linear md:flex',
+          'border-border-strong fixed inset-y-0 z-10 hidden h-svh w-(--sidebar-width) transition-[left,right,width] duration-200 ease-linear md:flex',
           side === 'left'
             ? 'left-0 group-data-[collapsible=offcanvas]:left-[calc(var(--sidebar-width)*-1)]'
             : 'right-0 group-data-[collapsible=offcanvas]:right-[calc(var(--sidebar-width)*-1)]',
@@ -191,7 +191,7 @@ function Sidebar({
         <div
           data-sidebar="sidebar"
           data-slot="sidebar-inner"
-          className="bg-page group-data-[variant=floating]:border-default flex h-full w-full flex-col group-data-[variant=floating]:rounded-lg group-data-[variant=floating]:border group-data-[variant=floating]:shadow-sm"
+          className="bg-bg group-data-[variant=floating]:border-border flex h-full w-full flex-col group-data-[variant=floating]:rounded-lg group-data-[variant=floating]:border group-data-[variant=floating]:shadow-sm"
         >
           {children}
         </div>
@@ -239,7 +239,7 @@ function SidebarHeader({ className, ...props }: React.ComponentProps<'div'>) {
     <div
       data-slot="sidebar-header"
       data-sidebar="header"
-      className={cn('flex flex-col gap-2 p-2 border-strong', className)}
+      className={cn('flex flex-col gap-2 p-2 border-border-strong', className)}
       {...props}
     />
   );
@@ -262,7 +262,7 @@ function SidebarContent({ className, ...props }: React.ComponentProps<'div'>) {
       data-slot="sidebar-content"
       data-sidebar="content"
       className={cn(
-        'flex min-h-0 flex-1 flex-col gap-2 overflow-auto group-data-[collapsible=icon]:overflow-hidden border-strong',
+        'flex min-h-0 flex-1 flex-col gap-2 overflow-auto group-data-[collapsible=icon]:overflow-hidden border-border-strong',
         className,
       )}
       {...props}
@@ -315,13 +315,13 @@ function SidebarMenuItem({ className, ...props }: React.ComponentProps<'li'>) {
 }
 
 const sidebarMenuButtonVariants = cva(
-  'peer/menu-button flex w-full items-center gap-2 overflow-hidden rounded-md p-2 text-left text-sm outline-hidden transition-[width,height,padding] hover:bg-accent hover:text-on-accent focus-visible:ring-2 active:bg-accent active:text-on-accent disabled:pointer-events-none disabled:opacity-50 group-has-data-[sidebar=menu-action]/menu-item:pr-8 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:bg-accent data-[active=true]:font-medium data-[active=true]:text-on-accent data-[state=open]:hover:bg-accent data-[state=open]:hover:text-on-accent group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0',
+  'peer/menu-button flex w-full items-center gap-2 overflow-hidden rounded-md p-2 text-left text-sm outline-hidden transition-[width,height,padding] hover:bg-primary/20 hover:text-on-accent focus-visible:ring-2 active:bg-primary/20 active:text-on-accent disabled:pointer-events-none disabled:opacity-50 group-has-data-[sidebar=menu-action]/menu-item:pr-8 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:bg-primary/20 data-[active=true]:font-medium data-[active=true]:text-on-accent data-[state=open]:hover:bg-primary/20 data-[state=open]:hover:text-on-accent group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0',
   {
     variants: {
       variant: {
-        default: 'hover:bg-accent hover:text-on-accent',
+        default: 'hover:bg-primary/20 hover:text-on-accent',
         outline:
-          'bg-transparent shadow-[0_0_0_1px_hsl(var(--border-color-default))] hover:bg-accent hover:text-on-accent hover:shadow-[0_0_0_1px_hsl(var(--border-color-default))]',
+          'bg-transparent hover:bg-primary/20 hover:text-on-accent',
       },
       size: {
         default: 'h-8 text-sm',

@@ -495,7 +495,7 @@ const Performance = ({
         </div>
         <Button
           onClick={addQuantitativeRow}
-          className="mt-2 w-full bg-[#07838f1a] hover:bg-[#07838f1f] text-[#07838F] font-semibold"
+          className="mt-2 w-full bg-[#07838f1a] hover:bg-[#07838f1f] text-primary font-semibold"
         >
           <FiPlus className="mr-2 h-4 w-4" />
           Add a new row
@@ -664,7 +664,7 @@ const Performance = ({
         </div>
         <Button
           onClick={addQualitativeRow}
-          className="mt-2 w-full bg-[#07838f1a] hover:bg-[#07838f1f] text-[#07838F] font-semibold"
+          className="mt-2 w-full bg-[#07838f1a] hover:bg-[#07838f1f] text-primary font-semibold"
         >
           <FiPlus className="mr-2 h-4 w-4" />
           Add a new row

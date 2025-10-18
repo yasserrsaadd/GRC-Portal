@@ -103,7 +103,7 @@ export function AccordionItemComponent({
       <AccordionTrigger className="font-semibold text-[#272727] dark:text-[#E6F2F4] bg-[#E6F2F4] dark:bg-[#555555] p-2 mb-2 cursor-pointer hover:no-underline">
         <span className="w-full flex gap-2 items-center">
           {isComplete ? (
-            <IoIosCheckmarkCircle className="inline text-[#07838F]" />
+            <IoIosCheckmarkCircle className="inline text-primary" />
           ) : (
             <IoIosCheckmarkCircleOutline className="inline text-[#07838FCC] dark:text-[#E6F2F4]" />
           )}

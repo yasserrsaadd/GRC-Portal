@@ -1,7 +1,7 @@
+import type { StaticsCardProps, StaticsProps } from '@/lib/types/stakeholder.types';
 import { BiSolidBellRing } from 'react-icons/bi';
 import { FaCalendar } from 'react-icons/fa';
 import { PiSigmaBold } from 'react-icons/pi';
-import type { StaticsCardProps, StaticsProps } from '@/lib/types/stakeholder.types';
 import StaticsCard from './StaticsCard';
 
 function Statics({ data }: StaticsProps) {
@@ -10,22 +10,22 @@ function Statics({ data }: StaticsProps) {
       title: 'Total Interactions',
       value: data.total,
       icon: PiSigmaBold,
-      color: '#60A5FA',
-      background: '#93C5FD',
+      color: 'var(--info)',
+      background: 'var(--info-muted)',
     },
     {
       title: 'Open Interactions',
       value: data.open,
       icon: FaCalendar,
-      color: '#00C7BE',
-      background: '#CCF4F2',
+      color: 'var(--primary)',
+      background: 'var(--primary-muted)',
     },
     {
       title: 'Closed Interaction',
       value: data.closed,
       icon: BiSolidBellRing,
-      color: '#F4B351',
-      background: '#FFF5CC',
+      color: 'var(--warning)',
+      background: 'var(--warning-muted)',
     },
   ];
 

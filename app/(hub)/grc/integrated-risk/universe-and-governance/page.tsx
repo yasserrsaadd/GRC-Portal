@@ -7,6 +7,7 @@ import PurposeCharter from '../universe-and-governance/_components/PurposeCharte
 import RiskTaxonomy from './_components/RiskTaxonomy/RiskTaxonomy';
 import RolesResponsibilities from './_components/RolesResponsibilities/RolesResponsibilities';
 
+
 const Page = () => {
   return (
     <div className="min-h-screen">

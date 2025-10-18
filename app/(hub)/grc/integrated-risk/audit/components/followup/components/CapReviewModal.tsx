@@ -113,8 +113,8 @@
                 <div
                   className="p-4 border border-strong rounded-md"
                   style={{
-                    backgroundColor: "#D9EBFF33",
-                    borderLeft: "8px solid #1A7DD2",
+                    backgroundColor: "var(--info-muted)",
+                    borderLeft: "8px solid var(--info)",
                   }}
                 >
                   <div className="text-sm font-medium mb-2">
@@ -136,8 +136,8 @@
                 <div
                   className="p-4 border border-strong rounded-md"
                   style={{
-                    backgroundColor: "#E7ECF166",
-                    borderLeft: "8px solid #556262",
+                    backgroundColor: "var(--bg-4)",
+                    borderLeft: "8px solid var(--border-strong)",
                   }}
                 >
                   <div>
@@ -146,7 +146,7 @@
                         listStyleType: "decimal",
                         paddingLeft: "1rem",
                         margin: 0,
-                        color: "#272727",
+                        color: "var(--text)",
                       }}
                     >
                       <li>
@@ -169,7 +169,7 @@
                       fontSize: "0.85rem",
                       marginTop: "0.5rem",
                       paddingLeft: "1rem",
-                      color: "#272727",
+                      color: "var(--text)",
                       listStyleType: "disc",
                     }}
                   >

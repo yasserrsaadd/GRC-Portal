@@ -36,7 +36,7 @@ function AiInsights() {
         />
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 mt-6 bg-white dark:bg-[#161616] rounded-md border border-subtle">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 mt-6 bg-white dark:bg-bg-2 rounded-md border border-subtle">
         {BOARD.map((card, i) => (
           <div
             key={i}
@@ -48,13 +48,13 @@ function AiInsights() {
             <span
               className={`font-medium text-3xl ${
                 card.label === 'Total Analyses'
-                  ? 'text-[#0088FF]'
+                  ? 'text-info'
                   : card.label === 'Total Value Identified'
                     ? 'text-[#34C759]'
                     : card.label === 'Avg Quality Score'
                       ? 'text-[#6155F5]'
                       : card.label === 'Completed'
-                        ? 'text-[#EA0B0B]'
+                        ? 'text-danger'
                         : ''
               }`}
             >

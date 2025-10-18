@@ -1,16 +1,18 @@
 'use client';
 
-import React from 'react';
 import { useAlert } from '@/context/alert-context';
 import type { Alert } from '@/lib/types/alert.types';
+import React from 'react';
 
 // Simple icon placeholders (swap with your DS)
 const Icon = ({ type }: { type: Alert['type'] }) => {
     const style = { width: 18, height: 18, marginTop: 2 };
-    if (type === 'success') return <span style={{ ...style, color: '#16a34a' }}>✔</span>;
-    if (type === 'error') return <span style={{ ...style, color: '#dc2626' }}>⨯</span>;
-    if (type === 'warning') return <span style={{ ...style, color: '#d97706' }}>!</span>;
-    return <span style={{ ...style, color: '#2563eb' }}>i</span>;
+    const colorVar =
+        type === 'success' ? 'var(--success)'
+        : type === 'error' ? 'var(--danger)'
+        : type === 'warning' ? 'var(--warning)'
+        : 'var(--info)';
+    return <span style={{ ...style, color: colorVar }}>{type === 'warning' ? '!' : type === 'error' ? '⨯' : type === 'success' ? '✔' : 'i'}</span>;
 };
 
 // Observe height changes via ResizeObserver and report to parent [[5]]
@@ -48,22 +50,22 @@ export const AlertItem: React.FC<{
     const { removeAlert } = useAlert();
 
     const bg =
-        alert.type === 'success' ? '#ecfdf5' :
-            alert.type === 'error' ? '#fef2f2' :
-                alert.type === 'warning' ? '#fffbeb' :
-                    '#eff6ff';
+        alert.type === 'success' ? 'color-mix(in oklch, var(--success) 20%, transparent)' :
+        alert.type === 'error' ? 'color-mix(in oklch, var(--danger) 20%, transparent)' :
+        alert.type === 'warning' ? 'color-mix(in oklch, var(--warning) 20%, transparent)' :
+        'color-mix(in oklch, var(--info) 20%, transparent)';
 
     const border =
-        alert.type === 'success' ? '#a7f3d0' :
-            alert.type === 'error' ? '#fecaca' :
-                alert.type === 'warning' ? '#fde68a' :
-                    '#bfdbfe';
+        alert.type === 'success' ? 'var(--success)' :
+        alert.type === 'error' ? 'var(--danger)' :
+        alert.type === 'warning' ? 'var(--warning)' :
+        'var(--info)';
 
     const color =
-        alert.type === 'success' ? '#065f46' :
-            alert.type === 'error' ? '#7f1d1d' :
-                alert.type === 'warning' ? '#78350f' :
-                    '#1e3a8a';
+        alert.type === 'success' ? 'var(--success)' :
+        alert.type === 'error' ? 'var(--danger)' :
+        alert.type === 'warning' ? 'var(--warning)' :
+        'var(--info)';
 
     const contentRef = useReportHeight(onHeight);
 

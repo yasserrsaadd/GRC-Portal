@@ -19,7 +19,7 @@ const SurveyPreview: React.FC<SurveyPreviewProps> = ({
   groups,
 }) => {
   return (
-    <Card className="bg-white dark:bg-[#161616] border-subtle">
+    <Card className="bg-white dark:bg-bg-2 border-subtle">
       <CardHeader>
         <CardTitle className="text-accent text-2xl font-bold">
           {surveyTitle || 'Survey Preview'}

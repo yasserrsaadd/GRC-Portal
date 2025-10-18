@@ -251,7 +251,7 @@ export default function DoubleMaterialityGuide() {
         </ul>
 
         {/* Tip Section */}
-        <div className="shadow-sm p-4 rounded-md mt-12 border dark:bg-[#282828] border-[#dadada]">
+        <div className="shadow-sm p-4 rounded-md mt-12 border dark:bg-bg-3 border-[#dadada]">
           <div className="flex items-center gap-4">
             <div className="bg-[#E8F3FC] rounded-full w-8 h-8 flex items-center justify-center">
               <FaCheck size="1.2rem" className="text-[#228BE6]" />

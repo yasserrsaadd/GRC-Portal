@@ -264,8 +264,8 @@ const Assessment = () => {
                       : ""
                     }
                     ${currentQuestion?.answer === idx + 1
-                      ? "bg-[#F3FAFC] dark:bg-[#1A3A4A] border-[#29919B] shadow-[0_0_0_2px_#29919B33]"
-                      : "bg-white dark:bg-[#232323] border-gray-200 dark:border-gray-700 hover:border-[#29919B]"
+                      ? "bg-primary-muted/20 dark:bg-primary-active border-primary shadow-[0_0_0_2px_var(--primary-muted)]"
+                      : "bg-white dark:bg-bg-2 border-gray-200 dark:border-gray-700 hover:border-primary"
                     }
                     flex flex-col focus:outline-none
                   `}
@@ -275,8 +275,8 @@ const Assessment = () => {
                       className={`
                         w-4 h-4 rounded-full border-2 flex-shrink-0 flex items-center justify-center mr-2
                         ${currentQuestion?.answer === idx + 1
-                          ? "border-[#29919B] bg-[#29919B]"
-                          : "border-gray-300 dark:border-gray-600 bg-white dark:bg-[#232323]"
+                          ? "border-primary bg-primary"
+                          : "border-gray-300 dark:border-gray-600 bg-white dark:bg-bg-2"
                         }
                       `}
                     >
@@ -284,7 +284,7 @@ const Assessment = () => {
                         <span className="block w-2 h-2 rounded-full bg-white" />
                       )}
                     </span>
-                    <span className="font-medium text-base text-[#222] dark:text-white">
+                    <span className="font-medium text-base text-text dark:text-white">
                       {option}
                     </span>
                   </div>

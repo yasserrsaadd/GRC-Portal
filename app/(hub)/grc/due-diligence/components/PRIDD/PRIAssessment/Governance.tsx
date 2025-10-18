@@ -4,7 +4,7 @@ import PRIAlignment from './PRIAlignment';
 
 function Governance() {
   return (
-    <div className="bg-white dark:bg-[#161616] rounded-md p-5 border border-subtle">
+    <div className="bg-white dark:bg-bg-2 rounded-md p-5 border border-subtle">
       <div className="text-start">
         <h2 className="font-bold text-xl">{governance.category}</h2>
         <p className="text-muted font-semibold dark:text-white">{governance.description}</p>
@@ -24,7 +24,7 @@ function Governance() {
               {item.criteria.map((cer,i) => (
                 <div key={i} className='rounded-md overflow-x-auto border border-subtle mb-5'>
                   <table className="w-[1700px] text-start">
-                    <thead className="bg-[#F5F4F5] dark:bg-[#161619] border-b border-subtle">
+                    <thead className="bg-bg-4 dark:bg-bg-2 border-b border-subtle">
                       <tr>
                         <th className="text-start px-4 py-3 font-medium max-w-[350px]">
                           {cer.reference}

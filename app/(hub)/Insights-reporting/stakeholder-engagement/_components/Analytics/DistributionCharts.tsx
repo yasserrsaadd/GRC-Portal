@@ -1,35 +1,35 @@
 'use client';
 
-import { LabelList, Pie, PieChart } from 'recharts';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import {
-  type ChartConfig,
-  ChartContainer,
-  ChartLegend,
-  ChartLegendContent,
-  ChartTooltip,
-  ChartTooltipContent,
+    type ChartConfig,
+    ChartContainer,
+    ChartLegend,
+    ChartLegendContent,
+    ChartTooltip,
+    ChartTooltipContent,
 } from '@/components/ui/chart';
 import type { AnalyticsData } from '@/lib/types/stakeholder.types';
+import { LabelList, Pie, PieChart } from 'recharts';
 
 // Map distributionAnalysis to chart data for ESG Distribution
 const esgChartData = (data: AnalyticsData) => [
-  { name: 'Environmental', value: data.distributionAnalysis.environmental, fill: '#4CAF50' },
-  { name: 'Social', value: data.distributionAnalysis.social, fill: '#2196F3' },
-  { name: 'Governance', value: data.distributionAnalysis.governance, fill: '#FF9800' },
+  { name: 'Environmental', value: data.distributionAnalysis.environmental, fill: 'var(--chart-1)' },
+  { name: 'Social', value: data.distributionAnalysis.social, fill: 'var(--chart-2)' },
+  { name: 'Governance', value: data.distributionAnalysis.governance, fill: 'var(--chart-3)' },
 ];
 
 // Map groupAnalysis to chart data for Stakeholder Group Distribution
 const stakeholderChartData = (data: AnalyticsData) => [
-  { name: 'Shareholders', value: data.groupAnalysis.shareholders, fill: '#F44336' },
-  { name: 'Investors', value: data.groupAnalysis.investors, fill: '#9C27B0' },
-  { name: 'Employees', value: data.groupAnalysis.employees, fill: '#3F51B5' },
-  { name: 'Customers', value: data.groupAnalysis.customers, fill: '#009688' },
-  { name: 'Suppliers', value: data.groupAnalysis.suppliers, fill: '#FFEB3B' },
-  { name: 'Communities', value: data.groupAnalysis.communities, fill: '#795548' },
-  { name: 'Government', value: data.groupAnalysis.government, fill: '#607D8B' },
-  { name: 'Others', value: data.groupAnalysis.others, fill: '#E91E63' },
-  { name: 'Other', value: data.groupAnalysis.other, fill: '#FFC107' },
+  { name: 'Shareholders', value: data.groupAnalysis.shareholders, fill: 'var(--chart-4)' },
+  { name: 'Investors', value: data.groupAnalysis.investors, fill: 'var(--chart-5)' },
+  { name: 'Employees', value: data.groupAnalysis.employees, fill: 'var(--chart-7)' },
+  { name: 'Customers', value: data.groupAnalysis.customers, fill: 'var(--chart-6)' },
+  { name: 'Suppliers', value: data.groupAnalysis.suppliers, fill: 'var(--chart-10)' },
+  { name: 'Communities', value: data.groupAnalysis.communities, fill: 'var(--chart-8)' },
+  { name: 'Government', value: data.groupAnalysis.government, fill: 'var(--chart-8)' },
+  { name: 'Others', value: data.groupAnalysis.others, fill: 'var(--chart-9)' },
+  { name: 'Other', value: data.groupAnalysis.other, fill: 'var(--chart-10)' },
 ];
 
 // Chart configuration for labels and colors
@@ -37,24 +37,24 @@ const chartConfig = {
   value: {
     label: '',
   },
-  Environmental: { label: 'Environmental', color: '#4CAF50' },
-  Social: { label: 'Social', color: '#2196F3' },
-  Governance: { label: 'Governance', color: '#FF9800' },
-  Shareholders: { label: 'Shareholders', color: '#F44336' },
-  Investors: { label: 'Investors', color: '#9C27B0' },
-  Employees: { label: 'Employees', color: '#3F51B5' },
-  Customers: { label: 'Customers', color: '#009688' },
-  Suppliers: { label: 'Suppliers', color: '#FFEB3B' },
-  Communities: { label: 'Communities', color: '#795548' },
-  Government: { label: 'Government', color: '#607D8B' },
-  Others: { label: 'Others', color: '#E91E63' },
-  Other: { label: 'Other', color: '#FFC107' },
+  Environmental: { label: 'Environmental', color: 'var(--chart-1)' },
+  Social: { label: 'Social', color: 'var(--chart-2)' },
+  Governance: { label: 'Governance', color: 'var(--chart-3)' },
+  Shareholders: { label: 'Shareholders', color: 'var(--chart-4)' },
+  Investors: { label: 'Investors', color: 'var(--chart-5)' },
+  Employees: { label: 'Employees', color: 'var(--chart-7)' },
+  Customers: { label: 'Customers', color: 'var(--chart-6)' },
+  Suppliers: { label: 'Suppliers', color: 'var(--chart-10)' },
+  Communities: { label: 'Communities', color: 'var(--chart-8)' },
+  Government: { label: 'Government', color: 'var(--chart-8)' },
+  Others: { label: 'Others', color: 'var(--chart-9)' },
+  Other: { label: 'Other', color: 'var(--chart-10)' },
 } satisfies ChartConfig;
 
 function DistributionCharts({ data }: { data: AnalyticsData }) {
   return (
     <div className="mt-8 grid grid-cols-1 lg:grid-cols-2 gap-7">
-      <div className="bg-white dark:bg-[#161616] rounded-md shadow-md">
+      <div className="bg-white dark:bg-bg-2 rounded-md shadow-md">
         <Card className="flex flex-col border-0 shadow-none">
           <CardHeader className="items-center pb-0">
             <CardTitle>ESG Distribution</CardTitle>
@@ -84,7 +84,7 @@ function DistributionCharts({ data }: { data: AnalyticsData }) {
         </Card>
       </div>
 
-      <div className="bg-white dark:bg-[#161616] rounded-md shadow-md">
+      <div className="bg-white dark:bg-bg-2 rounded-md shadow-md">
         <Card className="flex flex-col border-0 shadow-none">
           <CardHeader className="items-center pb-0">
             <CardTitle>Stakeholder Group Distribution</CardTitle>

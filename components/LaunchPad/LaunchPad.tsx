@@ -17,7 +17,6 @@ const LaunchPad = () => {
         <LaunchPadModules 
           activeCategory={activeCategory}
           setActiveCategory={setActiveCategory}
-
         />
 
     </div>
