@@ -1,70 +1,70 @@
 
 "use client"
 
-// import Tabs from '@/components/universe-governance/Tabs';
-import { useState } from 'react';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import AssessmentMatrix from '../universe-and-governance/_components/AssessmentMatrix/AssessmentMatrix';
 import PurposeCharter from '../universe-and-governance/_components/PurposeCharter/PurposeCharter';
 import RiskTaxonomy from './_components/RiskTaxonomy/RiskTaxonomy';
 import RolesResponsibilities from './_components/RolesResponsibilities/RolesResponsibilities';
 
+
 const Page = () => {
-    const [activeTab, setActiveTab] = useState('purpose');
-
-  const tabs = [
-    { id: 'taxonomy', label: 'Risk Taxonomy' },
-    { id: 'assessment', label: 'Assessment Matrix' },
-    { id: 'roles', label: 'Roles & Responsibilities' },
-    { id: 'purpose', label: 'Purpose & Charter' }
-  ];
-
-  const renderContent = () => {
-    switch (activeTab) {
-      case 'taxonomy':
-        return <RiskTaxonomy />;
-      case 'assessment':
-        return <AssessmentMatrix />;
-      case 'roles':
-        return <RolesResponsibilities />;
-      case 'purpose':
-        return <PurposeCharter />;
-      default:
-        return null;
-    }
-  };
-
-
-
-  return <>
- 
- <div className="min-h-screen bg-white">
+  return (
+    <div className="min-h-screen">
       <div className="max-w-9xl mx-auto">
-        <div className="  overflow-hidden">
-          {/* Tabs Navigation */}
-          <div className="flex gap-3 p-3 border border-slate-200 rounded-xl bg-white">
-            {tabs.map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={`flex-1 text-center py-3 px-4 rounded-md font-medium transition-all duration-200 border
-                  ${
-                    activeTab === tab.id
-                      ? 'bg-teal-50 text-teal-700 border-l-4 border-teal-600'
-                      : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
-                  }`}
+        <div className="overflow-hidden">
+          <Tabs defaultValue="taxonomy">
+            <TabsList className="w-full flex items-center border-2 border-[#E8E7EA] h-auto p-2 gap-2">
+              <TabsTrigger
+                value="taxonomy"
+                className="text-xl text-[#5a5a5a] dark:text-[#d3d3d3] dark:bg-[#474747] border-l-6 border-t-0 border-r-0 border-b-0 data-[state=active]:border-[#07838F] py-3 data-[state=active]:bg-[#E6F2F4] data-[state=active]:text-[#07838F] transition-colors duration-200"
               >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-
-          
-          <div className="p-6">{renderContent()}</div>
+                Risk Taxonomy
+              </TabsTrigger>
+              <TabsTrigger
+                value="assessment"
+                className="text-xl text-[#5a5a5a] dark:text-[#d3d3d3] dark:bg-[#474747] border-l-6 border-t-0 border-r-0 border-b-0 data-[state=active]:border-[#07838F] py-3 data-[state=active]:bg-[#E6F2F4] data-[state=active]:text-[#07838F] transition-colors duration-200"
+              >
+                Assessment Matrix
+              </TabsTrigger>
+              <TabsTrigger
+                value="roles"
+                className="text-xl text-[#5a5a5a] dark:text-[#d3d3d3] dark:bg-[#474747] border-l-6 border-t-0 border-r-0 border-b-0 data-[state=active]:border-[#07838F] py-3 data-[state=active]:bg-[#E6F2F4] data-[state=active]:text-[#07838F] transition-colors duration-200"
+              >
+                Roles & Responsibilities
+              </TabsTrigger>
+              <TabsTrigger
+                value="purpose"
+                className="text-xl text-[#5a5a5a] dark:text-[#d3d3d3] dark:bg-[#474747] border-l-6 border-t-0 border-r-0 border-b-0 data-[state=active]:border-[#07838F] py-3 data-[state=active]:bg-[#E6F2F4] data-[state=active]:text-[#07838F] transition-colors duration-200"
+              >
+                Purpose & Charter
+              </TabsTrigger>
+            </TabsList>
+            <TabsContent value="taxonomy">
+              <div className="p-6">
+                <RiskTaxonomy />
+              </div>
+            </TabsContent>
+            <TabsContent value="assessment">
+              <div className="p-6">
+                <AssessmentMatrix />
+              </div>
+            </TabsContent>
+            <TabsContent value="roles">
+              <div className="p-6">
+                <RolesResponsibilities />
+              </div>
+            </TabsContent>
+            <TabsContent value="purpose">
+              <div className="p-6">
+                <PurposeCharter />
+              </div>
+            </TabsContent>
+          </Tabs>
         </div>
       </div>
     </div>
-  
-  </>;
+  );
 };
 
 export default Page;

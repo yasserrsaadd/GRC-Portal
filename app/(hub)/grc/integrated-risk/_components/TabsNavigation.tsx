@@ -6,7 +6,6 @@ import {
   ESGDangerIcon,
   ESGReportingNoteSolidIcon,
   ESGShieldIcon,
-  ESGStatusUpIcon,
   ESGTaskIcon,
 } from "@/public/assets/icons";
 import { useRouter } from "next/navigation";
@@ -43,12 +42,6 @@ export const tabs: Tab[] = [
     title: "Audit Management",
     icon: ESGClipboardIcon,
     path: "/grc/integrated-risk/audit",
-  },
-  {
-    id: "analytics",
-    title: "Analytics",
-    icon: ESGStatusUpIcon,
-    path: "/grc/integrated-risk/analytics"
   },
   {
     id: "reporting",
