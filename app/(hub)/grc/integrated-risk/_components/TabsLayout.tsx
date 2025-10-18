@@ -54,8 +54,6 @@ const TabsLayout: React.FC = () => {
         return <IroAssessment />;
       case "mitigation-strategies":
         return <MitigationStrategies />;
-      case "analytics":
-        return <Analytics />;
       case "audit":
         return <Audit />;
       case "reporting":
