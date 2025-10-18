@@ -27,12 +27,12 @@ const Page = () => {
       <DDPageTitle title="PRI-Aligned Responsible Investment DD Platform" />
       <div>
         <Tabs defaultValue="preInvestment" className="w-full mt-8">
-          <TabsList className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 w-full h-full gap-5 border border-subtle p-2 bg-white dark:bg-[#161616] text-muted">
+          <TabsList className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 w-full h-full gap-5 border border-subtle p-2 bg-white dark:bg-bg-2 text-muted">
             {tabs.map((tab) => (
               <TabsTrigger
                 key={tab.value}
                 value={tab.value}
-                className="border-subtle data-[state=active]:border-0 text-[14px] p-3 cursor-pointer hover:bg-[#F8F9FA] dark:hover:bg-[#253133] data-[state=active]:bg-[#E6F2F4] data-[state=active]:dark:bg-[#253133] data-[state=active]:border-l-4 data-[state=active]:border-l-accent data-[state=active]:text-accent data-[state=active]:shadow-none"
+                className="border-subtle data-[state=active]:border-0 text-[14px] p-3 cursor-pointer hover:bg-bg-4 hover:bg-bg-4 data-[state=active]:bg-primary-muted/20 data-[state=active]:dark:bg-[#253133] data-[state=active]:border-l-4 data-[state=active]:border-l-primary data-[state=active]:text-primary data-[state=active]:shadow-none"
               >
                 {tab.label}
               </TabsTrigger>

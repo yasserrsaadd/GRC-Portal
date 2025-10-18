@@ -45,7 +45,7 @@ const SurveyBuilder: React.FC<SurveyBuilderProps> = ({
   return (
     <form onSubmit={onSubmit} className="space-y-6">
       {/* Survey Basic Info */}
-      <Card className="bg-white dark:bg-[#161616] border-subtle">
+      <Card className="bg-white dark:bg-bg-2 border-subtle">
         <CardHeader>
           <CardTitle className="text-xl font-bold">Create Survey</CardTitle>
         </CardHeader>
@@ -116,7 +116,7 @@ const SurveyBuilder: React.FC<SurveyBuilderProps> = ({
 
       {/* Groups */}
       {groups.map((group, groupIndex) => (
-        <Card key={group.id} className="bg-white dark:bg-[#161616] border-subtle space-y-6">
+        <Card key={group.id} className="bg-white dark:bg-bg-2 border-subtle space-y-6">
           <CardHeader className="flex flex-row items-center justify-between">
             <CardTitle>Group {groupIndex + 1}</CardTitle>
             <div className="flex gap-2">

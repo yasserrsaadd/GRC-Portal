@@ -14,7 +14,7 @@ export default function DoubleMaterialityReadiness() {
           <ReadinessGuide />
         </GuideModalButton>
       </div>
-      <div className="items-center justify-between w-full p-5 bg-white dark:bg-[#1E1E1E] rounded-lg shadow-md sm:flex">
+      <div className="items-center justify-between w-full p-5 bg-white dark:bg-bg-3 rounded-lg shadow-md sm:flex">
         <div>
           <h1 className="text-lg font-bold text-black dark:text-white">
             Double Materiality Readiness

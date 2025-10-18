@@ -61,8 +61,16 @@ export const useAuthStore = create<AuthState>()(
                     // Call your backend for login
                     const res = await Requests.Auth.login({ email, password });
                     console.log(res);
+                    
+                    // Check if login failed
                     if (!res.success || !res.data?.access_token) {
-                        throw new Error((res as any)?.error?.message || 'Invalid credentials');
+                        const errorMessage = (res as any).error?.message || (res as any).error || 'Invalid credentials. Please check your email and password.';
+                        set({
+                            isLoading: false,
+                            error: errorMessage,
+                            isAuthenticated: false 
+                        });
+                        return;
                     }
 
                     // Save tokens in API client for subsequent requests
@@ -72,6 +80,17 @@ export const useAuthStore = create<AuthState>()(
                     );
                     const user = await Requests.Auth.getUser();
                     console.log(user);
+                    
+                    // Check if getting user failed
+                    if (!user.success || !user.data?.user) {
+                        set({
+                            isLoading: false,
+                            error: 'Failed to retrieve user information. Please try again.',
+                            isAuthenticated: false,
+                        });
+                        return;
+                    }
+                    
                     set({
                         user: user.data.user,
                         accessToken: res.data.access_token,
@@ -80,10 +99,11 @@ export const useAuthStore = create<AuthState>()(
                         error: null,
                     });
                 } catch (e: any) {
-                    console.error(e);
+                    console.error('Login error:', e);
                     set({
                         isLoading: false,
                         error: e?.message || 'Login failed. Please try again.',
+                        isAuthenticated: false,
                     });
                 }
             },

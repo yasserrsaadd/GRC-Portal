@@ -22,10 +22,11 @@ import {
 import type React from 'react';
 import { FaClipboardCheck } from 'react-icons/fa';
 import { FiGlobe } from "react-icons/fi";
-import { IoMdStarOutline } from 'react-icons/io';
+import { IoMdStar, IoMdStarOutline } from 'react-icons/io';
 import { LuShieldCheck } from "react-icons/lu";
 import { SlLayers } from "react-icons/sl";
 import ModulCard from '../ModulCard/ModulCard';
+import { useState } from 'react';
 
 
 interface LaunchPadModulesProps {
@@ -44,7 +45,8 @@ const cards = [
   {
     icon: <FiGlobe />,
     title: "Sustainability",
-    bgColor: "bg-success-soft",
+    active: "bg-success",
+    bgColor: "bg-success/10",
     borderColor: "border-success",
     textColor: "text-success",
   },
@@ -262,29 +264,28 @@ const modulesData = [
 ];
 
 const LaunchPadModules: React.FC<LaunchPadModulesProps> = ({ activeCategory, setActiveCategory }) => {
+  const [filterOwn, setFilterOwn] = useState(false);
 
   return (
     <div>
-
       <div className="flex items-center justify-between mt-9 mb-6">
         <div>
           <h2 className="text-xl font-semibold mb-1">All Modules</h2>
           <p className="text-base">Filter by category or search to find what you need fast</p>
         </div>
 
-
         {/* buttons */}
         <div className="flex ">
           <button
             title="Own"
-            className={`flex items-center gap-2 px-3 py-2 rounded-2xl border-2 border-strong transition-all duration-200 hover:shadow-lg cursor-pointer ml-4`}
+            className={`flex items-center gap-2 px-3 py-2 rounded-full dark:border dark:border-border dark:hover:border-t-bg-lighter shadow-sm hover:shadow-md transition-all duration-200 cursor-pointer bg-gradient-to-t from-95% hover:from-50% ml-4 ${filterOwn ? 'from-warning to-warning/40' : ' from-bg to-bg-light'}`}
             style={{
               fontWeight: 500
             }}
-          // onClick handler can be added as needed
+            onClick={() => setFilterOwn((value) => !value)}
           >
-            <IoMdStarOutline className="text-xl" />
-            <span className="text-sm">Own</span>
+            {filterOwn ? <IoMdStar className="text-xl text-white" /> : <IoMdStarOutline className="text-xl" />}
+            <span className={`text-sm font-semibold ${filterOwn ? 'text-white' : ''}`}>Own</span>
           </button>
 
           <button
@@ -294,9 +295,7 @@ const LaunchPadModules: React.FC<LaunchPadModulesProps> = ({ activeCategory, set
               setActiveCategory(null);
             }}
           >
-            <div className={`text-sm`}>
-              All
-            </div>
+            All
           </button>
 
 
@@ -326,33 +325,24 @@ const LaunchPadModules: React.FC<LaunchPadModulesProps> = ({ activeCategory, set
               </button>
             )
           })}
-
-
         </div>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
         {
           modulesData.filter(module => {
-            return module.fullCategoryNames.includes(activeCategory || "") || activeCategory === null;
+            const matchesCategory = !activeCategory || module.fullCategoryNames.includes(activeCategory);
+            const matchesOwnership = !filterOwn || module.own;
+
+            return matchesCategory && matchesOwnership;
           }).map((module, index) => (
             <ModulCard
               module={module}
               key={index}
-
             />
           ))
         }
       </div>
-
-
-
-
-
-
-
-
-
     </div>
   )
 }

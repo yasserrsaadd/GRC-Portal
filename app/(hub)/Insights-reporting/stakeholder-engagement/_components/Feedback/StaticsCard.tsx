@@ -7,9 +7,9 @@ interface StaticsCardProps {
 function StaticsCard({ stat }: StaticsCardProps) {
   const { title, label, number } = stat;
   return (
-    <div className="bg-white p-3 rounded border border-subtle flex gap-2 flex-col justify-between items-center dark:bg-[#161616]">
+    <div className="bg-white p-3 rounded border border-subtle flex gap-2 flex-col justify-between items-center dark:bg-bg-2">
       <p className="text-center text-secondery text-md">{title}</p>
-      <div className="font-semibold text-2xl flex gap-1 text-[#07838F]">
+      <div className="font-semibold text-2xl flex gap-1 text-primary">
         {number}
         {label !== '' && <span>{label}</span>}
       </div>

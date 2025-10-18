@@ -25,23 +25,19 @@ import {
   SupplyChainIcon,
   UserDashboardIcon,
 } from '@/public/assets/ImageSVG';
-import type { FC, SVGProps } from 'react';
+import type { ComponentType } from 'react';
 
-// Define a type for SVG components that require a color prop
-type ColorSVGComponent = FC<{ color: string }>;
-
-// Create a union type that can handle both regular SVG components and those that require a color prop
-type IconType = FC<SVGProps<SVGSVGElement>> | ColorSVGComponent;
+type IconComponent = ComponentType<Record<string, unknown>>;
 
 interface MenuLink {
-  Icon?: IconType;
+  Icon?: IconComponent;
   title: string;
   url: string;
 }
 
 export interface MenuSection {
   menuTitle: string;
-  systemIcon: IconType;
+  systemIcon: IconComponent;
   isActive: boolean;
   menuLinks: MenuLink[];
 }

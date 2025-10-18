@@ -21,9 +21,9 @@ export const PriAlignedDueDiligenceIcon = () => (
         y2="25.7103"
         gradientUnits="userSpaceOnUse"
       >
-        <stop stopColor="#359A9B" />
-        <stop offset="0.46" stopColor="#359A9B" />
-        <stop offset="1" stopColor="#359A9B" />
+        <stop stopColor="var(--primary)" />
+        <stop offset="0.46" stopColor="var(--primary)" />
+        <stop offset="1" stopColor="var(--primary)" />
       </linearGradient>
     </defs>
   </svg>
@@ -50,9 +50,9 @@ export const EsgDueDiligenceIcon = () => (
         y2="47.7467"
         gradientUnits="userSpaceOnUse"
       >
-        <stop stopColor="#359A9B" />
-        <stop offset="0.46" stopColor="#359A9B" />
-        <stop offset="1" stopColor="#359A9B" />
+        <stop stopColor="var(--primary)" />
+        <stop offset="0.46" stopColor="var(--primary)" />
+        <stop offset="1" stopColor="var(--primary)" />
       </linearGradient>
     </defs>
   </svg>
@@ -93,9 +93,9 @@ export const HumanRightsDueDiligenceIcon = () => (
         y2="34.0442"
         gradientUnits="userSpaceOnUse"
       >
-        <stop stopColor="#359A9B" />
-        <stop offset="0.46" stopColor="#359A9B" />
-        <stop offset="1" stopColor="#359A9B" />
+        <stop stopColor="var(--primary)" />
+        <stop offset="0.46" stopColor="var(--primary)" />
+        <stop offset="1" stopColor="var(--primary)" />
       </linearGradient>
       <linearGradient
         id="paint1_linear_40008499_118086"
@@ -105,9 +105,9 @@ export const HumanRightsDueDiligenceIcon = () => (
         y2="39.7568"
         gradientUnits="userSpaceOnUse"
       >
-        <stop stopColor="#359A9B" />
-        <stop offset="0.46" stopColor="#359A9B" />
-        <stop offset="1" stopColor="#359A9B" />
+        <stop stopColor="var(--primary)" />
+        <stop offset="0.46" stopColor="var(--primary)" />
+        <stop offset="1" stopColor="var(--primary)" />
       </linearGradient>
       <linearGradient
         id="paint2_linear_40008499_118086"
@@ -117,9 +117,9 @@ export const HumanRightsDueDiligenceIcon = () => (
         y2="41.98"
         gradientUnits="userSpaceOnUse"
       >
-        <stop stopColor="#359A9B" />
-        <stop offset="0.46" stopColor="#359A9B" />
-        <stop offset="1" stopColor="#359A9B" />
+        <stop stopColor="var(--primary)" />
+        <stop offset="0.46" stopColor="var(--primary)" />
+        <stop offset="1" stopColor="var(--primary)" />
       </linearGradient>
       <linearGradient
         id="paint3_linear_40008499_118086"
@@ -129,9 +129,9 @@ export const HumanRightsDueDiligenceIcon = () => (
         y2="39.5059"
         gradientUnits="userSpaceOnUse"
       >
-        <stop stopColor="#359A9B" />
-        <stop offset="0.46" stopColor="#359A9B" />
-        <stop offset="1" stopColor="#359A9B" />
+        <stop stopColor="var(--primary)" />
+        <stop offset="0.46" stopColor="var(--primary)" />
+        <stop offset="1" stopColor="var(--primary)" />
       </linearGradient>
     </defs>
   </svg>

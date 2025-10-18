@@ -15,7 +15,7 @@ const ReportCard = ({
 }: ReportCardProps) => (
   <Link
     href={`/Insights-reporting/esg-reporting-suite/previouse-report/${previousReportid}?framework=${encodeURIComponent(framework)}&status=${encodeURIComponent(status)}`}
-    className="flex hover:border-[#2C5A8C] items-center rounded-xl w-full cursor-pointer border-2 bg-[#FFFFFF] p-4 shadow-sm transition-all mb-4 dark:bg-[#282828] dark:text-white border-[#E8E7EA]"
+    className="flex hover:border-[#2C5A8C] items-center rounded-xl w-full cursor-pointer border-2 bg-[#FFFFFF] p-4 shadow-sm transition-all mb-4 dark:bg-bg-3 dark:text-white border-[#E8E7EA]"
   >
     <div className="flex max-sm:flex-col w-full md:items-center justify-between gap-4">
       <div className="flex flex-col gap-2">

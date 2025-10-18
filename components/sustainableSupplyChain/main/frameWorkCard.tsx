@@ -2,8 +2,6 @@ import { getIcon, IconKey } from '@/data/sustinableSupplyChainiconMap';
 import Link from 'next/link';
 import { FC, ReactNode } from 'react';
 
-
-
 interface FrameWork {
   // icon is optional and can be a ReactNode or undefined
   icon?: ReactNode;
@@ -18,7 +16,6 @@ interface FrameWork {
   link: string;
   iconKey?: string;
 }
-
 
 interface FrameWorkCardProps {
   framework: FrameWork;
@@ -36,7 +33,7 @@ const FrameWorkCard: FC<FrameWorkCardProps> = ({ framework }) => {
       <h2 className="text-[32px] max-md:text-start font-semibold">
         {framework.title}
       </h2>
-      <p className="text-gray-600 max-md:text-start text-lg mt-1">
+      <p className="text-text-muted max-md:text-start text-lg mt-1">
         {framework.description}
       </p>
       <div className="flex max-md:flex-col justify-between mt-4 border-2 p-4 rounded-lg">

@@ -6,6 +6,8 @@ import AssessmentMatrix from '../universe-and-governance/_components/AssessmentM
 import PurposeCharter from '../universe-and-governance/_components/PurposeCharter/PurposeCharter';
 import RiskTaxonomy from './_components/RiskTaxonomy/RiskTaxonomy';
 import RolesResponsibilities from './_components/RolesResponsibilities/RolesResponsibilities';
+import RiskTaxonomy from './_components/RiskTaxonomy/RiskTaxonomy';
+import RolesResponsibilities from './_components/RolesResponsibilities/RolesResponsibilities';
 
 const Page = () => {
   return (
