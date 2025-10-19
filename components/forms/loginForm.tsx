@@ -165,7 +165,7 @@ export default function LoginForm() {
                                 priority
                             />
                             <span className="text-xl md:text-2xl font-bold text-primary">
-                                SustainGrc <sup>&reg;</sup>
+                                SustainGRC<sup>&reg;</sup>
                             </span>
                         </motion.div>
 
@@ -173,7 +173,7 @@ export default function LoginForm() {
                             variants={fieldVariants}
                             className="my-4 md:my-6 pb-2 md:pb-4 text-xl md:text-2xl font-medium text-center text-text-muted"
                         >
-                            Connect to Your SustainGrc <sup>&reg;</sup> <br /> Intelligent Platform
+                            Connect to Your SustainGRC<sup>&reg;</sup> <br /> Intelligent Platform
                         </motion.h2>
 
                         {/* Error banner */}
