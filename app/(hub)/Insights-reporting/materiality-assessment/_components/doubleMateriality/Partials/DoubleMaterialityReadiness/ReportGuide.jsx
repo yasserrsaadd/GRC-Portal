@@ -128,7 +128,7 @@ export default function DoubleMaterialityReportingGuide() {
                 </ul>
 
                 {/* Tip Section */}
-                <div shadow="sm" p="md" radius="md" mt="xl" withBorder className="dark:bg-[#282828] dark:text-white dark:border-gray-700">
+                <div shadow="sm" p="md" radius="md" mt="xl" withBorder className="dark:bg-bg-3 dark:text-white dark:border-gray-700">
                     <div position="apart">
                         <div variant="light" radius="xl" size="2rem">
                             <FaCheck size="1.2rem" />

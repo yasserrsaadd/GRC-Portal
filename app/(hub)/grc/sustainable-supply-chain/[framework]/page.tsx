@@ -1,15 +1,39 @@
 'use client';
 
+import { SimpleModal } from '@/components/SimpleModal';
 import { useParams } from 'next/navigation';
-import React from 'react'
+import React from 'react';
 import { FaCheckCircle } from 'react-icons/fa';
 import { FaArrowRightLong } from 'react-icons/fa6';
 import { PiBuildingApartmentLight, PiUsersThree } from 'react-icons/pi';
-import { SimpleModal } from '@/components/SimpleModal';
-import { overviewCards } from '../_staticData'
-import AssessmentDataTable from '../components/AssessmentDataTable';
-import InternalForm from '../components/InternalForm';
-import SupplierInformationForm from '../components/SupplierInformationForm';
+import InternalForm from '../../../../../components/sustainableSupplyChain/forms/internalForm';
+import SupplierInformationForm from '../../../../../components/sustainableSupplyChain/forms/supplierInformationForm';
+import AssessmentDataTable from '../../../../../components/sustainableSupplyChain/main/assessmentDataTable';
+
+const overviewCards = [
+    {
+      title: "Framework Details",
+      items: [
+        "Categories: 6",
+        "Questions: 30",
+        "Estimated Time: 45-60 minutes",
+        "Applicability: All industries and supplier types",
+      ],
+    },
+    {
+      title: "Maturity Levels",
+      items: [
+        "Beginning (1-2)",
+        "Developing (2-3)",
+        "Maturing (3-4)",
+        "Advanced (4-5)",
+        "Leading (5)",
+      ],
+    },
+  ];
+
+
+
 
 const SustinableSupplyChainFramWork = () => {
     const params = useParams();
@@ -22,14 +46,6 @@ const SustinableSupplyChainFramWork = () => {
 
     return (
         <div>
-            {/* <div className="grid grid-cols-1 gap-6 px-2 py-4">
-                {
-                    AssessmentTypeData.map((item, idx) => (
-                        <AssessementTypeCard clickFunction={(type) => openAssessmentForm(type)} key={idx} {...item} />
-                    ))
-                }
-            </div> */}
-
             <div className="grid grid-cols-1 gap-6 px-2 py-4">
                 <div className="grid grid-cols-1 gap-6">
                     {/* Internal Assessment Button */}
@@ -64,9 +80,9 @@ const SustinableSupplyChainFramWork = () => {
                                 ))}
                             </div>
                             <SimpleModal Button={
-                                <h5 className="self-end font-semibold mt-4 flex gap-2 items-center hover:underline cursor-pointer">
+                                <button className="self-end font-semibold mt-4 flex gap-2 items-center hover:underline">
                                     Start Assessment <FaArrowRightLong />
-                                </h5>
+                                </button>
                             } >
                                 <InternalForm framework={framework} refetchFn={()=> setRefetch(!refetch)} />
                             </SimpleModal>
@@ -117,16 +133,16 @@ const SustinableSupplyChainFramWork = () => {
 
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 p-2">
-                {overviewCards.map((card) => (
+                {overviewCards.map(({title,items}) => (
                     <article
-                        key={card.title}
+                        key={title}
                         className={`border-2 rounded-xl p-5 `}
                     >
                         <h4 className="font-semibold mb-3 text-base">
-                            {card.title}
+                            {title}
                         </h4>
                         <ul className="space-y-2">
-                            {card.items.map((item, i) => (
+                            {items.map((item, i) => (
                                 <li
                                     key={i}
                                     className="flex items-center gap-2"

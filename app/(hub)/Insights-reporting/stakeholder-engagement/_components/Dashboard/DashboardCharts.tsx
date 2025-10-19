@@ -1,16 +1,16 @@
 'use client';
 
-import { Bar, BarChart, CartesianGrid, XAxis } from 'recharts';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import {
-  type ChartConfig,
-  ChartContainer,
-  ChartLegend,
-  ChartLegendContent,
-  ChartTooltip,
-  ChartTooltipContent,
+    type ChartConfig,
+    ChartContainer,
+    ChartLegend,
+    ChartLegendContent,
+    ChartTooltip,
+    ChartTooltipContent,
 } from '@/components/ui/chart';
 import type { MonthlyInfo } from '@/lib/types/stakeholder.types';
+import { Bar, BarChart, CartesianGrid, XAxis } from 'recharts';
 
 type DashboardChartsProps = {
   data: MonthlyInfo[];
@@ -19,11 +19,11 @@ type DashboardChartsProps = {
 const chartConfig = {
   total: {
     label: 'Total',
-    color: '#25E7A1',
+    color: 'var(--success)',
   },
   closed: {
     label: 'Closed',
-    color: 'var(--chart-2)',
+    color: 'var(--primary)',
   },
 } satisfies ChartConfig;
 
@@ -54,7 +54,7 @@ function DashboardCharts({ data }: DashboardChartsProps) {
   }));
 
   return (
-    <div className="mt-8 bg-white dark:bg-[#161616] rounded-md shadow-md">
+    <div className="mt-8 bg-white dark:bg-bg-2 rounded-md shadow-md">
       <Card className="border-0 shadow-none h-[300px]">
         <CardHeader>
           <CardTitle>Total Interactions</CardTitle>
@@ -72,8 +72,8 @@ function DashboardCharts({ data }: DashboardChartsProps) {
               />
               <ChartTooltip cursor={false} content={<ChartTooltipContent indicator="dashed" />} />
               <ChartLegend content={<ChartLegendContent />} />
-              <Bar dataKey="total" fill="#25E7A1" radius={4} />
-              <Bar dataKey="closed" fill="#00C0A9" radius={4} />
+              <Bar dataKey="total" fill="var(--success)" radius={4} />
+              <Bar dataKey="closed" fill="var(--primary)" radius={4} />
             </BarChart>
           </ChartContainer>
         </CardContent>

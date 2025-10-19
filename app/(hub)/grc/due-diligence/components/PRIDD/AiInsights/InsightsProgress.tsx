@@ -22,7 +22,7 @@ function InsightsProgress({
   }, [progress]);
 
   return (
-    <div className="bg-white rounded-md p-4 border-subtle border dark:bg-[#161616]">
+    <div className="bg-white rounded-md p-4 border-subtle border dark:bg-bg-2">
       <div className="mb-2">
         <div className="flex gap-2 items-center">
           <span style={{ backgroundColor: color }} className="w-4 h-4 block rounded-full"></span>
@@ -36,7 +36,7 @@ function InsightsProgress({
         <span>{topic}</span>
       </div>
 
-      <div className="w-full h-3 bg-[#E9ECEF] rounded-full overflow-hidden">
+      <div className="w-full h-3 bg-bg-4 rounded-full overflow-hidden">
         <div
           className="h-full transition-all duration-700 rounded-full"
           style={{

@@ -128,7 +128,7 @@ function SurveyResults() {
 
   return (
     <Tabs defaultValue="analytics" className="mt-8 flex flex-col">
-      <TabsList className="flex justify-between w-full h-auto gap-4 p-4 bg-white dark:bg-[#161616] border border-subtle items-start">
+      <TabsList className="flex justify-between w-full h-auto gap-4 p-4 bg-white dark:bg-bg-2 border border-subtle items-start">
         <div className="flex-1">
           <h2 className="text-2xl font-bold" suppressHydrationWarning>
             {surveyInfo.title}
@@ -144,7 +144,7 @@ function SurveyResults() {
             <TabsTrigger
               key={tab.value}
               value={tab.value}
-              className="text-muted px-4 py-2 cursor-pointer text-[16px] data-[state=active]:border-b data-[state=active]:border-b-accent rounded-none hover:bg-[#F8F9FA] dark:data-[state=active]:bg-accent dark:hover:bg-accent-hover transition-all duration-300"
+              className="text-muted px-4 py-2 cursor-pointer text-[16px] data-[state=active]:border-b data-[state=active]:border-b-accent rounded-none hover:bg-bg-4 data-[state=active]:bg-primary dark:hover:bg-primary-hover transition-all duration-300"
             >
               {tab.label}
             </TabsTrigger>

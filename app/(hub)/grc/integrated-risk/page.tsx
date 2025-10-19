@@ -33,13 +33,6 @@ const integratedRiskSystems = [
     path: "/grc/integrated-risk/mitigation-strategies"
   },
   {
-    id: "analytics",
-    title: "Analytics",
-    description: "Analyze and visualize risk data and trends",
-    icon: ESGStatusUpIcon({ active: true }),
-    path: "/grc/integrated-risk/analytics"
-  },
-  {
     id: "audit",
     title: "Audit Management",
     description: "Plan and execute audit processes",

@@ -1,42 +1,42 @@
 'use client';
 
-import {
-  type ColumnDef,
-  type ColumnFiltersState,
-  flexRender,
-  getCoreRowModel,
-  getFilteredRowModel,
-  getPaginationRowModel,
-  type PaginationState,
-  useReactTable,
-} from '@tanstack/react-table';
-import * as React from 'react';
-import { MdOutlineFileDownload } from 'react-icons/md';
 import { Button } from '@/components/common';
 import { Dialog, DialogContent, DialogTrigger } from '@/components/ui/dialog';
 import {
-  Pagination,
-  PaginationContent,
-  PaginationItem,
-  PaginationLink,
-  PaginationNext,
-  PaginationPrevious,
+    Pagination,
+    PaginationContent,
+    PaginationItem,
+    PaginationLink,
+    PaginationNext,
+    PaginationPrevious,
 } from '@/components/ui/pagination';
 import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
+    Select,
+    SelectContent,
+    SelectItem,
+    SelectTrigger,
+    SelectValue,
 } from '@/components/ui/select';
 import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
+    Table,
+    TableBody,
+    TableCell,
+    TableHead,
+    TableHeader,
+    TableRow,
 } from '@/components/ui/table';
+import {
+    type ColumnDef,
+    type ColumnFiltersState,
+    flexRender,
+    getCoreRowModel,
+    getFilteredRowModel,
+    getPaginationRowModel,
+    type PaginationState,
+    useReactTable,
+} from '@tanstack/react-table';
+import * as React from 'react';
+import { MdOutlineFileDownload } from 'react-icons/md';
 
 type FilterConfig = {
   column: string;
@@ -94,7 +94,7 @@ export function DataTable<TData, TValue>({
   const pageCount = Math.ceil(table.getFilteredRowModel().rows.length / pagination.pageSize);
 
   return (
-    <div className="border border-subtle p-4 rounded-md bg-white dark:bg-[#161616]">
+  <div className="border border-subtle p-4 rounded-md bg-bg-2">
       <div className="flex flex-col gap-5 sm:flex-row justify-between items-center">
         {/* Filters */}
         <div className="flex items-center space-x-4">
@@ -112,13 +112,13 @@ export function DataTable<TData, TValue>({
                     ?.setFilterValue(value === 'all' ? undefined : value);
                 }}
               >
-                <SelectTrigger className="w-[120px] border-subtle text-muted">
+                <SelectTrigger className="w-[120px] border-subtle text-text-muted">
                   <SelectValue placeholder={config.placeholder || 'Select...'} />
                 </SelectTrigger>
-                <SelectContent className="bg-white dark:bg-[#161619] border-subtle">
+                <SelectContent className="bg-bg-2 border-subtle">
                   <SelectItem
                     value="all"
-                    className="hover:text-on-accent focus:text-on-accent cursor-pointer"
+                    className="hover:text-primary focus:text-primary cursor-pointer"
                   >
                     All
                   </SelectItem>
@@ -126,7 +126,7 @@ export function DataTable<TData, TValue>({
                     <SelectItem
                       key={option.value}
                       value={option.value}
-                      className="hover:text-on-accent cursor-pointer data-[state=checked]:bg-white dark:data-[state=checked]:bg-[#161619] hover:data-[state=checked]:bg-accent"
+                      className="hover:text-primary cursor-pointer data-[state=checked]:bg-bg-2 hover:data-[state=checked]:bg-primary-muted"
                     >
                       {option.label}
                     </SelectItem>
@@ -143,7 +143,7 @@ export function DataTable<TData, TValue>({
           {dialogs?.map((dialog, index) => (
             <Dialog key={index} open={dialog.open} onOpenChange={dialog.onOpenChange}>
               <DialogTrigger asChild>{dialog.trigger}</DialogTrigger>
-              <DialogContent className={`bg-white dark:bg-[#161616] w-full ${dialog.width || ''}`}>
+              <DialogContent className={`bg-bg-2 w-full ${dialog.width || ''}`}>
                 {dialog.content}
               </DialogContent>
             </Dialog>
@@ -163,9 +163,9 @@ export function DataTable<TData, TValue>({
 
       <div className="overflow-hidden rounded-md border border-subtle mt-5">
         <Table>
-          <TableHeader className="bg-[#F5F4F5] dark:bg-[#161610]">
+          <TableHeader className="bg-bg-4">
             {table.getHeaderGroups().map((headerGroup) => (
-              <TableRow key={headerGroup.id} className="border-subtle text-secondery">
+              <TableRow key={headerGroup.id} className="border-subtle text-secondary">
                 {headerGroup.headers.map((header) => {
                   return (
                     <TableHead key={header.id} className="p-4 text-center">
@@ -182,7 +182,7 @@ export function DataTable<TData, TValue>({
             {table.getRowModel().rows?.length ? (
               table.getRowModel().rows.map((row) => (
                 <TableRow
-                  className="border-subtle text-muted  hover:bg-[#F8F9FA] dark:hover:bg-[#161619]"
+                  className="border-subtle text-text-muted hover:bg-bg-4"
                   key={row.id}
                   data-state={row.getIsSelected() && 'selected'}
                 >
@@ -214,7 +214,7 @@ export function DataTable<TData, TValue>({
                 onClick={() => table.previousPage()}
                 className={
                   table.getCanPreviousPage()
-                    ? 'cursor-pointer hover:text-on-accent text-muted  text-[13px]'
+                    ? 'cursor-pointer hover:text-primary text-text-muted text-[13px]'
                     : 'pointer-events-none opacity-50'
                 }
               />
@@ -228,8 +228,8 @@ export function DataTable<TData, TValue>({
                   isActive={table.getState().pagination.pageIndex === pageNum - 1}
                   className={`${
                     table.getState().pagination.pageIndex === pageNum - 1
-                      ? 'border-0 bg-accent text-on-accent hover:bg-accent-hover'
-                      : 'border-0 bg-transparent text-muted hover:bg-accent-hover hover:text-on-accent'
+                      ? 'border-0 bg-primary text-bg-1 hover:bg-primary-hover'
+                      : 'border-0 bg-transparent text-text-muted hover:bg-primary-muted hover:text-primary'
                   } text-[13px]`}
                 >
                   {pageNum}

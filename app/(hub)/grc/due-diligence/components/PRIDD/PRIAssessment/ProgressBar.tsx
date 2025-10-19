@@ -16,7 +16,7 @@ function ProgressBar() {
     </div>
       <Progress
         value={progress}
-        className="w-full h-3 bg-[#E9ECEF] [&_[data-slot=progress-indicator]]:bg-[#40C057]"
+        className="w-full h-3 bg-bg-4 [&_[data-slot=progress-indicator]]:bg-success"
       />
     </>
   );

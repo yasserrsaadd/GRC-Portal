@@ -1,16 +1,16 @@
+import '@/styles/globals.css';
 import { Geist, Geist_Mono } from 'next/font/google';
 import type React from 'react';
-import '@/styles/globals.css';
 
 
-import type { Metadata } from 'next';
-import NextTopLoader from 'nextjs-toploader';
 import { AlertContainer } from '@/components/layout/alerts';
 import { ProtectedRoute } from '@/components/layout/auth';
 import { PopupProvider } from '@/components/popup/PopupProvider';
 import { ThemeProvider } from '@/components/theme-provider';
 import { AuthProvider } from '@/context';
 import { AlertProvider } from '@/context/alert-context';
+import type { Metadata } from 'next';
+import NextTopLoader from 'nextjs-toploader';
 
 
 const geistSans = Geist({
@@ -69,10 +69,10 @@ export default function layout({ children }: Props) {
       <body
         data-new-gr-c-s-check-loaded="8.931.0"
         data-gr-ext-installed=""
-        className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen bg-page font-sans`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen bg-bg-dark font-sans`}
       >
         <NextTopLoader
-          color="#2299DD"
+          color="var(--primary)"
           initialPosition={0.08}
           crawlSpeed={200}
           height={7}
@@ -80,7 +80,7 @@ export default function layout({ children }: Props) {
           showSpinner={false}
           easing="ease"
           speed={200}
-          shadow="0 0 10px #2299DD,0 0 5px #2299DD"
+          shadow="0 0 10px var(--primary),0 0 5px var(--primary)"
         />
 
         <AlertProvider position="bottom-right" /* defaultDuration left undefined => persist by default */>

@@ -35,9 +35,9 @@ function Criterion({ criterion }: any) {
             key={i}
             className={`rounded-full text-center py-1 ${
               stat === 'Medium Risk'
-                ? 'bg-[#F8CB5D59] text-[#9F651D]'
+                ? 'bg-warning-muted/30 text-warning'
                 : stat === 'High'
-                  ? 'bg-[#007AFF26] text-[#007AFF]'
+                  ? 'bg-info-muted/20 text-info'
                   : ''
             } mt-2`}
           >

@@ -1,24 +1,24 @@
 'use client';
 
-import { CalendarIcon } from 'lucide-react';
 import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
+    Accordion,
+    AccordionContent,
+    AccordionItem,
+    AccordionTrigger,
 } from '@/components/ui/accordion';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import type { AnalyticsProps } from '@/lib/types/questionnaire.types';
+import { CalendarIcon } from 'lucide-react';
 
 function Response({ survey, analytics }: AnalyticsProps) {
   const responses = survey || [];
 
   if (!responses || responses.length === 0) {
     return (
-      <Alert className="mt-5 bg-[#228BE6] text-white font-semibold p-4">
+  <Alert className="mt-5 bg-info text-bg-1 font-semibold p-4">
         <AlertDescription className="flex items-center gap-2">
           <CalendarIcon size={24} />
           This survey hasn&apos;t received any responses yet. Check back later or share the survey
@@ -37,17 +37,17 @@ function Response({ survey, analytics }: AnalyticsProps) {
             {responses.length} {responses.length === 1 ? 'Response' : 'Responses'}
           </h3>
         </div>
-        <Badge variant="default" className="bg-[#40C057] text-white">
+  <Badge variant="default" className="bg-success text-bg-1">
           {analytics?.completionStats?.averageCompletion || 0}% Avg. Completion
         </Badge>
       </div>
 
       {responses.map((response: any, index: number) => (
-        <Card key={response._id} className="shadow-sm border-subtle bg-white dark:bg-[#161616]">
+        <Card key={response._id} className="shadow-sm border-subtle bg-white dark:bg-bg-2">
           <CardHeader className="flex flex-row items-center justify-between p-4">
             <div className="flex items-center gap-3">
-              <Avatar className="h-10 w-10  bg-[#E8F3FC]">
-                <AvatarFallback className="text-[#228BE6]">
+              <Avatar className="h-10 w-10 bg-info-muted/20">
+                <AvatarFallback className="text-info">
                   {response.whoResponse ? response.whoResponse.charAt(0).toUpperCase() : 'R'}
                 </AvatarFallback>
               </Avatar>
@@ -67,7 +67,7 @@ function Response({ survey, analytics }: AnalyticsProps) {
             </div>
             <Badge
               variant="outline"
-              className="text-sm bg-[#228BE6] border-none text-white uppercase"
+              className="text-sm bg-info border-none text-bg-1 uppercase"
             >
               {response.survey?.target || 'General'}
             </Badge>
@@ -82,23 +82,23 @@ function Response({ survey, analytics }: AnalyticsProps) {
                       <span className="text-left text-sm font-medium">{answer.question?.text}</span>
                       <Badge
                         variant={answer.response ? 'default' : 'secondary'}
-                        className={answer.response ? 'bg-[#40C057] text-white' : 'border-subtle'}
+                        className={answer.response ? 'bg-success text-bg-1' : 'border-subtle'}
                       >
                         {answer.response ? 'Answered' : 'No answer'}
                       </Badge>
                     </div>
                   </AccordionTrigger>
-                  <AccordionContent className="px-4 py-3 space-y-2 bg-[#E8F3FC] dark:bg-[#161619]">
+                  <AccordionContent className="px-4 py-3 space-y-2 bg-info-muted/20 dark:bg-bg-2">
                     <div className="flex items-center gap-2">
                       <Badge
                         variant={answer.question?.required ? 'destructive' : 'secondary'}
-                        className="text-xs bg-[#FA5252] text-white uppercase"
+                        className="text-xs bg-danger text-bg-1 uppercase"
                       >
                         {answer.question?.required ? 'Required' : 'Optional'}
                       </Badge>
                       <Badge
                         variant="outline"
-                        className="text-xs bg-[#868E96] uppercase text-white border-none"
+                        className="text-xs bg-border uppercase text-bg-1 border-none"
                       >
                         {answer.question?.type}
                       </Badge>

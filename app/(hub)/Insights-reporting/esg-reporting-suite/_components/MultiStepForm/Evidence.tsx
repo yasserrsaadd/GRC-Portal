@@ -392,7 +392,7 @@ const Evidence = ({ topicId, evidences: initialEvidences }: EvidenceProps) => {
   return (
     <div className="mt-4">
       <h2 className="font-medium mb-2">Upload Evidence</h2>
-      <div className="bg-[#F8F8F8] dark:bg-[#2d2d2d] w-full border rounded p-4">
+      <div className="bg-[#F8F8F8] dark:bg-bg-3 w-full border rounded p-4">
         <div className="flex justify-between flex-col">
           <div className="flex max-md:flex-col gap-4 justify-between items-center pb-4  ">
             <div className="flex flex-col gap-4 w-full md:w-[48%]">

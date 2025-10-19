@@ -5,8 +5,15 @@ class Auth {
   clearTokens() { Request.clearTokens(); }
 
   async login(credentials: { email: string; password: string }) {
-    const res = await Request.post(`auth/api/v1/auth/token`, credentials);
-    return { success: res.success, data: res.data, error: res.message };
+    const res = await Request.post(`auth/api/v1/auth/token`, credentials, {
+      skipAuth: true,        // Don't add Authorization header
+      skipAuthRefresh: true  // Don't try to refresh token on 401
+    });
+    return { 
+      success: res.success, 
+      data: res.data, 
+      error: res.message || res.data?.message || (res.success ? null : 'Login failed')
+    };
   }
   async logout() {
     useAuthStore.getState().logout();

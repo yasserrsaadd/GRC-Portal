@@ -18,10 +18,6 @@ const MitigationStrategies = dynamic(() => import("../mitigation-strategies/page
   loading: () => <Spinner className="size-8" />
 });
 
-const Analytics = dynamic(() => import("../analytics/page"), {
-  loading: () => <Spinner className="size-8" />
-});
-
 const Audit = dynamic(() => import("../audit/page"), {
   loading: () => <Spinner className="size-8" />
 });
@@ -58,8 +54,6 @@ const TabsLayout: React.FC = () => {
         return <IroAssessment />;
       case "mitigation-strategies":
         return <MitigationStrategies />;
-      case "analytics":
-        return <Analytics />;
       case "audit":
         return <Audit />;
       case "reporting":

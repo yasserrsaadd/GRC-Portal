@@ -184,7 +184,7 @@ const ESGReportingSuite = () => {
         </p>
       </div>
       <div className="flex flex-col gap-5">
-        <div className="rounded-xl w-full border-2 bg-white p-6 shadow-sm transition-all dark:bg-[#282828] dark:text-white border-[#E8E7EA] flex flex-col gap-6">
+        <div className="rounded-xl w-full border-2 bg-white p-6 shadow-sm transition-all dark:bg-bg-3 dark:text-white border-[#E8E7EA] flex flex-col gap-6">
           <div>
           <h3 className="text-2xl font-bold text-[#494949] dark:text-[#A8B7B8]">Choose Reporting Framework</h3>
           <p className="font-medium text-lg text-[#494949] dark:text-[#A8B7B8]">Select a framework to start creating your ESG report. Each framework has specific requirements and guidelines.</p>
@@ -260,7 +260,7 @@ const ESGReportingSuite = () => {
           <i className="text-center text-[#359A9B] font-semibold">💡 Double-click on any framework card to start creating a new report</i>
         </div>
 
-        <div className="rounded-xl w-full border-2 bg-white p-6 shadow-sm transition-all dark:bg-[#282828] dark:text-white border-[#E8E7EA]">
+        <div className="rounded-xl w-full border-2 bg-white p-6 shadow-sm transition-all dark:bg-bg-3 dark:text-white border-[#E8E7EA]">
           <div>
             <h2 className="text-[28px] font-bold text-[#494949] dark:text-white ">
               Your Reports
@@ -269,7 +269,7 @@ const ESGReportingSuite = () => {
               View, manage, and create ESG reports
             </p>
           </div>
-          <div className="flex max-md:flex-col justify-between w-full gap-6 items-center my-8 dark:bg-[#282828] dark:text-white dark:border-[#E8E7EA]">
+          <div className="flex max-md:flex-col justify-between w-full gap-6 items-center my-8 dark:bg-bg-3 dark:text-white dark:border-[#E8E7EA]">
             <Input
               type="text"
               placeholder="Search"
@@ -292,7 +292,7 @@ const ESGReportingSuite = () => {
                   <SelectTrigger className="w-[180px] border-[#E8E7EA]">
                     <SelectValue placeholder="Status" />
                   </SelectTrigger>
-                  <SelectContent className="bg-white dark:bg-[#282828]">
+                  <SelectContent className="bg-white dark:bg-bg-3">
                     <SelectItem value="all">All Status</SelectItem>
                     <SelectItem value="Completed">Completed</SelectItem>
                     <SelectItem value="In Progress">In Progress</SelectItem>
@@ -306,7 +306,7 @@ const ESGReportingSuite = () => {
                   <SelectTrigger className="w-[180px] border-[#E8E7EA]">
                     <SelectValue placeholder="Framework" />
                   </SelectTrigger>
-                  <SelectContent className="bg-white dark:bg-[#282828]">
+                  <SelectContent className="bg-white dark:bg-bg-3">
                     <SelectItem value="all">All Frameworks</SelectItem>
                     <SelectItem value="ISSB">ISSB</SelectItem>
                     <SelectItem value="GRI">GRI</SelectItem>
@@ -320,7 +320,7 @@ const ESGReportingSuite = () => {
                   <SelectTrigger className="w-[180px] border-[#E8E7EA]">
                     <SelectValue placeholder="Year" />
                   </SelectTrigger>
-                  <SelectContent className="bg-white dark:bg-[#282828]">
+                  <SelectContent className="bg-white dark:bg-bg-3">
                     <SelectItem value="all">All Years</SelectItem>
                     {availableYears.map((year) => (
                       <SelectItem key={year} value={year}>
@@ -358,7 +358,7 @@ const ESGReportingSuite = () => {
                 <div className="flex justify-center mt-4">
                   <button
                     onClick={loadMore}
-                    className="bg-[#07838F] text-white px-6 py-2 rounded-full hover:bg-[#07838fce]"
+                    className="bg-primary text-white px-6 py-2 rounded-full hover:bg-[#07838fce]"
                   >
                     Load More
                   </button>

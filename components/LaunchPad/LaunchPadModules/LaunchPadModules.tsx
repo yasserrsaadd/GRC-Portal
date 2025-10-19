@@ -1,16 +1,10 @@
-import type React from 'react'
-import { FaClipboardCheck } from 'react-icons/fa';
-import { FiGlobe } from "react-icons/fi";
-import { IoMdStarOutline } from 'react-icons/io';
-import { LuShieldCheck } from "react-icons/lu";
-import { SlLayers } from "react-icons/sl";
 import {
   AntiGreenwashingHomeIcon,
   BoardGovernanceHomeIcon,
   ChainSightIcon,
   ConnectorsHomeIcon,
   DecarbonisationHomeIcon,
-  DocVaultHomeIcon, 
+  DocVaultHomeIcon,
   DoubleMaterialityHomeIcon,
   EmissionsCalculationHomeIcon,
   ESGDueDiligenceHomeIcon,
@@ -24,9 +18,15 @@ import {
   StakeholderEngagementHomeIcon,
   StrategyManagementHomeIcon,
   SupplyChainHomeIcon
-
 } from '@/public/assets/launchPadIcons';
+import type React from 'react';
+import { FaClipboardCheck } from 'react-icons/fa';
+import { FiGlobe } from "react-icons/fi";
+import { IoMdStar, IoMdStarOutline } from 'react-icons/io';
+import { LuShieldCheck } from "react-icons/lu";
+import { SlLayers } from "react-icons/sl";
 import ModulCard from '../ModulCard/ModulCard';
+import { useState } from 'react';
 
 
 interface LaunchPadModulesProps {
@@ -37,7 +37,7 @@ interface LaunchPadModulesProps {
 const cards = [
   {
     icon: <LuShieldCheck />,
-    title: "GRC",      bgColor: "bg-brand-light",
+    title: "GRC", bgColor: "bg-brand-light",
     borderColor: "border-accent"
     ,
     textColor: "text-accent",
@@ -45,14 +45,15 @@ const cards = [
   {
     icon: <FiGlobe />,
     title: "Sustainability",
-    bgColor: "bg-success-soft",
+    active: "bg-success",
+    bgColor: "bg-success/10",
     borderColor: "border-success",
     textColor: "text-success",
   },
   {
     icon: <SlLayers />,
     title: "Supply & Resilience",
-    textColor: "text-warning",      
+    textColor: "text-warning",
     bgColor: "bg-warning-soft",
     borderColor: "border-warning"
   }
@@ -93,7 +94,7 @@ const modulesData = [
     id: 4,
     title: "Regulatory Readiness",
     subtitle: "ESG & CSRD compliance",
-    icon: <FaClipboardCheck size={24}/>,
+    icon: <FaClipboardCheck size={24} />,
     // icon: <CSRDReadinessHomeIcon />,
     category: ["Module", "GRC"],
     fullCategoryNames: ["Module", "GRC"],
@@ -237,7 +238,7 @@ const modulesData = [
     icon: <SupplyChainHomeIcon />,
     category: ["Module", "Supply"],
     fullCategoryNames: ["Module", "Supply & Resilience"],
-    link: "",
+    link: "/grc/sustainable-supply-chain",
     own: false
   },
   {
@@ -263,95 +264,85 @@ const modulesData = [
 ];
 
 const LaunchPadModules: React.FC<LaunchPadModulesProps> = ({ activeCategory, setActiveCategory }) => {
+  const [filterOwn, setFilterOwn] = useState(false);
 
   return (
     <div>
-
       <div className="flex items-center justify-between mt-9 mb-6">
         <div>
           <h2 className="text-xl font-semibold mb-1">All Modules</h2>
           <p className="text-base">Filter by category or search to find what you need fast</p>
         </div>
 
-
         {/* buttons */}
         <div className="flex ">
-        <button
+          <button
             title="Own"
-            className={`flex items-center gap-2 px-3 py-2 rounded-2xl border-2 border-strong transition-all duration-200 hover:shadow-lg cursor-pointer ml-4`}
+            className={`flex items-center gap-2 px-3 py-2 rounded-full dark:border dark:border-border dark:hover:border-t-bg-lighter shadow-sm hover:shadow-md transition-all duration-200 cursor-pointer bg-gradient-to-t from-95% hover:from-50% ml-4 ${filterOwn ? 'from-warning to-warning/40' : ' from-bg to-bg-light'}`}
             style={{
               fontWeight: 500
             }}
-            // onClick handler can be added as needed
+            onClick={() => setFilterOwn((value) => !value)}
           >
-            <IoMdStarOutline className="text-xl" />
-            <span className="text-sm">Own</span>
+            {filterOwn ? <IoMdStar className="text-xl text-white" /> : <IoMdStarOutline className="text-xl" />}
+            <span className={`text-sm font-semibold ${filterOwn ? 'text-white' : ''}`}>Own</span>
           </button>
 
           <button
             title="All"
-            className={`${activeCategory == null ? 'bg-accent text-white':''} border-strong flex items-center gap-3 px-4 py-2 rounded-2xl border-2 transition-all duration-200 hover:shadow-lg cursor-pointer ml-4`}
+            className={`${activeCategory == null ? 'bg-accent text-white' : ''} border-strong flex items-center gap-3 px-4 py-2 rounded-2xl border-2 transition-all duration-200 hover:shadow-lg cursor-pointer ml-4`}
             onClick={() => {
               setActiveCategory(null);
             }}
           >
-            <div className={`text-sm`}>
-              All
-            </div>
+            All
           </button>
 
 
-          {cards.map((card, index) => {
+          {cards.map(({ title,
+            bgColor,
+            borderColor,
+            textColor,
+            icon }, index) => {
             return (
               <button
                 key={index}
-                title={card.title}
+                title={title}
                 className={`
-                  ${card.title == activeCategory ? 'bg-accent' : card.bgColor}
-                  ${card.borderColor}
-                  // ${card.title == activeCategory ? 'text-white' : card.textColor}
+                  ${title == activeCategory ? 'bg-accent' : bgColor}
+                  ${borderColor}
                   flex items-center gap-2 px-3 py-2 rounded-2xl border-2 transition-all duration-200 hover:shadow-lg cursor-pointer ml-4`}
                 onClick={() => {
-                  // setCurrentActiveModule(card.title);
-                  setActiveCategory(card.title);
+                  setActiveCategory(title);
                 }}
               >
-                <div className={`${card.title == activeCategory ? 'text-white' : card.textColor}`}>
-                  {card.icon}
+                <div className={`${title == activeCategory ? 'text-white' : textColor}`}>
+                  {icon}
                 </div>
                 <div className="text-sm">
-                  {card.title}
+                  {title}
                 </div>
               </button>
             )
           })}
-
-
         </div>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
         {
           modulesData.filter(module => {
-            return module.fullCategoryNames.includes(activeCategory || "") || activeCategory === null;
+            const matchesCategory = !activeCategory || module.fullCategoryNames.includes(activeCategory);
+            const matchesOwnership = !filterOwn || module.own;
+
+            return matchesCategory && matchesOwnership;
           }).map((module, index) => (
             <ModulCard
-            module={module}
-            key={index}
-            
+              module={module}
+              key={index}
             />
           ))
         }
       </div>
-
-
-
-
-
-
-
-
-
     </div>
   )
 }

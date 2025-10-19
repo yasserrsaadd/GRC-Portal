@@ -224,12 +224,12 @@ export default function AccordionDemo({ previousReportid, framework }: Accordion
 
   return (
     <div className="w-full flex flex-col gap-4 mx-auto">
-      <div className="p-6 bg-[#FFFFFF] rounded-lg border-2 border-[#E8E7EA] dark:bg-[#282828] dark:text-white dark:border-[#374151]">
+      <div className="p-6 bg-[#FFFFFF] rounded-lg border-2 border-[#E8E7EA] dark:bg-bg-3 dark:text-white dark:border-[#374151]">
         <div className="flex max-md:flex-col gap-4 items-center justify-between mb-4">
           <div>
             <div className="flex gap-2 items-center">
               <h2 className="font-semibold text-[#272727] dark:text-white ">{framework} Report</h2>
-              <CiEdit className="text-[#07838F]" />
+              <CiEdit className="text-primary" />
             </div>
             <div className="text-[#939393] font-semibold dark:text-white ">
               Section {currentSectionIndex + 1} of {sections.length}
@@ -272,7 +272,7 @@ export default function AccordionDemo({ previousReportid, framework }: Accordion
         />
       </div>
 
-      <div className="bg-[#FFFFFF] p-6 rounded-lg max-md:text-start border-2 border-[#E8E7EA] dark:bg-[#282828] dark:text-white dark:border-[#374151]">
+      <div className="bg-[#FFFFFF] p-6 rounded-lg max-md:text-start border-2 border-[#E8E7EA] dark:bg-bg-3 dark:text-white dark:border-[#374151]">
         <div className="mb-4">
           <h1 className="text-2xl md:text-center font-bold flex items-center gap-2 justify-center dark:text-white">
             {currentSection.title}
