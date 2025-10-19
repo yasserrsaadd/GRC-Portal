@@ -30,7 +30,7 @@ function CustomImport({ onImportComplete }: CustomImportProps) {
 
   return (
     <>
-      <div className="lg:w-1/3 lg:ml-auto  mb-8 flex flex-col md:flex-row justify-end items-center gap-5 pl-5">
+      <div className="lg:w-1/3 lg:ml-auto  mb-8 flex flex-col md:flex-row justify-end items-center gap-5 lg:pl-5">
         {/* Import Dialog */}
         <Dialog open={isImportOpen} onOpenChange={setIsImportOpen}>
           <DialogTrigger asChild>

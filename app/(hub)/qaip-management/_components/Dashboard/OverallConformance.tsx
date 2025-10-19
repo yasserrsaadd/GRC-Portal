@@ -3,19 +3,35 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { ChartConfig, ChartContainer } from '@/components/ui/chart';
 import { Label, Pie, PieChart } from 'recharts';
 
-const chartData = [
-  { name: 'completed', value: 82, fill: '#359A9B' },
-  { name: 'remaining', value: 18, fill: '#E8E7EA' },
+const conformanceData = [
+  { name: 'completed', value: 82, fill: '#F4A619' },
+  { name: 'remaining', value: 18, fill: '#F8B021' },
 ];
 
-const chartConfig = {
+const coverageData = [
+  { name: 'completed', value: 94, fill: '#158C7F' },
+  { name: 'remaining', value: 6, fill: '#29A896' },
+];
+
+const conformanceConfig = {
   completed: {
     label: 'Completed',
-    color: '#359A9B',
+    color: '#F4A619',
   },
   remaining: {
     label: 'Remaining',
-    color: '#E8E7EA',
+    color: '#F8B021',
+  },
+} satisfies ChartConfig;
+
+const coverageConfig = {
+  completed: {
+    label: 'Completed',
+    color: '#158C7F',
+  },
+  remaining: {
+    label: 'Remaining',
+    color: '#29A896',
   },
 } satisfies ChartConfig;
 
@@ -33,50 +49,89 @@ function OverallConformance() {
             <span className="text-accent font-medium">Next review due:</span>
             2025‑09‑01
           </p>
-          <span></span>
         </div>
       </CardHeader>
       <CardContent className="flex-1 pb-6">
-        <ChartContainer config={chartConfig} className="mx-auto aspect-square max-h-[250px]">
-          <PieChart>
-            <Pie
-              data={chartData}
-              dataKey="value"
-              nameKey="name"
-              innerRadius={60}
-              strokeWidth={0}
-              outerRadius={90}
-            >
-              <Label
-                className="text-white"
-                content={({ viewBox }) => {
-                  if (viewBox && 'cx' in viewBox && 'cy' in viewBox) {
-                    return (
-                      <text
-                        x={viewBox.cx}
-                        y={viewBox.cy}
-                        textAnchor="middle"
-                        dominantBaseline="middle"
-                      >
-                        <tspan
-                          x={viewBox.cx}
-                          y={viewBox.cy}
-                          className="fill-black dark:fill-white text-3xl font-bold"
-                        >
-                          82%
-                        </tspan>
-                      </text>
-                    );
-                  }
-                }}
-              />
-            </Pie>
-          </PieChart>
-        </ChartContainer>
-        <div className="text-center mt-4">
-          <p className="text-md text-muted-foreground font-medium">
-            Assessed: <span className="text-muted">20/52 (82%)</span>
-          </p>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-2 md:gap-8 max-w-3xl mx-auto">
+          {/* Conformance Chart */}
+          <div className="flex flex-col items-center">
+            <ChartContainer config={conformanceConfig} className="mx-auto h-[200px] w-full">
+              <PieChart>
+                <Pie
+                  data={conformanceData}
+                  dataKey="value"
+                  nameKey="name"
+                  innerRadius={50}
+                  strokeWidth={0}
+                  outerRadius={75}
+                >
+                  <Label
+                    content={({ viewBox }) => {
+                      if (viewBox && 'cx' in viewBox && 'cy' in viewBox) {
+                        return (
+                          <text
+                            x={viewBox.cx}
+                            y={viewBox.cy}
+                            textAnchor="middle"
+                            dominantBaseline="middle"
+                          >
+                            <tspan
+                              x={viewBox.cx}
+                              y={viewBox.cy}
+                              className="fill-black dark:fill-white text-3xl font-bold"
+                            >
+                              82%
+                            </tspan>
+                          </text>
+                        );
+                      }
+                    }}
+                  />
+                </Pie>
+              </PieChart>
+            </ChartContainer>
+            <p className="text-lg font-semibold mt-4">Conformance</p>
+          </div>
+
+          {/* Coverage Chart */}
+          <div className="flex flex-col items-center">
+            <ChartContainer config={coverageConfig} className="mx-auto h-[200px] w-full">
+              <PieChart>
+                <Pie
+                  data={coverageData}
+                  dataKey="value"
+                  nameKey="name"
+                  innerRadius={50}
+                  strokeWidth={0}
+                  outerRadius={75}
+                >
+                  <Label
+                    content={({ viewBox }) => {
+                      if (viewBox && 'cx' in viewBox && 'cy' in viewBox) {
+                        return (
+                          <text
+                            x={viewBox.cx}
+                            y={viewBox.cy}
+                            textAnchor="middle"
+                            dominantBaseline="middle"
+                          >
+                            <tspan
+                              x={viewBox.cx}
+                              y={viewBox.cy}
+                              className="fill-black dark:fill-white text-3xl font-bold"
+                            >
+                              94%
+                            </tspan>
+                          </text>
+                        );
+                      }
+                    }}
+                  />
+                </Pie>
+              </PieChart>
+            </ChartContainer>
+            <p className="text-lg font-semibold mt-4">Coverage</p>
+          </div>
         </div>
       </CardContent>
     </Card>
