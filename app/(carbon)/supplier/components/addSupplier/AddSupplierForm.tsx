@@ -2,9 +2,7 @@
 "use client";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import {
-  Form,
-} from "@/components/ui/form";
+import { Form } from "@/components/ui/form";
 import { Separator } from "@/components/ui/separator";
 import { useAlertActions } from "@/context/alert-context";
 import { companySizes, scope3Categories, sectorOptions } from "@/lib/constants/suppliers";
@@ -16,23 +14,23 @@ import {
 } from "@/lib/validations/suppliers";
 import { zodResolver } from "@hookform/resolvers/zod";
 import axios from "axios";
-import Cookies from "js-cookie";
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
+import { invalidateSuppliers } from "../../lib/supplier-events";
+
+import { api } from "../../lib/api";
 import { DynamicField, DynamicFieldProps } from "../shared/DynamicField";
 
 export type { SupplierFormInputs, SupplierFormValues };
 
 type SubmitHandler = (values: SupplierFormValues) => void;
 
-type AddSupplierFormProps = {
-  onSubmitted: SubmitHandler;
-};
+type AddSupplierFormProps = { onSubmitted: SubmitHandler };
 
+const getDefaultRegion = () =>
+  (process.env.NEXT_PUBLIC_DEFAULT_REGION || "cairo").trim();
 
-export const AddSupplierForm = memo(function AddSupplierForm({
-  onSubmitted,
-}: AddSupplierFormProps) {
+export const AddSupplierForm = memo(function AddSupplierForm({ onSubmitted }: AddSupplierFormProps) {
   const form = useForm<SupplierFormInputs>({
     resolver: zodResolver(supplierFormSchema),
     defaultValues: {
@@ -47,81 +45,54 @@ export const AddSupplierForm = memo(function AddSupplierForm({
       goods: "",
     },
     mode: "onBlur",
+    shouldFocusError: true,
   });
 
-
-
-  const token = Cookies.get("accessToken");
   const { addAlert } = useAlertActions();
-
-  // memoize lists (prevents recreation on every render)
-  const sectors = useMemo(() => sectorOptions, []);
-  const sizes = useMemo(() => companySizes, []);
-  const scope3 = useMemo(() => scope3Categories, []);
-
-  // loading state for UI (disables buttons while sending)
   const [loading, setLoading] = useState(false);
-
-  // abort controller ref so we can cancel axios request on unmount
   const abortControllerRef = useRef<AbortController | null>(null);
 
-  // cleanup on unmount
   useEffect(() => {
-    return () => {
-      if (abortControllerRef.current) abortControllerRef.current.abort();
-    };
+    return () => abortControllerRef.current?.abort();
   }, []);
 
-  //  helper: serialize form values to backend payload
-  const buildPayload = useCallback((values: SupplierFormInputs) => {
+  const buildPayload = useCallback((values: SupplierFormValues) => {
     return {
-      name: values.name || null,
-      email: values.contact || null,
-      category: values.scope3Category || null,
-      region: "cairo",
-      sector: values.sector || null,
-      service: values.goods || null,
-      from_contact_date: values.periodFrom || null,
-      to_contact_date: values.periodTo || null,
+      name: values.name ?? null,
+      email: values.contact ?? null,
+      category: values.scope3Category ?? null,
+      region: getDefaultRegion(),
+      sector: values.sector ?? null,
+      service: values.goods ?? null,
+      from_contact_date: values.periodFrom ?? null,
+      to_contact_date: values.periodTo ?? null,
     };
   }, []);
 
-  //  submit handler
   const submit = form.handleSubmit(async (formValues) => {
-    const result = supplierSchema.safeParse(formValues);
-    if (!result.success) {
-      const flat = result.error.flatten();
+    const parsed = supplierSchema.safeParse(formValues);
+    if (!parsed.success) {
+      const flat = parsed.error.flatten();
       const firstFieldMsg =
-        Object.values(flat.fieldErrors).flat().filter(Boolean)[0] as string | undefined;
-      const message = firstFieldMsg || flat.formErrors?.[0] || "Please fix the highlighted fields.";
-
-      addAlert({
-        type: "warning",
-        title: "Validation error",
-        description: message,
-        duration: 5000,
-      });
+        (Object.values(flat.fieldErrors).flat().filter(Boolean)[0] as string | undefined) ||
+        flat.formErrors?.[0];
+      const message = firstFieldMsg || "Please fix the highlighted fields.";
+      addAlert({ type: "warning", title: "Validation error", description: message, duration: 5000 });
       return;
     }
 
-    const payload = buildPayload(formValues);
-    const ENDPOINT = "https://apigetaway-staging.sustaingrc.com/carbon-system/suppliers/";
+    const payload = buildPayload(parsed.data);
     const controller = new AbortController();
     abortControllerRef.current = controller;
 
     try {
       setLoading(true);
-      const resp = await axios.post(ENDPOINT, payload, {
-        signal: controller.signal,
-        headers: {
-          "Content-Type": "application/json",
-          ...(token ? { Authorization: `Bearer ${token}` } : {}),
-        },
-      });
+      const resp = await api.post("suppliers/", payload, { signal: controller.signal });
 
       if (resp.status >= 200 && resp.status < 300) {
-        onSubmitted(result.data);
-        form.reset();
+        onSubmitted(parsed.data);
+        form.reset(); 
+        invalidateSuppliers();
         addAlert({
           type: "success",
           title: "Supplier added",
@@ -140,13 +111,14 @@ export const AddSupplierForm = memo(function AddSupplierForm({
       if (axios.isCancel?.(err) || err?.name === "CanceledError") {
         console.warn("Request cancelled:", err?.message || err);
       } else if (err?.response) {
-        const msg = err.response?.data?.message || `Request failed: ${err.response.status}`;
-        addAlert({
-          type: "error",
-          title: "Error",
-          description: String(msg),
-          duration: 6000,
-        });
+        const d = err.response?.data || {};
+        const msg =
+          d?.message ||
+          d?.detail ||
+          d?.error ||
+          err.response?.statusText ||
+          `Request failed: ${err.response?.status}`;
+        addAlert({ type: "error", title: "Error", description: String(msg), duration: 6000 });
       } else {
         addAlert({
           type: "error",
@@ -162,16 +134,28 @@ export const AddSupplierForm = memo(function AddSupplierForm({
     }
   });
 
-  // reset handler
   const onReset = useCallback(() => form.reset(), [form]);
 
-  const fieldsConfig: ReadonlyArray<DynamicFieldProps<SupplierFormInputs>> = [
+  const sectors = useMemo(() => sectorOptions, []);
+  const sizes = useMemo(() => companySizes, []);
+  const scope3 = useMemo(() => scope3Categories, []);
+
+  
+  const errors = form.formState.errors;
+
+  const fieldsConfig: ReadonlyArray<DynamicFieldProps<SupplierFormInputs>> = useMemo(() => ([
     {
       name: "name",
       label: "Name",
       kind: "text",
       placeholder: "Enter supplier name",
       formControlClassName: "border border-strong",
+      inputProps: {
+        "aria-invalid": !!errors.name,
+        "aria-describedby": "name-desc",
+        id: "supplier-name",
+      },
+      description: undefined,
     },
     {
       name: "contact",
@@ -179,6 +163,11 @@ export const AddSupplierForm = memo(function AddSupplierForm({
       kind: "email",
       placeholder: "Enter contact email",
       description: "Optional",
+      inputProps: {
+        "aria-invalid": !!errors.contact,
+        "aria-describedby": "contact-desc",
+        id: "supplier-contact",
+      },
     },
     {
       name: "sector",
@@ -186,6 +175,10 @@ export const AddSupplierForm = memo(function AddSupplierForm({
       kind: "select",
       placeholder: "Select sector",
       options: sectors,
+      inputProps: {
+        "aria-invalid": !!errors.sector,
+        id: "supplier-sector",
+      },
     },
     {
       name: "annualSpend",
@@ -193,7 +186,12 @@ export const AddSupplierForm = memo(function AddSupplierForm({
       kind: "text",
       placeholder: "Optional",
       description: "e.g. 125000",
-      inputProps: { inputMode: "numeric" },
+      inputProps: {
+        inputMode: "numeric",
+        "aria-invalid": !!errors.annualSpend,
+        "aria-describedby": "annualSpend-desc",
+        id: "supplier-annualSpend",
+      },
     },
     {
       name: "companySize",
@@ -201,6 +199,10 @@ export const AddSupplierForm = memo(function AddSupplierForm({
       kind: "select",
       placeholder: "Enter company size",
       options: sizes,
+      inputProps: {
+        "aria-invalid": !!errors.companySize,
+        id: "supplier-companySize",
+      },
     },
     {
       name: "scope3Category",
@@ -208,18 +210,30 @@ export const AddSupplierForm = memo(function AddSupplierForm({
       kind: "select",
       placeholder: "Select category",
       options: scope3,
+      inputProps: {
+        "aria-invalid": !!errors.scope3Category,
+        id: "supplier-scope3Category",
+      },
     },
     {
       name: "periodFrom",
       label: "Period From",
       kind: "date",
       placeholder: "dd/MM/YYYY",
+      inputProps: {
+        "aria-invalid": !!errors.periodFrom,
+        id: "supplier-periodFrom",
+      },
     },
     {
       name: "periodTo",
       label: "Period To",
       kind: "date",
       placeholder: "dd/MM/YYYY",
+      inputProps: {
+        "aria-invalid": !!errors.periodTo,
+        id: "supplier-periodTo",
+      },
     },
     {
       name: "goods",
@@ -227,8 +241,12 @@ export const AddSupplierForm = memo(function AddSupplierForm({
       kind: "textarea",
       placeholder: "e.g., Steel components, Cloud services",
       className: "md:col-span-2",
+      inputProps: {
+        "aria-invalid": !!errors.goods,
+        id: "supplier-goods",
+      },
     },
-  ];
+  ]), [errors.annualSpend, errors.companySize, errors.contact, errors.goods, errors.name, errors.periodFrom, errors.periodTo, errors.scope3Category, errors.sector, scope3, sectors, sizes]);
 
   return (
     <Card className="border border-strong shadow-sm gap-3">
@@ -243,11 +261,10 @@ export const AddSupplierForm = memo(function AddSupplierForm({
               <DynamicField<SupplierFormInputs> key={i} {...cfg} />
             ))}
 
-            {/* Footer Row */}
             <div className="md:col-span-2 flex items-center justify-between gap-3 pt-2">
               <div className="flex gap-2 ml-auto">
                 <Button
-                className="bg-yellow-600 text-white cursor-pointer"
+                  className="bg-yellow-600 text-white cursor-pointer"
                   type="button"
                   variant="secondary"
                   onClick={onReset}

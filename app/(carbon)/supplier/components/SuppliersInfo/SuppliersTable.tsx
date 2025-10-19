@@ -1,3 +1,4 @@
+// SuppliersTable.tsx
 "use client";
 
 import { Checkbox } from "@/components/ui/checkbox";
@@ -7,9 +8,11 @@ import axios from "axios";
 import Cookies from "js-cookie";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { normalizeSuppliers } from "../../lib/normalize";
+import { useSupplierEvents } from "../../lib/supplier-events";
 import type { ApiSupplier, ApiSuppliersResponse, Status, Supplier } from "../../lib/types";
 import Row from "./Row";
 import Toolbar from "./Toolbar";
+
 
 const SAMPLE: Supplier[] = [
   { id: "1", name: "HADY", contact: "hady215@gmail.com", region: "Aruba", sector: "cars", status: "Received", emissions: 1250 },
@@ -38,81 +41,79 @@ export default function SuppliersTable({
   const { addAlert } = useAlertActions();
 
 
+  const version = useSupplierEvents((s) => s.version);
+
   const rowsRef = useRef(rows);
   useEffect(() => {
     rowsRef.current = rows;
   }, [rows]);
-
 
   useEffect(() => {
     const controller = new AbortController();
     let isActive = true;
 
     (async () => {
-try {
-  setLoading(true);
-  setErr(null);
+      try {
+        setLoading(true);
+        setErr(null);
 
-  const token = Cookies.get("accessToken");
+        const token = Cookies.get("accessToken");
 
-  const res = await axios.get<ApiSuppliersResponse>(endpoint, {
-    signal: controller.signal,
-    headers: {
-      Accept: "application/json",
-      "Content-Type": "application/json",
-      ...(token ? { Authorization: `Bearer ${token}` } : {}),
-    },
-  });
+        const res = await axios.get<ApiSuppliersResponse>(endpoint, {
+          signal: controller.signal,
+          headers: {
+            Accept: "application/json",
+            "Content-Type": "application/json",
+            ...(token ? { Authorization: `Bearer ${token}` } : {}),
+          },
+        });
 
-  const apiRows = (res.data?.data?.suppliers ?? []) as readonly ApiSupplier[];
-  const normalized = normalizeSuppliers(apiRows);
+        const apiRows = (res.data?.data?.suppliers ?? []) as readonly ApiSupplier[];
+        const normalized = normalizeSuppliers(apiRows);
 
-  if (!isActive) return;
+        if (!isActive) return;
 
-  const prev = rowsRef.current;
-  const same =
-    prev.length === normalized.length &&
-    prev.every((p, i) =>
-      p.id === normalized[i].id &&
-      p.name === normalized[i].name &&
-      p.contact === normalized[i].contact &&
-      p.region === normalized[i].region &&
-      p.sector === normalized[i].sector &&
-      p.status === normalized[i].status &&
-      p.emissions === normalized[i].emissions
-    );
+        const prev = rowsRef.current;
+        const same =
+          prev.length === normalized.length &&
+          prev.every((p, i) =>
+            p.id === normalized[i].id &&
+            p.name === normalized[i].name &&
+            p.contact === normalized[i].contact &&
+            p.region === normalized[i].region &&
+            p.sector === normalized[i].sector &&
+            p.status === normalized[i].status &&
+            p.emissions === normalized[i].emissions
+          );
 
-  if (!same) setRows(normalized);
+        if (!same) setRows(normalized);
 
+        addAlert({
+          type: "success",
+          title: "Suppliers loaded",
+          description: `Fetched ${normalized.length} suppliers successfully.`,
+          duration: 2500,
+        });
+      } catch (e: any) {
+        if (e?.code === "ERR_CANCELED" || e?.name === "CanceledError") return;
 
-
-  addAlert({
-    type: "success",
-    title: "Suppliers loaded",
-    description: `Fetched ${normalized.length} suppliers successfully.`,
-    duration: 2500,
-  });
-} catch (e: any) {
-  if (e?.code === "ERR_CANCELED" || e?.name === "CanceledError") return;
-
-  setErr(e?.message || "Failed to fetch suppliers");
-  addAlert({
-    type: "error",
-    title: "Fetch failed",
-    description: e?.response?.data?.message || e?.message || "Unknown error",
-    duration: 4000,
-  });
-} finally {
-  if (isActive) setLoading(false);
-}
-
+        setErr(e?.message || "Failed to fetch suppliers");
+        addAlert({
+          type: "error",
+          title: "Fetch failed",
+          description: e?.response?.data?.message || e?.message || "Unknown error",
+          duration: 4000,
+        });
+      } finally {
+        if (isActive) setLoading(false);
+      }
     })();
 
     return () => {
       isActive = false;
       controller.abort();
     };
-  }, [endpoint, addAlert]);
+  }, [endpoint, addAlert, version]);
 
   const regions = useMemo(() => Array.from(new Set(rows.map((d) => d.region))), [rows]);
   const sectors = useMemo(() => Array.from(new Set(rows.map((d) => d.sector))), [rows]);
@@ -155,7 +156,7 @@ try {
   }, []);
 
   return (
-    <div className="rounded-xl border bg-white p-3 shadow-sm sm:p-4">
+    <div className="rounded-xl border bg-primary/10 p-3 shadow-sm sm:p-4">
       <Toolbar
         query={query} setQuery={setQuery}
         region={region} setRegion={setRegion} regions={regions}

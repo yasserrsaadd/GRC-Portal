@@ -11,8 +11,8 @@ export type TabValue = "add" | "info" | "estimator";
 
 function LoadingOverlay() {
   return (
-    <div className="pointer-events-none absolute inset-0 grid place-items-center rounded-lg bg-white/60 backdrop-blur-sm">
-      <div className="h-6 w-6 animate-spin rounded-full border-2 border-gray-400 border-t-transparent" />
+    <div className="pointer-events-none absolute inset-0 grid place-items-center rounded-lg bg-primary/20 backdrop-blur-sm h-[60vh]">
+      <div className="h-6 w-6 animate-spin rounded-full border-2 border-primary border-t-transparent" />
     </div>
   );
 }
@@ -27,7 +27,7 @@ export const TabsBar = memo(function TabsBar({ value, onValueChange }: TabsBarPr
   const prefersReducedMotion = useReducedMotion();
 
   const listClass =
-    "grid w-full grid-cols-3 gap-1 rounded-lg bg-white p-1.5 border-2 border-strong min-h-[8vh]";
+    "grid w-full grid-cols-3 gap-1 rounded-lg p-1.5 border-2 border-strong min-h-[8vh]";
 
   const triggerBase = [
     "relative w-full rounded-md px-6 py-3 text-sm font-medium",
@@ -80,7 +80,7 @@ export const TabsBar = memo(function TabsBar({ value, onValueChange }: TabsBarPr
               {value === t.key && (
                 <motion.span
                   layoutId="active-bg"
-                  className="absolute inset-0 rounded-md bg-success-soft"
+                  className="absolute inset-0 rounded-md bg-primary/20"
                   transition={
                     prefersReducedMotion
                       ? { duration: 0 }

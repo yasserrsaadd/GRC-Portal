@@ -24,6 +24,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useAlertActions } from "@/context/alert-context";
 import { api } from "../../lib/api";
+import { invalidateSuppliers } from "../../lib/supplier-events";
 import { ActionIcon } from "./ActionIcon";
 
 const editSchema = z.object({
@@ -95,6 +96,7 @@ export const EditSupplierAction = React.memo(function EditSupplierAction({
           });
 
           onUpdated?.(data);
+          invalidateSuppliers();
           setOpen(false);
         } catch (e: unknown) {
           const err = e as { response?: { data?: { message?: string } }; message?: string };

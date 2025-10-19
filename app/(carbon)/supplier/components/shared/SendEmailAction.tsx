@@ -23,6 +23,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { useAlertActions } from "@/context/alert-context";
 import { api } from "../../lib/api";
+import { invalidateSuppliers } from "../../lib/supplier-events";
 import { ActionIcon } from "./ActionIcon";
 
 const emailSchema = z.object({
@@ -38,7 +39,7 @@ export function SendEmailAction({ supplier }: { supplier: SupplierModel }) {
 
   const form = useForm<EmailForm>({
     resolver: zodResolver(emailSchema),
-    defaultValues: { to: supplier.contact, subject: "", body: "" }, // ← من contact
+    defaultValues: { to: supplier.contact, subject: "", body: "" },
   });
 
   const [sending, setSending] = React.useState(false);
@@ -46,13 +47,14 @@ export function SendEmailAction({ supplier }: { supplier: SupplierModel }) {
   const submit = form.handleSubmit(async (values) => {
     setSending(true);
     try {
-      await api.post(`/suppliers/${supplier.id}/email`, values);
+      await api.post(`/suppliers/send-email/${supplier.id}`, values);
       addAlert({
         type: "success",
         title: "Email sent",
         description: `Message sent to ${supplier.name}.`,
         duration: 3000,
       });
+      invalidateSuppliers();
       setOpen(false);
     } catch (e: any) {
       addAlert({

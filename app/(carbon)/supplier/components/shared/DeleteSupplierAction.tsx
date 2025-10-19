@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/alert-dialog";
 import { useAlertActions } from "@/context/alert-context";
 import { api } from "../../lib/api";
+import { invalidateSuppliers } from "../../lib/supplier-events";
 import { ActionIcon } from "./ActionIcon";
 
 type Supplier = { id: string; name: string };
@@ -31,6 +32,7 @@ export function DeleteSupplierAction({ supplier, onDeleted }: { supplier: Suppli
         duration: 3000,
       });
       onDeleted?.(supplier.id);
+      invalidateSuppliers();
     } catch (e: any) {
       addAlert({
         type: "error",
