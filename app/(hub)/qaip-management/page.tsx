@@ -9,7 +9,7 @@ import Standards from './_components/Standards/Standards';
 const tabs: { value: QAIPTabValue; label: string }[] = [
   { value: 'setup', label: 'Setup' },
   { value: 'standards', label: 'Standards' },
-  { value: 'dashboard', label: 'Dashboard' },
+  { value: 'dashboard', label: 'Conformance Intelligence' },
 ];
 
 type StandardsTabType = 'mapping' | 'gias' | 'uk-code';
