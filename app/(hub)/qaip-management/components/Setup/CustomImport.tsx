@@ -30,13 +30,13 @@ function CustomImport({ onImportComplete }: CustomImportProps) {
 
   return (
     <>
-      <div className="mt-2 mb-8 flex flex-col lg:flex-row justify-center items-center gap-4">
+      <div className="lg:w-1/3 lg:ml-auto  mb-8 flex flex-col md:flex-row justify-end items-center gap-5 pl-5">
         {/* Import Dialog */}
         <Dialog open={isImportOpen} onOpenChange={setIsImportOpen}>
           <DialogTrigger asChild>
             <Button
               variant="OUTLINED"
-              className="min-w-[326px] py-3 min-h-[52px] px-10 font-medium"
+              className="w-full md:w-1/2 font-medium text-[13px]"
               disabled={!hasUploadedFile}
             >
               Import Selected Framework
@@ -50,7 +50,7 @@ function CustomImport({ onImportComplete }: CustomImportProps) {
           <DialogTrigger asChild>
             <Button
               variant="PRIMARY"
-              className="min-w-[326px] py-3 min-h-[52px] px-10 font-medium relative flex justify-center items-center"
+              className="w-full md:w-1/2 font-medium relative flex justify-center items-center text-[13px] py-2.5"
             >
               <span className="flex items-center gap-2">
                 Upload Custom File
