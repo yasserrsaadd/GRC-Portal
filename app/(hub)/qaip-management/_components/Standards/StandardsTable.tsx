@@ -93,7 +93,7 @@ function StandardsTable() {
                 </TableCell>
 
                 {/* Standard */}
-                <TableCell className="py-4 text-center">
+                <TableCell className="py-4 text-center min-w-[200px] max-w-[450px] whitespace-normal break-words">
                   <div className="space-y-1">
                     <p className="font-bold">{standard.title}</p>
                     <p className="text-sm">{standard.description}</p>

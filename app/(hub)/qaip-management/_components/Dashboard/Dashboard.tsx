@@ -7,7 +7,7 @@ import QAIPIntelligence from './QAIPIntelligence';
 
 function Dashboard() {
   return (
-    <div>
+    <div className='border border-subtle p-4 rounded-md'>
       <Guide title="Conformance Intelligence" />
       <div className="mt-5 flex justify-end gap-2">
         <Button className='min-w-[130px] bg-[#055091] hover:bg-[#055091]/90'>Export</Button>

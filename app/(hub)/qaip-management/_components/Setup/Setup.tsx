@@ -7,6 +7,7 @@ import PracticeAssessment from './PracticeAssessment';
 
 interface SetupProps {
   onImportComplete?: () => void;
+  onNewAssessment?: (assessmentType: 'gias' | 'uk-code') => void;
 }
 
 const tabs: { value: StepTabValue; label: { title: string; text: string } }[] = [
@@ -33,10 +34,10 @@ const tabs: { value: StepTabValue; label: { title: string; text: string } }[] = 
   },
 ];
 
-function Setup({ onImportComplete }: SetupProps) {
+function Setup({ onImportComplete, onNewAssessment }: SetupProps) {
   const tabComponents: Record<StepTabValue, React.ReactElement> = {
-    giasAssessment: <GIASAssessment />,
-    practiceAssessment: <PracticeAssessment />,
+    giasAssessment: <GIASAssessment onNewAssessment={onNewAssessment} />,
+    practiceAssessment: <PracticeAssessment onNewAssessment={onNewAssessment} />,
     customImport: <CustomImport onImportComplete={onImportComplete} />,
   };
 

@@ -2,9 +2,9 @@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { QAIPTabValue } from '@/lib/types/qaip.types';
 import { useState } from 'react';
-import Dashboard from './components/Dashboard/Dashboard';
-import Setup from './components/Setup/Setup';
-import Standards from './components/Standards/Standards';
+import Dashboard from './_components/Dashboard/Dashboard';
+import Setup from './_components/Setup/Setup';
+import Standards from './_components/Standards/Standards';
 
 const tabs: { value: QAIPTabValue; label: string }[] = [
   { value: 'setup', label: 'Setup' },
@@ -12,22 +12,32 @@ const tabs: { value: QAIPTabValue; label: string }[] = [
   { value: 'dashboard', label: 'Dashboard' },
 ];
 
+type StandardsTabType = 'mapping' | 'gias' | 'uk-code';
+
 const Page = () => {
   const [activeTab, setActiveTab] = useState<QAIPTabValue>('setup');
+  const [activeStandardsTab, setActiveStandardsTab] = useState<StandardsTabType>('gias');
 
   const handleImportComplete = () => {
-    // Switch to standards tab after import completes
+    // Switch to standards tab with mapping tab active after import completes
+    setActiveStandardsTab('mapping');
+    setActiveTab('standards');
+  };
+
+  const handleNewAssessment = (assessmentType: 'gias' | 'uk-code') => {
+    // Switch to standards tab with the specific assessment tab active
+    setActiveStandardsTab(assessmentType);
     setActiveTab('standards');
   };
 
   const tabComponents: Record<QAIPTabValue, React.ReactElement> = {
-    setup: <Setup onImportComplete={handleImportComplete} />,
-    standards: <Standards />,
+    setup: <Setup onImportComplete={handleImportComplete} onNewAssessment={handleNewAssessment} />,
+    standards: <Standards activeTab={activeStandardsTab} onTabChange={setActiveStandardsTab} />,
     dashboard: <Dashboard />,
   };
 
   return (
-    <div className="px-8 pt-8">
+    <div className="px-8 pt-8 ">
       <h1 className="text-accent text-2xl font-bold">QAIP Management</h1>
 
       <Tabs

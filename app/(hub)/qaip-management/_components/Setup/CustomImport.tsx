@@ -1,7 +1,7 @@
 'use client';
 import { Button } from '@/components/common';
 import { Dialog, DialogTrigger } from '@/components/ui/dialog';
-import { data } from '@/data/QAIP';
+import { importData } from '@/data/QAIP';
 import { CheckCircle2 } from 'lucide-react';
 import { useState } from 'react';
 import { ImportDialog } from './ImportDialog';
@@ -63,7 +63,7 @@ function CustomImport({ onImportComplete }: CustomImportProps) {
           <UploadDialog onUploadComplete={handleUploadComplete} />
         </Dialog>
       </div>
-      <InfoCard data={data} />
+      <InfoCard data={importData} />
     </>
   );
 }
