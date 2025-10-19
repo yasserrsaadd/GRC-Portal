@@ -39,11 +39,13 @@ function PreviousAssessmentsDialog({
           <div className="overflow-x-auto">
             <table className="w-full border-collapse">
               <thead>
-                <tr className="border-b">
-                  <th className="text-left py-3 px-4 font-semibold text-gray-700">Date</th>
-                  <th className="text-left py-3 px-4 font-semibold text-gray-700">Name</th>
-                  <th className="text-center py-3 px-4 font-semibold text-gray-700">View Report</th>
-                  <th className="text-center py-3 px-4 font-semibold text-gray-700">
+                <tr className="border-b border-subtle">
+                  <th className="text-center py-3 px-4 font-semibold text-secondery">Date</th>
+                  <th className="text-center py-3 px-4 font-semibold text-secondery">Name</th>
+                  <th className="text-center py-3 px-4 font-semibold text-secondery">
+                    View Report
+                  </th>
+                  <th className="text-center py-3 px-4 font-semibold text-secondery">
                     Download Report
                   </th>
                 </tr>
@@ -51,9 +53,9 @@ function PreviousAssessmentsDialog({
               <tbody>
                 {assessments.length > 0 ? (
                   assessments.map((assessment) => (
-                    <tr key={assessment.id} className="border-b hover:bg-gray-50 transition-colors">
-                      <td className="py-3 px-4 text-gray-600">{assessment.date}</td>
-                      <td className="py-3 px-4 text-gray-800">{assessment.name}</td>
+                    <tr key={assessment.id} className="border-b border-subtle  transition-colors">
+                      <td className="py-3 px-4 text-secondery">{assessment.date}</td>
+                      <td className="py-3 px-4 text-secondery">{assessment.name}</td>
                       <td className="py-3 px-4 text-center">
                         <Button
                           variant="OUTLINED"
@@ -61,7 +63,7 @@ function PreviousAssessmentsDialog({
                           className="inline-flex items-center gap-2 px-4 py-2"
                         >
                           <Eye size={16} />
-                          View
+                          View report
                         </Button>
                       </td>
                       <td className="py-3 px-4 text-center">
@@ -71,7 +73,7 @@ function PreviousAssessmentsDialog({
                           className="inline-flex items-center gap-2 px-4 py-2"
                         >
                           <Download size={16} />
-                          Download
+                          Download report
                         </Button>
                       </td>
                     </tr>
