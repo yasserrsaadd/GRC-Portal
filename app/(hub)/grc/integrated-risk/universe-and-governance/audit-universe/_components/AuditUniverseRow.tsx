@@ -33,7 +33,7 @@ export function AuditUniverseRow({ item, index }: AuditUniverseRowProps) {
   };
 
   return (
-    <TableRow key={`${item.id}-${index}`} className="hover:bg-gray-50">
+    <TableRow key={`${item.id}-${index}`} className="hover:bg-gray-50 dark:hover:bg-[#55545479]">
       <TableCell className="font-medium text-gray-900 dark:text-gray-100">{item.id}</TableCell>
       <TableCell className="font-medium text-gray-900 dark:text-gray-100">{item.entity}</TableCell>
       <TableCell className="text-gray-600 dark:text-gray-400">{item.process}</TableCell>
@@ -51,8 +51,8 @@ export function AuditUniverseRow({ item, index }: AuditUniverseRowProps) {
           {item.riskLevel}
         </Badge>
       </TableCell>
-      <TableCell className="text-gray-600">{item.lastAudit}</TableCell>
-      <TableCell className="text-gray-600">{item.nextDue}</TableCell>
+      <TableCell className="text-gray-600 dark:text-gray-400">{item.lastAudit}</TableCell>
+      <TableCell className="text-gray-600 dark:text-gray-400">{item.nextDue}</TableCell>
       <TableCell>
         <Badge
           className={`${coverageStatusConfig.className} rounded font-normal flex items-center gap-1 w-fit border-none`}
@@ -67,7 +67,7 @@ export function AuditUniverseRow({ item, index }: AuditUniverseRowProps) {
             <Button
               variant="ghost"
               size="icon"
-              className="h-8 w-8 text-gray-600 hover:text-gray-700 hover:bg-gray-100"
+              className="h-8 w-8 text-gray-600 dark:text-gray-400 hover:text-gray-700 hover:bg-gray-100"
             >
               <MoreHorizontal className="h-4 w-4" />
             </Button>

@@ -13,7 +13,7 @@ export function AuditUniverseHeader() {
         href="/grc/integrated-risk/universe-and-governance/audit-universe/configure-fields"
         target="_blank"
         rel="noopener noreferrer"
-        className="flex items-center justify-center p-2 rounded-md text-gray-700 bg-gray-100"
+        className="flex items-center justify-center p-2 rounded-md text-gray-700 bg-[#F3F4F6]"
       >
         <Settings className="h-4 w-4 mr-2" />
         Configure Fields
