@@ -18,6 +18,8 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
+import { useAlert } from '@/context/alert-context';
+import Requests from '@/lib/api';
 import { cn } from '@/lib/utils';
 import { format } from 'date-fns';
 import { CalendarIcon, Plus } from 'lucide-react';
@@ -34,6 +36,7 @@ interface ActivityType {
 }
 
 function LogTimeEntry() {
+  const { addAlert } = useAlert();
   const [activityTypes, setActivityTypes] = useState<ActivityType[]>([
     { id: '1', name: 'Development' },
     { id: '2', name: 'Meeting' },
@@ -97,7 +100,7 @@ function LogTimeEntry() {
     return !Object.values(newErrors).some((error) => error !== '');
   };
 
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
     if (!validateForm()) {
       return;
     }
@@ -109,6 +112,15 @@ function LogTimeEntry() {
       hours_worked: parseFloat(formData.hours_worked) || 0.0,
       description: formData.description,
     };
+
+    try {
+      await Requests.TimeTracking.createNewEntry(submissionData);
+      addAlert({
+        title: 'Entry created successfully!',
+        type: 'success',
+        duration: 5000,
+      });
+    } catch (error) {}
 
     console.log('Form Data:', submissionData);
 
@@ -140,7 +152,7 @@ function LogTimeEntry() {
   return (
     <div className="bg-bg-lighter rounded-md border-border p-5">
       <div className="mb-8">
-        <h3 className="text-primary font-bold text-2xl">Log Time Entry</h3>
+        <h3 className="text-primary font-bold text-xl">Log Time Entry</h3>
       </div>
       <div className="space-y-6">
         {/* Date and Activity Type Row */}
