@@ -4,7 +4,7 @@ import type { StaticsCardProps } from '@/lib/types/stakeholder.types';
 function StaticsCard({ card }: { card: StaticsCardProps }) {
   const Icon = card.icon;
   return (
-    <div className="p-4 bg-blend-soft-light shadow-md rounded-md bg-white dark:bg-[#161616]">
+    <div className="p-4 bg-blend-soft-light shadow-md rounded-md bg-white dark:bg-bg-2">
       <div className="flex justify-between">
         <div style={{ backgroundColor: card.background }} className="rounded-md p-2">
           <Icon color={card.color} size={28} />

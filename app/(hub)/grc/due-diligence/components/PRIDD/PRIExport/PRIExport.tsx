@@ -47,7 +47,7 @@ function PRIExport() {
 
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
-          <div className="border border-subtle rounded-md p-5 mt-5 bg-white dark:bg-[#161616]">
+          <div className="border border-subtle rounded-md p-5 mt-5 bg-white dark:bg-bg-2">
             <div className="grid grid-cols-1 sm:grid-cols-2 text-start gap-5">
               {DATA_EXPORT.map((ele, groupIndex) => (
                 <FormField
@@ -85,7 +85,7 @@ function PRIExport() {
               ))}
             </div>
 
-            <div className="mt-12 p-3 rounded-md bg-[#07838F1A] text-start">
+            <div className="mt-12 p-3 rounded-md bg-primary-muted/20 text-start">
               <h4 className="font-semibold">PRI Principle 1 Alignment Status</h4>
               <div className="grid sm:grid-cols-3 gap-4 mt-3">
                 {alignmentStatus.map((ele, i) => (

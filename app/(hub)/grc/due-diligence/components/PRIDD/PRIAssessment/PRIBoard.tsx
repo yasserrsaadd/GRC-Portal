@@ -3,7 +3,7 @@ import ProgressBar from './ProgressBar';
 
 function PRIBoard() {
   return (
-    <div className="bg-white dark:bg-[#161616] border border-subtle rounded-md p-5">
+    <div className="bg-white dark:bg-bg-2 border border-subtle rounded-md p-5">
       <div className="flex gap-5 items-center justify-between">
         <div className="text-start">
           <h2 className="font-bold text-2xl">PRI-Aligned ESG Assessment</h2>
@@ -31,13 +31,13 @@ function PRIBoard() {
             <span
               className={`${
                 card.label === 'Total Assessments'
-                  ? 'text-[#07838F]'
+                  ? 'text-primary'
                   : card.label === 'Completed'
                     ? 'text-[#08B12D]'
                     : card.label === 'In Progress'
-                      ? 'text-[#FBB90D]'
+                      ? 'text-warning'
                       : card.label === 'Not Started'
-                        ? 'text-[#EA0B0B]'
+                        ? 'text-danger'
                         : ''
               } font-semibold text-[20px]`}
             >

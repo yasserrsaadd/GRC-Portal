@@ -142,7 +142,7 @@ function UploadEvidence({
   }, [handleDragIn, handleDragOut, handleDrop]);
 
   return (
-    <Card className="mt-3 border-2 border-subtle shadow-none border-dashed rounded-lg bg-white dark:bg-[#161619] dark:text-white">
+    <Card className="mt-3 border-2 border-subtle shadow-none border-dashed rounded-lg bg-white dark:bg-bg-2 dark:text-white">
       <CardContent className="p-0">
         <div
           ref={dropZoneRef}

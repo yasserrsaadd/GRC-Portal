@@ -82,7 +82,7 @@ function FeedbackTable({ feedbacks }: FeedbackTableProps) {
       cell: (info) => {
         const value = info.getValue();
         return (
-          <span className="block bg-[#F2F2F7] rounded-xl text-[#565E5E] py-1 px-4 capitalize min-w-[150px]">
+          <span className="block bg-bg-4 rounded-xl text-text-muted py-1 px-4 capitalize min-w-[150px]">
             {value.replaceAll('-', ' ')}
           </span>
         );
@@ -128,7 +128,7 @@ function FeedbackTable({ feedbacks }: FeedbackTableProps) {
       cell: (info) => {
         const value = info.getValue();
         return (
-          <span className="py-1 px-6 rounded-xl bg-[#218D39] text-white uppercase">{value}</span>
+          <span className="py-1 px-6 rounded-xl bg-success text-white uppercase">{value}</span>
         );
       },
     }),
@@ -196,7 +196,7 @@ function FeedbackTable({ feedbacks }: FeedbackTableProps) {
       />
       {/* Details Modal*/}
       <Dialog open={isDetailsOpen} onOpenChange={setIsDetailsOpen}>
-        <DialogContent className="max-w-[90%] sm:max-w-lg md:max-w-xl lg:max-w-2xl xl:max-w-3xl bg-white dark:bg-[#161616]">
+        <DialogContent className="max-w-[90%] sm:max-w-lg md:max-w-xl lg:max-w-2xl xl:max-w-3xl bg-white dark:bg-bg-2">
           <DialogHeader>
             <DialogTitle className="py-3 border-b border-subtle">Feedback Details</DialogTitle>
           </DialogHeader>

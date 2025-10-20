@@ -1,5 +1,5 @@
 import type { AxiosRequestConfig } from 'axios';
-import axios, { type AxiosError, type AxiosInstance, type AxiosResponse } from 'axios';
+import axios, { type AxiosError, type AxiosInstance, type AxiosResponse, type InternalAxiosRequestConfig } from 'axios';
 import Cookies from 'js-cookie';
 import envConfig from '../../config';
 
@@ -15,10 +15,17 @@ export interface AuthTokens {
   refreshToken?: string;
 }
 
+// Extended config to support skipping auth checks
+export interface ExtendedAxiosRequestConfig extends AxiosRequestConfig {
+  skipAuth?: boolean; // Skip adding auth token to request
+  skipAuthRefresh?: boolean; // Skip token refresh on 401
+  _retry?: boolean; // Internal flag for retry logic
+}
+
 interface QueuedRequest {
   resolve: (value: AxiosResponse) => void;
   reject: (error: any) => void;
-  config: AxiosRequestConfig;
+  config: ExtendedAxiosRequestConfig;
 }
 
 interface CacheEntry {
@@ -125,7 +132,12 @@ export class Request {
 
   private static setupInterceptors() {
     Request.axiosInstance.interceptors.request.use(
-      (config) => {
+      (config: InternalAxiosRequestConfig & { skipAuth?: boolean }) => {
+        // Skip adding auth token if skipAuth is true
+        if (config.skipAuth) {
+          return config;
+        }
+        
         const accessToken = Request.getAccessToken();
         if (accessToken) {
           config.headers = config.headers ?? {};
@@ -149,8 +161,10 @@ export class Request {
         return response;
       },
       async (error: AxiosError) => {
-        const originalRequest = error.config as AxiosRequestConfig & { _retry?: boolean };
-        if (error.response?.status === 401 && !originalRequest._retry) {
+        const originalRequest = error.config as ExtendedAxiosRequestConfig;
+        
+        // Skip token refresh if skipAuthRefresh is true or if already retried
+        if (error.response?.status === 401 && !originalRequest._retry && !originalRequest.skipAuthRefresh) {
           if (Request.isRefreshing) {
             return new Promise((resolve, reject) => {
               Request.failedQueue.push({ resolve, reject, config: originalRequest });
@@ -250,7 +264,7 @@ export class Request {
   public static async get<T = any>(
     url: string,
     params?: any,
-    config?: AxiosRequestConfig & { skipCache?: boolean },
+    config?: ExtendedAxiosRequestConfig & { skipCache?: boolean },
   ): Promise<ApiResponse<T>> {
     try {
       if (Request.config.cacheEnabled && !config?.skipCache) {
@@ -268,7 +282,7 @@ export class Request {
   public static async post<T = any>(
     url: string,
     data?: any,
-    config?: AxiosRequestConfig,
+    config?: ExtendedAxiosRequestConfig,
   ): Promise<ApiResponse<T>> {
     try {
       Request.cache.clearByPattern(url.split('/')[1] || url);
@@ -283,7 +297,7 @@ export class Request {
   public static async put<T = any>(
     url: string,
     data?: any,
-    config?: AxiosRequestConfig,
+    config?: ExtendedAxiosRequestConfig,
   ): Promise<ApiResponse<T>> {
     try {
       Request.cache.clearByPattern(url.split('/')[1] || url);
@@ -298,7 +312,7 @@ export class Request {
   public static async patch<T = any>(
     url: string,
     data?: any,
-    config?: AxiosRequestConfig,
+    config?: ExtendedAxiosRequestConfig,
   ): Promise<ApiResponse<T>> {
     try {
       Request.cache.clearByPattern(url.split('/')[1] || url);
@@ -310,7 +324,7 @@ export class Request {
   }
 
   @getInstance
-  public static async delete<T = any>(url: string, config?: AxiosRequestConfig): Promise<ApiResponse<T>> {
+  public static async delete<T = any>(url: string, config?: ExtendedAxiosRequestConfig): Promise<ApiResponse<T>> {
     try {
       Request.cache.clearByPattern(url.split('/')[1] || url);
       const response = await Request.axiosInstance.delete<T>(url, config);

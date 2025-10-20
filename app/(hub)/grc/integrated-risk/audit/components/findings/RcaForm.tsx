@@ -217,7 +217,7 @@ export default function RcaForm({
           </Button>
           <Button
             onClick={generateRCAData}
-            color="#07838F"
+            color="var(--primary)"
             className="flex items-center bg-accent"
           >
             AI Suggest {loading && <LoadingSpinner />}

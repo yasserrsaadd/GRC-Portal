@@ -36,23 +36,23 @@ function AnalysisCard({ card }: AnalysisCardProps) {
         <div>
           <h3 className="text-start font-semibold text-[22px]">{title}</h3>
           <div className="flex gap-2 mt-2">
-            <p className="px-3 py-1.5 text-[#0088FF] bg-[#D9EBFF] rounded-full text-[12px]">
+            <p className="px-3 py-1.5 text-info bg-[#D9EBFF] rounded-full text-[12px]">
               {category}
             </p>
             <p
               className={`px-3 py-1.5 ${
                 priority === 'Low Risk'
-                  ? 'text-[#FBB90D] bg-[#FFF8E7]'
+                  ? 'text-warning bg-warning-muted/20'
                   : priority === 'High Risk'
-                    ? 'bg-[#007AFF26] text-[#0088FF]'
+                    ? 'bg-info-muted/20 text-info'
                     : priority === 'Medium Risk'
-                      ? 'bg-[#F8CB5D59] text-[#9F651D]'
+                      ? 'bg-warning-muted/30 text-warning'
                       : ''
               } rounded-full text-[12px]`}
             >
               {priority}
             </p>
-            <p className="px-3 py-1.5 text-[#565E5E] bg-[#F2F2F7] rounded-full text-[12px]">
+            <p className="px-3 py-1.5 text-[#565E5E] bg-bg-4 rounded-full text-[12px]">
               {sector}
             </p>
           </div>
@@ -75,7 +75,7 @@ function AnalysisCard({ card }: AnalysisCardProps) {
 
       <div className="mt-4 text-start">
         <h4 className="font-semibold text-[22px]">AI Recommendation</h4>
-        <span className="block bg-[#07838F1A] p-3 rounded-md mt-2">{recommendation}</span>
+        <span className="block bg-primary-muted/20 p-3 rounded-md mt-2">{recommendation}</span>
       </div>
 
       <div className="mt-4">

@@ -16,7 +16,7 @@ interface ModulCardProps {
 
 const ModulCard: React.FC<ModulCardProps> = ({ module }) => {
     return (
-        <Link href={module.link} className="border-2 border-strong block min-h-[10rem] shadow-sm rounded-2xl p-4 py-4 relative">
+        <Link href={module.link} className="block min-h-[10rem] shadow-sm bg-gradient-to-t from-bg dark:border dark:border-border dark:hover:border-t-bg-lighter from-90% hover:from-50% hover:shadow-md transition-all to-bg-light rounded-2xl p-4 py-4 relative">
 
             {module.own != undefined && (
                 <div className={`absolute right-1.5 top-1.5 h-8 w-8 flex items-center justify-center rounded-full 
@@ -51,7 +51,6 @@ const ModulCard: React.FC<ModulCardProps> = ({ module }) => {
                         <p className="text-base">
                             {module.subtitle}
                         </p>
-
                     </div>
 
                     {
@@ -67,7 +66,6 @@ const ModulCard: React.FC<ModulCardProps> = ({ module }) => {
                 </div>
                 {/* Footer */}
             </div>
-
         </Link>
     )
 }

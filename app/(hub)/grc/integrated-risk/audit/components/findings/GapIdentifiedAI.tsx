@@ -56,22 +56,22 @@ const GapIdentifiedAI = ({handleChange,aiPrompt,close}:GapIdentifiedAIProps) => 
           &times;
         </button>
         <div>
-          <div className="text-lg flex items-center gap-2 bg-gradient-to-r from-[#2C5085] via-[#236D8B] to-[#12B6AD] bg-clip-text text-transparent font-semibold mb-4 text-start">
+          <div className="text-lg flex items-center gap-2 bg-gradient-to-r from-primary via-secondary to-primary bg-clip-text text-transparent font-semibold mb-4 text-start">
             <AIRecommendations />
-            <span className="lg:text-xl font-bold ms-2 bg-gradient-to-r from-[#2C5085] via-[#236D8B] to-[#12B6AD] text-transparent bg-clip-text ">
+            <span className="lg:text-xl font-bold ms-2 bg-gradient-to-r from-primary via-secondary to-primary text-transparent bg-clip-text ">
               Sustain AI
             </span>
           </div>
         </div>
-        <hr className="mb-4 h-[2px] w-full bg-gradient-to-r from-[#2C5A8C] via-[#1C889C] to-[#13B1A8]" />
+        <hr className="mb-4 h-[2px] w-full bg-gradient-to-r from-primary via-secondary to-primary" />
 
         <div className="flex justify-end gap-2 mb-4">
           <button
             onClick={gapIdentifiedAiFun}
             className={`cursor-pointer px-3 py-1 ${
               gapIdentifiedAiLoad
-                ? "bg-[#07838F1A] text-[#07838F]"
-                : "bg-gradient-to-r from-[#2C5A8C] via-[#1C889C] to-[#13B1A8] text-white"
+                ? "bg-primary-muted/20 text-primary"
+                : "bg-gradient-to-r from-primary via-secondary to-primary text-white"
             }  font-semibold rounded-md disabled:opacity-50`}
             disabled={gapIdentifiedAiLoad || gapIdentifiedOutPutType == ""}
           >
@@ -84,7 +84,7 @@ const GapIdentifiedAI = ({handleChange,aiPrompt,close}:GapIdentifiedAIProps) => 
             }}
             className={`cursor-pointer px-3 py-1  ${
               aiTextgapIdentified.length > 0
-                ? "bg-gradient-to-r from-[#2C5A8C] via-[#1C889C] to-[#13B1A8]"
+                ? "bg-gradient-to-r from-primary via-secondary to-primary"
                 : "bg-gray-400 cursor-not-allowed"
             } border-strong border font-semibold rounded-md `}
             disabled={aiTextgapIdentified.length === 0}
@@ -102,7 +102,7 @@ const GapIdentifiedAI = ({handleChange,aiPrompt,close}:GapIdentifiedAIProps) => 
         <div className="flex justify-between w-full">
           <div className="flex justify-center gap-2">
             <button
-              className={`px-3 py-1 border-[1px] border-[#CCCCCC] ${
+              className={`px-3 py-1 border-[1px] border-border ${
                 gapIdentifiedOutPutType == "refine" &&
                 "bg-accent text-white"
               } rounded-md cursor-pointer`}
@@ -112,7 +112,7 @@ const GapIdentifiedAI = ({handleChange,aiPrompt,close}:GapIdentifiedAIProps) => 
               {gapIdentifiedAiLoad ? "Loading..." : "Refine"}
             </button>
             <button
-              className={`px-3 py-1 border-[1px] border-[#CCCCCC] ${
+              className={`px-3 py-1 border-[1px] border-border ${
                 gapIdentifiedOutPutType == "shorten" &&
                 "bg-accent text-white"
               } rounded-md cursor-pointer`}
@@ -122,7 +122,7 @@ const GapIdentifiedAI = ({handleChange,aiPrompt,close}:GapIdentifiedAIProps) => 
               {gapIdentifiedAiLoad ? "Loading..." : "Shorten"}
             </button>
             <button
-              className={`px-3 py-1 border-[1px] border-[#CCCCCC] ${
+              className={`px-3 py-1 border-[1px] border-border ${
                 gapIdentifiedOutPutType == "lengthen" &&
                 "bg-accent text-white"
               } rounded-md cursor-pointer`}
@@ -172,9 +172,9 @@ export const AIRecommendations = ({ isColorWhite = false }) => {
               y2="5.46487"
               gradientUnits="userSpaceOnUse"
             >
-              <stop stopColor="#2C5A8C" />
-              <stop offset="0.46" stopColor="#1C889C" />
-              <stop offset="1" stopColor="#13B1A8" />
+              <stop stopColor="var(--primary)" />
+              <stop offset="0.46" stopColor="var(--secondary)" />
+              <stop offset="1" stopColor="var(--primary)" />
             </linearGradient>
             <linearGradient
               id="paint1_linear_4307_68821"
@@ -184,9 +184,9 @@ export const AIRecommendations = ({ isColorWhite = false }) => {
               y2="-0.527146"
               gradientUnits="userSpaceOnUse"
             >
-              <stop stopColor="#2C5A8C" />
-              <stop offset="0.46" stopColor="#1C889C" />
-              <stop offset="1" stopColor="#13B1A8" />
+              <stop stopColor="var(--primary)" />
+              <stop offset="0.46" stopColor="var(--secondary)" />
+              <stop offset="1" stopColor="var(--primary)" />
             </linearGradient>
             <linearGradient
               id="paint2_linear_4307_68821"
@@ -196,9 +196,9 @@ export const AIRecommendations = ({ isColorWhite = false }) => {
               y2="18.0139"
               gradientUnits="userSpaceOnUse"
             >
-              <stop stopColor="#2C5A8C" />
-              <stop offset="0.46" stopColor="#1C889C" />
-              <stop offset="1" stopColor="#13B1A8" />
+              <stop stopColor="var(--primary)" />
+              <stop offset="0.46" stopColor="var(--secondary)" />
+              <stop offset="1" stopColor="var(--primary)" />
             </linearGradient>
           </defs>
         )}

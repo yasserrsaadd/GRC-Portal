@@ -19,7 +19,7 @@ export default function MultiselectFilter({ setValue, value }) {
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
-      <PopoverTrigger asChild className="bg-white dark:bg-[#1E1E1E] border">
+      <PopoverTrigger asChild className="bg-white dark:bg-bg-3 border">
         <Button
           variant="ghost"
           className="font-semibold w-full hover:text-black hover:bg-[#d4d6d5] flex justify-center items-center cursor-pointer py-1 text-nowrap"

@@ -13,7 +13,7 @@ const iconComponents = {
 
 function AiValueBoard() {
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4  bg-white dark:bg-[#161616] border border-subtle rounded-md">
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4  bg-white dark:bg-bg-2 border border-subtle rounded-md">
       {ValueData.map((card, i) => {
         const IconComponent = iconComponents[card.icon as keyof typeof iconComponents];
         return (
@@ -32,7 +32,7 @@ function AiValueBoard() {
                 card.label === 'Total Value Potential'
                   ? 'text-[#34C759]'
                   : card.label === 'Active Analyses'
-                    ? 'text-[#0088FF]'
+                    ? 'text-info'
                     : card.label === 'Avg AI Score'
                       ? 'text-[#6155F5]'
                       : 'text-[#C33729]'

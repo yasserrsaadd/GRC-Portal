@@ -12,8 +12,6 @@ import { CiShare2 } from 'react-icons/ci';
 import { FaRegEdit } from 'react-icons/fa';
 import { IoEyeOutline } from 'react-icons/io5';
 
-
-
 const AssessmentDataTable = ({refetch}:{refetch: boolean}) => {
     const [loading, setLoading] = useState(false);
     const [assessmentData, setAssessmentData] = useState<any[]>([]);
@@ -44,22 +42,22 @@ const AssessmentDataTable = ({refetch}:{refetch: boolean}) => {
             <Table>
                 <TableHeader>
                     <TableRow>
-                        <TableHead className="text-left text-gray-800 dark:text-white">
+                        <TableHead className="text-left text-text">
                             Supplier Name
                         </TableHead>
-                        <TableHead className="text-left text-gray-800 dark:text-white">
+                        <TableHead className="text-left text-text">
                             Type
                         </TableHead>
-                        <TableHead className="text-left text-gray-800 dark:text-white">
+                        <TableHead className="text-left text-text">
                             Status
                         </TableHead>
-                        <TableHead className="text-left text-gray-800 dark:text-white">
+                        <TableHead className="text-left text-text">
                             Score
                         </TableHead>
-                        <TableHead className="text-left text-gray-800 dark:text-white">
+                        <TableHead className="text-left text-text">
                             Progress
                         </TableHead>
-                        <TableHead className="text-left text-gray-800 dark:text-white">
+                        <TableHead className="text-left text-text">
                             Actions
                         </TableHead>
                     </TableRow>
@@ -120,7 +118,7 @@ const AssessmentDataTable = ({refetch}:{refetch: boolean}) => {
                       ))
                     ) : (
                       <TableRow>
-                        <TableCell colSpan={6} className="text-center text-gray-400">
+                        <TableCell colSpan={6} className="text-center text-text-subtle">
                           No assessment data found.
                         </TableCell>
                       </TableRow>

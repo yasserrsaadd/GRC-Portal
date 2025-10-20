@@ -156,7 +156,7 @@ function NewAnalysisForm({ onClose }: NewAnalysisFormProps) {
                   {card.data.map((item) => (
                     <li key={item} className=" flex gap-1 items-center text-[11px]">
                       <span className="p-1">
-                        <IoMdCheckmark className="text-white bg-[#07838F] rounded-full p-0.5" />
+                        <IoMdCheckmark className="text-white bg-primary rounded-full p-0.5" />
                       </span>
                       {item}
                     </li>
@@ -169,11 +169,11 @@ function NewAnalysisForm({ onClose }: NewAnalysisFormProps) {
 
         <div className="mt-5">
           <h5 className="font-semibold text-secondery">AI Analysis Capabilities:</h5>
-          <ul className="mt-2 bg-[#E6F3F4] rounded-md p-2">
+          <ul className="mt-2 bg-primary-muted/20 rounded-md p-2">
             {capabilities.map((item) => (
               <li key={item} className="text-[11px] dark:text-[black] flex gap-1 items-center">
                 <span className="p-1">
-                  <IoMdCheckmark className="text-white bg-[#07838F] rounded-full p-0.5" />
+                  <IoMdCheckmark className="text-white bg-primary rounded-full p-0.5" />
                 </span>
                 {item}
               </li>

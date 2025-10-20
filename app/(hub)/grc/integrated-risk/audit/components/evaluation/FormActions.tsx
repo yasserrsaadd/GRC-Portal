@@ -12,7 +12,7 @@ export default function FormActions({ isSubmitting, onClear }: FormActionsProps)
       <Button
         type="button"
         variant="secondary"
-        className="bg-color-page hover:bg-color-page bg-[#ffab2e] text-white cursor-pointer"
+        className="bg-color-page hover:bg-color-page bg-warning text-white cursor-pointer"
         onClick={onClear}
       >
         <FiXCircle className="mr-2 size-4" /> Clear
@@ -20,7 +20,7 @@ export default function FormActions({ isSubmitting, onClear }: FormActionsProps)
       <Button
         type="submit"
         disabled={isSubmitting}
-        className="bg-color-page hover:bg-color-page text-color-primary bg-[#066e78] text-white cursor-pointer"
+        className="bg-color-page hover:bg-color-page text-color-primary bg-primary text-white cursor-pointer"
       >
         <FiSave className="mr-2 size-4" />{" "}
         {isSubmitting ? "Saving..." : "Save"}

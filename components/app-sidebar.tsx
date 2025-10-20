@@ -31,11 +31,12 @@ const data = {
 
 import { GetStart } from '@/lib/constants/SideBarComponents';
 import { useAuthStore } from '@/lib/stores/authStore';
+import { useState } from 'react';
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   // Note: I'm using state to show active item.
   // IRL you should use the url/router.
-  const [activeItem, setActiveItem] = React.useState<(typeof GetStart)[0] | null>(GetStart[0]);
+  const [activeItem, setActiveItem] = useState<(typeof GetStart)[0] | null>(GetStart[0]);
   const { setOpen } = useSidebar();
   const { user } = useAuthStore();
   const router = useRouter();
@@ -49,7 +50,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
       {/* This is the first sidebar */}
       {/* We disable collapsible and adjust width to icon. */}
       {/* This will make the sidebar appear as icons. */}
-      <Sidebar collapsible="none" className="w-[calc(var(--sidebar-width-icon)+25px)]! border-r">
+      <Sidebar collapsible="none" className="w-[calc(var(--sidebar-width-icon)+25px)]! border-r border-border">
         <SidebarHeader>
           <SidebarMenu>
             <SidebarMenuItem>
@@ -90,7 +91,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                       isActive={activeItem?.menuTitle === item.menuTitle}
                       className="px-2.5 md:px-2 justify-center [&>svg]:!size-7"
                     >
-                      <item.systemIcon color="" />
+                      <item.systemIcon />
                     </SidebarMenuButton>
                   </SidebarMenuItem>
                 ))}

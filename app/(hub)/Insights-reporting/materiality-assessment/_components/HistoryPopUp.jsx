@@ -146,7 +146,7 @@ function HistoryPopUp({ open, onOpenChange, assessmentType, children }) {
       <DialogTrigger asChild>
         {children}
       </DialogTrigger>
-      <DialogContent className="!max-w-none !w-[90vw] !h-[90vh] !max-h-none bg-white dark:bg-[#2d2d2d] p-5 m-0">
+      <DialogContent className="!max-w-none !w-[90vw] !h-[90vh] !max-h-none bg-white dark:bg-bg-3 p-5 m-0">
         <DialogHeader>
           <DialogTitle className="dark:text-white text-black">
             {assessmentType}
