@@ -1,18 +1,54 @@
 import { Button } from "@/components/common";
+import LoadingSpinner from "@/components/ui/LoadingSpinner";
+import { useAlert } from "@/context/alert-context";
+import Requests from "@/lib/api";
 import { AIIcon } from "@/public/assets/icons";
+import usePlanningStore from "@/store/audit/planningStore";
+import { useEffect, useState } from "react";
 import { AuditPlanForm } from "./AuditPlanForm";
 import CapacityPlanning from "./CapacityPlanning";
-import { EngagementsTable } from "./engagements/EngagementsTable";
 
 
-const plans = [
-  { id: 1, name: "FY24-25 Risk Audit Plan" },
-  { id: 2, name: "Ad Hoc Limited Reviews" },
-];
-
+import { Plan } from "@/lib/types/auditplanning.types";
+import EngagementsTable from "./engagements/EngagementsTable";
 
 
 export default function AuditPlanningPage() {
+  const { addAlert } = useAlert();
+  const {currentPlan,setCurrentPlan} = usePlanningStore()
+
+
+  const [plans, setPlans] = useState<Array<Plan>>([]);
+
+  const [loading, setLoading] = useState(false);
+
+  const getUsers = async () => {
+    setLoading(true);
+    try {
+      const res = await Requests.Audit.generalGet('plans');
+      setPlans(res.plans);
+      setCurrentPlan(res.plans[0]);
+    } catch (er) {
+      addAlert({
+        title: "An error occurred. Please try again." + er,
+        type: "error",
+        duration: 5000,
+      })
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  // INSERT_YOUR_CODE
+
+  useEffect(() => {
+    getUsers();
+    // eslint-disable-next-line
+  }, []);
+
+
+
+
   return (
     <div className="p-6 space-y-6 bg-color-page min-h-screen">
       {/* 
@@ -21,21 +57,30 @@ export default function AuditPlanningPage() {
       <AuditPlanHistory />
       <QualityAssuranceSection /> */}
 
+      
       <div className="flex lg:flex-row flex-col gap-6 h-full">
         <div className="w-[20%] p-2 border-r-2 border-border-strong">
-          <div>
+
+          <div
+            className="h-[70vh] overflow-y-auto scrollbar scrollbar-[width:6px] scrollbar-thumb-rounded scrollbar-thumb-border-border-strong pr-2"
+          >
+
             <h2 className="font-semibold text-lg mb-2">Audit Plans</h2>
-            <ul className="space-y-2">
-              {plans.map(plan => (
-                <li
+            {
+        loading && <LoadingSpinner />
+      }
+
+            <div className="space-y-2">
+              { plans && plans?.map(plan => (
+                <Button
                   key={plan.id}
-                  className="p-2 bg-section rounded hover:bg-primary/10 cursor-pointer transition"
-                  // onClick={() => setSelected(plan)}
+                  className={`${plan.id == currentPlan?.id ? 'bg-primary/10' : 'bg-section'} block w-full text-start p-2 rounded hover:bg-primary/10 cursor-pointer transition`}
+                  onClick={() => setCurrentPlan(plan)}
                 >
                   {plan.name}
-                </li>
+                </Button>
               ))}
-            </ul>
+            </div>
           </div>
         </div>
 
@@ -55,9 +100,9 @@ export default function AuditPlanningPage() {
               <div className="text-sm">Planned Time (hrs): <span className="font-semibold">{'totalPlannedHours'}</span></div>
             </div>
           </div>
-      <AuditPlanForm />
-      <CapacityPlanning />
-      <EngagementsTable />
+          <AuditPlanForm />
+          <CapacityPlanning />
+          <EngagementsTable />
         </div>
 
 

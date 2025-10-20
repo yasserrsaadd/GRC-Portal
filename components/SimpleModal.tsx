@@ -1,40 +1,55 @@
 import {
-  AlertDialog,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogFooter,
-  AlertDialogTitle,
-  AlertDialogTrigger
-} from "@/components/ui/alert-dialog";
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle
+} from "@/components/ui/dialog";
 import type React from "react";
-  
+import { useState } from "react";
+
 export function SimpleModal({
   children,
   Button,
   modalTitle,
+  isOpen,
+  onOpenChange,
 }: {
   children: React.ReactNode;
-    isOpen?: boolean;
-    Button: React.ReactNode;
-    modalTitle?: string;
+  isOpen?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  Button: React.ReactNode;
+  modalTitle?: string;
 }) {
+  const [open, setOpen] = useState(false);
+
+  // Use controlled or uncontrolled open state
+  const dialogOpen = typeof isOpen === "boolean" ? isOpen : open;
+  const handleOpenChange = onOpenChange ? onOpenChange : setOpen;
+
   return (
-    <AlertDialog >
-      <AlertDialogTrigger asChild>
-            {Button}
-      </AlertDialogTrigger>
-      <AlertDialogContent className='bg-inset border-strong p-2'>
-      <AlertDialogTitle>
-            {modalTitle}
-      </AlertDialogTitle>
-        {/* You can pass custom content as children */}
+    <Dialog open={dialogOpen} onOpenChange={handleOpenChange}>
+      <div onClick={() => handleOpenChange(true)} style={{ display: "inline-block" }}>
+        {Button}
+      </div>
+      <DialogContent
+        className="bg-page border-border-strong p-2"
+        style={{ maxHeight: "90vh", minWidth: '50%', overflowY: "auto" }}
+      >
+        <DialogTitle>
+          {modalTitle && <DialogTitle>{modalTitle}</DialogTitle>}
+        </DialogTitle>
+        <DialogHeader>
+          {modalTitle && <DialogTitle>{modalTitle}</DialogTitle>}
+        </DialogHeader>
         {children}
-        <AlertDialogFooter>
-          <AlertDialogCancel className="border-strong">Cancel</AlertDialogCancel>
-          {/* <AlertDialogAction>Continue</AlertDialogAction> */}
-        </AlertDialogFooter>
-      </AlertDialogContent>
-    </AlertDialog>
+        <DialogFooter>
+          <DialogClose asChild>
+            <button className="border border-strong px-4 py-2 rounded">Cancel</button>
+          </DialogClose>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
   );
 }
-  

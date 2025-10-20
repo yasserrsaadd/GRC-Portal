@@ -13,8 +13,22 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import usePlanningStore from "@/store/audit/planningStore";
 
 export function AuditPlanForm() {
+  const {currentPlan,setCurrentPlan} = usePlanningStore()
+
+
+  // INSERT_YOUR_CODE
+  const handleChange = (field: string, value: any) => {
+    if (!currentPlan) return;
+    setCurrentPlan({
+      ...currentPlan,
+      [field]: value,
+    });
+  };
+
+
   return (
     <Accordion
     type="single"
@@ -32,21 +46,55 @@ export function AuditPlanForm() {
 
                 <div className="flex flex-col gap-1">
                   <Label className="text-sm text-color-primary">Plan Name</Label>
-                  <Input placeholder="Plan Name" className="border-border-strong focus:border-none border outline-none focus:outline-none"/>
+                  <Input
+                    placeholder="Plan Name"
+                    className="border-border-strong focus:border-none border outline-none focus:outline-none"
+                    value={currentPlan?.name || ""}
+                    onChange={e => handleChange("name", e.target.value)}
+                  />
                 </div>
                 <div className="flex flex-col gap-1">
                   <Label className="text-sm text-color-primary">Plan Owner</Label>
-                  <Input placeholder="Plan Owner" className="border-border-strong focus:border-none border outline-none focus:outline-none"/>
+                  <Input
+                    placeholder="Plan Owner"
+                    className="border-border-strong focus:border-none border outline-none focus:outline-none"
+                    value={currentPlan?.kris || ""}
+                    onChange={e => handleChange("kris", e.target.value)}
+                  />
                 </div>
-
-              <div className="flex flex-col gap-1">
-                <Label className="text-sm text-color-primary">Start Year</Label>
-                <Input type="number" min="1900" max="2100" step="1" className="border-border-strong" placeholder="YYYY" />
-              </div>
-              <div className="flex flex-col gap-1">
-                <Label className="text-sm text-color-primary">End Year</Label>
-                <Input type="number" min="1900" max="2100" step="1" className="border-border-strong" placeholder="YYYY" />
-              </div>
+                <div className="flex flex-col gap-1">
+                  <Label className="text-sm text-color-primary">Start Year</Label>
+                  <Input
+                    type="number"
+                    min="1900"
+                    max="2100"
+                    step="1"
+                    className="border-border-strong"
+                    placeholder="YYYY"
+                    value={currentPlan?.year || ""}
+                    onChange={e => handleChange("year", Number(e.target.value))}
+                  />
+                </div>
+                <div className="flex flex-col gap-1">
+                  <Label className="text-sm text-color-primary">End Year</Label>
+                  <Input
+                    type="number"
+                    min="1900"
+                    max="2100"
+                    step="1"
+                    className="border-border-strong"
+                    placeholder="YYYY"
+                    value={
+                      currentPlan?.year
+                        ? Number(currentPlan.year) + 1
+                        : ""
+                    }
+                    onChange={e =>
+                      // Since we only have one year field, update start year accordingly
+                      handleChange("year", Number(e.target.value) - 1)
+                    }
+                  />
+                </div>
               </div>
 
                 <div className="mt-4 grid grid-cols-1 gap-6">
