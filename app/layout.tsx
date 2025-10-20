@@ -85,14 +85,14 @@ export default function layout({ children }: Props) {
 
         <AlertProvider position="bottom-right" /* defaultDuration left undefined => persist by default */>
           <AuthProvider>
-            <ProtectedRoute>
+            {/* <ProtectedRoute> */}
               <ThemeProvider>
                 <main className="w-full">
                   <div className="flex flex-1 flex-col gap-4 w-full">{children}</div>
                   <PopupProvider />
                 </main>
               </ThemeProvider>
-            </ProtectedRoute>
+            {/* </ProtectedRoute> */}
           </AuthProvider>
           <AlertContainer />
         </AlertProvider>

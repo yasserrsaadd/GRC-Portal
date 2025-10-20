@@ -45,11 +45,11 @@
      BACKGROUNDS - Neutral surfaces with subtle brand tint
      L: 98 → 90 (lightest to darkest) | C: 0.02 → 0.08 (very subtle)
   ────────────────────────────────────────────────────────────────────── */
-  --bg-1: oklch(0.99 0.01 196.03);      /* Lightest - overlays, cards */
-  --bg-2: oklch(0.98 0.02 196.03);      /* Page background */
-  --bg-3: oklch(0.96 0.04 196.03);      /* Default surface */
-  --bg-4: oklch(0.93 0.06 196.03);      /* Hover states */
-  --bg-5: oklch(0.90 0.08 196.03);      /* Active/pressed states */
+  --bg-1: oklch(0.95 0 0);      /* Lightest - overlays, cards */
+  --bg-2: oklch(0.93 0 0);      /* Page background */
+  --bg-3: oklch(0.91 0 0);      /* Default surface */
+  --bg-4: oklch(0.89 0 0);      /* Hover states */
+  --bg-5: oklch(0.87 0 0);      /* Active/pressed states */
   
   /* Legacy aliases for backwards compatibility */
   --bg-dark: var(--bg-4);
@@ -62,16 +62,16 @@
      --text on --bg-3 = 15.2:1 contrast (WCAG AAA ✓)
      --text-muted on --bg-3 = 4.8:1 contrast (WCAG AA ✓)
   ────────────────────────────────────────────────────────────────────── */
-  --text: oklch(0.18 0.02 196.03);           /* Primary text - very dark */
-  --text-muted: oklch(0.45 0.02 196.03);     /* Secondary text */
-  --text-subtle: oklch(0.60 0.02 196.03);    /* Tertiary text */
+  --text: oklch(0.15 0 0);           /* Primary text - very dark */
+  --text-muted: oklch(0.35 0 0);     /* Secondary text */
+  --text-subtle: oklch(0.60 0 0);    /* Tertiary text */
 
   /* ──────────────────────────────────────────────────────────────────────
      BORDERS - Subtle separation
   ────────────────────────────────────────────────────────────────────── */
-  --border: oklch(0.85 0.02 196.03);         /* Default borders */
-  --border-muted: oklch(0.92 0.01 196.03);   /* Subtle borders */
-  --border-strong: oklch(0.75 0.04 196.03);  /* Emphasized borders */
+  --border: oklch(0.65 0 0);         /* Default borders */
+  --border-muted: oklch(0.75 0 0);   /* Subtle borders */
+  --border-strong: oklch(0.55 0 0);  /* Emphasized borders */
 
   /* ──────────────────────────────────────────────────────────────────────
      BRAND COLORS - Primary identity
