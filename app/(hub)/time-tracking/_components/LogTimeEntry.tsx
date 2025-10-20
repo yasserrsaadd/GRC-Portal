@@ -1,0 +1,299 @@
+import { Button } from '@/components/ui/button';
+import { Calendar } from '@/components/ui/calendar';
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from '@/components/ui/dialog';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
+import { Textarea } from '@/components/ui/textarea';
+import { cn } from '@/lib/utils';
+import { format } from 'date-fns';
+import { CalendarIcon, Plus } from 'lucide-react';
+import { useState } from 'react';
+import {
+  SELECT_CONTENT_CLASS,
+  SELECT_ITEM_CLASS,
+  SELECT_TRIGGER_CLASS,
+} from './timeTrackingStyles';
+
+interface ActivityType {
+  id: string;
+  name: string;
+}
+
+function LogTimeEntry() {
+  const [activityTypes, setActivityTypes] = useState<ActivityType[]>([
+    { id: '1', name: 'Development' },
+    { id: '2', name: 'Meeting' },
+    { id: '3', name: 'Code Review' },
+    { id: '4', name: 'Testing' },
+  ]);
+
+  const [formData, setFormData] = useState({
+    date: new Date(),
+    activity_type: '',
+    engagement: '',
+    hours_worked: '0.0',
+    description: '',
+  });
+
+  const [errors, setErrors] = useState({
+    activity_type: '',
+    engagement: '',
+    // hours_worked: '',
+    description: '',
+  });
+
+  const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const [customActivityName, setCustomActivityName] = useState('');
+
+  const handleAddCustomActivity = () => {
+    if (customActivityName.trim()) {
+      const newActivity: ActivityType = {
+        id: Date.now().toString(),
+        name: customActivityName.trim(),
+      };
+      setActivityTypes([...activityTypes, newActivity]);
+      setFormData({ ...formData, activity_type: newActivity.id });
+      setCustomActivityName('');
+      setIsDialogOpen(false);
+    }
+  };
+
+  const validateForm = () => {
+    const newErrors = {
+      activity_type: '',
+      engagement: '',
+      // hours_worked: '',
+      description: '',
+    };
+
+    if (!formData.activity_type) {
+      newErrors.activity_type = 'Activity type is required';
+    }
+    if (!formData.engagement.trim()) {
+      newErrors.engagement = 'Engagement is required';
+    }
+    // if (!formData.hours_worked || parseFloat(formData.hours_worked) <= 0) {
+    //   newErrors.hours_worked = 'Hours worked must be greater than 0';
+    // }
+    if (!formData.description.trim()) {
+      newErrors.description = 'Description is required';
+    }
+
+    setErrors(newErrors);
+    return !Object.values(newErrors).some((error) => error !== '');
+  };
+
+  const handleSubmit = () => {
+    if (!validateForm()) {
+      return;
+    }
+
+    const submissionData = {
+      date: formData.date.toISOString(),
+      activity_type: activityTypes.find((at) => at.id === formData.activity_type)?.name || '',
+      engagement: formData.engagement,
+      hours_worked: parseFloat(formData.hours_worked) || 0.0,
+      description: formData.description,
+    };
+
+    console.log('Form Data:', submissionData);
+
+    // Reset form after submission
+    setFormData({
+      date: new Date(),
+      activity_type: '',
+      engagement: '',
+      hours_worked: '',
+      description: '',
+    });
+    setErrors({
+      activity_type: '',
+      engagement: '',
+      // hours_worked: '',
+      description: '',
+    });
+  };
+
+  const handleActivityTypeChange = (value: string) => {
+    if (value === 'add_custom') {
+      setIsDialogOpen(true);
+    } else {
+      setFormData({ ...formData, activity_type: value });
+      setErrors({ ...errors, activity_type: '' });
+    }
+  };
+
+  return (
+    <div className="bg-bg-lighter rounded-md border-border p-5">
+      <div className="mb-8">
+        <h3 className="text-primary font-bold text-2xl">Log Time Entry</h3>
+      </div>
+      <div className="space-y-6">
+        {/* Date and Activity Type Row */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="space-y-2">
+            <Label>Date</Label>
+            <Popover>
+              <PopoverTrigger asChild>
+                <Button
+                  variant="outline"
+                  className={cn('w-full justify-start text-left font-normal')}
+                >
+                  <CalendarIcon className="mr-2 h-4 w-4" />
+                  {format(formData.date, 'PPP')}
+                </Button>
+              </PopoverTrigger>
+              <PopoverContent className="w-auto p-0 bg-bg-light" align="start">
+                <Calendar
+                  mode="single"
+                  selected={formData.date}
+                  onSelect={(date) => setFormData({ ...formData, date: date || new Date() })}
+                  initialFocus
+                />
+              </PopoverContent>
+            </Popover>
+          </div>
+
+          <div className="space-y-2">
+            <Label htmlFor="engagement">Engagement *</Label>
+            <Input
+              id="engagement"
+              type="text"
+              value={formData.engagement}
+              onChange={(e) => {
+                setFormData({ ...formData, engagement: e.target.value });
+                setErrors({ ...errors, engagement: '' });
+              }}
+              className={errors.engagement ? 'border-danger' : ''}
+            />
+            {errors.engagement && <p className="text-sm text-danger">{errors.engagement}</p>}
+          </div>
+        </div>
+
+        {/* Engagement and Hours Worked Row */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="space-y-2">
+            <Label htmlFor="activity_type">Activity Type *</Label>
+            <Select value={formData.activity_type} onValueChange={handleActivityTypeChange}>
+              <SelectTrigger
+                id="activity_type"
+                className={`w-full ${errors.activity_type ? 'border-danger' : ''}  ${SELECT_TRIGGER_CLASS}`}
+              >
+                <SelectValue placeholder="Select activity type" />
+              </SelectTrigger>
+              <SelectContent className={SELECT_CONTENT_CLASS}>
+                {activityTypes.map((type) => (
+                  <SelectItem key={type.id} value={type.id} className={SELECT_ITEM_CLASS}>
+                    {type.name}
+                  </SelectItem>
+                ))}
+                <SelectItem value="add_custom" className="cursor-pointer">
+                  + Add Custom Activity Type
+                </SelectItem>
+              </SelectContent>
+            </Select>
+            {errors.activity_type && <p className="text-sm text-danger">{errors.activity_type}</p>}
+          </div>
+
+          <div className="space-y-2">
+            <Label htmlFor="hours_worked">Hours Worked *</Label>
+            <Input
+              id="hours_worked"
+              type="number"
+              step="0.5"
+              min="0"
+              placeholder="0.0"
+              value={formData.hours_worked}
+              onChange={(e) => {
+                setFormData({ ...formData, hours_worked: e.target.value });
+                // setErrors({ ...errors, hours_worked: '' });
+              }}
+              // className={errors.hours_worked ? 'border-red-500' : ''}
+            />
+            {/* {errors.hours_worked && (
+              <p className="text-sm text-red-500">{errors.hours_worked}</p>
+            )} */}
+          </div>
+        </div>
+
+        {/* Description */}
+        <div className="space-y-2">
+          <Label htmlFor="description">Description *</Label>
+          <Textarea
+            id="description"
+            rows={4}
+            value={formData.description}
+            onChange={(e) => {
+              setFormData({ ...formData, description: e.target.value });
+              setErrors({ ...errors, description: '' });
+            }}
+            className={errors.description ? 'border-danger' : ''}
+          />
+          {errors.description && <p className="text-sm text-danger">{errors.description}</p>}
+        </div>
+
+        {/* Action Buttons */}
+        <div className="flex justify-between items-center">
+          <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
+            <DialogTrigger asChild>
+              <Button variant="ghost" className="text-primary">
+                <Plus className="w-4 h-4 mr-1" />
+                Add Activity Type
+              </Button>
+            </DialogTrigger>
+            <DialogContent className="bg-bg-lighter">
+              <DialogHeader>
+                <DialogTitle className="border-b pb-3">Add Custom Activity Type</DialogTitle>
+              </DialogHeader>
+              <div className="">
+                <div className="space-y-2">
+                  <p className="font-medium mb-5 text-[13px]">
+                    Create a one-off or reusable activity (e.g., "Client Workshop", "Dev
+                    Debugging").
+                  </p>
+                  <Label htmlFor="custom_activity">Activity Type Name</Label>
+                  <Input
+                    id="custom_activity"
+                    value={customActivityName}
+                    onChange={(e) => setCustomActivityName(e.target.value)}
+                    placeholder="e.g., Documentation"
+                  />
+                </div>
+                {/* Buttons */}
+              </div>
+
+              <div className="flex justify-between mt-2">
+                <Button type="button" variant="outline" onClick={() => setIsDialogOpen(false)}>
+                  Cancel
+                </Button>
+                <Button type="button" onClick={handleAddCustomActivity}>
+                  Add
+                </Button>
+              </div>
+            </DialogContent>
+          </Dialog>
+
+          <Button type="button" onClick={handleSubmit}>
+            Submit
+          </Button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default LogTimeEntry;
