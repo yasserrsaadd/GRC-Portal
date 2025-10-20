@@ -76,7 +76,7 @@ export function SendEmailAction({ supplier }: { supplier: SupplierModel }) {
         </ActionIcon>
       </DialogTrigger>
 
-      <DialogContent className="sm:max-w-lg">
+      <DialogContent className="sm:max-w-lg bg-bg-3">
         <DialogHeader>
           <DialogTitle>Send email</DialogTitle>
           <DialogDescription>Send a quick message to the supplier.</DialogDescription>

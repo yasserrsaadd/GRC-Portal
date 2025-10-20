@@ -264,7 +264,7 @@ export const AddSupplierForm = memo(function AddSupplierForm({ onSubmitted }: Ad
             <div className="md:col-span-2 flex items-center justify-between gap-3 pt-2">
               <div className="flex gap-2 ml-auto">
                 <Button
-                  className="bg-yellow-600 text-white cursor-pointer"
+                  className="bg-yellow-600 hover:bg-yellow-600/80 text-white cursor-pointer"
                   type="button"
                   variant="secondary"
                   onClick={onReset}
@@ -274,7 +274,7 @@ export const AddSupplierForm = memo(function AddSupplierForm({ onSubmitted }: Ad
                 </Button>
                 <Button
                   type="submit"
-                  className="text-white bg-accent cursor-pointer"
+                  className="text-white bg-primary cursor-pointer"
                   disabled={loading}
                 >
                   {loading ? "Adding…" : "Add Supplier"}
