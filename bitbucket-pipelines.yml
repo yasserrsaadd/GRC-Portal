@@ -62,9 +62,6 @@ pipelines:
       - step:
           name: 'Run Cypress Tests'
           image: cypress/browsers:22.15.0
-          caches:
-            - node
-            - cypress
           script:
             - npm ci
             - npx wait-on http://localhost:3000
