@@ -1,11 +1,10 @@
-import React from 'react'
 import { PiSpinner } from 'react-icons/pi'
 
 const LoadingSpinner = () => {
   return (
-    <>
-        <PiSpinner className='animate-spin' />
-    </>
+    <div className='border-border-strong border-2 flex justify-center items-center rounded-sm w-6 h-6'>
+        <PiSpinner size={20} className='animate-spin text-primary' />
+    </div>
   )
 }
 
