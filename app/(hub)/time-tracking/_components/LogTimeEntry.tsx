@@ -20,6 +20,7 @@ import {
 import { Textarea } from '@/components/ui/textarea';
 import { useAlert } from '@/context/alert-context';
 import Requests from '@/lib/api';
+import { EntryData } from '@/lib/types/timetracking.types';
 import { cn } from '@/lib/utils';
 import { format } from 'date-fns';
 import { CalendarIcon, Plus } from 'lucide-react';
@@ -105,10 +106,11 @@ function LogTimeEntry() {
       return;
     }
 
-    const submissionData = {
+    const submissionData: EntryData = {
       date: formData.date.toISOString(),
-      activity_type: activityTypes.find((at) => at.id === formData.activity_type)?.name || '',
+      activity_type: activityTypes.find((act) => act.id === formData.activity_type)?.name || '',
       engagement: formData.engagement,
+      // hours_worked: formData.hours_worked,
       hours_worked: parseFloat(formData.hours_worked) || 0.0,
       description: formData.description,
     };
@@ -120,11 +122,14 @@ function LogTimeEntry() {
         type: 'success',
         duration: 5000,
       });
-    } catch (error) {}
+    } catch (error) {
+      addAlert({
+        title: 'Faild create entry!',
+        type: 'error',
+        duration: 5000,
+      });
+    }
 
-    console.log('Form Data:', submissionData);
-
-    // Reset form after submission
     setFormData({
       date: new Date(),
       activity_type: '',
@@ -135,7 +140,6 @@ function LogTimeEntry() {
     setErrors({
       activity_type: '',
       engagement: '',
-      // hours_worked: '',
       description: '',
     });
   };
@@ -150,12 +154,12 @@ function LogTimeEntry() {
   };
 
   return (
-    <div className="bg-bg-lighter rounded-md border-border p-5">
+    <div className="bg-bg-light rounded-md p-5">
       <div className="mb-8">
         <h3 className="text-primary font-bold text-xl">Log Time Entry</h3>
       </div>
       <div className="space-y-6">
-        {/* Date and Activity Type Row */}
+        {/* Date and Activity Type */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="space-y-2">
             <Label>Date</Label>
@@ -183,6 +187,7 @@ function LogTimeEntry() {
           <div className="space-y-2">
             <Label htmlFor="engagement">Engagement *</Label>
             <Input
+              placeholder="Enter engagement title"
               id="engagement"
               type="text"
               value={formData.engagement}
@@ -196,7 +201,7 @@ function LogTimeEntry() {
           </div>
         </div>
 
-        {/* Engagement and Hours Worked Row */}
+        {/* Engagement and Hours Worked */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="space-y-2">
             <Label htmlFor="activity_type">Activity Type *</Label>
@@ -226,19 +231,14 @@ function LogTimeEntry() {
             <Input
               id="hours_worked"
               type="number"
-              step="0.5"
+              step="0.1"
               min="0"
               placeholder="0.0"
               value={formData.hours_worked}
               onChange={(e) => {
                 setFormData({ ...formData, hours_worked: e.target.value });
-                // setErrors({ ...errors, hours_worked: '' });
               }}
-              // className={errors.hours_worked ? 'border-red-500' : ''}
             />
-            {/* {errors.hours_worked && (
-              <p className="text-sm text-red-500">{errors.hours_worked}</p>
-            )} */}
           </div>
         </div>
 
@@ -246,6 +246,7 @@ function LogTimeEntry() {
         <div className="space-y-2">
           <Label htmlFor="description">Description *</Label>
           <Textarea
+            placeholder="Add notes..."
             id="description"
             rows={4}
             value={formData.description}

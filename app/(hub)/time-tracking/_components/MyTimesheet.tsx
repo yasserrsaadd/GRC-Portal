@@ -21,7 +21,7 @@ function MyTimesheet() {
   }, []);
 
   return (
-    <div className="mt-5 bg-bg-lighter p-5 border-border rounded-md">
+    <div className="mt-5 bg-bg-light p-5 rounded-md">
       <h3 className="text-primary text-xl font-bold">My Timesheet – Week of 06 – 12 Oct 2025</h3>
     </div>
   );

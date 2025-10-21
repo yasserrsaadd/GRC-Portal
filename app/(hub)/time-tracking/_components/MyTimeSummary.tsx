@@ -1,4 +1,4 @@
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
 import Requests from '@/lib/api';
 import { useEffect, useState } from 'react';
 import {
@@ -68,73 +68,50 @@ function MyTimeSummary() {
   }));
 
   return (
-    <div className="mt-5 bg-bg-lighter rounded-md p-5">
+    <div className="mt-5 bg-bg-light rounded-md p-5">
       <h3 className="text-xl text-primary font-bold">My Time Summary</h3>
 
       <div className="mt-5">
         {/* Summary Cards */}
         <div className="grid grid-cols-4 gap-4 mb-6">
-          <Card>
-            <CardHeader className="pb-3">
-              <CardTitle className="text-sm font-medium text-gray-600">
-                Total Hours This Week
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold text-primary">{summary.total_hours_week}h</div>
-            </CardContent>
-          </Card>
+          <div className="text-center">
+            <p className='text-text-muted'>Total Hours This Week</p>
+            <p className="font-medium">{summary.total_hours_week}</p>
+          </div>
 
-          <Card>
-            <CardHeader className="pb-3">
-              <CardTitle className="text-sm font-medium text-gray-600">
-                Total Hours This Month
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold text-primary">{summary.total_hours_month}h</div>
-            </CardContent>
-          </Card>
+          <div className="text-center">
+            <p className='text-text-muted'>Total Hours This Month</p>
+            <p className="font-medium">{summary.total_hours_month}</p>
+          </div>
 
-          <Card>
-            <CardHeader className="pb-3">
-              <CardTitle className="text-sm font-medium text-gray-600">Pending Approvals</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold text-yellow-600">{summary.pending_approvals}</div>
-            </CardContent>
-          </Card>
+          <div className="text-center">
+            <p className='text-text-muted'>Pending Approvals</p>
+            <p className="font-medium">{summary.pending_approvals}</p>
+          </div>
 
-          <Card>
-            <CardHeader className="pb-3">
-              <CardTitle className="text-sm font-medium text-gray-600">Approved</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold text-green-600">{summary.approved_approvals}</div>
-            </CardContent>
-          </Card>
+          <div className="text-center">
+            <p className='text-text-muted'>Approved</p>
+            <p className="font-medium">{summary.approved_approvals}</p>
+          </div>
         </div>
 
         {/* Chart */}
-        <Card>
-          <CardHeader>
-            <CardTitle>Top Engagements This Month</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <ResponsiveContainer width="100%" height={300}>
+        <Card className="border-0 shadow-none p-0">
+          <CardContent className="p-0">
+            <ResponsiveContainer width="100%" height={400}>
               <BarChart data={chartData} margin={{ top: 20, right: 30, left: 20, bottom: 60 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
                 <XAxis
                   dataKey="name"
-                  angle={-45}
-                  textAnchor="end"
-                  height={100}
+                  angle={0}
+                  textAnchor="middle"
+                  // height={100}
                   interval={0}
                   tick={{ fontSize: 12 }}
                 />
                 <YAxis
-                  domain={[0, 9]}
-                  ticks={[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]}
+                  domain={[0, 50]}
+                  ticks={[0, 10, 20, 30, 40, 50]}
                   label={{ value: 'Hours', angle: -90, position: 'insideLeft' }}
                 />
                 <Tooltip />

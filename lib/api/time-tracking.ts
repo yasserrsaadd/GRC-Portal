@@ -1,3 +1,4 @@
+import { EntryData } from '../types/timetracking.types';
 import Request from './request';
 
 class TimeTracking {
@@ -6,7 +7,7 @@ class TimeTracking {
     return response.data;
   }
 
-  async createNewEntry(entryData) {
+  async createNewEntry(entryData: EntryData) {
     const response = await Request.post('/decision-sight/time-tracking', entryData);
     return response.data;
   }
