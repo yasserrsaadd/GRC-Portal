@@ -1,122 +1,135 @@
 // components/AuditPlanForm.tsx
 "use client";
 
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/common";
+import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
-import { AuditPlanActions } from "./AuditPlanActions";
-import { AuditPlanInsights } from "./AuditPlanInsights";
-import { AuditPlanRiskNote } from "./AuditPlanRiskNote";
+
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+import usePlanningStore from "@/store/audit/planningStore";
 
 export function AuditPlanForm() {
+  const {currentPlan,setCurrentPlan} = usePlanningStore()
+
+
+  // INSERT_YOUR_CODE
+  const handleChange = (field: string, value: any) => {
+    if (!currentPlan) return;
+    setCurrentPlan({
+      ...currentPlan,
+      [field]: value,
+    });
+  };
+
+
   return (
-    <Card className="mt-6 bg-color-page border rounded-lg shadow-sm">
-      <CardHeader className="flex flex-row items-center justify-between mb-2">
-        <CardTitle className="text-2xl font-bold text-link">
-          Risk-Based Periodic Audit Plan
-        </CardTitle>
-        <AuditPlanInsights />
-      </CardHeader>
+    <Accordion
+    type="single"
+    collapsible
+    className="w-full"
+    defaultValue="item-1"
+  >
+    <AccordionItem value="item-1">
+      <AccordionTrigger className="border-b-2 mb-3 border-border-strong">Overview</AccordionTrigger>
+      <AccordionContent className="flex flex-col gap-4 text-balance">
+          <Card className="bg-color-page border-border-strong border rounded-lg shadow-sm">
+            <CardContent>
+              {/* Inputs */}
+              <div className="grid grid-cols-1 lg:grid-cols-4 gap-4">
 
-      <CardContent>
-        {/* Inputs */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          <div className="flex flex-col gap-1">
-            <Label className="text-sm text-color-primary border-focus">Plan Year/s</Label>
-            <Select defaultValue="2025" >
-              <SelectTrigger className="w-full">
-                <SelectValue placeholder="Select Year" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="2025">Plan Year 2025</SelectItem>
-              </SelectContent>
-            </Select>
-          </div>
+                <div className="flex flex-col gap-1">
+                  <Label className="text-sm text-color-primary">Plan Name</Label>
+                  <Input
+                    placeholder="Plan Name"
+                    className="border-border-strong focus:border-none border outline-none focus:outline-none"
+                    value={currentPlan?.name || ""}
+                    onChange={e => handleChange("name", e.target.value)}
+                  />
+                </div>
+                <div className="flex flex-col gap-1">
+                  <Label className="text-sm text-color-primary">Plan Owner</Label>
+                  <Input
+                    placeholder="Plan Owner"
+                    className="border-border-strong focus:border-none border outline-none focus:outline-none"
+                    value={currentPlan?.kris || ""}
+                    onChange={e => handleChange("kris", e.target.value)}
+                  />
+                </div>
+                <div className="flex flex-col gap-1">
+                  <Label className="text-sm text-color-primary">Start Year</Label>
+                  <Input
+                    type="number"
+                    min="1900"
+                    max="2100"
+                    step="1"
+                    className="border-border-strong"
+                    placeholder="YYYY"
+                    value={currentPlan?.year || ""}
+                    onChange={e => handleChange("year", Number(e.target.value))}
+                  />
+                </div>
+                <div className="flex flex-col gap-1">
+                  <Label className="text-sm text-color-primary">End Year</Label>
+                  <Input
+                    type="number"
+                    min="1900"
+                    max="2100"
+                    step="1"
+                    className="border-border-strong"
+                    placeholder="YYYY"
+                    value={
+                      currentPlan?.year
+                        ? Number(currentPlan.year) + 1
+                        : ""
+                    }
+                    onChange={e =>
+                      // Since we only have one year field, update start year accordingly
+                      handleChange("year", Number(e.target.value) - 1)
+                    }
+                  />
+                </div>
+              </div>
 
-          <div className="flex flex-col gap-1">
-            <Label className="text-sm text-color-primary">Plan Name</Label>
-            <Input placeholder="Plan Name" className="border-focus focus:border-none border outline-none focus:outline-none"/>
-          </div>
-        </div>
+                <div className="mt-4 grid grid-cols-1 gap-6">
+                  <div className="flex flex-col gap-1">
+                    <Label className="text-sm font-semibold text-color-primary">
+                      Plan Objectives
+                    </Label>
+                    <Textarea
+                      placeholder="Summarize key objectives for the plan"
+                      className="h-20 resize-none border-border-strong"
+                    />
+                  </div>
+                  <div className="flex flex-col gap-1">
+                    <Label className="text-sm font-semibold text-color-primary">
+                      Methodology Summary
+                    </Label>
+                    <Textarea
+                      placeholder="Describe how risk and strategy drive the plan"
+                      className="h-20 resize-none border-border-strong"
+                    />
+                  </div>
+                </div>
+              {/* Stats */}
 
-          <div className="mt-4 grid grid-cols-1 lg:grid-cols-2 gap-4">
-            <div className="relative">
-            <Label className="text-sm text-color-primary">
-            Executive Summary & Objectives
-          </Label>
-          <Textarea placeholder="Executive Summary & Objectives" className="h-20 resize-none border-focus" />
-            </div>
-              {/* Capacity Planning */}
-          <div className="w-full">
-          <div className="grid grid-cols-2 gap-2">
-                        <div className="flex flex-col gap-1">
-            <Label className="text-sm text-color-primary">Employees (FTE)</Label>
-            <Input type="number" placeholder="Employees e.g. 1" className="border-focus"/>
+              {/* Actions */}
+              <div className="flex items-center justify-end gap-3 mt-6">
+            <Button className="bg-primary text-color-primary">Save</Button>
+            <Button className="bg-primary text-color-primary">Duplicate</Button>
           </div>
-          <div className="flex flex-col gap-1">
-            <Label className="text-sm text-color-primary">Annual Hours</Label>
-            <Input type="number" placeholder="Annual Hours e.g. 200" className="border-focus"/>
-          </div>
-          </div>
-
-          <div className="flex flex-col gap-1 w-full mt-2">
-            <Label className="text-sm text-color-primary">Planned Days</Label>
-            <Input type="text" placeholder="Planned: 150 days" className="w-full border-focus"/>
-          </div>
-        </div>
-        </div>
-        {/* Stats */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mt-4">
-          <Card className="border border-focus rounded-md p-4 text-center">
-            <p className="text-lg font-semibold">0.0 %</p>
-            <p className="text-sm text-color-primary">Utilization</p>
+            </CardContent>
           </Card>
-          <Card className="border border-focus rounded-md p-4 text-center">
-            <p className="text-lg font-semibold">0</p>
-            <p className="text-sm text-color-primary">Buffer Hours</p>
-          </Card>
-        </div>
 
-        {/* Method + Strategic Alignment */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mt-4">
-          <div className="flex flex-col gap-1">
-            <Label className="text-sm text-color-primary">Method</Label>
-            <Select defaultValue="risk">
-              <SelectTrigger className="border-focus">
-                <SelectValue placeholder="Select Method" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="risk">Risk-Based (IIA Std 9.4)</SelectItem>
-              </SelectContent>
-            </Select>
-          </div>
+      </AccordionContent>
+    </AccordionItem>
 
-          <div className="flex flex-col gap-1">
-            <Label className="text-sm text-color-primary">
-              Strategic Alignment / KRIs
-            </Label>
-            <Input type="text" placeholder="Enter Strategic Alignment" className="border-focus"/>
-          </div>
-        </div>
-
-        {/* Risk Note */}
-        <div className="mt-4">
-          <AuditPlanRiskNote />
-        </div>
-
-        {/* Actions */}
-        <div className="mt-4">
-          <AuditPlanActions />
-        </div>
-      </CardContent>
-    </Card>
+  </Accordion>
   );
 }
