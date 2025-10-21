@@ -50,8 +50,12 @@ const Page = () => {
         >
           <TabsList className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 w-full h-full gap-2 border border-subtle p-2 bg-white dark:bg-bg-2 text-muted">
             {tabs.map((tab) => (
-              <TabsTrigger key={tab.value} value={tab.value} className={triggerClass}>
-                {tab.label}
+              <TabsTrigger key={tab.value} value={tab.value} className={triggerClass} 
+              className={`${triggerClass} tab-${tab.value}`}>
+                {tab.label} 
+                 
+
+                
               </TabsTrigger>
             ))}
           </TabsList>
