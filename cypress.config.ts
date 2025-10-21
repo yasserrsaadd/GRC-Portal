@@ -18,7 +18,8 @@ export default defineConfig({
 
     },
 
-      baseUrl: "https://staging.portal.sustaingrc.com", // ✅ your local dev server URL
+      baseUrl: "https://staging.portal.sustaingrc.com", //Staging server URL
+      // baseUrl: "http://localhost:3000/", // local dev server URL
 
   },
 });

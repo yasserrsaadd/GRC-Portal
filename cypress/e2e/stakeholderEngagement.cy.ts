@@ -15,19 +15,19 @@ describe('Stakeholder Engagement', () => {
 
   it('The Stakeholder Interactions table exists in Stakeholder Interactions tab', () => {
     // Wait until tab is visible, then click
-     cy.get('.tab-interactions', { timeout: 10000 }).should('be.visible').click();
+cy.get('[data-cy="tab-interactions"]', { timeout: 10000 }).should('be.visible').click();
      cy.get('table', { timeout: 10000 }).should('exist').should('be.visible');
     });
 
   it('The Inidents table exists in the Incidents Manaagement tab', () => {
     // Wait until tab is visible, then click
-    cy.get('.tab-incidents', { timeout: 10000 }).should('be.visible').click();
+    cy.get('[data-cy="tab-incidents"]', { timeout: 10000 }).should('be.visible').click();
     cy.get('table', { timeout: 10000 }).should('exist').should('be.visible'); 
   });
 
 it('the feedback tab Content exists', () => {
     // Wait until tab is visible, then click
-    cy.get('.tab-feedback', { timeout: 10000 }).should('be.visible').click();
+    cy.get('[data-cy="tab-feedback"]', { timeout: 10000 }).should('be.visible').click();
     cy.contains('Pending Response', { timeout: 10000 }).should('be.visible');
     cy.contains('Total Feedback Items').should('be.visible');
     cy.contains('Avg Statisfaction Score').should('be.visible');
@@ -43,13 +43,13 @@ it('the feedback tab Content exists', () => {
 
   it('the Questionnaire tab Content exists', () => {
     // Wait until tab is visible, then click
-    cy.get('.tab-questionnaire', { timeout: 10000 }).should('be.visible').click();
+    cy.get('[data-cy="tab-questionnaire"]', { timeout: 10000 }).should('be.visible').click();
     cy.contains('Create Questionnaire', { timeout: 10000 }).should('be.visible');
   });
 
   it('the Interaction Analytics tab Content exists', () => {
     // Wait until tab is visible, then click
-    cy.get('.tab-analytics', { timeout: 10000 }).should('be.visible').click();
+    cy.get('[data-cy="tab-analytics"]', { timeout: 10000 }).should('be.visible').click();
     cy.contains('Sentiment Trend Over Time', { timeout: 10000 }).should('be.visible');
     cy.contains('Stakeholder Group Distribution').should('be.visible');
     cy.contains('ESG Distribution').should('be.visible');
