@@ -187,6 +187,8 @@ export const useAuthStore = create<AuthState>()(
             }),
             // Add hydration to restore tokens on page load
             onRehydrateStorage: () => (state) => {
+                console.log('Rehydrated auth store from storage');
+                console.log(state?.accessToken);
                 if (state?.accessToken && state?.user && state?.isAuthenticated) {
                     // Restore tokens to cookies when rehydrating
                     const rememberMe = typeof window !== 'undefined' && localStorage.getItem('auth:remember') === '1';

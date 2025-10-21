@@ -25,12 +25,12 @@ const usePopupContext = () => {
 };
 
 const sizeClasses = {
-  xs: 'max-w-xs',
-  sm: 'max-w-md',
-  md: 'max-w-lg',
-  lg: 'max-w-3xl',
-  xl: 'max-w-6xl',
-  full: 'max-w-[95vw] max-h-[95vh]',
+  xs: 'min-w-xs',
+  sm: 'min-w-md',
+  md: 'min-w-lg',
+  lg: 'min-w-3xl',
+  xl: 'min-w-6xl',
+  full: 'min-w-[95vw] min-h-[95vh]',
 };
 
 const positionClasses = {
@@ -93,7 +93,7 @@ function PopupRoot({ id, options, children }: PopupProps) {
           <Dialog.Overlay asChild>
             <motion.div
               className={cn(
-                'fixed inset-0 bg-black/50',
+                'fixed inset-0 bg-black/50 ',
                 blur && 'backdrop-blur-sm',
                 customClasses.overlay,
               )}
@@ -112,6 +112,7 @@ function PopupRoot({ id, options, children }: PopupProps) {
                   'fixed bg-bg-2 rounded-lg shadow-xl',
                   'border border-border',
                   'flex flex-col overflow-hidden',
+                  'max-h-[95vh]',
                   sizeClasses[size],
                   positionClasses[position],
                   type === 'confirmation' && 'border-warning',

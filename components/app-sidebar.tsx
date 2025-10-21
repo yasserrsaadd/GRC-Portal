@@ -20,15 +20,6 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import * as React from 'react';
 
-// This is sample data
-const data = {
-  user: {
-    name: 'Mohamed Ali',
-    email: 'm@example.com',
-    avatar: '/avatars/shadcn.jpg',
-  },
-};
-
 import { GetStart } from '@/lib/constants/SideBarComponents';
 import { useAuthStore } from '@/lib/stores/authStore';
 import { useState } from 'react';
@@ -89,9 +80,9 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                         setOpen(true);
                       }}
                       isActive={activeItem?.menuTitle === item.menuTitle}
-                      className="px-2.5 md:px-2 justify-center [&>svg]:!size-7"
+                      className="px-2.5 md:px-2 justify-center [&>svg]:!size-6"
                     >
-                      <item.systemIcon />
+                      <item.systemIcon className="text-primary" />
                     </SidebarMenuButton>
                   </SidebarMenuItem>
                 ))}
