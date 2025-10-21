@@ -12,27 +12,35 @@ import {
   DropdownMenuLabel,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import React from "react";
 
-export default function TableActions({ actions = [] ,}: { actions: { label: string; handler: () => void; disabled?: boolean }[] }) {
-  const handleAction = (handler: () => void) => {
-    handler();
+export default function TableActions({ actions = [] ,selectTitle}: { 
+  actions: { label: string | React.ReactElement; onClick: () => void; disabled?: boolean }[] ,
+  selectTitle?: string
+}) {
+  const handleAction = (onClick: () => void) => {
+    onClick();
   };
 
   return (
     <>
       <DropdownMenu modal={false}>
-        <DropdownMenuTrigger asChild>
+        <DropdownMenuTrigger asChild className="bg-bg-light">
           <Button variant="outline" aria-label="Open menu" size="icon-sm">
             <MoreHorizontalIcon />
           </Button>
         </DropdownMenuTrigger>
-        <DropdownMenuContent className="w-40" align="end">
-          <DropdownMenuLabel>File Actions</DropdownMenuLabel>
+        <DropdownMenuContent className="w-fit bg-bg-light" align="end">
+          {
+            selectTitle &&
+            <DropdownMenuLabel>{selectTitle || 'Actions'}</DropdownMenuLabel>
+          }
           <DropdownMenuGroup>
             {actions.map((action, index) => (
               <DropdownMenuItem
+              className="hover:bg-selection-bg"
                 key={index}
-                onSelect={() => handleAction(action.handler)}
+                onSelect={() => handleAction(action.onClick)}
                 disabled={action.disabled}
               >
                 {action.label}
