@@ -129,36 +129,36 @@ export default function IroAssessmentPage() {
 
   return (
 <div className="space-y-6">
-  <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">
+  <h1 className="text-2xl font-bold mb-2">
     IRO Assessment
   </h1>
-  <div className=" rounded-lg mb-6">
+  <div className="rounded-lg mb-6">
     <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
       <div className="rounded-lg p-3 border border-border-strong">
         <div className="flex items-center justify-between">
           <div>
-            <div className="text-xs text-gray-600 mb-1">Total Risks</div>
-            <div className="text-2xl font-bold text-gray-800">47</div>
+            <div className="text-xs mb-1">Total Risks</div>
+            <div className="text-2xl font-bold">47</div>
           </div>
-          <TrendingUp className="w-8 h-8 text-teal-600" />
+          <TrendingUp className="w-8 h-8" />
         </div>
       </div>
 
       <div className="rounded-lg p-3 border border-border-strong">
         <div className="flex items-center justify-between">
           <div>
-            <div className="text-xs text-gray-600 mb-1">Critical Risks</div>
-            <div className="text-2xl font-bold text-red-600">8</div>
+            <div className="text-xs mb-1">Critical Risks</div>
+            <div className="text-2xl font-bold">8</div>
           </div>
-          <AlertTriangle className="w-8 h-8 text-red-600" />
+          <AlertTriangle className="w-8 h-8" />
         </div>
       </div>
 
       <div className="rounded-lg p-3 border border-border-strong">
         <div className="flex items-center justify-between">
           <div>
-            <div className="text-xs text-gray-600 mb-1">Outside Appetite</div>
-            <div className="text-2xl font-bold text-orange-600">12</div>
+            <div className="text-xs mb-1">Outside Appetite</div>
+            <div className="text-2xl font-bold">12</div>
           </div>
         </div>
       </div>
@@ -166,8 +166,8 @@ export default function IroAssessmentPage() {
       <div className="rounded-lg p-3 border border-border-strong">
         <div className="flex items-center justify-between">
           <div>
-            <div className="text-xs text-gray-600 mb-1">Overdue Reviews</div>
-            <div className="text-2xl font-bold text-yellow-600">5</div>
+            <div className="text-xs mb-1">Overdue Reviews</div>
+            <div className="text-2xl font-bold">5</div>
           </div>
         </div>
       </div>
@@ -177,20 +177,20 @@ export default function IroAssessmentPage() {
   {/* Heat Map */}
   <div className="border border-border-strong rounded-lg p-6 mb-6">
     <div className="mb-4">
-      <h3 className="font-semibold text-gray-800 text-lg">Risk Heat Map</h3>
-      <p className="text-xs text-gray-600 mt-1">Click on cells to filter risks by score range</p>
+      <h3 className="font-semibold text-lg">Risk Heat Map</h3>
+      <p className="text-xs mt-1">Click on cells to filter risks by score range</p>
     </div>
   </div>
 
   <div className="border border-border-strong rounded-lg p-6 mb-6">
     <div className="mb-4">
-      <h3 className="font-semibold text-gray-800 text-lg">Risk Heat Map</h3>
-      <p className="text-xs text-gray-600 mt-1">Click on cells to filter risks by score range</p>
+      <h3 className="font-semibold text-lg">Risk Heat Map</h3>
+      <p className="text-xs mt-1">Click on cells to filter risks by score range</p>
     </div>
     
     <div className="relative">
       {/* Y-axis label */}
-      <div className="absolute -left-16 top-1/2 -translate-y-1/2 -rotate-90 text-sm font-medium text-gray-600">
+      <div className="absolute -left-16 top-1/2 -translate-y-1/2 -rotate-90 text-sm font-medium">
         Impact →
       </div>
       
@@ -201,13 +201,13 @@ export default function IroAssessmentPage() {
             {/* Header row */}
             <div></div>
             {[1, 2, 3, 4, 5].map(i => (
-              <div key={i} className="text-center text-xs font-medium text-gray-600 pb-1">{i}</div>
+              <div key={i} className="text-center text-xs font-medium pb-1">{i}</div>
             ))}
             
             {/* Grid rows */}
             {[5, 4, 3, 2, 1].map(likelihood => (
               <React.Fragment key={likelihood}>
-                <div className="flex items-center justify-end pr-2 text-xs font-medium text-gray-600">
+                <div className="flex items-center justify-end pr-2 text-xs font-medium">
                   {likelihood}
                 </div>
                 {[1, 2, 3, 4, 5].map(impact => {
@@ -241,14 +241,14 @@ export default function IroAssessmentPage() {
           </div>
           
           {/* X-axis label */}
-          <div className="text-center text-sm font-medium text-gray-600 mt-2">
+          <div className="text-center text-sm font-medium mt-2">
             ← Likelihood →
           </div>
         </div>
 
         {/* Legend */}
         <div className="w-48 space-y-2">
-          <div className="text-xs font-semibold text-gray-700 mb-2">Risk Level</div>
+          <div className="text-xs font-semibold mb-2">Risk Level</div>
           <div className="flex items-center gap-2 text-xs">
             <div className="w-4 h-4 bg-green-400 rounded"></div>
             <span>Low (1-3)</span>
@@ -266,7 +266,7 @@ export default function IroAssessmentPage() {
             <span>Critical (13-25)</span>
           </div>
           <div className="border-t pt-2 mt-2">
-            <div className="text-xs font-semibold text-gray-700 mb-2">Risk Appetite</div>
+            <div className="text-xs font-semibold mb-2">Risk Appetite</div>
             <div className="flex items-center gap-2 text-xs">
               <span>Within (1-6)</span>
             </div>
@@ -284,24 +284,24 @@ export default function IroAssessmentPage() {
 
   {/* Table Controls */}
   <div className="border border-border-strong rounded-t-lg p-4 flex items-center justify-between">
-    <button className="flex items-center gap-2 px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 text-sm">
+    <button className="flex items-center gap-2 px-4 py-2 border border-border-strong rounded-lg text-sm">
       <Download className="w-4 h-4" />
       Export
     </button>
     
     <div className="flex items-center gap-3">
       <div className="relative">
-        <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
+        <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2" />
         <input
           type="text"
           placeholder="Find"
           value={searchTerm}
           onChange={(e: React.ChangeEvent<HTMLInputElement>) => setSearchTerm(e.target.value)}
-          className="pl-10 pr-4 py-2 border border-gray-300 rounded-lg text-sm w-64 focus:ring-2 focus:ring-teal-500 focus:border-teal-500"
+          className="pl-10 pr-4 py-2 border border-border-strong rounded-lg text-sm w-64 focus:ring-2 focus:ring-teal-500 focus:border-teal-500"
         />
       </div>
       
-      <button className="flex items-center gap-2 px-4 py-2 bg-teal-600 text-white rounded-lg hover:bg-teal-700 text-sm font-medium">
+      <button className="flex items-center gap-2 px-4 py-2 bg-teal-600 rounded-lg hover:bg-teal-700 text-sm font-medium text-white">
         <Plus className="w-4 h-4" />
         Add Risk
       </button>
@@ -309,41 +309,41 @@ export default function IroAssessmentPage() {
   </div>
 
   {/* Risk Table */}
-  <div className="border border-t-0 border-border-strong rounded-b-lg overflow-hidden">
+  <div className="border border-border-strong rounded-lg overflow-hidden">
     <div className="overflow-x-auto">
       <table className="w-full">
-        <thead className="bg-gray-50 border-b">
+        <thead className="border-b">
           <tr>
-            <th className="px-4 py-3 text-left text-xs font-medium text-gray-600">
+            <th className="px-4 py-3 text-left text-xs font-medium">
               Risk ID
             </th>
-            <th className="px-4 py-3 text-left text-xs font-medium text-gray-600">
+            <th className="px-4 py-3 text-left text-xs font-medium">
               Event
             </th>
-            <th className="px-4 py-3 text-center text-xs font-medium text-gray-600">
+            <th className="px-4 py-3 text-center text-xs font-medium">
               L
             </th>
-            <th className="px-4 py-3 text-center text-xs font-medium text-gray-600">
+            <th className="px-4 py-3 text-center text-xs font-medium">
               I
             </th>
             {/* CRITICAL ADDITION 2: Risk Score Column */}
-            <th className="px-4 py-3 text-center text-xs font-medium text-gray-600">
+            <th className="px-4 py-3 text-center text-xs font-medium">
               Score
             </th>
             {/* CRITICAL ADDITION 3: Risk Level with Appetite */}
-            <th className="px-4 py-3 text-left text-xs font-medium text-gray-600">
+            <th className="px-4 py-3 text-left text-xs font-medium">
               Risk Level
             </th>
-            <th className="px-4 py-3 text-left text-xs font-medium text-gray-600">
+            <th className="px-4 py-3 text-left text-xs font-medium">
               Risk Owner
             </th>
-            <th className="px-4 py-3 text-left text-xs font-medium text-gray-600">
+            <th className="px-4 py-3 text-left text-xs font-medium">
               Due Date
             </th>
-            <th className="px-4 py-3 text-left text-xs font-medium text-gray-600">
+            <th className="px-4 py-3 text-left text-xs font-medium">
               Status
             </th>
-            <th className="px-4 py-3 text-center text-xs font-medium text-gray-600">
+            <th className="px-4 py-3 text-center text-xs font-medium">
               Actions
             </th>
           </tr>
@@ -354,22 +354,22 @@ export default function IroAssessmentPage() {
             const appetiteInfo = getAppetiteIcon(risk.appetite as RiskAppetite);
             
             return (
-              <tr key={risk.id || idx} className="hover:bg-gray-50">
-                <td className="px-4 py-3 text-sm font-medium text-gray-900">
+              <tr key={risk.id || idx}>
+                <td className="px-4 py-3 text-sm font-medium">
                   {risk.id}
                 </td>
-                <td className="px-4 py-3 text-sm text-gray-700">
+                <td className="px-4 py-3 text-sm">
                   {risk.event}
                 </td>
-                <td className="px-4 py-3 text-center text-sm text-gray-700">
+                <td className="px-4 py-3 text-center text-sm">
                   {risk.likelihood}
                 </td>
-                <td className="px-4 py-3 text-center text-sm text-gray-700">
+                <td className="px-4 py-3 text-center text-sm">
                   {risk.impact}
                 </td>
                 {/* CRITICAL ADDITION 2: Score Display */}
                 <td className="px-4 py-3 text-center">
-                  <div className="inline-flex items-center gap-1 bg-gray-100 px-2 py-1 rounded text-sm font-bold text-gray-800">
+                  <div className="inline-flex items-center gap-1 px-2 py-1 rounded text-sm font-bold">
                     {risk.score}
                   </div>
                 </td>
@@ -387,26 +387,26 @@ export default function IroAssessmentPage() {
                     </span>
                   </div>
                 </td>
-                <td className="px-4 py-3 text-sm text-gray-700">
+                <td className="px-4 py-3 text-sm">
                   {risk.owner}
                 </td>
-                <td className="px-4 py-3 text-sm text-gray-700">
+                <td className="px-4 py-3 text-sm">
                   {new Date(risk.dueDate).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: '2-digit' })}
                 </td>
                 <td className="px-4 py-3">
-                  <span className="inline-flex px-2 py-1 rounded text-xs font-medium bg-orange-100 text-orange-700">
+                  <span className="inline-flex px-2 py-1 rounded text-xs font-medium">
                     {risk.status}
                   </span>
                 </td>
                 <td className="px-4 py-3">
                   <div className="flex items-center justify-center gap-2">
-                    <button className="p-1 text-gray-600 hover:text-teal-600" title="View Details">
+                    <button className="p-1 hover:text-teal-600" title="View Details">
                       <Eye className="w-4 h-4" />
                     </button>
-                    <button className="p-1 text-gray-600 hover:text-teal-600" title="Edit">
+                    <button className="p-1 hover:text-teal-600" title="Edit">
                       <Edit2 className="w-4 h-4" />
                     </button>
-                    <button className="p-1 text-gray-600 hover:text-red-600" title="Delete">
+                    <button className="p-1 hover:text-red-600" title="Delete">
                       <Trash2 className="w-4 h-4" />
                     </button>
                   </div>
@@ -420,11 +420,11 @@ export default function IroAssessmentPage() {
   </div>
 
   {/* Legend Footer */}
-  <div className="mt-4 bg-blue-50 border border-blue-200 rounded-lg p-3 text-xs text-gray-700">
+  <div className="mt-4 border border-blue-200 rounded-lg p-3 text-xs">
     <strong>Legend:</strong> L = Likelihood (1-5) | I = Impact (1-5) | Score = L × I | 
-    <span className="text-green-600 font-bold ml-2">Within Appetite</span> | 
-    <span className="text-yellow-600 font-bold ml-2">Review Required</span> | 
-    <span className="text-red-600 font-bold ml-2">Outside Appetite</span>
+    <span className="font-bold ml-2">Within Appetite</span> | 
+    <span className="font-bold ml-2">Review Required</span> | 
+    <span className="font-bold ml-2">Outside Appetite</span>
   </div>
 </div>
   );
