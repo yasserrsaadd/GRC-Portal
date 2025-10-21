@@ -40,22 +40,29 @@ export function AuditUniverseRow({ item, index }: AuditUniverseRowProps) {
       <TableCell className="text-gray-600 dark:text-gray-400">{item.businessUnit}</TableCell>
       <TableCell className="text-gray-600 dark:text-gray-400">{item.location}</TableCell>
       <TableCell>
-        <Badge className="bg-blue-50 text-blue-700 border-none rounded font-normal">
-          {item.linkedRisks}
-        </Badge>
+        <div className="flex flex-wrap gap-1.5">
+          {item.linkedRisks.map((risk, idx) => (
+            <Badge
+              key={idx}
+              className="px-3 py-1 bg-gradient-to-r from-blue-100 to-cyan-100 text-blue-800 text-xs font-semibold rounded-full border border-blue-200"
+            >
+              {risk}
+            </Badge>
+          ))}
+        </div>
       </TableCell>
       <TableCell>
         <Badge
-          className={`${getRiskLevelStyles(item.riskLevel)} rounded font-semibold border-none`}
+          className={`${getRiskLevelStyles(item.riskLevel)} rounded-full font-bold border-none`}
         >
           {item.riskLevel}
         </Badge>
       </TableCell>
-      <TableCell className="text-gray-600 dark:text-gray-400">{item.lastAudit}</TableCell>
-      <TableCell className="text-gray-600 dark:text-gray-400">{item.nextDue}</TableCell>
+      <TableCell className="px-6 py-4 text-sm text-gray-700 font-medium">{item.lastAudit}</TableCell>
+      <TableCell className="px-6 py-4 text-sm text-gray-700 font-medium">{item.nextDue}</TableCell>
       <TableCell>
         <Badge
-          className={`${coverageStatusConfig.className} rounded font-normal flex items-center gap-1 w-fit border-none`}
+          className={`${coverageStatusConfig.className}`}
         >
           {getStatusIcon()}
           {coverageStatusConfig.text}

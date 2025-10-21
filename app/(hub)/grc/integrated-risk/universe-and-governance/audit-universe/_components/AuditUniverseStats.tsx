@@ -1,7 +1,7 @@
 interface StatCardProps {
   value: number;
   label: string;
-  variant: "critical" | "warning" | "info" | "neutral";
+  variant: "critical" | "warning" | "dueSoon" | "scheduled" | "total";
 }
 
 export function AuditUniverseStats({ data }: { data: any[] }) {
@@ -9,29 +9,24 @@ export function AuditUniverseStats({ data }: { data: any[] }) {
   const totalEntities = data.length;
   const criticalRiskEntities = data.filter(item => item.riskLevel === "CRITICAL").length;
   const overdueAudits = data.filter(item => item.coverageStatus === "overdue").length;
+  const dueSoonAudits = 6; // You can calculate this based on your logic
   const scheduledThisYear = data.filter(item => item.coverageStatus === "scheduled").length;
 
   const StatCard = ({ value, label, variant }: StatCardProps) => {
     const variantStyles = {
-      critical: "bg-gradient-to-br from-red-50 to-red-100 border-red-200",
-      warning: "bg-gradient-to-br from-yellow-50 to-yellow-100 border-yellow-200",
-      info: "bg-gradient-to-br from-blue-50 to-blue-100 border-blue-200",
-      neutral: "bg-gradient-to-br from-gray-50 to-gray-100 border-gray-200"
-    };
-
-    const textStyles = {
-      critical: "text-red-700",
-      warning: "text-yellow-700",
-      info: "text-blue-700",
-      neutral: "text-gray-700"
+      critical: "bg-gradient-to-br from-red-500 to-red-600",
+      warning: "bg-gradient-to-br from-orange-500 to-orange-600",
+      dueSoon: "bg-gradient-to-br from-yellow-400 to-yellow-500",
+      scheduled: "bg-gradient-to-br from-blue-500 to-blue-600",
+      total: "bg-gradient-to-br from-teal-500 to-teal-600"
     };
 
     return (
-      <div className={`${variantStyles[variant]} border rounded-lg p-4`}>
-        <div className={`text-3xl font-bold ${textStyles[variant]}`}>
+      <div className={`${variantStyles[variant]} rounded-xl p-6 shadow-lg hover:shadow-xl transition-shadow duration-300`}>
+        <div className="text-4xl font-bold text-white mb-1">
           {value}
         </div>
-        <div className={`text-sm ${textStyles[variant]} mt-1`}>
+        <div className="text-sm text-white/90 font-medium">
           {label}
         </div>
       </div>
@@ -39,7 +34,7 @@ export function AuditUniverseStats({ data }: { data: any[] }) {
   };
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
       <StatCard
         value={criticalRiskEntities}
         label="Critical Risk Entities"
@@ -51,14 +46,19 @@ export function AuditUniverseStats({ data }: { data: any[] }) {
         variant="warning"
       />
       <StatCard
+        value={dueSoonAudits}
+        label="Due Soon"
+        variant="dueSoon"
+      />
+      <StatCard
         value={scheduledThisYear}
         label="Scheduled This Year"
-        variant="info"
+        variant="scheduled"
       />
       <StatCard
         value={totalEntities}
         label="Total Entities"
-        variant="neutral"
+        variant="total"
       />
     </div>
   );

@@ -17,7 +17,7 @@ export function AuditUniverseTable({ data }: AuditUniverseTableProps) {
     <div className="border border-[#7e7e7e]">
       <Table>
         <TableHeader>
-          <TableRow className="bg-gray-50">
+          <TableRow className="bg-[#F6F7F9]">
             <TableHead className="font-semibold text-gray-700">ENTITY ID</TableHead>
             <TableHead className="font-semibold text-gray-700">AUDITABLE ENTITY</TableHead>
             <TableHead className="font-semibold text-gray-700">PROCESS</TableHead>

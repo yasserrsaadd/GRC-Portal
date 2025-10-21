@@ -91,7 +91,7 @@ export function AuditUniverseFilters({
 
       {/* Add Entity Button */}
       <Button
-        className="bg-teal-600 hover:bg-teal-700 text-white w-full sm:w-auto"
+        className="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-teal-600 to-cyan-600 text-white rounded-xl hover:shadow-lg transition font-semibold"
         onClick={onAddEntity}
       >
         <Plus className="h-4 w-4 mr-2" />

@@ -4,11 +4,11 @@ export interface AuditEntity {
   process: string;
   businessUnit: string;
   location: string;
-  linkedRisks: string;
+  linkedRisks: string[];
   riskLevel: "CRITICAL" | "HIGH" | "MEDIUM" | "LOW";
   lastAudit: string;
   nextDue: string;
-  coverageStatus: "overdue" | "scheduled" | "on-track";
+  coverageStatus: "overdue" | "scheduled" | "on-track" | "due-soon" | "never-audited";
 }
 
 export interface CoverageStatusStyle {

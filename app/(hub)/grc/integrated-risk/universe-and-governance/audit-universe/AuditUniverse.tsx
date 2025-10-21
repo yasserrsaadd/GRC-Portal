@@ -78,7 +78,7 @@ export default function AuditUniverse() {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 bg-white dark:bg-[#1E1E1E] rounded-2xl p-5">
       {/* Header */}
       <AuditUniverseHeader />
 
@@ -109,8 +109,8 @@ export default function AuditUniverse() {
         onPageChange={handlePageChange}
       />
 
-      <div className="bg-[#FAF5FF] p-5 rounded text-[#6B21A8]">
-        <span className="font-bold ">💡 Tip:</span> Click "Configure Fields" to customize classification fields to match your organization's structure. Fields can be renamed to suit your needs (e.g., "Process" → "Function", "Business Unit" → "Division").
+      <div className="bg-[#FAF5FF] p-5 h- rounded text-[#6B21A8]">
+        <span className="font-bold ">💡 Pro Tip:</span> Click Configure Fields to customize classification fields to match your organization structure.
       </div>
     </div>
   );
