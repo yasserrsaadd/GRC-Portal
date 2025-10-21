@@ -64,6 +64,7 @@ pipelines:
           image: cypress/browsers:22.15.0
           script:
             - npm install 
+            - npm run start &
             - npx wait-on http://localhost:3000
             - npx cypress run --browser chrome --env E2E_EMAIL=$E2E_EMAIL,E2E_PASSWORD=$E2E_PASSWORD
           artifacts:
