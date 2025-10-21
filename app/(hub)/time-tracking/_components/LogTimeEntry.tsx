@@ -42,7 +42,14 @@ function LogTimeEntry() {
     { id: '1', name: 'Development' },
     { id: '2', name: 'Meeting' },
     { id: '3', name: 'Code Review' },
-    { id: '4', name: 'Testing' },
+    { id: '4', name: 'Planning' },
+    { id: '5', name: 'Fieldwork' },
+    { id: '6', name: 'Review' },
+    { id: '7', name: 'Reporting' },
+    { id: '8', name: 'Risk Assessment' },
+    { id: '9', name: 'Compliance Check' },
+    { id: '10', name: 'Documentation' },
+    { id: '11', name: 'Research' },
   ]);
 
   const [formData, setFormData] = useState({
@@ -167,7 +174,7 @@ function LogTimeEntry() {
               <PopoverTrigger asChild>
                 <Button
                   variant="outline"
-                  className={cn('w-full justify-start text-left font-normal')}
+                  className={cn('bg-transparent w-full justify-start text-left font-normal')}
                 >
                   <CalendarIcon className="mr-2 h-4 w-4" />
                   {format(formData.date, 'PPP')}
@@ -195,7 +202,7 @@ function LogTimeEntry() {
                 setFormData({ ...formData, engagement: e.target.value });
                 setErrors({ ...errors, engagement: '' });
               }}
-              className={errors.engagement ? 'border-danger' : ''}
+              className={`focus-visible:ring-0 ${errors.description ? 'border-danger' : ''}`}
             />
             {errors.engagement && <p className="text-sm text-danger">{errors.engagement}</p>}
           </div>
@@ -227,7 +234,7 @@ function LogTimeEntry() {
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="hours_worked">Hours Worked *</Label>
+            <Label htmlFor="hours_worked">Hours Worked</Label>
             <Input
               id="hours_worked"
               type="number"
@@ -238,6 +245,7 @@ function LogTimeEntry() {
               onChange={(e) => {
                 setFormData({ ...formData, hours_worked: e.target.value });
               }}
+              className="focus-visible:ring-0"
             />
           </div>
         </div>
@@ -254,7 +262,7 @@ function LogTimeEntry() {
               setFormData({ ...formData, description: e.target.value });
               setErrors({ ...errors, description: '' });
             }}
-            className={errors.description ? 'border-danger' : ''}
+            className={`focus-visible:ring-0 ${errors.description ? 'border-danger' : ''}`}
           />
           {errors.description && <p className="text-sm text-danger">{errors.description}</p>}
         </div>
@@ -263,12 +271,12 @@ function LogTimeEntry() {
         <div className="flex justify-between items-center">
           <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
             <DialogTrigger asChild>
-              <Button variant="ghost" className="text-primary">
+              <Button variant="ghost" className="text-primary hover:text-secondary px-8">
                 <Plus className="w-4 h-4 mr-1" />
                 Add Activity Type
               </Button>
             </DialogTrigger>
-            <DialogContent className="bg-bg-lighter">
+            <DialogContent className="bg-bg-light lg:max-w-2xl">
               <DialogHeader>
                 <DialogTitle className="border-b pb-3">Add Custom Activity Type</DialogTitle>
               </DialogHeader>
@@ -284,6 +292,7 @@ function LogTimeEntry() {
                     value={customActivityName}
                     onChange={(e) => setCustomActivityName(e.target.value)}
                     placeholder="e.g., Documentation"
+                    className="focus-visible:ring-0"
                   />
                 </div>
                 {/* Buttons */}
@@ -293,14 +302,14 @@ function LogTimeEntry() {
                 <Button type="button" variant="outline" onClick={() => setIsDialogOpen(false)}>
                   Cancel
                 </Button>
-                <Button type="button" onClick={handleAddCustomActivity}>
+                <Button type="button" className="px-8" onClick={handleAddCustomActivity}>
                   Add
                 </Button>
               </div>
             </DialogContent>
           </Dialog>
 
-          <Button type="button" onClick={handleSubmit}>
+          <Button type="button" className="px-8" onClick={handleSubmit}>
             Submit
           </Button>
         </div>

@@ -1,5 +1,8 @@
 import { Card, CardContent } from '@/components/ui/card';
+import LoadingSpinner from '@/components/ui/LoadingSpinner';
+import { useAlert } from '@/context/alert-context';
 import Requests from '@/lib/api';
+import { SummaryData } from '@/lib/types/timetracking.types';
 import { useEffect, useState } from 'react';
 import {
   Bar,
@@ -12,22 +15,8 @@ import {
   YAxis,
 } from 'recharts';
 
-interface TopLog {
-  engagement: string;
-  hours: number;
-  id: number;
-}
-
-interface SummaryData {
-  approved_approvals: number;
-  declined_approvals: number;
-  pending_approvals: number;
-  top_logs_this_month: TopLog[];
-  total_hours_month: number;
-  total_hours_week: number;
-}
-
 function MyTimeSummary() {
+  const { addAlert } = useAlert();
   const [isLoading, setIsLoading] = useState(false);
   const [summary, setSummary] = useState<SummaryData | null>(null);
 
@@ -36,10 +25,13 @@ function MyTimeSummary() {
       setIsLoading(true);
       try {
         const res = await Requests.TimeTracking.getMyTimeSummary();
-        console.log(res);
         setSummary(res);
       } catch (error) {
-        console.log(error);
+        addAlert({
+          title: 'Failed load data!',
+          type: 'error',
+          duration: 5000,
+        });
       } finally {
         setIsLoading(false);
       }
@@ -50,9 +42,11 @@ function MyTimeSummary() {
 
   if (isLoading) {
     return (
-      <div className="mt-5 bg-bg-lighter rounded-md p-5">
+      <div className="mt-5 bg-bg-light rounded-md p-5">
         <h3 className="text-xl text-primary font-bold">My Time Summary</h3>
-        <div className="mt-5 text-center py-10">Loading...</div>
+        <div className="text-primary text-3xl flex justify-center py-10">
+          <LoadingSpinner />
+        </div>
       </div>
     );
   }
@@ -73,24 +67,24 @@ function MyTimeSummary() {
 
       <div className="mt-5">
         {/* Summary Cards */}
-        <div className="grid grid-cols-4 gap-4 mb-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
           <div className="text-center">
-            <p className='text-text-muted'>Total Hours This Week</p>
+            <p className="text-text-muted">Total Hours This Week</p>
             <p className="font-medium">{summary.total_hours_week}</p>
           </div>
 
           <div className="text-center">
-            <p className='text-text-muted'>Total Hours This Month</p>
+            <p className="text-text-muted">Total Hours This Month</p>
             <p className="font-medium">{summary.total_hours_month}</p>
           </div>
 
           <div className="text-center">
-            <p className='text-text-muted'>Pending Approvals</p>
+            <p className="text-text-muted">Pending Approvals</p>
             <p className="font-medium">{summary.pending_approvals}</p>
           </div>
 
           <div className="text-center">
-            <p className='text-text-muted'>Approved</p>
+            <p className="text-text-muted">Approved</p>
             <p className="font-medium">{summary.approved_approvals}</p>
           </div>
         </div>

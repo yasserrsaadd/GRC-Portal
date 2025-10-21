@@ -10,11 +10,11 @@ const Page = () => {
     <div className="p-6">
       {/* Header with title and toggle */}
       <div className="flex items-center justify-between">
-        <h1 className="text-3xl font-bold text-primary">Time Tracking</h1>
+        <h1 className="text-xl md:text-3xl font-bold text-primary">Time Tracking</h1>
 
-        <div className="flex items-center gap-3 px-4 py-2 rounded-lg">
+        <div className="flex items-center gap-3">
           <span
-            className={`text-sm font-medium transition-colors ${!isManagerView ? 'text-primary' : 'text-gray-500'}`}
+            className={`text-sm whitespace-nowrap font-medium transition-colors ${!isManagerView ? 'text-primary' : 'text-gray-500'}`}
           >
             My View
           </span>
@@ -31,7 +31,7 @@ const Page = () => {
             />
           </button>
           <span
-            className={`text-sm font-medium transition-colors ${isManagerView ? 'text-primary' : 'text-gray-500'}`}
+            className={`whitespace-nowrap text-sm font-medium transition-colors ${isManagerView ? 'text-primary' : 'text-gray-500'}`}
           >
             Manager View
           </span>
