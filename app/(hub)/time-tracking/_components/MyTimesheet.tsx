@@ -9,9 +9,9 @@ function MyTimesheet() {
       setIsLoading(true);
       try {
         const res = await Requests.TimeTracking.getAllLogs();
-        console.log(res);
+        // console.log(res);
       } catch (error) {
-        console.log(error);
+        // console.log(error);
       } finally {
         setIsLoading(false);
       }

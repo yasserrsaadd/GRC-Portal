@@ -12,6 +12,16 @@ class TimeTracking {
     return response.data;
   }
 
+  async approveLog(logId: number) {
+    const response = await Request.put(`/decision-sight/time-tracking/${logId}/approve`);
+    return response.data;
+  }
+
+  async declineLog(logId: number) {
+    const response = await Request.put(`/decision-sight/time-tracking/${logId}/decline`);
+    return response.data;
+  }
+
   async getMyTimeSummary() {
     const response = await Request.get('/decision-sight/time-tracking/summary');
     return response.data;
