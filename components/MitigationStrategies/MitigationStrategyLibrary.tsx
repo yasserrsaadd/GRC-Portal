@@ -1,4 +1,4 @@
-import { Copy, Edit2, Eye, Filter, MoreVertical, Plus, Search, Trash2 } from 'lucide-react';
+import { Filter, MoreVertical, Plus, Search } from 'lucide-react';
 import { useState } from 'react';
 
 const MitigationStrategyLibrary = () => {
@@ -31,16 +31,16 @@ const MitigationStrategyLibrary = () => {
     console.log('Add new control');
   };
 
-  const ActionMenu = ({ controlId }) => (
+  const ActionMenu = () => (
     <div className="relative">
       <button
-        onClick={() => setOpenMenuId(openMenuId === controlId ? null : controlId)}
+        // onClick={() => setOpenMenuId(openMenuId === controlId ? null : controlId)}
         className="p-1 text-gray-600 hover:text-teal-600 hover:bg-gray-100 rounded transition-colors"
       >
         <MoreVertical className="w-5 h-5" />
       </button>
       
-      {openMenuId === controlId && (
+      {/* {openMenuId === controlId && (
         <>
           <div 
             className="fixed inset-0 z-10" 
@@ -66,7 +66,7 @@ const MitigationStrategyLibrary = () => {
             </button>
           </div>
         </>
-      )}
+      )} */}
     </div>
   );
 
@@ -184,7 +184,7 @@ const MitigationStrategyLibrary = () => {
                 </td>
                 <td className="px-4 py-3">
                   <div className="flex items-center justify-center">
-                    <ActionMenu controlId={control.id} />
+                    <ActionMenu />
                   </div>
                 </td>
               </tr>
