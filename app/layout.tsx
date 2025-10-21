@@ -69,7 +69,7 @@ export default function layout({ children }: Props) {
       <body
         data-new-gr-c-s-check-loaded="8.931.0"
         data-gr-ext-installed=""
-        className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen bg-bg-dark font-sans`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen bg-bg font-sans`}
       >
         <NextTopLoader
           color="var(--primary)"

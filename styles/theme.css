@@ -45,8 +45,8 @@
      BACKGROUNDS - Neutral surfaces with subtle brand tint
      L: 98 → 90 (lightest to darkest) | C: 0.02 → 0.08 (very subtle)
   ────────────────────────────────────────────────────────────────────── */
-  --bg-1: oklch(0.99 0 0);      /* Lightest - overlays, cards */
-  --bg-2: oklch(0.98 0 0);      /* Page background */
+  --bg-1: oklch(1 0 0);         /* Lightest - overlays, cards */
+  --bg-2: oklch(0.98705 0.00162 148.792);      /* Page background */
   --bg-3: oklch(0.96 0 0);      /* Default surface */
   --bg-4: oklch(0.93 0 0);      /* Hover states */
   --bg-5: oklch(0.90 0 0);      /* Active/pressed states */
@@ -69,7 +69,8 @@
      BORDERS - Subtle separation
   ────────────────────────────────────────────────────────────────────── */
   --border: oklch(0.65 0 0);         /* Default borders */
-  --border-muted: oklch(0.75 0 0);   /* Subtle borders */
+  --border-highlight: oklch(0.99 0 0);   /* Subtle borders */
+  --border-muted: oklch(0.95 0 0);   /* Subtle borders */
   --border-strong: oklch(0.55 0 0);  /* Emphasized borders */
 
   /* ──────────────────────────────────────────────────────────────────────
@@ -185,6 +186,7 @@
      BORDERS
   ────────────────────────────────────────────────────────────────────── */
   --border: oklch(0.40 0.03 196.03);         /* Default borders */
+  --border-highlight: oklch(0.05 0.04 196.03);   /* Subtle borders */
   --border-muted: oklch(0.30 0.02 196.03);   /* Subtle borders */
   --border-strong: oklch(0.50 0.05 196.03);  /* Emphasized borders */
 
@@ -305,6 +307,7 @@
      Usage: border-border, border-border-muted, etc.
   ────────────────────────────────────────────────────────────────────── */
   --color-border: var(--border);
+  --color-border-highlight: var(--border-highlight);
   --color-border-muted: var(--border-muted);
   --color-border-strong: var(--border-strong);
   --color-border-subtle: var(--border-subtle);
