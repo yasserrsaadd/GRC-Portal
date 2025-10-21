@@ -1,3 +1,4 @@
+import { AuthProvider } from '@/context';
 import type React from 'react';
 
 type Props = {
@@ -5,5 +6,9 @@ type Props = {
 };
 
 export default function layout({ children }: Props) {
-  return <div>{children}</div>;
+  return (
+    <AuthProvider>
+      <div>{children}</div>
+    </AuthProvider>
+);
 }

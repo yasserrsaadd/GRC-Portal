@@ -103,7 +103,7 @@ export default function ActivityLogs() {
                     </SelectContent>
                 </Select>
                 <button
-                    className="bg-primary text-white px-4 py-2 rounded mt-2"
+                    className="bg-primary text-white px-4 py-2 rounded mt-2 hover:bg-primary-hover"
                     onClick={() => {
                         setCurrentPage(1);
                         fetchLogs(1);
@@ -114,7 +114,7 @@ export default function ActivityLogs() {
             </div>
             {loading ? (
                 <div className="flex justify-center mt-5">
-                    <div className='animate-spin rounded-full h-3 w-3 border-b-2 border-gray-900' />
+                    <div className='animate-spin rounded-full h-3 w-3 border-b-2 border-primary' />
                 </div>
             ) : (
                 <SuperAdminLogsTable

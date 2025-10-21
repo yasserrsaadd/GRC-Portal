@@ -38,15 +38,23 @@ class Auth {
     const res = await Request.put(`auth/api/v1/organizations/${companyId}`, company);
     return { success: res.success, data: res.data, error: res.message };
   }
-  async addNewUser(user: { name: string; email: string; country: string }) {
+  async addNewUser(user: { name: string; email: string; }) {
     const editValue = {
       name: user.name,
       email: user.email,
-      country: user.country,
     };
     const res = await Request.post(`auth/api/v1/organizations`, editValue);
     return { success: res.success, data: res.data, error: res.message };
   }
+  async changeUserStatus(userId: string, status: 'active' | 'inactive') {
+      const res = await Request.put(`auth/api/v1/users/${userId}/status`, { status });
+      return { success: res.success, data: res.data, error: res.message };
+  }
+  async addCompanyNewUser(companyId: string, user: { name: string; email: string; }) {
+    const res = await Request.post(`auth/api/v1/organizations/${companyId}/users`, user);
+    return { success: res.success, data: res.data, error: res.message };
+  }
+
   async getOrginationUsers(companyId: string, page: number, rowsPerPage: number) {
     const res = await Request.get(`auth/api/v1/organizations/${companyId}/users`,
       {
@@ -63,6 +71,16 @@ class Auth {
 
   async getCompanyTree() {
     const res = await Request.get(`auth/api/v1/components/tree`);
+    return { success: res.success, data: res.data, error: res.message };
+  }
+
+  async getACompanyTree(companyId: string) {
+    const res = await Request.get(`auth/api/v1/organizations/${companyId}/components/tree`);
+    return { success: res.success, data: res.data, error: res.message };
+  }
+
+  async updateCompanyComponentAccess(companyId: string, components: any) {
+    const res = await Request.put(`auth/api/v1/organizations/${companyId}/components`, { components });
     return { success: res.success, data: res.data, error: res.message };
   }
 

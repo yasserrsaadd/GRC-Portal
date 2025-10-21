@@ -8,7 +8,7 @@ import Topbar from './Topbar';
 
 export default function AdminShell({ children, title }: { children: ReactNode; title: string }) {
     return (
-        <div className="min-h-screen bg-gray-50 flex">
+        <div className="min-h-screen flex">
             {/* <Sidebar /> */}
             <div className="flex-1 flex flex-col">
                 <Topbar title={title} />
