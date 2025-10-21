@@ -1,4 +1,5 @@
 'use client'
+import { Button } from '@/components/common';
 import { AlertTriangle, Download, Edit2, Eye, Plus, Search, Trash2, TrendingUp } from 'lucide-react';
 
 import React, { useState } from "react";
@@ -297,14 +298,14 @@ export default function IroAssessmentPage() {
           placeholder="Find"
           value={searchTerm}
           onChange={(e: React.ChangeEvent<HTMLInputElement>) => setSearchTerm(e.target.value)}
-          className="pl-10 pr-4 py-2 border border-border-strong rounded-lg text-sm w-64 focus:ring-2 focus:ring-teal-500 focus:border-teal-500"
+          className="pl-10 pr-4 py-2 border border-border-strong rounded-lg text-sm w-64"
         />
       </div>
       
-      <button className="flex items-center gap-2 px-4 py-2 bg-teal-600 rounded-lg hover:bg-teal-700 text-sm font-medium text-white">
+      <Button className="flex items-center gap-2 px-4 py-2 bg-primary rounded-lg hover:bg-primary/80 text-sm font-medium">
         <Plus className="w-4 h-4" />
         Add Risk
-      </button>
+      </Button>
     </div>
   </div>
 

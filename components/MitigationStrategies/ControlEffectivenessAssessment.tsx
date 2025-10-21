@@ -47,7 +47,7 @@ const ControlEffectivenessAssessment = () => {
       )}
 
       {/* Control Header Section */}
-      <div className="bg-white border rounded-lg p-5 w-full">
+      <div className="border border-border-strong rounded-lg p-5 w-full">
         <div className="flex items-start justify-between mb-4">
           <div className="flex-1">
             <div className="flex items-center gap-2 mb-2">
@@ -154,7 +154,7 @@ const ControlEffectivenessAssessment = () => {
       </div>
 
       {/* Linked Risks Section */}
-      <div className="bg-white border rounded-lg">
+      <div className="border border-border-strong rounded-lg">
         <button
           onClick={() => setExpandedSection({ ...expandedSection, risks: !expandedSection.risks })}
           className="w-full flex items-center justify-between p-5 hover:bg-gray-50 transition-colors"
@@ -209,7 +209,7 @@ const ControlEffectivenessAssessment = () => {
 
       {/* Control Design & Operating Effectiveness */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div className="bg-white border rounded-lg p-5">
+        <div className="border border-border-strong rounded-lg p-5">
           <h3 className="font-semibold text-gray-800 mb-4 flex items-center gap-2">
             <CheckCircle className="w-5 h-5 text-teal-600" />
             Control Design
@@ -250,7 +250,7 @@ const ControlEffectivenessAssessment = () => {
           </div>
         </div>
 
-        <div className="bg-white border rounded-lg p-5">
+        <div className="border border-border-strong rounded-lg p-5">
           <h3 className="font-semibold text-gray-800 mb-4 flex items-center gap-2">
             <Shield className="w-5 h-5 text-teal-600" />
             Operating Effectiveness
@@ -283,7 +283,7 @@ const ControlEffectivenessAssessment = () => {
       </div>
 
       {/* Implementation Progress Section */}
-      <div className="bg-white border rounded-lg p-5">
+      <div className="border border-border-strong rounded-lg p-5">
         <h3 className="font-semibold text-gray-800 mb-4">Implementation Progress</h3>
         
         <div className="space-y-4">
@@ -363,7 +363,7 @@ const ControlEffectivenessAssessment = () => {
       </div>
 
       {/* Evidence Attachments Section */}
-      <div className="bg-white border rounded-lg">
+      <div className="border border-border-strong rounded-lg">
         <button
           onClick={() => setExpandedSection({ ...expandedSection, evidence: !expandedSection.evidence })}
           className="w-full flex items-center justify-between p-5 hover:bg-gray-50 transition-colors"
