@@ -63,7 +63,7 @@ pipelines:
           name: 'Run Cypress Tests'
           image: cypress/browsers:22.15.0
           script:
-            - npm ci
+            - npm install 
             - npx wait-on http://localhost:3000
             - npx cypress run --browser chrome --env E2E_EMAIL=$E2E_EMAIL,E2E_PASSWORD=$E2E_PASSWORD
           artifacts:
