@@ -9,7 +9,7 @@ const cards = [
       title: "GRC",
       subtitle: "Governance, Risk & Compliance",
       modules: "6 modules",
-      bgColor: "bg-primary/5",
+      bgColor: "bg-primary/5 hover:bg-primary/10",
       borderColor: "border-primary",
       textColor: "text-primary"
     },
@@ -18,7 +18,7 @@ const cards = [
       title: "Sustainability",
       subtitle: "ESG reporting & performance",
       modules: "10 modules",
-      bgColor: "bg-success/5",
+      bgColor: "bg-success/5 hover:bg-success/10",
       borderColor: "border-success",
       textColor: "text-success"
     },
@@ -27,7 +27,7 @@ const cards = [
       title: "Supply & Resilience",
       subtitle: "Continuity & supply chain",
       modules: "4 modules",
-      bgColor: "bg-warning/5",
+      bgColor: "bg-warning/5 hover:bg-warning/10",
       borderColor: "border-warning",
       textColor: "text-warning"
     }
@@ -47,13 +47,13 @@ const CategoryCards: React.FC<CategoryCardsProps> = ({ setActiveCategory }) => {
           <button
             key={index}
             title={card.title}
-            className={`${card.bgColor} ${card.textColor} flex-1 min-w-80 p-6 rounded-xl border-2 ${card.borderColor} transition-all duration-200 hover:shadow-lg cursor-pointer`}
+            className={`${card.bgColor} ${card.textColor} flex-1 min-w-80 p-6 rounded-xl border-2 ${card.borderColor} transition-all duration-200 hover:shadow-md cursor-pointer`}
             onClick={() => setActiveCategory(card.title)}
           >
             <div className="flex items-start justify-between mb-4">
               <div className="flex items-center gap-3">
                 <div 
-                  className={`p-2 rounded-lg bg-bg-lighter shadow-sm`}
+                  className={`p-2 rounded-lg bg-bg-light shadow-sm`}
                 >
                   {IconComponent}
                 </div>
