@@ -57,7 +57,7 @@ export const GetStart: MenuSection[] = [
       {
         Icon: TbBrain,
         title: 'Intelligence Hub',
-        url: '/dashboard/intelligence-hub',
+        url: '/intelligence-hub',
       },
     ],
   },
