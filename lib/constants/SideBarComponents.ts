@@ -56,7 +56,7 @@ export const GetStart: MenuSection[] = [
       {
         Icon: SDGAlignmentIcon,
         title: 'Intelligence Hub',
-        url: '/dashboard/intelligence-hub',
+        url: '/intelligence-hub',
       },
     ],
   },
