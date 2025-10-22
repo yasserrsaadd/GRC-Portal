@@ -68,9 +68,9 @@ pipelines:
           image: cypress/browsers:node-22.10.0-chrome-latest
           services:
             - docker
-          caches:
-            - node
-            - cypress
+          #caches:
+            #- node
+            #- cypress
           script:
             - docker load -i portal-ui.tar
             - docker run -d -p 3000:3000 --name test-app portal-ui
