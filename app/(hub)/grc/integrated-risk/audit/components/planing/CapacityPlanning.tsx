@@ -1,4 +1,5 @@
-import { Button } from '@/components/common';
+import CapacitySenarioes from '@/components/auditSystem/tableactions/planning/CapacitySenarioes';
+import { SimpleModal } from '@/components/SimpleModal';
 import {
     Accordion,
     AccordionContent,
@@ -118,9 +119,11 @@ const CapacityPlanning = () => {
                                 </div>
                             </div>
                             <div className="flex items-center justify-end">
-                                <Button className="bg-primary text-color-primary" disabled>
-                                    <span className="text-base">View Scenarios</span>
-                                </Button>
+                            <SimpleModal buttonName='View Scenarios'
+                            >
+                                <CapacitySenarioes/>
+                                
+                            </SimpleModal>
                             </div>
                         </div>
 

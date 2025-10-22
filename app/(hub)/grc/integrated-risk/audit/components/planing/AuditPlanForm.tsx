@@ -7,6 +7,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 
+import YearPicker from "@/components/datesPicker/YearPicker";
+import GlobalSelect from "@/components/globalSelect/GlobalSelect";
 import {
   Accordion,
   AccordionContent,
@@ -14,9 +16,14 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import usePlanningStore from "@/store/audit/planningStore";
+import { useState } from "react";
+import { BiFile } from "react-icons/bi";
 
 export function AuditPlanForm() {
   const {currentPlan,setCurrentPlan} = usePlanningStore()
+
+const [planType, setplanType] = useState('')
+
 
 
   // INSERT_YOUR_CODE
@@ -37,12 +44,23 @@ export function AuditPlanForm() {
     defaultValue="item-1"
   >
     <AccordionItem value="item-1">
-      <AccordionTrigger className="border-b-2 mb-3 border-border-strong">Overview</AccordionTrigger>
+      <AccordionTrigger className="border-b-2 mb-3 border-border-strong">
+      <div className="flex items-center gap-2"><BiFile size={20} />
+        Overview
+        </div>
+      </AccordionTrigger>
       <AccordionContent className="flex flex-col gap-4 text-balance">
           <Card className="bg-color-page border-border-strong border rounded-lg shadow-sm">
             <CardContent>
               {/* Inputs */}
-              <div className="grid grid-cols-1 lg:grid-cols-4 gap-4">
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+
+                <GlobalSelect
+                onChange={(value)=> setplanType(value)}
+                placeholder="Select Plan Type"
+                label="Plan Type"
+                items={[{itemName: 'Strategic', value: 'strategic'},{itemName: 'Annual', value: 'annual'}]}
+                 />
 
                 <div className="flex flex-col gap-1">
                   <Label className="text-sm text-color-primary">Plan Name</Label>
@@ -62,42 +80,48 @@ export function AuditPlanForm() {
                     onChange={e => handleChange("kris", e.target.value)}
                   />
                 </div>
-                <div className="flex flex-col gap-1">
-                  <Label className="text-sm text-color-primary">Start Year</Label>
-                  <Input
-                    type="number"
-                    min="1900"
-                    max="2100"
-                    step="1"
-                    className="border-border-strong"
-                    placeholder="YYYY"
-                    value={currentPlan?.year || ""}
-                    onChange={e => handleChange("year", Number(e.target.value))}
-                  />
-                </div>
-                <div className="flex flex-col gap-1">
-                  <Label className="text-sm text-color-primary">End Year</Label>
-                  <Input
-                    type="number"
-                    min="1900"
-                    max="2100"
-                    step="1"
-                    className="border-border-strong"
-                    placeholder="YYYY"
-                    value={
-                      currentPlan?.year
-                        ? Number(currentPlan.year) + 1
-                        : ""
-                    }
-                    onChange={e =>
-                      // Since we only have one year field, update start year accordingly
-                      handleChange("year", Number(e.target.value) - 1)
-                    }
-                  />
-                </div>
               </div>
 
-                <div className="mt-4 grid grid-cols-1 gap-6">
+              <div className="grid grid-cols-3 gap-4 mt-4">
+
+
+                {
+                  planType === 'strategic' ?
+                    <>
+                    <YearPicker label="Start Year" start={2000} selectedYear={2000} yearsCount={10} setSelectedYear={(v)=> handleChange('field', v)} />
+
+                    <YearPicker label="End Year" selectedYear={2000}  setSelectedYear={(v)=> handleChange('field', v)}/>
+                    </>
+                    :
+                  <div className="flex flex-col gap-1">
+                    <Label className="text-sm text-color-primary">Period</Label>
+                    <Input
+                    onChange={(e)=> handleChange("period", e.target.value)}
+                      className="border-border-strong"
+                      placeholder="YYYY-YYYY"
+                      value={
+                        currentPlan?.period || ''
+                      }
+                    />
+                  </div>
+
+
+                }
+
+
+
+                  <div className="flex flex-col gap-1">
+                    <Label className="text-sm text-color-primary">Last Updated</Label>
+                    <Input
+                      disabled
+                      className="border-border-strong bg-bg-5"
+                      placeholder="Oct 18, 2025"
+                      value="Oct 18, 2025"
+                    />
+                  </div>
+            </div>
+
+                <div className="grid grid-cols-1 gap-4 mt-4">
                   <div className="flex flex-col gap-1">
                     <Label className="text-sm font-semibold text-color-primary">
                       Plan Objectives
@@ -120,7 +144,7 @@ export function AuditPlanForm() {
               {/* Stats */}
 
               {/* Actions */}
-              <div className="flex items-center justify-end gap-3 mt-6">
+              <div className="flex items-center justify-end gap-3 mt-4">
             <Button className="bg-primary text-color-primary">Save</Button>
             <Button className="bg-primary text-color-primary">Duplicate</Button>
           </div>
