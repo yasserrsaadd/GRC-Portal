@@ -1,3 +1,4 @@
+import { EngagementForm } from "../types/auditplanning.types";
 import Request from "./request";
 
 export interface QuickCapAssignmentForm {
@@ -38,12 +39,16 @@ interface FindingFormData {
 class Audit {
   // Add your API methods here
   // Example:
+  async generalGet(apiName  : string) {
+    const response = await Request.get(`/audit-management/${apiName}`);
+    return response.data;
+  }
+  
   async getFinings() {
     const response = await Request.get('/audit-management/findings');
     return response.data;
   }
-
-
+  
   async getUsers() {
     const response = await Request.get('/audit-management/suggestions/users');
     return response.data;
@@ -114,6 +119,15 @@ class Audit {
   async getRelatedStrategiesData() {
     const response = await Request.get(`/audit-management/evaluations`);
     return response.data;
+  }
+
+  async createEngagement(data: EngagementForm) {
+    try {
+      const response = await Request.post(`/audit-management/engagements`, data);
+      return response.data;
+    } catch (error) {
+      return error;
+    }
   }
 
   

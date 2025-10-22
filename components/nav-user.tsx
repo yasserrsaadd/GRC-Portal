@@ -1,7 +1,5 @@
 'use client';
 
-import { BadgeCheck, Bell, CreditCard, LogOut, Sparkles } from 'lucide-react';
-
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/core/avatar/avatar';
 import {
   DropdownMenu,
@@ -19,6 +17,8 @@ import {
 } from '@/components/ui/sidebar';
 import Requests from '@/lib/api';
 import { CurrentUser } from '@/lib/types/user.types';
+import { motion } from 'framer-motion';
+import { BadgeCheck, Bell, LogOut, Sparkles } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 
@@ -45,52 +45,50 @@ export function NavUser({
               </Avatar>
             </SidebarMenuButton>
           </DropdownMenuTrigger>
-          <DropdownMenuContent
-            className="w-(--radix-dropdown-menu-trigger-width) min-w-56 rounded-lg"
+          <DropdownMenuContent 
+            className="w-(--radix-dropdown-menu-trigger-width) min-w-56 rounded-lg bg-bg-dark border border-border"
             side={'right'}
             align="end"
             sideOffset={4}
           >
-            <DropdownMenuLabel className="p-0 font-normal">
-              <div className="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
-                <Avatar className="h-8 w-8 rounded-lg">
-                  <AvatarImage src={user?.profile_image || '/avatars/shadcn.jpg'} alt={user?.name || 'User'} />
-                  <AvatarFallback className="rounded-lg">MA</AvatarFallback>
-                </Avatar>
-                <div className="grid flex-1 text-left text-sm leading-tight">
-                  <span className="truncate font-medium">{user?.name || 'User'}</span>
-                  <span className="truncate text-xs">{user?.email || 'User@user.com'}</span>
+            <motion.div animate={{ opacity: 1 , x:0 }} initial={{ opacity: 0 , x:-10}} exit={{ opacity: 0 , x:0}} >
+              <DropdownMenuLabel className="p-0 font-normal">
+                <div className="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
+                  <Avatar className="h-8 w-8 rounded-lg">
+                    <AvatarImage src={user?.profile_image || '/avatars/shadcn.jpg'} alt={user?.name || 'User'} />
+                    <AvatarFallback className="rounded-lg">MA</AvatarFallback>
+                  </Avatar>
+                  <div className="grid flex-1 text-left text-sm leading-tight">
+                    <span className="truncate font-medium">{user?.name || 'User'}</span>
+                    <span className="truncate text-xs">{user?.email || 'User@user.com'}</span>
+                  </div>
                 </div>
-              </div>
-            </DropdownMenuLabel>
-            {isSuperAdmin && (<>
-              <DropdownMenuSeparator />
+              </DropdownMenuLabel>
+              {isSuperAdmin && (<>
+                <DropdownMenuSeparator />
+                <DropdownMenuGroup>
+                  <DropdownMenuItem onClick={() => router.push('/platform-administration')}>
+                    <Sparkles />
+                    Platform Administration
+                  </DropdownMenuItem>
+                </DropdownMenuGroup>
+                <DropdownMenuSeparator /> </>)}
               <DropdownMenuGroup>
-                <DropdownMenuItem onClick={() => router.push('/platform-administration')}>
-                  <Sparkles />
-                  Platform Administration
+                <DropdownMenuItem onClick={() => router.push('/settings/profile')}>
+                  <BadgeCheck />
+                  Account
+                </DropdownMenuItem>
+                <DropdownMenuItem>
+                  <Bell />
+                  Notifications
                 </DropdownMenuItem>
               </DropdownMenuGroup>
-              <DropdownMenuSeparator /> </>)}
-            <DropdownMenuGroup>
-              <DropdownMenuItem>
-                <BadgeCheck />
-                Account
+              <DropdownMenuSeparator />
+              <DropdownMenuItem onClick={() => Requests.Auth.logout()}>
+                <LogOut />
+                Log out
               </DropdownMenuItem>
-              <DropdownMenuItem>
-                <CreditCard />
-                Billing
-              </DropdownMenuItem>
-              <DropdownMenuItem>
-                <Bell />
-                Notifications
-              </DropdownMenuItem>
-            </DropdownMenuGroup>
-            <DropdownMenuSeparator />
-            <DropdownMenuItem onClick={() => Requests.Auth.logout()}>
-              <LogOut />
-              Log out
-            </DropdownMenuItem>
+            </motion.div>
           </DropdownMenuContent>
         </DropdownMenu>
       </SidebarMenuItem>

@@ -59,13 +59,7 @@ pipelines:
             - gcloud auth configure-docker europe-west2-docker.pkg.dev --quiet
             - docker tag $IMAGE_NAME europe-west2-docker.pkg.dev/mythic-origin-469721-d7/sustaingrcregistry/portal-ui:staging
             - docker push europe-west2-docker.pkg.dev/mythic-origin-469721-d7/sustaingrcregistry/portal-ui:staging
-    #  - step:
-     #     name: Restart Azure Web App
-      #    script:
-       #     - echo "Logging into Azure..."
-        #    - az login --service-principal -u $AZURE_CLIENT_ID -p $AZURE_CLIENT_SECRET --tenant $AZURE_TENANT
-         #   - echo "Restarting Azure Web App..."
-          #  - az webapp restart --name new-portal --resource-group new-portal_group --slot staging
+
 
       - step: &build-step
           name: SonarQube analysis
