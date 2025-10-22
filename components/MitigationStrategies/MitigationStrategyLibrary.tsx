@@ -1,8 +1,8 @@
-import { Filter, MoreVertical, Plus, Search } from 'lucide-react';
+import { Filter, Plus, Search } from 'lucide-react';
 import { useState } from 'react';
+import ControlTable from './ControlTable';
 
 const MitigationStrategyLibrary = () => {
-  const [openMenuId, setOpenMenuId] = useState(null);
   const [searchQuery, setSearchQuery] = useState('');
 
   const controls = [
@@ -30,50 +30,8 @@ const MitigationStrategyLibrary = () => {
     // Logic to add new control
     console.log('Add new control');
   };
+;
 
-  const ActionMenu = () => (
-    <div className="relative">
-      <button
-        // onClick={() => setOpenMenuId(openMenuId === controlId ? null : controlId)}
-        className="p-1 text-gray-600 hover:text-teal-600 hover:bg-gray-100 rounded transition-colors"
-      >
-        <MoreVertical className="w-5 h-5" />
-      </button>
-      
-      {/* {openMenuId === controlId && (
-        <>
-          <div 
-            className="fixed inset-0 z-10" 
-            onClick={() => setOpenMenuId(null)}
-          />
-          <div className="absolute right-0 top-8 z-20 w-48 bg-white border border-gray-200 rounded-lg shadow-lg py-1">
-            <button className="w-full px-4 py-2 text-left text-sm text-gray-700 hover:bg-gray-50 flex items-center gap-2">
-              <Eye className="w-4 h-4" />
-              View Details
-            </button>
-            <button className="w-full px-4 py-2 text-left text-sm text-gray-700 hover:bg-gray-50 flex items-center gap-2">
-              <Edit2 className="w-4 h-4" />
-              Edit Control
-            </button>
-            <button className="w-full px-4 py-2 text-left text-sm text-gray-700 hover:bg-gray-50 flex items-center gap-2">
-              <Copy className="w-4 h-4" />
-              Duplicate
-            </button>
-            <div className="border-t border-gray-200 my-1"></div>
-            <button className="w-full px-4 py-2 text-left text-sm text-red-600 hover:bg-red-50 flex items-center gap-2">
-              <Trash2 className="w-4 h-4" />
-              Delete
-            </button>
-          </div>
-        </>
-      )} */}
-    </div>
-  );
-
-  const filteredControls = controls.filter(control =>
-    control.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    control.id.toLowerCase().includes(searchQuery.toLowerCase())
-  );
 
   return (
     <div className="space-y-6">
@@ -95,7 +53,7 @@ const MitigationStrategyLibrary = () => {
             />
           </div>
         </div>
-        <button 
+        <button
           onClick={handleAddControl}
           className="flex items-center gap-2 px-4 py-2 bg-teal-600 text-white rounded-lg hover:bg-teal-700 text-sm font-medium transition-colors shadow-sm"
         >
@@ -146,58 +104,8 @@ const MitigationStrategyLibrary = () => {
         </div>
       </div>
 
-      {/* Controls Table */}
-      <div className="bg-white border rounded-lg overflow-hidden shadow-sm">
-        <table className="w-full">
-          <thead className="bg-gray-50 border-b">
-            <tr>
-              <th className="px-4 py-3 text-left text-xs font-medium text-gray-600">Control ID</th>
-              <th className="px-4 py-3 text-left text-xs font-medium text-gray-600">Control Strategy</th>
-              <th className="px-4 py-3 text-left text-xs font-medium text-gray-600">Type</th>
-              <th className="px-4 py-3 text-center text-xs font-medium text-gray-600">Effectiveness</th>
-              <th className="px-4 py-3 text-left text-xs font-medium text-gray-600">Owner</th>
-              <th className="px-4 py-3 text-center text-xs font-medium text-gray-600">Linked Risks</th>
-              <th className="px-4 py-3 text-center text-xs font-medium text-gray-600">Actions</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-gray-200">
-            {filteredControls.map((control) => (
-              <tr key={control.id} className="hover:bg-gray-50 transition-colors">
-                <td className="px-4 py-3 text-sm font-medium text-gray-900">{control.id}</td>
-                <td className="px-4 py-3 text-sm text-gray-700">{control.name}</td>
-                <td className="px-4 py-3">
-                  <span className="inline-flex px-2 py-1 rounded text-xs font-medium bg-purple-100 text-purple-700">
-                    {control.type}
-                  </span>
-                </td>
-                <td className="px-4 py-3 text-center">
-                  <div className="inline-flex items-center gap-1">
-                    <span className="text-lg font-bold text-teal-600">{control.effectiveness}</span>
-                    <span className="text-xs text-gray-500">/ 5</span>
-                  </div>
-                </td>
-                <td className="px-4 py-3 text-sm text-gray-700">{control.owner}</td>
-                <td className="px-4 py-3 text-center">
-                  <span className="inline-flex px-2 py-1 rounded text-xs font-medium bg-blue-100 text-blue-700">
-                    {control.risks} risks
-                  </span>
-                </td>
-                <td className="px-4 py-3">
-                  <div className="flex items-center justify-center">
-                    <ActionMenu />
-                  </div>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-
-        {filteredControls.length === 0 && (
-          <div className="text-center py-12">
-            <p className="text-gray-500">No controls found matching your search.</p>
-          </div>
-        )}
-      </div>
+              {/* Controls Table */}
+        <ControlTable />
 
       {/* Summary Statistics */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">

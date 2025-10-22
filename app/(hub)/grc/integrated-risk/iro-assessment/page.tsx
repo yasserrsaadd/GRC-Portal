@@ -1,6 +1,8 @@
 'use client'
 import { Button } from '@/components/common';
-import { AlertTriangle, Download, Edit2, Eye, Plus, Search, Trash2, TrendingUp } from 'lucide-react';
+import HeatMap from '@/components/iroSystem/HeatMap';
+import IroRiskTable from '@/components/iroSystem/IroRiskTable';
+import { AlertTriangle, Download, Plus, Search, TrendingUp } from 'lucide-react';
 
 import React, { useState } from "react";
 
@@ -29,23 +31,9 @@ interface HeatMapCell {
   riskIds: string[];
 }
 
-interface LevelColor {
-  bg: string;
-  text: string;
-  border: string;
-}
-
-interface AppetiteIcon {
-  icon: string;
-  color: string;
-  label: string;
-}
 
 export default function IroAssessmentPage() {
-  const [sortColumn, setSortColumn] = useState<string>('riskLevel');
-  const [sortDirection, setSortDirection] = useState<'asc' | 'desc'>('desc');
   const [searchTerm, setSearchTerm] = useState<string>('');
-  const [hoveredCell, setHoveredCell] = useState<string | null>(null);
 
   const risks: Risk[] = [
     {
@@ -86,24 +74,7 @@ export default function IroAssessmentPage() {
     }
   ];
 
-  const getLevelColor = (level: RiskLevel): LevelColor => {
-    const colors: Record<RiskLevel, LevelColor> = {
-      'LOW': { bg: 'bg-green-100', text: 'text-green-700', border: 'border-green-300' },
-      'MEDIUM': { bg: 'bg-yellow-100', text: 'text-yellow-700', border: 'border-yellow-300' },
-      'HIGH': { bg: 'bg-orange-100', text: 'text-orange-700', border: 'border-orange-300' },
-      'CRITICAL': { bg: 'bg-red-100', text: 'text-red-700', border: 'border-red-300' }
-    };
-    return colors[level] || colors['MEDIUM'];
-  };
 
-  const getAppetiteIcon = (appetite: RiskAppetite): AppetiteIcon => {
-    const icons: Record<RiskAppetite, AppetiteIcon> = {
-      'within': { icon: '', color: 'text-green-600', label: 'Within Appetite' },
-      'review': { icon: '', color: 'text-yellow-600', label: 'Review Required' },
-      'outside': { icon: '', color: 'text-red-600', label: 'Outside Appetite' }
-    };
-    return icons[appetite] || icons['within'];
-  };
 
   // Calculate heat map data
   const heatMapData: HeatMapCell[] = [];
@@ -121,312 +92,92 @@ export default function IroAssessmentPage() {
     }
   }
 
-  const getCellColor = (score: number): string => {
-    if (score <= 3) return 'bg-green-400';
-    if (score <= 6) return 'bg-yellow-400';
-    if (score <= 12) return 'bg-orange-400';
-    return 'bg-red-500';
-  };
 
   return (
-<div className="space-y-6">
-  <h1 className="text-2xl font-bold mb-2">
-    IRO Assessment
-  </h1>
-  <div className="rounded-lg mb-6">
-    <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-      <div className="rounded-lg p-3 border border-border-strong">
-        <div className="flex items-center justify-between">
-          <div>
-            <div className="text-xs mb-1">Total Risks</div>
-            <div className="text-2xl font-bold">47</div>
-          </div>
-          <TrendingUp className="w-8 h-8" />
-        </div>
-      </div>
-
-      <div className="rounded-lg p-3 border border-border-strong">
-        <div className="flex items-center justify-between">
-          <div>
-            <div className="text-xs mb-1">Critical Risks</div>
-            <div className="text-2xl font-bold">8</div>
-          </div>
-          <AlertTriangle className="w-8 h-8" />
-        </div>
-      </div>
-
-      <div className="rounded-lg p-3 border border-border-strong">
-        <div className="flex items-center justify-between">
-          <div>
-            <div className="text-xs mb-1">Outside Appetite</div>
-            <div className="text-2xl font-bold">12</div>
-          </div>
-        </div>
-      </div>
-
-      <div className="rounded-lg p-3 border border-border-strong">
-        <div className="flex items-center justify-between">
-          <div>
-            <div className="text-xs mb-1">Overdue Reviews</div>
-            <div className="text-2xl font-bold">5</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  {/* Heat Map */}
-  <div className="border border-border-strong rounded-lg p-6 mb-6">
-    <div className="mb-4">
-      <h3 className="font-semibold text-lg">Risk Heat Map</h3>
-      <p className="text-xs mt-1">Click on cells to filter risks by score range</p>
-    </div>
-  </div>
-
-  <div className="border border-border-strong rounded-lg p-6 mb-6">
-    <div className="mb-4">
-      <h3 className="font-semibold text-lg">Risk Heat Map</h3>
-      <p className="text-xs mt-1">Click on cells to filter risks by score range</p>
-    </div>
-    
-    <div className="relative">
-      {/* Y-axis label */}
-      <div className="absolute -left-16 top-1/2 -translate-y-1/2 -rotate-90 text-sm font-medium">
-        Impact →
-      </div>
-      
-      <div className="flex items-start gap-4">
-        {/* Heat Map Grid */}
-        <div className="flex-1">
-          <div className="grid grid-cols-6 gap-1">
-            {/* Header row */}
-            <div></div>
-            {[1, 2, 3, 4, 5].map(i => (
-              <div key={i} className="text-center text-xs font-medium pb-1">{i}</div>
-            ))}
-            
-            {/* Grid rows */}
-            {[5, 4, 3, 2, 1].map(likelihood => (
-              <React.Fragment key={likelihood}>
-                <div className="flex items-center justify-end pr-2 text-xs font-medium">
-                  {likelihood}
-                </div>
-                {[1, 2, 3, 4, 5].map(impact => {
-                  const cell = heatMapData.find(d => d.likelihood === likelihood && d.impact === impact);
-                  const isHovered = hoveredCell === `${likelihood}-${impact}`;
-                  return (
-                    <div
-                      key={`${likelihood}-${impact}`}
-                      className={`aspect-square rounded ${getCellColor(cell?.score ?? 0)} flex items-center justify-center text-white font-bold text-sm cursor-pointer transition-all ${
-                        isHovered ? 'ring-4 ring-teal-600 scale-105' : ''
-                      }`}
-                      onMouseEnter={() => setHoveredCell(`${likelihood}-${impact}`)}
-                      onMouseLeave={() => setHoveredCell(null)}
-                      title={`Score: ${cell?.score ?? '-'} | ${cell?.count ?? 0} risk(s)`}
-                    >
-                      {(cell?.count ?? 0) > 0 && (
-                        <div className="relative">
-                          <div className="w-3 h-3 bg-white rounded-full border-2 border-gray-800"></div>
-                          {(cell?.count ?? 0) > 1 && (
-                            <div className="absolute -top-1 -right-1 bg-gray-800 text-white text-xs rounded-full w-4 h-4 flex items-center justify-center">
-                              {cell?.count}
-                            </div>
-                          )}
-                        </div>
-                      )}
-                    </div>
-                  );
-                })}
-              </React.Fragment>
-            ))}
-          </div>
-          
-          {/* X-axis label */}
-          <div className="text-center text-sm font-medium mt-2">
-            ← Likelihood →
-          </div>
-        </div>
-
-        {/* Legend */}
-        <div className="w-48 space-y-2">
-          <div className="text-xs font-semibold mb-2">Risk Level</div>
-          <div className="flex items-center gap-2 text-xs">
-            <div className="w-4 h-4 bg-green-400 rounded"></div>
-            <span>Low (1-3)</span>
-          </div>
-          <div className="flex items-center gap-2 text-xs">
-            <div className="w-4 h-4 bg-yellow-400 rounded"></div>
-            <span>Medium (4-6)</span>
-          </div>
-          <div className="flex items-center gap-2 text-xs">
-            <div className="w-4 h-4 bg-orange-400 rounded"></div>
-            <span>High (7-12)</span>
-          </div>
-          <div className="flex items-center gap-2 text-xs">
-            <div className="w-4 h-4 bg-red-500 rounded"></div>
-            <span>Critical (13-25)</span>
-          </div>
-          <div className="border-t pt-2 mt-2">
-            <div className="text-xs font-semibold mb-2">Risk Appetite</div>
-            <div className="flex items-center gap-2 text-xs">
-              <span>Within (1-6)</span>
+    <div className="space-y-6">
+      <h1 className="text-2xl font-bold mb-2">
+        IRO Assessment
+      </h1>
+      <div className="rounded-lg mb-6">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div className="rounded-lg p-3 border border-border-strong">
+            <div className="flex items-center justify-between">
+              <div>
+                <div className="text-xs mb-1">Total Risks</div>
+                <div className="text-2xl font-bold">47</div>
+              </div>
+              <TrendingUp className="w-8 h-8" />
             </div>
-            <div className="flex items-center gap-2 text-xs">
-              <span>Review (7-12)</span>
+          </div>
+
+          <div className="rounded-lg p-3 border border-border-strong">
+            <div className="flex items-center justify-between">
+              <div>
+                <div className="text-xs mb-1">Critical Risks</div>
+                <div className="text-2xl font-bold">8</div>
+              </div>
+              <AlertTriangle className="w-8 h-8" />
             </div>
-            <div className="flex items-center gap-2 text-xs">
-              <span>Outside (13-25)</span>
+          </div>
+
+          <div className="rounded-lg p-3 border border-border-strong">
+            <div className="flex items-center justify-between">
+              <div>
+                <div className="text-xs mb-1">Outside Appetite</div>
+                <div className="text-2xl font-bold">12</div>
+              </div>
+            </div>
+          </div>
+
+          <div className="rounded-lg p-3 border border-border-strong">
+            <div className="flex items-center justify-between">
+              <div>
+                <div className="text-xs mb-1">Overdue Reviews</div>
+                <div className="text-2xl font-bold">5</div>
+              </div>
             </div>
           </div>
         </div>
       </div>
-    </div>
-  </div>
 
-  {/* Table Controls */}
-  <div className="border border-border-strong rounded-t-lg p-4 flex items-center justify-between">
-    <button className="flex items-center gap-2 px-4 py-2 border border-border-strong rounded-lg text-sm">
-      <Download className="w-4 h-4" />
-      Export
-    </button>
-    
-    <div className="flex items-center gap-3">
-      <div className="relative">
-        <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2" />
-        <input
-          type="text"
-          placeholder="Find"
-          value={searchTerm}
-          onChange={(e: React.ChangeEvent<HTMLInputElement>) => setSearchTerm(e.target.value)}
-          className="pl-10 pr-4 py-2 border border-border-strong rounded-lg text-sm w-64"
-        />
+      <HeatMap />
+
+      {/* Table Controls */}
+      <div className="border border-border-strong rounded-t-lg p-4 flex items-center justify-between">
+        <button className="flex items-center gap-2 px-4 py-2 border border-border-strong rounded-lg text-sm">
+          <Download className="w-4 h-4" />
+          Export
+        </button>
+
+        <div className="flex items-center gap-3">
+          <div className="relative">
+            <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2" />
+            <input
+              type="text"
+              placeholder="Find"
+              value={searchTerm}
+              onChange={(e: React.ChangeEvent<HTMLInputElement>) => setSearchTerm(e.target.value)}
+              className="pl-10 pr-4 py-2 border border-border-strong rounded-lg text-sm w-64"
+            />
+          </div>
+
+          <Button className="flex items-center gap-2 px-4 py-2 bg-primary rounded-lg hover:bg-primary/80 text-sm font-medium">
+            <Plus className="w-4 h-4" />
+            Add Risk
+          </Button>
+        </div>
       </div>
-      
-      <Button className="flex items-center gap-2 px-4 py-2 bg-primary rounded-lg hover:bg-primary/80 text-sm font-medium">
-        <Plus className="w-4 h-4" />
-        Add Risk
-      </Button>
-    </div>
-  </div>
 
-  {/* Risk Table */}
-  <div className="border border-border-strong rounded-lg overflow-hidden">
-    <div className="overflow-x-auto">
-      <table className="w-full">
-        <thead className="border-b">
-          <tr>
-            <th className="px-4 py-3 text-left text-xs font-medium">
-              Risk ID
-            </th>
-            <th className="px-4 py-3 text-left text-xs font-medium">
-              Event
-            </th>
-            <th className="px-4 py-3 text-center text-xs font-medium">
-              L
-            </th>
-            <th className="px-4 py-3 text-center text-xs font-medium">
-              I
-            </th>
-            {/* CRITICAL ADDITION 2: Risk Score Column */}
-            <th className="px-4 py-3 text-center text-xs font-medium">
-              Score
-            </th>
-            {/* CRITICAL ADDITION 3: Risk Level with Appetite */}
-            <th className="px-4 py-3 text-left text-xs font-medium">
-              Risk Level
-            </th>
-            <th className="px-4 py-3 text-left text-xs font-medium">
-              Risk Owner
-            </th>
-            <th className="px-4 py-3 text-left text-xs font-medium">
-              Due Date
-            </th>
-            <th className="px-4 py-3 text-left text-xs font-medium">
-              Status
-            </th>
-            <th className="px-4 py-3 text-center text-xs font-medium">
-              Actions
-            </th>
-          </tr>
-        </thead>
-        <tbody className="divide-y divide-gray-200">
-          {risks.map((risk, idx) => {
-            const levelColors = getLevelColor(risk.level as RiskLevel);
-            const appetiteInfo = getAppetiteIcon(risk.appetite as RiskAppetite);
-            
-            return (
-              <tr key={risk.id || idx}>
-                <td className="px-4 py-3 text-sm font-medium">
-                  {risk.id}
-                </td>
-                <td className="px-4 py-3 text-sm">
-                  {risk.event}
-                </td>
-                <td className="px-4 py-3 text-center text-sm">
-                  {risk.likelihood}
-                </td>
-                <td className="px-4 py-3 text-center text-sm">
-                  {risk.impact}
-                </td>
-                {/* CRITICAL ADDITION 2: Score Display */}
-                <td className="px-4 py-3 text-center">
-                  <div className="inline-flex items-center gap-1 px-2 py-1 rounded text-sm font-bold">
-                    {risk.score}
-                  </div>
-                </td>
-                {/* CRITICAL ADDITION 3: Risk Level with Appetite Indicator */}
-                <td className="px-4 py-3">
-                  <div className="flex items-center gap-2">
-                    <span className={`inline-flex items-center px-2 py-1 rounded text-xs font-medium ${levelColors.bg} ${levelColors.text} border ${levelColors.border}`}>
-                      {risk.level}
-                    </span>
-                    <span 
-                      className={`${appetiteInfo.color} font-bold text-lg`}
-                      title={appetiteInfo.label}
-                    >
-                      {appetiteInfo.icon}
-                    </span>
-                  </div>
-                </td>
-                <td className="px-4 py-3 text-sm">
-                  {risk.owner}
-                </td>
-                <td className="px-4 py-3 text-sm">
-                  {new Date(risk.dueDate).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: '2-digit' })}
-                </td>
-                <td className="px-4 py-3">
-                  <span className="inline-flex px-2 py-1 rounded text-xs font-medium">
-                    {risk.status}
-                  </span>
-                </td>
-                <td className="px-4 py-3">
-                  <div className="flex items-center justify-center gap-2">
-                    <button className="p-1 hover:text-teal-600" title="View Details">
-                      <Eye className="w-4 h-4" />
-                    </button>
-                    <button className="p-1 hover:text-teal-600" title="Edit">
-                      <Edit2 className="w-4 h-4" />
-                    </button>
-                    <button className="p-1 hover:text-red-600" title="Delete">
-                      <Trash2 className="w-4 h-4" />
-                    </button>
-                  </div>
-                </td>
-              </tr>
-            );
-          })}
-        </tbody>
-      </table>
-    </div>
-  </div>
+      {/* Risk Table */}
+      <IroRiskTable />
 
-  {/* Legend Footer */}
-  <div className="mt-4 border border-blue-200 rounded-lg p-3 text-xs">
-    <strong>Legend:</strong> L = Likelihood (1-5) | I = Impact (1-5) | Score = L × I | 
-    <span className="font-bold ml-2">Within Appetite</span> | 
-    <span className="font-bold ml-2">Review Required</span> | 
-    <span className="font-bold ml-2">Outside Appetite</span>
-  </div>
-</div>
+      {/* Legend Footer */}
+      <div className="mt-4 border border-blue-200 rounded-lg p-3 text-xs">
+        <strong>Legend:</strong> L = Likelihood (1-5) | I = Impact (1-5) | Score = L × I |
+        <span className="font-bold ml-2">Within Appetite</span> |
+        <span className="font-bold ml-2">Review Required</span> |
+        <span className="font-bold ml-2">Outside Appetite</span>
+      </div>
+    </div>
   );
 }
