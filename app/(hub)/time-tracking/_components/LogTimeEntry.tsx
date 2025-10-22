@@ -161,7 +161,7 @@ function LogTimeEntry() {
   };
 
   return (
-    <div className="bg-bg-light rounded-md p-5">
+    <div className="bg-bg-light rounded-md p-5 border border-border-muted">
       <div className="mb-8">
         <h3 className="text-primary font-bold text-xl">Log Time Entry</h3>
       </div>
@@ -171,7 +171,7 @@ function LogTimeEntry() {
           <div className="space-y-2">
             <Label>Date</Label>
             <Popover>
-              <PopoverTrigger asChild>
+              <PopoverTrigger asChild className="border-border-muted hover:bg-transparent">
                 <Button
                   variant="outline"
                   className={cn('bg-transparent w-full justify-start text-left font-normal')}
@@ -180,7 +180,7 @@ function LogTimeEntry() {
                   {format(formData.date, 'PPP')}
                 </Button>
               </PopoverTrigger>
-              <PopoverContent className="w-auto p-0 bg-bg-light" align="start">
+              <PopoverContent className="w-auto p-0 bg-bg-light border-border-muted " align="start">
                 <Calendar
                   mode="single"
                   selected={formData.date}
@@ -202,7 +202,7 @@ function LogTimeEntry() {
                 setFormData({ ...formData, engagement: e.target.value });
                 setErrors({ ...errors, engagement: '' });
               }}
-              className={`focus-visible:ring-0 ${errors.description ? 'border-danger' : ''}`}
+              className={`focus-visible:ring-0 border-border-muted ${errors.description ? 'border-danger' : ''}`}
             />
             {errors.engagement && <p className="text-sm text-danger">{errors.engagement}</p>}
           </div>
@@ -215,7 +215,7 @@ function LogTimeEntry() {
             <Select value={formData.activity_type} onValueChange={handleActivityTypeChange}>
               <SelectTrigger
                 id="activity_type"
-                className={`w-full ${errors.activity_type ? 'border-danger' : ''}  ${SELECT_TRIGGER_CLASS}`}
+                className={`w-full border-border-muted ${errors.activity_type ? 'border-danger' : ''}  ${SELECT_TRIGGER_CLASS}`}
               >
                 <SelectValue placeholder="Select activity type" />
               </SelectTrigger>
@@ -225,7 +225,7 @@ function LogTimeEntry() {
                     {type.name}
                   </SelectItem>
                 ))}
-                <SelectItem value="add_custom" className="cursor-pointer">
+                <SelectItem value="add_custom" className="cursor-pointer hover:text-primary">
                   + Add Custom Activity Type
                 </SelectItem>
               </SelectContent>
@@ -245,7 +245,7 @@ function LogTimeEntry() {
               onChange={(e) => {
                 setFormData({ ...formData, hours_worked: e.target.value });
               }}
-              className="focus-visible:ring-0"
+              className="focus-visible:ring-0 border-border-muted"
             />
           </div>
         </div>
@@ -262,7 +262,7 @@ function LogTimeEntry() {
               setFormData({ ...formData, description: e.target.value });
               setErrors({ ...errors, description: '' });
             }}
-            className={`focus-visible:ring-0 ${errors.description ? 'border-danger' : ''}`}
+            className={`focus-visible:ring-0 border-border-muted ${errors.description ? 'border-danger' : ''}`}
           />
           {errors.description && <p className="text-sm text-danger">{errors.description}</p>}
         </div>
@@ -292,7 +292,7 @@ function LogTimeEntry() {
                     value={customActivityName}
                     onChange={(e) => setCustomActivityName(e.target.value)}
                     placeholder="e.g., Documentation"
-                    className="focus-visible:ring-0"
+                    className="focus-visible:ring-0 border-border-muted"
                   />
                 </div>
                 {/* Buttons */}

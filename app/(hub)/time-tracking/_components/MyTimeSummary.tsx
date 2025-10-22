@@ -65,7 +65,7 @@ function MyTimeSummary() {
   const hasChartData = chartData.length > 0;
 
   return (
-    <div className="mt-5 bg-bg-light rounded-md p-5">
+    <div className="mt-5 bg-bg-light rounded-md p-5 border border-border-muted">
       <h3 className="text-xl text-primary font-bold">My Time Summary</h3>
 
       <div className="mt-5">

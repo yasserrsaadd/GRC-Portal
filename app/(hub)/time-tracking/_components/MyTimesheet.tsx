@@ -124,36 +124,38 @@ function MyTimesheet() {
   }
 
   return (
-    <div className="mt-5 bg-bg-light p-5 rounded-md">
+    <div className="mt-5 bg-bg-light p-5 rounded-md border border-border-muted">
       <div className="mb-6">
         <h3 className="text-primary text-xl font-bold">
           My Timesheet – Week of {currentWeek || 'Loading...'}
         </h3>
       </div>
 
-      <div className="overflow-x-auto rounded-md border border-border">
+      <div className="overflow-x-auto rounded-md border border-border-muted">
         <table className="w-full border-collapse">
           <thead className="bg-primary/10">
             <tr>
-              <th className="text-left p-3 font-bold text-primary">Engagement</th>
-              <th className="text-center p-3 font-bold text-primary">Mon</th>
-              <th className="text-center p-3 font-bold text-primary">Tue</th>
-              <th className="text-center p-3 font-bold text-primary">Wed</th>
-              <th className="text-center p-3 font-bold text-primary">Thu</th>
-              <th className="text-center p-3 font-bold text-primary">Fri</th>
-              <th className="text-center p-3 font-bold text-primary">Sat</th>
-              <th className="text-center p-3 font-bold text-primary">Sun</th>
-              <th className="text-center p-3 font-bold text-primary">Total</th>
+              <th className="text-left p-3 font-medium text-primary">Engagement</th>
+              <th className="text-center p-3 font-medium text-primary">Mon</th>
+              <th className="text-center p-3 font-medium text-primary">Tue</th>
+              <th className="text-center p-3 font-medium text-primary">Wed</th>
+              <th className="text-center p-3 font-medium text-primary">Thu</th>
+              <th className="text-center p-3 font-medium text-primary">Fri</th>
+              <th className="text-center p-3 font-medium text-primary">Sat</th>
+              <th className="text-center p-3 font-medium text-primary">Sun</th>
+              <th className="text-center p-3 font-medium text-primary">Total</th>
             </tr>
           </thead>
           <tbody>
             {timesheetData.map((entry, index) => (
               <tr
                 key={index}
-                className={`hover:bg-muted/50 ${index === timesheetData.length - 1 ? '' : 'border-b'}`}
+                className={`hover:bg-muted/50 border-border-muted ${index === timesheetData.length - 1 ? '' : 'border-b'}`}
               >
-                <td className="p-3 font-medium">{entry.engagement}</td>
-                <td className="p-3 text-center">
+                <td className="p-3 font-medium capitalize text-text-muted py-8">
+                  {entry.engagement}
+                </td>
+                <td className="p-3 text-center py-8">
                   <Input
                     type="number"
                     step="0.5"
@@ -161,10 +163,10 @@ function MyTimesheet() {
                     max="24"
                     value={entry.monday}
                     onChange={(e) => handleHoursChange(index, 'monday', e.target.value)}
-                    className="w-16 text-center mx-auto"
+                    className="w-16 text-center mx-auto border-border-muted focus-within:ring-[#E6F4F4]"
                   />
                 </td>
-                <td className="p-3 text-center">
+                <td className="p-3 text-center py-8">
                   <Input
                     type="number"
                     step="0.5"
@@ -172,10 +174,10 @@ function MyTimesheet() {
                     max="24"
                     value={entry.tuesday}
                     onChange={(e) => handleHoursChange(index, 'tuesday', e.target.value)}
-                    className="w-16 text-center mx-auto"
+                    className="w-16 text-center mx-auto border-border-muted focus-within:ring-[#E6F4F4]"
                   />
                 </td>
-                <td className="p-3 text-center">
+                <td className="p-3 text-center py-8">
                   <Input
                     type="number"
                     step="0.5"
@@ -183,10 +185,10 @@ function MyTimesheet() {
                     max="24"
                     value={entry.wednesday}
                     onChange={(e) => handleHoursChange(index, 'wednesday', e.target.value)}
-                    className="w-16 text-center mx-auto"
+                    className="w-16 text-center mx-auto border-border-muted focus-within:ring-[#E6F4F4]"
                   />
                 </td>
-                <td className="p-3 text-center">
+                <td className="p-3 text-center py-8">
                   <Input
                     type="number"
                     step="0.5"
@@ -194,10 +196,10 @@ function MyTimesheet() {
                     max="24"
                     value={entry.thursday}
                     onChange={(e) => handleHoursChange(index, 'thursday', e.target.value)}
-                    className="w-16 text-center mx-auto"
+                    className="w-16 text-center mx-auto border-border-muted focus-within:ring-[#E6F4F4]"
                   />
                 </td>
-                <td className="p-3 text-center">
+                <td className="p-3 text-center py-8">
                   <Input
                     type="number"
                     step="0.5"
@@ -205,10 +207,10 @@ function MyTimesheet() {
                     max="24"
                     value={entry.friday}
                     onChange={(e) => handleHoursChange(index, 'friday', e.target.value)}
-                    className="w-16 text-center mx-auto"
+                    className="w-16 text-center mx-auto border-border-muted focus-within:ring-[#E6F4F4]"
                   />
                 </td>
-                <td className="p-3 text-center">
+                <td className="p-3 text-center py-8">
                   <Input
                     type="number"
                     step="0.5"
@@ -216,10 +218,10 @@ function MyTimesheet() {
                     max="24"
                     value={entry.saturday}
                     onChange={(e) => handleHoursChange(index, 'saturday', e.target.value)}
-                    className="w-16 text-center mx-auto"
+                    className="w-16 text-center mx-auto border-border-muted focus-within:ring-[#E6F4F4]"
                   />
                 </td>
-                <td className="p-3 text-center">
+                <td className="p-3 text-center py-8">
                   <Input
                     type="number"
                     step="0.5"
@@ -227,10 +229,12 @@ function MyTimesheet() {
                     max="24"
                     value={entry.sunday}
                     onChange={(e) => handleHoursChange(index, 'sunday', e.target.value)}
-                    className="w-16 text-center mx-auto"
+                    className="w-16 text-center mx-auto border-border-muted focus-within:ring-[#E6F4F4]"
                   />
                 </td>
-                <td className="p-3 text-center font-bold">{entry.total.toFixed(1)}</td>
+                <td className="p-3 text-center font-medium text-text-muted py-8">
+                  {entry.total.toFixed(1)}
+                </td>
               </tr>
             ))}
           </tbody>
