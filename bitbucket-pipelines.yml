@@ -68,6 +68,7 @@ pipelines:
           name: 'Run Cypress Tests'
           size: 2x
           image: cypress/browsers:22.15.0
+          deployment: staging
           services:
             - docker
           caches:
