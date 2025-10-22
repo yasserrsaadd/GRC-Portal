@@ -74,7 +74,7 @@ export const GetStart: MenuSection[] = [
       {
         Icon: TbTopologyStar3,
         title: 'Scope3Connect',
-        url: '/net-zero/suppliers/Add-Supplier',
+        url: '/supplier',
       },
       {
         Icon: TbLeaf,

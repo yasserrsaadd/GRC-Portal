@@ -11,8 +11,6 @@ export function useAuthInitialization() {
         const initialize = async () => {
             try {
                 await initializeFromStorage();
-                console.log('Auth initialized');
-                console.log('User:', user);
             } catch (error) {
                 console.error('Failed to initialize auth:', error);
             } finally {

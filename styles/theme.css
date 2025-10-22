@@ -130,7 +130,7 @@
      Usage: Modals, tooltips, shadows, focus rings
   ────────────────────────────────────────────────────────────────────── */
   --bg-overlay: oklch(0.18 0.02 196.03 / 0.75);     /* Modal backdrop */
-  --bg-glass: oklch(0.96 0.04 196.03 / 0.85);       /* Glassmorphism */
+  --bg-glass: rgb(230, 242, 244);       /* Glassmorphism */
   --border-subtle: oklch(0.85 0.02 196.03 / 0.5);   /* Faint borders */
   
   --shadow-sm: oklch(0.18 0.02 196.03 / 0.08);      /* Small shadows */

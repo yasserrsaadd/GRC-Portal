@@ -1,4 +1,4 @@
-import { Button } from "@/components/common";
+import { Button, Input } from "@/components/common";
 import LoadingSpinner from "@/components/ui/LoadingSpinner";
 import { useAlert } from "@/context/alert-context";
 import Requests from "@/lib/api";
@@ -10,6 +10,7 @@ import CapacityPlanning from "./CapacityPlanning";
 
 
 import { Plan } from "@/lib/types/auditplanning.types";
+import { Search } from "lucide-react";
 import EngagementsTable from "./engagements/EngagementsTable";
 
 
@@ -60,12 +61,14 @@ export default function AuditPlanningPage() {
       
       <div className="flex lg:flex-row flex-col gap-6 h-full">
         <div className="w-[20%] p-2 border-r-2 border-border-strong">
+          <h2 className="font-semibold text-lg mb-2">Plans</h2>
+
+          <Input leftIcon={<Search size={19} />} placeholder="Search Plans..." type="search"/>
 
           <div
-            className="h-[70vh] overflow-y-auto scrollbar scrollbar-[width:6px] scrollbar-thumb-rounded scrollbar-thumb-border-border-strong pr-2"
+            className="mt-4 h-[70vh] overflow-y-auto scrollbar scrollbar-[width:6px] scrollbar-thumb-rounded scrollbar-thumb-border-border-strong pr-2"
           >
 
-            <h2 className="font-semibold text-lg mb-2">Audit Plans</h2>
             {
         loading && <LoadingSpinner />
       }
@@ -87,7 +90,7 @@ export default function AuditPlanningPage() {
 
         <div className="w-full h-full">
           <div className="flex items-center justify-between mb-4">
-            <h1 className="text-2xl font-semibold">{'selectedPlan'}</h1>
+            <h1 className="text-2xl font-semibold">{currentPlan?.name}</h1>
             <div className="flex items-center gap-2">
               <a href="/grc/integrated-risk/ai-planning-insight" target="_blank" className="p-2 rounded-lg flex items-center gap-2 bg-primary"
               // onClick={()=>setInsightsOpen(true)}

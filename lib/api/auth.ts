@@ -24,14 +24,47 @@ class Auth {
     Request.setTokens(tokens, rememberMe);
   }
   async getUser() {
-    const res = await Request.get(`auth/api/v1/users/current`, {
-      include_permissions: true,
-      include_roles: true,
-      include_organizations: true,
-    });
+    const res = await Request.get(`auth/api/v1/users/current?include_organization=true`, { include_permissions: true, include_roles: true, include_organizations: true });
 
     return { success: res.success, data: res.data, error: res.message };
   }
+
+  async updateUserSettings(settings: { two_factor_authentication: boolean;  }) {
+    const res = await Request.put(`auth/api/v1/users/current/settings`, {settings});
+    if (res.success) {
+      useAuthStore.getState().updateUser({ ...useAuthStore.getState().user, settings: res.data.settings });
+    }
+    return { success: res.success, data: res.data, error: res.message };
+  }
+  async updateUserPassword(old_password: string, new_password: string ) {
+    const res = await Request.put(`auth/api/v1/users/current/password`, { old_password, new_password });
+    if (res.success) {
+      useAuthStore.getState().logout();
+    }
+    console.error(res);
+    return { success: res.success, data: res.data, error: res.message };
+  }
+  async updateUserImage(newimage: Blob) {
+    const formData = new FormData();
+    formData.append("file", newimage);
+
+    const res = await Request.put(`auth/api/v1/users/current/image`, formData);
+    if (res.success) {
+      useAuthStore.getState().updateUser({ ...useAuthStore.getState().user, profile_image: res.data.user.profile_image });
+    }
+    return { success: res.success, data: res.data, error: res.message };
+  }
+  async updateUserData(name: string | undefined, country: string | undefined) {
+    const updatedData : Record<string, any> ={};
+    if (name !== undefined && name !== '' && name !== null) updatedData['name'] = name;
+    if (country !== undefined && country !== '' && country !== null) updatedData['country'] = country;
+    const res = await Request.patch(`auth/api/v1/users/current`, updatedData);
+    if (res.success) {
+      useAuthStore.getState().updateUser({ ...useAuthStore.getState().user, ...res.data.user });
+    }
+    return { success: res.success, data: res.data, error: res.message };
+  }
+
   async getOrganizationCompanies() {
     const res = await Request.get(`auth/api/v1/organizations`);
     return { success: res.success, data: res.data, error: res.message };
@@ -106,6 +139,31 @@ class Auth {
     const res = await Request.get(`auth/api/v1/logs`, params);
     return { success: res.success, data: res.data, error: res.message };
   }
+
+  async forgotPassword(email: string) {
+    const res = await Request.post(`auth/api/v1/auth/reset-password/send-otp`, { email }, {
+      skipAuth: true,         
+      skipAuthRefresh: true  
+    });
+    return { success: res.success, data: res.data, error: res.message || res.data?.message || (res.success ? null : 'Failed to send reset password email') };
+  }
+
+  async resetPasswordOTP(email: string, otp: string) {
+    const res = await Request.post(`auth/api/v1/auth/reset-password/verify-otp`, { email, otp },{
+      skipAuth: true,       
+      skipAuthRefresh: true  
+    });
+    return { success: res.success, data: res.data, error: res.message || res.data?.message || (res.success ? null : 'Failed to reset password') };
+  }
+
+  async resetPassword(email: string, new_password: string,token: string) {
+    const res = await Request.post(`auth/api/v1/auth/reset-password`, { email, password: new_password, token },{
+      skipAuth: true,        
+      skipAuthRefresh: true  
+    });
+    return { success: res.success, data: res.data, error: res.message || res.data?.message || (res.success ? null : 'Failed to reset password') };
+  }
+
 }
 
 export default Auth;
