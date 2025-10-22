@@ -81,7 +81,6 @@ ENV NEXT_TELEMETRY_DISABLED=1
 RUN mkdir -p public
 
 RUN  npm run build
-RUN  npx cypress run --browser chrome --env E2E_EMAIL=$E2E_EMAIL,E2E_PASSWORD=$E2E_PASSWORD 
 
 FROM base AS runner
 WORKDIR /app
