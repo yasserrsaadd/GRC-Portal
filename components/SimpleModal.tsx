@@ -6,35 +6,34 @@ import {
   DialogHeader,
   DialogTitle
 } from "@/components/ui/dialog";
-import type React from "react";
 import { useState } from "react";
+import { Button } from "./common";
 
 export function SimpleModal({
   children,
-  Button,
   modalTitle,
-  isOpen,
-  onOpenChange,
+  className,
+  buttonName
 }: {
   children: React.ReactNode;
-  isOpen?: boolean;
-  onOpenChange?: (open: boolean) => void;
-  Button: React.ReactNode;
   modalTitle?: string;
+  className?: string;
+  buttonName: string;
 }) {
   const [open, setOpen] = useState(false);
 
   // Use controlled or uncontrolled open state
-  const dialogOpen = typeof isOpen === "boolean" ? isOpen : open;
-  const handleOpenChange = onOpenChange ? onOpenChange : setOpen;
 
   return (
-    <Dialog open={dialogOpen} onOpenChange={handleOpenChange}>
-      <div onClick={() => handleOpenChange(true)} style={{ display: "inline-block" }}>
-        {Button}
-      </div>
+    <Dialog open={open} onOpenChange={setOpen}>
+      <Button
+        className={`${className ? className: 'bg-primary text-color-primary'}`}
+        onClick={() => setOpen(true)}
+      >
+        {buttonName}
+      </Button>
       <DialogContent
-        className="bg-page border-border-strong p-2"
+        className="bg-bg-1 border-border-strong p-2"
         style={{ maxHeight: "90vh", minWidth: '50%', overflowY: "auto" }}
       >
         <DialogTitle>
