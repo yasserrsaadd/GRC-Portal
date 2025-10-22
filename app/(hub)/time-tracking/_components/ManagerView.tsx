@@ -48,12 +48,15 @@ function ManagerView() {
         setIsLoading(true);
 
         // Fget the user
-        const userRes = await Requests.Auth.getUser();
-        const user = userRes.data.user;
-        const orgId = `${user.organization_id}`;
+        // const userRes = await Requests.Auth.getUser();
+        // const user = userRes.data.user;
+        // const orgId = `${user.organization_id}`;
 
         // fetch company users
-        const companyUsersRes = await Requests.Auth.getOrginationUsers(orgId, 1, 10000);
+        const companyUsersRes = await Requests.Auth.getCurrentOrginationUsers(
+          1,
+          Number.MAX_SAFE_INTEGER,
+        );
 
         // Ensure users is an array
         const usersData = Array.isArray(companyUsersRes.data)

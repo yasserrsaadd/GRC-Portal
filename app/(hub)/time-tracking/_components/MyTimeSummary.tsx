@@ -3,6 +3,7 @@ import LoadingSpinner from '@/components/ui/LoadingSpinner';
 import { useAlert } from '@/context/alert-context';
 import Requests from '@/lib/api';
 import { SummaryData } from '@/lib/types/timetracking.types';
+import { BarChart3 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import {
   Bar,
@@ -61,6 +62,8 @@ function MyTimeSummary() {
     hours: log.hours,
   }));
 
+  const hasChartData = chartData.length > 0;
+
   return (
     <div className="mt-5 bg-bg-light rounded-md p-5">
       <h3 className="text-xl text-primary font-bold">My Time Summary</h3>
@@ -89,33 +92,43 @@ function MyTimeSummary() {
           </div>
         </div>
 
-        {/* Chart */}
+        {/* Chart or Empty State */}
         <Card className="border-0 shadow-none p-0">
           <CardContent className="p-0">
-            <ResponsiveContainer width="100%" height={400}>
-              <BarChart data={chartData} margin={{ top: 20, right: 30, left: 20, bottom: 60 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
-                <XAxis
-                  dataKey="name"
-                  angle={0}
-                  textAnchor="middle"
-                  // height={100}
-                  interval={0}
-                  tick={{ fontSize: 12 }}
-                />
-                <YAxis
-                  domain={[0, 50]}
-                  ticks={[0, 10, 20, 30, 40, 50]}
-                  label={{ value: 'Hours', angle: -90, position: 'insideLeft' }}
-                />
-                <Tooltip />
-                <Bar dataKey="hours" radius={[8, 8, 0, 0]}>
-                  {chartData.map((entry, index) => (
-                    <Cell key={`cell-${index}`} fill={index % 2 === 0 ? '#59ACAD' : '#F2F9F8'} />
-                  ))}
-                </Bar>
-              </BarChart>
-            </ResponsiveContainer>
+            {hasChartData ? (
+              <ResponsiveContainer width="100%" height={400}>
+                <BarChart data={chartData} margin={{ top: 20, right: 30, left: 20, bottom: 60 }}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
+                  <XAxis
+                    dataKey="name"
+                    angle={0}
+                    textAnchor="middle"
+                    interval={0}
+                    tick={{ fontSize: 12 }}
+                  />
+                  <YAxis
+                    domain={[0, 50]}
+                    ticks={[0, 10, 20, 30, 40, 50]}
+                    label={{ value: 'Hours', angle: -90, position: 'insideLeft' }}
+                  />
+                  <Tooltip />
+                  <Bar dataKey="hours" radius={[8, 8, 0, 0]}>
+                    {chartData.map((entry, index) => (
+                      <Cell key={`cell-${index}`} fill={index % 2 === 0 ? '#59ACAD' : '#F2F9F8'} />
+                    ))}
+                  </Bar>
+                </BarChart>
+              </ResponsiveContainer>
+            ) : (
+              <div className="flex flex-col items-center justify-center h-[400px] text-center px-4">
+                <BarChart3 className="w-24 h-24 text-gray-300 mb-4" />
+                <h4 className="text-lg font-medium text-gray-700 mb-2">No Time Logs Yet</h4>
+                <p className="text-sm text-gray-500 max-w-md">
+                  Start tracking your time to see your engagement breakdown here. Your top
+                  engagements for the month will appear in this chart.
+                </p>
+              </div>
+            )}
           </CardContent>
         </Card>
       </div>
