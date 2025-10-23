@@ -8,6 +8,7 @@ import LoadingSpinner from '@/components/ui/LoadingSpinner';
 import { Requests } from '@/lib/api';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Check, Eye, EyeOff } from 'lucide-react';
+import { useRouter } from 'next/navigation';
 import type { FormEvent } from 'react';
 import { useEffect, useState } from 'react';
 
@@ -71,6 +72,7 @@ export function PasswordSection() {
         newPassword?: string;
         confirmPassword?: string;
     }>({});
+    const router = useRouter();
 
     useEffect(() => {
         if (newPassword) {
@@ -172,6 +174,7 @@ export function PasswordSection() {
             setNewPassword('');
             setConfirmPassword('');
             setErrors({});
+            router.replace("/");
 
         } catch (error: any) {
             setErrors({
