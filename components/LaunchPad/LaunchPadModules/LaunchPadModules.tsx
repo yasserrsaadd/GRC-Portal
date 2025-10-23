@@ -262,6 +262,36 @@ const modulesData = [
     fullCategoryNames: ["Module", "Supply & Resilience"],
     link: "",
     own: false
+  },
+  {
+    id: 21,
+    title: "Anti-Greenwashing",
+    subtitle: "FCA assessment",
+    icon: <DocVaultHomeIcon />,
+    category: ["Module", "GRC"],
+    fullCategoryNames: ["Module", "GRC"],
+    link: "",
+    own: false
+  },
+  {
+    id: 22,
+    title: "QAIP Management",
+    subtitle: "Smart conformance",
+    icon: <DocVaultHomeIcon />,
+    category: ["Module", "GRC"],
+    fullCategoryNames: ["Module", "GRC"],
+    link: "/qaip-management",
+    own: true
+  },
+  {
+    id: 23,
+    title: "Time Tracking",
+    subtitle: "Time & utilisation",
+    icon: <DocVaultHomeIcon />,
+    category: ["Module", "GRC"],
+    fullCategoryNames: ["Module", "GRC"],
+    link: "",
+    own: false
   }
 ];
 
