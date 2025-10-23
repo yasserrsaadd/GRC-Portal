@@ -35,7 +35,7 @@ const ModulCard: React.FC<ModulCardProps> = ({ module }) => {
             <div className="flex items-start gap-4">
                 {/* Icon */}
                 <div className={`w-12 h-12 flex items-center justify-center rounded-xl flex-shrink-0 
-                    bg-brand-light text-accent p-2`}>
+                    bg-primary/5 text-primary p-2 text-3xl`}>
                     {module.icon}
                 </div>
 

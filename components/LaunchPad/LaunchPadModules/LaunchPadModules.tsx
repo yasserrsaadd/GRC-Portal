@@ -27,6 +27,9 @@ import { LuShieldCheck } from "react-icons/lu";
 import { SlLayers } from "react-icons/sl";
 import ModulCard from '../ModulCard/ModulCard';
 import { useState } from 'react';
+import { BsClipboardDataFill } from 'react-icons/bs';
+import { BiSolidTimeFive } from 'react-icons/bi';
+import { MdPolicy } from 'react-icons/md';
 
 
 interface LaunchPadModulesProps {
@@ -265,34 +268,34 @@ const modulesData = [
   },
   {
     id: 21,
-    title: "Anti-Greenwashing",
-    subtitle: "FCA assessment",
-    icon: <DocVaultHomeIcon />,
-    category: ["Module", "GRC"],
-    fullCategoryNames: ["Module", "GRC"],
-    link: "",
-    own: false
-  },
-  {
-    id: 22,
     title: "QAIP Management",
     subtitle: "Smart conformance",
-    icon: <DocVaultHomeIcon />,
+    icon: <BsClipboardDataFill />,
     category: ["Module", "GRC"],
     fullCategoryNames: ["Module", "GRC"],
     link: "/qaip-management",
     own: true
   },
   {
-    id: 23,
+    id: 22,
     title: "Time Tracking",
     subtitle: "Time & utilisation",
-    icon: <DocVaultHomeIcon />,
+    icon: <BiSolidTimeFive />,
     category: ["Module", "GRC"],
     fullCategoryNames: ["Module", "GRC"],
     link: "",
     own: false
-  }
+  },
+  {
+    id: 23,
+    title: "Policy Management",
+    subtitle: "Policy & Procedures Center",
+    icon: <MdPolicy />,
+    category: ["Module", "GRC"],
+    fullCategoryNames: ["Module", "GRC"],
+    link: "",
+    own: false
+  },
 ];
 
 const LaunchPadModules: React.FC<LaunchPadModulesProps> = ({ activeCategory, setActiveCategory }) => {
