@@ -8,6 +8,7 @@ import type React from 'react';
 //     BreadcrumbPage,
 //     BreadcrumbSeparator,
 // } from '@/components/ui/breadcrumb';
+import { ProtectedRoute } from '@/components/layout/auth';
 import { SidebarInset, SidebarProvider } from '@/components/ui/sidebar';
 
 type Props = {
@@ -16,19 +17,21 @@ type Props = {
 
 export default function layout({ children }: Props) {
     return <>
-        <SidebarProvider
-            style={
-                {
-                    '--sidebar-width': '280px',
-                } as React.CSSProperties
-            }
-            className="w-full border-strong"
-        >
-            <AppSidebar />
-            <SidebarInset className='overflow-x-hidden'>
-                
-                <div className="flex flex-1 flex-col gap-4 p-4 w-full">{children}</div>
-            </SidebarInset>
-        </SidebarProvider>
+        <ProtectedRoute>
+            <SidebarProvider
+                style={
+                    {
+                        '--sidebar-width': '280px',
+                    } as React.CSSProperties
+                }
+                className="w-full border-strong"
+            >
+                <AppSidebar />
+                <SidebarInset className='overflow-x-hidden'>
+
+                    <div className="flex flex-1 flex-col gap-4 p-4 w-full">{children}</div>
+                </SidebarInset>
+            </SidebarProvider>
+        </ProtectedRoute>
     </>;
 }
