@@ -26,6 +26,11 @@ class TimeTracking {
     const response = await Request.get('/decision-sight/time-tracking/summary');
     return response.data;
   }
+
+  async exportLogs() {
+    const response = await Request.get('/time-tracking/export');
+    return response.data;
+  }
 }
 
 export default TimeTracking;

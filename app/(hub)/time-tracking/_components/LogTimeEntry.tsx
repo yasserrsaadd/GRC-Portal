@@ -171,7 +171,7 @@ function LogTimeEntry() {
           <div className="space-y-2">
             <Label>Date</Label>
             <Popover>
-              <PopoverTrigger asChild className="border-border-muted hover:bg-transparent">
+              <PopoverTrigger asChild className="border-border-muted hover:bg-transparent text-text-muted">
                 <Button
                   variant="outline"
                   className={cn('bg-transparent w-full justify-start text-left font-normal')}
@@ -202,7 +202,7 @@ function LogTimeEntry() {
                 setFormData({ ...formData, engagement: e.target.value });
                 setErrors({ ...errors, engagement: '' });
               }}
-              className={`focus-visible:ring-0 border-border-muted ${errors.description ? 'border-danger' : ''}`}
+              className={`focus-visible:ring-0 border-border-muted text-text-muted ${errors.description ? 'border-danger' : ''}`}
             />
             {errors.engagement && <p className="text-sm text-danger">{errors.engagement}</p>}
           </div>
@@ -217,7 +217,7 @@ function LogTimeEntry() {
                 id="activity_type"
                 className={`w-full border-border-muted ${errors.activity_type ? 'border-danger' : ''}  ${SELECT_TRIGGER_CLASS}`}
               >
-                <SelectValue placeholder="Select activity type" />
+                <SelectValue placeholder="Select activity type"/>
               </SelectTrigger>
               <SelectContent className={SELECT_CONTENT_CLASS}>
                 {activityTypes.map((type) => (
@@ -245,7 +245,7 @@ function LogTimeEntry() {
               onChange={(e) => {
                 setFormData({ ...formData, hours_worked: e.target.value });
               }}
-              className="focus-visible:ring-0 border-border-muted"
+              className="focus-visible:ring-0 border-border-muted text-text-muted"
             />
           </div>
         </div>
@@ -262,7 +262,7 @@ function LogTimeEntry() {
               setFormData({ ...formData, description: e.target.value });
               setErrors({ ...errors, description: '' });
             }}
-            className={`focus-visible:ring-0 border-border-muted ${errors.description ? 'border-danger' : ''}`}
+            className={`focus-visible:ring-0 border-border-muted text-text-muted ${errors.description ? 'border-danger' : ''}`}
           />
           {errors.description && <p className="text-sm text-danger">{errors.description}</p>}
         </div>
@@ -271,7 +271,7 @@ function LogTimeEntry() {
         <div className="flex justify-between items-center">
           <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
             <DialogTrigger asChild>
-              <Button variant="ghost" className="text-primary hover:text-secondary px-8">
+              <Button variant="ghost" className="text-primary hover:text-secondary px-8 duration-300 transition-all hover:translate-y-0.5">
                 <Plus className="w-4 h-4 mr-1" />
                 Add Activity Type
               </Button>
@@ -299,17 +299,17 @@ function LogTimeEntry() {
               </div>
 
               <div className="flex justify-between mt-2">
-                <Button type="button" variant="outline" onClick={() => setIsDialogOpen(false)}>
+                <Button type="button" variant="outline" className='duration-300 transition-all hover:translate-y-0.5' onClick={() => setIsDialogOpen(false)}>
                   Cancel
                 </Button>
-                <Button type="button" className="px-8" onClick={handleAddCustomActivity}>
+                <Button type="button" className="px-8 duration-300 transition-all hover:translate-y-0.5" onClick={handleAddCustomActivity}>
                   Add
                 </Button>
               </div>
             </DialogContent>
           </Dialog>
 
-          <Button type="button" className="px-8" onClick={handleSubmit}>
+          <Button type="button" className="px-8 duration-300 transition-all hover:translate-y-0.5" onClick={handleSubmit}>
             Submit
           </Button>
         </div>

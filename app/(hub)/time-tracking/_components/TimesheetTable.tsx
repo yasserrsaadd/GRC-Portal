@@ -1,5 +1,4 @@
 import { Button } from '@/components/ui/button';
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import {
   Pagination,
@@ -24,31 +23,13 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
+import { useAlert } from '@/context/alert-context';
 import Requests from '@/lib/api';
+import { Log, User } from '@/lib/types/timetracking.types';
 import { CheckCircle2, Download, Eye } from 'lucide-react';
 import { useState } from 'react';
-
-interface Log {
-  activity_type: string;
-  company_id: number;
-  created_at: string;
-  created_by: number;
-  date: string;
-  description: string;
-  engagement: string;
-  hours_worked: string;
-  id: number;
-  status: string;
-  updated_at: string;
-}
-
-interface User {
-  id: number;
-  name: string;
-  email: string;
-  position?: string;
-  about?: string;
-}
+import TimesheetReviewDialog from './TimesheetReviewDialog';
+import { SELECT_CONTENT_CLASS, SELECT_ITEM_CLASS } from './timeTrackingStyles';
 
 interface TimesheetTableProps {
   logs: Log[];
@@ -58,7 +39,8 @@ interface TimesheetTableProps {
   getWeekEnding: (dateString: string) => string;
 }
 
-function TimesheetTable({ logs, setLogs, users, getUserName, getWeekEnding }: TimesheetTableProps) {
+function TimesheetTable({ logs, setLogs, getUserName, getWeekEnding }: TimesheetTableProps) {
+  const { addAlert } = useAlert();
   const [selectedLog, setSelectedLog] = useState<Log | null>(null);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [nameFilter, setNameFilter] = useState('');
@@ -67,6 +49,7 @@ function TimesheetTable({ logs, setLogs, users, getUserName, getWeekEnding }: Ti
   const [statusFilter, setStatusFilter] = useState<string>('');
   const [sortOption, setSortOption] = useState<string>('');
   const [currentPage, setCurrentPage] = useState(1);
+  const [isExporting, setIsExporting] = useState(false);
   const logsPerPage = 10;
 
   const handleReview = (log: Log) => {
@@ -77,15 +60,114 @@ function TimesheetTable({ logs, setLogs, users, getUserName, getWeekEnding }: Ti
   const handleApprove = async (id: number) => {
     try {
       await Requests.TimeTracking.approveLog(id);
-      console.log('Log approved:', id);
+      addAlert({
+        title: 'Log approved',
+        type: 'success',
+        duration: 5000,
+      });
       setLogs(logs.map((log) => (log.id === id ? { ...log, status: 'APPROVED' } : log)));
     } catch (error) {
-      console.error('Error approving log:', error);
+      addAlert({
+        title: 'Error approving log',
+        type: 'error',
+        duration: 5000,
+      });
     }
   };
 
-  const handleExport = () => {
-    // export functionality
+  const handleLogUpdate = (updatedLog: Log) => {
+    setLogs(logs.map((log) => (log.id === updatedLog.id ? updatedLog : log)));
+  };
+
+  //CSV generation to export
+  const generateCSV = (logsToExport: Log[]) => {
+    if (logsToExport.length === 0) {
+      return '';
+    }
+
+    const headers = [
+      'ID',
+      'Date',
+      'Engagement',
+      'Activity Type',
+      'Hours Worked',
+      'Description',
+      'Status',
+    ];
+
+    const escapeCSVField = (field: any) => {
+      const str = String(field || '');
+      if (str.includes(',') || str.includes('"') || str.includes('\n')) {
+        return `"${str.replace(/"/g, '""')}"`;
+      }
+      return str;
+    };
+
+    const csvRows = logsToExport.map((log) =>
+      [
+        log.id,
+        formatDate(log.date || ''),
+        log.engagement || '',
+        log.activity_type || '',
+        log.hours_worked || '',
+        log.description || '',
+        log.status || '',
+      ]
+        .map(escapeCSVField)
+        .join(','),
+    );
+
+    return [headers.join(','), ...csvRows].join('\n');
+  };
+
+  const handleExport = async () => {
+    setIsExporting(true);
+    try {
+      const csvContent = generateCSV(sortedLogs);
+
+      if (!csvContent) {
+        addAlert({
+          title: 'No data to export',
+          type: 'warning',
+          duration: 5000,
+        });
+        setIsExporting(false);
+        return;
+      }
+
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+
+      const link = document.createElement('a');
+      const url = URL.createObjectURL(blob);
+
+      // Generate filename
+      const date = new Date();
+      const fileName = `timesheet_export_${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}.csv`;
+
+      link.setAttribute('href', url);
+      link.setAttribute('download', fileName);
+      link.style.visibility = 'hidden';
+
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+
+      URL.revokeObjectURL(url);
+
+      addAlert({
+        title: 'Export successful',
+        type: 'success',
+        duration: 5000,
+      });
+    } catch (error) {
+      addAlert({
+        title: 'Error exporting logs',
+        type: 'error',
+        duration: 5000,
+      });
+    } finally {
+      setIsExporting(false);
+    }
   };
 
   const getStatusColor = (status: string) => {
@@ -130,12 +212,12 @@ function TimesheetTable({ logs, setLogs, users, getUserName, getWeekEnding }: Ti
     return sortOption === 'Low to High' ? hoursA - hoursB : hoursB - hoursA;
   });
 
-  // Pagination logic
+  // Pagination
   const totalPages = Math.ceil(sortedLogs.length / logsPerPage);
   const startIndex = (currentPage - 1) * logsPerPage;
   const paginatedLogs = sortedLogs.slice(startIndex, startIndex + logsPerPage);
 
-  // Generate page numbers (current page ± 1, capped by totalPages)
+  // Generate page numbers
   const getPageNumbers = () => {
     const pages = [];
     const startPage = Math.max(1, currentPage - 1);
@@ -148,54 +230,68 @@ function TimesheetTable({ logs, setLogs, users, getUserName, getWeekEnding }: Ti
 
   return (
     <>
-      <div className="p-5 bg-bg-light rounded-md">
+      <div className="p-5 bg-bg-light rounded-md border border-border-muted">
         <h3 className="text-primary font-bold text-xl mb-5">Team Time Overview</h3>
         <div className="mb-4 grid grid-cols-1 md:grid-cols-5 gap-4">
           <Input
             placeholder="Filter by team member"
             value={nameFilter}
             onChange={(e) => setNameFilter(e.target.value)}
-            className="w-full"
+            className="w-full border-border-muted focus-visible:ring-0"
           />
           <Input
             placeholder="Filter by engagement"
             value={engagementFilter}
             onChange={(e) => setEngagementFilter(e.target.value)}
-            className="w-full"
+            className="w-full focus-visible:ring-0 border-border-muted"
           />
           <input
             type="date"
             value={dateFilter || ''}
             onChange={(e) => setDateFilter(e.target.value || null)}
-            className="w-full border rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
+            className="w-full border rounded-md px-3 py-2 text-sm focus:outline-none text-text-subtle border-border-muted"
             placeholder="Filter by date"
           />
           <Select value={statusFilter} onValueChange={setStatusFilter}>
-            <SelectTrigger className="w-full">
+            <SelectTrigger className="w-full border-border-muted text-text-subtle">
               <SelectValue placeholder="Filter by status" />
             </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="All">All</SelectItem>
-              <SelectItem value="APPROVED">Approved</SelectItem>
-              <SelectItem value="PENDING">Pending</SelectItem>
-              <SelectItem value="DECLINED">Declined</SelectItem>
+            <SelectContent className={SELECT_CONTENT_CLASS}>
+              <SelectItem value="All" className={SELECT_ITEM_CLASS}>
+                All
+              </SelectItem>
+              <SelectItem value="APPROVED" className={SELECT_ITEM_CLASS}>
+                Approved
+              </SelectItem>
+              <SelectItem value="PENDING" className={SELECT_ITEM_CLASS}>
+                Pending
+              </SelectItem>
+              <SelectItem value="DECLINED" className={SELECT_ITEM_CLASS}>
+                Declined
+              </SelectItem>
             </SelectContent>
           </Select>
           <Select value={sortOption} onValueChange={setSortOption}>
-            <SelectTrigger className="w-full">
+            <SelectTrigger className="w-full border-border-muted text-text-subtle">
               <SelectValue placeholder="Sort by hours" />
             </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="Recent">Recent</SelectItem>
-              <SelectItem value="High to Low">High to Low</SelectItem>
-              <SelectItem value="Low to High">Low to High</SelectItem>
+            <SelectContent className={SELECT_CONTENT_CLASS}>
+              <SelectItem value="Recent" className={SELECT_ITEM_CLASS}>
+                Recent
+              </SelectItem>
+              <SelectItem value="High to Low" className={SELECT_ITEM_CLASS}>
+                High to Low
+              </SelectItem>
+              <SelectItem value="Low to High" className={SELECT_ITEM_CLASS}>
+                Low to High
+              </SelectItem>
             </SelectContent>
           </Select>
         </div>
-        <div className="border rounded-md overflow-hidden">
+        <div className="border border-border-muted rounded-md overflow-hidden">
           <Table>
             <TableHeader>
-              <TableRow className="bg-gray-50 dark:bg-transparent">
+              <TableRow className="bg-gray-50 dark:bg-transparent border-border-muted text-text-subtle">
                 <TableHead className="font-semibold py-4 text-center">Team Member</TableHead>
                 <TableHead className="font-semibold py-4 text-center">Engagement</TableHead>
                 <TableHead className="font-semibold py-4 text-center">Date</TableHead>
@@ -216,9 +312,11 @@ function TimesheetTable({ logs, setLogs, users, getUserName, getWeekEnding }: Ti
                 paginatedLogs.map((log) => (
                   <TableRow
                     key={log.id}
-                    className={`hover:bg-gray-50 ${log === paginatedLogs[paginatedLogs.length - 1] ? '' : 'border-b'}`}
+                    className={`hover:bg-gray-50 dark:hover:bg-transparent text-text-muted ${log === paginatedLogs[paginatedLogs.length - 1] ? '' : 'border-b border-border-muted'}`}
                   >
-                    <TableCell className="text-center">{getUserName(log.created_by)}</TableCell>
+                    <TableCell className="text-center font-medium">
+                      {getUserName(log.created_by)}
+                    </TableCell>
                     <TableCell className="text-center">{log.engagement}</TableCell>
                     <TableCell className="text-center">{formatDate(log.date)}</TableCell>
                     <TableCell className="text-center">{getWeekEnding(log.date)}</TableCell>
@@ -236,7 +334,7 @@ function TimesheetTable({ logs, setLogs, users, getUserName, getWeekEnding }: Ti
                           variant="outline"
                           size="sm"
                           onClick={() => handleReview(log)}
-                          className="flex items-center gap-1"
+                          className="flex items-center gap-1 border-primary text-primary bg-transparent hover:text-primary hover:bg-transparent duration-300 transition-all hover:translate-y-0.5"
                         >
                           <Eye className="w-4 h-4" />
                           Review
@@ -246,7 +344,7 @@ function TimesheetTable({ logs, setLogs, users, getUserName, getWeekEnding }: Ti
                             variant="default"
                             size="sm"
                             onClick={() => handleApprove(log.id)}
-                            className="flex items-center gap-1 bg-green-600 hover:bg-green-700"
+                            className="flex items-center gap-1 bg-primary hover:bg-primary-hover duration-300 transition-all hover:translate-y-0.5"
                           >
                             <CheckCircle2 className="w-4 h-4" />
                             Approve
@@ -261,14 +359,19 @@ function TimesheetTable({ logs, setLogs, users, getUserName, getWeekEnding }: Ti
           </Table>
         </div>
         <div className="flex justify-between items-center mt-4">
-          <Button variant="outline" onClick={handleExport} className="flex items-center gap-2">
+          <Button
+            variant="outline"
+            onClick={handleExport}
+            disabled={isExporting}
+            className="flex items-center gap-2 border-primary text-primary bg-transparent hover:text-primary hover:bg-transparent duration-300 transition-all hover:translate-y-0.5"
+          >
             <Download className="w-4 h-4" />
-            Export
+            {isExporting ? 'Exporting...' : 'Export CSV'}
           </Button>
           <div className="ml-auto">
-            <Pagination>
+            <Pagination className="text-text-muted">
               <PaginationContent>
-                <PaginationItem>
+                <PaginationItem className="cursor-pointer">
                   <PaginationPrevious
                     onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))}
                     className={currentPage === 1 ? 'pointer-events-none opacity-50' : ''}
@@ -279,12 +382,13 @@ function TimesheetTable({ logs, setLogs, users, getUserName, getWeekEnding }: Ti
                     <PaginationLink
                       onClick={() => setCurrentPage(page)}
                       isActive={currentPage === page}
+                      className="cursor-pointer"
                     >
                       {page}
                     </PaginationLink>
                   </PaginationItem>
                 ))}
-                <PaginationItem>
+                <PaginationItem className="cursor-pointer">
                   <PaginationNext
                     onClick={() => setCurrentPage((prev) => Math.min(prev + 1, totalPages))}
                     className={currentPage === totalPages ? 'pointer-events-none opacity-50' : ''}
@@ -296,75 +400,14 @@ function TimesheetTable({ logs, setLogs, users, getUserName, getWeekEnding }: Ti
         </div>
       </div>
 
-      <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
-        <DialogContent className="max-w-2xl bg-bg-light">
-          <DialogHeader>
-            <DialogTitle>Review Timesheet</DialogTitle>
-          </DialogHeader>
-
-          {selectedLog && (
-            <div className="space-y-4">
-              <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <p className="text-sm font-semibold text-gray-600">Team Member</p>
-                  <p className="text-base">{getUserName(selectedLog.created_by)}</p>
-                </div>
-                <div>
-                  <p className="text-sm font-semibold text-gray-600">Engagement</p>
-                  <p className="text-base">{selectedLog.engagement}</p>
-                </div>
-                <div>
-                  <p className="text-sm font-semibold text-gray-600">Date</p>
-                  <p className="text-base">{formatDate(selectedLog.date)}</p>
-                </div>
-                <div>
-                  <p className="text-sm font-semibold text-gray-600">Week Ending</p>
-                  <p className="text-base">{getWeekEnding(selectedLog.date)}</p>
-                </div>
-                <div>
-                  <p className="text-sm font-semibold text-gray-600">Total Hours</p>
-                  <p className="text-base">{selectedLog.hours_worked}h</p>
-                </div>
-                <div>
-                  <p className="text-sm font-semibold text-gray-600">Activity Type</p>
-                  <p className="text-base">{selectedLog.activity_type}</p>
-                </div>
-                <div>
-                  <p className="text-sm font-semibold text-gray-600">Status</p>
-                  <span
-                    className={`inline-block px-3 py-1 rounded-full text-xs font-medium border ${getStatusColor(selectedLog.status)}`}
-                  >
-                    {selectedLog.status}
-                  </span>
-                </div>
-              </div>
-
-              <div>
-                <p className="text-sm font-semibold text-gray-600 mb-2">Description</p>
-                <p className="text-base bg-gray-50 p-3 rounded-md">{selectedLog.description}</p>
-              </div>
-
-              <div className="flex gap-2 justify-end pt-4">
-                <Button variant="outline" onClick={() => setIsDialogOpen(false)}>
-                  Close
-                </Button>
-                {selectedLog.status === 'PENDING' && (
-                  <Button
-                    onClick={() => {
-                      handleApprove(selectedLog.id);
-                      setIsDialogOpen(false);
-                    }}
-                    className="bg-green-600 hover:bg-green-700"
-                  >
-                    <CheckCircle2 className="w-4 h-4 mr-2" />
-                    Approve
-                  </Button>
-                )}
-              </div>
-            </div>
-          )}
-        </DialogContent>
-      </Dialog>
+      <TimesheetReviewDialog
+        isOpen={isDialogOpen}
+        onClose={() => setIsDialogOpen(false)}
+        log={selectedLog}
+        getUserName={getUserName}
+        getWeekEnding={getWeekEnding}
+        onLogUpdate={handleLogUpdate}
+      />
     </>
   );
 }

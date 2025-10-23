@@ -1,6 +1,6 @@
 // selectStyles
 export const SELECT_TRIGGER_CLASS =
-  'border-border-subtle text-muted w-full focus-visible:ring-1 focus-visible:ring-accent dark:border-strong';
+  'border-border-subtle text-text-muted w-full focus-visible:ring-1 focus-visible:ring-accent dark:border-strong';
 export const SELECT_CONTENT_CLASS = 'bg-white dark:bg-[#161619] border-border-subtle';
 export const SELECT_ITEM_ALL_CLASS = 'hover:text-on-accent focus:text-on-accent cursor-pointer';
 export const SELECT_ITEM_CLASS =

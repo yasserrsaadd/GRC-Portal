@@ -1,31 +1,9 @@
 import LoadingSpinner from '@/components/ui/LoadingSpinner';
 import Requests from '@/lib/api';
+import { Log, User } from '@/lib/types/timetracking.types';
 import { useEffect, useState } from 'react';
-
 import ManagerDashboard from './ManagerDashboard';
 import TimesheetTable from './TimesheetTable';
-
-interface Log {
-  activity_type: string;
-  company_id: number;
-  created_at: string;
-  created_by: number;
-  date: string;
-  description: string;
-  engagement: string;
-  hours_worked: string;
-  id: number;
-  status: string;
-  updated_at: string;
-}
-
-interface User {
-  id: number;
-  name: string;
-  email: string;
-  position?: string;
-  about?: string;
-}
 
 function ManagerView() {
   const [logs, setLogs] = useState<Log[]>([]);
