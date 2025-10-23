@@ -79,7 +79,7 @@ pipelines:
             - npx wait-on http://localhost:3000 --timeout 60000 --verbose
             - npm install
             - npx cypress install
-            - npx cypress run --browser chrome --env E2E_EMAIL=$E2E_EMAIL,E2E_PASSWORD=$E2E_PASSWORD,STAGING_URL=$STAGING_URL
+            - npx cypress run --browser chrome --env E2E_EMAIL=$E2E_EMAIL,E2E_PASSWORD=$E2E_PASSWORD,STAGING_URL=$STAGING_URL,LOCAL_URL=$LOCAL_URL
           artifacts:
             - cypress/videos/**
             - cypress/screenshots/**
