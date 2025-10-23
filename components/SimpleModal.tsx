@@ -6,19 +6,21 @@ import {
   DialogHeader,
   DialogTitle
 } from "@/components/ui/dialog";
-import { useState } from "react";
+import React, { useState } from "react";
 import { Button } from "./common";
 
 export function SimpleModal({
   children,
   modalTitle,
   className,
-  buttonName
+  buttonName,
+  leftIcon
 }: {
   children: React.ReactNode;
   modalTitle?: string;
   className?: string;
   buttonName: string;
+  leftIcon?: React.ReactNode;
 }) {
   const [open, setOpen] = useState(false);
 
@@ -27,10 +29,10 @@ export function SimpleModal({
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <Button
-        className={`${className ? className: 'bg-primary text-color-primary'}`}
+        className={`${className ? className: ''} hover:bg-primary/10`}
         onClick={() => setOpen(true)}
       >
-        {buttonName}
+       {leftIcon} {buttonName}
       </Button>
       <DialogContent
         className="bg-bg-1 border-border-strong p-2"
