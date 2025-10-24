@@ -33,18 +33,18 @@ export function AuditUniverseRow({ item, index }: AuditUniverseRowProps) {
   };
 
   return (
-    <TableRow key={`${item.id}-${index}`} className="hover:bg-gray-50 dark:hover:bg-[#55545479]">
-      <TableCell className="font-medium text-gray-900 dark:text-gray-100">{item.id}</TableCell>
-      <TableCell className="font-medium text-gray-900 dark:text-gray-100">{item.entity}</TableCell>
-      <TableCell className="text-gray-600 dark:text-gray-400">{item.process}</TableCell>
-      <TableCell className="text-gray-600 dark:text-gray-400">{item.businessUnit}</TableCell>
-      <TableCell className="text-gray-600 dark:text-gray-400">{item.location}</TableCell>
+    <TableRow key={`${item.id}-${index}`} className="hover:bg-[#ffffff] dark:hover:bg-[#55545479] border-[#E8E7EA]">
+      <TableCell className="font-medium text-[#272727] dark:text-gray-100">{item.id}</TableCell>
+      <TableCell className="font-medium text-[#433F59] dark:text-gray-100">{item.entity}</TableCell>
+      <TableCell className="text-[#433F59] dark:text-gray-400">{item.process}</TableCell>
+      <TableCell className="text-[#433F59] dark:text-gray-400">{item.businessUnit}</TableCell>
+      <TableCell className="text-[#433F59] dark:text-gray-400">{item.location}</TableCell>
       <TableCell>
         <div className="flex flex-wrap gap-1.5">
           {item.linkedRisks.map((risk, idx) => (
             <Badge
               key={idx}
-              className="px-3 py-1 bg-gradient-to-r from-blue-100 to-cyan-100 text-blue-800 text-xs font-semibold rounded-full border border-blue-200"
+              className="px-3 py-1 bg-[#07838F1A] text-[#055091] text-xs font-semibold rounded-md"
             >
               {risk}
             </Badge>
@@ -79,18 +79,18 @@ export function AuditUniverseRow({ item, index }: AuditUniverseRowProps) {
               <MoreHorizontal className="h-4 w-4" />
             </Button>
           </DropdownMenuTrigger>
-          <DropdownMenuContent align="end" className="w-25 bg-white dark:bg-[#3d3d3d]">
+          <DropdownMenuContent align="end" className="w-35 bg-white dark:bg-[#3d3d3d]">
             <DropdownMenuItem className="cursor-pointer hover:bg-gray-100">
               <Eye className="h-4 w-4 mr-2 text-gray-500" />
-              <span>View</span>
+              <span>View Details</span>
             </DropdownMenuItem>
             <DropdownMenuItem className="cursor-pointer hover:bg-gray-100">
               <Pencil className="h-4 w-4 mr-2 text-gray-500" />
-              <span>Edit</span>
+              <span>Edit Control</span>
             </DropdownMenuItem>
             <DropdownMenuItem className="cursor-pointer hover:bg-gray-100 text-red-600">
               <Trash2 className="h-4 w-4 mr-2" />
-              <span>Delete</span>
+              <span>Duplicate</span>
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>

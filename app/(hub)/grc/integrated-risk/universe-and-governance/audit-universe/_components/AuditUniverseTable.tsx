@@ -13,22 +13,27 @@ interface AuditUniverseTableProps {
 }
 
 export function AuditUniverseTable({ data }: AuditUniverseTableProps) {
+
+  const headerData = [
+    "ENTITY ID",
+    "AUDITABLE ENTITY",
+    "PROCESS",
+    "BUSINESS UNIT",
+    "LOCATION",
+    "LINKED RISKS",
+    "RISK LEVEL",
+    "LAST AUDIT",
+    "NEXT DUE",
+    "COVERAGE STATUS",
+    "ACTIONS",
+  ]
+
   return (
-    <div className="border border-[#7e7e7e]">
+    <div className="border border-[#E8E7EA] rounded-lg overflow-hidden">
       <Table>
         <TableHeader>
-          <TableRow className="bg-[#F6F7F9]">
-            <TableHead className="font-semibold text-gray-700">ENTITY ID</TableHead>
-            <TableHead className="font-semibold text-gray-700">AUDITABLE ENTITY</TableHead>
-            <TableHead className="font-semibold text-gray-700">PROCESS</TableHead>
-            <TableHead className="font-semibold text-gray-700">BUSINESS UNIT</TableHead>
-            <TableHead className="font-semibold text-gray-700">LOCATION</TableHead>
-            <TableHead className="font-semibold text-gray-700">LINKED RISKS</TableHead>
-            <TableHead className="font-semibold text-gray-700">RISK LEVEL</TableHead>
-            <TableHead className="font-semibold text-gray-700">LAST AUDIT</TableHead>
-            <TableHead className="font-semibold text-gray-700">NEXT DUE</TableHead>
-            <TableHead className="font-semibold text-gray-700">COVERAGE STATUS</TableHead>
-            <TableHead className="font-semibold text-gray-700">ACTIONS</TableHead>
+          <TableRow className="bg-[#f5f4f5] border-[#E8E7EA]">
+            {headerData.map((item, index) => (<TableHead className="font-semibold text-[#433F59]" key={index} >{item}</TableHead>))}
           </TableRow>
         </TableHeader>
         <TableBody>

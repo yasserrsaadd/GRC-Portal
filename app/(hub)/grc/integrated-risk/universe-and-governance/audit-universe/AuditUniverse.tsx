@@ -1,18 +1,27 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { BsLightbulbFill } from "react-icons/bs";
+import { AddEntityDialog } from "./_components/AddEntityDialog";
 import { AuditUniverseFilters } from "./_components/AuditUniverseFilters";
 import { AuditUniverseHeader } from "./_components/AuditUniverseHeader";
 import { AuditUniversePagination } from "./_components/AuditUniversePagination";
 import { AuditUniverseStats } from "./_components/AuditUniverseStats";
 import { AuditUniverseTable } from "./_components/AuditUniverseTable";
 import { mockAuditData } from "./_components/mockData";
+import { AuditEntity } from "./_components/types";
 
 export default function AuditUniverse() {
+  // Data state - now mutable
+  const [auditData, setAuditData] = useState<AuditEntity[]>(mockAuditData);
+
   // Filter states
   const [searchQuery, setSearchQuery] = useState("");
   const [riskLevelFilter, setRiskLevelFilter] = useState("all");
   const [coverageStatusFilter, setCoverageStatusFilter] = useState("all");
+
+  // Dialog state
+  const [isAddDialogOpen, setIsAddDialogOpen] = useState(false);
 
   // Pagination state
   const [currentPage, setCurrentPage] = useState(1);
@@ -20,7 +29,7 @@ export default function AuditUniverse() {
 
   // Filter data based on search and filters
   const filteredData = useMemo(() => {
-    return mockAuditData.filter((item) => {
+    return auditData.filter((item) => {
       // Search filter
       const matchesSearch = searchQuery === "" ||
         item.entity.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -37,7 +46,7 @@ export default function AuditUniverse() {
 
       return matchesSearch && matchesRiskLevel && matchesCoverageStatus;
     });
-  }, [searchQuery, riskLevelFilter, coverageStatusFilter]);
+  }, [auditData, searchQuery, riskLevelFilter, coverageStatusFilter]);
 
   // Calculate pagination based on filtered data
   const totalItems = filteredData.length;
@@ -74,11 +83,56 @@ export default function AuditUniverse() {
   };
 
   const handleAddEntity = () => {
-    console.log("Add new entity");
+    setIsAddDialogOpen(true);
+  };
+
+  const handleSaveEntity = (entity: any) => {
+    // Generate a new ID
+    const newId = `AE${String(auditData.length + 1).padStart(3, '0')}`;
+    
+    // Determine risk level based on selected risks (you can customize this logic)
+    const riskLevel: AuditEntity['riskLevel'] = entity.linkedRisks.includes('IM055') || entity.linkedRisks.includes('IM056') 
+      ? 'CRITICAL' 
+      : entity.linkedRisks.includes('IM058') || entity.linkedRisks.includes('IM059')
+      ? 'HIGH'
+      : 'MEDIUM';
+    
+    // Calculate next due date based on audit frequency
+    const getNextDueDate = (frequency: string) => {
+      const today = new Date();
+      switch(frequency) {
+        case 'monthly': return new Date(today.setMonth(today.getMonth() + 1)).toISOString().split('T')[0];
+        case 'quarterly': return new Date(today.setMonth(today.getMonth() + 3)).toISOString().split('T')[0];
+        case 'semi-annual': return new Date(today.setMonth(today.getMonth() + 6)).toISOString().split('T')[0];
+        case 'annual': return new Date(today.setFullYear(today.getFullYear() + 1)).toISOString().split('T')[0];
+        case 'biennial': return new Date(today.setFullYear(today.getFullYear() + 2)).toISOString().split('T')[0];
+        default: return new Date(today.setMonth(today.getMonth() + 3)).toISOString().split('T')[0];
+      }
+    };
+
+    // Create new audit entity
+    const newEntity: AuditEntity = {
+      id: newId,
+      entity: entity.entityName,
+      process: entity.process,
+      businessUnit: entity.businessUnit,
+      location: 'New Location', // You can add this field to the dialog if needed
+      linkedRisks: entity.linkedRisks,
+      riskLevel: riskLevel,
+      lastAudit: '-',
+      nextDue: getNextDueDate(entity.auditFrequency),
+      coverageStatus: 'never-audited'
+    };
+
+    // Add to data
+    setAuditData(prev => [newEntity, ...prev]);
+    
+    // Reset to first page to see the new entity
+    setCurrentPage(1);
   };
 
   return (
-    <div className="space-y-6 bg-white dark:bg-[#1E1E1E] rounded-2xl p-5">
+    <div className="space-y-6 bg-[#FFFFFF] dark:bg-[#161616] rounded-2xl p-5">
       {/* Header */}
       <AuditUniverseHeader />
 
@@ -92,6 +146,13 @@ export default function AuditUniverse() {
         onCoverageStatusChange={handleCoverageStatusChange}
         onExport={handleExport}
         onAddEntity={handleAddEntity}
+      />
+
+      {/* Add Entity Dialog */}
+      <AddEntityDialog
+        open={isAddDialogOpen}
+        onOpenChange={setIsAddDialogOpen}
+        onAddEntity={handleSaveEntity}
       />
 
       {/* Statistics Cards */}
@@ -109,8 +170,11 @@ export default function AuditUniverse() {
         onPageChange={handlePageChange}
       />
 
-      <div className="bg-[#FAF5FF] p-5 h- rounded text-[#6B21A8]">
-        <span className="font-bold ">💡 Pro Tip:</span> Click Configure Fields to customize classification fields to match your organization structure.
+      <div className="bg-[#07838F1A] p-2 rounded-lg flex items-center gap-2">
+        <span><BsLightbulbFill className="text-[#E69F00]" /></span>
+        <div className="text-[#055091] text-sm">
+          <span className="font-semibold">Tip:</span> Click &quot;Configure Fields&quot; to customize classification fields to match your organization&apos;s structure. Fields can be renamed to suit your needs (e.g., &quot;Process&quot; → &quot;Function&quot;, &quot;Business Unit&quot; → &quot;Division&quot;).
+        </div>
       </div>
     </div>
   );

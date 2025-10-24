@@ -1,13 +1,13 @@
 export const getRiskLevelStyles = (level: string): string => {
   switch (level) {
     case "CRITICAL":
-      return "px-3 py-1.5 text-xs bg-gradient-to-r from-red-500 to-red-600 text-white shadow-md";
+      return "px-3 py-1.5 bg-[#FFE9E9] text-[#EA0B0B]";
     case "HIGH":
-      return "px-3 py-1.5 text-xs bg-gradient-to-r from-orange-500 to-amber-500 text-white shadow-md";
+      return "px-3 py-1.5 bg-[#FFEDD5] text-[#B45309]";
     case "MEDIUM":
-      return "bg-yellow-100 text-yellow-700 border-yellow-200";
+      return "bg-[#FFFBEB] text-[#B45309]";
     case "LOW":
-      return "bg-green-100 text-green-700 border-green-200";
+      return "bg-[#ECFDF5] text-[#065F46]";
     default:
       return "bg-gray-100 text-gray-700 border-gray-200";
   }

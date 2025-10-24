@@ -1,4 +1,5 @@
 export { default } from "../AuditUniverse";
+export { AddEntityDialog } from "./AddEntityDialog";
 export { AuditUniverseFilters } from "./AuditUniverseFilters";
 export { AuditUniverseHeader } from "./AuditUniverseHeader";
 export { AuditUniversePagination } from "./AuditUniversePagination";
