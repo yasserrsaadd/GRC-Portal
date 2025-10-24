@@ -132,9 +132,9 @@ export function AddEntityDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-3xl max-h-[90vh] overflow-y-auto p-0 bg-[#FFFFFF]">
+      <DialogContent className="max-w-3xl max-h-[90vh] overflow-y-auto p-0 bg-[#FFFFFF] border-[#E8E7EA]">
         {/* Header */}
-        <DialogHeader className="px-6 pt-6 pb-4 border-b">
+        <DialogHeader className="px-6 pt-6 pb-4 border-b border-[#E8E7EA]">
           <div className="flex items-center justify-between">
             <DialogTitle className="text-2xl font-bold">
               {editMode ? "Edit Auditable Entity" : "Add Auditable Entity"}
@@ -154,7 +154,7 @@ export function AddEntityDialog({
               placeholder="e.g., Supplier Compliance Process"
               value={entityName}
               onChange={(e) => setEntityName(e.target.value)}
-              className="bg-gray-50"
+              className="bg-gray-50 border-[#E8E7EA]"
             />
           </div>
 
@@ -165,10 +165,10 @@ export function AddEntityDialog({
                 Process <span className="text-red-500">*</span>
               </Label>
               <Select value={process} onValueChange={setProcess}>
-                <SelectTrigger id="process" className="bg-gray-50">
+                <SelectTrigger id="process" className="bg-gray-50 w-full border-[#E8E7EA]">
                   <SelectValue placeholder="Select..." />
                 </SelectTrigger>
-                <SelectContent>
+                <SelectContent className="bg-[#FFFFFF] border-[#E8E7EA]">
                   <SelectItem value="procurement">Procurement</SelectItem>
                   <SelectItem value="finance">Finance</SelectItem>
                   <SelectItem value="hr">Human Resources</SelectItem>
@@ -183,10 +183,10 @@ export function AddEntityDialog({
                 Business Unit <span className="text-red-500">*</span>
               </Label>
               <Select value={businessUnit} onValueChange={setBusinessUnit}>
-                <SelectTrigger id="business-unit" className="bg-gray-50">
+                <SelectTrigger id="business-unit" className="bg-gray-50 w-full border-[#E8E7EA]">
                   <SelectValue placeholder="Select..." />
                 </SelectTrigger>
-                <SelectContent>
+                <SelectContent  className="bg-[#FFFFFF] border-[#E8E7EA]">
                   <SelectItem value="operations">Operations</SelectItem>
                   <SelectItem value="finance">Finance</SelectItem>
                   <SelectItem value="supply-chain">Supply Chain</SelectItem>
@@ -204,10 +204,10 @@ export function AddEntityDialog({
                 Location <span className="text-red-500">*</span>
               </Label>
               <Select value={location} onValueChange={setLocation}>
-                <SelectTrigger id="location" className="bg-gray-50">
+                <SelectTrigger id="location" className="bg-gray-50 w-full border-[#E8E7EA]">
                   <SelectValue placeholder="Select..." />
                 </SelectTrigger>
-                <SelectContent>
+                <SelectContent className="bg-[#FFFFFF] border-[#E8E7EA]">
                   <SelectItem value="Global">Global</SelectItem>
                   <SelectItem value="North America">North America</SelectItem>
                   <SelectItem value="Europe">Europe</SelectItem>
@@ -223,10 +223,10 @@ export function AddEntityDialog({
                 Department <span className="text-red-500">*</span>
               </Label>
               <Select value={department} onValueChange={setDepartment}>
-                <SelectTrigger id="department" className="bg-gray-50">
+                <SelectTrigger id="department" className="bg-gray-50 w-full border-[#E8E7EA]">
                   <SelectValue placeholder="Select..." />
                 </SelectTrigger>
-                <SelectContent>
+                <SelectContent className="bg-[#FFFFFF] border-[#E8E7EA]">
                   <SelectItem value="Procurement">Procurement</SelectItem>
                   <SelectItem value="Finance">Finance</SelectItem>
                   <SelectItem value="Operations">Operations</SelectItem>
@@ -249,7 +249,7 @@ export function AddEntityDialog({
                 placeholder="e.g., Jane Doe"
                 value={owner}
                 onChange={(e) => setOwner(e.target.value)}
-                className="bg-gray-50"
+                className="bg-gray-50 border-[#E8E7EA]"
               />
             </div>
 
@@ -258,10 +258,10 @@ export function AddEntityDialog({
                 Audit Frequency <span className="text-red-500">*</span>
               </Label>
               <Select value={auditFrequency} onValueChange={setAuditFrequency}>
-                <SelectTrigger id="audit-frequency" className="bg-gray-50">
+                <SelectTrigger id="audit-frequency" className="bg-gray-50 w-full border-[#E8E7EA]">
                   <SelectValue placeholder="Select..." />
                 </SelectTrigger>
-                <SelectContent>
+                <SelectContent className="bg-[#FFFFFF] border-[#E8E7EA]">
                   <SelectItem value="monthly">Monthly</SelectItem>
                   <SelectItem value="quarterly">Quarterly</SelectItem>
                   <SelectItem value="semi-annual">Semi-Annual</SelectItem>
@@ -344,11 +344,11 @@ export function AddEntityDialog({
         </div>
 
         {/* Footer */}
-        <div className="px-6 py-4 border-t bg-gray-50 flex items-center justify-end gap-3">
+        <div className="px-6 py-4 border-t border-[#E8E7EA] bg-gray-50 flex items-center justify-end gap-3">
           <Button
             variant="outline"
             onClick={handleClose}
-            className="px-6"
+            className="px-6 border-[#E8E7EA]"
           >
             Cancel
           </Button>

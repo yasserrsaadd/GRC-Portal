@@ -78,7 +78,7 @@ const UniverseTabsNavigation: React.FC<UniverseTabsNavigationProps> = ({ activeT
             aria-selected={activeTab === tab.id}
             aria-controls={`tabpanel-${tab.id}`}
             className={cn(
-              "text-xl w-full px-6 py-3 whitespace-nowrap transition-colors duration-200 rounded-lg",
+              "text-xl w-full font-medium px-6 py-3 whitespace-nowrap transition-colors duration-200 rounded-lg",
               activeTab === tab.id
                 ? "border-l-6 border-t-0 border-r-0 border-b-0 border-[#07838F] bg-[#E6F2F4] text-[#07838F] dark:bg-[#07838F]/10"
                 : "text-[#5a5a5a] dark:text-[#d3d3d3]"
