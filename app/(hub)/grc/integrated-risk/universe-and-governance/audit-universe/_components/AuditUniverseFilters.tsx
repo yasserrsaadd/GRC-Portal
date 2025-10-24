@@ -18,6 +18,7 @@ interface AuditUniverseFiltersProps {
   onCoverageStatusChange: (value: string) => void;
   onExport?: () => void;
   onAddEntity?: () => void;
+  onMoreFilters?: () => void;
 }
 
 export function AuditUniverseFilters({
@@ -28,7 +29,8 @@ export function AuditUniverseFilters({
   coverageStatusFilter,
   onCoverageStatusChange,
   onExport,
-  onAddEntity
+  onAddEntity,
+  onMoreFilters
 }: AuditUniverseFiltersProps) {
   return (
     <div className="flex flex-col sm:flex-row gap-3 items-start sm:items-center">
@@ -74,7 +76,11 @@ export function AuditUniverseFilters({
       </Select>
 
       {/* More Filters Button */}
-      <Button variant="outline" className="w-full sm:w-auto bg-[#FFFFFF] border-[#E8E7EA]">
+      <Button 
+        variant="outline" 
+        className="w-full sm:w-auto bg-[#FFFFFF] border-[#E8E7EA]"
+        onClick={onMoreFilters}
+      >
         <Filter className="h-4 w-4 mr-2" />
         More Filters
       </Button>

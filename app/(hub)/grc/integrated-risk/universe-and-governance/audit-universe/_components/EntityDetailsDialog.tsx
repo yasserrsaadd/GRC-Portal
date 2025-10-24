@@ -8,7 +8,6 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { X } from "lucide-react";
 import { AuditEntity } from "./types";
 
 interface EntityDetailsDialogProps {
@@ -57,14 +56,6 @@ export function EntityDetailsDialog({
                 End-to-end process for ensuring supplier compliance with labor rights, environmental standards, and ethical business practices.
               </p>
             </div>
-            <Button
-              variant="ghost"
-              size="icon"
-              className="h-8 w-8 rounded-full"
-              onClick={() => onOpenChange(false)}
-            >
-              <X className="h-5 w-5" />
-            </Button>
           </div>
         </DialogHeader>
 

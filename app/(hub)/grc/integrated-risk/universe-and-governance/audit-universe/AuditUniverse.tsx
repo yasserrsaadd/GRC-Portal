@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { BsLightbulbFill } from "react-icons/bs";
 import { AddEntityDialog } from "./_components/AddEntityDialog";
+import { AdvancedFiltersDialog } from "./_components/AdvancedFiltersDialog";
 import { AuditUniverseFilters } from "./_components/AuditUniverseFilters";
 import { AuditUniverseHeader } from "./_components/AuditUniverseHeader";
 import { AuditUniversePagination } from "./_components/AuditUniversePagination";
@@ -20,10 +21,17 @@ export default function AuditUniverse() {
   const [searchQuery, setSearchQuery] = useState("");
   const [riskLevelFilter, setRiskLevelFilter] = useState("all");
   const [coverageStatusFilter, setCoverageStatusFilter] = useState("all");
+  
+  // Advanced filters
+  const [processFilter, setProcessFilter] = useState("all");
+  const [businessUnitFilter, setBusinessUnitFilter] = useState("all");
+  const [locationFilter, setLocationFilter] = useState("all");
+  const [departmentFilter, setDepartmentFilter] = useState("all");
 
   // Dialog states
   const [isAddDialogOpen, setIsAddDialogOpen] = useState(false);
   const [isDetailsDialogOpen, setIsDetailsDialogOpen] = useState(false);
+  const [isAdvancedFiltersOpen, setIsAdvancedFiltersOpen] = useState(false);
   const [isEditMode, setIsEditMode] = useState(false);
   const [selectedEntity, setSelectedEntity] = useState<AuditEntity | null>(null);
 
@@ -48,9 +56,16 @@ export default function AuditUniverse() {
       // Coverage status filter
       const matchesCoverageStatus = coverageStatusFilter === "all" || item.coverageStatus === coverageStatusFilter;
 
-      return matchesSearch && matchesRiskLevel && matchesCoverageStatus;
+      // Advanced filters
+      const matchesProcess = processFilter === "all" || item.process === processFilter;
+      const matchesBusinessUnit = businessUnitFilter === "all" || item.businessUnit === businessUnitFilter;
+      const matchesLocation = locationFilter === "all" || item.location === locationFilter;
+      const matchesDepartment = departmentFilter === "all" || item.department === departmentFilter;
+
+      return matchesSearch && matchesRiskLevel && matchesCoverageStatus &&
+             matchesProcess && matchesBusinessUnit && matchesLocation && matchesDepartment;
     });
-  }, [auditData, searchQuery, riskLevelFilter, coverageStatusFilter]);
+  }, [auditData, searchQuery, riskLevelFilter, coverageStatusFilter, processFilter, businessUnitFilter, locationFilter, departmentFilter]);
 
   // Calculate pagination based on filtered data
   const totalItems = filteredData.length;
@@ -203,6 +218,30 @@ export default function AuditUniverse() {
         onCoverageStatusChange={handleCoverageStatusChange}
         onExport={handleExport}
         onAddEntity={handleAddEntity}
+        onMoreFilters={() => setIsAdvancedFiltersOpen(true)}
+      />
+
+      {/* Advanced Filters Dialog */}
+      <AdvancedFiltersDialog
+        open={isAdvancedFiltersOpen}
+        onOpenChange={setIsAdvancedFiltersOpen}
+        processFilter={processFilter}
+        onProcessChange={setProcessFilter}
+        businessUnitFilter={businessUnitFilter}
+        onBusinessUnitChange={setBusinessUnitFilter}
+        locationFilter={locationFilter}
+        onLocationChange={setLocationFilter}
+        departmentFilter={departmentFilter}
+        onDepartmentChange={setDepartmentFilter}
+        onClearFilters={() => {
+          setProcessFilter("all");
+          setBusinessUnitFilter("all");
+          setLocationFilter("all");
+          setDepartmentFilter("all");
+        }}
+        onApplyFilters={() => {
+          setCurrentPage(1);
+        }}
       />
 
       {/* Add/Edit Entity Dialog */}

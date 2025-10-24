@@ -4,6 +4,7 @@ export interface AuditEntity {
   process: string;
   businessUnit: string;
   location: string;
+  department?: string;
   linkedRisks: string[];
   riskLevel: "CRITICAL" | "HIGH" | "MEDIUM" | "LOW";
   lastAudit: string;
