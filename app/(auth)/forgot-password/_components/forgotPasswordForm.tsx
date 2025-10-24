@@ -28,7 +28,7 @@ import {
 } from "@/components/ui/form";
 
 import { Label } from "@/components/ui/label";
-import LoadingSpinner from "@/components/ui/LoadingSpinner";
+import { Spinner as LoadingSpinner } from "@/components/ui/spinner";
 import Requests from "@/lib/api";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { AiFillCheckCircle } from "react-icons/ai";
