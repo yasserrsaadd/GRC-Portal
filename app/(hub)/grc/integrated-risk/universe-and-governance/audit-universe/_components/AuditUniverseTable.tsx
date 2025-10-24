@@ -10,9 +10,12 @@ import { AuditEntity } from "./types";
 
 interface AuditUniverseTableProps {
   data: AuditEntity[];
+  onView?: (entity: AuditEntity) => void;
+  onEdit?: (entity: AuditEntity) => void;
+  onDelete?: (entity: AuditEntity) => void;
 }
 
-export function AuditUniverseTable({ data }: AuditUniverseTableProps) {
+export function AuditUniverseTable({ data, onView, onEdit, onDelete }: AuditUniverseTableProps) {
 
   const headerData = [
     "ENTITY ID",
@@ -38,7 +41,14 @@ export function AuditUniverseTable({ data }: AuditUniverseTableProps) {
         </TableHeader>
         <TableBody>
           {data.map((item, index) => (
-            <AuditUniverseRow key={`${item.id}-${index}`} item={item} index={index} />
+            <AuditUniverseRow
+              key={`${item.id}-${index}`}
+              item={item}
+              index={index}
+              onView={onView}
+              onEdit={onEdit}
+              onDelete={onDelete}
+            />
           ))}
         </TableBody>
       </Table>

@@ -8,6 +8,7 @@ import { AuditUniverseHeader } from "./_components/AuditUniverseHeader";
 import { AuditUniversePagination } from "./_components/AuditUniversePagination";
 import { AuditUniverseStats } from "./_components/AuditUniverseStats";
 import { AuditUniverseTable } from "./_components/AuditUniverseTable";
+import { EntityDetailsDialog } from "./_components/EntityDetailsDialog";
 import { mockAuditData } from "./_components/mockData";
 import { AuditEntity } from "./_components/types";
 
@@ -20,8 +21,11 @@ export default function AuditUniverse() {
   const [riskLevelFilter, setRiskLevelFilter] = useState("all");
   const [coverageStatusFilter, setCoverageStatusFilter] = useState("all");
 
-  // Dialog state
+  // Dialog states
   const [isAddDialogOpen, setIsAddDialogOpen] = useState(false);
+  const [isDetailsDialogOpen, setIsDetailsDialogOpen] = useState(false);
+  const [isEditMode, setIsEditMode] = useState(false);
+  const [selectedEntity, setSelectedEntity] = useState<AuditEntity | null>(null);
 
   // Pagination state
   const [currentPage, setCurrentPage] = useState(1);
@@ -83,7 +87,27 @@ export default function AuditUniverse() {
   };
 
   const handleAddEntity = () => {
+    setIsEditMode(false);
+    setSelectedEntity(null);
     setIsAddDialogOpen(true);
+  };
+
+  const handleViewEntity = (entity: AuditEntity) => {
+    setSelectedEntity(entity);
+    setIsDetailsDialogOpen(true);
+  };
+
+  const handleEditEntity = (entity: AuditEntity) => {
+    setSelectedEntity(entity);
+    setIsEditMode(true);
+    setIsDetailsDialogOpen(false);
+    setIsAddDialogOpen(true);
+  };
+
+  const handleDeleteEntity = (entity: AuditEntity) => {
+    if (confirm(`Are you sure you want to delete "${entity.entity}"?`)) {
+      setAuditData(prev => prev.filter(item => item.id !== entity.id));
+    }
   };
 
   const handleSaveEntity = (entity: any) => {
@@ -116,7 +140,7 @@ export default function AuditUniverse() {
       entity: entity.entityName,
       process: entity.process,
       businessUnit: entity.businessUnit,
-      location: 'New Location', // You can add this field to the dialog if needed
+      location: entity.location,
       linkedRisks: entity.linkedRisks,
       riskLevel: riskLevel,
       lastAudit: '-',
@@ -130,6 +154,30 @@ export default function AuditUniverse() {
     // Go to last page to see the new entity
     const newTotalPages = Math.ceil((auditData.length + 1) / itemsPerPage);
     setCurrentPage(newTotalPages);
+  };
+
+  const handleUpdateEntity = (entity: any) => {
+    // Determine risk level based on selected risks
+    const riskLevel: AuditEntity['riskLevel'] = entity.linkedRisks.includes('IM055') || entity.linkedRisks.includes('IM056')
+      ? 'CRITICAL'
+      : entity.linkedRisks.includes('IM058') || entity.linkedRisks.includes('IM059')
+        ? 'HIGH'
+        : 'MEDIUM';
+
+    // Update the entity in the data
+    setAuditData(prev => prev.map(item =>
+      item.id === entity.id
+        ? {
+          ...item,
+          entity: entity.entityName,
+          process: entity.process,
+          businessUnit: entity.businessUnit,
+          location: entity.location,
+          linkedRisks: entity.linkedRisks,
+          riskLevel: riskLevel,
+        }
+        : item
+    ));
   };
 
   return (
@@ -149,18 +197,42 @@ export default function AuditUniverse() {
         onAddEntity={handleAddEntity}
       />
 
-      {/* Add Entity Dialog */}
+      {/* Add/Edit Entity Dialog */}
       <AddEntityDialog
         open={isAddDialogOpen}
         onOpenChange={setIsAddDialogOpen}
         onAddEntity={handleSaveEntity}
+        onUpdateEntity={handleUpdateEntity}
+        editMode={isEditMode}
+        entityToEdit={selectedEntity}
+      />
+
+      {/* Entity Details Dialog */}
+      <EntityDetailsDialog
+        open={isDetailsDialogOpen}
+        onOpenChange={setIsDetailsDialogOpen}
+        entity={selectedEntity}
+        onEdit={() => {
+          if (selectedEntity) {
+            handleEditEntity(selectedEntity);
+          }
+        }}
+        onCreateAudit={() => {
+          console.log("Create audit for:", selectedEntity);
+          // Add your create audit logic here
+        }}
       />
 
       {/* Statistics Cards */}
       <AuditUniverseStats data={filteredData} />
 
       {/* Table */}
-      <AuditUniverseTable data={currentData} />
+      <AuditUniverseTable
+        data={currentData}
+        onView={handleViewEntity}
+        onEdit={handleEditEntity}
+        onDelete={handleDeleteEntity}
+      />
 
       <AuditUniversePagination
         currentPage={currentPage}

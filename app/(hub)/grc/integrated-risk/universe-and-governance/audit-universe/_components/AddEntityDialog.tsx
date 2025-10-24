@@ -16,8 +16,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { X } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { AuditEntity } from "./types";
 
 interface LinkedRisk {
   id: string;
@@ -29,6 +29,9 @@ interface AddEntityDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   onAddEntity?: (entity: any) => void;
+  onUpdateEntity?: (entity: any) => void;
+  editMode?: boolean;
+  entityToEdit?: AuditEntity | null;
 }
 
 const MOCK_RISKS: LinkedRisk[] = [
@@ -50,13 +53,42 @@ export function AddEntityDialog({
   open,
   onOpenChange,
   onAddEntity,
+  onUpdateEntity,
+  editMode = false,
+  entityToEdit,
 }: AddEntityDialogProps) {
   const [entityName, setEntityName] = useState("");
   const [process, setProcess] = useState("");
   const [businessUnit, setBusinessUnit] = useState("");
+  const [location, setLocation] = useState("");
+  const [department, setDepartment] = useState("");
   const [owner, setOwner] = useState("");
   const [auditFrequency, setAuditFrequency] = useState("");
   const [selectedRisks, setSelectedRisks] = useState<string[]>([]);
+
+  // Populate form when editing
+  useEffect(() => {
+    if (editMode && entityToEdit && open) {
+      setEntityName(entityToEdit.entity);
+      setProcess(entityToEdit.process);
+      setBusinessUnit(entityToEdit.businessUnit);
+      setLocation(entityToEdit.location);
+      setDepartment(entityToEdit.process); // You can add a department field to the entity type if needed
+      setOwner("Jane Doe"); // You can store this in the entity if needed
+      setAuditFrequency("annual"); // You can store this in the entity if needed
+      setSelectedRisks(entityToEdit.linkedRisks);
+    } else if (!open) {
+      // Reset form when dialog closes
+      setEntityName("");
+      setProcess("");
+      setBusinessUnit("");
+      setLocation("");
+      setDepartment("");
+      setOwner("");
+      setAuditFrequency("");
+      setSelectedRisks([]);
+    }
+  }, [editMode, entityToEdit, open]);
 
   const handleRiskToggle = (riskId: string) => {
     setSelectedRisks((prev) =>
@@ -66,16 +98,23 @@ export function AddEntityDialog({
     );
   };
 
-  const handleAddEntity = () => {
-    const newEntity = {
+  const handleSaveEntity = () => {
+    const entityData = {
       entityName,
       process,
       businessUnit,
+      location,
+      department,
       owner,
       auditFrequency,
       linkedRisks: selectedRisks,
     };
-    onAddEntity?.(newEntity);
+
+    if (editMode && entityToEdit) {
+      onUpdateEntity?.({ ...entityData, id: entityToEdit.id });
+    } else {
+      onAddEntity?.(entityData);
+    }
     handleClose();
   };
 
@@ -83,6 +122,8 @@ export function AddEntityDialog({
     setEntityName("");
     setProcess("");
     setBusinessUnit("");
+    setLocation("");
+    setDepartment("");
     setOwner("");
     setAuditFrequency("");
     setSelectedRisks([]);
@@ -96,7 +137,7 @@ export function AddEntityDialog({
         <DialogHeader className="px-6 pt-6 pb-4 border-b">
           <div className="flex items-center justify-between">
             <DialogTitle className="text-2xl font-bold">
-              Add Auditable Entity
+              {editMode ? "Edit Auditable Entity" : "Add Auditable Entity"}
             </DialogTitle>
           </div>
         </DialogHeader>
@@ -151,6 +192,47 @@ export function AddEntityDialog({
                   <SelectItem value="supply-chain">Supply Chain</SelectItem>
                   <SelectItem value="it">IT</SelectItem>
                   <SelectItem value="hr">HR</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+          </div>
+
+          {/* Location & Department */}
+          <div className="grid grid-cols-2 gap-4">
+            <div className="space-y-2">
+              <Label htmlFor="location" className="text-sm font-medium">
+                Location <span className="text-red-500">*</span>
+              </Label>
+              <Select value={location} onValueChange={setLocation}>
+                <SelectTrigger id="location" className="bg-gray-50">
+                  <SelectValue placeholder="Select..." />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="Global">Global</SelectItem>
+                  <SelectItem value="North America">North America</SelectItem>
+                  <SelectItem value="Europe">Europe</SelectItem>
+                  <SelectItem value="Asia Pacific">Asia Pacific</SelectItem>
+                  <SelectItem value="Middle East">Middle East</SelectItem>
+                  <SelectItem value="Latin America">Latin America</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="department" className="text-sm font-medium">
+                Department <span className="text-red-500">*</span>
+              </Label>
+              <Select value={department} onValueChange={setDepartment}>
+                <SelectTrigger id="department" className="bg-gray-50">
+                  <SelectValue placeholder="Select..." />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="Procurement">Procurement</SelectItem>
+                  <SelectItem value="Finance">Finance</SelectItem>
+                  <SelectItem value="Operations">Operations</SelectItem>
+                  <SelectItem value="Legal">Legal</SelectItem>
+                  <SelectItem value="Compliance">Compliance</SelectItem>
+                  <SelectItem value="IT">IT</SelectItem>
                 </SelectContent>
               </Select>
             </div>
@@ -271,17 +353,19 @@ export function AddEntityDialog({
             Cancel
           </Button>
           <Button
-            onClick={handleAddEntity}
+            onClick={handleSaveEntity}
             disabled={
               !entityName ||
               !process ||
               !businessUnit ||
+              !location ||
+              !department ||
               !auditFrequency ||
               selectedRisks.length === 0
             }
             className="px-6 bg-teal-600 hover:bg-teal-700 text-white"
           >
-            Add Entity
+            {editMode ? "Save Changes" : "Add Entity"}
           </Button>
         </div>
       </DialogContent>

@@ -14,9 +14,12 @@ import { getCoverageStatusConfig, getRiskLevelStyles } from "./utils";
 interface AuditUniverseRowProps {
   item: AuditEntity;
   index: number;
+  onView?: (entity: AuditEntity) => void;
+  onEdit?: (entity: AuditEntity) => void;
+  onDelete?: (entity: AuditEntity) => void;
 }
 
-export function AuditUniverseRow({ item, index }: AuditUniverseRowProps) {
+export function AuditUniverseRow({ item, index, onView, onEdit, onDelete }: AuditUniverseRowProps) {
   const coverageStatusConfig = getCoverageStatusConfig(item.coverageStatus);
 
   const getStatusIcon = () => {
@@ -80,17 +83,26 @@ export function AuditUniverseRow({ item, index }: AuditUniverseRowProps) {
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="w-35 bg-white dark:bg-[#3d3d3d]">
-            <DropdownMenuItem className="cursor-pointer hover:bg-gray-100">
+            <DropdownMenuItem
+              className="cursor-pointer hover:bg-gray-100"
+              onClick={() => onView?.(item)}
+            >
               <Eye className="h-4 w-4 mr-2 text-gray-500" />
               <span>View Details</span>
             </DropdownMenuItem>
-            <DropdownMenuItem className="cursor-pointer hover:bg-gray-100">
+            <DropdownMenuItem
+              className="cursor-pointer hover:bg-gray-100"
+              onClick={() => onEdit?.(item)}
+            >
               <Pencil className="h-4 w-4 mr-2 text-gray-500" />
               <span>Edit Control</span>
             </DropdownMenuItem>
-            <DropdownMenuItem className="cursor-pointer hover:bg-gray-100 text-red-600">
+            <DropdownMenuItem
+              className="cursor-pointer hover:bg-gray-100 text-red-600"
+              onClick={() => onDelete?.(item)}
+            >
               <Trash2 className="h-4 w-4 mr-2" />
-              <span>Duplicate</span>
+              <span>Delete</span>
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
