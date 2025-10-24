@@ -28,7 +28,7 @@ import {
 } from "@/components/ui/form";
 
 import { Label } from "@/components/ui/label";
-import { Spinner } from "@/components/ui/spinner";
+import { Spinner as LoadingSpinner } from "@/components/ui/spinner";
 import Requests from "@/lib/api";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { AiFillCheckCircle } from "react-icons/ai";
@@ -198,7 +198,7 @@ export default function ForgotPasswordForm() {
                                                 onClick={() => VerifyEmail()}
                                                 className="w-full mt-4"
                                             >
-                                                {emailLoading ? <Spinner /> : 'Send Reset Link'}
+                                                {emailLoading ? <LoadingSpinner /> : 'Send Reset Link'}
                                             </Button>
                                         </div>
                                     </div>
