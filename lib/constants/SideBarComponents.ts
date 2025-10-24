@@ -5,19 +5,16 @@ import {
   TbCalculatorFilled,
   TbCircleCheck,
   TbClipboardSearch,
-  TbCloudFilled,
   TbCoin,
   TbDatabaseImport,
   TbEyeSearch,
   TbFileCertificate,
   TbFoldersFilled,
   TbGavel,
-  TbLayoutDashboardFilled,
   TbLeaf,
   TbRecycle,
   TbReport,
   TbReportSearch,
-  TbShieldCheckFilled,
   TbShieldDollar,
   TbTargetArrow,
   TbTopologyStar3,
@@ -27,6 +24,7 @@ import {
 import { HiDocumentReport } from "react-icons/hi";
 import { FaDatabase } from 'react-icons/fa6';
 import { BiSolidLeaf } from 'react-icons/bi';
+import { DashboardIcon, CarbonIcon, LevelUpGRCIcon, InsightsReportingIcon, DataFoundationIcon, DocumentCenterIcon, GreenHubIcon } from '@/public/assets/icons';
 
 type IconComponent = ComponentType<Record<string, unknown>>;
 
@@ -46,7 +44,7 @@ export interface MenuSection {
 export const GetStart: MenuSection[] = [
   {
     menuTitle: 'Dashboard',
-    systemIcon: TbLayoutDashboardFilled,
+    systemIcon: DashboardIcon,
     isActive: true,
     menuLinks: [
       {
@@ -63,7 +61,7 @@ export const GetStart: MenuSection[] = [
   },
   {
     menuTitle: 'Carbon',
-    systemIcon: TbCloudFilled,
+    systemIcon: CarbonIcon,
     isActive: false,
     menuLinks: [
       {
@@ -74,7 +72,7 @@ export const GetStart: MenuSection[] = [
       {
         Icon: TbTopologyStar3,
         title: 'Scope3Connect',
-        url: '/net-zero/suppliers/Add-Supplier',
+        url: '/supplier',
       },
       {
         Icon: TbLeaf,
@@ -91,7 +89,7 @@ export const GetStart: MenuSection[] = [
   //Levelup GRC
   {
     menuTitle: 'LevelUp GRC',
-    systemIcon: TbShieldCheckFilled,
+    systemIcon: LevelUpGRCIcon,
     isActive: false,
     menuLinks: [
       {
@@ -131,7 +129,7 @@ export const GetStart: MenuSection[] = [
   // Reporting
   {
     menuTitle: 'Insights & Reporting',
-    systemIcon: HiDocumentReport,
+    systemIcon: InsightsReportingIcon,
     isActive: false,
     menuLinks: [
       {
@@ -166,11 +164,10 @@ export const GetStart: MenuSection[] = [
       },
     ],
   },
-
   // Data Foundation
   {
     menuTitle: 'Data Foundation',
-    systemIcon: FaDatabase,
+    systemIcon: DataFoundationIcon,
     isActive: false,
     menuLinks: [
       {
@@ -189,7 +186,7 @@ export const GetStart: MenuSection[] = [
   // Document Center
   {
     menuTitle: 'Document Center',
-    systemIcon: TbFoldersFilled,
+    systemIcon: DocumentCenterIcon,
     isActive: false,
     menuLinks: [
       {
@@ -203,7 +200,7 @@ export const GetStart: MenuSection[] = [
   // Green Hub
   {
     menuTitle: 'GreenHub',
-    systemIcon: BiSolidLeaf,
+    systemIcon: GreenHubIcon,
     isActive: false,
     menuLinks: [
       {
