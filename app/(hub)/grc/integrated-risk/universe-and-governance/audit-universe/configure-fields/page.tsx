@@ -10,6 +10,8 @@ import { Textarea } from "@/components/ui/textarea";
 import { CircleQuestionMark, Loader2 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { AiFillSetting } from "react-icons/ai";
+import { FaCircleCheck } from "react-icons/fa6";
 
 interface ClassificationField {
   id: number;
@@ -130,24 +132,24 @@ export default function ConfigureFieldsPage() {
             <div className="flex items-start gap-3">
               <CircleQuestionMark className="h-5 w-5 text-teal-600 dark:text-teal-400 mt-0.5 flex-shrink-0" />
               <div>
-                <h3 className="font-semibold text-teal-900 dark:text-teal-100 mb-2">
+                <h3 className="font-semibold text-[#359A9B] dark:text-teal-100 mb-2">
                   How This Works:
                 </h3>
-                <ul className="space-y-1.5 text-sm text-teal-800 dark:text-teal-200">
+                <ul className="space-y-1.5 text-[#010D0E] font-medium dark:text-teal-200">
                   <li className="flex items-start gap-2">
-                    <span className="text-teal-600 dark:text-teal-400 mt-0.5">●</span>
+                    <span className="text-teal-600 dark:text-teal-400 mt-0.5"><FaCircleCheck /></span>
                     <span>Define up to 4 classification fields that match your organization</span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <span className="text-teal-600 dark:text-teal-400 mt-0.5">●</span>
+                    <span className="text-teal-600 dark:text-teal-400 mt-0.5"><FaCircleCheck /></span>
                     <span>Enter possible values for each field (these become dropdown options)</span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <span className="text-teal-600 dark:text-teal-400 mt-0.5">●</span>
+                    <span className="text-teal-600 dark:text-teal-400 mt-0.5"><FaCircleCheck /></span>
                     <span>Fields are immediately applied to the Audit Universe table and Add Entity form</span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <span className="text-teal-600 dark:text-teal-400 mt-0.5">●</span>
+                    <span className="text-teal-600 dark:text-teal-400 mt-0.5"><FaCircleCheck /></span>
                     <span>Disable fields you don&apos;t need - they&apos;ll be hidden everywhere</span>
                   </li>
                 </ul>
@@ -162,12 +164,12 @@ export default function ConfigureFieldsPage() {
           {fields.map((field) => (
             <Card
               key={field.id}
-              className="p-6 bg-white dark:bg-[#2d2d2d] border-gray-200 dark:border-gray-700"
+              className="p-6 bg-white dark:bg-[#2d2d2d] border-[#359A9B]"
             >
               {/* Header with Number Icon and Enable Checkbox */}
               <div className="flex items-start justify-between mb-6">
                 <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 bg-gradient-to-br from-teal-600 to-cyan-600 text-white rounded-xl flex items-center justify-center font-bold text-lg shadow-md">
+                  <div className="w-12 h-12 bg-[#359A9B] text-white rounded-full flex items-center justify-center font-bold text-lg">
                     {field.id}
                   </div>
                   <div className="flex-1">
@@ -208,6 +210,7 @@ export default function ConfigureFieldsPage() {
                         placeholder="e.g., Process, Function, Activity Type"
                         className="w-full"
                       />
+                      <p>This name appears as column header and form label</p>
                     </div>
 
                     {/* Available Values */}
@@ -221,9 +224,10 @@ export default function ConfigureFieldsPage() {
                           handleValuesChange(field.id, e.target.value)
                         }
                         placeholder="Enter one value per line&#10;Procurement&#10;Finance&#10;HR&#10;IT Security"
-                        className="w-full min-h-[200px] font-mono text-sm"
-                        rows={8}
+                        className="w-full min-h-[180px] overflow-y-auto font-mono text-sm"
+                        rows={5}
                       />
+                      <p>One value per line - these become dropdown options</p>
                     </div>
                   </div>
 
@@ -232,7 +236,7 @@ export default function ConfigureFieldsPage() {
                     <Label className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2 block">
                       Preview: Dropdown Options
                     </Label>
-                    <Card className="p-4 bg-white min-h-72 border-2 border-teal-100 rounded-lg">
+                    <Card className="p-4 bg-white min-h-72 border-2 border-[#359A9B] rounded-lg">
                       <div className="flex flex-wrap gap-2">
                         {getDropdownOptions(field.values).length === 0 ? (
                           <p className="text-sm text-gray-500 dark:text-gray-400 italic">
@@ -261,24 +265,24 @@ export default function ConfigureFieldsPage() {
         <Card className="mt-6 p-5 bg-yellow-50 border-yellow-200 dark:bg-yellow-900/20 dark:border-yellow-800">
           <div className="flex items-start gap-3">
             <div>
-              <h3 className="font-semibold text-yellow-900 dark:text-yellow-100 mb-2">
-                ⚙️ Configuration Impact
+              <h3 className="font-semibold text-[#E69F00] dark:text-yellow-100 mb-2">
+                <AiFillSetting className="inline-block mr-1" /> Configuration Impact
               </h3>
               <ul className="space-y-1.5 text-sm text-yellow-800 dark:text-yellow-200">
                 <li className="flex items-start gap-2">
-                  <span className="text-yellow-600 dark:text-yellow-400 mt-0.5">●</span>
+                  <span className="text-[#E69F00] dark:text-yellow-400 mt-0.5"><FaCircleCheck /></span>
                   <span>
                     <strong>Table columns will show:</strong> Process, Business Unit, Location, Department
                   </span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <span className="text-yellow-600 dark:text-yellow-400 mt-0.5">●</span>
+                  <span className="text-[#E69F00] dark:text-yellow-400 mt-0.5"><FaCircleCheck /></span>
                   <span>
                     <strong>Add Entity form</strong> will include these fields as dropdowns
                   </span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <span className="text-yellow-600 dark:text-yellow-400 mt-0.5">●</span>
+                  <span className="text-[#E69F00] dark:text-yellow-400 mt-0.5"><FaCircleCheck /></span>
                   <span>
                     <strong>Filters</strong> will be available for all enabled fields
                   </span>
