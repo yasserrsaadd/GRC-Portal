@@ -1,39 +1,17 @@
 "use client";
 
 import { Settings } from "lucide-react";
-import { useEffect } from "react";
+import { useRouter } from "next/navigation";
 
 interface AuditUniverseHeaderProps {
   onConfigurationSaved?: () => void;
 }
 
 export function AuditUniverseHeader({ onConfigurationSaved }: AuditUniverseHeaderProps) {
-
-  useEffect(() => {
-    // Create BroadcastChannel to listen for configuration updates
-    const channel = new BroadcastChannel("audit-universe-config");
-
-    channel.onmessage = (event) => {
-      if (event.data?.type === "CONFIGURATION_SAVED") {
-        console.log("Configuration saved, refreshing data...");
-        onConfigurationSaved?.();
-      } else if (event.data?.type === "FOCUS_PARENT") {
-        // Focus this window when child tab requests it
-        window.focus();
-      }
-    };
-
-    return () => {
-      channel.close();
-    };
-  }, [onConfigurationSaved]);
+  const router = useRouter();
 
   const handleConfigureClick = () => {
-    window.open(
-      '/grc/integrated-risk/universe-and-governance/audit-universe/configure-fields',
-      '_blank',
-      'noopener,noreferrer'
-    );
+    router.push('/grc/integrated-risk/universe-and-governance/audit-universe/configure-fields');
   };
 
   return (

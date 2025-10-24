@@ -7,7 +7,8 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { CircleQuestionMark , Loader2 } from "lucide-react";
+import { CircleQuestionMark, Loader2 } from "lucide-react";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 interface ClassificationField {
@@ -19,6 +20,7 @@ interface ClassificationField {
 }
 
 export default function ConfigureFieldsPage() {
+  const router = useRouter();
   const [isSaving, setIsSaving] = useState(false);
   const [fields, setFields] = useState<ClassificationField[]>([
     {
@@ -87,26 +89,8 @@ export default function ConfigureFieldsPage() {
       // Simulate API call delay
       await new Promise(resolve => setTimeout(resolve, 1000));
 
-      // Send message via BroadcastChannel
-      const channel = new BroadcastChannel("audit-universe-config");
-
-      // First, tell parent to focus itself
-      channel.postMessage({
-        type: "FOCUS_PARENT"
-      });
-
-      // Then send the configuration data
-      channel.postMessage({
-        type: "CONFIGURATION_SAVED",
-        fields
-      });
-
-      channel.close();
-
-      // Close the window after a short delay to ensure messages are sent
-      setTimeout(() => {
-        window.close();
-      }, 150);
+      // Navigate back to the parent page
+      router.back();
     } catch (error) {
       console.error("Error saving configuration:", error);
       setIsSaving(false);
@@ -114,17 +98,8 @@ export default function ConfigureFieldsPage() {
   };
 
   const handleCancel = () => {
-    // Tell parent to focus itself before closing
-    const channel = new BroadcastChannel("audit-universe-config");
-    channel.postMessage({
-      type: "FOCUS_PARENT"
-    });
-    channel.close();
-
-    // Close the window after a short delay
-    setTimeout(() => {
-      window.close();
-    }, 100);
+    // Navigate back to the parent page
+    router.back();
   };
 
   const getDropdownOptions = (values: string): string[] => {
