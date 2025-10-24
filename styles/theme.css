@@ -45,11 +45,14 @@
      BACKGROUNDS - Neutral surfaces with subtle brand tint
      L: 98 → 90 (lightest to darkest) | C: 0.02 → 0.08 (very subtle)
   ────────────────────────────────────────────────────────────────────── */
-  --bg-1: oklch(1 0 0);         /* Lightest - overlays, cards */
-  --bg-2: oklch(0.98705 0.00162 148.792);      /* Page background */
-  --bg-3: oklch(0.96 0 0);      /* Default surface */
-  --bg-4: oklch(0.93 0 0);      /* Hover states */
-  --bg-5: oklch(0.90 0 0);      /* Active/pressed states */
+  --background: oklch(0.98705 0.00162 148.792);  /* Page background */
+  --foreground: oklch(0.15 0 0);                 /* Primary text */
+  
+  --bg-1: oklch(1 0 0);                          /* Lightest - overlays, cards */
+  --bg-2: oklch(0.98705 0.00162 148.792);        /* Page background */
+  --bg-3: oklch(0.96 0 0);                       /* Default surface */
+  --bg-4: oklch(0.93 0 0);                       /* Hover states */
+  --bg-5: oklch(0.90 0 0);                       /* Active/pressed states */
 
   /* Legacy aliases for backwards compatibility */
   --bg-dark: var(--bg-3);
@@ -57,55 +60,84 @@
   --bg-light: var(--bg-1);
 
   /* ──────────────────────────────────────────────────────────────────────
+     CARD & SURFACE COLORS
+  ────────────────────────────────────────────────────────────────────── */
+  --card: oklch(1 0 0);                          /* Card background */
+  --card-foreground: oklch(0.15 0 0);            /* Card text */
+  
+  --popover: oklch(1 0 0);                       /* Popover/dropdown background */
+  --popover-foreground: oklch(0.15 0 0);         /* Popover text */
+
+  /* ──────────────────────────────────────────────────────────────────────
      TEXT - High contrast for readability
      --text on --bg-3 = 15.2:1 contrast (WCAG AAA ✓)
      --text-muted on --bg-3 = 4.8:1 contrast (WCAG AA ✓)
   ────────────────────────────────────────────────────────────────────── */
-  --text: oklch(0.15 0 0);           /* Primary text - very dark */
-  --text-muted: oklch(0.35 0 0);     /* Secondary text */
-  --text-subtle: oklch(0.60 0 0);    /* Tertiary text */
+  --text: oklch(0.15 0 0);                       /* Primary text - very dark */
+  --text-muted: oklch(0.50 0 0);                 /* Secondary text */
+  --text-subtle: oklch(0.60 0 0);                /* Tertiary text */
+  
+  --muted: oklch(0.95 0 0);                      /* Muted background */
+  --muted-foreground: oklch(0.50 0 0);           /* Muted text */
 
   /* ──────────────────────────────────────────────────────────────────────
      BORDERS - Subtle separation
   ────────────────────────────────────────────────────────────────────── */
-  --border: oklch(0.65 0 0);         /* Default borders */
-  --border-highlight: oklch(0.99 0 0);   /* Subtle borders */
-  --border-muted: oklch(0.95 0 0);   /* Subtle borders */
-  --border-strong: oklch(0.55 0 0);  /* Emphasized borders */
+  --border: oklch(0.90 0.003 300);               /* Default borders - light gray */
+  --border-highlight: oklch(0.99 0 0);           /* Subtle borders */
+  --border-muted: oklch(0.95 0 0);               /* Subtle borders */
+  --border-strong: oklch(0.80 0.005 300);        /* Emphasized borders */
+
+  /* ──────────────────────────────────────────────────────────────────────
+     INPUT FIELDS
+  ────────────────────────────────────────────────────────────────────── */
+  --input: oklch(0.90 0.003 300);                /* Input border - light gray */
+  --ring: oklch(0.55 0.15 196.03);               /* Focus ring - primary color */
 
   /* ──────────────────────────────────────────────────────────────────────
      BRAND COLORS - Primary identity
      Contrast on --bg-3: ~5.2:1 (WCAG AA ✓)
   ────────────────────────────────────────────────────────────────────── */
-  --primary: oklch(0.55 0.15 196.03);        /* Main brand color */
-  --primary-hover: oklch(0.50 0.16 196.03);  /* Hover state - darker */
-  --primary-active: oklch(0.45 0.17 196.03); /* Active state - darkest */
-  --primary-muted: oklch(0.70 0.12 196.03);  /* Disabled/muted */
+  --primary: oklch(0.55 0.15 196.03);            /* Main brand color */
+  --primary-foreground: oklch(0.99 0 0);         /* Text on primary */
+  --primary-hover: oklch(0.50 0.16 196.03);      /* Hover state - darker */
+  --primary-active: oklch(0.45 0.17 196.03);     /* Active state - darkest */
+  --primary-muted: oklch(0.70 0.12 196.03);      /* Disabled/muted */
   
-  --secondary: oklch(0.55 0.15 179.99);      /* Secondary accent */
-  --secondary-hover: oklch(0.50 0.16 179.99);
-  --secondary-active: oklch(0.45 0.17 179.99);
+  --secondary: oklch(0.90 0.02 196.03);          /* Secondary accent */
+  --secondary-foreground: oklch(0.15 0 0);       /* Text on secondary */
+  --secondary-hover: oklch(0.85 0.03 196.03);
+  --secondary-active: oklch(0.80 0.04 196.03);
+
+  /* ──────────────────────────────────────────────────────────────────────
+     ACCENT COLORS
+  ────────────────────────────────────────────────────────────────────── */
+  --accent: oklch(0.95 0.01 196.03);             /* Accent background */
+  --accent-foreground: oklch(0.15 0 0);          /* Accent text */
 
   /* ──────────────────────────────────────────────────────────────────────
      STATUS COLORS - Semantic feedback
      Optimized lightness & chroma for clear distinction
   ────────────────────────────────────────────────────────────────────── */
-  --danger: oklch(0.55 0.18 29.61);          /* Errors, destructive (red) */
+  --destructive: oklch(0.55 0.18 29.61);         /* Errors, destructive (red) */
+  --destructive-foreground: oklch(0.99 0 0);     /* Text on destructive */
+  
+  --danger: oklch(0.55 0.18 29.61);              /* Errors, destructive (red) */
   --danger-hover: oklch(0.50 0.19 29.61);
   --danger-active: oklch(0.45 0.20 29.61);
   --danger-muted: oklch(0.70 0.14 29.61);
   
-  --warning: oklch(0.75 0.15 90.31);         /* Warnings (yellow/orange) */
+  --warning: oklch(0.75 0.15 90.31);             /* Warnings (yellow/orange) */
   --warning-hover: oklch(0.70 0.16 90.31);
   --warning-active: oklch(0.65 0.17 90.31);
   --warning-muted: oklch(0.85 0.12 90.31);
   
-  --success: oklch(0.65 0.15 134.94);        /* Success states (green) */
+  --success: oklch(0.65 0.15 134.94);            /* Success states (green) */
   --success-hover: oklch(0.60 0.16 134.94);
   --success-active: oklch(0.55 0.17 134.94);
   --success-muted: oklch(0.75 0.12 134.94);
   
-  --info: oklch(0.60 0.14 216.11);           /* Informational (blue) */
+  --info: oklch(0.60 0.14 216.11);               /* Informational (blue) */
   --info-hover: oklch(0.55 0.15 216.11);
   --info-active: oklch(0.50 0.16 216.11);
   --info-muted: oklch(0.70 0.11 216.11);
@@ -174,6 +206,8 @@
   --bg-light: var(--bg-4);
   --bg-lighter: var(--bg-5);
 
+  --popover: oklch(0.22 0.03 196.03);       /* Popover/dropdown background */
+
   /* ──────────────────────────────────────────────────────────────────────
      TEXT - Light text on dark bg
      --text on --bg-3 = 14.5:1 contrast (WCAG AAA ✓)
@@ -185,10 +219,16 @@
   /* ──────────────────────────────────────────────────────────────────────
      BORDERS
   ────────────────────────────────────────────────────────────────────── */
-  --border: oklch(0.40 0.03 196.03);         /* Default borders */
+  --border: oklch(0.35 0.02 196.03);         /* Default borders - darker for dark mode */
   --border-highlight: oklch(0.05 0.04 196.03);   /* Subtle borders */
   --border-muted: oklch(0.30 0.02 196.03);   /* Subtle borders */
-  --border-strong: oklch(0.50 0.05 196.03);  /* Emphasized borders */
+  --border-strong: oklch(0.45 0.03 196.03);  /* Emphasized borders */
+
+  /* ──────────────────────────────────────────────────────────────────────
+     INPUT FIELDS
+  ────────────────────────────────────────────────────────────────────── */
+  --input: oklch(0.35 0.02 196.03);          /* Input border - matches border */
+  --ring: oklch(0.65 0.15 196.03);         /* Focus ring */
 
   /* ──────────────────────────────────────────────────────────────────────
      BRAND COLORS - Increased lightness for dark bg visibility
@@ -295,22 +335,46 @@
   --color-bg-lighter: var(--bg-lighter);
 
   /* ──────────────────────────────────────────────────────────────────────
-     TEXT COLORS
-     Usage: text-text, text-text-muted, etc.
+     CARD & SURFACE COLORS
+     Usage: bg-card, text-card-foreground, bg-popover, text-popover-foreground
   ────────────────────────────────────────────────────────────────────── */
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  /* ──────────────────────────────────────────────────────────────────────
+     TEXT COLORS
+     Usage: text-text, text-text-muted, text-foreground, text-muted-foreground
+  ────────────────────────────────────────────────────────────────────── */
+  --color-foreground: var(--foreground);
   --color-text: var(--text);
   --color-text-muted: var(--text-muted);
   --color-text-subtle: var(--text-subtle);
+  
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
 
   /* ──────────────────────────────────────────────────────────────────────
      BORDER COLORS
-     Usage: border-border, border-border-muted, etc.
+     Usage: border, border-border, border-border-muted, etc.
   ────────────────────────────────────────────────────────────────────── */
   --color-border: var(--border);
   --color-border-highlight: var(--border-highlight);
   --color-border-muted: var(--border-muted);
   --color-border-strong: var(--border-strong);
   --color-border-subtle: var(--border-subtle);
+  
+  /* Set default border color for Tailwind's border utilities */
+  --border-color: var(--border);
+
+  /* ──────────────────────────────────────────────────────────────────────
+     INPUT FIELD COLORS
+     Usage: border-input, ring-ring, etc.
+  ────────────────────────────────────────────────────────────────────── */
+  --color-input: var(--input);
+  --color-ring: var(--ring);
 
   /* ──────────────────────────────────────────────────────────────────────
      BRAND COLORS
