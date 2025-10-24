@@ -7,6 +7,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { CircleQuestionMark , Loader2 } from "lucide-react";
 import { useState } from "react";
 
 interface ClassificationField {
@@ -18,6 +19,7 @@ interface ClassificationField {
 }
 
 export default function ConfigureFieldsPage() {
+  const [isSaving, setIsSaving] = useState(false);
   const [fields, setFields] = useState<ClassificationField[]>([
     {
       id: 1,
@@ -31,21 +33,21 @@ export default function ConfigureFieldsPage() {
       name: "Business Unit",
       enabled: true,
       values: "Supply Chain\nCorporate\nTechnology\nFinance\nOperations",
-      examples: "Examples: Department, Division, Unit",
+      examples: "Examples: Business Unit, Division, Segment",
     },
     {
       id: 3,
       name: "Location",
       enabled: true,
       values: "Global\nHQ - London\nAll Locations\nNorth America\nEMEA\nAPAC",
-      examples: "Examples: Office, Region, Country",
+      examples: "Examples: Location, Region, Country",
     },
     {
       id: 4,
-      name: "Risk Category",
-      enabled: false,
-      values: "",
-      examples: "Examples: Operational, Financial, Strategic",
+      name: "Department",
+      enabled: true,
+      values: "Procurement\nSustainability\nFinance\nLegal\nIT",
+      examples: "Examples: Department, Team, Product Line",
     },
   ]);
 
@@ -73,13 +75,56 @@ export default function ConfigureFieldsPage() {
     );
   };
 
-  const handleSave = () => {
-    console.log("Saving fields:", fields);
-    alert("Classification fields saved successfully!");
+  const handleSave = async () => {
+    setIsSaving(true);
+
+    try {
+      console.log("Saving fields:", fields);
+
+      // TODO: Add your API call here to save the configuration
+      // await saveConfiguration(fields);
+
+      // Simulate API call delay
+      await new Promise(resolve => setTimeout(resolve, 1000));
+
+      // Send message via BroadcastChannel
+      const channel = new BroadcastChannel("audit-universe-config");
+
+      // First, tell parent to focus itself
+      channel.postMessage({
+        type: "FOCUS_PARENT"
+      });
+
+      // Then send the configuration data
+      channel.postMessage({
+        type: "CONFIGURATION_SAVED",
+        fields
+      });
+
+      channel.close();
+
+      // Close the window after a short delay to ensure messages are sent
+      setTimeout(() => {
+        window.close();
+      }, 150);
+    } catch (error) {
+      console.error("Error saving configuration:", error);
+      setIsSaving(false);
+    }
   };
 
   const handleCancel = () => {
-    window.history.back();
+    // Tell parent to focus itself before closing
+    const channel = new BroadcastChannel("audit-universe-config");
+    channel.postMessage({
+      type: "FOCUS_PARENT"
+    });
+    channel.close();
+
+    // Close the window after a short delay
+    setTimeout(() => {
+      window.close();
+    }, 100);
   };
 
   const getDropdownOptions = (values: string): string[] => {
@@ -90,53 +135,55 @@ export default function ConfigureFieldsPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-[#1e1e1e]">
-      {/* Header */}
-      <div className="bg-gradient-to-r from-teal-500 to-teal-600 text-white px-8 py-8">
-        <h1 className="text-3xl font-bold mb-2">Configure Classification Fields</h1>
-        <p className="text-teal-50 text-sm">
-          Customize fields to match your organization structure
-        </p>
-      </div>
+    <div className="min-h-screen bg-gray-50 dark:bg-[#1e1e1e] p-8">
+      <div className="max-w-5xl mx-auto">
+        {/* Header */}
+        <div className="flex items-start justify-between mb-6">
+          <div>
+            <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-1">
+              Configure Classification Fields
+            </h1>
+            <p className="text-sm text-gray-600 dark:text-gray-400">
+              Customize fields to match your organization&apos;s structure
+            </p>
+          </div>
+        </div>
 
-      {/* Main Content */}
-      <div className="max-w-7xl mx-auto px-8 py-8">
         {/* Info Box */}
-        <Card className="mb-8 p-5 bg-gradient-to-r from-blue-50 to-cyan-50 border-2 border-blue-200 rounded-xl">
-          <div className="flex gap-3">
-            <div className="flex-shrink-0">
-              <div className="w-8 h-8 rounded-full bg-blue-500 flex items-center justify-center">
-                <span className="text-white font-bold text-lg">i</span>
+        <Card className="mb-6 bg-[#e6f3f4] dark:bg-teal-900/20 border-none">
+          <div className="p-4">
+            <div className="flex items-start gap-3">
+              <CircleQuestionMark className="h-5 w-5 text-teal-600 dark:text-teal-400 mt-0.5 flex-shrink-0" />
+              <div>
+                <h3 className="font-semibold text-teal-900 dark:text-teal-100 mb-2">
+                  How This Works:
+                </h3>
+                <ul className="space-y-1.5 text-sm text-teal-800 dark:text-teal-200">
+                  <li className="flex items-start gap-2">
+                    <span className="text-teal-600 dark:text-teal-400 mt-0.5">●</span>
+                    <span>Define up to 4 classification fields that match your organization</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="text-teal-600 dark:text-teal-400 mt-0.5">●</span>
+                    <span>Enter possible values for each field (these become dropdown options)</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="text-teal-600 dark:text-teal-400 mt-0.5">●</span>
+                    <span>Fields are immediately applied to the Audit Universe table and Add Entity form</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="text-teal-600 dark:text-teal-400 mt-0.5">●</span>
+                    <span>Disable fields you don&apos;t need - they&apos;ll be hidden everywhere</span>
+                  </li>
+                </ul>
               </div>
-            </div>
-            <div>
-              <h3 className="font-bold text-blue-900 dark:text-blue-100 mb-3">
-                How This Works:
-              </h3>
-              <ul className="space-y-2 text-blue-800 dark:text-blue-200 text-sm">
-                <li className="flex items-start gap-2">
-                  <span className="text-blue-500 mt-0.5">•</span>
-                  <span>Define up to 4 classification fields that match your organization</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="text-blue-500 mt-0.5">•</span>
-                  <span>Enter possible values for each field to create dropdown options</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="text-blue-500 mt-0.5">•</span>
-                  <span>Fields are immediately applied to the table and forms</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="text-blue-500 mt-0.5">•</span>
-                  <span>Disable fields you do not need</span>
-                </li>
-              </ul>
             </div>
           </div>
         </Card>
 
-        {/* Fields Configuration */}
-        <div className="space-y-6">
+        {/* Main Content */}
+        <div className="space-y-4">
+          {/* Fields Configuration */}
           {fields.map((field) => (
             <Card
               key={field.id}
@@ -235,13 +282,60 @@ export default function ConfigureFieldsPage() {
           ))}
         </div>
 
-        {/* Action Button */}
-        <div className="flex justify-end mt-8">
+        {/* Configuration Impact */}
+        <Card className="mt-6 p-5 bg-yellow-50 border-yellow-200 dark:bg-yellow-900/20 dark:border-yellow-800">
+          <div className="flex items-start gap-3">
+            <div>
+              <h3 className="font-semibold text-yellow-900 dark:text-yellow-100 mb-2">
+                ⚙️ Configuration Impact
+              </h3>
+              <ul className="space-y-1.5 text-sm text-yellow-800 dark:text-yellow-200">
+                <li className="flex items-start gap-2">
+                  <span className="text-yellow-600 dark:text-yellow-400 mt-0.5">●</span>
+                  <span>
+                    <strong>Table columns will show:</strong> Process, Business Unit, Location, Department
+                  </span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="text-yellow-600 dark:text-yellow-400 mt-0.5">●</span>
+                  <span>
+                    <strong>Add Entity form</strong> will include these fields as dropdowns
+                  </span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="text-yellow-600 dark:text-yellow-400 mt-0.5">●</span>
+                  <span>
+                    <strong>Filters</strong> will be available for all enabled fields
+                  </span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </Card>
+
+        {/* Action Buttons */}
+        <div className="flex justify-end gap-3 mt-8">
+          <Button
+            onClick={handleCancel}
+            variant="outline"
+            className="px-6"
+            disabled={isSaving}
+          >
+            Cancel
+          </Button>
           <Button
             onClick={handleSave}
+            disabled={isSaving}
             className="bg-teal-600 hover:bg-teal-700 text-white px-6"
           >
-            Save Configuration
+            {isSaving ? (
+              <>
+                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                Saving...
+              </>
+            ) : (
+              "Save Configuration"
+            )}
           </Button>
         </div>
       </div>

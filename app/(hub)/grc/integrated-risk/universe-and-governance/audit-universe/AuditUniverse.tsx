@@ -180,10 +180,18 @@ export default function AuditUniverse() {
     ));
   };
 
+  const handleConfigurationSaved = () => {
+    // Reload data from backend or refresh the table
+    console.log('Configuration saved, refreshing audit universe data...');
+    // You can add logic here to refetch data from your API
+    // For now, we'll just force a re-render
+    setAuditData([...auditData]);
+  };
+
   return (
     <div className="space-y-6 bg-[#FFFFFF] dark:bg-[#161616] rounded-2xl p-5">
       {/* Header */}
-      <AuditUniverseHeader />
+      <AuditUniverseHeader onConfigurationSaved={handleConfigurationSaved} />
 
       {/* Filters Bar */}
       <AuditUniverseFilters
