@@ -41,7 +41,7 @@ export function AuditUniversePagination({
 
   return (
     <div className="flex items-center justify-between">
-      <p className="text-sm text-[#272727]">
+      <p className="text-sm text-[#474747]">
         Showing {startIndex + 1}-{Math.min(endIndex, totalItems)} of {totalItems} entities
       </p>
 

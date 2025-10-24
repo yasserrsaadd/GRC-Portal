@@ -44,7 +44,7 @@ export function EntityDetailsDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-3xl max-h-[90vh] overflow-y-auto p-0 bg-[#FFFFFF]">
+      <DialogContent className="max-w-3xl max-h-[90vh] overflow-y-auto p-0 bg-[#FFFFFF] dark:bg-[#1e1e1e]">
         {/* Header */}
         <DialogHeader className="px-6 pt-6 pb-4 border-b">
           <div className="flex items-start justify-between">
@@ -62,38 +62,38 @@ export function EntityDetailsDialog({
         {/* Content */}
         <div className="px-6 py-6 space-y-6">
           {/* Classification Section */}
-          <div className="bg-gray-50 rounded-lg p-5">
+          <div className="bg-gray-50 dark:bg-[#1e1e1e] rounded-lg p-5">
             <h3 className="text-lg font-semibold text-teal-600 mb-4">
               Classification
             </h3>
             <div className="space-y-3">
               <div className="flex justify-between items-center">
                 <span className="text-sm text-gray-600">Process</span>
-                <span className="text-sm font-medium text-gray-900">
+                <span className="text-sm font-medium text-gray-700">
                   {entity.process}
                 </span>
               </div>
               <div className="flex justify-between items-center">
                 <span className="text-sm text-gray-600">Business Unit</span>
-                <span className="text-sm font-medium text-gray-900">
+                <span className="text-sm font-medium text-gray-700">
                   {entity.businessUnit}
                 </span>
               </div>
               <div className="flex justify-between items-center">
                 <span className="text-sm text-gray-600">Location</span>
-                <span className="text-sm font-medium text-gray-900">
+                <span className="text-sm font-medium text-gray-700">
                   {entity.location}
                 </span>
               </div>
               <div className="flex justify-between items-center">
                 <span className="text-sm text-gray-600">Department</span>
-                <span className="text-sm font-medium text-gray-900">
+                <span className="text-sm font-medium text-gray-700">
                   {entity.process}
                 </span>
               </div>
               <div className="flex justify-between items-center">
                 <span className="text-sm text-gray-600">Entity Owner</span>
-                <span className="text-sm font-medium text-gray-900">
+                <span className="text-sm font-medium text-gray-700">
                   Jane Doe, Compliance Manager
                 </span>
               </div>
@@ -121,7 +121,7 @@ export function EntityDetailsDialog({
                 return (
                   <div
                     key={index}
-                    className="flex items-center justify-between p-4 bg-white border border-gray-200 rounded-lg"
+                    className="flex items-center justify-between p-4 bg-white dark:bg-[#1e1e1e] border border-gray-200 rounded-lg"
                   >
                     <div className="flex items-center gap-3">
                       <span className="font-semibold text-gray-900 bg-teal-50 px-3 py-1 rounded">
@@ -150,14 +150,14 @@ export function EntityDetailsDialog({
           </div>
 
           {/* Audit Coverage Section */}
-          <div className="bg-gray-50 rounded-lg p-5">
+          <div className="bg-gray-50 dark:bg-[#1e1e1e] rounded-lg p-5">
             <h3 className="text-lg font-semibold text-teal-600 mb-4">
               Audit Coverage
             </h3>
             <div className="space-y-3">
               <div className="flex justify-between items-center">
                 <span className="text-sm text-gray-600">Audit Frequency</span>
-                <span className="text-sm font-medium text-gray-900">
+                <span className="text-sm font-medium text-gray-700">
                   Annual
                 </span>
               </div>
@@ -180,13 +180,13 @@ export function EntityDetailsDialog({
               </div>
               <div className="flex justify-between items-center">
                 <span className="text-sm text-gray-600">Last Audit</span>
-                <span className="text-sm font-medium text-gray-900">
+                <span className="text-sm font-medium text-gray-700">
                   {entity.lastAudit}
                 </span>
               </div>
               <div className="flex justify-between items-center">
                 <span className="text-sm text-gray-600">Next Due</span>
-                <span className="text-sm font-medium text-gray-900">
+                <span className="text-sm font-medium text-gray-700">
                   {entity.nextDue}
                 </span>
               </div>
@@ -195,7 +195,7 @@ export function EntityDetailsDialog({
         </div>
 
         {/* Footer */}
-        <div className="px-6 py-4 border-t bg-gray-50 flex items-center justify-between">
+        <div className="px-6 py-4 border-t bg-gray-50 dark:bg-[#1e1e1e] flex items-center justify-between">
           <Button variant="outline" onClick={() => onOpenChange(false)}>
             Close
           </Button>
