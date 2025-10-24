@@ -236,7 +236,7 @@ export default function ConfigureFieldsPage() {
                     <Label className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2 block">
                       Preview: Dropdown Options
                     </Label>
-                    <Card className="p-4 bg-white min-h-72 border-2 border-[#359A9B] rounded-lg">
+                    <Card className="p-4  min-h-72 border-2 border-[#359A9B] rounded-lg">
                       <div className="flex flex-wrap gap-2">
                         {getDropdownOptions(field.values).length === 0 ? (
                           <p className="text-sm text-gray-500 dark:text-gray-400 italic">

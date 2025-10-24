@@ -21,7 +21,7 @@ export default function AuditUniverse() {
   const [searchQuery, setSearchQuery] = useState("");
   const [riskLevelFilter, setRiskLevelFilter] = useState("all");
   const [coverageStatusFilter, setCoverageStatusFilter] = useState("all");
-  
+
   // Advanced filters
   const [processFilter, setProcessFilter] = useState("all");
   const [businessUnitFilter, setBusinessUnitFilter] = useState("all");
@@ -63,7 +63,7 @@ export default function AuditUniverse() {
       const matchesDepartment = departmentFilter === "all" || item.department === departmentFilter;
 
       return matchesSearch && matchesRiskLevel && matchesCoverageStatus &&
-             matchesProcess && matchesBusinessUnit && matchesLocation && matchesDepartment;
+        matchesProcess && matchesBusinessUnit && matchesLocation && matchesDepartment;
     });
   }, [auditData, searchQuery, riskLevelFilter, coverageStatusFilter, processFilter, businessUnitFilter, locationFilter, departmentFilter]);
 

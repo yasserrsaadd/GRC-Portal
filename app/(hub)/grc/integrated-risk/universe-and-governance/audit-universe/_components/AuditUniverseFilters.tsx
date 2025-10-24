@@ -42,7 +42,7 @@ export function AuditUniverseFilters({
           placeholder="Search auditable entities..."
           value={searchQuery}
           onChange={(e) => onSearchChange(e.target.value)}
-          className="pl-10 w-full bg-[#FFFFFF] border-[#DFDFDF] rounded-xl"
+          className="pl-10 w-full  border-[#DFDFDF] rounded-xl"
         />
       </div>
 
@@ -76,9 +76,9 @@ export function AuditUniverseFilters({
       </Select>
 
       {/* More Filters Button */}
-      <Button 
-        variant="outline" 
-        className="w-full sm:w-auto bg-[#FFFFFF] border-[#E8E7EA]"
+      <Button
+        variant="outline"
+        className="w-full sm:w-auto bg-[#FFFFFF] dark:bg-[#161616] border-[#E8E7EA]"
         onClick={onMoreFilters}
       >
         <Filter className="h-4 w-4 mr-2" />
@@ -88,7 +88,7 @@ export function AuditUniverseFilters({
       {/* Export Button */}
       <Button
         variant="outline"
-        className="w-full sm:w-auto bg-[#FFFFFF] border-[#E8E7EA]"
+        className="w-full sm:w-auto bg-[#FFFFFF] dark:bg-[#161616] border-[#E8E7EA]"
         onClick={onExport}
       >
         <Download className="h-4 w-4 mr-2" />

@@ -14,7 +14,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Filter, X } from "lucide-react";
+import { Filter } from "lucide-react";
 
 interface AdvancedFiltersDialogProps {
   open: boolean;
@@ -45,7 +45,7 @@ export function AdvancedFiltersDialog({
   onClearFilters,
   onApplyFilters,
 }: AdvancedFiltersDialogProps) {
-  const hasActiveFilters = 
+  const hasActiveFilters =
     processFilter !== "all" ||
     businessUnitFilter !== "all" ||
     locationFilter !== "all" ||
@@ -161,7 +161,6 @@ export function AdvancedFiltersDialog({
           </div>
 
           {/* Filter Summary */}
-          {hasActiveFilters && (
             <div className="bg-teal-50 dark:bg-teal-900/20 border border-teal-200 dark:border-teal-800 rounded-lg p-4">
               <div className="flex items-start gap-2">
                 <Filter className="h-4 w-4 text-teal-600 dark:text-teal-400 mt-0.5 flex-shrink-0" />
@@ -175,7 +174,6 @@ export function AdvancedFiltersDialog({
                 </div>
               </div>
             </div>
-          )}
         </div>
 
         {/* Footer Actions */}
