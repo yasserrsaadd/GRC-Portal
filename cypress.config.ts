@@ -1,11 +1,8 @@
-/*
-import { defineConfig } from "cypress";
-// import dotenv from "dotenv";
-// dotenv.config(); // loads variables from .env
 
-// ** You shouldn't use dotenv in Next.js projects. Next.js has built-in support for environment variables. **
-// and you can define the variable in '.env.local' or '.env' file at the root of your project.
-// and access it via process.env.VARIABLE_NAME
+import { defineConfig } from "cypress";
+import dotenv from "dotenv";
+dotenv.config(); // loads variables from .env
+
 
 function getEnv(key: string): string {
   const value = process.env[key];
@@ -31,4 +28,3 @@ export default defineConfig({
   viewportWidth: 1280,
   viewportHeight: 720,
 });
-*/
