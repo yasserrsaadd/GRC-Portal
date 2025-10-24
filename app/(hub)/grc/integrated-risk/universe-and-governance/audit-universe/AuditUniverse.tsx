@@ -10,6 +10,7 @@ import { AuditUniversePagination } from "./_components/AuditUniversePagination";
 import { AuditUniverseStats } from "./_components/AuditUniverseStats";
 import { AuditUniverseTable } from "./_components/AuditUniverseTable";
 import { EntityDetailsDialog } from "./_components/EntityDetailsDialog";
+import { exportToExcel } from "./_components/exportUtils";
 import { mockAuditData } from "./_components/mockData";
 import { AuditEntity } from "./_components/types";
 
@@ -98,7 +99,8 @@ export default function AuditUniverse() {
   };
 
   const handleExport = () => {
-    console.log("Export data:", filteredData);
+    // Export filtered data to Excel
+    exportToExcel(filteredData, 'Audit_Universe_Export');
   };
 
   const handleAddEntity = () => {
