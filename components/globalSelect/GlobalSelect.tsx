@@ -1,10 +1,10 @@
 
 import {
-    Select,
-    SelectContent,
-    SelectItem,
-    SelectTrigger,
-    SelectValue,
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
 } from "@/components/ui/select";
 import React from "react";
 
@@ -25,12 +25,12 @@ const GlobalSelect: React.FC<GlobalSelectProps> = ({
 }) => {
   return (
     <div className="w-full">
-      <label className="text-sm font-medium">{label}</label>
+      <label className="text-base mb-1 block">{label}</label>
       <Select
         onValueChange={onChange}
         value={value}
       >
-        <SelectTrigger className="w-full mt-1 border-border-strong">
+        <SelectTrigger className="w-full border- mt-2 border-border-strong">
           <SelectValue placeholder={placeholder} />
         </SelectTrigger>
         <SelectContent className="border-border-strong bg-bg-1">
