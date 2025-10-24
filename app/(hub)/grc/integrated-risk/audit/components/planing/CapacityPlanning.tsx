@@ -11,6 +11,7 @@ import {
 
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { AiOutlineBarChart } from 'react-icons/ai';
 const CapacityPlanning = () => {
 
     return (
@@ -18,14 +19,19 @@ const CapacityPlanning = () => {
             <Accordion
                 type="single"
                 collapsible
-                className="w-full"
+                className="w-full border-2 border-border-strong rounded-lg px-2"
                 defaultValue="item-1"
             >
                 <AccordionItem value="item-1">
-                    <AccordionTrigger className='border-border-strong border-b-2 mb-3'>Capacity Planning</AccordionTrigger>
+                    <AccordionTrigger className='mb-3'>
+                        <div className='flex items-center gap-2'>
+                        <AiOutlineBarChart size={20} />
+                        Capacity Planning
+                        </div>
+                        </AccordionTrigger>
                     <AccordionContent className="flex flex-col gap-4 text-balance">
 
-                        <div className="w-full mb-4 border border-border-strong p-3 rounded-lg">
+                        <div className="w-full rounded-lg">
                             <div className="grid grid-cols-1 lg:grid-cols-6 gap-4 mb-4">
                                 <div className="flex flex-col gap-1">
                                     <Label className="text-sm text-color-primary">FTEs</Label>
@@ -119,7 +125,8 @@ const CapacityPlanning = () => {
                                 </div>
                             </div>
                             <div className="flex items-center justify-end">
-                            <SimpleModal buttonName='View Scenarios'
+                        <SimpleModal leftIcon={<AiOutlineBarChart size={20} />}
+                             className='bg-bg-1 hover:bg-primary/10 border-2 text-primary border-primary flex items-center gap-2' buttonName='View Scenarios'
                             >
                                 <CapacitySenarioes/>
                                 

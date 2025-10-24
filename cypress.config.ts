@@ -1,37 +1,30 @@
-import { defineConfig } from "cypress";
-import fs from "fs";
 
-// Helper function to read a value from cypress.env.json
+import { defineConfig } from "cypress";
+import dotenv from "dotenv";
+dotenv.config(); // loads variables from .env
+
+
 function getEnv(key: string): string {
-  try {
-    const data = fs.readFileSync("cypress.env.json", "utf-8");
-    const env = JSON.parse(data);
-    return env[key];
-  } catch {
-    console.warn("⚠️ Could not read cypress.env.json, using empty string");
-    return "";
+  const value = process.env[key];
+  if (!value) {
+    throw new Error(`Environment variable ${key} is not set!`);
   }
+  return value;
 }
 
 export default defineConfig({
-  component: {
-    devServer: {
-      framework: "next",
-      bundler: "webpack",
-    },
-    supportFile: "cypress/support/component.ts",
-    indexHtmlFile: "cypress/support/component-index.html",
-    viewportWidth: 1280,
-    viewportHeight: 720,
-  },
-
   e2e: {
+    baseUrl: getEnv("LOCAL_URL"), // For Local URL
+    // baseUrl: getEnv("STAGING_URL"), // For Staging URL
+    env: {
+      E2E_EMAIL: getEnv("E2E_EMAIL"),
+      E2E_PASSWORD: getEnv("E2E_PASSWORD")
+    },
     setupNodeEvents(on, config) {
-      // implement node event listeners here if needed
+      // Add plugins or event listeners here if needed
       return config;
     },
-
-    baseUrl: getEnv("stagingUrl"), // ← for staging
-    // baseUrl: getEnv("localUrl"), // ← for localhost
   },
+  viewportWidth: 1280,
+  viewportHeight: 720,
 });

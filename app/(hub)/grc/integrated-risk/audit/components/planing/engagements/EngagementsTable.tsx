@@ -1,7 +1,6 @@
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import React, { useMemo, useState } from 'react';
 // import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from "@/components/ui/sheet";
@@ -9,6 +8,7 @@ import TableActions from "@/components/auditSystem/tableactions/tableactions";
 import { SimpleModal } from "@/components/SimpleModal";
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Filter } from 'lucide-react';
+import { BiTable } from "react-icons/bi";
 import AddEngagementForm from "./AddEngagementForm";
 
 // ==== Pure helpers (also used by inline tests) ====
@@ -84,17 +84,22 @@ export default function EngagementsTable() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
-    <div className="flex border-2 border-border-strong rounded-xl">
+    <div className="flex rounded-xl">
 
       {/* Right Panel */}
-      <div className="flex-1 p-2 overflow-y-auto">
+      <>
 
         {/* MAIN ACCORDION */}
-        <Accordion type="multiple" defaultValue={["overview", "capacity", "engagements"]} className="space-y-4">
+        <Accordion type="multiple" defaultValue={["overview", "capacity", "engagements"]} className="space-y-4 border-2 border-border-strong w-full p-2 rounded-xl">
 
           {/* Engagements Section */}
           <AccordionItem value="engagements">
-            <AccordionTrigger>Engagements (Multi-Year)</AccordionTrigger>
+            <AccordionTrigger>
+              <div className="flex items-center gap-2">
+              <BiTable size={20}/>
+              Engagements (Multi-Year)
+              </div>
+              </AccordionTrigger>
             <AccordionContent>
               <div className="flex items-center justify-between mb-3">
                 <div className="flex gap-2">
@@ -125,7 +130,7 @@ export default function EngagementsTable() {
                     Timeline
                   </Button>
                   <Button className="flex items-center gap-1"><Filter className="h-4 w-4"/>Filter</Button>
-                  <SimpleModal buttonName="+ Add Engagement"
+                  <SimpleModal buttonName="+ Add Engagement" className="border border-border-muted"
 >
 <AddEngagementForm />
                   </SimpleModal>
@@ -133,12 +138,9 @@ export default function EngagementsTable() {
               </div>
 
               {engagementsView==='table' && (
-                <Card className="shadow-sm">
-                  <CardContent className="p-0">
-                    <div className="h-[50vh]">
                       <Table>
-                        <TableHeader className="sticky top-0">
-                          <TableRow>
+                        <TableHeader className="sticky top-0 ">
+                          <TableRow className="bg-bg-4">
                             <TableHead>Year</TableHead>
                             <TableHead>Quarter</TableHead>
                             <TableHead>Engagement</TableHead>
@@ -181,23 +183,18 @@ export default function EngagementsTable() {
                           ))}
                         </TableBody>
                       </Table>
-                    </div>
-                  </CardContent>
-                </Card>
               )}
 
               {engagementsView==='timeline' && (
-                <Card className="shadow-sm">
-                  <CardContent className="p-4">
-                    <div className="border-border-strong border rounded">
+                <>
                       <div className="grid" style={{gridTemplateColumns:`240px repeat(${timelineColumns.length}, minmax(64px,1fr))`}}>
-                        <div className="border-border-strong border-b p-2 text-sm font-medium">Engagement</div>
+                        <div className="bg-bg-4 border-border-strong border-b p-2 text-sm font-medium">Engagement</div>
                         {periodYears.map(y => (
-                          <div key={`y-${y}`} className="border-border-strong border-b p-2 text-center font-medium col-span-4" style={{gridColumn:`span 4 / span 4`}}>{y}</div>
+                          <div key={`y-${y}`} className="bg-bg-4 border-border-strong border-b p-2 text-center font-medium col-span-4" style={{gridColumn:`span 4 / span 4`}}>{y}</div>
                         ))}
-                        <div className="border-border-strong border-b p-2"></div>
+                        <div className="border-border-strong border-b p-2 bg-bg-4"></div>
                         {timelineColumns.map((col)=> (
-                          <div key={`q-${col}`} className="border-border-strong border-b p-2 text-center text-xs">{col.split('-')[1]}</div>
+                          <div key={`q-${col}`} className="border-border-strong bg-bg-4 border-b p-2 text-center text-xs">{col.split('-')[1]}</div>
                         ))}
                         {engagements.map(eng => {
                           const {start, span} = spanCols(eng.startYear, eng.startQuarter, eng.endYear, eng.endQuarter);
@@ -227,20 +224,18 @@ export default function EngagementsTable() {
                           );
                         })}
                       </div>
-                    </div>
                     <div className="flex items-center gap-3 mt-3 text-xs">
                       <span className="inline-block h-3 w-3 rounded bg-rose-600"></span> Critical
                       <span className="inline-block h-3 w-3 rounded bg-red-500"></span> High
                       <span className="inline-block h-3 w-3 rounded bg-amber-500"></span> Medium
                       <span className="inline-block h-3 w-3 rounded bg-green-500"></span> Low
                     </div>
-                  </CardContent>
-                </Card>
+                </>
               )}
             </AccordionContent>
           </AccordionItem>
         </Accordion>
-      </div>
+      </>
 
       {/* Side Panel for Engagement */}
       {/* <Sheet open={openSheet} onOpenChange={setOpenSheet}>
