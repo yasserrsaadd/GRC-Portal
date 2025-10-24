@@ -89,18 +89,18 @@ export default function AuditUniverse() {
   const handleSaveEntity = (entity: any) => {
     // Generate a new ID
     const newId = `AE${String(auditData.length + 1).padStart(3, '0')}`;
-    
+
     // Determine risk level based on selected risks (you can customize this logic)
-    const riskLevel: AuditEntity['riskLevel'] = entity.linkedRisks.includes('IM055') || entity.linkedRisks.includes('IM056') 
-      ? 'CRITICAL' 
+    const riskLevel: AuditEntity['riskLevel'] = entity.linkedRisks.includes('IM055') || entity.linkedRisks.includes('IM056')
+      ? 'CRITICAL'
       : entity.linkedRisks.includes('IM058') || entity.linkedRisks.includes('IM059')
-      ? 'HIGH'
-      : 'MEDIUM';
-    
+        ? 'HIGH'
+        : 'MEDIUM';
+
     // Calculate next due date based on audit frequency
     const getNextDueDate = (frequency: string) => {
       const today = new Date();
-      switch(frequency) {
+      switch (frequency) {
         case 'monthly': return new Date(today.setMonth(today.getMonth() + 1)).toISOString().split('T')[0];
         case 'quarterly': return new Date(today.setMonth(today.getMonth() + 3)).toISOString().split('T')[0];
         case 'semi-annual': return new Date(today.setMonth(today.getMonth() + 6)).toISOString().split('T')[0];
@@ -124,11 +124,12 @@ export default function AuditUniverse() {
       coverageStatus: 'never-audited'
     };
 
-    // Add to data
-    setAuditData(prev => [newEntity, ...prev]);
-    
-    // Reset to first page to see the new entity
-    setCurrentPage(1);
+    // Add to end of data
+    setAuditData(prev => [...prev, newEntity]);
+
+    // Go to last page to see the new entity
+    const newTotalPages = Math.ceil((auditData.length + 1) / itemsPerPage);
+    setCurrentPage(newTotalPages);
   };
 
   return (
