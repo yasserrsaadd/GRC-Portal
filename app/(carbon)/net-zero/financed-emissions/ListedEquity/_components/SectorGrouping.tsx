@@ -154,7 +154,6 @@ const SectorGrouping = () => {
   };
 
   const handleCalculate = async () => {
-    // Validate required fields
     const hasEmptySectors = sectors.some(
       (sector) =>
         !sector.sectorData.sector ||
@@ -224,14 +223,15 @@ const SectorGrouping = () => {
     setError(null);
     try {
       const responseData = await Requests.PCAF.equityCorporateBonds(requestData)
-     setAnalysisData(responseData);
+      if(responseData){
+      setAnalysisData(responseData);
+      }
       setError(null);
     } catch (error) {
       console.error("Error calculating emissions:", error);
       setError(error instanceof Error ? error : new Error("An unknown error occurred"));
     }
 
-    console.log("Request Data:", requestData);
   };
 
   return (

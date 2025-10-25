@@ -1,10 +1,10 @@
-
+import Request from './request';
 
 class PCAF {
-
   async equityCorporateBonds(data: any) {
-    console.log("Req Data", data)
+    const response = await Request.post('/equity-corporate-bonds', data);
+    return response.data;    
   }
-
 }
-export default PCAF
+
+export default PCAF;
