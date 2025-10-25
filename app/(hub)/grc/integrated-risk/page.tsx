@@ -41,7 +41,7 @@ const integratedRiskSystems = [
   },
   {
     id: "reporting",
-    title: "Reporting",
+    title: "Reporting & Analytics",
     description: "Generate comprehensive risk reports",
     icon: ESGReportingNoteSolidIcon({ active: true }),
     path: "/grc/integrated-risk/reporting"
