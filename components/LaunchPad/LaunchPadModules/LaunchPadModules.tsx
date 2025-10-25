@@ -283,7 +283,7 @@ const modulesData = [
     icon: <BiSolidTimeFive />,
     category: ["Module", "GRC"],
     fullCategoryNames: ["Module", "GRC"],
-    link: "",
+    link: "time-tracking",
     own: false
   },
   {
