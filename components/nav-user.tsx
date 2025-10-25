@@ -21,6 +21,7 @@ import { motion } from 'framer-motion';
 import { BadgeCheck, Bell, LogOut, Sparkles } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
+import { IoSettingsOutline } from 'react-icons/io5';
 
 export function NavUser({
   user,
@@ -39,7 +40,7 @@ export function NavUser({
               size="lg"
               className="hover:bg-transparent md:h-8 md:p-0 flex justify-center"
             >
-              <Avatar className="h-8 w-8 rounded-lg">
+              <Avatar className="h-8 w-8 rounded-full">
                 <AvatarImage src={user?.profile_image || '/avatars/shadcn.jpg'} alt={user?.name || 'User'} />
                 <AvatarFallback className="rounded-lg">MA</AvatarFallback>
               </Avatar>
@@ -74,6 +75,10 @@ export function NavUser({
                 </DropdownMenuGroup>
                 <DropdownMenuSeparator /> </>)}
               <DropdownMenuGroup>
+                <DropdownMenuItem onClick={() => router.push('/settings')}>
+                  <IoSettingsOutline />
+                  company settings
+                </DropdownMenuItem>
                 <DropdownMenuItem onClick={() => router.push('/settings/profile')}>
                   <BadgeCheck />
                   Account

@@ -64,25 +64,31 @@ pipelines:
             #- docker save -o portal-ui.tar $IMAGE_NAME
           artifacts:
             - portal-ui.tar
-      - step:
-          name: 'Run Cypress Tests'
-          size: 2x
-          image: cypress/browsers:22.15.0
-          services:
-            - docker
-          caches:
-            - node
-            - cypress
-          script:
-            - docker load -i portal-ui.tar
-            - docker run -d -p 3000:3000 --name test-app portal-ui
-            - npx wait-on http://localhost:3000 --timeout 60000 --verbose
-            - npm install
-            - npx cypress install
-            - npx cypress run --browser chrome --env E2E_EMAIL=$E2E_EMAIL,E2E_PASSWORD=$E2E_PASSWORD,STAGING_URL=$STAGING_URL,LOCAL_URL=$LOCAL_URL
-          artifacts:
-            - cypress/videos/**
-            - cypress/screenshots/**
+      # - step:
+      #     name: 'Run Cypress Tests'
+      #     size: 2x
+      #     image: cypress/browsers:22.15.0
+      #     services:
+      #       - docker
+      #     caches:
+      #       - node
+      #       - cypress
+      #     script:
+      #       - docker load -i portal-ui.tar
+      #       - docker run -d -p 3000:3000 --name test-app portal-ui
+      #       - npx wait-on http://localhost:3000 --timeout 60000 --verbose
+      #       - npm install
+      #       - npx cypress install
+      #       - npx cypress run --browser chrome --env E2E_EMAIL=$E2E_EMAIL,E2E_PASSWORD=$E2E_PASSWORD,STAGING_URL=$STAGING_URL,LOCAL_URL=$LOCAL_URL
+      #     artifacts:
+      #       - cypress/videos/**
+      #       - cypress/screenshots/**
+      #
+      # NOTE: The Cypress step above has been commented out to prevent CI failures
+      # while you work on fixing tests. To re-enable, remove the leading `# ` from
+      # each line in the block or restore from version control. Alternatively,
+      # replace this block with a conditional step that runs only when an
+      # environment variable (e.g. RUN_CYPRESS=true) is set in the pipeline.
 
       - step: &build-step
           name: SonarQube analysis

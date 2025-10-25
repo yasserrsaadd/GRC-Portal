@@ -1,47 +1,53 @@
-
 'use client';
 
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
-import NativeDashboards from "./NativeDashboards";
-import AIvsDataDashboards from "./PowerBIIntegration/AIvsDataDashboards";
+import NativeDashboards from "./NativeDashboards/NativeDashboards";
 import PowerBIIntegration from "./PowerBIIntegration/PowerBIIntegration";
+import AIvsDataDashboards from "./AIvsDataDashboards/AIvsDataDashboards";
 
 export default function ExecutiveTaps() {
   const searchParams = useSearchParams();
-  const [activeTab, setActiveTab] = useState<string>("native-dashboards");
+  const [activeTab, setActiveTab] = useState<string>("ai-vs-data-dashboards");
 
   useEffect(() => {
     const tabQuery = searchParams.get("tab");
     if (tabQuery === "1") {
       setActiveTab("ai-vs-data-dashboards");
-    } else {
+    } else if(tabQuery === "2"){
       setActiveTab("native-dashboards");
+    } else if(tabQuery === "3"){
+      setActiveTab("power-bi-integration");
+    }else{
+     setActiveTab("ai-vs-data-dashboards");
     }
   }, [searchParams]);
 
   return (
     <div className="px-5">
       <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-        <TabsList className="grid w-full md:grid-cols-3 bg-[#FFFFFF] dark:bg-[#1E1E1E] border dark:border-[#444444] border-[#E8E7EA] p-2 gap-2 mb-6 rounded-lg h-auto">
+        <TabsList className="flex w-full bg-white p-0 gap-0 mb-6 h-auto border-0">
           <TabsTrigger
             value="ai-vs-data-dashboards"
-            className="text-lg font-semibold py-3 px-6 rounded-lg data-[state=active]:bg-primary data-[state=active]:text-white data-[state=active]:shadow-md data-[state=inactive]:text-[#5A5A5A] data-[state=inactive]:dark:text-[#FFFFFF] data-[state=inactive]:bg-[#FFFFFF] data-[state=inactive]:dark:bg-[#444444] data-[state=inactive]:border data-[state=inactive]:border-[#E8E7EA]"
+            className="flex-1 text-sm font-normal py-2 px-4 rounded-none bg-transparent border-0 data-[state=active]:text-[#359A9B] data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=inactive]:text-[#666666] data-[state=inactive]:bg-transparent justify-start gap-2 border-r-2 border-[#359A9B] last:border-r-0"
           >
-            AI vs Data Dashboards
+            <span className="text-lg">🖼</span>
+            <span>AI vs Data Dashboards</span>
           </TabsTrigger>
           <TabsTrigger
             value="native-dashboards"
-            className="text-lg font-semibold py-3 px-6 rounded-lg data-[state=active]:bg-primary data-[state=active]:text-white data-[state=active]:shadow-md data-[state=inactive]:text-[#5A5A5A] data-[state=inactive]:dark:text-[#FFFFFF] data-[state=inactive]:bg-[#FFFFFF] data-[state=inactive]:dark:bg-[#444444] data-[state=inactive]:border data-[state=inactive]:border-[#E8E7EA]"
+            className="flex-1 text-sm font-normal py-2 px-4 rounded-none bg-transparent border-0 data-[state=active]:text-[#359A9B] data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=inactive]:text-[#666666] data-[state=inactive]:bg-transparent justify-start gap-2 border-r-2 border-[#359A9B] last:border-r-0"
           >
-            Native Dashboards
+            <span className="text-lg">⚙️</span>
+            <span>Native Dashboards</span>
           </TabsTrigger>
           <TabsTrigger
             value="power-bi-integration"
-            className="text-lg font-semibold py-3 px-6 rounded-lg data-[state=active]:bg-primary data-[state=active]:text-white data-[state=active]:shadow-md data-[state=inactive]:text-[#5A5A5A] data-[state=inactive]:dark:text-[#FFFFFF] data-[state=inactive]:bg-[#FFFFFF] data-[state=inactive]:dark:bg-[#444444] data-[state=inactive]:border data-[state=inactive]:border-[#E8E7EA]"
+            className="flex-1 text-sm font-normal py-2 px-4 rounded-none bg-transparent border-0 data-[state=active]:text-[#359A9B] data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=inactive]:text-[#666666] data-[state=inactive]:bg-transparent justify-start gap-2"
           >
-            Power BI Integration
+            <span className="text-lg">📊</span>
+            <span>Power BI Integration</span>
           </TabsTrigger>
         </TabsList>
 
