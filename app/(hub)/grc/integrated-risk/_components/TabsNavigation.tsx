@@ -45,7 +45,7 @@ export const tabs: Tab[] = [
   },
   {
     id: "reporting",
-    title: "Reporting",
+    title: "Reporting & Analytics",
     icon: ESGReportingNoteSolidIcon,
     path: "/grc/integrated-risk/reporting"
   }
