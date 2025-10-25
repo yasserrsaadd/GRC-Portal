@@ -1,17 +1,17 @@
 'use client';
 
-import React, { useState } from 'react';
+import { Button } from '@/components/ui/button';
+import { Checkbox } from '@/components/ui/checkbox';
 import {
   Dialog,
   DialogContent,
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog';
-import { Button } from '@/components/ui/button';
-import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Label } from '@/components/ui/label';
-import { Checkbox } from '@/components/ui/checkbox';
-import { X, Download, Eye, FileText, Presentation, FileStack } from 'lucide-react';
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
+import { Download, Eye, FileStack, FileText, Presentation, X } from 'lucide-react';
+import React, { useState } from 'react';
 
 interface ConfigureBoardRiskModalProps {
   open: boolean;
@@ -72,11 +72,10 @@ export function ConfigureBoardRiskModal({ open, onOpenChange }: ConfigureBoardRi
             <RadioGroup value={reportPeriod} onValueChange={setReportPeriod}>
               <div className="space-y-3">
                 <div
-                  className={`flex items-start space-x-3 p-4 rounded-lg border-2 cursor-pointer transition-colors ${
-                    reportPeriod === 'current'
+                  className={`flex items-start space-x-3 p-4 rounded-lg border-2 cursor-pointer transition-colors ${reportPeriod === 'current'
                       ? 'border-teal-500 bg-teal-50 dark:bg-teal-950/30'
                       : 'border-gray-200 dark:border-gray-700'
-                  }`}
+                    }`}
                   onClick={() => setReportPeriod('current')}
                 >
                   <RadioGroupItem value="current" id="current" className="mt-0.5" />
@@ -94,11 +93,10 @@ export function ConfigureBoardRiskModal({ open, onOpenChange }: ConfigureBoardRi
                 </div>
 
                 <div
-                  className={`flex items-start space-x-3 p-4 rounded-lg border-2 cursor-pointer transition-colors ${
-                    reportPeriod === 'custom'
+                  className={`flex items-start space-x-3 p-4 rounded-lg border-2 cursor-pointer transition-colors ${reportPeriod === 'custom'
                       ? 'border-teal-500 bg-teal-50 dark:bg-teal-950/30'
                       : 'border-gray-200 dark:border-gray-700'
-                  }`}
+                    }`}
                   onClick={() => setReportPeriod('custom')}
                 >
                   <RadioGroupItem value="custom" id="custom" className="mt-0.5" />
@@ -142,11 +140,10 @@ export function ConfigureBoardRiskModal({ open, onOpenChange }: ConfigureBoardRi
             <RadioGroup value={outputFormat} onValueChange={setOutputFormat}>
               <div className="grid grid-cols-3 gap-4">
                 <div
-                  className={`flex flex-col items-center justify-center p-6 rounded-lg border-2 cursor-pointer transition-colors ${
-                    outputFormat === 'pdf'
+                  className={`flex flex-col items-center justify-center p-6 rounded-lg border-2 cursor-pointer transition-colors ${outputFormat === 'pdf'
                       ? 'border-teal-500 bg-teal-50 dark:bg-teal-950/30'
                       : 'border-gray-200 dark:border-gray-700'
-                  }`}
+                    }`}
                   onClick={() => setOutputFormat('pdf')}
                 >
                   <RadioGroupItem value="pdf" id="pdf" className="sr-only" />
@@ -163,11 +160,10 @@ export function ConfigureBoardRiskModal({ open, onOpenChange }: ConfigureBoardRi
                 </div>
 
                 <div
-                  className={`flex flex-col items-center justify-center p-6 rounded-lg border-2 cursor-pointer transition-colors ${
-                    outputFormat === 'powerpoint'
+                  className={`flex flex-col items-center justify-center p-6 rounded-lg border-2 cursor-pointer transition-colors ${outputFormat === 'powerpoint'
                       ? 'border-teal-500 bg-teal-50 dark:bg-teal-950/30'
                       : 'border-gray-200 dark:border-gray-700'
-                  }`}
+                    }`}
                   onClick={() => setOutputFormat('powerpoint')}
                 >
                   <RadioGroupItem value="powerpoint" id="powerpoint" className="sr-only" />
@@ -184,11 +180,10 @@ export function ConfigureBoardRiskModal({ open, onOpenChange }: ConfigureBoardRi
                 </div>
 
                 <div
-                  className={`flex flex-col items-center justify-center p-6 rounded-lg border-2 cursor-pointer transition-colors ${
-                    outputFormat === 'both'
+                  className={`flex flex-col items-center justify-center p-6 rounded-lg border-2 cursor-pointer transition-colors ${outputFormat === 'both'
                       ? 'border-teal-500 bg-teal-50 dark:bg-teal-950/30'
                       : 'border-gray-200 dark:border-gray-700'
-                  }`}
+                    }`}
                   onClick={() => setOutputFormat('both')}
                 >
                   <RadioGroupItem value="both" id="both" className="sr-only" />
