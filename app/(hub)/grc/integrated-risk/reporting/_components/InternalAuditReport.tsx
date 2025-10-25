@@ -1,15 +1,23 @@
-import React from 'react';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
+'use client';
+
 import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { useRouter } from 'next/navigation';
 import { AiOutlineSearch } from "react-icons/ai";
 import { BiFile } from "react-icons/bi";
 
 export function InternalAuditReport() {
+  const router = useRouter();
+
   const audits = [
     { name: 'Q4 2024 Procurement Audit', status: 'Final', statusColor: 'bg-green-100 px-2 rounded-full text-green-700 dark:text-green-400', date: '2024-12-15' },
     { name: 'IT Security Assessment', status: 'Draft', statusColor: 'bg-orange-100 px-2 rounded-full text-orange-700 dark:text-orange-400', date: '2024-11-20' },
   ];
+
+  const handleNavigateToConfig = () => {
+    router.push('/grc/integrated-risk/reporting/configure-audit');
+  };
 
   return (
     <Card className="bg-[#FFF8E7] dark:from-orange-950/20 dark:to-amber-950/20 border-[#E69F00] dark:border-orange-800">
@@ -66,6 +74,7 @@ export function InternalAuditReport() {
           <Button
             className="flex-1 bg-[#E69F00] hover:bg-orange-600 text-white"
             size="lg"
+            onClick={handleNavigateToConfig}
           >
             <BiFile className="w-4 h-4 mr-2" />
             Select Engagement
@@ -74,6 +83,7 @@ export function InternalAuditReport() {
             variant="outline"
             size="lg"
             className="border-[#E69F00] dark:border-orange-700 text-orange-700 dark:text-orange-300 hover:bg-orange-50 dark:hover:bg-orange-950/30"
+            onClick={handleNavigateToConfig}
           >
             <AiOutlineSearch className="w-4 h-4 mr-1" />
             Browse All
