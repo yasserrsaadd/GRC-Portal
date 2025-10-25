@@ -1,8 +1,10 @@
 import React from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { TrendingUp, FileCheck, FileText } from 'lucide-react';
+import { TrendingUp } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
+import { AiOutlineClockCircle } from "react-icons/ai";
+import { AiOutlineSearch } from "react-icons/ai";
 
 const history = [
   {
@@ -13,7 +15,7 @@ const history = [
     iconColor: 'text-teal-600 dark:text-teal-400',
   },
   {
-    icon: FileCheck,
+    icon: AiOutlineSearch,
     title: 'Internal Audit - Procurement',
     date: '2024-12-15',
     iconBg: 'bg-orange-100 dark:bg-orange-900/30',
@@ -27,7 +29,7 @@ export function RecentReportHistory() {
       <CardHeader>
         <div className="flex items-center justify-between">
           <CardTitle className="text-lg flex text-[#494949] dark:text-[#c4c4c4] items-center gap-2">
-            <FileText className="w-5 h-5" />
+            <AiOutlineClockCircle className="w-5 h-5" />
             Recent Report History
           </CardTitle>
           <Button variant="link" className="text-xs text-[#1CB042] dark:text-[#2cf05d]">
