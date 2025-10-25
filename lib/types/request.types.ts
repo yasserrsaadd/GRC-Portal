@@ -29,6 +29,7 @@ import type Support from "../api/support";
 import type Sustain360 from "../api/sustain360";
 import type SustainableSupplyChain from "../api/sustainable-supply-chain";
 import type Task from "../api/task";
+import TimeTracking from "../api/time-tracking";
 
 export interface IRequests {
     Auth: Auth;
@@ -62,4 +63,5 @@ export interface IRequests {
     FinanceGuard: FinanceGuard;
     EmissionFactorSearch: EmissionFactorSearch;
     Audit: Audit;
+    TimeTracking: TimeTracking;
 }
