@@ -7,8 +7,23 @@ class TimeTracking {
     return response.data;
   }
 
+  async getCurrentUserLogs() {
+    const response = await Request.get('/decision-sight/time-tracking/current');
+    return response.data;
+  }
+
   async createNewEntry(entryData: EntryData) {
     const response = await Request.post('/decision-sight/time-tracking', entryData);
+    return response.data;
+  }
+
+  async getUserTimesheet() {
+    const response = await Request.get('/decision-sight/time-tracking/timesheet');
+    return response.data;
+  }
+
+  async updateTimesheet(timeSheet: any) {
+    const response = await Request.put('/decision-sight/time-tracking/timesheet', timeSheet);
     return response.data;
   }
 

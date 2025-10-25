@@ -22,8 +22,26 @@ export interface SummaryData {
   total_hours_week: number;
 }
 
+interface DayHours {
+  [date: string]: number;
+}
+
+interface EngagementData {
+  engagement: string;
+  days: DayHours;
+  log_ids: number[];
+  total_hours: number;
+}
+
+export interface TimesheetResponse {
+  engagements: EngagementData[];
+  week_start: string;
+  week_end: string;
+}
+
 export interface TimesheetEntry {
   engagement: string;
+  log_ids: number[];
   monday: number;
   tuesday: number;
   wednesday: number;

@@ -63,12 +63,12 @@ function LogTimeEntry() {
   const [errors, setErrors] = useState({
     activity_type: '',
     engagement: '',
-    // hours_worked: '',
     description: '',
   });
 
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [customActivityName, setCustomActivityName] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleAddCustomActivity = () => {
     if (customActivityName.trim()) {
@@ -87,7 +87,6 @@ function LogTimeEntry() {
     const newErrors = {
       activity_type: '',
       engagement: '',
-      // hours_worked: '',
       description: '',
     };
 
@@ -97,9 +96,6 @@ function LogTimeEntry() {
     if (!formData.engagement.trim()) {
       newErrors.engagement = 'Engagement is required';
     }
-    // if (!formData.hours_worked || parseFloat(formData.hours_worked) <= 0) {
-    //   newErrors.hours_worked = 'Hours worked must be greater than 0';
-    // }
     if (!formData.description.trim()) {
       newErrors.description = 'Description is required';
     }
@@ -113,42 +109,67 @@ function LogTimeEntry() {
       return;
     }
 
+    setIsSubmitting(true);
+
     const submissionData: EntryData = {
       date: formData.date.toISOString(),
       activity_type: activityTypes.find((act) => act.id === formData.activity_type)?.name || '',
       engagement: formData.engagement,
-      // hours_worked: formData.hours_worked,
       hours_worked: parseFloat(formData.hours_worked) || 0.0,
       description: formData.description,
     };
 
     try {
-      await Requests.TimeTracking.createNewEntry(submissionData);
+      const result = await Requests.TimeTracking.createNewEntry(submissionData);
+
+      if (!result || result.success === false) {
+        addAlert({
+          title:
+            'This engagement and date already exists or error occurred while creating the entry.',
+          type: 'error',
+          duration: 5000,
+        });
+        setIsSubmitting(false);
+        return;
+      }
+
       addAlert({
         title: 'Entry created successfully!',
         type: 'success',
         duration: 5000,
       });
-    } catch (error) {
+
+      setFormData({
+        date: new Date(),
+        activity_type: '',
+        engagement: '',
+        hours_worked: '0.0',
+        description: '',
+      });
+      setErrors({
+        activity_type: '',
+        engagement: '',
+        description: '',
+      });
+    } catch (error: any) {
+      let errorMessage = 'Failed to create entry.';
+
+      if (error.response?.data?.error) {
+        errorMessage = error.response.data.error;
+      } else if (error.response?.data?.message) {
+        errorMessage = error.response.data.message;
+      } else if (error.message) {
+        errorMessage = error.message;
+      }
+
       addAlert({
-        title: 'Faild create entry!',
+        title: errorMessage,
         type: 'error',
         duration: 5000,
       });
+    } finally {
+      setIsSubmitting(false);
     }
-
-    setFormData({
-      date: new Date(),
-      activity_type: '',
-      engagement: '',
-      hours_worked: '',
-      description: '',
-    });
-    setErrors({
-      activity_type: '',
-      engagement: '',
-      description: '',
-    });
   };
 
   const handleActivityTypeChange = (value: string) => {
@@ -171,7 +192,10 @@ function LogTimeEntry() {
           <div className="space-y-2">
             <Label>Date</Label>
             <Popover>
-              <PopoverTrigger asChild className="border-border-muted hover:bg-transparent text-text-muted">
+              <PopoverTrigger
+                asChild
+                className="border-border-muted hover:bg-transparent text-text-muted"
+              >
                 <Button
                   variant="outline"
                   className={cn('bg-transparent w-full justify-start text-left font-normal')}
@@ -202,7 +226,7 @@ function LogTimeEntry() {
                 setFormData({ ...formData, engagement: e.target.value });
                 setErrors({ ...errors, engagement: '' });
               }}
-              className={`focus-visible:ring-0 border-border-muted text-text-muted ${errors.description ? 'border-danger' : ''}`}
+              className={`focus-visible:ring-0 border-border-muted text-text-muted ${errors.engagement ? 'border-danger' : ''}`}
             />
             {errors.engagement && <p className="text-sm text-danger">{errors.engagement}</p>}
           </div>
@@ -217,7 +241,7 @@ function LogTimeEntry() {
                 id="activity_type"
                 className={`w-full border-border-muted ${errors.activity_type ? 'border-danger' : ''}  ${SELECT_TRIGGER_CLASS}`}
               >
-                <SelectValue placeholder="Select activity type"/>
+                <SelectValue placeholder="Select activity type" />
               </SelectTrigger>
               <SelectContent className={SELECT_CONTENT_CLASS}>
                 {activityTypes.map((type) => (
@@ -271,7 +295,10 @@ function LogTimeEntry() {
         <div className="flex justify-between items-center">
           <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
             <DialogTrigger asChild>
-              <Button variant="ghost" className="text-primary hover:text-secondary px-8 duration-300 transition-all hover:translate-y-0.5">
+              <Button
+                variant="ghost"
+                className="text-primary hover:text-secondary px-8 duration-300 transition-all hover:translate-y-0.5"
+              >
                 <Plus className="w-4 h-4 mr-1" />
                 Add Activity Type
               </Button>
@@ -295,22 +322,35 @@ function LogTimeEntry() {
                     className="focus-visible:ring-0 border-border-muted"
                   />
                 </div>
-                {/* Buttons */}
               </div>
 
               <div className="flex justify-between mt-2">
-                <Button type="button" variant="outline" className='duration-300 transition-all hover:translate-y-0.5' onClick={() => setIsDialogOpen(false)}>
+                <Button
+                  type="button"
+                  variant="outline"
+                  className="duration-300 transition-all hover:translate-y-0.5"
+                  onClick={() => setIsDialogOpen(false)}
+                >
                   Cancel
                 </Button>
-                <Button type="button" className="px-8 duration-300 transition-all hover:translate-y-0.5" onClick={handleAddCustomActivity}>
+                <Button
+                  type="button"
+                  className="px-8 duration-300 transition-all hover:translate-y-0.5"
+                  onClick={handleAddCustomActivity}
+                >
                   Add
                 </Button>
               </div>
             </DialogContent>
           </Dialog>
 
-          <Button type="button" className="px-8 duration-300 transition-all hover:translate-y-0.5" onClick={handleSubmit}>
-            Submit
+          <Button
+            type="button"
+            className="px-8 duration-300 transition-all hover:translate-y-0.5"
+            onClick={handleSubmit}
+            disabled={isSubmitting}
+          >
+            {isSubmitting ? 'Submitting...' : 'Submit'}
           </Button>
         </div>
       </div>

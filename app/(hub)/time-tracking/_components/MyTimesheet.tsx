@@ -3,81 +3,97 @@ import { Input } from '@/components/ui/input';
 import LoadingSpinner from '@/components/ui/LoadingSpinner';
 import { useAlert } from '@/context/alert-context';
 import Requests from '@/lib/api';
-import { TimesheetEntry } from '@/lib/types/timetracking.types';
+import { TimesheetEntry, TimesheetResponse } from '@/lib/types/timetracking.types';
 import { useEffect, useState } from 'react';
 
 function MyTimesheet() {
   const { addAlert } = useAlert();
   const [isLoading, setIsLoading] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [timesheetData, setTimesheetData] = useState<TimesheetEntry[]>([]);
   const [currentWeek, setCurrentWeek] = useState('');
+  const [weekDates, setWeekDates] = useState<string[]>([]);
 
   useEffect(() => {
-    const getAllLogs = async () => {
-      setIsLoading(true);
-      try {
-        const res = await Requests.TimeTracking.getAllLogs();
-
-        // Map API
-        const mappedData = res.map((log: any) => ({
-          engagement: log.engagement || 'Unknown Project',
-          monday: 0.0,
-          tuesday: 0.0,
-          wednesday: 0.0,
-          thursday: 0.0,
-          friday: 0.0,
-          saturday: 0.0,
-          sunday: 0.0,
-          total: parseFloat(log.hours_worked) || 0,
-        }));
-
-        setTimesheetData(mappedData);
-      } catch (error) {
-        addAlert({
-          title: 'Error fetching timesheet data',
-          type: 'error',
-          duration: 5000,
-        });
-      } finally {
-        setIsLoading(false);
-      }
-    };
-
-    getAllLogs();
+    fetchTimesheetData();
   }, []);
 
-  useEffect(() => {
-    const getCurrentWeek = () => {
-      const today = new Date();
-      const dayOfWeek = today.getDay();
-      const daysToSunday = dayOfWeek;
-      const daysToSaturday = 6 - dayOfWeek;
-      const sunday = new Date(today);
-      sunday.setDate(today.getDate() - daysToSunday);
-      const saturday = new Date(today);
-      saturday.setDate(today.getDate() + daysToSaturday);
+  const fetchTimesheetData = async () => {
+    setIsLoading(true);
+    try {
+      const res: TimesheetResponse = await Requests.TimeTracking.getUserTimesheet();
 
-      const formatDate = (date: Date) => {
-        const day = date.getDate().toString().padStart(2, '0');
-        const month = date.toLocaleString('en-US', { month: 'short' });
-        const year = date.getFullYear();
-        return { day, month, year };
-      };
+      // Get the dates from week_start to week_end
+      const dates = generateWeekDates(res.week_start, res.week_end);
+      setWeekDates(dates);
 
-      const sundayFormatted = formatDate(sunday);
-      const saturdayFormatted = formatDate(saturday);
-
-      const weekString = `${sundayFormatted.day} ${sundayFormatted.month} – ${saturdayFormatted.day} ${saturdayFormatted.month} ${saturdayFormatted.year}`;
-
+      // Format the week string
+      const weekString = formatWeekString(res.week_start, res.week_end);
       setCurrentWeek(weekString);
+
+      // Map API data to table structure
+      const mappedData: TimesheetEntry[] = res.engagements.map((eng) => {
+        const entry: TimesheetEntry = {
+          engagement: eng.engagement,
+          log_ids: eng.log_ids,
+          monday: eng.days[dates[0]] || 0,
+          tuesday: eng.days[dates[1]] || 0,
+          wednesday: eng.days[dates[2]] || 0,
+          thursday: eng.days[dates[3]] || 0,
+          friday: eng.days[dates[4]] || 0,
+          saturday: eng.days[dates[5]] || 0,
+          sunday: eng.days[dates[6]] || 0,
+          total: eng.total_hours || 0,
+        };
+        return entry;
+      });
+
+      setTimesheetData(mappedData);
+    } catch (error) {
+      addAlert({
+        title: 'Error fetching timesheet data',
+        type: 'error',
+        duration: 5000,
+      });
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const generateWeekDates = (startDate: string, endDate: string): string[] => {
+    const dates: string[] = [];
+    const start = new Date(startDate);
+    const end = new Date(endDate);
+
+    const current = new Date(start);
+    while (current <= end) {
+      dates.push(current.toISOString().split('T')[0]);
+      current.setDate(current.getDate() + 1);
+    }
+
+    return dates;
+  };
+
+  const formatWeekString = (startDate: string, endDate: string): string => {
+    const start = new Date(startDate);
+    const end = new Date(endDate);
+
+    const formatDate = (date: Date) => {
+      const day = date.getDate().toString().padStart(2, '0');
+      const month = date.toLocaleString('en-US', { month: 'short' });
+      const year = date.getFullYear();
+      return { day, month, year };
     };
 
-    getCurrentWeek();
-  }, []);
+    const startFormatted = formatDate(start);
+    const endFormatted = formatDate(end);
+
+    return `${startFormatted.day} ${startFormatted.month} – ${endFormatted.day} ${endFormatted.month} ${endFormatted.year}`;
+  };
 
   const handleHoursChange = (
     index: number,
-    day: keyof Omit<TimesheetEntry, 'engagement' | 'total'>,
+    day: keyof Omit<TimesheetEntry, 'engagement' | 'total' | 'log_ids'>,
     value: string,
   ) => {
     const numValue = parseFloat(value) || 0;
@@ -105,8 +121,61 @@ function MyTimesheet() {
     });
   };
 
-  const handleSubmitWeek = () => {
-    //
+  const handleSubmitWeek = async () => {
+    setIsSubmitting(true);
+    try {
+      // Prepare data for submission matching the exact Postman format
+      const submissionData = timesheetData.map((entry) => {
+        // Recalculate total_hours from current values
+        const total_hours =
+          entry.monday +
+          entry.tuesday +
+          entry.wednesday +
+          entry.thursday +
+          entry.friday +
+          entry.saturday +
+          entry.sunday;
+
+        return {
+          days: {
+            [weekDates[0]]: entry.monday,
+            [weekDates[1]]: entry.tuesday,
+            [weekDates[2]]: entry.wednesday,
+            [weekDates[3]]: entry.thursday,
+            [weekDates[4]]: entry.friday,
+            [weekDates[5]]: entry.saturday,
+            [weekDates[6]]: entry.sunday,
+          },
+          engagement: entry.engagement,
+          log_ids: entry.log_ids,
+          total_hours: total_hours,
+        };
+      });
+
+      await Requests.TimeTracking.updateTimesheet({
+        engagements: submissionData,
+        week_end: weekDates[6],
+        week_start: weekDates[0],
+      });
+
+      addAlert({
+        title: 'Timesheet submitted successfully',
+        type: 'success',
+        duration: 5000,
+      });
+
+      // Refresh data after submission
+      fetchTimesheetData();
+    } catch (error) {
+      console.error('Timesheet submission error:', error);
+      addAlert({
+        title: 'Error submitting timesheet',
+        type: 'error',
+        duration: 5000,
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   if (isLoading) {
@@ -244,9 +313,10 @@ function MyTimesheet() {
       <div className="flex justify-end mt-6">
         <Button
           onClick={handleSubmitWeek}
-          className="bg-primary hover:bg-primary/90 duration-300 transition-all hover:translate-y-0.5"
+          disabled={isSubmitting || timesheetData.length === 0}
+          className="bg-primary hover:bg-primary/90 duration-300 transition-all hover:translate-y-0.5 disabled:opacity-50 disabled:cursor-not-allowed"
         >
-          Submit Week
+          {isSubmitting ? 'Submitting...' : 'Submit Week'}
         </Button>
       </div>
     </div>
