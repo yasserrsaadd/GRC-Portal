@@ -19,6 +19,7 @@ import {
 } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
 import { useAlert } from '@/context/alert-context';
+import { useTimeTracking } from '@/context/TimeTrackingContext';
 import Requests from '@/lib/api';
 import { EntryData } from '@/lib/types/timetracking.types';
 import { cn } from '@/lib/utils';
@@ -38,6 +39,7 @@ interface ActivityType {
 
 function LogTimeEntry() {
   const { addAlert } = useAlert();
+  const { triggerRefresh } = useTimeTracking();
   const [activityTypes, setActivityTypes] = useState<ActivityType[]>([
     { id: '1', name: 'Development' },
     { id: '2', name: 'Meeting' },
@@ -138,6 +140,9 @@ function LogTimeEntry() {
         type: 'success',
         duration: 5000,
       });
+
+      // Trigger refresh
+      triggerRefresh();
 
       setFormData({
         date: new Date(),

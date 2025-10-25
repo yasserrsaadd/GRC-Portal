@@ -2,12 +2,14 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import LoadingSpinner from '@/components/ui/LoadingSpinner';
 import { useAlert } from '@/context/alert-context';
+import { useTimeTracking } from '@/context/TimeTrackingContext';
 import Requests from '@/lib/api';
 import { TimesheetEntry, TimesheetResponse } from '@/lib/types/timetracking.types';
 import { useEffect, useState } from 'react';
 
 function MyTimesheet() {
   const { addAlert } = useAlert();
+  const { refreshTrigger, triggerRefresh } = useTimeTracking();
   const [isLoading, setIsLoading] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [timesheetData, setTimesheetData] = useState<TimesheetEntry[]>([]);
@@ -16,7 +18,7 @@ function MyTimesheet() {
 
   useEffect(() => {
     fetchTimesheetData();
-  }, []);
+  }, [refreshTrigger]);
 
   const fetchTimesheetData = async () => {
     setIsLoading(true);
@@ -124,7 +126,6 @@ function MyTimesheet() {
   const handleSubmitWeek = async () => {
     setIsSubmitting(true);
     try {
-      // Prepare data for submission matching the exact Postman format
       const submissionData = timesheetData.map((entry) => {
         // Recalculate total_hours from current values
         const total_hours =
@@ -163,6 +164,9 @@ function MyTimesheet() {
         type: 'success',
         duration: 5000,
       });
+
+      // Trigger refresh
+      triggerRefresh();
 
       // Refresh data after submission
       fetchTimesheetData();
@@ -226,7 +230,7 @@ function MyTimesheet() {
                     max="24"
                     value={entry.monday}
                     onChange={(e) => handleHoursChange(index, 'monday', e.target.value)}
-                    className="w-16 text-center mx-auto border-border-muted text-text-muted focus-within:ring-[#E6F4F4]"
+                    className="w-20 text-center mx-auto border-border-muted text-text-muted focus-within:ring-[#E6F4F4]"
                   />
                 </td>
                 <td className="p-3 text-center py-8">
@@ -237,7 +241,7 @@ function MyTimesheet() {
                     max="24"
                     value={entry.tuesday}
                     onChange={(e) => handleHoursChange(index, 'tuesday', e.target.value)}
-                    className="w-16 text-center mx-auto border-border-muted text-text-muted focus-within:ring-[#E6F4F4]"
+                    className="w-20 text-center mx-auto border-border-muted text-text-muted focus-within:ring-[#E6F4F4]"
                   />
                 </td>
                 <td className="p-3 text-center py-8">
@@ -248,7 +252,7 @@ function MyTimesheet() {
                     max="24"
                     value={entry.wednesday}
                     onChange={(e) => handleHoursChange(index, 'wednesday', e.target.value)}
-                    className="w-16 text-center mx-auto border-border-muted text-text-muted focus-within:ring-[#E6F4F4]"
+                    className="w-20 text-center mx-auto border-border-muted text-text-muted focus-within:ring-[#E6F4F4]"
                   />
                 </td>
                 <td className="p-3 text-center py-8">
@@ -259,7 +263,7 @@ function MyTimesheet() {
                     max="24"
                     value={entry.thursday}
                     onChange={(e) => handleHoursChange(index, 'thursday', e.target.value)}
-                    className="w-16 text-center mx-auto border-border-muted text-text-muted focus-within:ring-[#E6F4F4]"
+                    className="w-20 text-center mx-auto border-border-muted text-text-muted focus-within:ring-[#E6F4F4]"
                   />
                 </td>
                 <td className="p-3 text-center py-8">
@@ -270,7 +274,7 @@ function MyTimesheet() {
                     max="24"
                     value={entry.friday}
                     onChange={(e) => handleHoursChange(index, 'friday', e.target.value)}
-                    className="w-16 text-center mx-auto border-border-muted text-text-muted focus-within:ring-[#E6F4F4]"
+                    className="w-20 text-center mx-auto border-border-muted text-text-muted focus-within:ring-[#E6F4F4]"
                   />
                 </td>
                 <td className="p-3 text-center py-8">
@@ -281,7 +285,7 @@ function MyTimesheet() {
                     max="24"
                     value={entry.saturday}
                     onChange={(e) => handleHoursChange(index, 'saturday', e.target.value)}
-                    className="w-16 text-center mx-auto border-border-muted text-text-muted focus-within:ring-[#E6F4F4]"
+                    className="w-20 text-center mx-auto border-border-muted text-text-muted focus-within:ring-[#E6F4F4]"
                   />
                 </td>
                 <td className="p-3 text-center py-8">
@@ -292,7 +296,7 @@ function MyTimesheet() {
                     max="24"
                     value={entry.sunday}
                     onChange={(e) => handleHoursChange(index, 'sunday', e.target.value)}
-                    className="w-16 text-center mx-auto border-border-muted text-text-muted focus-within:ring-[#E6F4F4]"
+                    className="w-20 text-center mx-auto border-border-muted text-text-muted focus-within:ring-[#E6F4F4]"
                   />
                 </td>
                 <td className="p-3 text-center font-medium text-text-muted py-8">

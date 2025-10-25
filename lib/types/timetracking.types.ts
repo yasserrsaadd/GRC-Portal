@@ -73,3 +73,15 @@ export interface User {
   position?: string;
   about?: string;
 }
+
+export interface DailyHoursRow {
+  activity: string;
+  mon: number;
+  tue: number;
+  wed: number;
+  thu: number;
+  fri: number;
+  sat: number;
+  sun: number;
+  total: number;
+}

@@ -58,13 +58,13 @@ function ManagerView() {
   const getWeekEnding = (dateString: string) => {
     const date = new Date(dateString);
     const dayOfWeek = date.getDay();
-    const daysToSaturday = 6 - dayOfWeek;
-    const saturday = new Date(date);
-    saturday.setDate(date.getDate() + daysToSaturday);
+    const daysToSunday = dayOfWeek === 0 ? 0 : 7 - dayOfWeek;
+    const sunday = new Date(date);
+    sunday.setDate(date.getDate() + daysToSunday);
 
-    const day = saturday.getDate().toString().padStart(2, '0');
-    const month = saturday.toLocaleString('en-US', { month: 'short' });
-    const year = saturday.getFullYear();
+    const day = sunday.getDate().toString().padStart(2, '0');
+    const month = sunday.toLocaleString('en-US', { month: 'short' });
+    const year = sunday.getFullYear();
 
     return `${day} ${month} ${year}`;
   };

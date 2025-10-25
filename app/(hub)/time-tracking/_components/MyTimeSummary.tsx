@@ -1,6 +1,7 @@
 import { Card, CardContent } from '@/components/ui/card';
 import LoadingSpinner from '@/components/ui/LoadingSpinner';
 import { useAlert } from '@/context/alert-context';
+import { useTimeTracking } from '@/context/TimeTrackingContext';
 import Requests from '@/lib/api';
 import { SummaryData } from '@/lib/types/timetracking.types';
 import { BarChart3 } from 'lucide-react';
@@ -18,6 +19,7 @@ import {
 
 function MyTimeSummary() {
   const { addAlert } = useAlert();
+  const { refreshTrigger } = useTimeTracking();
   const [isLoading, setIsLoading] = useState(false);
   const [summary, setSummary] = useState<SummaryData | null>(null);
 
@@ -39,7 +41,7 @@ function MyTimeSummary() {
     };
 
     getAllLogs();
-  }, []);
+  }, [refreshTrigger]);
 
   if (isLoading) {
     return (

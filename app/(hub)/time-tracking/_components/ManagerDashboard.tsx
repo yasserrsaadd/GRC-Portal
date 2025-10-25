@@ -1,16 +1,4 @@
-interface Log {
-  activity_type: string;
-  company_id: number;
-  created_at: string;
-  created_by: number;
-  date: string;
-  description: string;
-  engagement: string;
-  hours_worked: string;
-  id: number;
-  status: string;
-  updated_at: string;
-}
+import { Log } from '@/lib/types/timetracking.types';
 
 interface ManagerDashboardProps {
   logs: Log[];

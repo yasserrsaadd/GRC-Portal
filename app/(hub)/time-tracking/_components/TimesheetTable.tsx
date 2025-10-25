@@ -228,6 +228,11 @@ function TimesheetTable({ logs, setLogs, getUserName, getWeekEnding }: Timesheet
     return pages;
   };
 
+  const formatHours = (hoursWorked: string) => {
+    const hours = parseFloat(hoursWorked || '0');
+    return hours.toFixed(1);
+  };
+
   return (
     <>
       <div className="p-5 bg-bg-light rounded-md border border-border-muted">
@@ -320,7 +325,7 @@ function TimesheetTable({ logs, setLogs, getUserName, getWeekEnding }: Timesheet
                     <TableCell className="text-center">{log.engagement}</TableCell>
                     <TableCell className="text-center">{formatDate(log.date)}</TableCell>
                     <TableCell className="text-center">{getWeekEnding(log.date)}</TableCell>
-                    <TableCell className="text-center">{log.hours_worked}h</TableCell>
+                    <TableCell className="text-center">{formatHours(log.hours_worked)}</TableCell>
                     <TableCell className="text-center">
                       <span
                         className={`inline-block px-3 py-1 rounded-full text-xs font-medium border ${getStatusColor(log.status)}`}
@@ -404,6 +409,7 @@ function TimesheetTable({ logs, setLogs, getUserName, getWeekEnding }: Timesheet
         isOpen={isDialogOpen}
         onClose={() => setIsDialogOpen(false)}
         log={selectedLog}
+        logs={logs}
         getUserName={getUserName}
         getWeekEnding={getWeekEnding}
         onLogUpdate={handleLogUpdate}
