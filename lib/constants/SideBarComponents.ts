@@ -1,31 +1,30 @@
-import {
-  AnalyticsReporting,
-  Auditicon,
-  CarbonIcon,
-  ConnectorsIcon,
-  CSRDReadinessIcon,
-  DataFoundationIcon,
-  DataValidationIcon,
-  DecarbonisationIcon,
-  DocumentCenterIcon,
-  DocVaultIcon,
-  DoubleMaterialityIcon,
-  EmissionsCalculationIcon,
-  FinancedEmissionsIcon,
-  GrcIcon,
-  GreenHubIcons,
-  GreenSightIcon,
-  IoIosWarning,
-  IROIdentification,
-  MitigationStrategies,
-  NewIssbReportingSuiteIcon,
-  ReportingIcon,
-  SDGAlignmentIcon,
-  StakeholderEngagementIcon,
-  SupplyChainIcon,
-  UserDashboardIcon,
-} from '@/public/assets/ImageSVG';
 import type { ComponentType } from 'react';
+import { RiSafe3Fill } from 'react-icons/ri';
+import { 
+  TbBrain,
+  TbCalculatorFilled,
+  TbCircleCheck,
+  TbClipboardSearch,
+  TbCoin,
+  TbDatabaseImport,
+  TbEyeSearch,
+  TbFileCertificate,
+  TbFoldersFilled,
+  TbGavel,
+  TbLeaf,
+  TbRecycle,
+  TbReport,
+  TbReportSearch,
+  TbShieldDollar,
+  TbTargetArrow,
+  TbTopologyStar3,
+  TbUsers,
+  TbView360Arrow
+} from 'react-icons/tb';
+import { HiDocumentReport } from "react-icons/hi";
+import { FaDatabase } from 'react-icons/fa6';
+import { BiSolidLeaf } from 'react-icons/bi';
+import { DashboardIcon, CarbonIcon, LevelUpGRCIcon, InsightsReportingIcon, DataFoundationIcon, DocumentCenterIcon, GreenHubIcon } from '@/public/assets/icons';
 
 type IconComponent = ComponentType<Record<string, unknown>>;
 
@@ -45,7 +44,7 @@ export interface MenuSection {
 export const GetStart: MenuSection[] = [
   {
     menuTitle: 'Dashboard',
-    systemIcon: UserDashboardIcon,
+    systemIcon: DashboardIcon,
     isActive: true,
     menuLinks: [
       {
@@ -54,9 +53,9 @@ export const GetStart: MenuSection[] = [
       },
 
       {
-        Icon: SDGAlignmentIcon,
+        Icon: TbBrain,
         title: 'Intelligence Hub',
-        url: '/dashboard/intelligence-hub',
+        url: '/intelligence-hub',
       },
     ],
   },
@@ -66,22 +65,22 @@ export const GetStart: MenuSection[] = [
     isActive: false,
     menuLinks: [
       {
-        Icon: EmissionsCalculationIcon,
+        Icon: TbCalculatorFilled,
         title: 'Emissions Calculation',
         url: '/net-zero/general',
       },
       {
-        Icon: SupplyChainIcon,
+        Icon: TbTopologyStar3,
         title: 'Scope3Connect',
-        url: '/net-zero/suppliers/Add-Supplier',
+        url: '/supplier',
       },
       {
-        Icon: DecarbonisationIcon,
+        Icon: TbLeaf,
         title: 'Decarbonisation',
         url: '/net-zero/decarbonize',
       },
       {
-        Icon: FinancedEmissionsIcon,
+        Icon: TbCoin,
         title: 'Financed Emissions',
         url: '/net-zero/financed-emissions',
       },
@@ -90,38 +89,37 @@ export const GetStart: MenuSection[] = [
   //Levelup GRC
   {
     menuTitle: 'LevelUp GRC',
-    systemIcon: GrcIcon,
+    systemIcon: LevelUpGRCIcon,
     isActive: false,
     menuLinks: [
       {
-        Icon: IoIosWarning,
+        Icon: TbReportSearch,
         title: 'Integrated Risk & Audit',
         url: '/grc/integrated-risk',
       },
 
       {
-        Icon: MitigationStrategies,
+        Icon: TbClipboardSearch,
         title: 'Due Diligence',
         url: '/grc/due-diligence',
       },
-      // csrd readniess + issb readniess
       {
-        Icon: IROIdentification,
+        Icon: TbFileCertificate,
         title: 'Regulatory Readiness',
         url: '/Grc/regulatory-readiness',
       },
       {
-        Icon: Auditicon,
+        Icon: TbEyeSearch,
         title: 'ChainSight',
         url: '/Grc/chain-sight',
       },
       {
-        Icon: AnalyticsReporting,
+        Icon: TbGavel,
         title: 'Anti-greenwashing Rule',
         url: '/Grc/anti-green-washing',
       },
       {
-        Icon: AnalyticsReporting,
+        Icon: TbRecycle,
         title: 'Sustainable Supply Chain',
         url: '/grc/sustainable-supply-chain',
       },
@@ -131,42 +129,41 @@ export const GetStart: MenuSection[] = [
   // Reporting
   {
     menuTitle: 'Insights & Reporting',
-    systemIcon: ReportingIcon,
+    systemIcon: InsightsReportingIcon,
     isActive: false,
     menuLinks: [
       {
-        Icon: GreenSightIcon,
+        Icon: TbView360Arrow,
         title: 'Sustain360',
         url: '/Insights-Insights-reporting/greensight',
       },
       {
-        Icon: StakeholderEngagementIcon,
+        Icon: TbUsers,
         title: 'Stakeholder Engagement',
         url: '/Insights-reporting/stakeholder-engagement',
       },
       {
-        Icon: DoubleMaterialityIcon,
+        Icon: TbReport,
         title: 'Materiality Assessment',
         url: '/Insights-reporting/materiality-assessment',
       },
       {
-        Icon: NewIssbReportingSuiteIcon,
+        Icon: TbReport,
         title: 'ESG Reporting Suite',
         url: '/Insights-reporting/esg-reporting-suite',
       },
       {
-        Icon: CSRDReadinessIcon,
+        Icon: TbShieldDollar,
         title: 'FinanceGuard',
         url: '/Insights-reporting/financeguard',
       },
       {
-        Icon: CSRDReadinessIcon,
+        Icon: TbTargetArrow,
         title: 'SDG & Impact',
         url: '/Insights-reporting/sdg-impact',
       },
     ],
   },
-
   // Data Foundation
   {
     menuTitle: 'Data Foundation',
@@ -174,12 +171,12 @@ export const GetStart: MenuSection[] = [
     isActive: false,
     menuLinks: [
       {
-        Icon: ConnectorsIcon,
+        Icon: TbDatabaseImport,
         title: 'Data Collection',
         url: '/Data-foundation/data-collection',
       },
       {
-        Icon: DataValidationIcon,
+        Icon: TbCircleCheck,
         title: 'Data Validation',
         url: '/net-zero/data-validation',
       },
@@ -193,7 +190,7 @@ export const GetStart: MenuSection[] = [
     isActive: false,
     menuLinks: [
       {
-        Icon: DocVaultIcon,
+        Icon: RiSafe3Fill,
         title: 'DocVault',
         url: '/Document-Center/docvault',
       },
@@ -203,7 +200,7 @@ export const GetStart: MenuSection[] = [
   // Green Hub
   {
     menuTitle: 'GreenHub',
-    systemIcon: GreenHubIcons,
+    systemIcon: GreenHubIcon,
     isActive: false,
     menuLinks: [
       {

@@ -31,7 +31,7 @@ const IntegratedRiskLayout: React.FC<IntegratedRiskLayoutProps> = ({ children })
       </div>
     );
   }
-
+ 
   return <>{children}</>;
 };
 

@@ -27,6 +27,9 @@ import { LuShieldCheck } from "react-icons/lu";
 import { SlLayers } from "react-icons/sl";
 import ModulCard from '../ModulCard/ModulCard';
 import { useState } from 'react';
+import { BsClipboardDataFill } from 'react-icons/bs';
+import { BiSolidTimeFive } from 'react-icons/bi';
+import { MdPolicy } from 'react-icons/md';
 
 
 interface LaunchPadModulesProps {
@@ -37,10 +40,11 @@ interface LaunchPadModulesProps {
 const cards = [
   {
     icon: <LuShieldCheck />,
-    title: "GRC", bgColor: "bg-brand-light",
-    borderColor: "border-accent"
-    ,
-    textColor: "text-accent",
+    title: "GRC",
+    active: "bg-primary",
+    bgColor: "bg-primary/10",
+    borderColor: "border-primary",
+    textColor: "text-primary",
   },
   {
     icon: <FiGlobe />,
@@ -53,9 +57,10 @@ const cards = [
   {
     icon: <SlLayers />,
     title: "Supply & Resilience",
+    active: "bg-warning",
+    bgColor: "bg-warning/10",
+    borderColor: "border-warning",
     textColor: "text-warning",
-    bgColor: "bg-warning-soft",
-    borderColor: "border-warning"
   }
 ];
 
@@ -260,7 +265,37 @@ const modulesData = [
     fullCategoryNames: ["Module", "Supply & Resilience"],
     link: "",
     own: false
-  }
+  },
+  {
+    id: 21,
+    title: "QAIP Management",
+    subtitle: "Smart conformance",
+    icon: <BsClipboardDataFill />,
+    category: ["Module", "GRC"],
+    fullCategoryNames: ["Module", "GRC"],
+    link: "/qaip-management",
+    own: true
+  },
+  {
+    id: 22,
+    title: "Time Tracking",
+    subtitle: "Time & utilisation",
+    icon: <BiSolidTimeFive />,
+    category: ["Module", "GRC"],
+    fullCategoryNames: ["Module", "GRC"],
+    link: "",
+    own: false
+  },
+  {
+    id: 23,
+    title: "Policy Management",
+    subtitle: "Policy & Procedures Center",
+    icon: <MdPolicy />,
+    category: ["Module", "GRC"],
+    fullCategoryNames: ["Module", "GRC"],
+    link: "",
+    own: false
+  },
 ];
 
 const LaunchPadModules: React.FC<LaunchPadModulesProps> = ({ activeCategory, setActiveCategory }) => {
@@ -275,22 +310,22 @@ const LaunchPadModules: React.FC<LaunchPadModulesProps> = ({ activeCategory, set
         </div>
 
         {/* buttons */}
-        <div className="flex ">
+        <div className="flex gap-3 text-sm font-semibold">
           <button
             title="Own"
-            className={`flex items-center gap-2 px-3 py-2 rounded-full dark:border dark:border-border dark:hover:border-t-bg-lighter shadow-sm hover:shadow-md transition-all duration-200 cursor-pointer bg-gradient-to-t from-95% hover:from-50% ml-4 ${filterOwn ? 'from-warning to-warning/40' : ' from-bg to-bg-light'}`}
+            className={`flex items-center gap-2 px-3 py-2 rounded-full dark:border dark:border-border dark:hover:border-t-bg-lighter shadow-sm hover:shadow-md transition-all duration-200 cursor-pointer bg-gradient-to-t from-95% hover:from-50% ${filterOwn ? 'from-warning to-warning/40' : ' from-bg to-bg-light'}`}
             style={{
               fontWeight: 500
             }}
             onClick={() => setFilterOwn((value) => !value)}
           >
             {filterOwn ? <IoMdStar className="text-xl text-white" /> : <IoMdStarOutline className="text-xl" />}
-            <span className={`text-sm font-semibold ${filterOwn ? 'text-white' : ''}`}>Own</span>
+            <span className={`font-semibold ${filterOwn ? 'text-white' : ''}`}>Own</span>
           </button>
 
           <button
             title="All"
-            className={`${activeCategory == null ? 'bg-accent text-white' : ''} border-strong flex items-center gap-3 px-4 py-2 rounded-2xl border-2 transition-all duration-200 hover:shadow-lg cursor-pointer ml-4`}
+            className={`${activeCategory == null ? 'bg-primary text-white' : 'bg-transparent text-primary hover:bg-primary/10'} flex items-center gap-3 px-4 py-1 border-primary border-2 rounded-full transition-all duration-200 cursor-pointer`}
             onClick={() => {
               setActiveCategory(null);
             }}
@@ -303,23 +338,25 @@ const LaunchPadModules: React.FC<LaunchPadModulesProps> = ({ activeCategory, set
             bgColor,
             borderColor,
             textColor,
+            active,
             icon }, index) => {
             return (
               <button
                 key={index}
                 title={title}
                 className={`
-                  ${title == activeCategory ? 'bg-accent' : bgColor}
+                  ${title == activeCategory ? active : bgColor}
                   ${borderColor}
-                  flex items-center gap-2 px-3 py-2 rounded-2xl border-2 transition-all duration-200 hover:shadow-lg cursor-pointer ml-4`}
+                  ${title == activeCategory ? 'text-white' : textColor}
+                  flex items-center gap-2 px-3 rounded-full border-2 transition-all duration-200 hover:shadow-md cursor-pointer`}
                 onClick={() => {
                   setActiveCategory(title);
                 }}
               >
-                <div className={`${title == activeCategory ? 'text-white' : textColor}`}>
+                <div>
                   {icon}
                 </div>
-                <div className="text-sm">
+                <div>
                   {title}
                 </div>
               </button>
