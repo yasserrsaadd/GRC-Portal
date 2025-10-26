@@ -5,6 +5,8 @@ import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
 import { CompanyConfigForm } from '@/components/settings/CompanyConfigForm';
 import { SubsidiariesConfig } from '@/components/settings/SubsidiariesConfig';
 import { DepartmentsConfig } from '@/components/settings/DepartmentsConfig';
+import { AssetsConfig } from '@/components/settings/AssetsConfig';
+import { EmissionFactorConfig } from '@/components/settings/EmissionFactorConfig';
 
 export default function SettingsPage() {
   const [activeTab, setActiveTab] = useState('parent');
@@ -95,12 +97,12 @@ export default function SettingsPage() {
             <DepartmentsConfig />
           </TabsContent>
           
-          <TabsContent value="assets" className="p-4">
-            <div>Assets Content</div>
+          <TabsContent value="assets" className="p-0">
+            <AssetsConfig />
           </TabsContent>
           
-          <TabsContent value="emission-factor" className="p-4">
-            <div>Emission Factor Selection Content</div>
+          <TabsContent value="emission-factor" className="p-0">
+            <EmissionFactorConfig />
           </TabsContent>
         </div>
       </Tabs>
