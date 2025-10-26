@@ -2,13 +2,7 @@
 
 import { MultiSelect } from '@/components/Multiselect';
 import { Button } from '@/components/ui/button';
-import {
-  Dialog,
-  DialogContent,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from '@/components/ui/dialog';
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import {
@@ -19,28 +13,20 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
+import { Committee } from '@/lib/types/board-governance';
+import clsx from 'clsx';
 import { FileCheck2, LayoutDashboard, Shield, Users, Users2 } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
-interface Committee {
-  id: string;
-  name: string;
-  type: string;
-  icon: string;
-  frequency: string;
-  chair: string;
-  members: string[];
-  confidentiality: string;
-  description: string;
-}
-
-interface AddCommitteeFormProps {
+interface CommitteeFormProps {
   isOpen: boolean;
   onClose: () => void;
-  onSubmit: (committee: Omit<Committee, 'id'>) => void;
+  committee?: Committee | null; // For edit
+  onSubmit: (committeeData: Omit<Committee, 'id'> | Committee) => void;
 }
 
-export function AddCommitteeForm({ isOpen, onClose, onSubmit }: AddCommitteeFormProps) {
+export function CommitteeForm({ isOpen, onClose, committee, onSubmit }: CommitteeFormProps) {
+  const isEdit = !!committee;
   const [formData, setFormData] = useState({
     name: '',
     type: '',
@@ -51,11 +37,23 @@ export function AddCommitteeForm({ isOpen, onClose, onSubmit }: AddCommitteeForm
     confidentiality: '',
     description: '',
   });
+  const [errors, setErrors] = useState<Record<string, string>>({});
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (formData.name && formData.type && formData.chair && formData.description) {
-      onSubmit(formData);
+  useEffect(() => {
+    if (isEdit && committee) {
+      setFormData({
+        name: committee.name,
+        type: committee.type,
+        icon: committee.icon,
+        frequency: committee.frequency,
+        chair: committee.chair,
+        members: committee.members,
+        confidentiality: committee.confidentiality,
+        description: committee.description,
+      });
+      setErrors({});
+    } else {
+      // Reset for add
       setFormData({
         name: '',
         type: '',
@@ -66,12 +64,36 @@ export function AddCommitteeForm({ isOpen, onClose, onSubmit }: AddCommitteeForm
         confidentiality: '',
         description: '',
       });
+    }
+  }, [isOpen, committee, isEdit]);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const newErrors: Record<string, string> = {};
+
+    if (!formData.name.trim()) newErrors.name = 'Committee name is required.';
+    if (!formData.type) newErrors.type = 'Committee type is required.';
+    if (!formData.chair) newErrors.chair = 'Chairperson is required.';
+    if (!formData.description.trim()) newErrors.description = 'Description & purpose is required.';
+
+    setErrors(newErrors);
+
+    if (Object.keys(newErrors).length === 0) {
+      if (isEdit && committee) {
+        onSubmit({ ...committee, ...formData });
+      } else {
+        onSubmit(formData);
+      }
+      setErrors({});
       onClose();
     }
   };
 
   const handleInputChange = (field: string, value: string | string[]) => {
     setFormData((prev) => ({ ...prev, [field]: value }));
+    if (errors[field]) {
+      setErrors((prev) => ({ ...prev, [field]: '' }));
+    }
   };
 
   const iconComponents = {
@@ -96,26 +118,37 @@ export function AddCommitteeForm({ isOpen, onClose, onSubmit }: AddCommitteeForm
     <Dialog open={isOpen} onOpenChange={onClose}>
       <DialogContent className="lg:max-w-2xl max-h-[90%] overflow-y-auto bg-bg-light">
         <DialogHeader>
-          <DialogTitle>Add New Committee</DialogTitle>
+          <DialogTitle>{isEdit ? 'Edit Committee' : 'Add New Committee'}</DialogTitle>
         </DialogHeader>
         <form onSubmit={handleSubmit} className="space-y-6">
           <div className="space-y-2">
-            <Label htmlFor="name">Committee Name *</Label>
+            <Label htmlFor="name">
+              Committee Name <span className="text-red-500">*</span>
+            </Label>
             <Input
               id="name"
               value={formData.name}
               onChange={(e) => handleInputChange('name', e.target.value)}
               placeholder="Enter committee name"
+              className={clsx({ 'border-red-500 focus-visible:ring-red-500': errors.name })}
             />
+            {errors.name && <p className="text-sm text-red-500">{errors.name}</p>}
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="type">Committee Type *</Label>
+            <Label htmlFor="type">
+              Committee Type <span className="text-red-500">*</span>
+            </Label>
             <Select
               value={formData.type}
               onValueChange={(value) => handleInputChange('type', value)}
             >
-              <SelectTrigger id="type">
+              <SelectTrigger
+                id="type"
+                className={clsx('w-full', {
+                  'border-red-500 focus-visible:ring-red-500': errors.type,
+                })}
+              >
                 <SelectValue placeholder="Select committee type" />
               </SelectTrigger>
               <SelectContent>
@@ -127,6 +160,7 @@ export function AddCommitteeForm({ isOpen, onClose, onSubmit }: AddCommitteeForm
                 <SelectItem value="General Committee">General Committee</SelectItem>
               </SelectContent>
             </Select>
+            {errors.type && <p className="text-sm text-red-500">{errors.type}</p>}
           </div>
 
           <div className="space-y-2">
@@ -135,7 +169,7 @@ export function AddCommitteeForm({ isOpen, onClose, onSubmit }: AddCommitteeForm
               value={formData.icon}
               onValueChange={(value) => handleInputChange('icon', value)}
             >
-              <SelectTrigger id="icon">
+              <SelectTrigger id="icon" className="w-full">
                 <SelectValue placeholder="Select icon" />
               </SelectTrigger>
               <SelectContent>
@@ -160,7 +194,7 @@ export function AddCommitteeForm({ isOpen, onClose, onSubmit }: AddCommitteeForm
               value={formData.frequency}
               onValueChange={(value) => handleInputChange('frequency', value)}
             >
-              <SelectTrigger id="frequency">
+              <SelectTrigger id="frequency" className="w-full">
                 <SelectValue placeholder="Select frequency" />
               </SelectTrigger>
               <SelectContent>
@@ -173,12 +207,19 @@ export function AddCommitteeForm({ isOpen, onClose, onSubmit }: AddCommitteeForm
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="chair">Chairperson *</Label>
+            <Label htmlFor="chair">
+              Chairperson <span className="text-red-500">*</span>
+            </Label>
             <Select
               value={formData.chair}
               onValueChange={(value) => handleInputChange('chair', value)}
             >
-              <SelectTrigger id="chair">
+              <SelectTrigger
+                id="chair"
+                className={clsx('w-full', {
+                  'border-red-500 focus-visible:ring-red-500': errors.chair,
+                })}
+              >
                 <SelectValue placeholder="Select chairperson" />
               </SelectTrigger>
               <SelectContent>
@@ -189,6 +230,7 @@ export function AddCommitteeForm({ isOpen, onClose, onSubmit }: AddCommitteeForm
                 ))}
               </SelectContent>
             </Select>
+            {errors.chair && <p className="text-sm text-red-500">{errors.chair}</p>}
           </div>
 
           <div className="space-y-2">
@@ -197,7 +239,7 @@ export function AddCommitteeForm({ isOpen, onClose, onSubmit }: AddCommitteeForm
               value={formData.confidentiality}
               onValueChange={(value) => handleInputChange('confidentiality', value)}
             >
-              <SelectTrigger id="confidentiality">
+              <SelectTrigger id="confidentiality" className="w-full">
                 <SelectValue placeholder="Select level" />
               </SelectTrigger>
               <SelectContent>
@@ -219,14 +261,18 @@ export function AddCommitteeForm({ isOpen, onClose, onSubmit }: AddCommitteeForm
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="description">Description & Purpose *</Label>
+            <Label htmlFor="description">
+              Description & Purpose <span className="text-red-500">*</span>
+            </Label>
             <Textarea
               id="description"
               value={formData.description}
               onChange={(e) => handleInputChange('description', e.target.value)}
               placeholder="Enter description and purpose"
               rows={4}
+              className={clsx({ 'border-red-500 focus-visible:ring-red-500': errors.description })}
             />
+            {errors.description && <p className="text-sm text-red-500">{errors.description}</p>}
           </div>
 
           {/* Preview */}
@@ -250,12 +296,12 @@ export function AddCommitteeForm({ isOpen, onClose, onSubmit }: AddCommitteeForm
             </div>
           </div>
 
-          <DialogFooter className="flex justify-between">
+          <div className="flex justify-between">
             <Button type="button" variant="outline" onClick={onClose}>
               Cancel
             </Button>
-            <Button type="submit">Add Committee</Button>
-          </DialogFooter>
+            <Button type="submit">{isEdit ? 'Update Committee' : '+ Add Committee'}</Button>
+          </div>
         </form>
       </DialogContent>
     </Dialog>
