@@ -13,8 +13,6 @@ import {
 import { Button } from "@/components/ui/button";
 import { Trash2, FileSpreadsheet, FileText } from "lucide-react";
 import { Requests } from "@/lib/api/index";
-const API_URL = process.env.NEXT_PUBLIC_PCAF_URL;
-const AUTH_TOKEN = process.env.NEXT_PUBLIC_TOKEN;
 
 interface Holding {
   company: string;
@@ -256,7 +254,7 @@ const SectorGrouping = () => {
                     handleSectorDataChange(sectorIndex, "sector", value)
                   }
                 >
-                  <SelectTrigger id={`sector-${sectorIndex}`}>
+                  <SelectTrigger className="w-[200px]" id={`sector-${sectorIndex}`}>
                     <SelectValue placeholder="Select a sector" />
                   </SelectTrigger>
                   <SelectContent className="bg-white">
@@ -346,7 +344,7 @@ const SectorGrouping = () => {
                     handleSectorDataChange(sectorIndex, "subSectorFocus", value)
                   }
                 >
-                  <SelectTrigger id={`subsector-${sectorIndex}`}>
+                  <SelectTrigger className="w-full" id={`subsector-${sectorIndex}`}>
                     <SelectValue placeholder="Select a technology" />
                   </SelectTrigger>
                   <SelectContent className="bg-white">
@@ -375,7 +373,7 @@ const SectorGrouping = () => {
                     )
                   }
                 >
-                  <SelectTrigger id={`data-avail-${sectorIndex}`}>
+                  <SelectTrigger className="w-full" id={`data-avail-${sectorIndex}`}>
                     <SelectValue placeholder="Select availability" />
                   </SelectTrigger>
                   <SelectContent className="bg-white">
@@ -401,7 +399,7 @@ const SectorGrouping = () => {
                     handleSectorDataChange(sectorIndex, "bondEquityMix", value)
                   }
                 >
-                  <SelectTrigger id={`bond-equity-${sectorIndex}`}>
+                  <SelectTrigger className="w-[200px]" id={`bond-equity-${sectorIndex}`}>
                     <SelectValue placeholder="Select mix" />
                   </SelectTrigger>
                   <SelectContent className="bg-white">
@@ -509,7 +507,7 @@ const SectorGrouping = () => {
                               )
                             }
                           >
-                            <SelectTrigger>
+                            <SelectTrigger className="w-full">
                               <SelectValue placeholder="Select source" />
                             </SelectTrigger>
                             <SelectContent className="bg-white">
@@ -571,7 +569,7 @@ const SectorGrouping = () => {
               value={primaryDataSource}
               onValueChange={setPrimaryDataSource}
             >
-              <SelectTrigger id="primary-data-source">
+              <SelectTrigger className="w-full" id="primary-data-source">
                 <SelectValue placeholder="Select a source" />
               </SelectTrigger>
               <SelectContent className="bg-white">
@@ -589,7 +587,7 @@ const SectorGrouping = () => {
               Reporting Year <span className="text-red-500">*</span>
             </Label>
             <Select value={reportingYear} onValueChange={setReportingYear}>
-              <SelectTrigger id="reporting-year">
+              <SelectTrigger className="w-full" id="reporting-year">
                 <SelectValue placeholder="Select a year" />
               </SelectTrigger>
               <SelectContent className="bg-white">
@@ -623,7 +621,7 @@ const SectorGrouping = () => {
               value={missingDataTreatment}
               onValueChange={setMissingDataTreatment}
             >
-              <SelectTrigger id="missing-data">
+              <SelectTrigger className="w-full" id="missing-data">
                 <SelectValue placeholder="Select a treatment" />
               </SelectTrigger>
               <SelectContent className="bg-white">
