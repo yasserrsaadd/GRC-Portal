@@ -1,12 +1,23 @@
-import RiskIdentificationForm from "@/components/auditSystem/tableactions/planning/RiskIdentificationForm"
 import { Button } from "@/components/common"
 import GlobalAccordion from "@/components/globalAccordion/GlobalAccordion"
+import RiskAssessmentForm from "@/components/iroSystem/assessment/RiskAssessmentForm"
+import RiskEsgSustainabilityIndicatorsForm from "@/components/iroSystem/assessment/RiskEsgSustainabilityIndicatorsForm"
+import RiskGovernanceApprovalForm from "@/components/iroSystem/assessment/RiskGovernanceApprovalForm"
+import RiskIdentificationForm from "@/components/iroSystem/assessment/RiskIdentificationForm"
+import RiskImpactContextForm from "@/components/iroSystem/assessment/RiskImpactContextForm"
+import RiskIndicatorKriForm from "@/components/iroSystem/assessment/RiskIndicatorKriForm"
+import RiskRootCauseForm from "@/components/iroSystem/assessment/RiskRootCauseForm"
+import RiskSystemRelationships from "@/components/iroSystem/assessment/RiskSystemRelationships"
+import RiskTreatmentStrategyForm from "@/components/iroSystem/assessment/RiskTreatmentStrategyForm"
 import { Badge } from "@/components/ui/badge"
+import { TrendingUp } from "lucide-react"
 import React from "react"
 import { AiOutlineSave } from "react-icons/ai"
 import { BiHistory } from "react-icons/bi"
+import { FaCheck, FaDollarSign, FaRegFileAlt } from "react-icons/fa"
 import { IoIosInformationCircleOutline } from "react-icons/io"
 import { LuCalculator, LuEye } from "react-icons/lu"
+import { PiLeafThin } from "react-icons/pi"
 
 
 type RiskLevel = 'LOW' | 'MEDIUM' | 'HIGH' | 'CRITICAL';
@@ -99,9 +110,9 @@ const AddRiskForm = () => {
     return 'bg-danger-muted';
   };
   return (
-    <div className="border-2 border-border-strong rounded-xl shadow-sm p-4">
+    <div className="border-2 border-border-strong rounded-xl shadow-sm p-4 space-y-7">
 
-      <div className="flex items-center justify-between mb-6 mt-2">
+      <div className="flex items-center justify-between">
         <h2 className="text-sm font-semibold">
           Impact, Risk & Opportunity (IRO) Assessment
         </h2>
@@ -124,7 +135,7 @@ const AddRiskForm = () => {
       </div>
 
       {/* Live Risk Calculation Widget */}
-      <div className="mb-8 border border-border-strong rounded-lg p-4 shadow-sm space-y-7">
+      <div className="border border-border-strong rounded-lg p-4 shadow-sm space-y-7">
         <div className="flex items-center justify-between mb-2">
           <h3 className="text-sm font-semibold flex items-center gap-1">
             <LuCalculator />
@@ -166,7 +177,7 @@ const AddRiskForm = () => {
           {/* Heat Map Grid */}
           <div className="flex-1">
             <h4 className="font-semibold text-xl mb-2">5×5 Risk Matrix Reference</h4>
-            <div className="grid grid-cols-5 gap-1">
+            <div className="grid grid-cols-5 gap-3">
 
               {/* Grid rows */}
               {[5, 4, 3, 2, 1].map(likelihood => (
@@ -177,7 +188,7 @@ const AddRiskForm = () => {
                     return (
                       <div
                         key={`${likelihood}-${impact}`}
-                        className={`aspect-square w-56 h-36 mx-auto rounded ${getCellColor(cell?.score ?? 0)} flex flex-col items-center justify-center cursor-pointer transition-all`}
+                        className={`aspect-square w-40 h-36 mx-auto rounded ${getCellColor(cell?.score ?? 0)} flex flex-col items-center justify-center cursor-pointer transition-all`}
                         title={`Score: ${cell?.score ?? '-'} | ${cell?.count ?? 0} risk(s)`}
                       >
                         <div className="text-2xl font-bold">{cell?.score ?? 0}</div>
@@ -187,23 +198,130 @@ const AddRiskForm = () => {
                 </React.Fragment>
               ))}
             </div>
-          <div className="mt-4 text-center mb-2 text-lg text-text-muted font-medium">
-            Current Selection: Likelihood 3 &times; Impact 3 = 9
-          </div>
+            <div className="mt-4 text-center mb-2 text-lg text-text-muted font-medium">
+              Current Selection: Likelihood 3 &times; Impact 3 = 9
+            </div>
           </div>
 
         </div>
       </div>
 
 
-      <GlobalAccordion withBorder="border-2 p-1 rounded-xl" title={
+      <GlobalAccordion withBorder="border-2 border-border-muted p-1 rounded-xl" title={
         <h3 className="flex items-center gap-3">
-              <IoIosInformationCircleOutline size={19} />
-              Risk Identification <Badge className="bg-danger-active" >Required</Badge>
+          <IoIosInformationCircleOutline size={19} />
+          Risk Identification <Badge className="bg-danger-active" >Required</Badge>
         </h3>
       }>
         <RiskIdentificationForm />
       </GlobalAccordion>
+
+      <GlobalAccordion withBorder="border-2 border-border-muted p-1 rounded-xl" title={
+        <h3 className="flex items-center gap-3">
+          <TrendingUp size={19} />
+          Risk Assessment <Badge className="bg-danger-active" >Required</Badge>
+        </h3>
+      }>
+        <RiskAssessmentForm />
+      </GlobalAccordion>
+
+      <GlobalAccordion withBorder="border-2 border-border-muted p-1 rounded-xl" title={
+        <h3 className="flex items-center gap-3">
+          <FaCheck size={19} />
+          Risk Treatment Strategy <Badge className="bg-danger-active" >Required</Badge>
+        </h3>
+      }>
+        <RiskTreatmentStrategyForm />
+      </GlobalAccordion>
+
+      <GlobalAccordion withBorder="border-2 border-border-muted p-1 rounded-xl" title={
+        <h3 className="flex items-center gap-3">
+          <FaDollarSign size={19} />
+          Impact Context <span className="text-xs text-text-muted">Optional</span>
+        </h3>
+      }>
+        <RiskImpactContextForm />
+      </GlobalAccordion>
+
+      <GlobalAccordion withBorder="border-2 border-border-muted p-1 rounded-xl" title={
+        <h3 className="flex items-center gap-3">
+          <PiLeafThin size={20} />
+          ESG / Sustainability Indicators <Badge className="text-xs bg-success">For ESG risks only</Badge>
+        </h3>
+      }>
+        <RiskEsgSustainabilityIndicatorsForm />
+      </GlobalAccordion>
+
+      
+      <GlobalAccordion withBorder="border-2 border-border-muted p-1 rounded-xl" title={
+        <h3 className="flex items-center gap-3">
+           <IoIosInformationCircleOutline size={19} />
+          Root Cause & Context <span className="text-xs text-text-muted">Optional</span>
+        </h3>
+      }>
+        <RiskRootCauseForm />
+      </GlobalAccordion>
+
+      
+      <GlobalAccordion withBorder="border-2 border-border-muted p-1 rounded-xl" title={
+        <h3 className="flex items-center gap-3">
+            <TrendingUp size={19} />
+            Key Risk Indicator (KRI) <span className="text-xs text-text-muted">Optional</span>
+        </h3>
+      }>
+        <RiskIndicatorKriForm />
+      </GlobalAccordion>
+
+      <RiskSystemRelationships />
+
+      
+      <GlobalAccordion withBorder="border-2 border-border-muted p-1 rounded-xl" title={
+        <h3 className="flex items-center gap-3">
+            <FaRegFileAlt size={19} />
+            Governance & Approval
+        </h3>
+      }>
+        <RiskGovernanceApprovalForm />
+      </GlobalAccordion>
+
+      <div>attachments</div>
+
+
+      <div className="space-y-2">
+        <h2 className="flex justify-between text-xl items-center">
+        Version History
+        <Badge className="bg-success">
+        Current: v1.0
+        </Badge>
+        </h2>
+      <div className="bg-success/10 p-3 flex justify-between text-sm items-center rounded-xl">
+        <span>
+          <span className="font-semibold">v1.0 (Current)</span> &mdash; Created by Sarah Johnson
+        </span>
+        <span>19-Oct-2023</span>
+      </div>
+      </div>
+
+
+      <div className="flex gap-3 mt-6 justify-end">
+        <Button
+          className="px-6 py-2 rounded-md bg-bg-4 text-text-muted cursor-pointer hover:bg-warning/20 transition font-medium"
+        >
+          Cancel
+        </Button>
+        <Button
+          className="px-6 py-2 rounded-md border-2 border-primary text-primary font-medium transition hover:bg-primary/10"
+        >
+          Save as Draft
+        </Button>
+        <Button
+          className="flex items-center gap-2 px-6 py-2 rounded-md bg-primary text-white font-medium transition hover:bg-primary/70"
+        >
+
+<AiOutlineSave size={19} />
+          Submit for Review
+        </Button>
+      </div>
 
 
     </div>

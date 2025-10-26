@@ -8,7 +8,6 @@ const RiskIdentificationForm = () => {
         <div>
             <div className="space-y-5 p-2">
                 {/* Risk ID */}
-                <div className="grid grid-cols-2 gap-3">
                     <div>
                         <Input
                             label="Risk ID"
@@ -17,7 +16,7 @@ const RiskIdentificationForm = () => {
                             readOnly
                             onChange={() => {}} // No-op since readOnly, required for uniformity
                         />
-                        <div className="text-xxs text-gray-400 mt-1">Auto-generated upon creation</div>
+                        <div className="text-xs  mt-1">Auto-generated upon creation</div>
                     </div>
                     <Input
                         label="Risk Event / Title"
@@ -26,7 +25,6 @@ const RiskIdentificationForm = () => {
                         required
                         onChange={() => {}}
                     />
-                </div>
 
                 {/* Risk Description */}
                 <div>
@@ -44,7 +42,7 @@ const RiskIdentificationForm = () => {
                 {/* Risk Category */}
 
 
-                <div className="grid grid-cols-2 gap-3">
+                    
                     <GlobalSelect
                         label="Select from master categories"
                         items={[
@@ -55,10 +53,14 @@ const RiskIdentificationForm = () => {
                         ]}
                         onChange={() => {}}
                     />
-                    <Input
+                    <GlobalSelect
                         label="Risk Owner"
-                        type="text"
                         placeholder="Search and select risk owner"
+                        items={[
+                            { itemName: 'Sarah Johnson', value: 'Sarah Johnson' },
+                            { itemName: 'Mohamed Ali', value: 'Mohamed Ali' },
+                            { itemName: 'Jane Doe', value: 'Jane Doe' },
+                        ]}
                         required
                         onChange={() => {}}
                     />
@@ -81,7 +83,6 @@ const RiskIdentificationForm = () => {
                 </div>
                 {/* Risk Owner */}
             </div>
-        </div>
     )
 }
 

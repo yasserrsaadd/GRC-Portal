@@ -10,10 +10,11 @@ import React from "react";
 
 interface GlobalSelectProps {
   label: string;
-  items: Array<{ value: string; itemName: string }>;
+  items: Array<{ value: string ; itemName: React.ReactNode }>;
   placeholder?: string;
-  value?: string;
+  value?: string ;
   onChange?: (val: string) => void;
+  required?: boolean;
 }
 
 const GlobalSelect: React.FC<GlobalSelectProps> = ({
@@ -22,10 +23,11 @@ const GlobalSelect: React.FC<GlobalSelectProps> = ({
   placeholder = "Select...",
   value,
   onChange,
+  required = false,
 }) => {
   return (
     <div className="w-full">
-      <label className="text-base mb-1 block">{label}</label>
+      <label className="text-base mb-1 block">{label} {required && <span className="text-danger">*</span>} </label>
       <Select
         onValueChange={onChange}
         value={value}
