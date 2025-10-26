@@ -11,13 +11,16 @@ const nextConfig: NextConfig = {
   
   // Development proxy to handle CORS issues
   async rewrites() {
-    if (process.env.NODE_ENV === 'development') {
+    if (process.env.NODE_ENV === 'development' && process.env.DEV_PROXY_TARGET) {
       return [
         {
           source: '/api/proxy/:path*',
-          destination: 'https://apigetaway-staging.sustaingrc.com/:path*',
+          destination: `${process.env.DEV_PROXY_TARGET}/:path*`,
         },
       ];
+    }
+    if (process.env.NODE_ENV === 'development') {
+      console.warn('DEV_PROXY_TARGET environment variable is not set. API proxy will not be enabled.');
     }
     return [];
   },

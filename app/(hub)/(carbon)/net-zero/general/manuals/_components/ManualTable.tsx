@@ -1,21 +1,26 @@
 "use client";
 
-import cx from "clsx";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { AiOutlineExport } from "react-icons/ai";
 import { CiSearch } from "react-icons/ci";
 
 import Loading from "@/components/Loading";
-import { formateTextFunction } from "@/lib/utils/formatText";
-import axios from "axios";
-import Cookies from "js-cookie";
-import CollectMultiselectFilter from "./CollectMultiselectFilter";
-import { Dataset, ManualTableProps } from "@/lib/types/collect.types";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Pagination, PaginationContent, PaginationItem, PaginationNext, PaginationPrevious } from "@/components/ui/pagination";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { Dataset, ManualTableProps } from "@/lib/types/collect.types";
+import { formatTextFunction } from "@/lib/utils/formatText";
+import axios from "axios";
+import Cookies from "js-cookie";
+import CollectMultiselectFilter from "./CollectMultiselectFilter";
+
+// Validate required environment variable at module initialization
+const DOCVAULT_BASE_URL = process.env.NEXT_PUBLIC_DOCVAULT_BASE_URL;
+if (!DOCVAULT_BASE_URL) {
+  throw new Error('NEXT_PUBLIC_DOCVAULT_BASE_URL environment variable is not defined');
+}
 
 export default function ManualTable({
   data,
@@ -92,7 +97,7 @@ export default function ManualTable({
     setIsLoadingDownload((prev) => ({ ...prev, [index]: true }));
     try {
       const response = await axios.get(
-        `https://docvault-staging.azurewebsites.net/api/v1/files/${fileid}/download`,
+        `${DOCVAULT_BASE_URL}/api/v1/files/${fileid}/download`,
         {
           headers: {
             Authorization: `Bearer ${Cookies.get("level_user_token")}`,
@@ -184,7 +189,7 @@ return (
             {activity &&
               Object.entries(activity).map(([key, value]: [string, any], idx) => (
                 <p className="mt-2" key={idx}>
-                  {formateTextFunction(key)}: {value}
+                  {formatTextFunction(key)}: {value}
                 </p>
               ))}
           </div>
@@ -195,7 +200,7 @@ return (
             {eFactors &&
               Object.entries(eFactors).map(([key, value]: [string, any], idx) => (
                 <p className="mt-2" key={idx}>
-                  {formateTextFunction(key)}: {value}
+                  {formatTextFunction(key)}: {value}
                 </p>
               ))}
           </div>
@@ -206,7 +211,7 @@ return (
             {uom &&
               Object.entries(uom).map(([key, value]: [string, any], idx) => (
                 <p className="mt-2" key={idx}>
-                  {formateTextFunction(key)}: {value}
+                  {formatTextFunction(key)}: {value}
                 </p>
               ))}
           </div>
@@ -217,7 +222,7 @@ return (
             {quantity &&
               Object.entries(quantity).map(([key, value]: [string, any], idx) => (
                 <p className="mt-2" key={idx}>
-                  {formateTextFunction(key)}: {value}
+                  {formatTextFunction(key)}: {value}
                 </p>
               ))}
           </div>

@@ -1,29 +1,28 @@
 "use client";
 
-import React, { useState } from "react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { toast } from "sonner";
-import { FaChevronDown } from "react-icons/fa";
 import { HiOutlineDocumentDownload } from "react-icons/hi";
+import { toast } from "sonner";
 
 // shadcn/ui components
+import Loading from "@/components/Loading";
 import { Button } from "@/components/ui/button";
 import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
+    Select,
+    SelectContent,
+    SelectItem,
+    SelectTrigger,
+    SelectValue,
 } from "@/components/ui/select";
 import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
+    Tooltip,
+    TooltipContent,
+    TooltipProvider,
+    TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { cn } from "@/lib/utils";
-import Loading from "@/components/Loading";
 import Requests from "@/lib/api";
+import { cn } from "@/lib/utils";
 
 const templateOptions = [
   "Refrigerants",
@@ -34,8 +33,8 @@ const templateOptions = [
   "Company_Vehicles_Fuel_based",
   "Natural_Gas",
   "Purchased_Goods_and_Services",
-  "Captial_Goods",
-  "business_Travel",
+  "Capital_Goods", // Fixed typo
+  "Business_Travel", // Fixed casing
 ];
 
 export default function DownloadTemplate() {

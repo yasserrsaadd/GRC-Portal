@@ -7,18 +7,34 @@ import type * as React from "react"
 import { cn } from "@/lib/utils/index"
 interface SelectProps extends React.ComponentProps<typeof SelectPrimitive.Root> {
   label?: string;
-  placeholder?: string,
-  data?: { value: string; label: string };
+  placeholder?: string;
+  data?: { value: string; label: string }[];
 
 }
 
 function Select({
   label,
   placeholder,
-  data,
+  data = [],
   ...props
 }: SelectProps) {
-  return <SelectPrimitive.Root data-slot="select" {...props} />
+  return (
+    <div className="space-y-2">
+      {label && <label className="text-sm font-medium">{label}</label>}
+      <SelectPrimitive.Root data-slot="select" {...props}>
+        <SelectTrigger className="w-full justify-between">
+          <SelectPrimitive.Value placeholder={placeholder} />
+        </SelectTrigger>
+        <SelectContent>
+          {data.map((item) => (
+            <SelectItem key={item.value} value={item.value}>
+              {item.label}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </SelectPrimitive.Root>
+    </div>
+  );
 }
 
 function SelectGroup({
@@ -190,5 +206,6 @@ export {
   SelectScrollUpButton,
   SelectSeparator,
   SelectTrigger,
-  SelectValue,
+  SelectValue
 }
+

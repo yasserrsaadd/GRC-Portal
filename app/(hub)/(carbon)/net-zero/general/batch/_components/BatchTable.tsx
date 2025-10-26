@@ -1,9 +1,10 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
-import { useTranslation } from "react-i18next";
 import axios from "axios";
 import Cookies from "js-cookie";
+import React, { useEffect, useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { toast } from "sonner";
 
 // Icons
 import { AiOutlineExport } from "react-icons/ai";
@@ -13,6 +14,14 @@ import { GoDatabase } from "react-icons/go";
 // Shadcn UI Components
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import {
+  Pagination,
+  PaginationContent,
+  PaginationItem,
+  PaginationLink,
+  PaginationNext,
+  PaginationPrevious,
+} from "@/components/ui/pagination";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import {
   Table,
@@ -22,18 +31,10 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import {
-  Pagination,
-  PaginationContent,
-  PaginationItem,
-  PaginationLink,
-  PaginationNext,
-  PaginationPrevious,
-} from "@/components/ui/pagination";
 
 // Shared Types
-import { AssetType, BatchData, BatchDataSet, StatusMap } from "./types";
 import Loading from "@/components/Loading";
+import { AssetType, BatchData, BatchDataSet, StatusMap } from "@/lib/types/collect.types";
 import CollectMultiselectFilter from "../../manuals/_components/CollectMultiselectFilter";
 import BatchInputPopUp from "./BatchInputPopUp";
 
@@ -130,8 +131,16 @@ export default function BatchTable({
 
     setIsLoadingDownload((prev) => ({ ...prev, [index]: true }));
     try {
+      if (!process.env.NEXT_PUBLIC_DOCVAULT_API_URL) {
+        const errMsg = 'NEXT_PUBLIC_DOCVAULT_API_URL environment variable is not configured';
+        console.error(errMsg);
+        toast.error('Download failed: document service is not configured. Please contact your administrator.');
+        // ensure UI state is reset for this index
+        setIsLoadingDownload((prev) => ({ ...prev, [index]: false }));
+        return;
+      }
       const response = await axios.get(
-        `https://docvault-staging.azurewebsites.net/api/v1/files/${fileid}/download`,
+        `${process.env.NEXT_PUBLIC_DOCVAULT_API_URL}/api/v1/files/${fileid}/download`,
         {
           headers: {
             Authorization: `Bearer ${Cookies.get("level_user_token")}`,

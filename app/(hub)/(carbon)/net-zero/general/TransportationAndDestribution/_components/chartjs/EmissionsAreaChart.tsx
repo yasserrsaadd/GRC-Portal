@@ -1,16 +1,16 @@
 "use client";
-import { Line } from "react-chartjs-2";
 import {
-  Chart as ChartJS,
   CategoryScale,
+  Chart as ChartJS,
+  Filler,
+  Legend,
   LinearScale,
-  PointElement,
   LineElement,
+  PointElement,
   Title,
   Tooltip,
-  Legend,
-  Filler, // <-- Import Filler plugin
 } from "chart.js";
+import { Line } from "react-chartjs-2";
 
 ChartJS.register(
   CategoryScale,
@@ -23,13 +23,25 @@ ChartJS.register(
   Filler // <-- Register Filler plugin
 );
 
-const EmissionsAreaChart = ({ h, data: chartData }) => {
-  const data = {
-    labels: chartData.map((item) => item.date),
+import type { ChartData, ChartOptions } from 'chart.js';
+
+interface EmissionsAreaChartProps {
+  h: number;
+  data: ChartData<'line', number[], string>;
+}
+
+const EmissionsAreaChart: React.FC<EmissionsAreaChartProps> = ({ h, data: chartData }) => {
+  // Defensive access: guard against missing/empty datasets
+  const dataset0 = chartData?.datasets && chartData.datasets.length > 0
+    ? chartData.datasets[0]
+    : { label: "", data: [] as number[] };
+
+  const data: ChartData<'line', number[], string> = {
+    labels: chartData?.labels ?? [],
     datasets: [
       {
-        label: "Apples", // From your original series
-        data: chartData.map((item) => item.Apples),
+        label: dataset0?.label ?? "",
+        data: (dataset0?.data as number[]) ?? [],
         borderColor: "rgb(79, 70, 229)", // indigo.6
         backgroundColor: "rgba(79, 70, 229, 0.5)", // indigo.6 with opacity
         fill: true, // This makes it an area chart
@@ -38,17 +50,17 @@ const EmissionsAreaChart = ({ h, data: chartData }) => {
     ],
   };
 
-  const options = {
+  const options: ChartOptions<'line'> = {
     responsive: true,
     maintainAspectRatio: false,
     plugins: {
       legend: {
-        position: "top",
+        position: 'left' as const,
       },
     },
     scales: {
       y: {
-        stacked: true, // From your original type="stacked"
+        stacked: false,
       },
     },
   };

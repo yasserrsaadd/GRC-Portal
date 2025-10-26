@@ -21,7 +21,7 @@ import {
 import { useNetZeroStore } from "@/lib/stores/netZeroStore";
 import { TdFormProps } from "@/lib/types/collect.types";
 import { cn } from "@/lib/utils";
-import { formateTextFunction } from "@/lib/utils/formatText";
+import { formatTextFunction } from "@/lib/utils/formatText";
 import { formatDate } from "date-fns";
 import { CalendarIcon } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
@@ -462,7 +462,7 @@ const TransportationAndDistributionForm = ({
                   >
                     <>
                       <h3 className="font-bold text-primary">
-                        {formateTextFunction(mainKey)}
+                        {formatTextFunction(mainKey)}
                       </h3>
                       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mt-2">
                         {Object.entries(subObject)
@@ -479,7 +479,7 @@ const TransportationAndDistributionForm = ({
                                 options.length === 0 && "hidden"
                               )}
                             >
-                              <Label>{formateTextFunction(key)}</Label>
+                              <Label>{formatTextFunction(key)}</Label>
                               <Select
                                 value={formStateForEmissionValues[key] || ""}
                                 onValueChange={(value) =>
@@ -490,7 +490,7 @@ const TransportationAndDistributionForm = ({
                                   <SelectValue
                                     placeholder={`${t(
                                       "Select"
-                                    )} ${formateTextFunction(key)}`}
+                                    )} ${formatTextFunction(key)}`}
                                   />
                                 </SelectTrigger>
                                 <SelectContent>
@@ -537,12 +537,12 @@ const TransportationAndDistributionForm = ({
 
               {/* Quantity Inputs */}
               <h3 className="font-bold text-primary mt-4">
-                {formateTextFunction("qty_inputs")}
+                {formatTextFunction("qty_inputs")}
               </h3>
               <div className="grid lg:grid-cols-3 gap-4 mt-2">
                 {tdDynamicFactors?.qty_inputs.map((input: string, i: number) => (
                   <div key={`input-${i}`} className="space-y-2">
-                    <Label>{formateTextFunction(input)}</Label>
+                    <Label>{formatTextFunction(input)}</Label>
                     <Input
                       type="number"
                       value={qtyInputs.qty_inputs?.[input] || ""}

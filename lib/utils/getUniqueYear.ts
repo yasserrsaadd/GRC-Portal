@@ -1,17 +1,26 @@
-function getUniqueYearEmissions(data: any) {
+interface EmissionEntry {
+  year: number;
+  emission_value: number;
+}
+
+interface EmissionData {
+  [key: string]: EmissionEntry[];
+}
+
+export function getUniqueYearEmissions(data: EmissionData | undefined): Array<{ year: number; emission_value: number }> {
   if (!data) return [];
-  const yearMap = new Map();
+  const yearMap = new Map<number, number>();
 
   for (const emissionType in data) {
-    const entries = data[emissionType];
-    for (const entry of entries) {
-      const year = entry.year;
-      const value = entry.emission_value;
-      if (yearMap.has(year)) {
-        yearMap.set(year, yearMap.get(year) + value);
-      } else {
-        yearMap.set(year, value);
-      }
+    if (!Array.isArray(data[emissionType])) continue;
+    
+    for (const entry of data[emissionType]) {
+      const year = Number(entry.year);
+      const value = Number(entry.emission_value) || 0;
+      
+      if (isNaN(year)) continue;
+      
+      yearMap.set(year, (yearMap.get(year) || 0) + value);
     }
   }
 

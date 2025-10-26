@@ -1,6 +1,8 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import Loading from "@/components/Loading";
+import { Button } from "@/components/ui/button";
+import { ScrollArea } from "@/components/ui/scroll-area";
 import {
   Table,
   TableBody,
@@ -9,22 +11,21 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { ScrollArea } from "@/components/ui/scroll-area";
-import { Button } from "@/components/ui/button";
-import {
-  RiDeleteBin6Line,
-  RiArrowLeftSLine,
-  RiArrowRightSLine,
-} from "react-icons/ri";
-import { useTranslation } from "react-i18next";
-import EditDataPopUp from "./EditDataPopUp";
-import ViewPDF from "./ViewPDF";
 import { useAiDataDrivenStore } from "@/lib/stores/useAiDataDrivenStore";
 import { ExtractedDataItem } from "@/lib/types/collect.types";
-import Loading from "@/components/Loading";
+import { useEffect, useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
+import {
+  RiArrowLeftSLine,
+  RiArrowRightSLine,
+  RiDeleteBin6Line,
+} from "react-icons/ri";
+import EditDataPopUp from "./EditDataPopUp";
+import ViewPDF from "./ViewPDF";
 
 export default function AIDataDrivenTable() {
   const [currentPage, setCurrentPage] = useState(1);
+  const [deletingId, setDeletingId] = useState<string | null>(null);
   const { t } = useTranslation();
   
   const {
@@ -35,7 +36,7 @@ export default function AIDataDrivenTable() {
     handleDeleteData,
   } = useAiDataDrivenStore();
   const rowsPerPage = 10;
-  const totalPages = Math.ceil(items?.length / rowsPerPage);
+  const totalPages = Math.ceil((items?.length ?? 0) / rowsPerPage);
 
   useEffect(() => {
     handleGetData();
@@ -69,10 +70,17 @@ export default function AIDataDrivenTable() {
           <Button
             variant="destructive"
             size="icon"
-            onClick={() => handleDeleteData(id)}
-            disabled={deleteLoading}
+            onClick={async () => {
+              setDeletingId(id);
+              try {
+                await handleDeleteData(id);
+              } finally {
+                setDeletingId(null);
+              }
+            }}
+            disabled={!!deletingId}
           >
-            {deleteLoading ? <Loading /> : <RiDeleteBin6Line className="h-4 w-4" />}
+            {deletingId === id ? <Loading /> : <RiDeleteBin6Line className="h-4 w-4" />}
           </Button>
         </TableCell>
         <TableCell>

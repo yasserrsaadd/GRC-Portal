@@ -1,8 +1,5 @@
 "use client"
 
-import * as React from "react"
-import { CalendarIcon } from "lucide-react"
-import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { Calendar } from "@/components/ui/calendar"
 import { Input } from "@/components/ui/input"
@@ -12,6 +9,9 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover"
+import { cn } from "@/lib/utils"
+import { CalendarIcon } from "lucide-react"
+import * as React from "react"
 
 // --- Helper Functions ---
 
@@ -76,7 +76,7 @@ export function DatePicker({
   placeholder = "DD/MM/YYYY",
   className,
 }: DatePickerProps) {
-  
+  const uniqueId = React.useId();
   const [open, setOpen] = React.useState(false);
   
   // Internal state for the text input
@@ -129,15 +129,15 @@ export function DatePicker({
 
   return (
     <div className={cn("flex flex-col gap-2", className)}>
-      <Label htmlFor={`date-picker-${label}`} className="px-1">
+      <Label htmlFor={uniqueId} className="px-1">
         {label}
       </Label>
       <div className="relative">
         <Input
-          id={`date-picker-${label}`}
+          id={uniqueId}
           value={inputValue}
           placeholder={placeholder}
-          className="bg-background pr-10 border-neutral-300" // Add padding for the icon
+          className="bg-background pr-10 border-neutral-300"
           onChange={handleInputChange}
           onKeyDown={(e) => {
             if (e.key === "ArrowDown") {
@@ -149,10 +149,10 @@ export function DatePicker({
         <Popover open={open} onOpenChange={setOpen}>
           <PopoverTrigger asChild>
             <Button
-              id="date-picker-button"
+              id={`${uniqueId}-button`}
               variant="ghost"
               aria-label="Open calendar"
-              className="bg-white absolute top-1/2 right-2 size-6 -translate-y-1/2 p-0"
+              className="bg-background dark:bg-[#282828] absolute top-1/2 right-2 size-6 -translate-y-1/2 p-0"
             >
               <CalendarIcon className="size-4" />
             </Button>

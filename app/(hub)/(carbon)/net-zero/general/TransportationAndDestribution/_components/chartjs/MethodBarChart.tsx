@@ -1,14 +1,14 @@
 "use client";
-import { Bar } from "react-chartjs-2";
 import {
-  Chart as ChartJS,
-  CategoryScale,
-  LinearScale,
-  BarElement,
-  Title,
-  Tooltip,
-  Legend,
+    BarElement,
+    CategoryScale,
+    Chart as ChartJS,
+    Legend,
+    LinearScale,
+    Title,
+    Tooltip,
 } from "chart.js";
+import { Bar } from "react-chartjs-2";
 
 // Register the necessary components
 ChartJS.register(
@@ -20,7 +20,14 @@ ChartJS.register(
   Legend
 );
 
-const MethodBarChart = ({ h, data: chartData }) => {
+import type { ChartData } from 'chart.js';
+
+interface MethodBarChartProps {
+  h: number;
+  data: ChartData<'bar'>;
+}
+
+const MethodBarChart: React.FC<MethodBarChartProps> = ({ h, data: chartData }) => {
   const data = {
     labels: chartData.map((item) => item.method),
     datasets: [

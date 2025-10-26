@@ -26,14 +26,16 @@ const FuelBasedMethod = () => {
           </div>
         </div>
         <div className="mt-2 bg-[#07838F]/10 dark:bg-[#07838F]/20 w-fit p-1 rounded-lg">
-          <a
-            href="#"
+          <button
+            type="button"
+            onClick={() => {/* TODO: Add action to open guide modal/navigation */}}
             className="text-[#07838F] dark:text-[#12B6AD] text-sm hover:underline flex items-center gap-1"
+            aria-label={t("View detailed fuel-based method guide")}
           >
             {t("Need help?")}{" "}
             <span className="underline-none">{t("View detailed guide")}</span>{" "}
-            <ArrowRightIcon />
-          </a>
+            <ArrowRightIcon aria-hidden="true" />
+          </button>
         </div>
       </div>
     </>

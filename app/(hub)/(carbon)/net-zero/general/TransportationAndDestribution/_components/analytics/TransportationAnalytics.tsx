@@ -1,10 +1,10 @@
-import { useState } from "react";
-import UpstreamAnalytics from "./UpstreamAnalytics";
 import { Button } from "@/components/ui/button";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import UpstreamAnalytics from "./UpstreamAnalytics";
 
 const TransportationAndDestributionAnalytic = () => {
-  const [activeSubTab, setActiveSubTab] = useState("Upestream");
+  const [activeSubTab, setActiveSubTab] = useState("Upstream");
   const { t } = useTranslation();
 
   return (
@@ -46,8 +46,9 @@ const TransportationAndDestributionAnalytic = () => {
             </Button>
       </div>
 
-      <UpstreamAnalytics />
-      {/* <DownstreamAnalytics /> */}
+      {activeSubTab === "Upstream" && <UpstreamAnalytics />}
+      {/* Render DownstreamAnalytics when ready */}
+      {activeSubTab === "Downstream" && <UpstreamAnalytics />} {/* Fallback to Upstream for now */}
     </>
   );
 };

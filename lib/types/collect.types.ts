@@ -323,9 +323,6 @@ interface SpecificityItem {
   // Define based on actual object structure
 }
 
-// Define shared types here
-
-// The inner data structure from the PDF
 interface BillingData {
   "Billing Period": string;
   "Cost per kWh": number;
@@ -384,10 +381,10 @@ interface NetZeroState {
   selectedSourceService: string | undefined;
 
   tdLoading: boolean;
-  tdSubmitLoading: boolean,
-  tdError: null,
-  tdDynamicFactors: [],
-  tdEmissionSourceId: null,
+  tdSubmitLoading: boolean;
+  tdError: string | null;
+  tdDynamicFactors: any[]; // TODO: Define proper type
+  tdEmissionSourceId: number | null;
 
   fetchTdEmissionSourceId: (activeMethod: string, transportOrDistribution: string, upOrDownstream: string) => Promise<void>,
   fetchTdDynamicFactors: (upStreamOrDownstream: string, approachType: string, activeMethod: string, formState: any) => Promise<void>,
@@ -489,9 +486,6 @@ interface TdActions {
 }
 
 // Export all types
-export type {
-    AllItemSpecificities, ApiData, AssetType, CollectMultiselectFilterProps, CollectViewProps, CompanyAsset, CustomFactor, Dataset, DepartmentProject,SpecificityItem, BatchData, BatchDataSet, BudgetItem, PaginationData, NetZeroState, TdFormProps,
-    EmissionSourceData, ManualFormProps, ManualFormValues, ManualInputPopUpProps, ManualInputsTabProps, ManualTableProps, PaginatedManualData, PaginationInfo, Specificity, StatusMap, AIDataDrivenStore, BillingData, ExtractedDataItem, TdState, TdActions
-};
+export type { AIDataDrivenStore, AllItemSpecificities, ApiData, AssetType, BatchData, BatchDataSet, BillingData, BudgetItem, CollectMultiselectFilterProps, CollectViewProps, CompanyAsset, CustomFactor, Dataset, DepartmentProject, EmissionSourceData, ExtractedDataItem, ManualFormProps, ManualFormValues, ManualInputPopUpProps, ManualInputsTabProps, ManualTableProps, NetZeroState, PaginatedManualData, PaginationData, PaginationInfo, Specificity, SpecificityItem, StatusMap, TdActions, TdFormProps, TdState };
 
 

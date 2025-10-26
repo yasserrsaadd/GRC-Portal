@@ -1,14 +1,18 @@
 "use client";
 
+import axios from "axios";
 import React, { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { PiExportLight } from "react-icons/pi";
 import { IoMdClose } from "react-icons/io";
 import { LuCopyCheck } from "react-icons/lu";
+import { PiExportLight } from "react-icons/pi";
 import { toast } from "sonner";
 
 // Shadcn UI Components
+import Loading from "@/components/Loading";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import {
   Select,
   SelectContent,
@@ -22,11 +26,8 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { cn } from "@/lib/utils";
 import { AllItemSpecificities, AssetType } from "@/lib/types/collect.types";
-import Loading from "@/components/Loading";
+import { cn } from "@/lib/utils";
 
 // Shared Types
 
@@ -71,15 +72,24 @@ export default function UploadTemplate({
 
     try {
       setLoading(true);
-      storeFilledTemplate();
-      getTableData("batch");
+      // Submit FormData to your API endpoint
+      await axios.post('/api/batch/upload', formData);
+      // Inform user immediately on upload success
+      toast.success("Batch input added successfully");
+      // Attempt to refresh table, but don't fail the whole flow if this errors
+      try {
+        await getTableData("batch");
+      } catch (refreshError) {
+        console.error("Failed to refresh table after upload:", refreshError);
+        toast.error("Upload succeeded but failed to refresh table. Please refresh manually.");
+      }
+      // Reset state after successful upload
       setFile(null);
       setEvidence([]);
       setSelectedAssetType(undefined);
       setSelectedLocation(undefined);
       setSelectedSourcePhysical(undefined);
       setSelectedSourceService(undefined);
-      toast.success("Batch input added successfully");
     } catch (error: any) {
       toast.error(error.response?.data?.message || "An error occurred");
     } finally {

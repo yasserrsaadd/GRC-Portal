@@ -1,17 +1,16 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import Loading from "@/components/Loading";
+import { Button } from "@/components/ui/button";
 import {
   Dialog,
+  DialogClose,
   DialogContent,
+  DialogFooter,
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-  DialogFooter,
-  DialogClose,
 } from "@/components/ui/dialog";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import {
   Form,
   FormControl,
@@ -20,14 +19,16 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/ui/form";
-import { RiEdit2Line } from "react-icons/ri";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import * as z from "zod";
-import { BillingData } from "@/lib/types/collect.types";
-import Loading from "@/components/Loading";
+import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { useAiDataDrivenStore } from "@/lib/stores/useAiDataDrivenStore";
+import { BillingData } from "@/lib/types/collect.types";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useEffect, useState } from "react";
+import { useForm } from "react-hook-form";
+import { RiEdit2Line } from "react-icons/ri";
+import { toast } from "sonner";
+import * as z from "zod";
 
 
 // Define the schema for form validation using zod
@@ -123,13 +124,15 @@ const { updateLoading: loading, handleUpdateData } = useAiDataDrivenStore();
     }
   }, [data, form]);
 
-  const onSubmit = (values: z.infer<typeof formSchema>) => {
-    console.log("Form values:", values);
-    // The schema ensures values are correctly typed (e.g., numbers)
-    handleUpdateData(values, id);
-    if (!loading) {
-       // Only close if update isn't loading (or handle in hook)
-       // setOpened(false);
+  const onSubmit = async (values: z.infer<typeof formSchema>) => {
+    try {
+      await handleUpdateData(values, id);
+      setOpened(false); // Close dialog on successful update
+    } catch (error) {
+        console.error('Update failed:', error);
+        const msg = (error as any)?.message ?? "Failed to update data";
+        toast.error(msg);
+        // Keep dialog open so user can retry
     }
   };
 

@@ -2,8 +2,13 @@ import axios, { AxiosInstance } from "axios";
 import Cookies from "js-cookie"; // Make sure this is imported
 import { BillingData } from "../types/collect.types"; // Adjust path as needed
 
-// Assume PDF_EXTRACTION_BASE_URL is defined (e.g., from envConfig)
-const PDF_EXTRACTION_BASE_URL = "https://pdf-extraction-staging.azurewebsites.net"; 
+import envConfig from "@/config";
+
+// Read URL from environment config and validate presence—throw if missing
+const PDF_EXTRACTION_BASE_URL = envConfig.PDF_EXTRACT_URL;
+if (!PDF_EXTRACTION_BASE_URL) {
+  throw new Error("PDF_EXTRACTION_BASE_URL is not defined in environment configuration");
+}
 
 class PDFExtraction {
   private axiosInstance: AxiosInstance;

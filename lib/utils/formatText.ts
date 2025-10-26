@@ -1,6 +1,6 @@
 import { toast } from "sonner";
 
-export const formateTextFunction = (str = "") => {
+export const formatTextFunction = (str = "") => {
   const cleanStr = str.replace(/\*/g, "").trim();
 
   const withSpaces = cleanStr.replace(/_/g, " ");

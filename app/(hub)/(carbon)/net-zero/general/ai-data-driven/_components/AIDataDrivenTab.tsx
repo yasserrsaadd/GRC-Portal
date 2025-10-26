@@ -1,14 +1,14 @@
 "use client";
 
+import Loading from "@/components/Loading";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { useAiDataDrivenStore } from "@/lib/stores/useAiDataDrivenStore";
 import React, { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { FiUpload } from "react-icons/fi";
 import AIDataDrivenTable from "./AIDataDrivenTable";
-import { Button } from "@/components/ui/button";
 import ShowUploadedFiles from "./ShowUploadedFiles";
-import { useAiDataDrivenStore } from "@/lib/stores/useAiDataDrivenStore";
-import { Input } from "@/components/ui/input";
-import Loading from "@/components/Loading";
 
 interface AIDataDrivenTabProps {
   activeTab: string; // Keep prop for potential future use
@@ -31,8 +31,13 @@ const [files, setFiles] = useState<File[]>([]);
   };
 
   const onExtractClick = async () => {
-    await handleUploadData(files);
-    setFiles([]); // Clear files after successful upload
+    try {
+      await handleUploadData(files);
+      setFiles([]); // Only clear files after successful upload
+    } catch (error) {
+      console.error('Upload failed:', error);
+      // Don't clear files on failure so user can retry
+    }
   };
 
   const handleRemove = (indexToRemove: number) => {

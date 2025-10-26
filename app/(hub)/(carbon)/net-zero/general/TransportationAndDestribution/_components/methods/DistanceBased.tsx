@@ -1,7 +1,31 @@
 
 import { useTranslation } from 'react-i18next';
 
-const DistanceBasedMethod = () => {
+interface TransportModeInfo {
+  name: string;
+  emissionFactor: number;
+  emissionUnit: string;
+  typicalLoadMin: number;
+  typicalLoadMax: number;
+  loadUnit: string;
+}
+
+interface DistanceBasedMethodProps {
+  transportMode?: TransportModeInfo;
+}
+
+const defaultTransportMode: TransportModeInfo = {
+  name: "Heavy-duty Truck",
+  emissionFactor: 0.132,
+  emissionUnit: "kgCO₂e/tonne-km",
+  typicalLoadMin: 20,
+  typicalLoadMax: 25,
+  loadUnit: "tonnes"
+};
+
+const DistanceBasedMethod: React.FC<DistanceBasedMethodProps> = ({ 
+  transportMode = defaultTransportMode
+}) => {
   const { t } = useTranslation();
 
 

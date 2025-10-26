@@ -1,6 +1,12 @@
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle
+} from "@/components/ui/dialog";
 import { ManualInputPopUpProps } from "@/lib/types/collect.types";
 import { useState } from "react";
 import { IoIosArrowDown } from "react-icons/io";
@@ -34,11 +40,13 @@ export default function ManualInputPopUp({
 
  const [quantity, setquantity] = useState(myObjQuantity);
 
- return (
-  <Modal opened={opened} onClose={close} title={title} size={"70rem"} centered className="dark:bg-[#282828] dark:text-white">
-   {
-    <>
-     {item === "quantityKeys" ? (
+  return (
+  <Dialog open={opened} onOpenChange={(open) => !open && close()}>
+    <DialogContent className="dark:bg-[#282828] dark:text-white max-w-6xl">
+      <DialogHeader>
+        <DialogTitle>{title}</DialogTitle>
+      </DialogHeader>
+      {item === "quantityKeys" ? (
       <div className="flex gap-5">
        {Object.entries(quantity || {}).map(([key, value], i) => (
         <Input
@@ -101,6 +109,6 @@ export default function ManualInputPopUp({
    >
     {t("save")}
    </Button>
-  </Modal>
+  </Dialog>
  );
 }
