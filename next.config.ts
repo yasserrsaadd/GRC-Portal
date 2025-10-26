@@ -9,6 +9,19 @@ const nextConfig: NextConfig = {
   },
   output: 'standalone',
   
+  // Development proxy to handle CORS issues
+  async rewrites() {
+    if (process.env.NODE_ENV === 'development') {
+      return [
+        {
+          source: '/api/proxy/:path*',
+          destination: 'https://apigetaway-staging.sustaingrc.com/:path*',
+        },
+      ];
+    }
+    return [];
+  },
+  
   // Webpack configuration
   webpack: (config) => {
     // Add path aliases

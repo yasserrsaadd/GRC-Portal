@@ -133,6 +133,37 @@ export const OwnershipTasksIcon = () => {
     </svg>
   );
 };
+export const ExportIcon = () => (
+  <svg
+    width="21"
+    height="21"
+    viewBox="0 0 21 21"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <path
+      d="M11.6777 9.66732L18.5111 2.83398"
+      stroke="white"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+    <path
+      d="M19.1777 6.16602V2.16602H15.1777"
+      stroke="white"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+    <path
+      d="M10.0117 2.16602H8.34505C4.17839 2.16602 2.51172 3.83268 2.51172 7.99935V12.9993C2.51172 17.166 4.17839 18.8327 8.34505 18.8327H13.3451C17.5117 18.8327 19.1784 17.166 19.1784 12.9993V11.3327"
+      stroke="white"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  </svg>
+);
 export const KeyMilestonesIcon = () => {
   return (
     <svg
