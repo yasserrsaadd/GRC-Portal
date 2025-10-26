@@ -1,5 +1,6 @@
 'use client';
-import { Button } from '@/components/common';
+
+import { Button } from '@/components/ui/button';
 import { Dialog, DialogTrigger } from '@/components/ui/dialog';
 import { importData } from '@/data/QAIP';
 import { CheckCircle2 } from 'lucide-react';
@@ -30,13 +31,13 @@ function CustomImport({ onImportComplete }: CustomImportProps) {
 
   return (
     <>
-      <div className="lg:w-1/3 lg:ml-auto  mb-8 flex flex-col md:flex-row justify-end items-center gap-5 lg:pl-5">
+      <div className="lg:w-1/3 lg:ml-auto  mb-8 flex flex-col md:flex-row justify-end items-center gap-5 lg:pl-10">
         {/* Import Dialog */}
         <Dialog open={isImportOpen} onOpenChange={setIsImportOpen}>
           <DialogTrigger asChild>
             <Button
-              variant="OUTLINED"
-              className="w-full md:w-1/2 font-medium text-[13px]"
+              variant="outline"
+              className="w-full md:w-1/2 font-medium text-[13px] text-primary border-primary"
               disabled={!hasUploadedFile}
             >
               Import Selected Framework
@@ -48,10 +49,7 @@ function CustomImport({ onImportComplete }: CustomImportProps) {
         {/* Upload Dialog */}
         <Dialog open={isUploadOpen} onOpenChange={setIsUploadOpen}>
           <DialogTrigger asChild>
-            <Button
-              variant="PRIMARY"
-              className="w-full md:w-1/2 font-medium relative flex justify-center items-center text-[13px] py-2.5"
-            >
+            <Button className="w-full md:w-1/2 font-medium relative flex justify-center items-center text-[13px] py-2.5">
               <span className="flex items-center gap-2">
                 Upload Custom File
                 {hasUploadedFile && (

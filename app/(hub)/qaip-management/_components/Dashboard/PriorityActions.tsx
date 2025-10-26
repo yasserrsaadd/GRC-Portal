@@ -27,14 +27,14 @@ function PriorityActions() {
   ];
 
   return (
-    <div className="p-4 border border-subtle rounded-md bg-[#FAFBFA] dark:bg-transparent">
-      <h3 className="text-accent text-2xl font-bold mb-6">Priority Actions</h3>
+    <div className="p-4 border border-border-muted rounded-md bg-[#FAFBFA] dark:bg-transparent">
+      <h3 className="text-primary text-2xl font-bold mb-6">Priority Actions</h3>
 
       <div className="space-y-4">
         {priorities.map((priority, index) => (
           <div
             key={index}
-            className="w-full p-4 border-l-4 border border-subtle  bg-white dark:bg-transparent flex items-center justify-between"
+            className="w-full p-4 border-l-4 border border-border-muted  bg-white dark:bg-transparent flex items-center justify-between"
             style={{ borderLeftWidth: '4px', borderLeftColor: priority.levelColor }}
           >
             <div className="flex-1">
