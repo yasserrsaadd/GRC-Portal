@@ -63,6 +63,54 @@ export class ISSB {
     return response.data;
   }
 
+  // Quantitative Metrics
+  async createQuantitativeMetric(topicId: string, metricName: string, currentValue: number, targetValue: number) {
+    const response = await Request.post(`/issb/api/v1/topics/${topicId}/quantitative_metrics`, {
+      metric_name: metricName,
+      current_value: currentValue,
+      target_value: targetValue,
+    });
+    return response.data;
+  }
+
+  async updateQuantitativeMetric(topicId: string, metricId: string, currentValue?: number, targetValue?: number) {
+    const response = await Request.patch(`/issb/api/v1/topics/${topicId}/quantitative_metrics/${metricId}`, {
+      current_value: currentValue,
+      target_value: targetValue,
+    });
+    return response.data;
+  }
+
+  async deleteQuantitativeMetric(topicId: string, metricId: string) {
+    const response = await Request.delete(`/issb/api/v1/topics/${topicId}/quantitative_metrics/${metricId}`);
+    return response.data;
+  }
+
+  // Qualitative Metrics
+  async createQualitativeMetric(topicId: string, metricName: string, currentValue: string, targetValue: string, status: string) {
+    const response = await Request.post(`/issb/api/v1/topics/${topicId}/qualitative-metrics`, {
+      metric_name: metricName,
+      current_value: currentValue,
+      target_value: targetValue,
+      status,
+    });
+    return response.data;
+  }
+
+  async updateQualitativeMetric(topicId: string, metricId: string, currentValue?: string, targetValue?: string, status?: string) {
+    const response = await Request.patch(`/issb/api/v1/topics/${topicId}/qualitative-metrics/${metricId}`, {
+      current_value: currentValue,
+      target_value: targetValue,
+      status,
+    });
+    return response.data;
+  }
+
+  async deleteQualitativeMetric(topicId: string, metricId: string) {
+    const response = await Request.delete(`/issb/api/v1/topics/${topicId}/qualitative-metrics/${metricId}`);
+    return response.data;
+  }
+
 }
 
 export default ISSB;
