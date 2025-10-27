@@ -6,6 +6,11 @@ export class ISSB {
     return response.data.reports;
   }
 
+  async getReportById(reportId: string) {
+    const response = await Request.get(`/issb/api/v1/reports/${reportId}`);
+    return response.data.report;
+  }
+
   async createReport({framework, limit}: {framework: string; limit?: number}) {
     const response = await Request.post('/issb/api/v1/reports', 
       { framework },
