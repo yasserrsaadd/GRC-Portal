@@ -111,6 +111,13 @@ export class ISSB {
     return response.data;
   }
 
+  async updateQualityAssurance(topicId: string, field: string, value: string) {
+    const response = await Request.patch(`/issb/api/v1/topics/${topicId}/quality-assurance`, {
+      [field]: value,
+    });
+    return response.data;
+  }
+
 }
 
 export default ISSB;
