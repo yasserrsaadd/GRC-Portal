@@ -16,9 +16,9 @@ import Framework from "./Framework";
 import Performance from "./Performance";
 import QualityAssurance from "./QualityAssurance";
 import { TextAreaGroup } from "./TextAreaGroup";
+import Cookies from 'js-cookie';
 
 const ISSB_API_URL = process.env.NEXT_PUBLIC_ISSB_URL;
-const AUTH_TOKEN = process.env.NEXT_PUBLIC_TOKEN;
 
 export function AccordionItemComponent({
   value,
@@ -56,6 +56,8 @@ export function AccordionItemComponent({
 
   // Set up Socket.IO
   useEffect(() => {
+    const AUTH_TOKEN = Cookies.get('accessToken');
+    
     if (!AUTH_TOKEN) {
       return;
     }
