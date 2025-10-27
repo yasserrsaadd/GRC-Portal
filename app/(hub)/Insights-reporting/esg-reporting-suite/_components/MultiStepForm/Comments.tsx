@@ -6,7 +6,6 @@ import {
   HoverCardTrigger,
 } from "@/components/ui/hover-card";
 import { useAlertActions } from '@/context/alert-context';
-import axios from "axios";
 import { CalendarIcon, MailIcon, MapPinIcon, PhoneIcon } from "lucide-react";
 import Image from "next/image";
 import type React from "react";
@@ -77,9 +76,6 @@ const getErrorMessage = (error: unknown): string => {
   }
   return 'Unknown error occurred';
 };
-
-const API_URL = process.env.NEXT_PUBLIC_AUTH_URL;
-const AUTH_TOKEN = process.env.NEXT_PUBLIC_TOKEN;
 
 
 const createComment = async (topicId: string, commentText: string): Promise<CreateCommentResponse> => {
