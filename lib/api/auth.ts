@@ -164,6 +164,11 @@ class Auth {
     return { success: res.success, data: res.data, error: res.message || res.data?.message || (res.success ? null : 'Failed to reset password') };
   }
 
+  async getAllCompanyUsers() {
+    const response = await Request.get(`auth/api/v1/organizations/current/users`, { limit: 1000 });
+    return response.data.users;
+  }
+
 }
 
 export default Auth;
