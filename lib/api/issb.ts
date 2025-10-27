@@ -49,6 +49,20 @@ export class ISSB {
     return response;
   }
 
+  async createEvidence(topicId: string, evidenceName: string, evidenceUrl: string, taggedUserIds: number[]) {
+    const response = await Request.post(`/issb/api/v1/topics/${topicId}/evidences`, {
+      evidence_name: evidenceName,
+      evidence_url: evidenceUrl,
+      tagged_user_ids: taggedUserIds,
+    });
+    return response.data;
+  }
+
+  async deleteEvidence(topicId: string, evidenceId: string) {
+    const response = await Request.delete(`/issb/api/v1/topics/${topicId}/evidences/${evidenceId}`);
+    return response.data;
+  }
+
 }
 
 export default ISSB;
