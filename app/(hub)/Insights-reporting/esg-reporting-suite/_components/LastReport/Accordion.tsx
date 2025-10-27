@@ -16,6 +16,7 @@ import { IoIosArrowDown } from "react-icons/io";
 import DisplayOptionsDropdown from "../MultiStepForm/DisplayOptionsDropdown";
 import { ProgressBar } from "../MultiStepForm/ProgressBar";
 import { AccordionItemComponent } from "./AccordionItemComponent";
+import { Spinner } from "@/components/ui/spinner";
 
 export default function AccordionDemo({ previousReportid, framework }: AccordionDemoProps) {
   const [currentSectionIndex, setCurrentSectionIndex] = useState<number>(0);
@@ -146,8 +147,8 @@ export default function AccordionDemo({ previousReportid, framework }: Accordion
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center">
-        <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-[#29919B]"></div>
+      <div className="flex items-center justify-center h-screen">
+        <Spinner className="size-8" />
       </div>
     );
   }
