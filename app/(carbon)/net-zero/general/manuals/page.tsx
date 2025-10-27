@@ -2,7 +2,7 @@
 
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
-import CollectView from "@/app/(hub)/(carbon)/net-zero/general/CollectView";
+import CollectView from "@/app/(carbon)/net-zero/general/CollectView";
 
 const queryClient = new QueryClient();
 
