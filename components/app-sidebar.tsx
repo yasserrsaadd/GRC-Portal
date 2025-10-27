@@ -1,6 +1,5 @@
 'use client';
 
-import { NavUser } from '@/components/nav-user';
 import { ThemeToggle } from '@/components/theme-toggle';
 import {
   Sidebar,
@@ -96,7 +95,6 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
               <ThemeToggle />
             </SidebarMenuItem>
           </SidebarMenu>
-          <NavUser user={user} />
         </SidebarFooter>
       </Sidebar>
 
