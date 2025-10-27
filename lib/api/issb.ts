@@ -29,6 +29,26 @@ export class ISSB {
     return response.data;
   }
 
+  async addReviewer(topicId: string, userId: string) {
+    const response = await Request.post(`/issb/api/v1/topics/${topicId}/reviewers`, { user_id: parseInt(userId) });
+    return response.data;
+  }
+
+  async removeReviewer(topicId: string, userId: string) {
+    const response = await Request.delete(`/issb/api/v1/topics/${topicId}/reviewers/${userId}`);
+    return response.data;
+  }
+
+  async updateDueDate(topicId: string, formattedDate: string) {
+    const response = await Request.patch(`/issb/api/v1/topics/${topicId}`, { due_date: formattedDate });
+    return response;
+  }
+
+  async updateDoubleMaterialityUID(topicId: string, newUID: string) {
+    const response = await Request.patch(`/issb/api/v1/topics/${topicId}`, { double_materiality_uid: newUID });
+    return response;
+  }
+
 }
 
 export default ISSB;

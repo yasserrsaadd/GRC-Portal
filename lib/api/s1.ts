@@ -14,6 +14,20 @@ class S1 {
     );
     return response.data;
   }
+
+  async updateOwners(updatedTopics: any[]) {
+    const response = await Request.post(`/s1/post_additional_scope`,
+      { topics: updatedTopics },
+              {
+          headers: {
+            assessmentName: "Double Materiality",
+            toolName: "Double Materiality Assessment",
+            scopeName: "double",
+          },
+        }
+    );
+    return response.data;
+  }
 }
 
 export default S1;
