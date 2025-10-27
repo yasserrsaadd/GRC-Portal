@@ -5,6 +5,24 @@ export class ISSB {
     const response = await Request.get('/issb/api/v1/reports', { limit });
     return response.data.reports;
   }
+
+  async createReport({framework, limit}: {framework: string; limit?: number}) {
+    const response = await Request.post('/issb/api/v1/reports', 
+      { framework },
+      { params: { limit: limit || 1000 } }
+    );
+    return response.data.report;
+  }
+
+  async updateReportStatus(reportId: string, status: string) {
+    const response = await Request.patch(`/api/v1/reports/${reportId}`, { status });
+    return response.data;
+  }
+
+  async generateReport(reportId: string, format: 'pdf' | 'docx') {
+    const response = await Request.post(`/issb/api/v1/reports/${reportId}/generate-${format}`, { format });
+    return response.data;
+  }
 }
 
 export default ISSB;
