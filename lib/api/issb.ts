@@ -1,11 +1,10 @@
 import { Request } from './request';
 
 export class ISSB {
-  // Add your ISSB API methods here
-  // Example:
-  // async getComplianceData() {
-  //   return this.request.get('/api/issb/compliance');
-  // }
+  async getReports({limit}: {limit: number}) {
+    const response = await Request.get('/issb/api/v1/reports', { limit });
+    return response.data.reports;
+  }
 }
 
 export default ISSB;

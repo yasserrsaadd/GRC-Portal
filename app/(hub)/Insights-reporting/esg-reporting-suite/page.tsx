@@ -1,11 +1,6 @@
 "use client"
 
-import axios from "axios";
-import { motion } from "framer-motion";
-import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
-import { IoCheckmarkSharp } from "react-icons/io5";
-import { Input } from "@/components/ui/input"
+import { Input } from "@/components/ui/input";
 import {
   Select,
   SelectContent,
@@ -13,12 +8,13 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import Requests from "@/lib/api";
 import { CSRD, Filter, GRI, ISSB, TNFD } from "@/public/assets/icons";
+import { motion } from "framer-motion";
+import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+import { IoCheckmarkSharp } from "react-icons/io5";
 import ReportCard from "./_components/LastReport/ReportCard";
-
-// API client using environment variables
-const ISSB_API_URL = process.env.NEXT_PUBLIC_ISSB_URL;
-const AUTH_TOKEN = process.env.NEXT_PUBLIC_TOKEN;
 
 // Framework data
 const frameworkData = [
@@ -93,26 +89,12 @@ const ESGReportingSuite = () => {
   const handleFrameworkDoubleClick = (link: string) => {
     router.push(link);
   };
+
   useEffect(() => {
     const fetchReports = async () => {
       try {
-        if (!ISSB_API_URL) {
-          console.error("ISSB API URL is not configured");
-          return;
-        }
-        if (!AUTH_TOKEN) {
-          console.error("Authentication token is not configured");
-          return;
-        }
-
-        const response = await axios.get(`${ISSB_API_URL}/api/v1/reports`, {
-          headers: {
-            'Content-Type': 'application/json',
-            'Authorization': `Bearer ${AUTH_TOKEN}`,
-          },
-          params: { limit: 1000 }
-        });
-        setReports(response.data.reports || []);
+        const reportsData = await Requests.ISSB.getReports({ limit: 1000 });
+        setReports(reportsData || []);
       } catch (error) {
         console.error("Error fetching reports:", error);
         // Set empty array on error to prevent UI issues
@@ -186,8 +168,8 @@ const ESGReportingSuite = () => {
       <div className="flex flex-col gap-5">
         <div className="rounded-xl w-full border-2 bg-white p-6 shadow-sm transition-all dark:bg-bg-3 dark:text-white border-[#E8E7EA] flex flex-col gap-6">
           <div>
-          <h3 className="text-2xl font-bold text-[#494949] dark:text-[#A8B7B8]">Choose Reporting Framework</h3>
-          <p className="font-medium text-lg text-[#494949] dark:text-[#A8B7B8]">Select a framework to start creating your ESG report. Each framework has specific requirements and guidelines.</p>
+            <h3 className="text-2xl font-bold text-[#494949] dark:text-[#A8B7B8]">Choose Reporting Framework</h3>
+            <p className="font-medium text-lg text-[#494949] dark:text-[#A8B7B8]">Select a framework to start creating your ESG report. Each framework has specific requirements and guidelines.</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {frameworkData.map((framework) => (
