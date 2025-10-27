@@ -23,6 +23,12 @@ export class ISSB {
     const response = await Request.post(`/issb/api/v1/reports/${reportId}/generate-${format}`, { format });
     return response.data;
   }
+
+  async createComment(topicId: string, commentText: string) {
+    const response = await Request.post(`/issb/api/v1/topics/${topicId}/comments`, { comment_text: commentText });
+    return response.data;
+  }
+
 }
 
 export default ISSB;
