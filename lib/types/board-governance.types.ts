@@ -9,3 +9,14 @@ export interface Committee {
   confidentiality: string;
   description: string;
 }
+
+export interface Document {
+  id: string;
+  name: string;
+  description: string;
+  file: File;
+  committeeId: string;
+  size: number;
+  pages: number;
+  uploadDate: Date;
+}

@@ -13,15 +13,17 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
-import { Committee } from '@/lib/types/board-governance';
+import { Committee } from '@/lib/types/board-governance.types';
 import clsx from 'clsx';
-import { FileCheck2, LayoutDashboard, Shield, Users, Users2 } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { BiSolidDashboard, BiSolidShield } from 'react-icons/bi';
+import { HiUsers } from 'react-icons/hi';
+import { HiClipboardDocumentCheck } from 'react-icons/hi2';
 
 interface CommitteeFormProps {
   isOpen: boolean;
   onClose: () => void;
-  committee?: Committee | null; // For edit
+  committee?: Committee | null;
   onSubmit: (committeeData: Omit<Committee, 'id'> | Committee) => void;
 }
 
@@ -47,7 +49,7 @@ export function CommitteeForm({ isOpen, onClose, committee, onSubmit }: Committe
         icon: committee.icon,
         frequency: committee.frequency,
         chair: committee.chair,
-        members: committee.members,
+        members: committee.members || [],
         confidentiality: committee.confidentiality,
         description: committee.description,
       });
@@ -90,18 +92,22 @@ export function CommitteeForm({ isOpen, onClose, committee, onSubmit }: Committe
   };
 
   const handleInputChange = (field: string, value: string | string[]) => {
-    setFormData((prev) => ({ ...prev, [field]: value }));
+    if (field === 'members') {
+      const membersValue = Array.isArray(value) ? value : [];
+      setFormData((prev) => ({ ...prev, [field]: membersValue }));
+    } else {
+      setFormData((prev) => ({ ...prev, [field]: value }));
+    }
     if (errors[field]) {
       setErrors((prev) => ({ ...prev, [field]: '' }));
     }
   };
 
   const iconComponents = {
-    Shield: <Shield className="h-5 w-5" />,
-    Users: <Users className="h-5 w-5" />,
-    Dashboard: <LayoutDashboard className="h-5 w-5" />,
-    'Document Check': <FileCheck2 className="h-5 w-5" />,
-    Group: <Users2 className="h-5 w-5" />,
+    Shield: <BiSolidShield className="h-8 w-8 text-primary" />,
+    Users: <HiUsers className="h-8 w-8 text-primary" />,
+    Dashboard: <BiSolidDashboard className="h-8 w-8 text-primary" />,
+    'Document Check': <HiClipboardDocumentCheck className="h-8 w-8 text-primary" />,
   };
 
   const sampleChairs = ['Aya Marei', 'Ahmed Ali', 'Alaa Ahmed', 'Mohamed Hassan'];
@@ -177,15 +183,8 @@ export function CommitteeForm({ isOpen, onClose, committee, onSubmit }: Committe
                 <SelectItem value="Users">Users</SelectItem>
                 <SelectItem value="Dashboard">Dashboard</SelectItem>
                 <SelectItem value="Document Check">Document Check</SelectItem>
-                <SelectItem value="Group">Group</SelectItem>
               </SelectContent>
             </Select>
-            {selectedIcon && (
-              <div className="flex items-center space-x-2 mt-2">
-                <span>Preview:</span>
-                {selectedIcon}
-              </div>
-            )}
           </div>
 
           <div className="space-y-2">
@@ -290,7 +289,7 @@ export function CommitteeForm({ isOpen, onClose, committee, onSubmit }: Committe
                 </div>
               </div>
               <div className="text-right">
-                <div className="text-2xl font-bold">{formData.members.length || 0}</div>
+                <div className="text-2xl font-bold">{formData.members?.length || 0}</div>
                 <p className="text-xs text-muted-foreground">Members</p>
               </div>
             </div>
