@@ -1,12 +1,19 @@
 import Request from "./request";
 
 class S1 {
-  // Add your API methods here
-  // Example:
-  // async getData() {
-  //   const response = await Request.get('/s1');
-  //   return response.data;
-  // }
+  async getAdditionalAssessmentData() {
+    const response = await Request.get(
+      '/s1/get_additional_assessment_data',
+      undefined, // params
+      {
+        headers: {
+          assessmentName: "Double Materiality",
+          toolName: "Double Materiality Assessment",
+        }
+      }
+    );
+    return response.data;
+  }
 }
 
 export default S1;

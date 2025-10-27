@@ -19,7 +19,7 @@ export class ISSB {
     return response.data;
   }
 
-  async generateReport(reportId: string, format: 'pdf' | 'docx') {
+  async generateReport({reportId, format}: {reportId: string; format: 'pdf' | 'docx'}) {
     const response = await Request.post(`/issb/api/v1/reports/${reportId}/generate-${format}`, { format });
     return response.data;
   }

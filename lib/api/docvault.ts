@@ -1,12 +1,12 @@
 import { Request } from './request';
 
 export class DocVault {
-
-  // Add your DocVault API methods here
-  // Example:
-  // async getDocument(id: string) {
-  //   return this.request.get(`/api/docvault/documents/${id}`);
-  // }
+  async getDocument(fileId: string) {
+    const response = await Request.get(`/docvault/files/${fileId}/download`,
+      { responseType: 'blob' }
+    );
+    return response.data;
+  }
 }
 
 export default DocVault;
