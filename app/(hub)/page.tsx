@@ -13,7 +13,7 @@ const Page = () => {
   const searchParams = useSearchParams();
   const query = searchParams.get("tab");
   return (
-    <div className='bg-bg-dark text-text text-xl h-full px-10'>
+    <div className='bg-bg text-text text-xl h-full px-10'>
       {(query === 'Core' || query === null) && <CoreView />}
       {query === 'Insights' && <InsightsHubView />}
       {query === 'Data' && <DataFoundationView />}

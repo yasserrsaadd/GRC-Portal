@@ -20,15 +20,6 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import * as React from 'react';
 
-// This is sample data
-const data = {
-  user: {
-    name: 'Mohamed Ali',
-    email: 'm@example.com',
-    avatar: '/avatars/shadcn.jpg',
-  },
-};
-
 import { GetStart } from '@/lib/constants/SideBarComponents';
 import { useAuthStore } from '@/lib/stores/authStore';
 import { useState } from 'react';
@@ -89,9 +80,9 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                         setOpen(true);
                       }}
                       isActive={activeItem?.menuTitle === item.menuTitle}
-                      className="px-2.5 md:px-2 justify-center [&>svg]:!size-7"
+                      className="px-2.5 md:px-2 justify-center [&>svg]:!size-6"
                     >
-                      <item.systemIcon />
+                      <item.systemIcon className="text-primary" />
                     </SidebarMenuButton>
                   </SidebarMenuItem>
                 ))}
@@ -112,8 +103,8 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
       {/* This is the second sidebar */}
       {/* We disable collapsible and let it fill remaining space */}
       <Sidebar collapsible="none" className="hidden flex-1 md:flex">
-        <SidebarHeader className="gap-3.5 border-b p-2 h-[50px]">
-          <div className="flex w-full items-center justify-between">
+        <SidebarHeader className="gap-3.5 border-b p-2 h-[64px]">
+          <div className="flex w-full h-full items-center justify-between">
             <div className="text-foreground text-base font-bold text-nowrap">
               {activeItem?.menuTitle}
             </div>
