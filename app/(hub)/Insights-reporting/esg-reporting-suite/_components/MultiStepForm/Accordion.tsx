@@ -1,10 +1,5 @@
 "use client"
 
-import DisplayOptionsDropdown from "../MultiStepForm/DisplayOptionsDropdown";
-import axios from "axios";
-import { useEffect, useState } from "react";
-import { CiEdit } from "react-icons/ci";
-import { IoIosArrowDown } from "react-icons/io";
 import { Accordion } from "@/components/ui/accordion";
 import {
   DropdownMenu,
@@ -12,16 +7,16 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import type { AccordionDemoProps, Question, Section, Topic } from "@/lib/types/index"
+import { useAlertActions } from '@/context/alert-context';
+import Requests from "@/lib/api";
+import type { AccordionDemoProps, Question, Section, Topic } from "@/lib/types/index";
+import { useEffect, useState } from "react";
+import { CiEdit } from "react-icons/ci";
+import { IoIosArrowDown } from "react-icons/io";
+import DisplayOptionsDropdown from "../MultiStepForm/DisplayOptionsDropdown";
 import { AccordionItemComponent } from "./AccordionItemComponent";
 import { ProgressBar } from "./ProgressBar";
-import { useAlertActions } from '@/context/alert-context';
-
-
-
-const ISSB_API_URL = process.env.NEXT_PUBLIC_ISSB_URL;
-const S1_API_URL = process.env.NEXT_PUBLIC_S1_URL || process.env.NEXT_PUBLIC_API_BASE_URL;
-const AUTH_TOKEN = process.env.NEXT_PUBLIC_TOKEN;
+import { Spinner } from "@/components/ui/spinner";
 
 export default function AccordionDemo({ framework }: AccordionDemoProps) {
   const System = framework;
@@ -44,25 +39,8 @@ export default function AccordionDemo({ framework }: AccordionDemoProps) {
 
   const fetchData = async () => {
     try {
-      if (!ISSB_API_URL) {
-        throw new Error("NEXT_PUBLIC_ISSB_URL is not configured");
-      }
-      if (!AUTH_TOKEN) {
-        throw new Error("NEXT_PUBLIC_TOKEN is not configured");
-      }
-
-      const response = await axios.post(`${ISSB_API_URL}/api/v1/reports`,
-        { framework: System },
-        {
-          headers: {
-            'Content-Type': 'application/json',
-            'Authorization': `Bearer ${AUTH_TOKEN}`,
-          },
-          params: { limit: 1000 },
-        }
-      );
-
-      const { sections, id } = response.data.report;
+      const report = await Requests.ISSB.createReport({ framework: System, limit: 1000 });
+      const { sections, id } = report;
       setSections(sections);
       setReportId(id);
       setLoading(false);
@@ -100,74 +78,34 @@ export default function AccordionDemo({ framework }: AccordionDemoProps) {
   }, [currentSection, currentSectionIndex, sections]);
 
   const saveAssessment = async () => {
-    if (!AUTH_TOKEN) {
-      addAlert({ type: 'error', title: 'Authorization Error', description: 'Authorization token is missing', duration: 3000 });
-      return;
-    }
-
     try {
-      if (!ISSB_API_URL) {
-        throw new Error("NEXT_PUBLIC_ISSB_URL is not configured");
-      }
-
-      await axios.patch(
-        `${ISSB_API_URL}/api/v1/reports/${reportId}`,
-        { status: "Completed" },
-        {
-          headers: {
-            'Content-Type': 'application/json',
-            'Authorization': `Bearer ${AUTH_TOKEN}`,
-          },
-        }
-      );
-
+      await Requests.ISSB.updateReportStatus(reportId!, "Completed");
       setIsAssessmentCompleted(true);
     } catch (error: any) {
       console.error("Error saving assessment:", error);
     }
   };
 
-  const generateAndDownloadFile = async (format: string) => {
-    if (!AUTH_TOKEN) {
-      addAlert({ type: 'error', title: 'Authorization Error', description: 'Authorization token is missing', duration: 3000 });
+  const generateAndDownloadFile = async (format: 'pdf' | 'docx') => {
+    if (!reportId) {
+      addAlert({ type: 'error', title: 'Report Error', description: 'Report ID is missing', duration: 3000 });
       return;
     }
 
     try {
-      if (!ISSB_API_URL) {
-        throw new Error("NEXT_PUBLIC_ISSB_URL is not configured");
-      }
+      const generateResponse = await Requests.ISSB.generateReport({
+        reportId,
+        format,
+      });
 
-      const generateEndpoint = `${ISSB_API_URL}/api/v1/reports/${reportId}/generate-${format}`;
-      const DOCVAULT_API_URL = process.env.NEXT_PUBLIC_DOCVAULT_URL || ISSB_API_URL;
-
-      const generateResponse = await axios.post(
-        generateEndpoint,
-        { format },
-        {
-          headers: {
-            'Content-Type': 'application/json',
-            'Authorization': `Bearer ${AUTH_TOKEN}`,
-          },
-        }
-      );
-
-      const generateData = generateResponse.data;
+      const generateData = generateResponse;
       const fileData = generateData.report[`${format}_documents`][0];
       const fileId = fileData.id;
       const fileName = fileData.name;
 
-      const downloadResponse = await axios.get(
-        `${DOCVAULT_API_URL}/files/${fileId}/download`,
-        {
-          responseType: 'blob',
-          headers: {
-            'Authorization': `Bearer ${AUTH_TOKEN}`,
-          },
-        }
-      );
+      const downloadResponse = await Requests.DocVault.getDocument(fileId);
 
-      const blob = downloadResponse.data;
+      const blob = downloadResponse;
       const url = window.URL.createObjectURL(blob);
       const link = document.createElement("a");
       link.href = url;
@@ -176,8 +114,6 @@ export default function AccordionDemo({ framework }: AccordionDemoProps) {
       link.click();
       link.remove();
       window.URL.revokeObjectURL(url);
-
-      console.log(`${format.toUpperCase()} generated and downloaded successfully`);
     } catch (error: any) {
       console.error(
         `Error generating or downloading ${format.toUpperCase()}:`,
@@ -191,31 +127,8 @@ export default function AccordionDemo({ framework }: AccordionDemoProps) {
   };
 
   const detailsSection = async () => {
-    const token = AUTH_TOKEN;
-    if (!token) {
-      addAlert({ type: 'error', title: 'Authorization Error', description: 'Authorization token is missing', duration: 3000 });
-      return;
-    }
     try {
-      if (!S1_API_URL) {
-        console.warn("S1_API_URL is not configured, skipping details fetch");
-        return;
-      }
-
-      const response = await axios.get(
-        `${S1_API_URL}/get_additional_assessment_data`,
-        {
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${token}`,
-            assessmentName: "Double Materiality",
-            toolName: "Double Materiality Assessment",
-          },
-        }
-      );
-
-      const data = response.data;
-
+      const data = await Requests.S1.getAdditionalAssessmentData();
       setDetailsData(data);
     } catch (error: any) {
         addAlert({ type: 'error', title: 'Data Fetch Error', description: `Failed to fetch details data: ${error.message || 'Unknown error'}`, duration: 3000 });
@@ -232,7 +145,7 @@ export default function AccordionDemo({ framework }: AccordionDemoProps) {
   if (loading) {
     return (
       <div className="flex items-center justify-center h-screen">
-        <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-[#29919B]"></div>
+        <Spinner className="size-8" />
       </div>
     );
   }
@@ -279,10 +192,10 @@ export default function AccordionDemo({ framework }: AccordionDemoProps) {
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
-                        <DisplayOptionsDropdown
-                          visibility={visibility}
-                          onVisibilityChange={handleVisibilityChange}
-                        />
+            <DisplayOptionsDropdown
+              visibility={visibility}
+              onVisibilityChange={handleVisibilityChange}
+            />
           </div>
         </div>
         <ProgressBar

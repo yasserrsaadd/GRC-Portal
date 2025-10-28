@@ -20,15 +20,10 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { useAlertActions } from '@/context/alert-context';
-import axios from "axios";
+import Requests from "@/lib/api";
 import { format, parseISO } from "date-fns";
 import { CalendarIcon } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
-
-const ISSB_API_URL = process.env.NEXT_PUBLIC_ISSB_URL;
-const S1_API_URL = process.env.NEXT_PUBLIC_S1_URL;
-const AUTH_API = process.env.NEXT_PUBLIC_AUTH_URL;
-const AUTH_TOKEN = process.env.NEXT_PUBLIC_TOKEN;
 
 const Details = ({
   topicId,
@@ -80,18 +75,9 @@ const Details = ({
 
   // Fetch company users
   const fetchCompanyUsers = async () => {
-    if (!AUTH_TOKEN) {
-      addAlert({ type: 'error', title: 'Authorization Error', description: 'Authorization token is missing', duration: 3000 });
-      return;
-    }
-
     try {
-      const response = await axios.get(`${AUTH_API}/organizations/current/users?limit=1000`, {
-        headers: {
-          'Authorization': `Bearer ${AUTH_TOKEN}`
-        }
-      });
-      setCompanyUsers(response.data.users);
+      const response = await Requests.Auth.getAllCompanyUsers();
+      setCompanyUsers(response);
     } catch (error) {
       console.error("Error fetching company users:", error);
       addAlert({ type: 'error', title: 'Data Fetch Error', description: `Failed to fetch company users: ${error}`, duration: 3000 });
@@ -101,20 +87,10 @@ const Details = ({
   // Add reviewer to topic
   const addReviewer = async (userId, userName) => {
     try {
-      const response = await axios.post(
-        `${ISSB_API_URL}/api/v1/topics/${topicId}/reviewers`,
-        { user_id: parseInt(userId) },
-        {
-          headers: {
-            'Authorization': `Bearer ${AUTH_TOKEN}`
-          }
-        }
-      );
-
+      const response = await Requests.ISSB.addReviewer(topicId, userId);
       if (response.status !== 200) {
         throw new Error(`Failed to add reviewer: ${response.statusText}`);
       }
-
       setSelectedReviewers((prev) => [
         ...prev,
         { value: userId.toString(), label: userName },
@@ -130,19 +106,10 @@ const Details = ({
   // Remove reviewer from topic
   const removeReviewer = async (userId) => {
     try {
-      const response = await axios.delete(
-        `${ISSB_API_URL}/api/v1/topics/${topicId}/reviewers/${userId}`,
-        {
-          headers: {
-            'Authorization': `Bearer ${AUTH_TOKEN}`
-          }
-        }
-      );
-
+      const response = await Requests.ISSB.removeReviewer(topicId, userId);
       if (response.status !== 204) {
         throw new Error(`Failed to remove reviewer: ${response.statusText}`);
       }
-
       setSelectedReviewers((prev) =>
         prev.filter((reviewer) => reviewer.value !== userId.toString())
       );
@@ -158,11 +125,7 @@ const Details = ({
   const updateDueDate = async (newDate) => {
     try {
       const formattedDate = format(newDate, "yyyy-MM-dd");
-      const response = await axios.patch(`${ISSB_API_URL}/api/v1/topics/${topicId}`, { due_date: formattedDate }, {
-        headers: {
-          'Authorization': `Bearer ${AUTH_TOKEN}`
-        }
-      });
+      const response = await Requests.ISSB.updateDueDate(topicId, formattedDate);
 
       if (response.status !== 200) {
         throw new Error(`Failed to update due date: ${response.statusText}`);
@@ -178,17 +141,8 @@ const Details = ({
 
   // Update double_materiality_uid via API
   const updateDoubleMaterialityUID = async (newUID) => {
-    if (!AUTH_TOKEN) {
-      addAlert({ type: 'error', title: 'Authorization Error', description: 'Authorization token is missing', duration: 3000 });
-      return false;
-    }
-
     try {
-      const response = await axios.patch(`${ISSB_API_URL}/api/v1/topics/${topicId}`, { double_materiality_uid: newUID }, {
-        headers: {
-          'Authorization': `Bearer ${AUTH_TOKEN}`
-        }
-      });
+      const response = await Requests.ISSB.updateDoubleMaterialityUID(topicId, newUID);
 
       if (response.status !== 200) {
         throw new Error(`Failed to update UID: ${response.statusText}`);
@@ -205,20 +159,7 @@ const Details = ({
   // Update owners via API
   const updateOwners = async (updatedTopics) => {
     try {
-      await axios.post(
-        `${S1_API_URL}/post_additional_scope`,
-        { topics: updatedTopics },
-        {
-          headers: {
-            "Content-Type": "application/json",
-            'Authorization': `Bearer ${AUTH_TOKEN}`,
-            assessmentName: "Double Materiality",
-            toolName: "Double Materiality Assessment",
-            scopeName: "double",
-          },
-        }
-      );
-
+      await Requests.S1.updateOwners(updatedTopics);
       return true;
     } catch (error) {
       console.error("Error updating owners:", error);
