@@ -1,32 +1,26 @@
+import { CarbonIcon, DashboardIcon, DataFoundationIcon, DocumentCenterIcon, GreenHubIcon, InsightsReportingIcon, LevelUpGRCIcon } from '@/public/assets/icons';
 import type { ComponentType } from 'react';
 import { RiSafe3Fill } from 'react-icons/ri';
-import { 
+import {
   TbBrain,
   TbCalculatorFilled,
   TbCircleCheck,
   TbClipboardSearch,
-  TbCloudFilled,
   TbCoin,
   TbDatabaseImport,
   TbEyeSearch,
   TbFileCertificate,
-  TbFoldersFilled,
   TbGavel,
-  TbLayoutDashboardFilled,
   TbLeaf,
   TbRecycle,
   TbReport,
   TbReportSearch,
-  TbShieldCheckFilled,
   TbShieldDollar,
   TbTargetArrow,
   TbTopologyStar3,
   TbUsers,
   TbView360Arrow
 } from 'react-icons/tb';
-import { HiDocumentReport } from "react-icons/hi";
-import { FaDatabase } from 'react-icons/fa6';
-import { BiSolidLeaf } from 'react-icons/bi';
 
 type IconComponent = ComponentType<Record<string, unknown>>;
 
@@ -46,7 +40,7 @@ export interface MenuSection {
 export const GetStart: MenuSection[] = [
   {
     menuTitle: 'Dashboard',
-    systemIcon: TbLayoutDashboardFilled,
+    systemIcon: DashboardIcon,
     isActive: true,
     menuLinks: [
       {
@@ -57,13 +51,13 @@ export const GetStart: MenuSection[] = [
       {
         Icon: TbBrain,
         title: 'Intelligence Hub',
-        url: '/dashboard/intelligence-hub',
+        url: '/intelligence-hub',
       },
     ],
   },
   {
     menuTitle: 'Carbon',
-    systemIcon: TbCloudFilled,
+    systemIcon: CarbonIcon,
     isActive: false,
     menuLinks: [
       {
@@ -74,7 +68,7 @@ export const GetStart: MenuSection[] = [
       {
         Icon: TbTopologyStar3,
         title: 'Scope3Connect',
-        url: '/net-zero/suppliers/Add-Supplier',
+        url: '/supplier',
       },
       {
         Icon: TbLeaf,
@@ -91,7 +85,7 @@ export const GetStart: MenuSection[] = [
   //Levelup GRC
   {
     menuTitle: 'LevelUp GRC',
-    systemIcon: TbShieldCheckFilled,
+    systemIcon: LevelUpGRCIcon,
     isActive: false,
     menuLinks: [
       {
@@ -131,7 +125,7 @@ export const GetStart: MenuSection[] = [
   // Reporting
   {
     menuTitle: 'Insights & Reporting',
-    systemIcon: HiDocumentReport,
+    systemIcon: InsightsReportingIcon,
     isActive: false,
     menuLinks: [
       {
@@ -166,22 +160,21 @@ export const GetStart: MenuSection[] = [
       },
     ],
   },
-
   // Data Foundation
   {
     menuTitle: 'Data Foundation',
-    systemIcon: FaDatabase,
+    systemIcon: DataFoundationIcon,
     isActive: false,
     menuLinks: [
       {
         Icon: TbDatabaseImport,
         title: 'Data Collection',
-        url: '/Data-foundation/data-collection',
+        url: '/data-foundation/data-collection',
       },
       {
         Icon: TbCircleCheck,
         title: 'Data Validation',
-        url: '/net-zero/data-validation',
+        url: '/data-foundation/data-validation',
       },
     ],
   },
@@ -189,7 +182,7 @@ export const GetStart: MenuSection[] = [
   // Document Center
   {
     menuTitle: 'Document Center',
-    systemIcon: TbFoldersFilled,
+    systemIcon: DocumentCenterIcon,
     isActive: false,
     menuLinks: [
       {
@@ -203,7 +196,7 @@ export const GetStart: MenuSection[] = [
   // Green Hub
   {
     menuTitle: 'GreenHub',
-    systemIcon: BiSolidLeaf,
+    systemIcon: GreenHubIcon,
     isActive: false,
     menuLinks: [
       {

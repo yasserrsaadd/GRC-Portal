@@ -1,24 +1,30 @@
+
 import { defineConfig } from "cypress";
+import dotenv from "dotenv";
+dotenv.config(); // loads variables from .env
+
+
+function getEnv(key: string): string {
+  const value = process.env[key];
+  if (!value) {
+    throw new Error(`Environment variable ${key} is not set!`);
+  }
+  return value;
+}
 
 export default defineConfig({
-  component: {
-    devServer: {
-      framework: "next",
-      bundler: "webpack",
-    },
-    supportFile: "cypress/support/component.ts",
-    indexHtmlFile: "cypress/support/component-index.html",
-    viewportWidth: 1280,
-    viewportHeight: 720,
-  },
-
   e2e: {
-    setupNodeEvents(on, config) {
-      // implement node event listeners here
-
+    baseUrl: getEnv("LOCAL_URL"), // For Local URL
+    // baseUrl: getEnv("STAGING_URL"), // For Staging URL
+    env: {
+      E2E_EMAIL: getEnv("E2E_EMAIL"),
+      E2E_PASSWORD: getEnv("E2E_PASSWORD")
     },
-
-      baseUrl: "http://localhost:3000", // ✅ your local dev server URL
-
+    setupNodeEvents(on, config) {
+      // Add plugins or event listeners here if needed
+      return config;
+    },
   },
+  viewportWidth: 1280,
+  viewportHeight: 720,
 });

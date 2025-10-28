@@ -1,11 +1,8 @@
 'use client';
 
-import { NavUser } from '@/components/nav-user';
-import { ThemeToggle } from '@/components/theme-toggle';
 import {
   Sidebar,
   SidebarContent,
-  SidebarFooter,
   SidebarGroup,
   SidebarGroupContent,
   SidebarHeader,
@@ -90,21 +87,13 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
             </SidebarGroupContent>
           </SidebarGroup>
         </SidebarContent>
-        <SidebarFooter>
-          <SidebarMenu>
-            <SidebarMenuItem>
-              <ThemeToggle />
-            </SidebarMenuItem>
-          </SidebarMenu>
-          <NavUser user={user} />
-        </SidebarFooter>
       </Sidebar>
 
       {/* This is the second sidebar */}
       {/* We disable collapsible and let it fill remaining space */}
       <Sidebar collapsible="none" className="hidden flex-1 md:flex">
-        <SidebarHeader className="gap-3.5 border-b p-2 h-[50px]">
-          <div className="flex w-full items-center justify-between">
+        <SidebarHeader className="gap-3.5 border-b p-2 h-[64px]">
+          <div className="flex w-full h-full items-center justify-between">
             <div className="text-foreground text-base font-bold text-nowrap">
               {activeItem?.menuTitle}
             </div>

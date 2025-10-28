@@ -21,3 +21,4 @@ export type {
 } from './esg.types';
 export type { PopupActionCallbacks, PopupActionResult, PopupBodyProps, PopupButtonProps, PopupButtonSize, PopupButtonVariant, PopupConfig, PopupContextValue, PopupCustomClasses, PopupFooterAlign, PopupFooterProps, PopupHeaderProps, PopupItem, PopupOptions, PopupPosition, PopupSize, PopupStackBehavior, PopupType } from './popup.types';
 export type { CompanyUser, CurrentUser, CurrentUserResponse, Organization, OrganizationUser, OrganizationUserState, Pagination, UserFilters, UserRole, UserSettings, UsersListResponse, UsersResponse } from './user.types';
+export * from './pdf-viewer.types';

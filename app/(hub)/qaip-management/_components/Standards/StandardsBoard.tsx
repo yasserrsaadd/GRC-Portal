@@ -10,9 +10,9 @@ function StandardsBoard() {
       {data.map((card, i) => (
         <div
           key={i}
-          className="border-l-4 rounded-lg border-accent bg-[#FAFBFA] dark:bg-[#161616] p-5 text-center flex flex-col gap-3"
+          className="border-l-4 rounded-lg border-primary bg-[#FAFBFA] dark:bg-transparent p-5 text-center flex flex-col gap-3"
         >
-          <p className="text-3xl font-semibold text-accent">
+          <p className="text-3xl font-semibold text-primary">
             {card.value}
             {card.symb}
           </p>

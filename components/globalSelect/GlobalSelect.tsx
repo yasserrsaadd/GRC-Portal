@@ -1,0 +1,50 @@
+
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import React from "react";
+
+interface GlobalSelectProps {
+  label: string;
+  items: Array<{ value: string ; itemName: React.ReactNode }>;
+  placeholder?: string;
+  value?: string ;
+  onChange?: (val: string) => void;
+  required?: boolean;
+}
+
+const GlobalSelect: React.FC<GlobalSelectProps> = ({
+  label,
+  items,
+  placeholder = "Select...",
+  value,
+  onChange,
+  required = false,
+}) => {
+  return (
+    <div className="w-full">
+      <label className="text-base mb-1 block">{label} {required && <span className="text-danger">*</span>} </label>
+      <Select
+        onValueChange={onChange}
+        value={value}
+      >
+        <SelectTrigger className="w-full border- mt-2 border-border-strong">
+          <SelectValue placeholder={placeholder} />
+        </SelectTrigger>
+        <SelectContent className="border-border-strong bg-bg-1">
+          {items.map((item) => (
+            <SelectItem className="hover:bg-selection-bg" key={item.value} value={item.value}>
+              {item.itemName}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
+    </div>
+  );
+};
+
+export default GlobalSelect

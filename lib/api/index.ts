@@ -1,36 +1,37 @@
-import type { IRequests } from "../types/request.types";
-import Audit from "./audit";
+import type { IRequests } from '../types/request.types';
+import Audit from './audit';
 // Import all API services
-import Auth from "./auth";
-import BoardGovernance from "./board-governance";
-import ChainSight from "./chain-sight";
-import Chatbot from "./chatbot";
-import Connectors from "./connectors";
-import CSRD from "./csrd";
-import DataQuality from "./data-quality";
-import Decarbonization from "./decarbonization";
-import DecisionSight from "./decision-sight";
-import DocumentAnalyzer from "./document-analyzer";
-import DocVault from "./docvault";
-import EmissionFactorSearch from "./emission-factor-search";
-import FinanceGuard from "./finance-guard";
-import GenAI from "./genai";
-import ISSB from "./issb";
-import LLMDeployment from "./llm-deployment";
-import Notification from "./notification";
-import PCAF from "./pcaf";
-import PDFExtraction from "./pdf-extraction";
-import PredictEmission from "./predict-emission";
-import ReportSystem from "./report-system";
-import S1 from "./s1";
-import S2 from "./s2";
-import S2Debug from "./s2-debug";
-import S3 from "./s3";
-import StrategyManagement from "./strategy-management";
-import Support from "./support";
-import Sustain360 from "./sustain360";
-import SustainableSupplyChain from "./sustainable-supply-chain";
-import Task from "./task";
+import Auth from './auth';
+import BoardGovernance from './board-governance';
+import ChainSight from './chain-sight';
+import Chatbot from './chatbot';
+import Connectors from './connectors';
+import CSRD from './csrd';
+import DataQuality from './data-quality';
+import Decarbonization from './decarbonization';
+import DecisionSight from './decision-sight';
+import DocumentAnalyzer from './document-analyzer';
+import DocVault from './docvault';
+import EmissionFactorSearch from './emission-factor-search';
+import FinanceGuard from './finance-guard';
+import GenAI from './genai';
+import ISSB from './issb';
+import LLMDeployment from './llm-deployment';
+import Notification from './notification';
+import PCAF from './pcaf';
+import PDFExtraction from './pdf-extraction';
+import PredictEmission from './predict-emission';
+import ReportSystem from './report-system';
+import S1 from './s1';
+import S2 from './s2';
+import S2Debug from './s2-debug';
+import S3 from './s3';
+import StrategyManagement from './strategy-management';
+import Support from './support';
+import Sustain360 from './sustain360';
+import SustainableSupplyChain from './sustainable-supply-chain';
+import Task from './task';
+import TimeTracking from './time-tracking';
 
 export const Requests: IRequests = {
   Auth: new Auth(),
@@ -64,6 +65,7 @@ export const Requests: IRequests = {
   FinanceGuard: new FinanceGuard(),
   EmissionFactorSearch: new EmissionFactorSearch(),
   Audit: new Audit(),
+  TimeTracking: new TimeTracking(),
 };
 
 export default Requests;

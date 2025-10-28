@@ -18,7 +18,6 @@ const LaunchPad = () => {
           activeCategory={activeCategory}
           setActiveCategory={setActiveCategory}
         />
-
     </div>
   )
 }
