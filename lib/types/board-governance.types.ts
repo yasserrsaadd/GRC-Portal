@@ -19,4 +19,11 @@ export interface Document {
   size: number;
   pages: number;
   uploadDate: Date;
+  // Optional fields for document details
+  status?: string;
+  confidentiality?: string;
+  readingDeadline?: Date;
+  category?: string;
+  tags?: string[];
+  uploadedBy?: string;
 }

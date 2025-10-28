@@ -1,13 +1,7 @@
 'use client';
 
 import { Button } from '@/components/ui/button';
-import {
-  Dialog,
-  DialogContent,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from '@/components/ui/dialog';
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
@@ -105,7 +99,7 @@ export function UploadDocumentForm({
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="lg:max-w-md max-h-[90%] overflow-y-auto bg-bg-light">
+      <DialogContent className="lg:max-w-2xl max-h-[90%] overflow-y-auto bg-bg-light border-border-muted">
         <DialogHeader>
           <DialogTitle>Upload Document</DialogTitle>
         </DialogHeader>
@@ -116,8 +110,9 @@ export function UploadDocumentForm({
               id="name"
               value={formData.name}
               onChange={(e) => setFormData((prev) => ({ ...prev, name: e.target.value }))}
-              placeholder="Enter document name"
+              placeholder="Enter document name (e.g, Audit Meeting - 30 Oct 2025)"
               required
+              className="border-border-muted focus-visible:ring-0"
             />
           </div>
 
@@ -127,8 +122,9 @@ export function UploadDocumentForm({
               id="description"
               value={formData.description}
               onChange={(e) => setFormData((prev) => ({ ...prev, description: e.target.value }))}
-              placeholder="Enter description"
+              placeholder="Enter description (optional)"
               rows={3}
+              className="border-border-muted focus-visible:ring-0"
             />
           </div>
 
@@ -168,14 +164,14 @@ export function UploadDocumentForm({
             </div>
           )}
 
-          <DialogFooter className="flex justify-between">
+          <div className="flex justify-between">
             <Button type="button" variant="outline" onClick={onClose}>
               Cancel
             </Button>
             <Button type="submit" disabled={!formData.name.trim() || !formData.file}>
               Upload
             </Button>
-          </DialogFooter>
+          </div>
         </form>
       </DialogContent>
     </Dialog>

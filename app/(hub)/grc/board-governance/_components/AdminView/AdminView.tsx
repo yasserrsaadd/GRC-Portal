@@ -1,11 +1,6 @@
 'use client';
 
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Plus, Search } from 'lucide-react';
-import { useState } from 'react';
-import { HiClipboardDocumentCheck, HiDocumentText } from 'react-icons/hi2';
-
 import {
   Dialog,
   DialogContent,
@@ -14,10 +9,13 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog';
+import { Input } from '@/components/ui/input';
 import { Committee, Document } from '@/lib/types/board-governance.types';
-import { Edit, Trash2 } from 'lucide-react';
+import { Edit, Plus, Search, Trash2 } from 'lucide-react';
+import { useState } from 'react';
 import { BiSolidDashboard, BiSolidShield } from 'react-icons/bi';
 import { HiUsers } from 'react-icons/hi';
+import { HiClipboardDocumentCheck, HiDocumentText } from 'react-icons/hi2';
 import { CommitteeForm } from './CommitteeForm';
 import { DocumentsList } from './DocumentsList';
 import { UploadDocumentForm } from './UploadDocumentForm';
@@ -116,10 +114,10 @@ function AdminView() {
       {/* Search Bar */}
       <div className="mb-5">
         <div className="relative">
-          <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+          <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-text-subtle" />
           <Input
             placeholder="Search documents..."
-            className="pl-10"
+            className="pl-10 focus-visible:ring-0 bg-bg-light border-2 border-border-muted py-5"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
           />
@@ -129,12 +127,13 @@ function AdminView() {
       <div className="grid lg:grid-cols-[350px_1fr] gap-5">
         {/* Categories */}
         <div className="border-2 border-border-muted bg-bg-light p-5 rounded-md space-y-4">
+          <h4 className="font-semibold">Categories</h4>
           {/* all docs card */}
           <div
             className={`border border-border-muted bg-bg-light hover:border-primary hover:bg-[#E7F3F4] dark:hover:bg-transparent p-4 rounded-md flex items-center justify-between cursor-pointer transition-colors ${
               selectedCommitteeId === null
-                ? 'border-primary bg-[#E7F3F4]'
-                : 'hover:border-primary hover:bg-[#E7F3F4]'
+                ? 'border-primary bg-primary/10'
+                : 'hover:border-primary hover:bg-[#E7F3F4] dark:hover:bg-transparent'
             }`}
             onClick={() => handleCommitteeClick(null)}
           >
@@ -157,8 +156,8 @@ function AdminView() {
               return (
                 <div
                   key={committee.id}
-                  className={`relative border border-border-muted bg-bg-light hover:border-primary hover:bg-[#E7F3F4] p-4 rounded-md flex items-center justify-between cursor-pointer hover:bg-accent group transition-colors ${
-                    selectedCommitteeId === committee.id ? 'bg-[#E7F3F4]' : ''
+                  className={`relative border border-border-muted bg-bg-light hover:border-primary hover:bg-[#E7F3F4] dark:hover:bg-transparent p-4 rounded-md flex items-center justify-between cursor-pointer hover:bg-accent group transition-colors ${
+                    selectedCommitteeId === committee.id ? 'border-primary bg-primary/10' : ''
                   }`}
                   onClick={() => handleCommitteeClick(committee.id)}
                 >
@@ -219,7 +218,11 @@ function AdminView() {
             <h3 className="text-lg font-semibold">
               {selectedCommitteeObj ? selectedCommitteeObj.name : 'All Documents'}
             </h3>
-            {selectedCommitteeObj && <Button onClick={openUpload}>Upload Document</Button>}
+            {selectedCommitteeObj && (
+              <Button onClick={openUpload} className="bg-blue-500 hover:bg-blue-600">
+                + Upload Document
+              </Button>
+            )}
           </div>
           <DocumentsList
             documents={filteredDocuments}
@@ -251,10 +254,10 @@ function AdminView() {
 
       {/* Delete Committee Confirmation */}
       <Dialog open={isDeleteDialogOpen} onOpenChange={setIsDeleteDialogOpen}>
-        <DialogContent>
+        <DialogContent className="bg-bg-light border-border-muted">
           <DialogHeader>
             <DialogTitle>Confirm Delete</DialogTitle>
-            <DialogDescription>
+            <DialogDescription className="text-[17px]">
               Are you sure you want to delete "{committeeToDelete?.name}"? This will also delete all
               associated documents.
             </DialogDescription>
