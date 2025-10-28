@@ -16,14 +16,14 @@ interface StandardsProps {
 
 function Standards({ activeTab = 'gias', onTabChange }: StandardsProps) {
   return (
-    <div className="bg-white dark:bg-[#161616] p-4 border border-subtle rounded-md">
+    <div className="bg-bg-light p-4 border border-border-muted rounded-md">
       <Guide title="Conformance Assessment" />
       <Tabs
         value={activeTab}
         onValueChange={(value) => onTabChange?.(value as StandardsTabType)}
         className="w-full mt-5"
       >
-        <TabsList className="grid h-full w-full gap-5 grid-cols-2 border border-subtle p-2">
+        <TabsList className="grid h-full w-full gap-5 grid-cols-2 border border-border-muted p-2">
           <TabsTrigger value="gias" className={Trigger_Style}>
             GIAS Assessment
           </TabsTrigger>

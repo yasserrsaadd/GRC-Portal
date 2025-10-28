@@ -6,12 +6,12 @@ import {
   HoverCardTrigger,
 } from "@/components/ui/hover-card";
 import { useAlertActions } from '@/context/alert-context';
-import axios from "axios";
 import { CalendarIcon, MailIcon, MapPinIcon, PhoneIcon } from "lucide-react";
 import Image from "next/image";
 import type React from "react";
 import { useEffect, useRef, useState } from "react";
 import { FaUser } from "react-icons/fa";
+import Requests from "@/lib/api";
 
 // Type definitions for the Comments component
 interface User {
@@ -77,43 +77,20 @@ const getErrorMessage = (error: unknown): string => {
   return 'Unknown error occurred';
 };
 
-const ISSB_API_URL = process.env.NEXT_PUBLIC_ISSB_URL;
-const API_URL = process.env.NEXT_PUBLIC_AUTH_URL;
-const AUTH_TOKEN = process.env.NEXT_PUBLIC_TOKEN;
-
 
 const createComment = async (topicId: string, commentText: string): Promise<CreateCommentResponse> => {
-  const response = await axios.post<CreateCommentResponse>(
-    `${ISSB_API_URL}/api/v1/topics/${topicId}/comments`,
-    {
-      comment_text: commentText
-    },
-    {
-      headers: {
-        'Content-Type': 'application/json',
-        'Authorization': `Bearer ${AUTH_TOKEN}`,
-      },
-    }
-  );
+  const response = await Requests.ISSB.createComment(topicId, commentText);
 
   if (response.status !== 200 && response.status !== 201) {
     throw new Error(`Failed to add comment: ${response.statusText}`);
   }
 
-  return response.data;
+  return response;
 };
 
 const getAllCompanyUsers = async (): Promise<User[]> => {
-  const response = await axios.get<CompanyUsersResponse>(
-    `${API_URL}/organizations/current/users?limit=1000`,
-    {
-      headers: {
-        'Content-Type': 'application/json',
-        'Authorization': `Bearer ${AUTH_TOKEN}`,
-      },
-    }
-  );
-  return response.data.users;
+  const response = await Requests.Auth.getAllCompanyUsers();
+  return response;
 };
 
 function processHTMLForBackend(html: string): string | null {
