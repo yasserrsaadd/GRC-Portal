@@ -11,7 +11,8 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import * as React from "react";
-import type { CategoryRow } from "./types";
+import type { CategoryRow } from "../lib/insights";
+
 
 function formatNumber(n: number) {
   try {
