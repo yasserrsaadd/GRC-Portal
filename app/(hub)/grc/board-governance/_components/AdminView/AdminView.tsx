@@ -126,7 +126,7 @@ function AdminView() {
 
       <div className="grid lg:grid-cols-[350px_1fr] gap-5">
         {/* Categories */}
-        <div className="border-2 border-border-muted bg-bg-light p-5 rounded-md space-y-4">
+        <div className="border-2 border-border-muted bg-bg-light p-5 rounded-md space-y-4 min-h-[600px]">
           <h4 className="font-semibold">Categories</h4>
           {/* all docs card */}
           <div

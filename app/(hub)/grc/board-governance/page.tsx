@@ -7,7 +7,7 @@ const Page = () => {
   const [activeTab, setActiveTab] = useState('admin');
 
   return (
-    <div className="mt-10 p-5">
+    <div className="mt-5 p-5 h-full">
       <div className="flex items-center justify-between md:justify-start gap-20 mb-6">
         <h2 className="text-primary text-xl md:text-3xl font-bold">Board Governance</h2>
 

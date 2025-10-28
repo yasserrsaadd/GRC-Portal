@@ -13,6 +13,13 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
+import {
+  committees,
+  frequencyOptions,
+  sampleChairs,
+  sampleMembers,
+  visibilityOptions,
+} from '@/data/BoardGovernance';
 import { Committee } from '@/lib/types/board-governance.types';
 import clsx from 'clsx';
 import { useEffect, useState } from 'react';
@@ -26,6 +33,13 @@ interface CommitteeFormProps {
   committee?: Committee | null;
   onSubmit: (committeeData: Omit<Committee, 'id'> | Committee) => void;
 }
+
+const icons = [
+  { value: 'Shield', label: 'Shield' },
+  { value: 'Users', label: 'Users' },
+  { value: 'Dashboard', label: 'Dashboard' },
+  { value: 'Document Check', label: 'Document Check' },
+];
 
 export function CommitteeForm({ isOpen, onClose, committee, onSubmit }: CommitteeFormProps) {
   const isEdit = !!committee;
@@ -110,9 +124,6 @@ export function CommitteeForm({ isOpen, onClose, committee, onSubmit }: Committe
     'Document Check': <HiClipboardDocumentCheck className="h-8 w-8 text-primary" />,
   };
 
-  const sampleChairs = ['Aya Marei', 'Ahmed Ali', 'Alaa Ahmed', 'Mohamed Hassan'];
-  const sampleMembers = ['Aya Marei', 'Mohamed Ali', 'Alaa Mohamed', 'Mohamed Hassan'];
-
   const memberOptions = sampleMembers.map((name) => ({
     value: name,
     label: name,
@@ -122,7 +133,7 @@ export function CommitteeForm({ isOpen, onClose, committee, onSubmit }: Committe
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="lg:max-w-2xl max-h-[90%] overflow-y-auto bg-bg-light">
+      <DialogContent className="lg:max-w-2xl max-h-[90%] overflow-y-auto bg-bg-light border-border-muted">
         <DialogHeader>
           <DialogTitle>{isEdit ? 'Edit Committee' : 'Add New Committee'}</DialogTitle>
         </DialogHeader>
@@ -136,11 +147,12 @@ export function CommitteeForm({ isOpen, onClose, committee, onSubmit }: Committe
               value={formData.name}
               onChange={(e) => handleInputChange('name', e.target.value)}
               placeholder="Enter committee name"
-              className={clsx({ 'border-red-500 focus-visible:ring-red-500': errors.name })}
+              className={clsx('border-border-muted focus-visible:ring-0', {
+                'border-red-500 focus-visible:ring-red-500': errors.name,
+              })}
             />
             {errors.name && <p className="text-sm text-red-500">{errors.name}</p>}
           </div>
-
           <div className="space-y-2">
             <Label htmlFor="type">
               Committee Type <span className="text-red-500">*</span>
@@ -151,56 +163,67 @@ export function CommitteeForm({ isOpen, onClose, committee, onSubmit }: Committe
             >
               <SelectTrigger
                 id="type"
-                className={clsx('w-full', {
+                className={clsx('w-full border-border-muted text-text-subtle', {
                   'border-red-500 focus-visible:ring-red-500': errors.type,
                 })}
               >
-                <SelectValue placeholder="Select committee type" />
+                <SelectValue className="text-text-muted" placeholder="Select committee type" />
               </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="Audit Committee">Audit Committee</SelectItem>
-                <SelectItem value="HR Committee">HR Committee</SelectItem>
-                <SelectItem value="Operations Committee">Operations Committee</SelectItem>
-                <SelectItem value="Governance Committee">Governance Committee</SelectItem>
-                <SelectItem value="Finance Committee">Finance Committee</SelectItem>
-                <SelectItem value="General Committee">General Committee</SelectItem>
+              <SelectContent className="bg-bg-light border-border-subtle">
+                {committees.map((item, i) => (
+                  <SelectItem
+                    key={i}
+                    value={item.value}
+                    className="cursor-pointer hover:text-primary"
+                  >
+                    {item.label}
+                  </SelectItem>
+                ))}
               </SelectContent>
             </Select>
             {errors.type && <p className="text-sm text-red-500">{errors.type}</p>}
           </div>
-
           <div className="space-y-2">
             <Label htmlFor="icon">Committee Icon</Label>
             <Select
               value={formData.icon}
               onValueChange={(value) => handleInputChange('icon', value)}
             >
-              <SelectTrigger id="icon" className="w-full">
-                <SelectValue placeholder="Select icon" />
+              <SelectTrigger id="icon" className="w-full border-border-muted text-text-subtle">
+                <SelectValue className="text-text-muted" placeholder="Select icon" />
               </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="Shield">Shield</SelectItem>
-                <SelectItem value="Users">Users</SelectItem>
-                <SelectItem value="Dashboard">Dashboard</SelectItem>
-                <SelectItem value="Document Check">Document Check</SelectItem>
+              <SelectContent className="bg-bg-light border-border-subtle">
+                {icons.map((icon, i) => (
+                  <SelectItem
+                    key={i}
+                    value={icon.value}
+                    className="cursor-pointer hover:text-primary"
+                  >
+                    {icon.label}
+                  </SelectItem>
+                ))}
               </SelectContent>
             </Select>
           </div>
-
           <div className="space-y-2">
             <Label htmlFor="frequency">Meeting Frequency</Label>
             <Select
               value={formData.frequency}
               onValueChange={(value) => handleInputChange('frequency', value)}
             >
-              <SelectTrigger id="frequency" className="w-full">
+              <SelectTrigger id="frequency" className="w-full border-border-muted text-text-subtle">
                 <SelectValue placeholder="Select frequency" />
               </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="Monthly">Monthly</SelectItem>
-                <SelectItem value="Quarterly">Quarterly</SelectItem>
-                <SelectItem value="Annually">Annually</SelectItem>
-                <SelectItem value="Bi-weekly">Bi-weekly</SelectItem>
+              <SelectContent className="bg-bg-light border-border-subtle">
+                {frequencyOptions.map((opt, i) => (
+                  <SelectItem
+                    key={i}
+                    value={opt.value}
+                    className="cursor-pointer hover:text-primary"
+                  >
+                    {opt.label}
+                  </SelectItem>
+                ))}
               </SelectContent>
             </Select>
           </div>
@@ -215,15 +238,19 @@ export function CommitteeForm({ isOpen, onClose, committee, onSubmit }: Committe
             >
               <SelectTrigger
                 id="chair"
-                className={clsx('w-full', {
+                className={clsx('w-full border-border-muted text-text-subtle', {
                   'border-red-500 focus-visible:ring-red-500': errors.chair,
                 })}
               >
                 <SelectValue placeholder="Select chairperson" />
               </SelectTrigger>
-              <SelectContent>
+              <SelectContent className="bg-bg-light border-border-subtle">
                 {sampleChairs.map((chair) => (
-                  <SelectItem key={chair} value={chair}>
+                  <SelectItem
+                    key={chair}
+                    value={chair}
+                    className="cursor-pointer hover:text-primary"
+                  >
                     {chair}
                   </SelectItem>
                 ))}
@@ -231,24 +258,31 @@ export function CommitteeForm({ isOpen, onClose, committee, onSubmit }: Committe
             </Select>
             {errors.chair && <p className="text-sm text-red-500">{errors.chair}</p>}
           </div>
-
           <div className="space-y-2">
             <Label htmlFor="confidentiality">Confidentiality Level</Label>
             <Select
               value={formData.confidentiality}
               onValueChange={(value) => handleInputChange('confidentiality', value)}
             >
-              <SelectTrigger id="confidentiality" className="w-full">
+              <SelectTrigger
+                id="confidentiality"
+                className="w-full border-border-muted text-text-muted"
+              >
                 <SelectValue placeholder="Select level" />
               </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="Public">Public</SelectItem>
-                <SelectItem value="Internal">Internal</SelectItem>
-                <SelectItem value="Confidential">Confidential</SelectItem>
+              <SelectContent className="bg-bg-light border-border-subtle">
+                {visibilityOptions.map((opt, i) => (
+                  <SelectItem
+                    key={i}
+                    value={opt.value}
+                    className="cursor-pointer hover:text-primary"
+                  >
+                    {opt.label}
+                  </SelectItem>
+                ))}
               </SelectContent>
             </Select>
           </div>
-
           <div className="space-y-2">
             <Label htmlFor="members">Committee Members</Label>
             <MultiSelect
@@ -258,7 +292,6 @@ export function CommitteeForm({ isOpen, onClose, committee, onSubmit }: Committe
               placeholder="Select members..."
             />
           </div>
-
           <div className="space-y-2">
             <Label htmlFor="description">
               Description & Purpose <span className="text-red-500">*</span>
@@ -269,32 +302,36 @@ export function CommitteeForm({ isOpen, onClose, committee, onSubmit }: Committe
               onChange={(e) => handleInputChange('description', e.target.value)}
               placeholder="Enter description and purpose"
               rows={4}
-              className={clsx({ 'border-red-500 focus-visible:ring-red-500': errors.description })}
+              className={clsx('border-border-muted focus-visible:ring-0', {
+                'border-red-500 focus-visible:ring-red-500': errors.description,
+              })}
             />
             {errors.description && <p className="text-sm text-red-500">{errors.description}</p>}
           </div>
-
           {/* Preview */}
           <div className="space-y-2">
             <Label>Preview</Label>
-            <div className="border border-border-muted bg-bg-light p-4 rounded-md flex items-center justify-between">
+            <div className="border border-border-muted bg-primary/10 p-4 rounded-md flex items-center justify-between">
               <div className="flex items-center space-x-3">
-                {selectedIcon}
+                <div className="p-2 bg-bg-3 rounded-lg"> {selectedIcon}</div>
                 <div>
                   <h4 className="font-semibold">{formData.name || 'Committee Name'}</h4>
-                  <p className="text-sm text-muted-foreground">
+                  <p className="text-sm text-text-muted">
                     {formData.type || 'Type'} • {formData.frequency || 'Frequency'}
                   </p>
-                  <p className="text-sm">Chair: {formData.chair || 'Chairperson'}</p>
+                  <p className="text-sm text-text-muted">
+                    Chair: {formData.chair || 'Chairperson'}
+                  </p>
                 </div>
               </div>
               <div className="text-right">
-                <div className="text-2xl font-bold">{formData.members?.length || 0}</div>
-                <p className="text-xs text-muted-foreground">Members</p>
+                <div className="text-xl font-semibold text-center">
+                  {formData.members?.length || 0}
+                </div>
+                <p className="text-xs text-text-muted">Members</p>
               </div>
             </div>
           </div>
-
           <div className="flex justify-between">
             <Button type="button" variant="outline" onClick={onClose}>
               Cancel
