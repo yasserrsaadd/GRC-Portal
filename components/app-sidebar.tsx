@@ -1,11 +1,8 @@
 'use client';
 
-import { NavUser } from '@/components/nav-user';
-import { ThemeToggle } from '@/components/theme-toggle';
 import {
   Sidebar,
   SidebarContent,
-  SidebarFooter,
   SidebarGroup,
   SidebarGroupContent,
   SidebarHeader,
@@ -90,14 +87,6 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
             </SidebarGroupContent>
           </SidebarGroup>
         </SidebarContent>
-        <SidebarFooter>
-          <SidebarMenu>
-            <SidebarMenuItem>
-              <ThemeToggle />
-            </SidebarMenuItem>
-          </SidebarMenu>
-          <NavUser user={user} />
-        </SidebarFooter>
       </Sidebar>
 
       {/* This is the second sidebar */}
