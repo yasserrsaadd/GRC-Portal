@@ -59,9 +59,7 @@ export default function SettingsPage() {
           ))}
         </div>
 
-        <div className="p-6 bg-bg-light rounded-xl border border-border-muted">
-          {activeRoleBasedSection?.component}
-        </div>
+        {activeRoleBasedSection?.component}
       </div>
     ) },
     { value: 'company-settings', label: 'Company Settings', content: (
@@ -90,7 +88,7 @@ export default function SettingsPage() {
 
   return (
     <div className="p-6 bg-bg min-h-screen">
-      <Tabs defaultValue="company-settings" className="w-full">
+      <Tabs defaultValue="role-based-access" className="w-full">
         <div>
           <TabsList className="flex w-full gap-2 p-3 bg-bg-light h-full border-2 border-border-muted rounded-xl">
             {tabs.map((t) => (
