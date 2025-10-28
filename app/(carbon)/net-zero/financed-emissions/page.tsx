@@ -34,11 +34,11 @@ const FinancedEmissionsView = () => {
       </div>
 
       <div className="pb-8">
-        <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-          <TabsList className="flex flex-row justify-center md:justify-around gap-2 p-2 mb-6 rounded-xl shadow-lg bg-background border h-auto flex-wrap">
+        <Tabs value={activeTab} onValueChange={setActiveTab}>
+          <TabsList className="w-full flex border-[#E5E7EB] flex-row justify-center md:justify-around gap-2 p-2 mb-6 rounded-xl shadow-lg bg-background border h-auto flex-wrap">
             <TabsTrigger
               value="ProfileAnalysis"
-              className={`flex flex-row justify-start items-center gap-2 text-base rounded-lg font-normal transition-colors data-[state=active]:bg-primary/10 data-[state=active]:text-primary data-[state=inactive]:text-muted-foreground data-[state=inactive]:bg-muted ${activeTab === "ProfileAnalysis"
+              className={`w-ful flex flex-row justify-start items-center gap-2 text-base rounded-lg font-normal transition-colors data-[state=active]:bg-primary/10 data-[state=active]:text-primary data-[state=inactive]:text-muted-foreground data-[state=inactive]:bg-muted ${activeTab === "ProfileAnalysis"
                 ? "bg-primary/10 text-primary"
                 : "bg-muted text-muted-foreground"
                 }`}

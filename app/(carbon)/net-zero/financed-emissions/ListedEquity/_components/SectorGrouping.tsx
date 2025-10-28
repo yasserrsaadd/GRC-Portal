@@ -13,8 +13,6 @@ import {
 import { Button } from "@/components/ui/button";
 import { Trash2, FileSpreadsheet, FileText } from "lucide-react";
 import { Requests } from "@/lib/api/index";
-const API_URL = process.env.NEXT_PUBLIC_PCAF_URL;
-const AUTH_TOKEN = process.env.NEXT_PUBLIC_TOKEN;
 
 interface Holding {
   company: string;
@@ -256,10 +254,10 @@ const SectorGrouping = () => {
                     handleSectorDataChange(sectorIndex, "sector", value)
                   }
                 >
-                  <SelectTrigger id={`sector-${sectorIndex}`}>
+                  <SelectTrigger className="w-[200px] border-[#E5E7EB]" id={`sector-${sectorIndex}`}>
                     <SelectValue placeholder="Select a sector" />
                   </SelectTrigger>
-                  <SelectContent className="bg-white">
+                  <SelectContent className="bg-white border-[#E5E7EB]">
                     <SelectItem value="Technology">Technology</SelectItem>
                     <SelectItem value="Healthcare">Healthcare</SelectItem>
                     <SelectItem value="Finance">Finance</SelectItem>
@@ -296,6 +294,7 @@ const SectorGrouping = () => {
                       e.target.value
                     )
                   }
+                  className="border-[#E5E7EB]"
                 />
               </div>
               <div>
@@ -314,6 +313,7 @@ const SectorGrouping = () => {
                       e.target.value
                     )
                   }
+                  className="border-[#E5E7EB]"
                 />
               </div>
               <div>
@@ -331,6 +331,7 @@ const SectorGrouping = () => {
                       e.target.value
                     )
                   }
+                  className="border-[#E5E7EB]"
                 />
                 <p className="text-xs text-gray-500 mt-1">
                   For EVIC calculation
@@ -346,10 +347,10 @@ const SectorGrouping = () => {
                     handleSectorDataChange(sectorIndex, "subSectorFocus", value)
                   }
                 >
-                  <SelectTrigger id={`subsector-${sectorIndex}`}>
+                  <SelectTrigger className="w-full border-[#E5E7EB]" id={`subsector-${sectorIndex}`}>
                     <SelectValue placeholder="Select a technology" />
                   </SelectTrigger>
-                  <SelectContent className="bg-white">
+                  <SelectContent className="bg-white border-[#E5E7EB]">
                     <SelectItem value="Software">Software</SelectItem>
                     <SelectItem value="Hardware">Hardware</SelectItem>
                     <SelectItem value="Semiconductors">Semiconductors</SelectItem>
@@ -375,10 +376,10 @@ const SectorGrouping = () => {
                     )
                   }
                 >
-                  <SelectTrigger id={`data-avail-${sectorIndex}`}>
+                  <SelectTrigger className="w-full border-[#E5E7EB]" id={`data-avail-${sectorIndex}`}>
                     <SelectValue placeholder="Select availability" />
                   </SelectTrigger>
-                  <SelectContent className="bg-white">
+                  <SelectContent className="bg-white border-[#E5E7EB]">
                     <SelectItem value="High (> 75% report)">
                       High (&#62; 75% report)
                     </SelectItem>
@@ -401,10 +402,10 @@ const SectorGrouping = () => {
                     handleSectorDataChange(sectorIndex, "bondEquityMix", value)
                   }
                 >
-                  <SelectTrigger id={`bond-equity-${sectorIndex}`}>
+                  <SelectTrigger className="w-[200px] border-[#E5E7EB]" id={`bond-equity-${sectorIndex}`}>
                     <SelectValue placeholder="Select mix" />
                   </SelectTrigger>
-                  <SelectContent className="bg-white">
+                  <SelectContent className="bg-white border-[#E5E7EB]">
                     <SelectItem value="100% Equity">100% Equity</SelectItem>
                     <SelectItem value="75% Equity / 25% Bond">
                       75% Equity / 25% Bond
@@ -426,7 +427,7 @@ const SectorGrouping = () => {
             </p>
             <div className="flex flex-col gap-4">
               <h3 className="text-xl font-bold">Major Holdings (Optional)</h3>
-              <div className="border rounded-lg overflow-x-auto">
+              <div className="border border-[#d5d5d5] rounded-lg overflow-x-auto">
                 <table className="w-full">
                   <thead className="bg-gray-50 dark:bg-gray-800">
                     <tr>
@@ -453,6 +454,7 @@ const SectorGrouping = () => {
                                 e.target.value
                               )
                             }
+                            className="border-[#E5E7EB]"
                           />
                         </td>
                         <td className="px-4 py-2">
@@ -467,6 +469,7 @@ const SectorGrouping = () => {
                                 e.target.value
                               )
                             }
+                            className="border-[#E5E7EB]"
                           />
                         </td>
                         <td className="px-4 py-2">
@@ -481,6 +484,7 @@ const SectorGrouping = () => {
                                 e.target.value
                               )
                             }
+                            className="border-[#E5E7EB]"
                           />
                         </td>
                         <td className="px-4 py-2">
@@ -495,6 +499,7 @@ const SectorGrouping = () => {
                                 e.target.value
                               )
                             }
+                            className="border-[#E5E7EB]"
                           />
                         </td>
                         <td className="px-4 py-2">
@@ -509,10 +514,10 @@ const SectorGrouping = () => {
                               )
                             }
                           >
-                            <SelectTrigger>
+                            <SelectTrigger className="w-full border-[#E5E7EB]">
                               <SelectValue placeholder="Select source" />
                             </SelectTrigger>
-                            <SelectContent className="bg-white">
+                            <SelectContent className="bg-white border-[#E5E7EB]">
                               <SelectItem value="Reported">Reported</SelectItem>
                               <SelectItem value="Estimated">Estimated</SelectItem>
                             </SelectContent>
@@ -571,10 +576,10 @@ const SectorGrouping = () => {
               value={primaryDataSource}
               onValueChange={setPrimaryDataSource}
             >
-              <SelectTrigger id="primary-data-source">
+              <SelectTrigger className="w-full border-[#E5E7EB]" id="primary-data-source">
                 <SelectValue placeholder="Select a source" />
               </SelectTrigger>
-              <SelectContent className="bg-white">
+              <SelectContent className="bg-white border-[#E5E7EB]">
                 <SelectItem value="CDP (Carbon Disclosure Project)">
                   CDP (Carbon Disclosure Project)
                 </SelectItem>
@@ -589,10 +594,10 @@ const SectorGrouping = () => {
               Reporting Year <span className="text-red-500">*</span>
             </Label>
             <Select value={reportingYear} onValueChange={setReportingYear}>
-              <SelectTrigger id="reporting-year">
+              <SelectTrigger className="w-full border-[#E5E7EB]" id="reporting-year">
                 <SelectValue placeholder="Select a year" />
               </SelectTrigger>
-              <SelectContent className="bg-white">
+              <SelectContent className="bg-white border-[#E5E7EB]">
                 <SelectItem value="2023 (Latest Available)">
                   2023 (Latest Available)
                 </SelectItem>
@@ -610,6 +615,7 @@ const SectorGrouping = () => {
               placeholder="Year-end values"
               value={evicAlignment}
               onChange={(e) => setEvicAlignment(e.target.value)}
+              className="border-[#E5E7EB]"
             />
             <p className="text-xs text-gray-500 mt-1">
               Must match emissions reporting period
@@ -623,10 +629,10 @@ const SectorGrouping = () => {
               value={missingDataTreatment}
               onValueChange={setMissingDataTreatment}
             >
-              <SelectTrigger id="missing-data">
+              <SelectTrigger className="w-full border-[#E5E7EB]" id="missing-data">
                 <SelectValue placeholder="Select a treatment" />
               </SelectTrigger>
-              <SelectContent className="bg-white">
+              <SelectContent className="bg-white border-[#E5E7EB]">
                 <SelectItem value="Use Sector Average">
                   Use Sector Average
                 </SelectItem>

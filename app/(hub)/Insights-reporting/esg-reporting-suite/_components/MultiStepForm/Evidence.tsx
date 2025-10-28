@@ -1,20 +1,19 @@
-import axios from "axios";
-import type React from "react";
-import { useEffect, useMemo, useState } from "react";
-import { TbXboxXFilled } from "react-icons/tb";
 import { MultiSelect } from "@/components/Multiselect";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import type { 
-  CompanyUsersResponse, 
-  DocVaultUploadResponse,
-  EvidenceApiResponse,EvidenceProps, 
+import { useAlertActions } from '@/context/alert-context';
+import Requests from "@/lib/api";
+import type {
+  EvidenceProps,
   FileUploadData,
-  UserOption} from "@/lib/types";
+  UserOption
+} from "@/lib/types";
 import type { CompanyUser } from '@/lib/types/esg.types';
 import { DeleteIcon, FileSavedIcon, UploadFileIcon } from "@/public/assets/icons";
-import { useAlertActions } from '@/context/alert-context';
+import type React from "react";
+import { useEffect, useMemo, useState } from "react";
+import { TbXboxXFilled } from "react-icons/tb";
 
 // Helper function to safely extract error message
 const getErrorMessage = (error: unknown): string => {
@@ -28,13 +27,6 @@ const getErrorMessage = (error: unknown): string => {
   return 'Unknown error occurred';
 };
 
-
-
-const ISSB_API_URL = process.env.NEXT_PUBLIC_ISSB_URL;
-const AUTH_TOKEN = process.env.NEXT_PUBLIC_TOKEN;
-const DOCVAULT = process.env.NEXT_PUBLIC_DOCVAULT_URL;
-const AUTH_API = process.env.NEXT_PUBLIC_AUTH_URL;
-
 const Evidence = ({ topicId, evidences: initialEvidences }: EvidenceProps) => {
   const [inputName, setInputName] = useState<string>("");
   const [url, setUrl] = useState<string>("");
@@ -43,9 +35,6 @@ const Evidence = ({ topicId, evidences: initialEvidences }: EvidenceProps) => {
   const [selectedCollaborators, setSelectedCollaborators] = useState<string[]>([]);
   const [evidences, setEvidences] = useState(initialEvidences || []);
   const { addAlert } = useAlertActions();
-
-  const docVaultBaseUrl = DOCVAULT;
-  const baseUrl = ISSB_API_URL;
 
   // Handle file upload to DocVault
   const handleFileUpload = async (file: File, tempId: string, currentFiles: FileUploadData[]): Promise<void> => {
@@ -68,45 +57,21 @@ const Evidence = ({ topicId, evidences: initialEvidences }: EvidenceProps) => {
     });
     console.log("Starting upload for:", file.name);
 
-    if (!AUTH_TOKEN) {
-      addAlert({ type: 'error', title: 'Authorization Error', description: 'Authorization token is missing', duration: 3000 });
-      setFiles((prevFiles) => {
-        const updatedFiles = [...prevFiles];
-        updatedFiles[fileIndex] = {
-          ...updatedFiles[fileIndex],
-          loading: false,
-        };
-        return updatedFiles;
-      });
-      return;
-    }
-
     const formData = new FormData();
     formData.append("file", file);
 
     try {
-      const response = await axios.post<DocVaultUploadResponse>(
-        `${docVaultBaseUrl}/files/upload`,
-        formData,
-        {
-          headers: {
-            Authorization: `Bearer ${AUTH_TOKEN}`,
-            "Name": file.name,
-          },
-        }
-      );
-      const { data } = response.data;
-      console.log("Upload Response for", file.name, ":", response.data);
+      const data = await Requests.DocVault.uploadFile(formData, file.name);
 
       setFiles((prevFiles) => {
         const updatedFiles = [...prevFiles];
         updatedFiles[fileIndex] = {
-          name: data.name,
-          id: data.id,
-          mimetype: data.mimetype,
-          size: data.size,
-          created_at: data.created_at,
-          updated_at: data.updated_at,
+          name: data.data.name,
+          id: data.data.id,
+          mimetype: data.data.mimetype,
+          size: data.data.size,
+          created_at: data.data.created_at,
+          updated_at: data.data.updated_at,
           loading: false,
           success: true,
           tempId: tempId,
@@ -160,27 +125,9 @@ const Evidence = ({ topicId, evidences: initialEvidences }: EvidenceProps) => {
       updatedFiles[fileIndex] = { ...updatedFiles[fileIndex], loading: true };
       return updatedFiles;
     });
-    console.log("Starting deletion for:", file.name);
-
-    if (!AUTH_TOKEN) {
-      addAlert({ type: 'error', title: 'Authorization Error', description: 'Authorization token is missing', duration: 3000 });
-      setFiles((prevFiles) => {
-        const updatedFiles = [...prevFiles];
-        updatedFiles[fileIndex] = {
-          ...updatedFiles[fileIndex],
-          loading: false,
-        };
-        return updatedFiles;
-      });
-      return;
-    }
 
     try {
-      await axios.delete(`${docVaultBaseUrl}/files/${file.id}`, {
-        headers: {
-          Authorization: `Bearer ${AUTH_TOKEN}`,
-        },
-      });
+      await Requests.DocVault.deleteFile(file.id!);
 
       // Remove the file from state
       setFiles((prevFiles) => {
@@ -209,20 +156,8 @@ const Evidence = ({ topicId, evidences: initialEvidences }: EvidenceProps) => {
 
   // Handle evidence deletion
   const handleEvidenceDelete = async (evidenceId: string): Promise<void> => {
-    if (!AUTH_TOKEN) {
-      addAlert({ type: 'error', title: 'Authorization Error', description: 'Authorization token is missing', duration: 3000 });
-      return;
-    }
-
     try {
-      await axios.delete(
-        `${baseUrl}/api/v1/topics/${topicId}/evidences/${evidenceId}`,
-        {
-          headers: {
-            Authorization: `Bearer ${AUTH_TOKEN}`,
-          },
-        }
-      );
+      await Requests.ISSB.deleteEvidence(topicId, evidenceId);
 
       // Remove the evidence from state
       setEvidences((prevEvidences) =>
@@ -241,28 +176,15 @@ const Evidence = ({ topicId, evidences: initialEvidences }: EvidenceProps) => {
 
   // Send evidence to backend
   const sendEvidenceToBackend = async (evidenceName: string, evidenceUrl: string) => {
-    if (!AUTH_TOKEN) {
-      addAlert({ type: 'error', title: 'Authorization Error', description: 'Authorization token is missing', duration: 3000 });
-      return null;
-    }
-
     try {
-      const response = await axios.post<EvidenceApiResponse>(
-        `${baseUrl}/api/v1/topics/${topicId}/evidences`,
-        {
-          evidence_name: evidenceName,
-          evidence_url: evidenceUrl,
-          tagged_user_ids: selectedCollaborators.map(Number),
-        },
-        {
-          headers: {
-            Authorization: `Bearer ${AUTH_TOKEN}`,
-            "Content-Type": "application/json",
-          },
-        }
+      const data = await Requests.ISSB.createEvidence(
+        topicId,
+        evidenceName,
+        evidenceUrl,
+        selectedCollaborators.map(Number)
       );
-      console.log("Evidence sent to backend:", response.data);
-      return response.data.topic.evidences; // Return the updated evidences
+      console.log("Evidence sent to backend:", data);
+      return data.topic.evidences; // Return the updated evidences
     } catch (error) {
       console.error(
         "Failed to send evidence to backend:",
@@ -277,11 +199,6 @@ const Evidence = ({ topicId, evidences: initialEvidences }: EvidenceProps) => {
   const handleSubmit = async (): Promise<void> => {
     if (!inputName.trim() && files.length === 0) {
       addAlert({ type: 'error', title: 'Submission Error', description: "Evidence name is required or at least one file must be uploaded", duration: 5000 });
-      return;
-    }
-
-    if (!AUTH_TOKEN) {
-      addAlert({ type: 'error', title: 'Authorization Error', description: 'Authorization token is missing', duration: 3000 });
       return;
     }
 
@@ -349,22 +266,9 @@ const Evidence = ({ topicId, evidences: initialEvidences }: EvidenceProps) => {
 
   // Fetch company users
   const fetchCompanyUsers = async (): Promise<void> => {
-    if (!AUTH_TOKEN) {
-      addAlert({ type: 'error', title: 'Authorization Error', description: 'Authorization token is missing', duration: 3000 });
-      return;
-    }
-
     try {
-      const response = await axios.get<CompanyUsersResponse>(`${AUTH_API}/organizations/current/users?limit=1000`,
-        {
-          headers: {
-            Authorization: `Bearer ${AUTH_TOKEN}`,
-            "Content-Type": "application/json",
-          },
-        }
-      );
-
-      setCompanyUsers(response.data.users);
+      const users = await Requests.Auth.getAllCompanyUsers();
+      setCompanyUsers(users);
     } catch (error) {
       console.error("Error fetching company users:", error);
       addAlert({ type: 'error', title: 'Fetch Error', description: 'Failed to fetch company users', duration: 3000 });
