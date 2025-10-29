@@ -1,4 +1,4 @@
-import type { IconType } from "react-icons/lib";
+import type { IconType } from 'react-icons/lib';
 
 export type StaticsProps = {
   data: {
@@ -11,8 +11,8 @@ export type StaticsProps = {
     environmental: number;
     social: number;
     governance: number;
-  }
-}
+  };
+};
 
 export type MonthlyInfo = {
   year: number;
@@ -125,7 +125,7 @@ export interface FeedbackStatics {
 
 export interface Stat {
   title: string;
-  number: number | string
+  number: number | string;
   label: string;
 }
 export interface FeedbackTrend {
@@ -179,4 +179,26 @@ export interface AnalyticsData {
   };
 }
 
-export type TabValue = "dashboard" | "interactions" | "incidents" | "feedback" | "questionnaire" | "analytics"
+export type TabValue =
+  | 'dashboard'
+  | 'interactions'
+  | 'incidents'
+  | 'feedback'
+  | 'questionnaire'
+  | 'analytics';
+
+export interface CreateInteraction {
+  title: string;
+  category: string;
+  priority: string;
+  impact: string;
+  team: string;
+  location?: string;
+  regulatory?: string;
+  description: string;
+  type: string;
+  relationship: string;
+  reporter?: Reporter | null;
+  involvedPersons?: InvolvedPerson[];
+  anonymous?: boolean;
+}

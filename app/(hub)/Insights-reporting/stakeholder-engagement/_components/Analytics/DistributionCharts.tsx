@@ -2,12 +2,12 @@
 
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import {
-    type ChartConfig,
-    ChartContainer,
-    ChartLegend,
-    ChartLegendContent,
-    ChartTooltip,
-    ChartTooltipContent,
+  type ChartConfig,
+  ChartContainer,
+  ChartLegend,
+  ChartLegendContent,
+  ChartTooltip,
+  ChartTooltipContent,
 } from '@/components/ui/chart';
 import type { AnalyticsData } from '@/lib/types/stakeholder.types';
 import { LabelList, Pie, PieChart } from 'recharts';
@@ -91,7 +91,7 @@ function DistributionCharts({ data }: { data: AnalyticsData }) {
           </CardHeader>
           <CardContent className="flex-1 pb-0">
             <ChartContainer config={chartConfig} className="mx-auto  max-h-[340px]">
-              <PieChart >
+              <PieChart>
                 <ChartTooltip content={<ChartTooltipContent nameKey="name" />} />
                 <Pie
                   data={stakeholderChartData(data)}
