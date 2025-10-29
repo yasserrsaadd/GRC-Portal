@@ -17,7 +17,7 @@ import BusinessLoansView from "@/app/(carbon)/net-zero/financed-emissions/Busine
 import ListedEquityView from "@/app/(carbon)/net-zero/financed-emissions/ListedEquity/page";
 // import ProfileAnalysisView from "@/app/(hub)/(carbon)/net-zero/financed-emissions/ProfileAnalysis/page";
 // import ProjectFinanceView from "@/app/(hub)/(carbon)/net-zero/financed-emissions/ProjectFinance/page";
-import RealEstateView from "@/app/(carbon)/net-zero/financed-emissions/RealEstate/page";
+// import RealEstateView from "@/app/(carbon)/net-zero/financed-emissions/RealEstate/page";
 // import SovereignBondsView from "@/app/(hub)/(carbon)/net-zero/financed-emissions/SovereignBonds/page";
 
 const FinancedEmissionsView = () => {
@@ -139,12 +139,12 @@ const FinancedEmissionsView = () => {
           <TabsContent value="BusinessLoans">
             <BusinessLoansView />
           </TabsContent>
-
+{/*
           <TabsContent value="RealEstate">
             <RealEstateView />
-          </TabsContent> 
-
-          {/* <TabsContent value="ProjectFinance">
+          </TabsContent>
+          
+          <TabsContent value="ProjectFinance">
             <ProjectFinanceView />
           </TabsContent>
 

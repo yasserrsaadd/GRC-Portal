@@ -71,37 +71,37 @@ const BusinessLoansView = () => {
 
 const PortfolioSummary = ({ analysisData }: { analysisData?: AnalysisData }) => {
   return (
-    <div className="flex flex-col gap-4 rounded-[10px] bg-white dark:bg-[#1E1E1E] p-4 border border-[#E8E7EA] dark:border-[#333333]">
-      <div className="flex justify-between divide-x-2 divide-solid dark:divide-[#333333] gap-4 rounded-lg bg-white dark:bg-[#1E1E1E] border border-[#E8E7EA] dark:border-[#333333]">
+    <div className="flex flex-col gap-4 rounded-[10px] bg-bg-1 p-4 border border-border-muted">
+      <div className="flex justify-between divide-x-2 divide-solid divide-border-muted gap-4 rounded-lg bg-bg-1 border border-border-muted">
         <div className="flex-1 p-4 flex flex-col items-center">
-          <h3 className="text-[#272727] dark:text-white text-lg font-bold">
+          <h3 className="text-text text-lg font-bold">
             Total Borrowers
           </h3>
-          <p className="text-[#07838F] text-3xl font-bold">
+          <p className="text-primary text-3xl font-bold">
             {analysisData?.totalBorrowers || 0}
           </p>
         </div>
         <div className="flex-1 p-4 flex flex-col items-center">
-          <h3 className="text-[#272727] dark:text-white text-lg font-bold">
+          <h3 className="text-text text-lg font-bold">
             Outstanding Loans
           </h3>
-          <p className="text-[#07838F] text-3xl font-bold">
+          <p className="text-primary text-3xl font-bold">
             ${analysisData?.outstandingLoans || 0}B
           </p>
         </div>
         <div className="flex-1 p-4 flex flex-col items-center">
-          <h3 className="text-[#272727] dark:text-white text-lg font-bold">
+          <h3 className="text-text text-lg font-bold">
             Industry Sectors
           </h3>
-          <p className="text-[#07838F] text-3xl font-bold">
+          <p className="text-primary text-3xl font-bold">
             {analysisData?.industrySectors || 0}
           </p>
         </div>
         <div className="flex-1 p-4 flex flex-col items-center">
-          <h3 className="text-[#272727] dark:text-white text-lg font-bold">
+          <h3 className="text-text text-lg font-bold">
             Avg Data Quality
           </h3>
-          <p className="text-[#07838F] text-3xl font-bold">
+          <p className="text-primary text-3xl font-bold">
             {analysisData?.avgDataQuality || "-"}
           </p>
         </div>
@@ -372,12 +372,12 @@ const validateFields = (): { isValid: boolean; errors: string[] } => {
 
   return (
     <div>
-      <div className="flex flex-col gap-4 p-4 border border-[#E8E7EA] dark:border-[#333333] rounded-lg bg-[#F9F9F9] dark:bg-[#1E1E1E]">
+      <div className="flex flex-col gap-4 p-4 border border-border-muted rounded-lg bg-bg-2">
         <div>
-          <h3 className="text-xl font-bold dark:text-white">
+          <h3 className="text-xl font-bold text-text">
             Loan Portfolio by Sector
           </h3>
-          <p className="text-[#999999] text-sm">
+          <p className="text-text-muted text-sm">
             Group your business loans by industry sector. Emission factors are
             based on PCAF sector averages.
           </p>
@@ -385,23 +385,23 @@ const validateFields = (): { isValid: boolean; errors: string[] } => {
         {sectors.map((sector) => (
           <div
             key={sector.id}
-            className="flex flex-col gap-4 border border-[#E8E7EA] dark:border-[#333333] rounded-lg p-4 bg-[#FAFAFA] dark:bg-[#1E1E1E]"
+            className="flex flex-col gap-4 border border-border-muted rounded-lg p-4 bg-bg-2"
           >
             <div className="flex justify-between">
-              <h4 className="text-lg font-semibold dark:text-white">
+              <h4 className="text-lg font-semibold text-text">
                 {sector.name}
               </h4>
               <div className="flex gap-2">
                 <Button
                   variant="secondary"
-                  className="bg-[#A6B7B8] hover:bg-[#82898a] text-white"
+                  className="bg-bg-4 hover:bg-bg-5 text-text"
                   onClick={() => toggleCollapse(sector.id)}
                 >
                   {sector.collapsed ? "Expand" : "Collapse"}
                 </Button>
                 <Button
                   variant="destructive"
-                  className="bg-[#FFE9E9] hover:bg-[#EA0B0B] text-[#EA0B0B] hover:text-white"
+                  className="bg-danger-muted hover:bg-danger text-bg-1"
                   onClick={() => removeSector(sector.id)}
                 >
                   Remove
@@ -412,7 +412,7 @@ const validateFields = (): { isValid: boolean; errors: string[] } => {
               <div className="grid grid-cols-3 gap-4">
                 <div className="space-y-2">
                   <Label htmlFor={`borrowers-${sector.id}`}>
-                    Number of Borrowers <span className="text-red-500">*</span>
+                    Number of Borrowers <span className="text-danger">*</span>
                   </Label>
                   <Input
                     id={`borrowers-${sector.id}`}
@@ -421,12 +421,12 @@ const validateFields = (): { isValid: boolean; errors: string[] } => {
                     onChange={(e) =>
                       handleSectorInputChange(sector.id, "borrowers", e.target.value)
                     }
-                    className="dark:bg-[#2d2d2d] dark:text-white border-[#E5E7EB]"
+                    className="bg-bg-1 text-text border-border"
                   />
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor={`outstanding-${sector.id}`}>
-                    Total Outstanding ($M) <span className="text-red-500">*</span>
+                    Total Outstanding ($M) <span className="text-danger">*</span>
                   </Label>
                   <Input
                     id={`outstanding-${sector.id}`}
@@ -435,12 +435,12 @@ const validateFields = (): { isValid: boolean; errors: string[] } => {
                     onChange={(e) =>
                       handleSectorInputChange(sector.id, "outstanding", e.target.value)
                     }
-                    className="dark:bg-[#2d2d2d] dark:text-white border-[#E5E7EB]"
+                    className="bg-bg-1 text-text border-border"
                   />
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor={`avgAssets-${sector.id}`}>
-                    Avg Borrower Assets ($M) <span className="text-red-500">*</span>
+                    Avg Borrower Assets ($M) <span className="text-danger">*</span>
                   </Label>
                   <Input
                     id={`avgAssets-${sector.id}`}
@@ -449,12 +449,12 @@ const validateFields = (): { isValid: boolean; errors: string[] } => {
                     onChange={(e) =>
                       handleSectorInputChange(sector.id, "avgAssets", e.target.value)
                     }
-                    className="dark:bg-[#2d2d2d] dark:text-white border-[#E5E7EB]"
+                    className="bg-bg-1 text-text border-border"
                   />
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor={`subSector-${sector.id}`}>
-                    Sub-Sector <span className="text-red-500">*</span>
+                    Sub-Sector <span className="text-danger">*</span>
                   </Label>
                   <Select
                     value={sector.subSector}
@@ -462,12 +462,12 @@ const validateFields = (): { isValid: boolean; errors: string[] } => {
                       handleSectorInputChange(sector.id, "subSector", value)
                     }
                   >
-                    <SelectTrigger className="dark:bg-[#2d2d2d] border-[#E5E7EB] dark:text-white w-full">
+                    <SelectTrigger className="bg-bg-1 border-border text-text w-full">
                       <SelectValue placeholder="Select sub-sector" />
                     </SelectTrigger>
-                    <SelectContent className="bg-white dark:bg-[#2d2d2d] border-[#E5E7EB]">
+                    <SelectContent className="bg-bg-1 border-border">
                       {["Software", "Hardware", "Semiconductors", "Internet Services", "FinTech", "Mixed"].map((item) => (
-                        <SelectItem key={item} value={item} className="dark:text-white">
+                        <SelectItem key={item} value={item} className="text-text">
                           {item}
                         </SelectItem>
                       ))}
@@ -476,7 +476,7 @@ const validateFields = (): { isValid: boolean; errors: string[] } => {
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor={`revenueSize-${sector.id}`}>
-                    Revenue Size Category <span className="text-red-500">*</span>
+                    Revenue Size Category <span className="text-danger">*</span>
                   </Label>
                   <Input
                     id={`revenueSize-${sector.id}`}
@@ -485,12 +485,12 @@ const validateFields = (): { isValid: boolean; errors: string[] } => {
                     onChange={(e) =>
                       handleSectorInputChange(sector.id, "revenueSize", e.target.value)
                     }
-                    className="dark:bg-[#2d2d2d] dark:text-white border-[#E5E7EB]"
+                    className="bg-bg-1 text-text border-border"
                   />
                 </div>
                 <div className="space-y-2 w-full">
                   <Label htmlFor={`dataSource-${sector.id}`}>
-                    Data Source <span className="text-red-500">*</span>
+                    Data Source <span className="text-danger">*</span>
                   </Label>
                   <Select
                     value={sector.dataSource}
@@ -498,26 +498,26 @@ const validateFields = (): { isValid: boolean; errors: string[] } => {
                       handleSectorInputChange(sector.id, "dataSource", value)
                     }
                   >
-                    <SelectTrigger className="dark:bg-[#2d2d2d] border-[#E5E7EB] dark:text-white w-full">
+                    <SelectTrigger className="bg-bg-1 border-border text-text w-full">
                       <SelectValue placeholder="sector_specific" />
                     </SelectTrigger>
-                    <SelectContent className="bg-white dark:bg-[#2d2d2d] border-[#E5E7EB]">
+                    <SelectContent className="bg-bg-1 border-border">
                       {["sector_specific", "reported", "general_sector"].map((item) => (
-                        <SelectItem key={item} value={item} className="dark:text-white">
+                        <SelectItem key={item} value={item} className="text-text">
                           {item}
                         </SelectItem>
                       ))}
                     </SelectContent>
                   </Select>
                 </div>
-                <div className="p-4 bg-[#07838F1A] rounded-lg col-span-3">
-                  <div className="grid grid-cols-3 justify-between text-[#272727] dark:text-white font-bold">
+                <div className="p-4 bg-primary/10 rounded-lg col-span-3">
+                  <div className="grid grid-cols-3 justify-between text-text font-bold">
                     <p>Emission Factor Source</p>
                     <p>Scope 1 & 2 Intensity</p>
                     <p>Scope 3 (Optional)</p>
                   </div>
-                  <hr className="border-[#1C889C] my-4" />
-                  <div className="grid grid-cols-3 items-center justify-center text-[#07838F] font-medium">
+                  <hr className="border-primary my-4" />
+                  <div className="grid grid-cols-3 items-center justify-center text-primary font-medium">
                     <p>{sector.emissionFactorSource}</p>
                     <p>{sector.scope1and2} tCO₂e/$M revenue</p>
                     <p>{sector.scope3} tCO₂e/$M revenue</p>
@@ -530,7 +530,7 @@ const validateFields = (): { isValid: boolean; errors: string[] } => {
         <div className="flex justify-start">
           <Button
             variant="secondary"
-            className="bg-[#07838F1A] text-[#07838F] hover:bg-[#07838F] hover:text-white"
+            className="bg-primary/10 text-primary hover:bg-primary hover:text-bg-1"
             onClick={() => addSector("Energy")}
           >
             + Add industry sector
@@ -538,8 +538,8 @@ const validateFields = (): { isValid: boolean; errors: string[] } => {
         </div>
       </div>
 
-      <div className="flex flex-col gap-4 p-4 border border-[#E8E7EA] dark:border-[#333333] rounded-lg bg-[#F9F9F9] dark:bg-[#1E1E1E] mt-4">
-        <h2 className="text-lg font-semibold dark:text-white">Sectors</h2>
+      <div className="flex flex-col gap-4 p-4 border border-border-muted rounded-lg bg-bg-2 mt-4">
+        <h2 className="text-lg font-semibold text-text">Sectors</h2>
         <div className="grid grid-cols-5 gap-4">
           {[
             "Energy",
@@ -557,7 +557,7 @@ const validateFields = (): { isValid: boolean; errors: string[] } => {
             <Button
               key={sectorName}
               variant="secondary"
-              className="w-full bg-[#07838F1A] text-[#07838F] hover:bg-[#07838F] hover:text-white mt-4"
+              className="w-full bg-primary/10 text-primary hover:bg-primary hover:text-bg-1 mt-4"
               onClick={() => addSector(sectorName)}
             >
               + {sectorName}
@@ -566,22 +566,22 @@ const validateFields = (): { isValid: boolean; errors: string[] } => {
         </div>
       </div>
 
-      <div className="flex flex-col gap-4 p-4 border border-[#E8E7EA] dark:border-[#333333] rounded-lg bg-[#F9F9F9] dark:bg-[#1E1E1E] mt-4">
+      <div className="flex flex-col gap-4 p-4 border border-border-muted rounded-lg bg-bg-2 mt-4">
         <div>
-          <h3 className="text-xl font-bold dark:text-white">
+          <h3 className="text-xl font-bold text-text">
             Large Borrowers (Optional)
           </h3>
-          <p className="text-[#999999] dark:text-[#CCCCCC] text-sm">
+          <p className="text-text-muted text-sm">
             Add specific data for your largest borrowers where emissions data is available
           </p>
         </div>
         {largeBorrowers.map((borrower) => (
           <div
             key={borrower.id}
-            className="flex flex-col gap-4 p-4 border border-[#E8E7EA] dark:border-[#333333] rounded-lg bg-[#F9F9F9] dark:bg-[#1E1E1E]"
+            className="flex flex-col gap-4 p-4 border border-border-muted rounded-lg bg-bg-2"
           >
             <div className="flex justify-between">
-              <h4 className="text-lg font-semibold dark:text-white">
+              <h4 className="text-lg font-semibold text-text">
                 {borrower.companyName || "Company Name"}
               </h4>
               <div className="flex gap-2">
@@ -589,14 +589,14 @@ const validateFields = (): { isValid: boolean; errors: string[] } => {
                   <>
                     <Button
                       variant="secondary"
-                      className="bg-[#07838F1A] text-[#07838F] hover:bg-[#07838F] hover:text-white"
+                      className="bg-primary/10 text-primary hover:bg-primary hover:text-bg-1"
                       onClick={() => saveBorrower(borrower.id)}
                     >
                       Save
                     </Button>
                     <Button
                       variant="destructive"
-                      className="bg-[#FFE9E9] hover:bg-[#EA0B0B] text-[#EA0B0B] hover:text-white"
+                      className="bg-danger-muted hover:bg-danger text-bg-1"
                       onClick={() => toggleEditBorrower(borrower.id)}
                     >
                       Cancel
@@ -606,14 +606,14 @@ const validateFields = (): { isValid: boolean; errors: string[] } => {
                   <>
                     <Button
                       variant="secondary"
-                      className="bg-[#07838F1A] text-[#07838F] hover:bg-[#07838F] hover:text-white"
+                      className="bg-primary/10 text-primary hover:bg-primary hover:text-bg-1"
                       onClick={() => toggleEditBorrower(borrower.id)}
                     >
                       Edit
                     </Button>
                     <Button
                       variant="destructive"
-                      className="bg-[#FFE9E9] hover:bg-[#EA0B0B] text-[#EA0B0B] hover:text-white"
+                      className="bg-danger-muted hover:bg-danger text-bg-1"
                       onClick={() => removeLargeBorrower(borrower.id)}
                     >
                       Remove
@@ -625,7 +625,7 @@ const validateFields = (): { isValid: boolean; errors: string[] } => {
             <div className="grid grid-cols-4 gap-4">
               <div className="space-y-2">
                 <Label htmlFor={`companyName-${borrower.id}`}>
-                  Company Name <span className="text-red-500">*</span>
+                  Company Name <span className="text-danger">*</span>
                 </Label>
                 <Input
                   id={`companyName-${borrower.id}`}
@@ -636,12 +636,12 @@ const validateFields = (): { isValid: boolean; errors: string[] } => {
                   }
                   disabled={!borrower.isEditing}
                   ref={borrower.isEditing ? companyNameInputRef : null}
-                  className="dark:bg-[#2d2d2d] dark:text-white border-[#E5E7EB]"
+                  className="bg-bg-1 text-text border-border"
                 />
               </div>
               <div className="space-y-2">
                 <Label htmlFor={`outstandingLoan-${borrower.id}`}>
-                  Outstanding Loan ($M) <span className="text-red-500">*</span>
+                  Outstanding Loan ($M) <span className="text-danger">*</span>
                 </Label>
                 <Input
                   id={`outstandingLoan-${borrower.id}`}
@@ -651,12 +651,12 @@ const validateFields = (): { isValid: boolean; errors: string[] } => {
                     handleBorrowerInputChange(borrower.id, "outstandingLoan", e.target.value)
                   }
                   disabled={!borrower.isEditing}
-                  className="dark:bg-[#2d2d2d] dark:text-white border-[#E5E7EB]"
+                  className="bg-bg-1 text-text border-border"
                 />
               </div>
               <div className="space-y-2">
                 <Label htmlFor={`totalAssets-${borrower.id}`}>
-                  Total Assets ($M) <span className="text-red-500">*</span>
+                  Total Assets ($M) <span className="text-danger">*</span>
                 </Label>
                 <Input
                   id={`totalAssets-${borrower.id}`}
@@ -666,12 +666,12 @@ const validateFields = (): { isValid: boolean; errors: string[] } => {
                     handleBorrowerInputChange(borrower.id, "totalAssets", e.target.value)
                   }
                   disabled={!borrower.isEditing}
-                  className="dark:bg-[#2d2d2d] dark:text-white border-[#E5E7EB]"
+                  className="bg-bg-1 text-text border-border"
                 />
               </div>
               <div className="space-y-2">
                 <Label htmlFor={`annualEmissions-${borrower.id}`}>
-                  Annual Emissions (tCO₂e) <span className="text-red-500">*</span>
+                  Annual Emissions (tCO₂e) <span className="text-danger">*</span>
                 </Label>
                 <Input
                   id={`annualEmissions-${borrower.id}`}
@@ -681,9 +681,9 @@ const validateFields = (): { isValid: boolean; errors: string[] } => {
                     handleBorrowerInputChange(borrower.id, "annualEmissions", e.target.value)
                   }
                   disabled={!borrower.isEditing}
-                  className="dark:bg-[#2d2d2d] dark:text-white border-[#E5E7EB]"
+                  className="bg-bg-1 text-text border-border"
                 />
-                <p className="text-xs text-[#999999]">Scope 1 & 2 emissions</p>
+                <p className="text-xs text-text-muted">Scope 1 & 2 emissions</p>
               </div>
             </div>
           </div>
@@ -691,7 +691,7 @@ const validateFields = (): { isValid: boolean; errors: string[] } => {
         <div>
           <Button
             variant="secondary"
-            className="bg-[#07838F1A] text-[#07838F] hover:bg-[#066B7A] hover:text-white mt-4"
+            className="bg-primary/10 text-primary hover:bg-primary-hover hover:text-bg-1 mt-4"
             onClick={addLargeBorrower}
           >
             + Add Large Borrower
@@ -700,82 +700,82 @@ const validateFields = (): { isValid: boolean; errors: string[] } => {
       </div>
 
       {error && (
-        <div className="mt-4 p-4 bg-red-100 border border-red-400 text-red-700 rounded">
+        <div className="mt-4 p-4 bg-danger-muted border border-danger text-bg-1 rounded">
           {error}
         </div>
       )}
 
       <Button
         onClick={calculatePortfolioEmissions}
-        className="w-full bg-[#07838F] text-white hover:bg-[#066B7A] mt-4"
+        className="w-full bg-primary text-bg-1 hover:bg-primary-hover mt-4"
         disabled={loading}
       >
         {loading ? "Calculating..." : "Calculate Portfolio Emissions"}
       </Button>
 
       {showResults && analysisData && (
-        <div className="mt-4 flex flex-col gap-4 p-4 bg-[#07838F1A] border border-[#E8E7EA] dark:border-[#333333] rounded-lg">
-          <h3 className="text-[#272727] dark:text-white text-xl font-bold">
+        <div className="mt-4 flex flex-col gap-4 p-4 bg-primary/10 border border-border-muted rounded-lg">
+          <h3 className="text-text text-xl font-bold">
             Portfolio Emissions Results
           </h3>
-          <div className="flex justify-between divide-x-2 px-8 divide-solid gap-4 rounded-lg bg-white dark:bg-[#1E1E1E] border border-[#E8E7EA] dark:border-[#333333]">
+          <div className="flex justify-between divide-x-2 px-8 divide-border-muted gap-4 rounded-lg bg-bg-1 border border-border-muted">
             <div className="flex-1 p-4 flex flex-col">
-              <h3 className="text-[#272727] dark:text-white text-lg font-bold">
+              <h3 className="text-text text-lg font-bold">
                 Total Financed Emissions
               </h3>
-              <p className="text-[#07838F] text-3xl font-bold">
+              <p className="text-primary text-3xl font-bold">
                 {formatLargeNumber(analysisData.total_financed_emissions)}{" "}
-                <span className="text-[#6B7280] text-xs font-normal">tCO₂e</span>
+                <span className="text-text-muted text-xs font-normal">tCO₂e</span>
               </p>
             </div>
             <div className="flex-1 p-4 flex flex-col">
-              <h3 className="text-[#272727] dark:text-white text-lg font-bold">
+              <h3 className="text-text text-lg font-bold">
                 Emission Intensity
               </h3>
-              <p className="text-[#07838F] text-3xl font-bold">
+              <p className="text-primary text-3xl font-bold">
                 {analysisData.emission_intensity?.toFixed(2) || "0"}{" "}
-                <span className="text-[#6B7280] text-xs font-normal">tCO₂e/$M</span>
+                <span className="text-text-muted text-xs font-normal">tCO₂e/$M</span>
               </p>
             </div>
             <div className="flex-1 p-4 flex flex-col">
-              <h3 className="text-[#272727] dark:text-white text-lg font-bold">
+              <h3 className="text-text text-lg font-bold">
                 Coverage Rate
               </h3>
-              <p className="text-[#07838F] text-3xl font-bold">
+              <p className="text-primary text-3xl font-bold">
                 {analysisData.portfolio_coverage?.toFixed(0) || "0"}%
               </p>
             </div>
             <div className="flex-1 p-4 flex flex-col">
-              <h3 className="text-[#272727] dark:text-white text-lg font-bold">
+              <h3 className="text-text text-lg font-bold">
                 Weighted Data Quality
               </h3>
-              <p className="text-[#07838F] text-3xl font-bold">
+              <p className="text-primary text-3xl font-bold">
                 {analysisData.weighted_data_quality?.toFixed(1) || "-"}
               </p>
             </div>
           </div>
 
-          <div className="flex flex-col gap-4 p-4 bg-[#F8F8F8] dark:bg-[#1E1E1E] border border-[#E8E7EA] dark:border-[#333333] rounded-lg">
-            <h4 className="text-[#272727] dark:text-white font-semibold">
+          <div className="flex flex-col gap-4 p-4 bg-bg-3 border border-border-muted rounded-lg">
+            <h4 className="text-text font-semibold">
               Emissions by Industry Sector
             </h4>
             {analysisData.sector_breakdown?.map((sector, index) => (
               <div
                 key={index}
-                className="flex justify-between items-center p-3 bg-white dark:bg-[#1E1E1E] rounded border"
+                className="flex justify-between items-center p-3 bg-bg-1 rounded border border-border"
               >
                 <div className="flex-1">
-                  <h5 className="font-medium dark:text-white">{sector.name}</h5>
-                  <p className="text-sm text-gray-600 dark:text-gray-400">
+                  <h5 className="font-medium text-text">{sector.name}</h5>
+                  <p className="text-sm text-text-muted">
                     {formatNumber(sector.borrower_count)} borrowers • $
                     {formatLargeNumber(sector.outstanding_amount)}M outstanding
                   </p>
                 </div>
                 <div className="text-right">
-                  <p className="font-bold text-[#07838F]">
+                  <p className="font-bold text-primary">
                     {formatLargeNumber(sector.emissions)} tCO₂e
                   </p>
-                  <p className="text-sm text-gray-600 dark:text-gray-400">
+                  <p className="text-sm text-text-muted">
                     {sector.percentage_of_total?.toFixed(1)}% of total
                   </p>
                 </div>
@@ -783,14 +783,14 @@ const validateFields = (): { isValid: boolean; errors: string[] } => {
             ))}
           </div>
 
-          <div className="flex flex-col gap-4 p-4 bg-[#F8F8F8] dark:bg-[#1E1E1E] border border-[#E8E7EA] dark:border-[#333333] rounded-lg">
-            <h4 className="text-[#272727] dark:text-white font-semibold">
+          <div className="flex flex-col gap-4 p-4 bg-bg-3 border border-border-muted rounded-lg">
+            <h4 className="text-text font-semibold">
               Methodology Notes:
             </h4>
             {analysisData.methodology_notes?.map((note, index) => (
               <p
                 key={index}
-                className="text-sm text-gray-700 dark:text-[#CCCCCC]"
+                className="text-sm text-text-muted"
               >
                 • {note}
               </p>
@@ -800,7 +800,7 @@ const validateFields = (): { isValid: boolean; errors: string[] } => {
           <div className="flex gap-2">
             <Button
               variant="outline"
-              className="w-full rounded-md bg-white hover:bg-[#07838F] text-[#07838F] hover:text-white"
+              className="w-full rounded-md bg-bg-1 hover:bg-primary text-primary hover:text-bg-1 border-primary"
               onMouseEnter={() => setGoogleHover(true)}
               onMouseLeave={() => setGoogleHover(false)}
             >
@@ -809,7 +809,7 @@ const validateFields = (): { isValid: boolean; errors: string[] } => {
             </Button>
             <Button
               variant="outline"
-              className="w-full rounded-md bg-white hover:bg-[#07838F] text-[#07838F] hover:text-white"
+              className="w-full rounded-md bg-bg-1 hover:bg-primary text-primary hover:text-bg-1 border-primary"
               onMouseEnter={() => setPdfHover(true)}
               onMouseLeave={() => setPdfHover(false)}
             >

@@ -12,11 +12,6 @@ class PCAF {
     return response.data;    
   }
 
-  async realEstate(data: any) {
-    const response = await Request.post('/pcaf/real-estate', data);
-    return response.data;    
-  }
-
 }
 
 export default PCAF;
