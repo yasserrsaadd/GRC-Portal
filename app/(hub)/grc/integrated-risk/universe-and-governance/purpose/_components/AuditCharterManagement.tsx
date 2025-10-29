@@ -116,7 +116,7 @@ export default function AuditCharterManagement({
 
   return (
     <div className="mx-auto p-6">
-      <div className="bg-white rounded-lg border border-gray-200 p-6">
+      <div className="bg-white dark:bg-[#1E1E1E] rounded-lg border border-gray-200 p-6">
         {/* Header */}
         <div className="flex items-center mb-6 text-[#07838F]">
           <div className="flex items-center justify-center rounded mr-2">
