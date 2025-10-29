@@ -1,0 +1,52 @@
+"use client";
+
+import React from "react";
+
+interface PortfolioSummaryProps {
+  totalBorrowers?: number;
+  outstandingLoans?: number;
+  industrySectors?: number;
+  avgDataQuality?: string | number;
+}
+
+const PortfolioSummary: React.FC<PortfolioSummaryProps> = ({
+  totalBorrowers = 0,
+  outstandingLoans = 0,
+  industrySectors = 2024,
+  avgDataQuality = "-",
+}) => {
+  return (
+    <div className="flex flex-col gap-4 rounded-[10px] bg-bg-1 p-4 border-border-muted border">
+      <div className="flex flex-col md:flex-row justify-between divide-y md:divide-y-0 md:divide-x-2 divide-solid divide-border-muted gap-4 rounded-lg bg-bg-1 border-border-muted border">
+        <div className="flex-1 p-4 flex flex-col items-center">
+          <h3 className="text-text text-lg font-bold">
+            Total Borrowers
+          </h3>
+          <p className="text-primary text-3xl font-bold">{totalBorrowers}</p>
+        </div>
+        <div className="flex-1 p-4 flex flex-col items-center">
+          <h3 className="text-text text-lg font-bold">
+            Outstanding Loans
+          </h3>
+          <p className="text-primary text-3xl font-bold">
+            ${outstandingLoans}B
+          </p>
+        </div>
+        <div className="flex-1 p-4 flex flex-col items-center">
+          <h3 className="text-text text-lg font-bold">
+            Industry Sectors
+          </h3>
+          <p className="text-primary text-3xl font-bold">{industrySectors}</p>
+        </div>
+        <div className="flex-1 p-4 flex flex-col items-center">
+          <h3 className="text-text text-lg font-bold">
+            Avg Data Quality
+          </h3>
+          <p className="text-primary text-3xl font-bold">{avgDataQuality}</p>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default PortfolioSummary;
