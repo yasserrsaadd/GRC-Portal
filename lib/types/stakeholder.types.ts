@@ -202,3 +202,30 @@ export interface CreateInteraction {
   involvedPersons?: InvolvedPerson[];
   anonymous?: boolean;
 }
+
+export interface CreateIncident {
+  title: string;
+  type: string;
+  priority: string;
+  impact: string;
+  team: string;
+  location?: string;
+  description: string;
+  regulatory?: string;
+}
+
+export interface CreateFeedback {
+  summary: string;
+  type?: string | null;
+  team?: string | null;
+  assignedTo?: string | null;
+  source?: string | null;
+  category?: string | null;
+  details: string;
+  followUpDueAt?: string | null;
+  contact?: {
+    name: string;
+    phone?: string | null;
+    email?: string | null;
+  };
+}

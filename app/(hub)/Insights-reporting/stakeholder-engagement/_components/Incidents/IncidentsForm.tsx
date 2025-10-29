@@ -1,6 +1,5 @@
 'use client';
 
-import * as React from 'react';
 import { Button } from '@/components/common';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -13,6 +12,8 @@ import {
 } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
 import { useAlert } from '@/context/alert-context';
+import Requests from '@/lib/api';
+import * as React from 'react';
 import {
   INPUT_CLASS,
   SELECT_CONTENT_CLASS,
@@ -24,10 +25,6 @@ import {
 interface InteractionFormProps {
   onClose: () => void;
 }
-
-// API client using environment variables
-const API_URL = process.env.NEXT_PUBLIC_S3_URL;
-const AUTH_TOKEN = process.env.NEXT_PUBLIC_TOKEN;
 
 function IncidentsForm({ onClose }: InteractionFormProps) {
   const { addAlert } = useAlert();
@@ -61,50 +58,33 @@ function IncidentsForm({ onClose }: InteractionFormProps) {
     setIsSubmiting(true);
 
     try {
-      const response = await fetch(`${API_URL}/stakeholder-interactions`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${AUTH_TOKEN}`,
-        },
-        body: JSON.stringify(formData),
+      const response = await Requests.S3.createIncident(formData);
+
+      addAlert({
+        type: 'success',
+        title: 'Success',
+        description: 'Incident added successfully',
       });
 
-      if (response.ok) {
-        addAlert({
-          type: 'success',
-          title: 'Success',
-          description: 'Incident added successfully',
-        });
+      // Reset form
+      setFormData({
+        title: '',
+        type: '',
+        priority: '',
+        impact: '',
+        team: '',
+        location: '',
+        description: '',
+        regulatory: '',
+      });
+      onClose();
+    } catch (error: any) {
+      let errorMessage = 'Failed to submit incident';
 
-        setFormData({
-          title: '',
-          type: '',
-          priority: '',
-          impact: '',
-          team: '',
-          location: '',
-          description: '',
-          regulatory: '',
-        });
-        onClose();
-      } else {
-        let errorMessage = 'Failed to submit incident';
-        try {
-          const errorData = await response.json();
-          errorMessage = errorData.message || errorMessage;
-        } catch {}
-        addAlert({
-          type: 'error',
-          title: 'Submission Error',
-          description: errorMessage,
-        });
-      }
-    } catch (error) {
       addAlert({
         type: 'error',
-        title: 'Network Error',
-        description: 'An error occurred while submitting the form. Please try again later.',
+        title: 'Submission Error',
+        description: errorMessage,
       });
     } finally {
       setIsSubmiting(false);

@@ -1,6 +1,5 @@
 'use client';
 
-import * as React from 'react';
 import { Button } from '@/components/common';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -13,6 +12,8 @@ import {
 } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
 import { useAlert } from '@/context/alert-context';
+import Requests from '@/lib/api';
+import * as React from 'react';
 import {
   INPUT_CLASS,
   SELECT_CONTENT_CLASS,
@@ -24,10 +25,6 @@ import {
 interface FeedbackFormProps {
   onClose: () => void;
 }
-
-// API client using environment variables
-const API_URL = process.env.NEXT_PUBLIC_S3_URL;
-const AUTH_TOKEN = process.env.NEXT_PUBLIC_TOKEN;
 
 function FeedbackForm({ onClose }: FeedbackFormProps) {
   const { addAlert } = useAlert();
@@ -86,55 +83,38 @@ function FeedbackForm({ onClose }: FeedbackFormProps) {
     };
 
     try {
-      const response = await fetch(`${API_URL}/feedbacks`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${AUTH_TOKEN}`,
-        },
-        body: JSON.stringify(payload),
+      const response = await Requests.S3.createFeedback(payload);
+
+      addAlert({
+        type: 'success',
+        title: 'Success',
+        description: 'Feedback added successfully',
       });
 
-      if (response.ok) {
-        addAlert({
-          type: 'success',
-          title: 'Success',
-          description: 'Feedback added successfully',
-        });
+      // Reset form
+      setFormData({
+        summary: '',
+        type: '',
+        team: '',
+        assignedTo: '',
+        source: '',
+        category: '',
+        details: '',
+        followUpDueAt: '',
+        contact: {
+          name: '',
+          phone: '',
+          email: '',
+        },
+      });
+      onClose();
+    } catch (error: any) {
+      let errorMessage = 'Failed to submit feedback';
 
-        setFormData({
-          summary: '',
-          type: '',
-          team: '',
-          assignedTo: '',
-          source: '',
-          category: '',
-          details: '',
-          followUpDueAt: '',
-          contact: {
-            name: '',
-            phone: '',
-            email: '',
-          },
-        });
-        onClose();
-      } else {
-        let errorMessage = 'Failed to submit feedback';
-        try {
-          const errorData = await response.json();
-          errorMessage = errorData.message || errorMessage;
-        } catch {}
-        addAlert({
-          type: 'error',
-          title: 'Submission Error',
-          description: errorMessage,
-        });
-      }
-    } catch (error) {
       addAlert({
         type: 'error',
-        title: 'Network Error',
-        description: 'An error occurred while submitting the form. Please try again later.',
+        title: 'Submission Error',
+        description: errorMessage,
       });
     } finally {
       setIsSubmiting(false);

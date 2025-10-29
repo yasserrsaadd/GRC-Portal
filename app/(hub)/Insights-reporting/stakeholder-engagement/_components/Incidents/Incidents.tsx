@@ -1,11 +1,9 @@
 'use client';
+
+import Requests from '@/lib/api';
 import { useEffect, useState } from 'react';
 import Loading from '../common/loading';
 import IncidentsTable from './IncidentsTable';
-
-// API client using environment variables
-const API_URL = process.env.NEXT_PUBLIC_S3_URL;
-const AUTH_TOKEN = process.env.NEXT_PUBLIC_TOKEN;
 
 function Incidents() {
   const [incidentsData, setIncidentsData] = useState(null);
@@ -15,19 +13,16 @@ function Incidents() {
   useEffect(() => {
     async function fetchIncidentsData() {
       try {
-        const response = await fetch(`${API_URL}/stakeholder-interactions/incidents`, {
-          headers: {
-            'Content-Type': 'application/json',
-            Authorization: `Bearer ${AUTH_TOKEN}`,
-          },
-        });
+        setLoading(true);
+        setError(null);
+        const response = await Requests.S3.getIncidents();
 
-        if (!response.ok) {
+        if (!response) {
           throw new Error('Faild to fetch data');
         }
-        const data = await response.json();
-        setIncidentsData(data);
-      } catch (error:any) {
+
+        setIncidentsData(response);
+      } catch (error: any) {
         setError(error.message);
       } finally {
         setLoading(false);

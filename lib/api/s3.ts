@@ -1,4 +1,10 @@
-import { CreateInteraction, Interaction } from '../types/stakeholder.types';
+import {
+  CreateFeedback,
+  CreateIncident,
+  CreateInteraction,
+  Feedback,
+  Interaction,
+} from '../types/stakeholder.types';
 import Request from './request';
 
 class S3 {
@@ -10,7 +16,6 @@ class S3 {
   // }
 
   //Stakeholder
-
   async getAnalytics() {
     const response = await Request.get('/s3/stakeholder-interactions/analysis');
     return response.data;
@@ -36,6 +41,36 @@ class S3 {
       `/s3/stakeholder-interactions/${interactionId}`,
       updateData,
     );
+    return response.data;
+  }
+
+  async getIncidents() {
+    const response = await Request.get('/s3/stakeholder-interactions/incidents');
+    return response.data;
+  }
+
+  async createIncident(incidentData: CreateIncident) {
+    const response = await Request.post('/s3/stakeholder-interactions', incidentData);
+    return response.data;
+  }
+
+  async getFeedbacksOverview() {
+    const response = await Request.get('/s3/feedbacks/overview');
+    return response.data;
+  }
+
+  async getFeedbacks() {
+    const response = await Request.get('/s3/feedbacks');
+    return response.data;
+  }
+
+  async createFeedback(feedbackData: CreateFeedback) {
+    const response = await Request.post('/s3/feedbacks', feedbackData);
+    return response.data;
+  }
+
+  async updateFeedback(feedbackId: string, updateData: Partial<Feedback>) {
+    const response = await Request.patch(`/s3/feedbacks/${feedbackId}`, updateData);
     return response.data;
   }
 }
