@@ -130,6 +130,36 @@ class Audit {
     }
   }
 
+  async getEngagement(params: any) {
+    try {
+      const response = 
+      await Request.get(`/audit-management/${params}`);
+      return response.data;
+    } catch (error) {
+      return error;
+    }
+  }
+
+  async getAiInsights() {
+    try {
+      const response = 
+      await Request.get(`/audit-management/suggestions/engagements`);
+      return response.data;
+    } catch (error) {
+      return error;
+    }
+  }
+
+  async createEngagementWithAISuggestion(data: any) {
+    try {
+      const response = 
+      await Request.post(`/audit-management/engagements/suggestions`,data);
+      return response.data;
+    } catch (error) {
+      return error;
+    }
+  }
+
   
 }
 
