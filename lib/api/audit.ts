@@ -160,6 +160,26 @@ class Audit {
     }
   }
 
+
+  async createEvaluation(data: any) {
+    try {
+      const response = 
+      await Request.post(`/audit-management/evaluation`,data);
+      return response.data;
+    } catch (error) {
+      return error;
+    }
+  }
+
+  async getMitigationStrategyTypes() {
+    try {
+      const response = await Request.get(`/audit-management/mitigation-strategy-types`);
+      return response.data;
+    } catch (error) {
+      return error;
+    }
+  }
+
   
 }
 

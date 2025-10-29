@@ -6,16 +6,16 @@ import { useAlert } from "@/context/alert-context";
 import Requests from "@/lib/api";
 
 
-  
+
 
 import { Button } from "@/components/common";
 import { Spinner } from "@/components/ui/spinner";
 import useToggleStore from "@/store/sharedStore";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, Copy, Edit, Eye, Trash } from "lucide-react";
 import { useEffect, useState } from "react";
 
 const EngagementsTableData = () => {
-  const { isToggled } = useToggleStore();
+    const { isToggled } = useToggleStore();
 
 
     const { addAlert } = useAlert()
@@ -24,7 +24,7 @@ const EngagementsTableData = () => {
     const [error, setError] = useState<string | null>(null);
 
     const PAGE_SIZE = 7;
-    
+
     // Cursor-based pagination state
     const [currentCursor, setCurrentCursor] = useState<string | null>(null);
     const [nextCursor, setNextCursor] = useState<string | null>(null);
@@ -34,7 +34,7 @@ const EngagementsTableData = () => {
 
     // You may want to get these from props, context, or upper scope as in the prompt
     const plandId = ""; // Replace or supply as needed
-    
+
     const fetchData = async (cursor: string | null = null) => {
         try {
             setError(null);
@@ -45,7 +45,7 @@ const EngagementsTableData = () => {
 
             setData(res.engagements || []);
             setNextCursor(res.pagination?.next_cursor || null);
-            
+
         } catch (err: any) {
             console.error("Error fetching engagements:", err);
             setError(err.response?.data?.message || "Failed to fetch data");
@@ -62,7 +62,7 @@ const EngagementsTableData = () => {
     useEffect(() => {
         fetchData(currentCursor);
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [currentCursor,isToggled]);
+    }, [currentCursor, isToggled]);
 
     const handleNext = () => {
         if (nextCursor) {
@@ -86,25 +86,24 @@ const EngagementsTableData = () => {
     return (
         <>
             <Dialog open={showNewDialog} onOpenChange={setShowNewDialog}>
-                <DialogContent className="sm:max-w-[425px]">
+                <DialogContent className="bg-bg-light">
                     <DialogHeader>
-                        <DialogTitle>Create New File</DialogTitle>
+                        <DialogTitle>-</DialogTitle>
                         <DialogDescription>
-                            Provide a name for your new file. Click create when you&apos;re
-                            done.
+                            -
                         </DialogDescription>
                     </DialogHeader>
                     <DialogFooter>
                         <DialogClose asChild>
                             <Button>Cancel</Button>
                         </DialogClose>
-                        <Button type="submit">Create</Button>
+                        {/* <Button type="submit">Create</Button> */}
                     </DialogFooter>
                 </DialogContent>
             </Dialog>
-            
+
             {loading && <Spinner />}
-            
+
             <Table>
                 <TableHeader className="sticky top-0 ">
                     <TableRow className="bg-bg-4">
@@ -128,12 +127,12 @@ const EngagementsTableData = () => {
                             <TableCell>{eng.title}</TableCell>
                             <TableCell>
                                 <Badge className={
-                                    eng.risk === 'Critical' ? 'bg-rose-600 text-white' :
-                                        eng.risk === 'High' ? 'bg-red-500 text-white' :
-                                            eng.risk === 'Medium' ? 'bg-amber-400 text-black' :
-                                                'bg-green-500 text-white'
+                                    eng.priority === 'Critical' ? 'bg-danger text-white' :
+                                        eng.priority === 'High' ? 'bg-info text-white' :
+                                            eng.priority === 'Medium' ? 'bg-warning text-black' :
+                                                'bg-success text-white'
                                 }>
-                                    {eng.risk}
+                                    {eng.priority}
                                 </Badge>
                             </TableCell>
                             <TableCell>{eng?.owner?.name}</TableCell>
@@ -141,9 +140,14 @@ const EngagementsTableData = () => {
                             <TableCell>{eng.priority}</TableCell>
                             <TableCell>{eng.lead}</TableCell>
                             <TableCell>{eng.status}</TableCell>
-                            <TableCell className="">
+                            <TableCell >
                                 <TableActions
-                                    actions={[{ label: "view", onClick: () => setShowNewDialog(true) },]}
+                                    actions={[
+                                        { label: <><Eye /> View Details</>, onClick: () => setShowNewDialog(true) },
+                                        { label: <><Edit className="text-primary" /> Edit</>, onClick: () => setShowNewDialog(true) },
+                                        { label: <><Copy className="text-text-muted" /> Duplicate</>, },
+                                        { label: <><Trash className="text-danger" /> Delete</>, },
+                                    ]}
                                 />
                             </TableCell>
                         </TableRow>
@@ -161,26 +165,25 @@ const EngagementsTableData = () => {
                     >
                         <ArrowLeft size={15} />
                         Previous
-                        {loading && <Spinner />}
 
                     </Button>
-                    
+
                     <span className="px-4 py-2 text-sm font-medium">
                         Page {previousCursors.length + 1}
                     </span>
-                    
+
                     <Button
                         onClick={handleNext}
-                        disabled={!hasNext}
-                        className="hover:bg-primary/30 bg-primary/10 flex items-center gap-1 px-3 py-2 text-sm border border-border-muted text-primary"
+                        disabled={!hasNext || loading}
+                        className={`${loading ? 'cursor-not-allowed bg-text-muted':''} hover:bg-primary/30 bg-primary/10 flex items-center gap-1 px-3 py-2 text-sm border border-border-muted text-primary`}
                     >
                         Next
-                        <ArrowRight size={15}/>
-                        {loading && <Spinner />}
+                        <ArrowRight size={15} />
                     </Button>
+                        {loading && <Spinner />}
                 </div>
-                
-                <div className="text-sm text-gray-600">
+
+                <div className="text-sm">
                     Showing {data.length} items
                 </div>
             </div>
