@@ -183,7 +183,7 @@ const modulesData = [
     icon: <StakeholderEngagementHomeIcon />,
     category: ["Module", "Sustainability"],
     fullCategoryNames: ["Module", "Sustainability"],
-    link: "/Insights-reporting/materiality-assessment",
+    link: "/Insights-reporting/stakeholder-engagement",
     own: false
   },
   {
