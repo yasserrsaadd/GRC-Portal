@@ -89,6 +89,7 @@ function FeedbackForm({ onClose }: FeedbackFormProps) {
         type: 'success',
         title: 'Success',
         description: 'Feedback added successfully',
+        duration: 5000,
       });
 
       // Reset form
@@ -115,6 +116,7 @@ function FeedbackForm({ onClose }: FeedbackFormProps) {
         type: 'error',
         title: 'Submission Error',
         description: errorMessage,
+        duration: 5000,
       });
     } finally {
       setIsSubmiting(false);

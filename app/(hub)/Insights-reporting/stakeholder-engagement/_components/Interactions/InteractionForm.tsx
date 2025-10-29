@@ -113,6 +113,7 @@ function InteractionForm({ onClose }: InteractionFormProps) {
         title: 'Validation Error',
         description:
           'Please provide both name and email for all involved persons who have a role or phone number.',
+        duration: 5000,
       });
       setIsSubmiting(false);
       return;
@@ -123,6 +124,7 @@ function InteractionForm({ onClose }: InteractionFormProps) {
         type: 'error',
         title: 'Validation Error',
         description: 'Please provide your name.',
+        duration: 5000,
       });
       setIsSubmiting(false);
       return;
@@ -144,6 +146,7 @@ function InteractionForm({ onClose }: InteractionFormProps) {
         type: 'success',
         title: 'Success',
         description: 'Interaction added successfully',
+        duration: 5000,
       });
 
       // Reset form
@@ -174,6 +177,7 @@ function InteractionForm({ onClose }: InteractionFormProps) {
         type: 'error',
         title: 'Submission Error',
         description: errorMessage,
+        duration: 5000,
       });
     } finally {
       setIsSubmiting(false);

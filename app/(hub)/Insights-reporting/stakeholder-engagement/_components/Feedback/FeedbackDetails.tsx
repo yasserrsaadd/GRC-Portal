@@ -61,6 +61,7 @@ function FeedbackDetails({ data, onClose }: FeedbackDetailsProps) {
         type: 'success',
         title: 'Success',
         description: 'Feedback status updated successfully',
+        duration: 5000,
       });
       onClose();
     } catch (error: any) {
@@ -70,6 +71,7 @@ function FeedbackDetails({ data, onClose }: FeedbackDetailsProps) {
         type: 'error',
         title: 'Update Error',
         description: errorMessage,
+        duration: 5000,
       });
     } finally {
       setisUpdating(false);

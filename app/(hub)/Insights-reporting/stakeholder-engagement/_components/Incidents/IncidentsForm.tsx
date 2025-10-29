@@ -64,6 +64,7 @@ function IncidentsForm({ onClose }: InteractionFormProps) {
         type: 'success',
         title: 'Success',
         description: 'Incident added successfully',
+        duration: 5000,
       });
 
       // Reset form
@@ -85,6 +86,7 @@ function IncidentsForm({ onClose }: InteractionFormProps) {
         type: 'error',
         title: 'Submission Error',
         description: errorMessage,
+        duration: 5000,
       });
     } finally {
       setIsSubmiting(false);

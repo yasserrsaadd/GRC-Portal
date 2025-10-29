@@ -1,16 +1,13 @@
 'use client';
 
-import { useState } from 'react';
-import { useForm } from 'react-hook-form';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useAlert } from '@/context/alert-context';
-import type { CreateQuesTabValue, QuestGroup } from '@/lib/types/questionnaire.types';
+import Requests from '@/lib/api';
+import type { CreateQuesTabValue, CreateSurvey, QuestGroup } from '@/lib/types/questionnaire.types';
+import { useState } from 'react';
+import { useForm } from 'react-hook-form';
 import SurveyBuilder from '../_components/Questionnaire/SurveyBuilder';
 import SurveyPreview from '../_components/Questionnaire/SurveyPreview';
-
-// API client using environment variables
-const API_URL = process.env.NEXT_PUBLIC_S3_URL;
-const AUTH_TOKEN = process.env.NEXT_PUBLIC_TOKEN;
 
 const tabs: { value: CreateQuesTabValue; label: string }[] = [
   { value: 'builder', label: 'Builder' },
@@ -55,21 +52,74 @@ const Page = () => {
 
   const oneTimeresponse = watch('oneTimeresponse');
 
-  // onSubmit handler
   const onSubmit = async (data: FormData) => {
     try {
-      const validGroups = groups.map((group) => ({
-        groupTitle: group.groupTitle || '',
-        groupDescription: group.groupDescription || '',
-        questions: (group.questions || []).map((q) => ({
-          text: q.text || '',
-          type: q.type,
-          required: q.required || false,
-          ...(q.type !== 'text' && { options: q.options || [] }),
-        })),
-      }));
+      // Validate target audience
+      if (!data.target || data.target.trim() === '') {
+        addAlert({
+          type: 'error',
+          title: 'Validation Error',
+          description: 'Please select a target audience for your survey.',
+          duration: 5000,
+        });
+        return;
+      }
 
-      const payload = {
+      // Validate that we have at least one group with valid questions
+      const hasValidGroups = groups.some((group) => {
+        const hasGroupTitle = group.groupTitle && group.groupTitle.trim() !== '';
+        const hasValidQuestions = group.questions.some((q) => {
+          const hasQuestionText = q.text && q.text.trim() !== '';
+          const hasValidOptions =
+            q.type === 'text' || (q.options && q.options.some((opt) => opt.trim() !== ''));
+          return hasQuestionText && hasValidOptions;
+        });
+        return hasGroupTitle && hasValidQuestions;
+      });
+
+      if (!hasValidGroups) {
+        addAlert({
+          type: 'error',
+          title: 'Validation Error',
+          description:
+            'Please add at least one group with a title and valid questions with options (if applicable).',
+          duration: 5000,
+        });
+        return;
+      }
+
+      const validGroups = groups
+        .filter((group) => {
+          // Only include groups with titles and valid questions
+          const hasTitle = group.groupTitle && group.groupTitle.trim() !== '';
+          const hasQuestions = group.questions.some((q) => q.text && q.text.trim() !== '');
+          return hasTitle && hasQuestions;
+        })
+        .map((group) => ({
+          groupTitle: group.groupTitle || '',
+          groupDescription: group.groupDescription || '',
+          questions: group.questions
+            .filter((q) => q.text && q.text.trim() !== '')
+            .map((q) => ({
+              text: q.text || '',
+              type: q.type,
+              required: q.required || false,
+              options:
+                q.type !== 'text' ? (q.options || []).filter((opt) => opt.trim() !== '') : [],
+            })),
+        }));
+
+      if (validGroups.length === 0 || validGroups.every((g) => g.questions.length === 0)) {
+        addAlert({
+          type: 'error',
+          title: 'Validation Error',
+          description: 'Please add at least one group with valid questions before submitting.',
+          duration: 5000,
+        });
+        return;
+      }
+
+      const payload: CreateSurvey = {
         title: data.title || '',
         description: data.description || '',
         target: data.target || '',
@@ -77,23 +127,13 @@ const Page = () => {
         groups: validGroups,
       };
 
-      const response = await fetch(`${API_URL}/surveys`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${AUTH_TOKEN}`,
-        },
-        body: JSON.stringify(payload),
-      });
-
-      if (!response.ok) {
-        throw new Error(`Failed to create survey: ${response.status}`);
-      }
+      const response = await Requests.S3.createSurvey(payload);
 
       addAlert({
         type: 'success',
         title: 'Success!',
         description: 'Survey created successfully.',
+        duration: 5000,
       });
 
       reset();
@@ -105,11 +145,21 @@ const Page = () => {
           questions: [{ text: '', type: 'checkbox' as const, options: [''], required: false }],
         },
       ]);
-    } catch (error) {
+    } catch (error: any) {
+      console.error('Submit error:', error);
+      let errorMessage = 'Failed to create survey. Please try again.';
+
+      if (error.response?.data?.message) {
+        errorMessage = error.response.data.message;
+      } else if (error.message) {
+        errorMessage = error.message;
+      }
+
       addAlert({
         type: 'error',
         title: 'Error!',
-        description: 'Failed to create survey. Please, add a group of questions.',
+        description: errorMessage,
+        duration: 5000,
       });
     }
   };
@@ -142,6 +192,7 @@ const Page = () => {
         type: 'error',
         title: 'Warning',
         description: 'You need at least one group in your survey.',
+        duration: 5000,
       });
       return;
     }
@@ -279,7 +330,6 @@ const Page = () => {
     );
   };
 
-  // Render tab content
   const renderTabContent = () => {
     switch (activeTab) {
       case 'builder':

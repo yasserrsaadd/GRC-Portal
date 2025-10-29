@@ -1,3 +1,4 @@
+import { CreateSurvey, SendEmailPayload } from '../types/questionnaire.types';
 import {
   CreateFeedback,
   CreateIncident,
@@ -71,6 +72,36 @@ class S3 {
 
   async updateFeedback(feedbackId: string, updateData: Partial<Feedback>) {
     const response = await Request.patch(`/s3/feedbacks/${feedbackId}`, updateData);
+    return response.data;
+  }
+
+  async getSurveys() {
+    const response = await Request.get('/s3/surveys');
+    return response.data;
+  }
+
+  async createSurvey(surveyData: CreateSurvey) {
+    const response = await Request.post('/s3/surveys', surveyData);
+    return response.data;
+  }
+
+  async getSurveyResponses(surveyId: string) {
+    const response = await Request.get(`/s3/surveys/${surveyId}/responses`);
+    return response.data;
+  }
+
+  async getSurveyAnalytics(surveyId: string) {
+    const response = await Request.get(`/s3/analytics/${surveyId}/completion`);
+    return response.data;
+  }
+
+  async generateSurveyLink(surveyId: string, expiresIn: { duration: number; unit: string }) {
+    const response = await Request.post(`/s3/survey/${surveyId}/generate-link`, expiresIn);
+    return response.data;
+  }
+
+  async sendEmailInvitations(payload: SendEmailPayload) {
+    const response = await Request.post('/s3/support/send', payload);
     return response.data;
   }
 }

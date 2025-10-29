@@ -65,6 +65,7 @@ function InteractionDetails({ data, onClose }: InteractionDetailsProps) {
         type: 'success',
         title: 'Success',
         description: 'Interaction status and message updated successfully',
+        duration: 5000,
       });
       onClose();
     } catch (error: any) {
@@ -74,6 +75,7 @@ function InteractionDetails({ data, onClose }: InteractionDetailsProps) {
         type: 'error',
         title: 'Update Error',
         description: errorMessage,
+        duration: 5000,
       });
     } finally {
       setisUpdating(false);
