@@ -1,4 +1,4 @@
-import { CreateInteraction } from '../types/stakeholder.types';
+import { CreateInteraction, Interaction } from '../types/stakeholder.types';
 import Request from './request';
 
 class S3 {
@@ -26,12 +26,18 @@ class S3 {
     return response.data;
   }
 
-  async createInteraction(interactionData:CreateInteraction) {
+  async createInteraction(interactionData: CreateInteraction) {
     const response = await Request.post('/s3/stakeholder-interactions', interactionData);
     return response.data;
   }
 
-  
+  async updateInteraction(interactionId: string, updateData: Partial<Interaction>) {
+    const response = await Request.patch(
+      `/s3/stakeholder-interactions/${interactionId}`,
+      updateData,
+    );
+    return response.data;
+  }
 }
 
 export default S3;
