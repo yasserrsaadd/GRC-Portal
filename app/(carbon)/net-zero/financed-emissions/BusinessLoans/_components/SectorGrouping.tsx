@@ -190,12 +190,12 @@ const SectorGrouping = () => {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-col gap-4 p-4 border border-gray-200 dark:border-gray-700 rounded-lg bg-gray-50 dark:bg-gray-900">
+      <div className="flex flex-col gap-4 p-4 border border-border-muted rounded-lg bg-bg-2">
         <div>
-          <h3 className="text-xl font-bold dark:text-white">
+          <h3 className="text-xl font-bold text-text">
             Loan Portfolio by Sector
           </h3>
-          <p className="text-gray-500 text-sm">
+          <p className="text-text-muted text-sm">
             Group your business loans by industry sector. Emission factors are
             based on PCAF sector averages.
           </p>
@@ -203,21 +203,23 @@ const SectorGrouping = () => {
         {sectors.map((sector) => (
           <div
             key={sector.id}
-            className="flex flex-col gap-4 border border-gray-200 dark:border-gray-700 rounded-lg p-4 bg-white dark:bg-gray-900"
+            className="flex flex-col gap-4 border border-border-muted rounded-lg p-4 bg-bg-3"
           >
             <div className="flex justify-between">
-              <h4 className="text-lg font-semibold dark:text-white">
+              <h4 className="text-lg font-semibold text-text">
                 {sector.name}
               </h4>
               <div className="flex gap-2">
                 <Button
                   variant="secondary"
+                  className="bg-bg-4 hover:bg-bg-5 text-text"
                   onClick={() => toggleCollapse(sector.id)}
                 >
                   {sector.collapsed ? "Expand" : "Collapse"}
                 </Button>
                 <Button
                   variant="destructive"
+                  className="bg-danger-muted hover:bg-danger text-bg-1"
                   onClick={() => removeSector(sector.id)}
                 >
                   Remove
@@ -241,7 +243,7 @@ const SectorGrouping = () => {
                         e.target.value
                       )
                     }
-                    className="border-[#E5E7EB]"
+                    className="bg-bg-1 text-text border-border"
                   />
                 </div>
                 <div>
@@ -259,7 +261,7 @@ const SectorGrouping = () => {
                         e.target.value
                       )
                     }
-                    className="border-[#E5E7EB]"
+                    className="bg-bg-1 text-text border-border"
                   />
                 </div>
                 <div>
@@ -277,7 +279,7 @@ const SectorGrouping = () => {
                         e.target.value
                       )
                     }
-                    className="border-[#E5E7EB]"
+                    className="bg-bg-1 text-text border-border"
                   />
                 </div>
                 <div className="w-full">
@@ -288,10 +290,10 @@ const SectorGrouping = () => {
                       handleSectorInputChange(sector.id, "subSector", value)
                     }
                   >
-                    <SelectTrigger className="w-full bg-white border border-[#E5E7EB]" id={`subsector-${sector.id}`}>
+                    <SelectTrigger className="w-full bg-bg-1 text-text border-border" id={`subsector-${sector.id}`}>
                       <SelectValue placeholder="Select sub-sector" />
                     </SelectTrigger>
-                    <SelectContent className="bg-white text-black border border-[#E5E7EB]">
+                    <SelectContent className="bg-bg-1 text-text border-border">
                       <SelectItem value="Software">Software</SelectItem>
                       <SelectItem value="Hardware">Hardware</SelectItem>
                       <SelectItem value="Semiconductors">
@@ -320,7 +322,7 @@ const SectorGrouping = () => {
                         e.target.value
                       )
                     }
-                    className="border-[#E5E7EB]"
+                    className="bg-bg-1 text-text border-border"
                   />
                 </div>
                 <div>
@@ -331,7 +333,7 @@ const SectorGrouping = () => {
                     id={`datasource-${sector.id}`}
                     placeholder="Some Reported Data (Score 2-3)"
                     value={sector.dataSource}
-                    className="bg-white dark:bg-gray-800 border-[#E5E7EB]"
+                    className="bg-bg-1 text-text border-border"
                     onChange={(e) =>
                       handleSectorInputChange(
                         sector.id,
@@ -341,14 +343,14 @@ const SectorGrouping = () => {
                     }
                   />
                 </div>
-                <div className="p-4 bg-teal-50 dark:bg-teal-950 rounded-lg col-span-full">
-                  <div className="grid grid-cols-3 justify-between text-gray-800 dark:text-white font-bold">
+                <div className="p-4 bg-primary/10 rounded-lg col-span-full">
+                  <div className="grid grid-cols-3 justify-between text-text font-bold">
                     <p>Emission Factor Source</p>
                     <p>Scope 1 & 2 Intensity</p>
                     <p>Scope 3 (Optional)</p>
                   </div>
-                  <hr className="border-teal-600 my-4" />
-                  <div className="grid grid-cols-3 items-center justify-center text-teal-600 font-medium">
+                  <hr className="border-primary my-4" />
+                  <div className="grid grid-cols-3 items-center justify-center text-primary font-medium">
                     <p>{sector.emissionFactorSource}</p>
                     <p>{sector.scope1and2} tCO₂e/$M revenue</p>
                     <p>{sector.scope3} tCO₂e/$M revenue</p>
@@ -361,7 +363,7 @@ const SectorGrouping = () => {
         <div className="flex justify-start">
           <Button
             variant="outline"
-            className="text-teal-600 border-teal-600 hover:bg-teal-50"
+            className="bg-primary/10 text-primary border-primary hover:bg-primary hover:text-bg-1"
             onClick={() => addSector("Energy")}
           >
             + Add industry sector
@@ -369,14 +371,14 @@ const SectorGrouping = () => {
         </div>
       </div>
 
-      <div className="flex flex-col gap-4 p-4 border border-gray-200 dark:border-gray-700 rounded-lg bg-gray-50 dark:bg-gray-900">
-        <h2 className="text-lg font-semibold dark:text-white">Sectors</h2>
+      <div className="flex flex-col gap-4 p-4 border border-border-muted rounded-lg bg-bg-2">
+        <h2 className="text-lg font-semibold text-text">Sectors</h2>
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
           {sectorsList.map((sectorName) => (
             <Button
               key={sectorName}
               variant="outline"
-              className="text-teal-600 border-teal-600 hover:bg-teal-50"
+              className="bg-primary/10 text-primary border-primary hover:bg-primary hover:text-bg-1"
               onClick={() => addSector(sectorName)}
             >
               + {sectorName}
@@ -385,12 +387,12 @@ const SectorGrouping = () => {
         </div>
       </div>
 
-      <div className="flex flex-col gap-4 p-4 border border-gray-200 dark:border-gray-700 rounded-lg bg-gray-50 dark:bg-gray-900">
+      <div className="flex flex-col gap-4 p-4 border border-border-muted rounded-lg bg-bg-2">
         <div>
-          <h3 className="text-xl font-bold dark:text-white">
+          <h3 className="text-xl font-bold text-text">
             Large Borrowers (Optional)
           </h3>
-          <p className="text-gray-500 text-sm">
+          <p className="text-text-muted text-sm">
             Add specific data for your largest borrowers where emissions data is
             available
           </p>
@@ -398,10 +400,10 @@ const SectorGrouping = () => {
         {largeBorrowers.map((borrower) => (
           <div
             key={borrower.id}
-            className="flex flex-col gap-4 p-4 border border-gray-200 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-900"
+            className="flex flex-col gap-4 p-4 border border-border-muted rounded-lg bg-bg-3"
           >
             <div className="flex justify-between">
-              <h4 className="text-lg font-semibold dark:text-white">
+              <h4 className="text-lg font-semibold text-text">
                 {borrower.companyName || "Company Name"}
               </h4>
               <div className="flex gap-2">
@@ -409,13 +411,14 @@ const SectorGrouping = () => {
                   <>
                     <Button
                       variant="outline"
-                      className="text-teal-600 border-teal-600 hover:bg-teal-50"
+                      className="bg-primary/10 text-primary border-primary hover:bg-primary hover:text-bg-1"
                       onClick={() => saveBorrower(borrower.id)}
                     >
                       Save
                     </Button>
                     <Button
                       variant="outline"
+                      className="bg-bg-4 hover:bg-bg-5 text-text border-border"
                       onClick={() => toggleEditBorrower(borrower.id)}
                     >
                       Cancel
@@ -425,13 +428,14 @@ const SectorGrouping = () => {
                   <>
                     <Button
                       variant="outline"
-                      className="text-teal-600 border-teal-600 hover:bg-teal-50"
+                      className="bg-primary/10 text-primary border-primary hover:bg-primary hover:text-bg-1"
                       onClick={() => toggleEditBorrower(borrower.id)}
                     >
                       Edit
                     </Button>
                     <Button
                       variant="destructive"
+                      className="bg-danger-muted hover:bg-danger text-bg-1"
                       onClick={() => removeLargeBorrower(borrower.id)}
                     >
                       Remove
@@ -456,7 +460,7 @@ const SectorGrouping = () => {
                   }
                   disabled={!borrower.isEditing}
                   ref={borrower.isEditing ? companyNameInputRef : null}
-                  className="border-[#E5E7EB]"
+                  className="bg-bg-1 text-text border-border"
                 />
               </div>
               <div>
@@ -475,7 +479,7 @@ const SectorGrouping = () => {
                     )
                   }
                   disabled={!borrower.isEditing}
-                  className="border-[#E5E7EB]"
+                  className="bg-bg-1 text-text border-border"
                 />
               </div>
               <div>
@@ -494,7 +498,7 @@ const SectorGrouping = () => {
                     )
                   }
                   disabled={!borrower.isEditing}
-                  className="border-[#E5E7EB]"
+                  className="bg-bg-1 text-text border-border"
                 />
               </div>
               <div>
@@ -513,9 +517,9 @@ const SectorGrouping = () => {
                     )
                   }
                   disabled={!borrower.isEditing}
-                  className="border-[#E5E7EB]"
+                  className="bg-bg-1 text-text border-border"
                 />
-                <p className="text-xs text-gray-500 mt-1">
+                <p className="text-xs text-text-muted mt-1">
                   Scope 1 & 2 emissions
                 </p>
               </div>
@@ -525,7 +529,7 @@ const SectorGrouping = () => {
         <div>
           <Button
             variant="outline"
-            className="text-teal-600 border-teal-600 hover:bg-teal-50"
+            className="bg-primary/10 text-primary border-primary hover:bg-primary hover:text-bg-1"
             onClick={addLargeBorrower}
           >
             + Add Large Borrower
@@ -537,70 +541,70 @@ const SectorGrouping = () => {
         onClick={(e) => {
           setShowResults(true);
         }}
-        className="w-full bg-teal-600 text-white hover:bg-teal-700"
+        className="w-full bg-primary text-bg-1 hover:bg-primary-hover"
         type="button"
       >
         Calculate Portfolio Emissions
       </Button>
 
       {showResults && (
-        <div className="mt-4 flex flex-col gap-4 p-4 bg-teal-50 dark:bg-teal-950 border border-gray-200 dark:border-gray-700 rounded-lg">
-          <h3 className="text-gray-800 dark:text-white text-xl font-bold">
+        <div className="mt-4 flex flex-col gap-4 p-4 bg-primary/10 border border-border-muted rounded-lg">
+          <h3 className="text-text text-xl font-bold">
             Portfolio Emissions Results
           </h3>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 rounded-lg bg-white dark:bg-gray-900 border border-gray-200 p-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 rounded-lg bg-bg-1 border border-border-muted p-4">
             <div className="flex flex-col">
-              <h3 className="text-gray-800 dark:text-white text-lg font-bold">
+              <h3 className="text-text text-lg font-bold">
                 Total Financed Emissions
               </h3>
-              <p className="text-teal-600 text-3xl font-bold">
-                <span className="text-gray-500 text-xs font-normal">MtCO₂e</span>
+              <p className="text-primary text-3xl font-bold">
+                <span className="text-text-muted text-xs font-normal">MtCO₂e</span>
               </p>
             </div>
             <div className="flex flex-col">
-              <h3 className="text-gray-800 dark:text-white text-lg font-bold">
+              <h3 className="text-text text-lg font-bold">
                 Emission Intensity
               </h3>
-              <p className="text-teal-600 text-3xl font-bold">
-                <span className="text-gray-500 text-xs font-normal">
+              <p className="text-primary text-3xl font-bold">
+                <span className="text-text-muted text-xs font-normal">
                   tCO₂e/$M
                 </span>
               </p>
             </div>
             <div className="flex flex-col">
-              <h3 className="text-gray-800 dark:text-white text-lg font-bold">
+              <h3 className="text-text text-lg font-bold">
                 Coverage Rate
               </h3>
-              <p className="text-teal-600 text-3xl font-bold">%</p>
+              <p className="text-primary text-3xl font-bold">%</p>
             </div>
             <div className="flex flex-col">
-              <h3 className="text-gray-800 dark:text-white text-lg font-bold">
+              <h3 className="text-text text-lg font-bold">
                 Weighted Data Quality
               </h3>
-              <p className="text-teal-600 text-3xl font-bold">-</p>
+              <p className="text-primary text-3xl font-bold">-</p>
             </div>
           </div>
-          <div className="flex flex-col gap-4 p-4 bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-lg">
-            <h4 className="text-gray-800 dark:text-white font-semibold">
+          <div className="flex flex-col gap-4 p-4 bg-bg-3 border border-border-muted rounded-lg">
+            <h4 className="text-text font-semibold">
               Emissions by Industry Sector
             </h4>
           </div>
-          <div className="flex flex-col gap-4 p-4 bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-lg">
-            <h4 className="text-gray-800 dark:text-white font-semibold">
+          <div className="flex flex-col gap-4 p-4 bg-bg-3 border border-border-muted rounded-lg">
+            <h4 className="text-text font-semibold">
               Data Quality Distribution:
             </h4>
           </div>
           <div className="flex gap-2">
             <Button
               variant="outline"
-              className="flex-1 text-teal-600 border-teal-600 hover:bg-teal-600 hover:text-white"
+              className="flex-1 bg-bg-1 text-primary border-primary hover:bg-primary hover:text-bg-1"
             >
               <FileSpreadsheet className="mr-2 h-4 w-4" />
               Export to Excel
             </Button>
             <Button
               variant="outline"
-              className="flex-1 text-teal-600 border-teal-600 hover:bg-teal-600 hover:text-white"
+              className="flex-1 bg-bg-1 text-primary border-primary hover:bg-primary hover:text-bg-1"
             >
               <FileText className="mr-2 h-4 w-4" />
               Export PDF Report
