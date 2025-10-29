@@ -116,28 +116,28 @@ export default function AuditPlanningPage() {
         <div className="w-full h-full px-2">
           <div className="flex items-center justify-between mb-4">
             <h1 className="text-2xl font-semibold">{currentPlan?.name}</h1>
-          
-          
+
+
             <div className="flex items-center gap-2">
               <SimpleModal leftIcon={<BsStars size={20} />} aiDesign buttonName={"AI Insights"}>
-              <AiPlanningInsight planId={planId} refetchData={()=> {}} />
+                <AiPlanningInsight planId={planId} refetchData={() => { }} />
               </SimpleModal>
               <Button className="bg-bg-1 border-2 border-border-muted">Duplicate Plan</Button>
 
             </div>
           </div>
-          
-          
+
+
           <div className="flex flex-col gap-6 rounded-xl border-2 border-border-strong p-4 bg-bg-1">
             <AuditPlanForm />
 
 
             <CapacityPlanning />
-            
-            
+
+
             <EngagementsTable planId={planId} />
 
-            
+
             <GlobalAccordion leftIcon={<FaRegCheckSquare size={20} />} withBorder="border-2 border-border-strong rounded-xl p-2 " title="Quality Control Checklist">
               <Checkbox />
               {[

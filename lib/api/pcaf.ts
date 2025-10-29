@@ -6,6 +6,12 @@ class PCAF {
     console.log("This the response data", response)
     return response.data;    
   }
+
+  async businessLoans(data: any) {
+    const response = await Request.post('/pcaf/business-loans', data);
+    return response.data;    
+  }
+
 }
 
 export default PCAF;
