@@ -451,13 +451,13 @@ export default function AddEngagementForm({
       <Separator className="my-4" />
 
       {/* Actions */}
-      <div className="flex justify-between items-center pt-4">
+      <div className="flex justify-end items-center pt-4">
         <div className="flex gap-2">
-          <Button variant="outline" className="bg-green-500 hover:bg-green-600 text-white" disabled={loading}>
+          <Button variant="outline" className="bg-success hover:bg-success/90 text-white" disabled={loading}>
             <BiSave className="mr-2" size={20} />
             Save Draft
           </Button>
-          <Button className="bg-[#07838F] hover:bg-[#065f68]" onClick={handleSubmit} disabled={loading}>
+          <Button className="bg-primary hover:bg-primary/90" onClick={handleSubmit} disabled={loading}>
             {loading ? "Creating..." : (
               <>
                 <AiFillCheckSquare className="mr-2" size={20} />

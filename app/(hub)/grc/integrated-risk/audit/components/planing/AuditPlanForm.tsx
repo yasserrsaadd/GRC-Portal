@@ -44,7 +44,7 @@ export function AuditPlanForm() {
           </div>
         </AccordionTrigger>
         <AccordionContent className="flex flex-col gap-4 text-balance">
-          <div>
+          <div className="p-2">
             <>
               {/* Inputs */}
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">

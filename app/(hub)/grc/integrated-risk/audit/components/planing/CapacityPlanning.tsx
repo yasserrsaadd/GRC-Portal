@@ -29,7 +29,7 @@ const CapacityPlanning = () => {
                         Capacity Planning
                         </div>
                         </AccordionTrigger>
-                    <AccordionContent className="flex flex-col gap-4 text-balance">
+                    <AccordionContent className="flex flex-col gap-4 text-balance p-2">
 
                         <div className="w-full rounded-lg">
                             <div className="grid grid-cols-1 lg:grid-cols-6 gap-4 mb-4">
