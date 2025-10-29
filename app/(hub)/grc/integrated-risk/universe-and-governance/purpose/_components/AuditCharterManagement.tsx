@@ -116,7 +116,7 @@ export default function AuditCharterManagement({
 
   return (
     <div className="mx-auto p-6">
-      <div className="bg-white rounded-lg border border-gray-200 p-6">
+      <div className="bg-white dark:bg-[#1E1E1E] rounded-lg border border-gray-200 p-6">
         {/* Header */}
         <div className="flex items-center mb-6 text-[#07838F]">
           <div className="flex items-center justify-center rounded mr-2">
@@ -225,10 +225,10 @@ export default function AuditCharterManagement({
 
             {/* shadcn/ui Select */}
             <Select value={charterStatus} onValueChange={onCharterStatusChange}>
-              <SelectTrigger className="w-full mb-4 bg-white">
+              <SelectTrigger className="w-full mb-4 bg-white dark:bg-[#1E1E1E]">
                 <SelectValue placeholder="Pick status" />
               </SelectTrigger>
-              <SelectContent className="bg-white border border-gray-200 shadow-lg">
+              <SelectContent className="bg-white dark:bg-[#1E1E1E] border border-gray-200 shadow-lg">
                 <SelectItem value="Draft" className="cursor-pointer hover:bg-gray-100">Draft</SelectItem>
                 <SelectItem value="Pending" className="cursor-pointer hover:bg-gray-100">Pending</SelectItem>
                 <SelectItem value="Reviewing" className="cursor-pointer hover:bg-gray-100">Reviewing</SelectItem>
@@ -252,10 +252,10 @@ export default function AuditCharterManagement({
               Approved By
             </Label>
             <Select value={approvingAuthority} onValueChange={onApprovingAuthorityChange}>
-              <SelectTrigger id="approving-authority" className="w-full mt-2 bg-white">
+              <SelectTrigger id="approving-authority" className="w-full mt-2 bg-white dark:bg-[#1E1E1E]">
                 <SelectValue placeholder="Select owner..." />
               </SelectTrigger>
-              <SelectContent className="bg-white border border-gray-200 shadow-lg max-h-[300px]">
+              <SelectContent className="bg-white dark:bg-[#1E1E1E] border border-gray-200 shadow-lg max-h-[300px]">
                 {usersOptions.map((user) => (
                   <SelectItem key={user.value} value={user.value} className="cursor-pointer hover:bg-gray-100">
                     {user.label}

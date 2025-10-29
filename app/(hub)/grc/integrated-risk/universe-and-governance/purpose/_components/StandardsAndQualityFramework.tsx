@@ -46,10 +46,10 @@ export default function StandardsAndQualityFramework({
                   value={selectedStandards || ''}
                   onValueChange={(value) => onStandardsChange(value || null)}
                 >
-                  <SelectTrigger id="standards" className="w-full bg-white">
+                  <SelectTrigger id="standards" className="w-full bg-white dark:bg-[#1E1E1E]">
                     <SelectValue placeholder="Select standards" />
                   </SelectTrigger >
-                  <SelectContent className='bg-white'>
+                  <SelectContent className='bg-white dark:bg-[#1E1E1E]'>
                     <SelectItem value="IIA Global Internal Audit Standards [2025]">
                       IIA Global Internal Audit Standards [2025]
                     </SelectItem>
@@ -89,7 +89,7 @@ export default function StandardsAndQualityFramework({
                   <SelectTrigger id="qap" className="w-full">
                     <SelectValue placeholder="Select QAP" />
                   </SelectTrigger>
-                  <SelectContent className='bg-white'>
+                  <SelectContent className='bg-white dark:bg-[#1E1E1E]'>
                     <SelectItem value="Comprehensive QAIP [Internal + External]">
                       Comprehensive QAIP [Internal + External]
                     </SelectItem>
