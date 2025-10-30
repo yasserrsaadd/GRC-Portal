@@ -1,10 +1,9 @@
 'use client';
-import { Button } from '@/components/common';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-
-import { AssessTabValue, ESGDueDiligenceData } from '@/lib/types/ddiligence.types';
 import { Download } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
+import { Button } from '@/components/common';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import type { AssessTabValue, ESGDueDiligenceData } from '@/lib/types/ddiligence.types';
 import Environment from './Environment';
 import Governance from './Governance';
 import Social from './Social';

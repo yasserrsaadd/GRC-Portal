@@ -1,9 +1,3 @@
-import { Card, CardContent } from '@/components/ui/card';
-import LoadingSpinner from '@/components/ui/LoadingSpinner';
-import { useAlert } from '@/context/alert-context';
-import { useTimeTracking } from '@/context/TimeTrackingContext';
-import Requests from '@/lib/api';
-import { SummaryData } from '@/lib/types/timetracking.types';
 import { BarChart3 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import {
@@ -16,6 +10,12 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
+import { Card, CardContent } from '@/components/ui/card';
+import LoadingSpinner from '@/components/ui/LoadingSpinner';
+import { useAlert } from '@/context/alert-context';
+import { useTimeTracking } from '@/context/TimeTrackingContext';
+import Requests from '@/lib/api';
+import type { SummaryData } from '@/lib/types/timetracking.types';
 
 function MyTimeSummary() {
   const { addAlert } = useAlert();

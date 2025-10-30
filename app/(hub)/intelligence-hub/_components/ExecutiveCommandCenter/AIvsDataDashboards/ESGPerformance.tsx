@@ -1,4 +1,5 @@
-import React from "react";
+import type React from "react";
+import { Progress } from "@/components/ui/progress";
 import {
   Table,
   TableBody,
@@ -7,7 +8,6 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { Progress } from "@/components/ui/progress";
 
 interface CompanyData {
   Company: string;

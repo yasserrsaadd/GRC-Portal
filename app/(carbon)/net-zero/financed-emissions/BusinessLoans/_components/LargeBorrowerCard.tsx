@@ -91,7 +91,7 @@ export const LargeBorrowerCard: React.FC<LargeBorrowerCardProps> = ({
             onChange={(e) => onInputChange(borrower.id, "companyName", e.target.value)}
             disabled={!borrower.isEditing}
             ref={borrower.isEditing ? companyNameInputRef : null}
-            className="bg-bg-1 text-text border-border mt-2"
+            className="bg-bg-2 text-text border-border mt-2"
           />
         </div>
         <div>
@@ -104,7 +104,7 @@ export const LargeBorrowerCard: React.FC<LargeBorrowerCardProps> = ({
             value={borrower.outstandingLoan}
             onChange={(e) => onInputChange(borrower.id, "outstandingLoan", e.target.value)}
             disabled={!borrower.isEditing}
-            className="bg-bg-1 text-text border-border mt-2"
+            className="bg-bg-2 text-text border-border mt-2"
           />
         </div>
         <div>
@@ -117,7 +117,7 @@ export const LargeBorrowerCard: React.FC<LargeBorrowerCardProps> = ({
             value={borrower.totalAssets}
             onChange={(e) => onInputChange(borrower.id, "totalAssets", e.target.value)}
             disabled={!borrower.isEditing}
-            className="bg-bg-1 text-text border-border mt-2"
+            className="bg-bg-2 text-text border-border mt-2"
           />
         </div>
         <div>
@@ -130,7 +130,7 @@ export const LargeBorrowerCard: React.FC<LargeBorrowerCardProps> = ({
             value={borrower.annualEmissions}
             onChange={(e) => onInputChange(borrower.id, "annualEmissions", e.target.value)}
             disabled={!borrower.isEditing}
-            className="bg-bg-1 text-text border-border mt-2"
+            className="bg-bg-2 text-text border-border mt-2"
           />
           <p className="text-xs text-text-muted mt-1">Scope 1 & 2 emissions</p>
         </div>

@@ -1,8 +1,8 @@
 import React from 'react'
-import OverView from '../AIvsDataDashboards/OverView'
 import CriticalAlerts from '../AIvsDataDashboards/CriticalAlerts'
-import RiskExposureSummary from '../AIvsDataDashboards/RiskExposureSummary'
 import KeyMetrics from '../AIvsDataDashboards/KeyMetrics'
+import OverView from '../AIvsDataDashboards/OverView'
+import RiskExposureSummary from '../AIvsDataDashboards/RiskExposureSummary'
 
 export default function NativeDashboards() {
   return (

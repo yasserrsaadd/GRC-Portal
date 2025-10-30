@@ -1,4 +1,4 @@
-import { FC } from "react";
+import type { FC } from "react";
 import { LuRefreshCw } from "react-icons/lu";
 import { TbAlertTriangle } from "react-icons/tb";
 

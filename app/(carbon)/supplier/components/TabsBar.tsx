@@ -1,8 +1,8 @@
 /* eslint-disable no-unused-vars */
 "use client";
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { memo, useCallback, useMemo, useState } from "react";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { AddSupplierSection } from "./addSupplier/AddSupplierSection";
 import EmissionsEstimator from "./emissions/EmissionsEstimator";
 import SupplierInfo from "./SuppliersInfo";

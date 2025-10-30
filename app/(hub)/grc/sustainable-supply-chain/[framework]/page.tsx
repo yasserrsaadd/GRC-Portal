@@ -1,10 +1,10 @@
 'use client';
 
-import { SimpleModal } from '@/components/SimpleModal';
 import { useParams } from 'next/navigation';
 import React from 'react';
 import { FaCheckCircle } from 'react-icons/fa';
 import { PiBuildingApartmentLight, PiUsersThree } from 'react-icons/pi';
+import { SimpleModal } from '@/components/SimpleModal';
 import InternalForm from '../../../../../components/sustainableSupplyChain/forms/internalForm';
 import SupplierInformationForm from '../../../../../components/sustainableSupplyChain/forms/supplierInformationForm';
 import AssessmentDataTable from '../../../../../components/sustainableSupplyChain/main/assessmentDataTable';

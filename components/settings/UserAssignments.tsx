@@ -20,9 +20,9 @@ import { useAlertActions } from '@/context/alert-context';
 import { cn } from '@/lib/utils/index';
 import { useRolePermissionsStore } from '@/store/rolePermissionsStore';
 import {
-  useUserAssignmentsStore,
   type UserRecord,
-  type UserStatus
+  type UserStatus, 
+  useUserAssignmentsStore
 } from '@/store/userAssignmentsStore';
 
 type ConfirmAction =
@@ -48,6 +48,7 @@ const getInitials = (name: string) => {
 
 export default function UserAssignments() {
   const roles = useRolePermissionsStore((state) => state.roles);
+  const fetchAllRoles = useRolePermissionsStore((state) => state.fetchAll);
   const { addAlert } = useAlertActions();
   const users = useUserAssignmentsStore((state) => state.users);
   const addUserToStore = useUserAssignmentsStore((state) => state.addUser);
@@ -62,6 +63,10 @@ export default function UserAssignments() {
   const [newUserName, setNewUserName] = React.useState('');
   const [newUserEmail, setNewUserEmail] = React.useState('');
   const [skipAddUserReset, setSkipAddUserReset] = React.useState(false);
+
+  React.useEffect(() => {
+    fetchAllRoles();
+  }, [fetchAllRoles]);
 
   const selectedUser = React.useMemo(
     () => users.find((user) => user.id === selectedUserId) ?? null,

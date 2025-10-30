@@ -1,9 +1,9 @@
 'use client';
 
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import type { TabValue } from '@/lib/types/stakeholder.types';
 import NextDynamic from 'next/dynamic';
 import React from 'react';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import type { TabValue } from '@/lib/types/stakeholder.types';
 import { triggerClass } from './utils/styles';
 
 // Dynamically load panels; choose which ones need SSR

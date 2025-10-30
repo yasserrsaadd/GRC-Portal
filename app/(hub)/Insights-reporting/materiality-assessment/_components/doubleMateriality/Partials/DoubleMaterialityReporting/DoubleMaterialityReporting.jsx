@@ -1,19 +1,19 @@
 "use client"
 
-import { Button } from "@/components/ui/button";
-import { Spinner } from "@/components/ui/spinner";
-import { useDoubleMateriality } from "@/context/DoubleMaterialityContext";
 import { useEffect, useState } from "react";
 import { FiDownload } from "react-icons/fi";
 import { MdHistory } from "react-icons/md";
+import { Button } from "@/components/ui/button";
+import { Spinner } from "@/components/ui/spinner";
+import { useDoubleMateriality } from "@/context/DoubleMaterialityContext";
 import HistoryPopUp from "../../../HistoryPopUp";
 import Share from "../../../Share";
 import { btnStyle, linkStyle } from "../../../StaticData";
 import ViewPDF from "../../../ViewPDF";
+import CategoriesChart from "./_components/CategoriesChart";
 import ProgressTrackerChart from "./_components/ProgressTrackerChart";
 import ReadinessScoreChart from "./_components/ReadinessScoreChart";
 import TopTopics from "./_components/TopTopics";
-import CategoriesChart from "./_components/CategoriesChart";
 
 export default function DoubleMaterialityReporting() {
   const { getDynamicData, GetDynamicData, lineData } = useDoubleMateriality();

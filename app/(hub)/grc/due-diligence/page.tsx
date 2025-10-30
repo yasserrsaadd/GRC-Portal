@@ -1,10 +1,10 @@
+import { ESGDDItems, HumanRightsItems, PRIDDItems } from '@/data/DueDiligence';
 import {
   EsgDueDiligenceIcon,
   HumanRightsDueDiligenceIcon,
   PriAlignedDueDiligenceIcon,
 } from '@/public/assets/GrcIcons';
 import DueDiligenceCard from './components/common/DueDiligenceCard';
-import { ESGDDItems, HumanRightsItems, PRIDDItems } from '@/data/DueDiligence';
 
 const Page = () => {
   return (

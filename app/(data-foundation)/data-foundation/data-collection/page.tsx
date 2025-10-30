@@ -1,10 +1,10 @@
 'use client';
 
+import { Database, Server, Sparkles } from "lucide-react";
+import { useState } from "react";
 import { Button } from "@/components/common";
 import Connectors from "@/components/dataFoundation/dataCollection/connectors/connectors";
 import DataScrapping from "@/components/dataFoundation/dataCollection/dataScrapping/dataScrapping";
-import { Database, Server, Sparkles } from "lucide-react";
-import { useState } from "react";
 
 const page = () => {
   const [activeTab, setActiveTab] = useState('connectors');

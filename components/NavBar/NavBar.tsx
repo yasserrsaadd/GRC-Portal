@@ -1,8 +1,8 @@
 'use client';
-import { ThemeToggle } from '@/components/theme-toggle';
-import { useAuthStore } from '@/lib/stores/authStore';
 import { Suspense } from 'react';
 import { FaSearch } from 'react-icons/fa';
+import { ThemeToggle } from '@/components/theme-toggle';
+import { useAuthStore } from '@/lib/stores/authStore';
 import { NavUser } from '../nav-user';
 import NavBarNavigationTabs from './NavBarNavigationTabs';
 

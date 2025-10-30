@@ -1,24 +1,20 @@
 'use client';
-import { Button } from "@/components/ui/button";
-import {
-    Carousel,
-    CarouselContent,
-    CarouselItem, type CarouselApi
-} from "@/components/ui/carousel";
-import { Input } from "@/components/ui/input";
-import {
-    InputOTP,
-    InputOTPGroup,
-    InputOTPSlot,
-} from "@/components/ui/input-otp";
+import { zodResolver } from "@hookform/resolvers/zod";
 import { AnimatePresence, motion, type Variants } from 'framer-motion';
 import { ArrowLeft, Check, Eye, EyeOff, LockIcon } from "lucide-react";
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
-import { useState, type FormEvent } from 'react';
+import { type FormEvent, useState } from 'react';
 import { useForm } from "react-hook-form";
+import { AiFillCheckCircle } from "react-icons/ai";
 import { HiOutlineEnvelope } from "react-icons/hi2";
-
+import z from "zod";
+import { Button } from "@/components/ui/button";
+import {
+    Carousel,type CarouselApi, 
+    CarouselContent,
+    CarouselItem 
+} from "@/components/ui/carousel";
 import {
     Form,
     FormControl,
@@ -26,13 +22,15 @@ import {
     FormItem,
     FormMessage
 } from "@/components/ui/form";
-
+import { Input } from "@/components/ui/input";
+import {
+    InputOTP,
+    InputOTPGroup,
+    InputOTPSlot,
+} from "@/components/ui/input-otp";
 import { Label } from "@/components/ui/label";
 import { Spinner as LoadingSpinner } from "@/components/ui/spinner";
 import Requests from "@/lib/api";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { AiFillCheckCircle } from "react-icons/ai";
-import z from "zod";
 
 const FormSchema = z.object({
     pin: z.string().min(6, {

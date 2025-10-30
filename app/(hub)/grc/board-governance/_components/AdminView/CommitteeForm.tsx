@@ -1,5 +1,10 @@
 'use client';
 
+import clsx from 'clsx';
+import { useEffect, useState } from 'react';
+import { BiSolidDashboard, BiSolidShield } from 'react-icons/bi';
+import { HiUsers } from 'react-icons/hi';
+import { HiClipboardDocumentCheck } from 'react-icons/hi2';
 import { MultiSelect } from '@/components/Multiselect';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
@@ -20,12 +25,7 @@ import {
   sampleMembers,
   visibilityOptions,
 } from '@/data/BoardGovernance';
-import { Committee } from '@/lib/types/board-governance.types';
-import clsx from 'clsx';
-import { useEffect, useState } from 'react';
-import { BiSolidDashboard, BiSolidShield } from 'react-icons/bi';
-import { HiUsers } from 'react-icons/hi';
-import { HiClipboardDocumentCheck } from 'react-icons/hi2';
+import type { Committee } from '@/lib/types/board-governance.types';
 
 interface CommitteeFormProps {
   isOpen: boolean;

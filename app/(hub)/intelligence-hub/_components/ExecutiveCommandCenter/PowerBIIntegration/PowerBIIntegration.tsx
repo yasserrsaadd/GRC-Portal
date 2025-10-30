@@ -1,7 +1,7 @@
 'use client';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import ESGCommandCenter from "./ESGCommandCenter";
 import GRCCommandCenter from "./GRCCommandCenter";
 

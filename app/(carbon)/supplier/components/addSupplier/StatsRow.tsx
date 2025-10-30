@@ -1,6 +1,7 @@
 "use client";
+import type React from "react";
+import { memo } from "react";
 import { Card, CardContent } from "@/components/ui/card";
-import React, { memo } from "react";
 
 export const StatsRow = memo(function StatsRow({
     stats,

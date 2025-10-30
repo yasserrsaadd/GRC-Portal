@@ -1,4 +1,3 @@
-import { CarbonIcon, DashboardIcon, DataFoundationIcon, DocumentCenterIcon, GreenHubIcon, InsightsReportingIcon, LevelUpGRCIcon } from '@/public/assets/icons';
 import type { ComponentType } from 'react';
 import { RiSafe3Fill } from 'react-icons/ri';
 import {
@@ -21,6 +20,7 @@ import {
   TbUsers,
   TbView360Arrow
 } from 'react-icons/tb';
+import { CarbonIcon, DashboardIcon, DataFoundationIcon, DocumentCenterIcon, GreenHubIcon, InsightsReportingIcon, LevelUpGRCIcon } from '@/public/assets/icons';
 
 type IconComponent = ComponentType<Record<string, unknown>>;
 

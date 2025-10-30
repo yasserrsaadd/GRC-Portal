@@ -1,6 +1,7 @@
 
 import { defineConfig } from "cypress";
 import dotenv from "dotenv";
+
 dotenv.config(); // loads variables from .env
 
 

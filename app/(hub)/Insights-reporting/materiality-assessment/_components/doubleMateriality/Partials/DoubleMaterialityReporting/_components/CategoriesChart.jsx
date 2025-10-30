@@ -1,7 +1,7 @@
 "use client"
 
-import { Pie, PieChart } from "recharts";
 import { FaCircle } from "react-icons/fa";
+import { Pie, PieChart } from "recharts";
 import {
   ChartContainer,
   ChartTooltip,

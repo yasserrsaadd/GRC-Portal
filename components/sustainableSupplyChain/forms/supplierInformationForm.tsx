@@ -1,6 +1,6 @@
-import { Input } from "@/components/common";
-import { FC, useState } from "react";
+import { type FC, useState } from "react";
 import { CiShare2 } from "react-icons/ci";
+import { Input } from "@/components/common";
 
 interface FormState {
   name: string;

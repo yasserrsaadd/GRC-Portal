@@ -1,5 +1,6 @@
 'use client';
 
+import { Bar, BarChart, CartesianGrid, XAxis } from 'recharts';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import {
     type ChartConfig,
@@ -9,7 +10,6 @@ import {
     ChartTooltip,
     ChartTooltipContent,
 } from '@/components/ui/chart';
-import { Bar, BarChart, CartesianGrid, XAxis } from 'recharts';
 
 const chartData = [
   { month: 'January', environmental: 15, social: 9, governance: 7 },
