@@ -1,3 +1,4 @@
+import Cookies from 'js-cookie';
 import { useEffect, useMemo, useRef } from "react";
 import {
   IoIosCheckmarkCircle,
@@ -16,7 +17,6 @@ import Framework from "./Framework";
 import Performance from "./Performance";
 import QualityAssurance from "./QualityAssurance";
 import { TextAreaGroup } from "./TextAreaGroup";
-import Cookies from 'js-cookie';
 
 const ISSB_API_URL = process.env.NEXT_PUBLIC_ISSB_URL;
 

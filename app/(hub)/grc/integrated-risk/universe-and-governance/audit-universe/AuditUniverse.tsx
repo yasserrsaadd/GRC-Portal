@@ -12,7 +12,7 @@ import { AuditUniverseTable } from "./_components/AuditUniverseTable";
 import { EntityDetailsDialog } from "./_components/EntityDetailsDialog";
 import { exportToExcel } from "./_components/exportUtils";
 import { mockAuditData } from "./_components/mockData";
-import { AuditEntity } from "./_components/types";
+import type { AuditEntity } from "./_components/types";
 
 export default function AuditUniverse() {
   // Data state - now mutable

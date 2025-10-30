@@ -1,4 +1,3 @@
-import React from 'react'
 import { CgPerformance } from "react-icons/cg";
 import { GrDirections } from "react-icons/gr";
 import { MdDashboard } from 'react-icons/md';
@@ -26,7 +25,7 @@ const insightsHubData = [
         title: "Scope3Connect Insights",
         subtitle: "AI-powered insights across suppliers and partners",
         icon: <SupplyChainHomeIcon />,
-        link: "#",
+        link: "/grc/scope3-insights",
     },
     {
         id: 4,

@@ -22,7 +22,7 @@ const getChartOptions = (highlightValue) => ({
   },
   tooltip: {
     enabled: true,
-    custom: function ({ series, seriesIndex, dataPointIndex, w }) {
+    custom: ({ series, seriesIndex, dataPointIndex, w }) => {
       const value = w.globals.series[seriesIndex][dataPointIndex];
       let riskLevel = '';
       if (value >= 1 && value <= 3) riskLevel = 'Low Risk';
@@ -51,7 +51,7 @@ const getChartOptions = (highlightValue) => ({
       colors: ['#000'],
       fontSize: '12px',
     },
-    formatter: function (val) {
+    formatter: (val) => {
       if (val === highlightValue) {
         return `★ ${val} ★`;
       }

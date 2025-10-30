@@ -1,5 +1,7 @@
 'use client';
 
+import { Download, Eye, FileText, Trash2 } from 'lucide-react';
+import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import {
   Dialog,
@@ -9,9 +11,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog';
-import { Committee, Document } from '@/lib/types/board-governance.types';
-import { Download, Eye, FileText, Trash2 } from 'lucide-react';
-import { useState } from 'react';
+import type { Committee, Document } from '@/lib/types/board-governance.types';
 import { DocumentDetailsDialog } from './DocumentDetailsDialog';
 
 interface DocumentsListProps {

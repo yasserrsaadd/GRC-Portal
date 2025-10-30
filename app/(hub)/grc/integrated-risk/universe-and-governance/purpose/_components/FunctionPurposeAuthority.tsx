@@ -1,11 +1,11 @@
 
 
-import { AIRecommendations } from '@/public/assets/ImageSVG';
 import React from 'react';
 import { PiTargetBold } from 'react-icons/pi';
-import { Textarea } from '@/components/ui/textarea';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Label } from '@/components/ui/label';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Textarea } from '@/components/ui/textarea';
+import { AIRecommendations } from '@/public/assets/ImageSVG';
 
 // Define the props interface
 interface FunctionPurposeAuthorityProps {

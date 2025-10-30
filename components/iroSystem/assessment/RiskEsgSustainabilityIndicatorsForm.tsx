@@ -1,7 +1,7 @@
 'use client'
+import { IoIosInformationCircleOutline } from "react-icons/io"
 import GlobalSelect from "@/components/globalSelect/GlobalSelect"
 import { Textarea } from "@/components/ui/textarea"
-import { IoIosInformationCircleOutline } from "react-icons/io"
 
 const RiskEsgSustainabilityIndicatorsForm = () => {
     return (

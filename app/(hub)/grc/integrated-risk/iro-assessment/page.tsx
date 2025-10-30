@@ -1,12 +1,11 @@
 'use client'
-import HeatMap from '@/components/iroSystem/HeatMap';
-import IroRiskTable from '@/components/iroSystem/IroRiskTable';
 import { TrendingUp } from 'lucide-react';
-
 import { useState } from "react";
 import { FiClock } from 'react-icons/fi';
 import { IoIosInformationCircleOutline } from 'react-icons/io';
 import { MdOutlineClose } from 'react-icons/md';
+import HeatMap from '@/components/iroSystem/HeatMap';
+import IroRiskTable from '@/components/iroSystem/IroRiskTable';
 
 type RiskLevel = 'LOW' | 'MEDIUM' | 'HIGH' | 'CRITICAL';
 type RiskAppetite = 'within' | 'review' | 'outside';

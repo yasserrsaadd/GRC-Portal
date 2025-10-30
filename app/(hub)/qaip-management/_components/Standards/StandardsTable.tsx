@@ -1,3 +1,5 @@
+import { Link2, Upload } from 'lucide-react';
+import { useState } from 'react';
 import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
 import {
@@ -10,10 +12,7 @@ import {
 } from '@/components/ui/table';
 import { Textarea } from '@/components/ui/textarea';
 import { mockData } from '@/data/QAIP';
-import { RatingType, Standard } from '@/lib/types/qaip.types';
-
-import { Link2, Upload } from 'lucide-react';
-import { useState } from 'react';
+import type { RatingType, Standard } from '@/lib/types/qaip.types';
 
 const ratingColors: Record<RatingType, string> = {
   Conforms:

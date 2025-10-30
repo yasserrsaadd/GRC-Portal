@@ -1,13 +1,14 @@
 "use client";
 
-import React, { useState } from "react";
+import type React from "react";
+import { useState } from "react";
 import { LiaSyncAltSolid } from "react-icons/lia";
-import Insights from "./Insights";
-import OverView from "./OverView";
 import CriticalAlerts from "./CriticalAlerts";
-import KeyMetrics from "./KeyMetrics";
-import RiskExposureSummary from "./RiskExposureSummary";
 import ESGPerformance from "./ESGPerformance";
+import Insights from "./Insights";
+import KeyMetrics from "./KeyMetrics";
+import OverView from "./OverView";
+import RiskExposureSummary from "./RiskExposureSummary";
 
 const AIvsDataDashboards: React.FC = () => {
   const [selectedIndustry, setSelectedIndustry] = useState<string>("");

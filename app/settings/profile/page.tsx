@@ -1,9 +1,9 @@
 'use client';
 
-import { useAuth } from '@/context/auth-context';
-import type { CurrentUser } from '@/lib/types';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Loader2 } from 'lucide-react';
+import { useAuth } from '@/context/auth-context';
+import type { CurrentUser } from '@/lib/types';
 import { PasswordSection } from './_components/PasswordSection';
 import { ProfileHeader } from './_components/ProfileHeader';
 import { SecuritySection } from './_components/SecuritySection';

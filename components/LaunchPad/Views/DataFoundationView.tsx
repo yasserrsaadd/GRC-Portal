@@ -1,5 +1,5 @@
-import { ConnectorsHomeIcon } from '@/public/assets/launchPadIcons';
 import { TbCopyCheckFilled } from 'react-icons/tb';
+import { ConnectorsHomeIcon } from '@/public/assets/launchPadIcons';
 import ModulCard from '../ModulCard/ModulCard';
 
 const dataFoundationModules = [

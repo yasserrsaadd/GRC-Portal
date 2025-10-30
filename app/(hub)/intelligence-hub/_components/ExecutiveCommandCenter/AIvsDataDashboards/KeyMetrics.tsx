@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
-import { PieChart, Pie, Cell, ResponsiveContainer, Label } from "recharts";
+import type React from "react";
+import { useEffect, useState } from "react";
+import { Cell, Label, Pie, PieChart, ResponsiveContainer } from "recharts";
 
 // Define colors for each asset class
 const assetClassColors: Record<string, string> = {

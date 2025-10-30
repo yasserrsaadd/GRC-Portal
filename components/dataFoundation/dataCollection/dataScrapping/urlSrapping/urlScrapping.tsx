@@ -1,6 +1,6 @@
+import { type ChangeEvent, type FormEvent, useState } from "react";
 import { Button, Input } from "@/components/common";
 import { Spinner } from "@/components/ui/spinner";
-import { ChangeEvent, FormEvent, useState } from "react";
 import UrlScrappingCard from "./urlScrappingCard";
 
 // Define types for the data we're using

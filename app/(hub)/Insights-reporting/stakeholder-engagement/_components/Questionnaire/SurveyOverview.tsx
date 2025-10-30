@@ -1,7 +1,7 @@
+import { FileText, Target } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
 import type { SurveyOverviewProps } from '@/lib/types/questionnaire.types';
-import { FileText, Target } from 'lucide-react';
 
 function SurveyOverview({ analytics, surveyInfo }: SurveyOverviewProps) {
   if (!surveyInfo) {

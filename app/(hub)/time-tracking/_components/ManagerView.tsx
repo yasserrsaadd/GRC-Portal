@@ -1,7 +1,7 @@
+import { useEffect, useState } from 'react';
 import LoadingSpinner from '@/components/ui/LoadingSpinner';
 import Requests from '@/lib/api';
-import { Log, User } from '@/lib/types/timetracking.types';
-import { useEffect, useState } from 'react';
+import type { Log, User } from '@/lib/types/timetracking.types';
 import ManagerDashboard from './ManagerDashboard';
 import TimesheetTable from './TimesheetTable';
 
