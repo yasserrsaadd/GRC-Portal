@@ -1,7 +1,7 @@
-import { Button } from '@/components/common';
-import { DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { CheckCircle2, Loader2 } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { Button } from '@/components/ui/button';
+import { DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 
 interface ImportDialogProps {
   onImportComplete: () => void;
@@ -84,7 +84,7 @@ export function ImportDialog({ onImportComplete }: ImportDialogProps) {
     switch (status) {
       case 'processing':
         return {
-          border: 'border-l-4 border-accent',
+          border: 'border-l-4 border-primary',
           background: 'bg-[#359A9B]/10',
           icon: 'text-accent',
         };
@@ -131,11 +131,7 @@ export function ImportDialog({ onImportComplete }: ImportDialogProps) {
           </div>
 
           <div className="flex justify-center">
-            <Button
-              variant="PRIMARY"
-              className="w-fit p-15 py-3 font-medium"
-              onClick={handleStartImport}
-            >
+            <Button className="w-fit p-15 py-3 font-medium" onClick={handleStartImport}>
               Start Import
             </Button>
           </div>
@@ -222,11 +218,7 @@ export function ImportDialog({ onImportComplete }: ImportDialogProps) {
           </div>
 
           <div className="flex justify-center">
-            <Button
-              variant="PRIMARY"
-              className="py-3 font-medium w-fit px-10"
-              onClick={handleStart}
-            >
+            <Button className="py-3 font-medium w-fit px-10" onClick={handleStart}>
               Start Mapping Standards
             </Button>
           </div>

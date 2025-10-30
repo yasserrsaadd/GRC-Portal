@@ -1,19 +1,20 @@
 
+import type React from "react";
 import {
-    Select,
-    SelectContent,
-    SelectItem,
-    SelectTrigger,
-    SelectValue,
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
 } from "@/components/ui/select";
-import React from "react";
 
 interface GlobalSelectProps {
   label: string;
-  items: Array<{ value: string; itemName: string }>;
+  items: Array<{ value: string ; itemName: React.ReactNode }>;
   placeholder?: string;
-  value?: string;
+  value?: string ;
   onChange?: (val: string) => void;
+  required?: boolean;
 }
 
 const GlobalSelect: React.FC<GlobalSelectProps> = ({
@@ -22,15 +23,16 @@ const GlobalSelect: React.FC<GlobalSelectProps> = ({
   placeholder = "Select...",
   value,
   onChange,
+  required = false,
 }) => {
   return (
     <div className="w-full">
-      <label className="text-sm font-medium">{label}</label>
+      <label className="text-base mb-1 block">{label} {required && <span className="text-danger">*</span>} </label>
       <Select
         onValueChange={onChange}
         value={value}
       >
-        <SelectTrigger className="w-full mt-1 border-border-strong">
+        <SelectTrigger className="w-full border- mt-2 border-border-strong">
           <SelectValue placeholder={placeholder} />
         </SelectTrigger>
         <SelectContent className="border-border-strong bg-bg-1">

@@ -1,7 +1,7 @@
 'use client';
 
-import { useAuthStore } from '@/lib/stores/authStore';
 import { useEffect, useState } from 'react';
+import { useAuthStore } from '@/lib/stores/authStore';
 
 export function useAuthInitialization() {
     const [isInitialized, setIsInitialized] = useState(false);

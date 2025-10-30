@@ -1,9 +1,10 @@
 'use client';
+import type React from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { FaRegFolderOpen, FaXmark } from 'react-icons/fa6';
 import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { useAlert } from '@/context/alert-context';
-import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { FaRegFolderOpen, FaXmark } from 'react-icons/fa6';
 
 interface UploadEvidenceProps {
   title?: string;

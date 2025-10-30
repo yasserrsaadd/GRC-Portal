@@ -1,7 +1,7 @@
-import { Button } from '@/components/common';
-import { DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { CheckCircle2, FileUp, Upload } from 'lucide-react';
 import { useState } from 'react';
+import { Button } from '@/components/ui/button';
+import { DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import FileRequirements from './FileRequirements';
 
 interface UploadDialogProps {
@@ -183,7 +183,7 @@ export function UploadDialog({ onUploadComplete }: UploadDialogProps) {
               </div>
 
               <div className="flex justify-center">
-                <Button variant="PRIMARY" className="py-3 font-medium px-15" onClick={handleDone}>
+                <Button className="py-3 font-medium px-15" onClick={handleDone}>
                   Done
                 </Button>
               </div>

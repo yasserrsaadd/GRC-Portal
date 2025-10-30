@@ -1,3 +1,5 @@
+import type React from "react";
+import { useState } from "react";
 import {
   Dialog,
   DialogClose,
@@ -6,7 +8,6 @@ import {
   DialogHeader,
   DialogTitle
 } from "@/components/ui/dialog";
-import React, { useState } from "react";
 import { Button } from "./common";
 
 export function SimpleModal({
@@ -15,12 +16,14 @@ export function SimpleModal({
   className,
   buttonName,
   leftIcon
+  , aiDesign
 }: {
   children: React.ReactNode;
   modalTitle?: string;
   className?: string;
-  buttonName: string;
+  buttonName: React.ReactNode;
   leftIcon?: React.ReactNode;
+  aiDesign?: boolean;
 }) {
   const [open, setOpen] = useState(false);
 
@@ -29,7 +32,7 @@ export function SimpleModal({
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <Button
-        className={`${className ? className: ''} hover:bg-primary/10`}
+        className={`${className ? className: ''} ${aiDesign ? 'py-2 text-white bg-gradient-to-r from-[#2C5A8C] via-[#1C889C] to-[#13B1A8] hover:bg-[#e6f3f4] hover:text-white rounded-lg lg:min-w-[130px] flex justify-center items-center border-0' : ''} hover:bg-primary/10`}
         onClick={() => setOpen(true)}
       >
        {leftIcon} {buttonName}
@@ -47,7 +50,7 @@ export function SimpleModal({
         {children}
         <DialogFooter>
           <DialogClose asChild>
-            <button className="border border-strong px-4 py-2 rounded">Cancel</button>
+            <button className="border border-strong px-4 py-2 rounded">Close</button>
           </DialogClose>
         </DialogFooter>
       </DialogContent>

@@ -1,10 +1,11 @@
 'use client'
-import { Button } from '@/components/common';
+import { TrendingUp } from 'lucide-react';
+import { useState } from "react";
+import { FiClock } from 'react-icons/fi';
+import { IoIosInformationCircleOutline } from 'react-icons/io';
+import { MdOutlineClose } from 'react-icons/md';
 import HeatMap from '@/components/iroSystem/HeatMap';
 import IroRiskTable from '@/components/iroSystem/IroRiskTable';
-import { AlertTriangle, Download, Plus, Search, TrendingUp } from 'lucide-react';
-
-import React, { useState } from "react";
 
 type RiskLevel = 'LOW' | 'MEDIUM' | 'HIGH' | 'CRITICAL';
 type RiskAppetite = 'within' | 'review' | 'outside';
@@ -95,46 +96,45 @@ export default function IroAssessmentPage() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-bold mb-2">
-        IRO Assessment
-      </h1>
       <div className="rounded-lg mb-6">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          <div className="rounded-lg p-3 border border-border-strong">
-            <div className="flex items-center justify-between">
+          <div className="rounded-lg p-3 border border-primary bg-primary/10" >
+            <div className="flex items-center justify-between text-primary">
               <div>
-                <div className="text-xs mb-1">Total Risks</div>
+                <div className="text-sm font-semibold mb-1">Total Risks</div>
                 <div className="text-2xl font-bold">47</div>
               </div>
               <TrendingUp className="w-8 h-8" />
             </div>
           </div>
 
-          <div className="rounded-lg p-3 border border-border-strong">
-            <div className="flex items-center justify-between">
+          <div className="rounded-lg p-3 border border-danger bg-danger/20">
+            <div className="flex items-center justify-between text-danger">
               <div>
-                <div className="text-xs mb-1">Critical Risks</div>
+                <div className="text-sm font-semibold mb-1">Critical Risks</div>
                 <div className="text-2xl font-bold">8</div>
               </div>
-              <AlertTriangle className="w-8 h-8" />
+              <IoIosInformationCircleOutline className="w-8 h-8" />
             </div>
           </div>
 
-          <div className="rounded-lg p-3 border border-border-strong">
-            <div className="flex items-center justify-between">
+          <div className="rounded-lg p-3 border border-warning bg-warning/20">
+            <div className="flex items-center justify-between text-warning">
               <div>
-                <div className="text-xs mb-1">Outside Appetite</div>
+                <div className="text-sm font-semibold mb-1">Outside Appetite</div>
                 <div className="text-2xl font-bold">12</div>
               </div>
+              <MdOutlineClose size={29} />
             </div>
           </div>
 
-          <div className="rounded-lg p-3 border border-border-strong">
-            <div className="flex items-center justify-between">
+          <div className="rounded-lg p-3 border border-success bg-success/30">
+            <div className="flex items-center justify-between text-success">
               <div>
-                <div className="text-xs mb-1">Overdue Reviews</div>
+                <div className="text-sm font-semibold mb-1">Overdue Reviews</div>
                 <div className="text-2xl font-bold">5</div>
               </div>
+              <FiClock size={29} />
             </div>
           </div>
         </div>
@@ -143,40 +143,16 @@ export default function IroAssessmentPage() {
       <HeatMap />
 
       {/* Table Controls */}
-      <div className="border border-border-strong rounded-t-lg p-4 flex items-center justify-between">
-        <button className="flex items-center gap-2 px-4 py-2 border border-border-strong rounded-lg text-sm">
-          <Download className="w-4 h-4" />
-          Export
-        </button>
-
-        <div className="flex items-center gap-3">
-          <div className="relative">
-            <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2" />
-            <input
-              type="text"
-              placeholder="Find"
-              value={searchTerm}
-              onChange={(e: React.ChangeEvent<HTMLInputElement>) => setSearchTerm(e.target.value)}
-              className="pl-10 pr-4 py-2 border border-border-strong rounded-lg text-sm w-64"
-            />
-          </div>
-
-          <Button className="flex items-center gap-2 px-4 py-2 bg-primary rounded-lg hover:bg-primary/80 text-sm font-medium">
-            <Plus className="w-4 h-4" />
-            Add Risk
-          </Button>
-        </div>
-      </div>
 
       {/* Risk Table */}
       <IroRiskTable />
 
       {/* Legend Footer */}
-      <div className="mt-4 border border-blue-200 rounded-lg p-3 text-xs">
+      <div className="mt-4 border border-primary flex gap-2 bg-primary/10 rounded-lg p-3 text-xs">
         <strong>Legend:</strong> L = Likelihood (1-5) | I = Impact (1-5) | Score = L × I |
-        <span className="font-bold ml-2">Within Appetite</span> |
-        <span className="font-bold ml-2">Review Required</span> |
-        <span className="font-bold ml-2">Outside Appetite</span>
+        <span className="font-bold ml-2 text-success">✓ Within Appetite</span> |
+        <span className="font-bold flex gap-2 items-center text-warning ml-2"> <IoIosInformationCircleOutline size={18} /> Review Required</span> |
+        <span className="font-bold ml-2 text-danger"> ✕ Outside Appetite</span>
       </div>
     </div>
   );

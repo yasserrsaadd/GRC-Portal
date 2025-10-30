@@ -1,6 +1,6 @@
 import type { ComponentType } from 'react';
 import { RiSafe3Fill } from 'react-icons/ri';
-import { 
+import {
   TbBrain,
   TbCalculatorFilled,
   TbCircleCheck,
@@ -9,7 +9,6 @@ import {
   TbDatabaseImport,
   TbEyeSearch,
   TbFileCertificate,
-  TbFoldersFilled,
   TbGavel,
   TbLeaf,
   TbRecycle,
@@ -21,10 +20,7 @@ import {
   TbUsers,
   TbView360Arrow
 } from 'react-icons/tb';
-import { HiDocumentReport } from "react-icons/hi";
-import { FaDatabase } from 'react-icons/fa6';
-import { BiSolidLeaf } from 'react-icons/bi';
-import { DashboardIcon, CarbonIcon, LevelUpGRCIcon, InsightsReportingIcon, DataFoundationIcon, DocumentCenterIcon, GreenHubIcon } from '@/public/assets/icons';
+import { CarbonIcon, DashboardIcon, DataFoundationIcon, DocumentCenterIcon, GreenHubIcon, InsightsReportingIcon, LevelUpGRCIcon } from '@/public/assets/icons';
 
 type IconComponent = ComponentType<Record<string, unknown>>;
 
@@ -173,12 +169,12 @@ export const GetStart: MenuSection[] = [
       {
         Icon: TbDatabaseImport,
         title: 'Data Collection',
-        url: '/Data-foundation/data-collection',
+        url: '/data-foundation/data-collection',
       },
       {
         Icon: TbCircleCheck,
         title: 'Data Validation',
-        url: '/net-zero/data-validation',
+        url: '/data-foundation/data-validation',
       },
     ],
   },

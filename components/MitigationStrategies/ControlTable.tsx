@@ -1,7 +1,5 @@
 import { Edit, Eye, Trash } from "lucide-react"
 import { useState } from "react"
-import TableActions from "../auditSystem/tableactions/tableactions"
-
 import {
     Table,
     TableBody,
@@ -11,6 +9,7 @@ import {
     TableHeader,
     TableRow
 } from "@/components/ui/table"
+import TableActions from "../auditSystem/tableactions/tableactions"
 
 const controls = [
   { id: "E00001", name: "Reduce Carbon Emissions", type: "Preventive", effectiveness: 4, owner: "Sarah Lee", risks: 2 },

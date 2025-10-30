@@ -1,9 +1,10 @@
 'use client';
-import React, { Suspense } from 'react'
-import NavBarNavigationTabs from './NavBarNavigationTabs'
-import { NavUser } from '../nav-user'
-import { useAuthStore } from '@/lib/stores/authStore';
+import { Suspense } from 'react';
 import { FaSearch } from 'react-icons/fa';
+import { ThemeToggle } from '@/components/theme-toggle';
+import { useAuthStore } from '@/lib/stores/authStore';
+import { NavUser } from '../nav-user';
+import NavBarNavigationTabs from './NavBarNavigationTabs';
 
 const NavBar = () => {
   const { user } = useAuthStore();
@@ -30,10 +31,11 @@ const NavBar = () => {
         </Suspense>
       </div>
 
-      <div className='flex'>
-        <button className='rounded-full text-primary bg-primary/10 hover:bg-primary/15 transition-all aspect-square w-16 flex justify-center items-center'>
-          <FaSearch size={18} />
+      <div className='flex items-center gap-2'>
+        <button className='rounded-full text-primary bg-primary/10 hover:bg-primary/15 transition-all aspect-square h-8 w-8 flex justify-center items-center'>
+          <FaSearch size={16} />
         </button>
+        <ThemeToggle />
         <NavUser user={user} />
       </div>
     </div>

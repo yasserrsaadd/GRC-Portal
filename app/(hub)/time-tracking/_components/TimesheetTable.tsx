@@ -1,3 +1,5 @@
+import { CheckCircle2, Download, Eye } from 'lucide-react';
+import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import {
@@ -25,9 +27,7 @@ import {
 } from '@/components/ui/table';
 import { useAlert } from '@/context/alert-context';
 import Requests from '@/lib/api';
-import { Log, User } from '@/lib/types/timetracking.types';
-import { CheckCircle2, Download, Eye } from 'lucide-react';
-import { useState } from 'react';
+import type { Log, User } from '@/lib/types/timetracking.types';
 import TimesheetReviewDialog from './TimesheetReviewDialog';
 import { SELECT_CONTENT_CLASS, SELECT_ITEM_CLASS } from './timeTrackingStyles';
 

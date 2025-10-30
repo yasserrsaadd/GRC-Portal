@@ -1,4 +1,4 @@
-import { EngagementForm } from "../types/auditplanning.types";
+import type { EngagementForm } from "../types/auditplanning.types";
 import Request from "./request";
 
 export interface QuickCapAssignmentForm {
@@ -124,6 +124,56 @@ class Audit {
   async createEngagement(data: EngagementForm) {
     try {
       const response = await Request.post(`/audit-management/engagements`, data);
+      return response.data;
+    } catch (error) {
+      return error;
+    }
+  }
+
+  async getEngagement(params: any) {
+    try {
+      const response = 
+      await Request.get(`/audit-management/${params}`);
+      return response.data;
+    } catch (error) {
+      return error;
+    }
+  }
+
+  async getAiInsights() {
+    try {
+      const response = 
+      await Request.get(`/audit-management/suggestions/engagements`);
+      return response.data;
+    } catch (error) {
+      return error;
+    }
+  }
+
+  async createEngagementWithAISuggestion(data: any) {
+    try {
+      const response = 
+      await Request.post(`/audit-management/engagements/suggestions`,data);
+      return response.data;
+    } catch (error) {
+      return error;
+    }
+  }
+
+
+  async createEvaluation(data: any) {
+    try {
+      const response = 
+      await Request.post(`/audit-management/evaluation`,data);
+      return response.data;
+    } catch (error) {
+      return error;
+    }
+  }
+
+  async getMitigationStrategyTypes() {
+    try {
+      const response = await Request.get(`/audit-management/mitigation-strategy-types`);
       return response.data;
     } catch (error) {
       return error;

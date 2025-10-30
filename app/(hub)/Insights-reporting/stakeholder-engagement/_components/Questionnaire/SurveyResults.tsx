@@ -1,9 +1,9 @@
 'use client';
 
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import type { ResultsTabValue } from '@/lib/types/questionnaire.types';
 import { useParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import type { ResultsTabValue } from '@/lib/types/questionnaire.types';
 import Loading from '../common/loading';
 import Analytics from './Analytics';
 import Response from './Response';

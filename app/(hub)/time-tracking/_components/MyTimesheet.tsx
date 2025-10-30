@@ -1,11 +1,11 @@
+import { useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import LoadingSpinner from '@/components/ui/LoadingSpinner';
 import { useAlert } from '@/context/alert-context';
 import { useTimeTracking } from '@/context/TimeTrackingContext';
 import Requests from '@/lib/api';
-import { TimesheetEntry, TimesheetResponse } from '@/lib/types/timetracking.types';
-import { useEffect, useState } from 'react';
+import type { TimesheetEntry, TimesheetResponse } from '@/lib/types/timetracking.types';
 
 function MyTimesheet() {
   const { addAlert } = useAlert();

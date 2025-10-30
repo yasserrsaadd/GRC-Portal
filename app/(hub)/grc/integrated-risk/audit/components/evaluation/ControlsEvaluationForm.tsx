@@ -1,10 +1,11 @@
 "use client";
 import { zodResolver } from "@hookform/resolvers/zod";
-import axios from "axios";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { Input } from "@/components/ui/input";
+import { useAlert } from "@/context/alert-context";
 import { ControlledDate, ControlledFileUpload, ControlledSelect } from "@/hooks/useFormAdapters";
+import Requests from "@/lib/api";
 import { type EvaluationFormValues, evaluationSchema } from "@/schemas/audit-system/evaluationSchema";
 import Heading from "../common/Heading";
 import { EvaluationTextArea } from "./EvaluationTextArea";
@@ -44,8 +45,6 @@ const defaultEvaluationValues: EvaluationFormValues = {
   nextReviewDate: undefined,
 };
 
-const Authorization = `Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOnsidHlwZSI6IlVzZXIiLCJpZCI6MTcxLCJuYW1lIjoiTW8gU2FsYWgiLCJlbWFpbCI6Im1vLnNhbGFoQGxldmVsdXBlc2cuY28iLCJvcmdhbml6YXRpb24iOnsiaWQiOjEsIm5hbWUiOiJMZXZlbFVwIEVTRyJ9fSwiaWF0IjoxNzU5NTc2NjAwLCJleHAiOjE3NjAxODE0MDB9.ThyOBQIrBUC4SggQ9MKXlJzU2E6kvZ5kED1JtbuG2BTGJP9h7cetHY4EpuZ3cOx2dMmha9cGQPUZrcB2uo-65eY2wHy-xfAaYsXQrcuORT_-EZQ1rd4Sklq5aRLqmuV5OVSNyTT32ggI8rT2GAsgp2E4hlaPtaMK3lDXZ-xYbuOmlu-aUQjU_Vb-T10EzEoRwNFVVtroPWzzVG-OWjdzleO-8j2tbnJu6oJRJ-2P3J3WeY17YONamg1rYSTV55ntGG3Re4dBj5JHyGZwfWXzPOrrUz539foConhcGGdRnkQ7schMIO6qiltqKbac1L5ti801TIUrQ1KZDf_irsPxUA`;
-
 
 const IMPLEMENTATION_STATUS_OPTIONS = [
   { value: "implemented", label: "Implemented" },
@@ -53,17 +52,23 @@ const IMPLEMENTATION_STATUS_OPTIONS = [
   { value: "not_implemented", label: "Not Implemented" },
 ];
 
+
 const EFFECTIVENESS_OPTIONS = [
   { value: "effective", label: "Effective" },
   { value: "ineffective", label: "Ineffective" },
 ];
+
 
 const EVALUATOR_OPTIONS = [
   { value: "user1", label: "User 1" },
   { value: "user2", label: "User 2" },
 ];
 
+
 export default function ControlsEvaluationForm() {
+  const { addAlert } = useAlert()
+
+
   const [strategies, setStrategies] = useState<{ value: string; label: string }[]>([]);
   const [formKey, setFormKey] = useState(0);
 
@@ -92,15 +97,23 @@ export default function ControlsEvaluationForm() {
           }
         });
 
-        const { data: createContr } = await axios.post(
-          "https://audit-management-system-staging.azurewebsites.net/evaluations",
-          formData,
-          {
-            headers: { "Content-Type": "multipart/form-data", Authorization },
-          }
-        );
+        const res = await Requests.Audit.createEvaluation(formData);
 
-        console.log("✅ Sent:", createContr);
+        if(res != null) {
+          addAlert?.({
+            type: 'success',
+            title: 'Submitted',
+            description: 'Evaluation successfully submitted.',
+          });
+        }else {
+          addAlert?.({
+            type: 'error',
+            title: 'Error',
+            description: 'There was an error submitting the evaluation.',
+          });
+        }
+
+        console.log("✅ Sent:", res);
 
         reset(defaultEvaluationValues);
         setFormKey((prev) => prev + 1);
@@ -123,19 +136,10 @@ export default function ControlsEvaluationForm() {
 
     async function getStrategies() {
       try {
-        const response = await axios.get(
-          "https://portals3-staging-dwdwc5d6dnhyhpbb.uksouth-01.azurewebsites.net/mitigation-strategy-types",
-          { headers: { Authorization } }
-        );
+        const response = await Requests.Audit.getMitigationStrategyTypes();
+        console.log("🚀 ~ getStrategies ~ response:", response)
 
-        if (response.status === 200 && isMounted) {
-          setStrategies(
-            response.data.map((strategy: any) => ({
-              value: strategy._id,
-              label: strategy.name,
-            }))
-          );
-        }
+          // setStrategies();
       } catch (error) {
         if (isMounted) {
           console.error("❌ Error fetching strategies:", error);

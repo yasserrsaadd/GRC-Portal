@@ -1,11 +1,13 @@
 'use client';
 
-import { NavUser } from '@/components/nav-user';
-import { ThemeToggle } from '@/components/theme-toggle';
+import Image from 'next/image';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import type * as React from 'react';
+import { useState } from 'react';
 import {
   Sidebar,
   SidebarContent,
-  SidebarFooter,
   SidebarGroup,
   SidebarGroupContent,
   SidebarHeader,
@@ -15,14 +17,8 @@ import {
   SidebarTrigger,
   useSidebar,
 } from '@/components/ui/sidebar';
-import Image from 'next/image';
-import Link from 'next/link';
-import { useRouter } from 'next/navigation';
-import * as React from 'react';
-
 import { GetStart } from '@/lib/constants/SideBarComponents';
 import { useAuthStore } from '@/lib/stores/authStore';
-import { useState } from 'react';
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   // Note: I'm using state to show active item.
@@ -90,14 +86,6 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
             </SidebarGroupContent>
           </SidebarGroup>
         </SidebarContent>
-        <SidebarFooter>
-          <SidebarMenu>
-            <SidebarMenuItem>
-              <ThemeToggle />
-            </SidebarMenuItem>
-          </SidebarMenu>
-          <NavUser user={user} />
-        </SidebarFooter>
       </Sidebar>
 
       {/* This is the second sidebar */}

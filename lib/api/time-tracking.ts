@@ -1,4 +1,4 @@
-import { EntryData } from '../types/timetracking.types';
+import type { EntryData } from '../types/timetracking.types';
 import Request from './request';
 
 class TimeTracking {

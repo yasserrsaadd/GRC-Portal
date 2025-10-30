@@ -1,6 +1,6 @@
 'use client';
-import { DashboardInfo } from '@/lib/types/stakeholder.types';
 import { useEffect, useState } from 'react';
+import type { DashboardInfo } from '@/lib/types/stakeholder.types';
 import Loading from '../common/loading';
 import DashboardCharts from './DashboardCharts';
 import IncidentStatics from './IncidentStatics';

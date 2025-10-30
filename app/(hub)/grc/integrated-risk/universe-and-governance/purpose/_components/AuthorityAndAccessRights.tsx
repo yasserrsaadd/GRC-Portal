@@ -2,10 +2,10 @@
 
 import React, { useEffect, useState } from 'react';
 import { FaKey } from 'react-icons/fa';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
 // Define the props interface
 interface AuthorityAndAccessRightsProps {

@@ -1,7 +1,7 @@
+import { FileText, Shield } from 'lucide-react';
 import React from 'react';
-import { Shield, FileText } from 'lucide-react';
-import { TbBrandGoogleAnalytics } from "react-icons/tb";
 import { LuInfo } from "react-icons/lu";
+import { TbBrandGoogleAnalytics } from "react-icons/tb";
 
 const stats = [
   {

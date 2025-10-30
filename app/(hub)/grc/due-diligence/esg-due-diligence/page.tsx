@@ -1,5 +1,5 @@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { ESGTabValue } from '@/lib/types/ddiligence.types';
+import type { ESGTabValue } from '@/lib/types/ddiligence.types';
 import DDPageTitle from '../components/common/DDPageTitle';
 import Assessment from './components/Assessment';
 import Report from './components/Report';
