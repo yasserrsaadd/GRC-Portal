@@ -1,10 +1,10 @@
 "use client";
 
-import { useState } from "react";
-import { useTranslation } from "react-i18next";
+// import { useState } from "react";
+// import { useTranslation } from "react-i18next";
 // import AutoLoansView from "@/app/(hub)/(carbon)/net-zero/financed-emissions/AutoLoans/page";
-import BusinessLoansView from "@/app/(carbon)/net-zero/financed-emissions/BusinessLoans/page";
-import ListedEquityView from "@/app/(carbon)/net-zero/financed-emissions/ListedEquity/page";
+// import BusinessLoansView from "@/app/(carbon)/net-zero/financed-emissions/BusinessLoans/page";
+// import ListedEquityView from "@/app/(carbon)/net-zero/financed-emissions/ListedEquity/page";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
   AutoLoans,
@@ -15,6 +15,15 @@ import {
   RealEstate,
   SovereignBonds,
 } from "@/public/assets/ImageSVG";
+import { useState } from "react";
+import { useTranslation } from "react-i18next";
+// import AutoLoansView from "@/app/(carbon)/net-zero/financed-emissions/AutoLoans/page";
+import BusinessLoansView from "@/app/(carbon)/net-zero/financed-emissions/BusinessLoans/page";
+import ListedEquityView from "@/app/(carbon)/net-zero/financed-emissions/ListedEquity/page";
+// import ProfileAnalysisView from "@/app/(carbon)/net-zero/financed-emissions/ProfileAnalysis/page";
+// import ProjectFinanceView from "@/app/(carbon)/net-zero/financed-emissions/ProjectFinance/page";
+import RealEstateView from "@/app/(carbon)/net-zero/financed-emissions/RealEstate/page";
+// import SovereignBondsView from "@/app/(carbon)/net-zero/financed-emissions/SovereignBonds/page";
 
 // import ProfileAnalysisView from "@/app/(hub)/(carbon)/net-zero/financed-emissions/ProfileAnalysis/page";
 // import ProjectFinanceView from "@/app/(hub)/(carbon)/net-zero/financed-emissions/ProjectFinance/page";
@@ -36,7 +45,7 @@ const FinancedEmissionsView = () => {
 
       <div className="pb-8">
         <Tabs value={activeTab} onValueChange={setActiveTab}>
-          <TabsList className="w-full flex border-[#E5E7EB] flex-row justify-center md:justify-around gap-2 p-2 mb-6 rounded-xl shadow-lg bg-background border h-auto flex-wrap">
+          <TabsList className="w-full flex border-border flex-row justify-center md:justify-around gap-2 p-2 mb-6 rounded-xl shadow-lg bg-background border h-auto flex-wrap">
             <TabsTrigger
               value="ProfileAnalysis"
               className={`w-ful flex flex-row justify-start items-center gap-2 text-base rounded-lg font-normal transition-colors data-[state=active]:bg-primary/10 data-[state=active]:text-primary data-[state=inactive]:text-muted-foreground data-[state=inactive]:bg-muted ${activeTab === "ProfileAnalysis"
@@ -45,8 +54,13 @@ const FinancedEmissionsView = () => {
                 }`}
             >
               <ProfileAnalytics
-                color={activeTab === "ProfileAnalysis" ? "#07838F" : "#8F8F8F"}
+                color={
+                  activeTab === "ProfileAnalysis"
+                    ? "var(--color-primary)"
+                    : "var(--color-text-muted)"
+                }
               />
+
               <span>{t("Profile Analysis")}</span>
             </TabsTrigger>
 
@@ -58,7 +72,8 @@ const FinancedEmissionsView = () => {
                 }`}
             >
               <ListedEquity
-                color={activeTab === "ListedEquity" ? "#07838F" : "#8F8F8F"}
+                color={activeTab === "ListedEquity" ? "var(--color-primary)"
+                  : "var(--color-text-muted)"}
               />
               <span>{t("Listed Equity")}</span>
             </TabsTrigger>
@@ -71,7 +86,8 @@ const FinancedEmissionsView = () => {
                 }`}
             >
               <BusinessLoans
-                color={activeTab === "BusinessLoans" ? "#07838F" : "#8F8F8F"}
+                color={activeTab === "BusinessLoans" ? "var(--color-primary)"
+                  : "var(--color-text-muted)"}
               />
               <span>{t("Business Loans")}</span>
             </TabsTrigger>
@@ -84,7 +100,7 @@ const FinancedEmissionsView = () => {
                 }`}
             >
               <RealEstate
-                color={activeTab === "RealEstate" ? "#07838F" : "#8F8F8F"}
+                color={activeTab === "RealEstate" ? "var(--color-primary)" : "var(--color-text-muted)"}
               />
               <span>{t("Real Estate")}</span>
             </TabsTrigger>
@@ -97,7 +113,7 @@ const FinancedEmissionsView = () => {
                 }`}
             >
               <ProjectFinance
-                color={activeTab === "ProjectFinance" ? "#07838F" : "#8F8F8F"}
+                color={activeTab === "ProjectFinance" ? "var(--color-primary)" : "var(--color-text-muted)"}
               />
               <span>{t("Project Finance")}</span>
             </TabsTrigger>
@@ -110,7 +126,7 @@ const FinancedEmissionsView = () => {
                 }`}
             >
               <SovereignBonds
-                color={activeTab === "SovereignBonds" ? "#07838F" : "#8F8F8F"}
+                color={activeTab === "SovereignBonds" ? "var(--color-primary)" : "var(--color-text-muted)"}
               />
               <span>{t("Sovereign Bonds")}</span>
             </TabsTrigger>
@@ -123,7 +139,7 @@ const FinancedEmissionsView = () => {
                 }`}
             >
               <AutoLoans
-                color={activeTab === "AutoLoans" ? "#07838F" : "#8F8F8F"}
+                color={activeTab === "AutoLoans" ? "var(--color-primary)" : "var(--color-text-muted)"}
               />
               <span>{t("Auto Loans")}</span>
             </TabsTrigger>
@@ -141,9 +157,9 @@ const FinancedEmissionsView = () => {
             <BusinessLoansView />
           </TabsContent>
 
-          {/* <TabsContent value="RealEstate">
+          <TabsContent value="RealEstate">
             <RealEstateView />
-          </TabsContent>  */}
+          </TabsContent>
 
           {/* <TabsContent value="ProjectFinance">
             <ProjectFinanceView />
