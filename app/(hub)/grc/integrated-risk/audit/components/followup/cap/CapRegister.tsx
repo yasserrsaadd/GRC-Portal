@@ -1,33 +1,33 @@
 "use client";
 
-import { memo, useCallback, useEffect, useState } from "react";
-import LoadingSpinner from "@/components/ui/LoadingSpinner";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Spinner } from "@/components/ui/spinner";
 import { useAlert } from "@/context/alert-context";
 import Requests from "@/lib/api";
+import { memo, useCallback, useEffect, useState } from "react";
 import CapEditModal from "../components/CapEditModal";
 import CapReviewModal from "../components/CapReviewModal";
 import CapTableRow from "./CapTableRow";
 
 interface CapSummaryProps {
-    all?: number;
-    in_progress?: number;
-    overdue?: number;
-    high_priority?: number;
-    due_this_week?: number;
+  all?: number;
+  in_progress?: number;
+  overdue?: number;
+  high_priority?: number;
+  due_this_week?: number;
 }
 
 function CapRegisterComponent({ refetchState }: { refetchState?: boolean }) {
-  const { addAlert} = useAlert();
+  const { addAlert } = useAlert();
 
-  
+
 
   const [quries, setQuries] = useState("");
   const [remediation, setRemediation] = useState<any[]>([]);
   const [getLoading, setGetLoading] = useState(false);
 
   const [loading, setLoading] = useState(false);
-  
+
   const [open, setOpen] = useState(false);
   const [openEdit, setOpenEdit] = useState(false);
   const [data, setData] = useState({});
@@ -43,12 +43,11 @@ function CapRegisterComponent({ refetchState }: { refetchState?: boolean }) {
       setFollowUpDetails(res.summary);
     } catch (er) {
       console.log("🚀 ~ aiFuncExposure ~ er:", er);
-        addAlert({
-          title: "An error occurred. Please try again.",
-          type: "error",
-          duration: 5000,
-
-        })
+      addAlert({
+        title: "An error occurred. Please try again.",
+        type: "error",
+        duration: 5000,
+      })
     } finally {
       setGetLoading(false);
     }
@@ -95,7 +94,7 @@ function CapRegisterComponent({ refetchState }: { refetchState?: boolean }) {
 
 
   const handleUpdate = async (status: string) => {
-    if(status === 'delete'){
+    if (status === 'delete') {
       handleDelete()
       return;
     }
@@ -107,18 +106,18 @@ function CapRegisterComponent({ refetchState }: { refetchState?: boolean }) {
 
     try {
       await Requests.Audit.updateRemediationStatus(remediationsIds);
-        addAlert({
-          title: `CAPs marked as ${status}`,
-          type: "success",
-          duration: 5000,
-        })
+      addAlert({
+        title: `CAPs marked as ${status}`,
+        type: "success",
+        duration: 5000,
+      })
       getRemediation();
       setSelectedCAPs([]);
     } catch (er) {
       addAlert({
         title: "An error occurred. Please try again.",
         type: "error",
-duration: 5000,
+        duration: 5000,
       })
       console.log("🚀 ~ aiFuncExposure ~ er:", er);
     } finally {
@@ -152,55 +151,55 @@ duration: 5000,
   };
 
   return (
-    <div className="p-4 border border-strong rounded-md mt-4">
+    <div className="p-4 border border-border-muted rounded-md mt-4">
       <h2 className="font-semibold text-lg mb-4">CAP Register</h2>
 
       {/* Tabs */}
-      <div className="flex justify-between w-full border-b border-strong mb-3 pb-3">
+      <div className="flex justify-between w-full border-b border-border-muted mb-3 pb-3">
         <div className="flex gap-4 pb-2">
-          <button disabled={getLoading} onClick={() => setQuries('')} className={`${quries == '' ? 'bg-accent text-primary' : 'border-2 border-strong'} rounded-sm px-2 cursor-pointer`}>
+          <button disabled={getLoading} onClick={() => setQuries('')} className={`${quries == '' ? 'bg-primary text-white' : 'border-2 border-border-muted'} rounded-sm px-2 cursor-pointer`}>
             All ({remediation.length})
           </button>
           <button disabled={getLoading}
             onClick={() => setQuries("?filter=overdue")}
-            className={`${quries.includes('overdue') ? 'bg-accent text-primary' : 'border-2 border-strong'} px-2 py-1 rounded-sm cursor-pointer`}>Overdue ({followUpDetails.overdue})</button>
+            className={`${quries.includes('overdue') ? 'bg-primary text-white' : 'border-2 border-border-muted'} px-2 py-1 rounded-sm cursor-pointer`}>Overdue ({followUpDetails.overdue})</button>
           <button disabled={getLoading}
             onClick={() => {
               setQuries("?filter=high_priority");
-            }} className={`${quries.includes('high_priority') ? 'bg-accent text-primary' : 'border-2 border-strong'} px-2 py-1 rounded-sm cursor-pointer`}>High Priority ({followUpDetails.high_priority})</button>
+            }} className={`${quries.includes('high_priority') ? 'bg-primary text-white' : 'border-2 border-border-muted'} px-2 py-1 rounded-sm cursor-pointer`}>High Priority ({followUpDetails.high_priority})</button>
           <button disabled={getLoading}
             onClick={() => {
               setQuries("?filter=due_this_week");
             }}
-            className={`${quries.includes('due_this_week') ? 'bg-accent text-primary' : 'border-2 border-strong'} px-2 py-1 rounded-sm cursor-pointer`}>Due This Week ({followUpDetails.due_this_week})</button>
+            className={`${quries.includes('due_this_week') ? 'bg-primary text-white' : 'border-2 border-border-muted'} px-2 py-1 rounded-sm cursor-pointer`}>Due This Week ({followUpDetails.due_this_week})</button>
         </div>
 
         <div className="flex">
-          {loading ? <LoadingSpinner />:
-          
-          <Select
-          disabled={selectedCAPs.length === 0 || loading}
-            onValueChange={(val) => handleUpdate(val)}
-          >
-            <SelectTrigger className="bg-section border-strong">
-              <SelectValue placeholder="Choose action..." />
-            </SelectTrigger>
-            <SelectContent className="bg-page border-strong">
+          {loading ? <Spinner /> :
 
-              <SelectItem className="bg-page" value={'In Progress'}>
-              Mark as In Progress
-              </SelectItem>
+            <Select
+              disabled={selectedCAPs.length === 0 || loading}
+              onValueChange={(val) => handleUpdate(val)}
+            >
+              <SelectTrigger className="bg-section border-border-muted">
+                <SelectValue placeholder="Choose action..." />
+              </SelectTrigger>
+              <SelectContent className="bg-bg-1 border-border-muted">
 
-              <SelectItem className="bg-page" value={'Completed'}>
-              Mark as Completed
-              </SelectItem>
+                <SelectItem className="bg-bg-1" value={'In Progress'}>
+                  Mark as In Progress
+                </SelectItem>
 
-              <SelectItem className="bg-page" value={'delete'}>
-              Delete Selected
-              </SelectItem>
-            </SelectContent>
-          </Select>
-        }
+                <SelectItem className="bg-bg-1" value={'Completed'}>
+                  Mark as Completed
+                </SelectItem>
+
+                <SelectItem className="bg-bg-1" value={'delete'}>
+                  Delete Selected
+                </SelectItem>
+              </SelectContent>
+            </Select>
+          }
           {/* <label className="text-sm font-medium"> Bulk Actions</label> */}
         </div>
 
@@ -228,7 +227,7 @@ duration: 5000,
       )}
       {/* Table */}
       <div className="overflow-x-auto">
-        {getLoading && <LoadingSpinner />}
+        {getLoading && <Spinner />}
         <table className="w-full text-sm">
           <thead className="text-left">
             <tr>
@@ -251,17 +250,17 @@ duration: 5000,
             </tr>
           </thead>
           <tbody>
-            {getLoading ? 
-            <tr>
-              <td colSpan={10} className="text-center py-10">
-              </td>
-            </tr>
-            :
-            <>
-            {remediation && remediation?.map((row) => (
-              <CapTableRow handleCapSelect={handleCapSelect} key={row.id} {...row} setData={setData} setOpen={setOpen} setOpenEdit={setOpenEdit} />
-            ))}
-            </>
+            {getLoading ?
+              <tr>
+                <td colSpan={10} className="text-center py-10">
+                </td>
+              </tr>
+              :
+              <>
+                {remediation && remediation?.map((row) => (
+                  <CapTableRow handleCapSelect={handleCapSelect} key={row.id} {...row} setData={setData} setOpen={setOpen} setOpenEdit={setOpenEdit} />
+                ))}
+              </>
             }
           </tbody>
         </table>

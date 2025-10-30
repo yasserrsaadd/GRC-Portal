@@ -1,7 +1,7 @@
 "use client";
 
-import { memo} from "react";
 import { Button } from "@/components/ui/button";
+import { memo } from "react";
 
 
 interface CapRowProps {
@@ -98,13 +98,13 @@ function CapTableRowComponent({
         </span>
       </td>
       <td className="flex gap-2 py-2">
-        <Button className="cursor-pointer border-strong" onClick={() => {
+        <Button className="cursor-pointer text-white bg-primary" onClick={() => {
           setData(data); 
           setOpen(true)
           }} size="sm" variant="outline">
           View
         </Button>
-        <Button  className="cursor-pointer border-strong"
+        <Button  className="cursor-pointer text-white bg-success"
         onClick={() => {
           setData(data); 
           setOpenEdit(true)

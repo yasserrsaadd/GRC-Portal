@@ -1,9 +1,7 @@
 "use client";
 
-import { memo, useCallback, useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import LoadingSpinner from "@/components/ui/LoadingSpinner";
 import {
   Select,
   SelectContent,
@@ -11,13 +9,10 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { Spinner } from "@/components/ui/spinner";
 import { useAlert } from "@/context/alert-context";
 import Requests from "@/lib/api";
-
-export const API_AUDIT = process.env.NEXT_PUBLIC_API_AUDIT;
-export const NEXT_PUBLIC_API_TOKEN = process.env.NEXT_PUBLIC_API_TOKEN;
-
-
+import { memo, useCallback, useEffect, useState } from "react";
 
 function QuickCapAssignmentComponent({refetchData}: {refetchData: () => void}) {
   const { addAlert} = useAlert();
@@ -131,7 +126,7 @@ function QuickCapAssignmentComponent({refetchData}: {refetchData: () => void}) {
 
 
   return (
-    <div className="p-4 rounded-md flex flex-col gap-4 shadow-sm bg-success-soft">
+    <div className="p-4 rounded-md flex flex-col gap-4 shadow-sm bg-info/20">
       <h2 className="font-semibold text-lg">Quick CAP Assignment</h2>
       {/* {JSON.stringify(form)} */}
       <div className="grid grid-cols-5 gap-3 items-end">
@@ -139,10 +134,10 @@ function QuickCapAssignmentComponent({refetchData}: {refetchData: () => void}) {
         <div>
           <label className="text-sm font-medium">Select Finding to Address</label>
           <Select disabled={getLoading} onValueChange={(val) => handleChange("finding_id", val)}>
-            <SelectTrigger className="bg-section border-strong">
+            <SelectTrigger className="bg-bg-1 border-border-muted">
               <SelectValue placeholder="Choose finding..." />
             </SelectTrigger>
-            <SelectContent className="bg-page border-strong">
+            <SelectContent className="bg-bg-1 border-border-muted">
               {findingsList &&findingsList?.map((finding: any) => (
                 <SelectItem className="bg-page" key={finding.id} value={finding.id}>
                   {finding.title}
@@ -156,10 +151,10 @@ function QuickCapAssignmentComponent({refetchData}: {refetchData: () => void}) {
         <div>
           <label className="text-sm font-medium">Responsible Owner</label>
           <Select disabled={getLoading} onValueChange={(val) => handleChange("owner_id", val)}>
-            <SelectTrigger className="bg-section border-strong">
+            <SelectTrigger className="bg-bg-1 border-border-muted">
               <SelectValue placeholder="Select owner..." />
             </SelectTrigger>
-            <SelectContent className="bg-page border-strong">
+            <SelectContent className="bg-bg-1 border-border-muted">
               {users && users?.map((user: any) => (
                 <SelectItem className="bg-page" key={user.id} value={user.id}>
                   {user.name}
@@ -176,10 +171,10 @@ function QuickCapAssignmentComponent({refetchData}: {refetchData: () => void}) {
             defaultValue={form.priority}
             onValueChange={(val) => handleChange("priority", val)}
           >
-            <SelectTrigger className="bg-section border-strong">
+            <SelectTrigger className="bg-bg-1 border-border-muted">
               <SelectValue placeholder='Select Priority' />
             </SelectTrigger>
-            <SelectContent className="bg-page border-strong">
+            <SelectContent className="bg-bg-1 border-border-muted">
               <SelectItem className="bg-page" value="High">High</SelectItem>
               <SelectItem className="bg-page" value="Medium">Medium</SelectItem>
               <SelectItem className="bg-page" value="Low">Low</SelectItem>
@@ -191,7 +186,7 @@ function QuickCapAssignmentComponent({refetchData}: {refetchData: () => void}) {
         <div>
           <label className="text-sm font-medium">Due Date</label>
           <Input
-            className="bg-section border-strong"
+            className="bg-bg-1 border-border-muted"
             type="date"
             value={form.due_at}
             onChange={(e) => handleChange("due_at", e.target.value)}
@@ -200,8 +195,8 @@ function QuickCapAssignmentComponent({refetchData}: {refetchData: () => void}) {
 
         {/* Button */}
         <div className="flex justify-end">
-          <Button disabled={submitLoading} className="cursor-pointer bg-accent text-white" onClick={handleCreate}>
-            Create CAP {submitLoading && <LoadingSpinner />}
+          <Button disabled={submitLoading} className="cursor-pointer bg-primary" onClick={handleCreate}>
+            Create CAP {submitLoading && <Spinner />}
           </Button>
         </div>
       </div>
