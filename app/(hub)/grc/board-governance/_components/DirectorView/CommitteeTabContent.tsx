@@ -1,0 +1,106 @@
+'use client';
+
+import { Button } from '@/components/ui/button';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
+import { CardItem, TabData } from '@/lib/types/board-governance.types';
+import { useState } from 'react';
+import { GovernanceCard } from './GovernanceCard';
+
+interface CommitteeTabContentProps {
+  data: TabData;
+}
+
+export function CommitteeTabContent({ data }: CommitteeTabContentProps) {
+  const [selectedYear, setSelectedYear] = useState('2025');
+  const [showAllMeetings, setShowAllMeetings] = useState(false);
+
+  const filteredMeetings = showAllMeetings
+    ? data.meetings
+    : data.meetings.filter((m) => m.year === selectedYear);
+
+  const availableYears = [...new Set(data.meetings.map((m) => m.year))].sort(
+    (a, b) => parseInt(b) - parseInt(a),
+  );
+
+  return (
+    <div className="space-y-6 p-6">
+      {/* Meeting Materials Section */}
+      <div>
+        <div className="mb-4">
+          <h3 className="text-xl font-semibold">{data.title}</h3>
+          <h4 className="text-muted-foreground">
+            Access your meeting materials and governance documents
+          </h4>
+          <div className="flex items-center space-x-2 mt-4">
+            <Select value={selectedYear} onValueChange={setSelectedYear}>
+              <SelectTrigger className="w-[120px]">
+                <SelectValue placeholder="Year" />
+              </SelectTrigger>
+              <SelectContent>
+                {availableYears.map((year) => (
+                  <SelectItem key={year} value={year}>
+                    {year}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+            <Button
+              variant={showAllMeetings ? 'default' : 'outline'}
+              onClick={() => setShowAllMeetings(!showAllMeetings)}
+            >
+              All Meetings
+            </Button>
+          </div>
+        </div>
+        <div className="border border-border rounded-lg overflow-hidden">
+          <div className="bg-primary p-4">
+            <h5 className="text-md font-semibold text-white">
+              {showAllMeetings ? 'All Meeting Materials' : `${selectedYear} Meeting Materials`}
+            </h5>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 p-4 bg-muted/30">
+            {filteredMeetings.length > 0 ? (
+              filteredMeetings.map((meeting) => {
+                const cardItem: CardItem = {
+                  title: meeting.title,
+                  subtitle: `${meeting.year} - ${meeting.date}`,
+                };
+                return (
+                  <GovernanceCard
+                    key={`${meeting.year}-${meeting.date}-${meeting.title}`}
+                    item={cardItem}
+                  />
+                );
+              })
+            ) : (
+              <p className="col-span-3 text-center text-muted-foreground py-8">
+                No meetings found for {selectedYear}
+              </p>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {/* Governance & Reference Library Section */}
+      <div className="border border-border rounded-lg overflow-hidden">
+        <div className="bg-primary p-4">
+          <h5 className="text-md font-semibold text-white">Governance & Reference Library</h5>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 p-4 bg-muted/30">
+          {data.governanceDocs.map((doc, index) => {
+            const cardItem: CardItem = {
+              title: doc.title,
+            };
+            return <GovernanceCard key={`${doc.title}-${index}`} item={cardItem} />;
+          })}
+        </div>
+      </div>
+    </div>
+  );
+}
