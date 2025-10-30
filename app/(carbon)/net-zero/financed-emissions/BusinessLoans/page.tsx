@@ -3,13 +3,12 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import Requests from "@/lib/api/index";
-
+import { type LargeBorrower, LargeBorrowerCard } from "./_components/LargeBorrowerCard";
 import PortfolioSummary from "./_components/PortfolioSummary";
-import { SectorCard, Sector } from "./_components/SectorCard";
-import { LargeBorrowerCard, LargeBorrower } from "./_components/LargeBorrowerCard";
 import { ResultsDisplay } from "./_components/ResultsDisplay";
 import { SectorButtons } from "./_components/SectorButtons";
-import { AnalysisData } from "./_components/types";
+import { type Sector, SectorCard } from "./_components/SectorCard";
+import type { AnalysisData } from "./_components/types";
 
 const BusinessLoansView = () => {
   const [showResults, setShowResults] = useState(false);

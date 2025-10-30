@@ -1,6 +1,6 @@
-import React from "react";
-import { Button } from "@/components/ui/button";
 import { FileSpreadsheet, FileText } from "lucide-react";
+import type React from "react";
+import { Button } from "@/components/ui/button";
 
 interface AnalysisData {
   total_financed_emissions: number;

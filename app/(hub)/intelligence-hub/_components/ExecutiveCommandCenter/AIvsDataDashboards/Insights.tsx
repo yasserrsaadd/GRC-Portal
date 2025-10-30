@@ -1,6 +1,6 @@
-import React from "react";
-import { FiInfo } from "react-icons/fi";
+import type React from "react";
 import { CiCircleCheck } from "react-icons/ci";
+import { FiInfo } from "react-icons/fi";
 import { IoEyeOutline } from "react-icons/io5";
 
 interface InsightItem {

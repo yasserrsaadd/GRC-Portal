@@ -1,7 +1,7 @@
+import { Download, Eye } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
-import { Document } from '@/lib/types/board-governance.types';
-import { Download, Eye } from 'lucide-react';
+import type { Document } from '@/lib/types/board-governance.types';
 
 interface DocumentDetailsDialogProps {
   open: boolean;

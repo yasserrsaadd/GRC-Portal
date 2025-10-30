@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { FiCheck, FiMinus, FiSearch, FiX } from 'react-icons/fi';
+import { FiCheck, FiSearch, FiX } from 'react-icons/fi';
 
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -91,8 +91,16 @@ const MetricCard = ({
 export default function PermissionsMatrix() {
   const permissionTree = useRolePermissionsStore((state) => state.permissionTree);
   const roles = useRolePermissionsStore((state) => state.roles);
+  const fetchAll = useRolePermissionsStore((state) => state.fetchAll);
+  const isLoading = useRolePermissionsStore((state) => state.isLoading);
+  const error = useRolePermissionsStore((state) => state.error);
+  const hasLoaded = useRolePermissionsStore((state) => state.hasLoaded);
 
   const [searchTerm, setSearchTerm] = React.useState('');
+
+  React.useEffect(() => {
+    fetchAll();
+  }, [fetchAll]);
 
   const leafMeta = React.useMemo(() => collectLeafMeta(permissionTree), [permissionTree]);
   const leafIds = React.useMemo(() => Array.from(leafMeta.keys()), [leafMeta]);
@@ -218,7 +226,21 @@ export default function PermissionsMatrix() {
       </div>
 
       <div className="rounded-2xl border border-border-muted bg-bg-1 p-4 shadow-xs">
-        {filteredPermissionCount === 0 ? (
+        {error && !isLoading ? (
+          <div className="flex flex-col items-center justify-center gap-3 py-14 text-center text-sm text-danger">
+            <span className="font-semibold">Unable to load permissions</span>
+            <p className="max-w-md text-text-muted">{error}</p>
+            <Button type="button" variant="outline" className="border-danger/40 text-danger" onClick={() => fetchAll()}>
+              Retry
+            </Button>
+          </div>
+        ) : !hasLoaded && isLoading ? (
+          <div className="flex flex-col gap-3">
+            {[0, 1, 2, 3].map((idx) => (
+              <div key={idx} className="h-14 w-full rounded-xl bg-bg-2 animate-pulse" />
+            ))}
+          </div>
+        ) : filteredPermissionCount === 0 ? (
           <div className="flex flex-col items-center justify-center gap-3 py-14 text-center">
             <span className="text-lg font-semibold text-text">No permissions found</span>
             <p className="max-w-md text-sm text-text-muted">

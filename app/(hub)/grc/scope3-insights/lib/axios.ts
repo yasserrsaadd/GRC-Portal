@@ -1,5 +1,5 @@
 
-import axios, { AxiosError, AxiosInstance, AxiosResponse } from "axios";
+import axios, { type AxiosError, type AxiosInstance, type AxiosResponse } from "axios";
 import Cookies from "js-cookie";
 
 

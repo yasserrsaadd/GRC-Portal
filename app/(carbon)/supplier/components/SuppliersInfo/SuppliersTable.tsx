@@ -1,12 +1,12 @@
 // SuppliersTable.tsx
 "use client";
 
-import { Checkbox } from "@/components/ui/checkbox";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { useAlertActions } from "@/context/alert-context";
 import axios from "axios";
 import Cookies from "js-cookie";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { useAlertActions } from "@/context/alert-context";
 import { normalizeSuppliers } from "../../lib/normalize";
 import { useSupplierEvents } from "../../lib/supplier-events";
 import type { ApiSupplier, ApiSuppliersResponse, Status, Supplier } from "../../lib/types";

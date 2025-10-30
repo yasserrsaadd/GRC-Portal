@@ -1,3 +1,13 @@
+import type React from 'react';
+import { useState } from 'react';
+import { BiSolidTimeFive } from 'react-icons/bi';
+import { BsClipboardDataFill } from 'react-icons/bs';
+import { FaClipboardCheck } from 'react-icons/fa';
+import { FiGlobe } from "react-icons/fi";
+import { IoMdStar, IoMdStarOutline } from 'react-icons/io';
+import { LuShieldCheck } from "react-icons/lu";
+import { MdPolicy } from 'react-icons/md';
+import { SlLayers } from "react-icons/sl";
 import {
   AntiGreenwashingHomeIcon,
   BoardGovernanceHomeIcon,
@@ -19,16 +29,6 @@ import {
   StrategyManagementHomeIcon,
   SupplyChainHomeIcon
 } from '@/public/assets/launchPadIcons';
-import type React from 'react';
-import { useState } from 'react';
-import { BiSolidTimeFive } from 'react-icons/bi';
-import { BsClipboardDataFill } from 'react-icons/bs';
-import { FaClipboardCheck } from 'react-icons/fa';
-import { FiGlobe } from "react-icons/fi";
-import { IoMdStar, IoMdStarOutline } from 'react-icons/io';
-import { LuShieldCheck } from "react-icons/lu";
-import { MdPolicy } from 'react-icons/md';
-import { SlLayers } from "react-icons/sl";
 import ModulCard from '../ModulCard/ModulCard';
 
 

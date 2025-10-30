@@ -1,13 +1,14 @@
 
 "use client"
-import React, { useState, useEffect } from 'react'
+import type React from 'react'
+import { useEffect, useState } from 'react'
+import { useAuthStore } from '@/lib/stores/authStore';
 import AuditCharterManagement from './_components/AuditCharterManagement'
-import FunctionPurposeAuthority from './_components/FunctionPurposeAuthority';
 import AuthorityAndAccessRights from './_components/AuthorityAndAccessRights';
+import CardsAndButtons from './_components/CardsAndButtons';
+import FunctionPurposeAuthority from './_components/FunctionPurposeAuthority';
 import IndependenceFramework from './_components/IndependenceFramework';
 import StandardsAndQualityFramework from './_components/StandardsAndQualityFramework';
-import CardsAndButtons from './_components/CardsAndButtons';
-import { useAuthStore } from '@/lib/stores/authStore';
 
 type UploadedFile = {
   name: string;

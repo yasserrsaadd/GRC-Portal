@@ -1,4 +1,4 @@
-import { EngagementForm } from "../types/auditplanning.types";
+import type { EngagementForm } from "../types/auditplanning.types";
 import Request from "./request";
 
 export interface QuickCapAssignmentForm {

@@ -25,10 +25,10 @@ import {
 } from '@/components/ui/select';
 import { cn } from '@/lib/utils/index';
 import {
-  useAuditLogStore,
   type AuditLogEntry,
   type AuditLogMetadataItem,
   type AuditLogSeverity,
+  useAuditLogStore,
 } from '@/store/auditLogStore';
 
 const actionIconMap: Record<string, React.ComponentType<{ className?: string }>> = {

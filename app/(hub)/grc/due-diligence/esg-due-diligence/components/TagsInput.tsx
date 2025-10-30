@@ -1,9 +1,9 @@
 'use client';
 
+import { X } from 'lucide-react';
+import { type KeyboardEvent, useState } from 'react';
 import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
-import { X } from 'lucide-react';
-import { KeyboardEvent, useState } from 'react';
 import { INPUT_CLASS } from '../../components/DueDiliStyles';
 
 interface TagsInputProps {

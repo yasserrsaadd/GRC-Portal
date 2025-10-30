@@ -5,6 +5,7 @@ import Auth from './auth';
 import BoardGovernance from './board-governance';
 import ChainSight from './chain-sight';
 import Chatbot from './chatbot';
+import Components from './components';
 import Connectors from './connectors';
 import CSRD from './csrd';
 import DataQuality from './data-quality';
@@ -20,8 +21,10 @@ import LLMDeployment from './llm-deployment';
 import Notification from './notification';
 import PCAF from './pcaf';
 import PDFExtraction from './pdf-extraction';
+import Permissions from './permissions';
 import PredictEmission from './predict-emission';
 import ReportSystem from './report-system';
+import Roles from './roles';
 import S1 from './s1';
 import S2 from './s2';
 import S2Debug from './s2-debug';
@@ -66,6 +69,9 @@ export const Requests: IRequests = {
   EmissionFactorSearch: new EmissionFactorSearch(),
   Audit: new Audit(),
   TimeTracking: new TimeTracking(),
+  Roles: new Roles(),
+  Permissions: new Permissions(),
+  Components: new Components(),
 };
 
 export default Requests;

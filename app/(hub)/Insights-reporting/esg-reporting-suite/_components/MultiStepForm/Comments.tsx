@@ -1,3 +1,8 @@
+import { CalendarIcon, MailIcon, MapPinIcon, PhoneIcon } from "lucide-react";
+import Image from "next/image";
+import type React from "react";
+import { useEffect, useRef, useState } from "react";
+import { FaUser } from "react-icons/fa";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import {
@@ -6,11 +11,6 @@ import {
   HoverCardTrigger,
 } from "@/components/ui/hover-card";
 import { useAlertActions } from '@/context/alert-context';
-import { CalendarIcon, MailIcon, MapPinIcon, PhoneIcon } from "lucide-react";
-import Image from "next/image";
-import type React from "react";
-import { useEffect, useRef, useState } from "react";
-import { FaUser } from "react-icons/fa";
 import Requests from "@/lib/api";
 
 // Type definitions for the Comments component

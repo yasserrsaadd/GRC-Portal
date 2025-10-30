@@ -1,6 +1,8 @@
 import { Download, Edit, Eye, Plus, Search, Trash } from 'lucide-react';
-import TableActions from '../auditSystem/tableactions/tableactions';
-
+import Link from 'next/link';
+import type React from 'react';
+import { useState } from 'react';
+import { FaArrowUp } from 'react-icons/fa';
 import {
   Table,
   TableBody,
@@ -10,9 +12,7 @@ import {
   TableHeader,
   TableRow
 } from "@/components/ui/table";
-import Link from 'next/link';
-import React, { useState } from 'react';
-import { FaArrowUp } from 'react-icons/fa';
+import TableActions from '../auditSystem/tableactions/tableactions';
 import { Button } from '../common';
 
 type RiskLevel = 'LOW' | 'MEDIUM' | 'HIGH' | 'CRITICAL';

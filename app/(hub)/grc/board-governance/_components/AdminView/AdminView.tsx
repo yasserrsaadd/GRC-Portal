@@ -1,5 +1,10 @@
 'use client';
 
+import { Edit, Plus, Search, Trash2 } from 'lucide-react';
+import { useState } from 'react';
+import { BiSolidDashboard, BiSolidShield } from 'react-icons/bi';
+import { HiUsers } from 'react-icons/hi';
+import { HiClipboardDocumentCheck, HiDocumentText } from 'react-icons/hi2';
 import { Button } from '@/components/ui/button';
 import {
   Dialog,
@@ -10,12 +15,7 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
-import { Committee, Document } from '@/lib/types/board-governance.types';
-import { Edit, Plus, Search, Trash2 } from 'lucide-react';
-import { useState } from 'react';
-import { BiSolidDashboard, BiSolidShield } from 'react-icons/bi';
-import { HiUsers } from 'react-icons/hi';
-import { HiClipboardDocumentCheck, HiDocumentText } from 'react-icons/hi2';
+import type { Committee, Document } from '@/lib/types/board-governance.types';
 import { CommitteeForm } from './CommitteeForm';
 import { DocumentsList } from './DocumentsList';
 import { UploadDocumentForm } from './UploadDocumentForm';

@@ -1,10 +1,9 @@
-import React from 'react';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
 import { TrendingUp } from 'lucide-react';
+import React from 'react';
+import { AiOutlineClockCircle, AiOutlineSearch } from "react-icons/ai";
 import { Badge } from '@/components/ui/badge';
-import { AiOutlineClockCircle } from "react-icons/ai";
-import { AiOutlineSearch } from "react-icons/ai";
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
 const history = [
   {

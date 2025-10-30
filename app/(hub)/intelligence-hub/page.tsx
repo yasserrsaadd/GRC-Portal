@@ -1,8 +1,8 @@
 'use client';
 
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import Analytics from "./_components/Analytics/Analytics";
 import DigitalTwinView from "./_components/DigitalTwinView/DigitalTwinView";
 import ESGIntelligence from "./_components/ESGIntelligence/ESGIntelligence";

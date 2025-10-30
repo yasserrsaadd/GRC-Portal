@@ -1,3 +1,5 @@
+import type React from "react";
+import { useState } from "react";
 import {
   Dialog,
   DialogClose,
@@ -6,7 +8,6 @@ import {
   DialogHeader,
   DialogTitle
 } from "@/components/ui/dialog";
-import React, { useState } from "react";
 import { Button } from "./common";
 
 export function SimpleModal({

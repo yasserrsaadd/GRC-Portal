@@ -1,3 +1,4 @@
+import { Download, Filter, Plus, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -7,7 +8,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Download, Filter, Plus, Search } from "lucide-react";
 
 interface AuditUniverseFiltersProps {
   searchQuery: string;

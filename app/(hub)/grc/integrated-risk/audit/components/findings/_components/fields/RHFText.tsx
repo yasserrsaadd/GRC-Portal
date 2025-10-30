@@ -1,11 +1,11 @@
 "use client";
 
 
+import { memo } from "react";
+import { useFormContext } from "react-hook-form";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
-import { memo } from "react";
-import { useFormContext } from "react-hook-form";
 
 
 const RHFText = memo(function RHFText({ name, label, placeholder, className }: { name: string; label: string; placeholder?: string; className?: string }) {

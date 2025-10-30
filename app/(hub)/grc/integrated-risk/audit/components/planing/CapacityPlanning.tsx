@@ -1,3 +1,4 @@
+import { AiOutlineBarChart } from 'react-icons/ai';
 import CapacitySenarioes from '@/components/auditSystem/tableactions/planning/CapacitySenarioes';
 import { SimpleModal } from '@/components/SimpleModal';
 import {
@@ -6,12 +7,9 @@ import {
     AccordionItem,
     AccordionTrigger,
 } from "@/components/ui/accordion";
-
-
-
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { AiOutlineBarChart } from 'react-icons/ai';
+
 const CapacityPlanning = () => {
 
     return (

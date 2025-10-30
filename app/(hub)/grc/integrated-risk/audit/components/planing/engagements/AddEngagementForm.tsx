@@ -14,7 +14,7 @@ import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
 import { Textarea } from "@/components/ui/textarea";
 import Requests from "@/lib/api";
-import { EngagementForm } from "@/lib/types/auditplanning.types";
+import type { EngagementForm } from "@/lib/types/auditplanning.types";
 
 interface AuditEngagementModalProps {
   planId?: string | number;

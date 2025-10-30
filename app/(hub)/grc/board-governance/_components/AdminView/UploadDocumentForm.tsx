@@ -1,13 +1,13 @@
 'use client';
 
+import { Upload } from 'lucide-react';
+import { useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
-import { Committee } from '@/lib/types/board-governance.types';
-import { Upload } from 'lucide-react';
-import { useRef, useState } from 'react';
+import type { Committee } from '@/lib/types/board-governance.types';
 
 interface UploadDocumentFormProps {
   isOpen: boolean;

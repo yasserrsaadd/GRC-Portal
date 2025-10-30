@@ -1,5 +1,6 @@
 "use client";
 
+import { memo, useCallback, useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -12,7 +13,6 @@ import {
 import { Spinner } from "@/components/ui/spinner";
 import { useAlert } from "@/context/alert-context";
 import Requests from "@/lib/api";
-import { memo, useCallback, useEffect, useState } from "react";
 
 function QuickCapAssignmentComponent({refetchData}: {refetchData: () => void}) {
   const { addAlert} = useAlert();

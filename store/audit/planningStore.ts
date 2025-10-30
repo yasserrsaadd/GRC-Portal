@@ -1,5 +1,5 @@
-import { Plan } from '@/lib/types/auditplanning.types';
 import { create } from 'zustand';
+import type { Plan } from '@/lib/types/auditplanning.types';
 
 
 

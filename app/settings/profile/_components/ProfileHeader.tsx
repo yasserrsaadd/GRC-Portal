@@ -1,5 +1,8 @@
 'use client';
 
+import { Camera, Loader2 } from 'lucide-react';
+import type { ChangeEvent } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -7,9 +10,6 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import Requests from '@/lib/api';
 import type { CurrentUser } from '@/lib/types';
-import { Camera, Loader2 } from 'lucide-react';
-import type { ChangeEvent } from 'react';
-import { useEffect, useRef, useState } from 'react';
 
 interface ProfileHeaderProps {
     user: CurrentUser;

@@ -1,9 +1,8 @@
 "use client";
 
 import { MoreHorizontalIcon } from "lucide-react";
-
+import type React from "react";
 import { Button } from "@/components/ui/button";
-
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -12,7 +11,6 @@ import {
   DropdownMenuLabel,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import React from "react";
 
 export default function TableActions({ actions = [] ,selectTitle}: { 
   actions: { label: string | React.ReactElement; onClick?: () => void; disabled?: boolean }[] ,

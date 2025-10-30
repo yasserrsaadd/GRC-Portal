@@ -1,8 +1,8 @@
+import type React from 'react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { DDTabValue } from '@/lib/types/ddiligence.types';
-import React from 'react';
-import ValueAnalysis from './ValueAnalysis';
+import type { DDTabValue } from '@/lib/types/ddiligence.types';
 import PRIAssessment from '../PRIAssessment/PRIAssessment';
+import ValueAnalysis from './ValueAnalysis';
 
 const tabs: { value: DDTabValue; label: string }[] = [
   { value: 'analysis', label: 'AI Value Analysis' },

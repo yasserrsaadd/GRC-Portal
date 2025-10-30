@@ -1,7 +1,7 @@
 /* eslint-disable no-unused-vars */
 import { create } from "zustand";
 import { subscribeWithSelector } from "zustand/middleware";
-import { DashboardData, fetchInsights } from "./insights";
+import { type DashboardData, fetchInsights } from "./insights";
 
 
 type Status = "idle" | "loading" | "success" | "error";
