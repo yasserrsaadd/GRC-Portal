@@ -6,31 +6,36 @@ import { useAlert } from "@/context/alert-context";
 import Requests from "@/lib/api";
 
 
-
-
 import { Button } from "@/components/common";
 import { Spinner } from "@/components/ui/spinner";
 import useToggleStore from "@/store/sharedStore";
 import { ArrowLeft, ArrowRight, Copy, Edit, Eye, Trash } from "lucide-react";
 import { useEffect, useState } from "react";
+import EngagementDetails from "./EngagementDetails";
 
 const EngagementsTableData = () => {
     const { isToggled } = useToggleStore();
-
-
     const { addAlert } = useAlert()
+
+
     const [data, setData] = useState<any[]>([]);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
 
+
     const PAGE_SIZE = 7;
+
 
     // Cursor-based pagination state
     const [currentCursor, setCurrentCursor] = useState<string | null>(null);
     const [nextCursor, setNextCursor] = useState<string | null>(null);
     const [previousCursors, setPreviousCursors] = useState<string[]>([]);
-
     const [showNewDialog, setShowNewDialog] = useState(false);
+    const [dialogType, setDialogType] = useState(''); // 'view' | 'edit' | 'duplicate' | 'delete'
+
+
+    const [engagementData, setEngagementData] = useState<any>(null);
+
 
     // You may want to get these from props, context, or upper scope as in the prompt
     const plandId = ""; // Replace or supply as needed
@@ -47,7 +52,6 @@ const EngagementsTableData = () => {
             setNextCursor(res.pagination?.next_cursor || null);
 
         } catch (err: any) {
-            console.error("Error fetching engagements:", err);
             setError(err.response?.data?.message || "Failed to fetch data");
             addAlert?.({
                 type: 'error',
@@ -80,6 +84,12 @@ const EngagementsTableData = () => {
         }
     };
 
+    const handleOpenDialog = (type: string, ang: any) => {
+        setEngagementData(ang);
+        setDialogType(type);
+        setShowNewDialog(true);
+    }
+
     const hasPrevious = previousCursors.length > 0;
     const hasNext = nextCursor !== null;
 
@@ -88,16 +98,43 @@ const EngagementsTableData = () => {
             <Dialog open={showNewDialog} onOpenChange={setShowNewDialog}>
                 <DialogContent className="bg-bg-light">
                     <DialogHeader>
-                        <DialogTitle>-</DialogTitle>
+                        <DialogTitle>
+                            {dialogType === 'view' && 'Engagement Details'}
+                            {dialogType === 'edit' && 'Edit Engagement'}
+                            {dialogType === 'duplicate' && 'Duplicate Engagement'}
+                            {dialogType === 'delete' && 'Delete Engagement'}
+                        </DialogTitle>
                         <DialogDescription>
-                            -
+                            {dialogType === 'view' && <EngagementDetails engagement={engagementData} />}
+                            {
+                                dialogType === 'duplicate' &&
+                                <>Are you sure you want to duplicate the engagement <b>{engagementData?.name}</b>?</>
+                            }
+                            {dialogType === 'edit' && 'Edit Engagement'}
                         </DialogDescription>
                     </DialogHeader>
                     <DialogFooter>
+                        {dialogType === 'duplicate' &&
+                            <>
+                                <Button className="bg-success-muted hover:bg-success text-white">
+                                    Duplicate Engagement
+                                </Button>
+                            </>
+                        }
+
+                        {dialogType === 'delete' && (
+                            <>
+                                <Button className="bg-danger hover:bg-danger-hover text-white">
+                                    Delete Engagement
+                                </Button>
+                            </>
+                        )}
+
+
+
                         <DialogClose asChild>
-                            <Button>Cancel</Button>
+                            <Button className="bg-bg-5">Cancel</Button>
                         </DialogClose>
-                        {/* <Button type="submit">Create</Button> */}
                     </DialogFooter>
                 </DialogContent>
             </Dialog>
@@ -143,10 +180,16 @@ const EngagementsTableData = () => {
                             <TableCell >
                                 <TableActions
                                     actions={[
-                                        { label: <><Eye /> View Details</>, onClick: () => setShowNewDialog(true) },
-                                        { label: <><Edit className="text-primary" /> Edit</>, onClick: () => setShowNewDialog(true) },
-                                        { label: <><Copy className="text-text-muted" /> Duplicate</>, },
-                                        { label: <><Trash className="text-danger" /> Delete</>, },
+                                        { label: <><Eye /> View Details</>, onClick: () => handleOpenDialog('view', eng) },
+                                        { label: <><Edit className="text-primary" /> Edit</>, onClick: () => handleOpenDialog('edit', eng) },
+                                        {
+                                            label: <><Copy className="text-text-muted" /> Duplicate</>,
+                                            onClick: () => handleOpenDialog('duplicate', eng)
+                                        },
+                                        {
+                                            label: <><Trash className="text-danger" /> Delete</>,
+                                            onClick: () => handleOpenDialog('delete', eng)
+                                        },
                                     ]}
                                 />
                             </TableCell>
@@ -175,12 +218,12 @@ const EngagementsTableData = () => {
                     <Button
                         onClick={handleNext}
                         disabled={!hasNext || loading}
-                        className={`${loading ? 'cursor-not-allowed bg-text-muted':''} hover:bg-primary/30 bg-primary/10 flex items-center gap-1 px-3 py-2 text-sm border border-border-muted text-primary`}
+                        className={`${loading ? 'cursor-not-allowed bg-text-muted' : ''} hover:bg-primary/30 bg-primary/10 flex items-center gap-1 px-3 py-2 text-sm border border-border-muted text-primary`}
                     >
                         Next
                         <ArrowRight size={15} />
                     </Button>
-                        {loading && <Spinner />}
+                    {loading && <Spinner />}
                 </div>
 
                 <div className="text-sm">
