@@ -1,5 +1,5 @@
+'use client';
 import { useEffect, useRef, useState } from 'react';
-// import requests from "@/Api/requests";
 import { Spinner } from '@/components/ui/spinner';
 import { Table, TableBody, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import Requests from '@/lib/api';
@@ -75,7 +75,6 @@ const TopRiskTable = () => {
           onClick={handleExportPNG}
           className="bg-primary/15 text-primary flex justify-between items-center rounded-xl p-3 gap-2 hover:bg-primary/25 transition-colors"
         >
-          {/* <MdOutlineFilterList /> */}
           <ExportIcon />
           <span className="text-sm font-bold">PNG Export</span>
         </button>

@@ -1,9 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
-import Requests from '@/lib/api';
-import { ExportIcon } from '@/public/assets/icons';
-import * as htmlToImage from 'html-to-image';
-import { Spinner } from '@/components/ui/spinner';
-import { Pie, PieChart, Cell } from 'recharts';
+'use client'
+import type { ChartConfig } from '@/components/ui/chart';
 import {
   ChartContainer,
   ChartLegend,
@@ -11,7 +7,12 @@ import {
   ChartTooltip,
   ChartTooltipContent,
 } from '@/components/ui/chart';
-import type { ChartConfig } from '@/components/ui/chart';
+import { Spinner } from '@/components/ui/spinner';
+import Requests from '@/lib/api';
+import { ExportIcon } from '@/public/assets/icons';
+import * as htmlToImage from 'html-to-image';
+import { useEffect, useRef, useState } from 'react';
+import { Cell, Pie, PieChart } from 'recharts';
 
 const chartConfig = {
   Effective: {
@@ -46,11 +47,11 @@ const ControlPerformance = () => {
     try {
       const res = await Requests.S3.getAuditConrollerChart();
       const data = [
-        { name: 'Effective', value: res.effectiveNum, fill: 'var(--color-Effective)' },
-        { name: 'Partially Effective', value: res.partiallyEffectiveNum, fill: 'var(--color-Partially Effective)' },
-        { name: 'Ineffective', value: res.ineffectiveNum, fill: 'var(--color-Ineffective)' },
-        { name: 'Under Review', value: res.underReviewNum || 0, fill: 'var(--color-Under Review)' },
-        { name: 'Overdue Testing', value: res.overDueNum, fill: 'var(--color-Overdue Testing)' },
+        { name: 'Effective', value: res.effectiveNum, fill: 'var(--chart-1)' },
+        { name: 'Partially Effective', value: res.partiallyEffectiveNum, fill: 'oklch(from var(--chart-1) l c h / 0.5)' },
+        { name: 'Ineffective', value: res.ineffectiveNum, fill: 'var(--chart-3)' },
+        { name: 'Under Review', value: res.underReviewNum || 0, fill: 'var(--chart-2)' },
+        { name: 'Overdue Testing', value: res.overDueNum, fill: 'var(--chart-4)' },
       ];
       setchartData(data);
     } catch (er) {

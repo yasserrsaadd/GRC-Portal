@@ -1,3 +1,4 @@
+'use client';
 import { useEffect, useRef, useState } from 'react';
 import * as htmlToImage from 'html-to-image';
 import { ExportIcon } from '@/public/assets/icons';
@@ -35,7 +36,7 @@ const chartConfig = {
 
 const RiskByCateg = () => {
   const [categories, setCategories] = useState([]);
-
+  
   const getCategories = async () => {
     try {
       const res = await Requests.S3.getRiskCategories();
@@ -116,10 +117,10 @@ const RiskByCateg = () => {
             />
             <ChartTooltip content={<ChartTooltipContent />} />
             <ChartLegend content={<ChartLegendContent />} />
-            <Bar dataKey="Low" stackId="a" fill="var(--color-Low)" radius={[0, 0, 0, 0]} />
-            <Bar dataKey="Medium" stackId="a" fill="var(--color-Medium)" radius={[0, 0, 0, 0]} />
-            <Bar dataKey="High" stackId="a" fill="var(--color-High)" radius={[0, 0, 0, 0]} />
-            <Bar dataKey="Extreme" stackId="a" fill="var(--color-Extreme)" radius={[0, 4, 4, 0]} />
+            <Bar dataKey="Low" stackId="a" fill="var(--chart-4)" radius={[0, 0, 0, 0]} />
+            <Bar dataKey="Medium" stackId="a" fill="var(--chart-3)" radius={[0, 0, 0, 0]} />
+            <Bar dataKey="High" stackId="a" fill="var(--chart-1)" radius={[0, 0, 0, 0]} />
+            <Bar dataKey="Extreme" stackId="a" fill="var(--chart-2)" radius={[0, 4, 4, 0]} />
           </BarChart>
         </ChartContainer>
       </div>

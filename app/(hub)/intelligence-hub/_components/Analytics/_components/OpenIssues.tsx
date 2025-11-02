@@ -1,9 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
-import Requests from '@/lib/api';
-import { ExportIcon } from '@/public/assets/icons';
-import * as htmlToImage from 'html-to-image';
-import { Spinner } from '@/components/ui/spinner';
-import { Pie, PieChart, Cell } from 'recharts';
+'use client'
+import type { ChartConfig } from '@/components/ui/chart';
 import {
   ChartContainer,
   ChartLegend,
@@ -11,7 +7,12 @@ import {
   ChartTooltip,
   ChartTooltipContent,
 } from '@/components/ui/chart';
-import type { ChartConfig } from '@/components/ui/chart';
+import { Spinner } from '@/components/ui/spinner';
+import Requests from '@/lib/api';
+import { ExportIcon } from '@/public/assets/icons';
+import * as htmlToImage from 'html-to-image';
+import { useEffect, useRef, useState } from 'react';
+import { Cell, Pie, PieChart } from 'recharts';
 
 const chartConfig = {
   'High Impact': {
@@ -43,10 +44,10 @@ const OpenIssues = () => {
       const res: IFindingChart = await Requests.S3.getFindingsChart();
       console.log(res)
       const data = [
-        { name: 'High Impact', value: res.high, fill: 'var(--color-High Impact)' },
-        { name: 'Medium Impact', value: res.medium, fill: 'var(--color-Medium Impact)' },
-        { name: 'Low Impact', value: res.low, fill: 'var(--color-Low Impact)' },
-        { name: 'Overdue Actions', value: res.overdueActions, fill: 'var(--color-Overdue Actions)' },
+        { name: 'High Impact', value: res.high, fill: 'var(--chart-1)' },
+        { name: 'Medium Impact', value: res.medium, fill: 'var(--chart-3)' },
+        { name: 'Low Impact', value: res.low, fill: 'var(--chart-2)' },
+        { name: 'Overdue Actions', value: res.overdueActions, fill: 'var(--chart-4)' },
       ];
       setchartData(data);
     } catch (er) {
