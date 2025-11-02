@@ -1,7 +1,8 @@
 import envConfig from "@/config";
-import Cookies from "js-cookie";
 import axios, { AxiosInstance } from "axios";
+import Cookies from "js-cookie";
 import { ManualFormValues } from "../types/collect.types";
+import { EmissionDetailsParams } from "../types/measure.types";
 
 interface IS2 {
   getChartData(): Promise<any>;
@@ -222,6 +223,51 @@ class S2 implements IS2 {
           return { data: null, success: false, message: error.message };
         }
     }
+    async getEmissionsOverview(){
+      try {
+        const response = await this.axiosInstance.get("/admin/get-emissions-overview");
+        
+        return { data: response.data, success: true };
+      } catch (error: any) {
+        return { data: null, success: false, message: error.message };
+      }
+    };
+    async getEmissionsBreakdown(){
+      try{
+        const response = await this.axiosInstance.get("/admin/get-emissions-breakdown");
+                
+        return { data: response.data, success: true };
+      } catch (error: any) {
+        return { data: null, success: false, message: error.message };
+      }
+    }
+    async getEmissionDetails ({ type, value }: EmissionDetailsParams) {
+      try {
+        const { data } = await this.axiosInstance.get(`/admin/get-emission-details?${type}=${value}`);
+        return data;
+      } catch (error) {
+        console.error("Error fetching emissions data:", error);
+        throw error;
+      }
+    };
+    
+    async get(url: string, config?: any) {
+      try {
+        const response = await this.axiosInstance.get(url, config);
+        return { data: response.data, success: true };
+      } catch (error: any) {
+        return { data: null, success: false, message: error.message };
+      }
+    }
+    
+    async post(url: string, data?: any, config?: any) {
+      try {
+        const response = await this.axiosInstance.post(url, data, config);
+        return { data: response.data, success: true };
+      } catch (error: any) {
+        return { data: null, success: false, message: error.message };
+      }
+    }
   }
-
+    
 export default S2;

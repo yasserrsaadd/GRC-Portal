@@ -1,8 +1,8 @@
 "use client";
 
-import Requests from "@/lib/api"; // Ensure this path is correct
+import Requests from "@/lib/api"; 
 import type {
-  NetZeroState, // Import the unified state
+  NetZeroState, 
   AssetType,
   CompanyAsset,
   DepartmentProject,
@@ -10,13 +10,14 @@ import type {
   ManualFormValues,
   PaginatedManualData,
   Specificity,
-  BillingData, // NEW: Import AI type
-  ExtractedDataItem, // NEW: Import AI type
-} from "@/lib/types/collect.types"; // Ensure this path is correct
+  EmissionsOverviewData,
+  BillingData, 
+  ExtractedDataItem, 
+} from "@/lib/types/collect.types"; 
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 import { toast } from "sonner";
-import { boolean } from "zod";
+import { getUniqueYearEmissions } from "../utils/getUniqueYear";
 
 const initialState: Omit<
   NetZeroState,
@@ -57,6 +58,9 @@ const initialState: Omit<
   | "fetchTdDynamicFactors"
   | "submitTdFullForm"
   | "resetTdState"
+  | "fetchEmissionsOverview"
+  | "fetchEmissionsBreakdown"
+  | "fetchEmissionDetails"  
 > = {
   // Net Zero States
   isLoadingAssetTypes: false,
@@ -96,6 +100,13 @@ const initialState: Omit<
   tdError: null,
   tdDynamicFactors: [],
   tdEmissionSourceId: null,
+  isLoadingEmissionsOverview: false,
+  isLoadingEmissionsBreakdown: false,
+  emissionsBreakdown: null,
+  emissionsOverview: null,
+  totalEmissions: null,
+  emissionDetails: [],
+  loading: true,
 };
 
 export const useNetZeroStore = create<NetZeroState>()(
@@ -103,7 +114,6 @@ export const useNetZeroStore = create<NetZeroState>()(
     (set, get) => ({
       ...initialState,
 
-      // --- Net Zero Actions (Existing) ---
       fetchAssetTypes: async () => {
         set({ isLoadingAssetTypes: true, error: null });
         try {
@@ -380,9 +390,54 @@ export const useNetZeroStore = create<NetZeroState>()(
         }
       },
 
-      /**
-       * Fetches the dynamic form factors based on user selections.
-       */
+      fetchEmissionsOverview: async () => {
+        set({ isLoadingEmissionsOverview: true, error: null });
+        try {
+          const response = await Requests.S2.getEmissionsOverview();
+          if (response.success && response.data) {
+            set({
+              emissionsOverview: response.data.emissions_overview,
+              totalEmissions: response.data.emissions_overview?.total_emissions,
+              isLoadingEmissionsOverview: false,
+            });
+          } else {
+            throw new Error(response.message || "Failed to fetch emissions overview");
+          }
+        } catch (error: any) {
+          const errorMessage = error.message || "Failed to fetch emissions overview";
+          set({
+            error: errorMessage,
+            isLoadingEmissionsOverview: false,
+            emissionsOverview: null,
+            totalEmissions: null,
+          });
+          toast.error(errorMessage);
+        }
+      },
+
+      fetchEmissionsBreakdown: async () => {
+        set({ isLoadingEmissionsOverview: true, error: null });
+        try {
+          const response = await Requests.S2.getEmissionsBreakdown();
+          if (response.success && response.data) {
+            set({
+              emissionsBreakdown: response.data,
+              isLoadingEmissionsOverview: false,
+            });
+          } else {
+            throw new Error(response.message || "Failed to fetch emissions breakdown");
+          }
+        } catch (error: any) {
+          const errorMessage = error.message || "Failed to fetch emissions breakdown";
+          set({
+            error: errorMessage,
+            isLoadingEmissionsOverview: false,
+            emissionsBreakdown: null,
+          });
+          toast.error(errorMessage);
+        }
+      },
+
       fetchTdDynamicFactors: async (
         upStreamOrDownstream: string,
         approachType: string,
@@ -404,18 +459,14 @@ export const useNetZeroStore = create<NetZeroState>()(
             },
           ];
           
-          // Use the new S2 service method (replaces Requests.customFactor.post)
           const response = await Requests.S2.getEmissionResource(payload);
-
           if (response.success && response.status == 200) {
             set({ tdDynamicFactors: response.data, tdLoading: false });
           } else {
-             // Handle non-200 success or explicit failure
             const errorMsg = response.message || "Failed to fetch dynamic factors";
             set({ tdDynamicFactors: [], tdLoading: false, tdError: errorMsg });
           }
         } catch (error: any) {
-          // The new service method passes the full error response
           const errorMessage =
             error.response?.data?.error ||
             error.response?.data?.message ||
@@ -425,9 +476,24 @@ export const useNetZeroStore = create<NetZeroState>()(
         }
       },
 
-      /**
-       * Resets all T&D form-related state in the store.
-       */
+    fetchEmissionDetails: async (type: string, value: string) => {
+        set({ loading: true, error: null }); 
+        
+        try {
+          const data = await Requests.S2.getEmissionDetails({ type, value });
+          
+          set({ emissionDetails: data, loading: false });
+          
+        } catch (error) {
+          console.error("Error in netzeroStore:", error);
+          set({ 
+            emissionDetails: [], 
+            loading: false, 
+            error: 'Failed to fetch emission details.' 
+          });
+        }
+      },
+      
       resetTdState: () => {
         set({
           tdLoading: false,
@@ -484,19 +550,16 @@ export const useNetZeroStore = create<NetZeroState>()(
             source_type: "url",
           };
 
-          // Use the new S2 service method
           const response = await Requests.S2.createCustomFactors([customFactorData]);
 
           if (response.success) {
             toast.success(response.data.message);
           } 
           else {
-             // Check for the "existing_factors" case from the original logic
             if (response.response?.data?.existing_factors?.length > 0) {
               toast.info("Using existing factors.");
             } 
             else {
-               // Throw a specific error if it's not the "existing_factors" case
               throw new Error(response.response?.data?.message || response.message || "Step 1 Failed");
             }
           }
@@ -504,10 +567,9 @@ export const useNetZeroStore = create<NetZeroState>()(
             const msg = error.message || "Custom Factor Error";
             toast.error(`Custom Factor Error: ${msg}`);
             set({ tdSubmitLoading: false, tdError: msg });
-            return; // Stop the flow
+            return;
         }
 
-        // --- Step 2: Submit Manual Input ---
         try {
           const qtyinputs = qtyInputs?.qty_inputs || {};
           const newJsonValues = {
@@ -529,11 +591,10 @@ export const useNetZeroStore = create<NetZeroState>()(
             to_date: customFactorValues?.toDate || null,
           };
 
-          // Use the new S2 service method
           const response = await Requests.S2.submitManualInputsForm(newJsonValues);
           
           if(response.success && response.data?.new_dataset?.id) {
-            manualInputId = response.data.new_dataset.id; // Get the ID for Step 3
+            manualInputId = response.data.new_dataset.id; 
             toast.success("Manual input submitted successfully");
           } 
           else {
@@ -543,10 +604,9 @@ export const useNetZeroStore = create<NetZeroState>()(
           const msg = error.message || "Manual Input Error";
           toast.error(`Manual Input Error: ${msg}`);
           set({ tdSubmitLoading: false, tdError: msg });
-          return; // Stop the flow
+          return; 
         }
 
-        // --- Step 3: Confirm Inputs ---
         if (manualInputId == null) {
           toast.error("Failed to get Dataset ID for confirmation.");
           set({ tdSubmitLoading: false });
@@ -554,7 +614,6 @@ export const useNetZeroStore = create<NetZeroState>()(
         }
 
         try {
-          // Use the new S2 service method
           const response = await Requests.S2.confirmInputs(manualInputId);
 
           if (response.success) {
