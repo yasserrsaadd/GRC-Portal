@@ -1,12 +1,12 @@
 
 
-import { useCallback, useState, ChangeEvent } from 'react';
 import { X } from 'lucide-react';
-import { FaRegFolderOpen } from "react-icons/fa6";
+import { type ChangeEvent, useCallback, useState } from 'react';
 import { BiSolidFilePdf } from 'react-icons/bi';
 import { FaRegFileAlt } from "react-icons/fa";
-import { AIRecommendations } from '@/public/assets/ImageSVG';
+import { FaRegFolderOpen } from "react-icons/fa6";
 import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 import {
   Select,
   SelectContent,
@@ -14,7 +14,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { Label } from '@/components/ui/label';
+import { AIRecommendations } from '@/public/assets/ImageSVG';
 
 // Types
 interface UploadedFile {

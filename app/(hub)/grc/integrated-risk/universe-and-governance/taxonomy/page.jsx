@@ -1,10 +1,10 @@
 'use client';
 
+import { Plus } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useAlertActions } from "@/context/alert-context";
-import { Plus } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
 import { ESGRiskTaxonomyData } from "./_components/data";
 
 export default function ESGRiskTaxonomy() {

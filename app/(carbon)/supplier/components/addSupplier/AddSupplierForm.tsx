@@ -1,5 +1,9 @@
 /* eslint-disable no-unused-vars */
 "use client";
+import { zodResolver } from "@hookform/resolvers/zod";
+import axios from "axios";
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useForm } from "react-hook-form";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Form } from "@/components/ui/form";
@@ -7,19 +11,14 @@ import { Separator } from "@/components/ui/separator";
 import { useAlertActions } from "@/context/alert-context";
 import { companySizes, scope3Categories, sectorOptions } from "@/lib/constants/suppliers";
 import {
-  SupplierFormInputs,
-  SupplierFormValues,
+  type SupplierFormInputs,
+  type SupplierFormValues,
   supplierFormSchema,
   supplierSchema,
 } from "@/lib/validations/suppliers";
-import { zodResolver } from "@hookform/resolvers/zod";
-import axios from "axios";
-import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { useForm } from "react-hook-form";
-import { invalidateSuppliers } from "../../lib/supplier-events";
-
 import { api } from "../../lib/api";
-import { DynamicField, DynamicFieldProps } from "../shared/DynamicField";
+import { invalidateSuppliers } from "../../lib/supplier-events";
+import { DynamicField, type DynamicFieldProps } from "../shared/DynamicField";
 
 export type { SupplierFormInputs, SupplierFormValues };
 

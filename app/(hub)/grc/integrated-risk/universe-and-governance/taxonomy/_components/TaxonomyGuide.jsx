@@ -1,15 +1,15 @@
-import { useState } from "react";
 import {
-    Box,
-    Title,
-    Text,
-    List,
-    Group,
     Accordion,
-    ThemeIcon,
-    Stack,
+    Box,
+    Group,
+    List,
     Paper,
+    Stack,
+    Text,
+    ThemeIcon,
+    Title,
 } from "@mantine/core";
+import { useState } from "react";
 import { FaCheck, FaCircle } from "react-icons/fa";
 
 export default function EsgRiskTaxonomyGuide() {

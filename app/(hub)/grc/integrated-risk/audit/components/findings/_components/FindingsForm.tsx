@@ -1,12 +1,16 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
-import { Separator } from "@/components/ui/separator";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { memo, useCallback } from "react";
-import { useForm, type SubmitHandler } from "react-hook-form";
+import { type SubmitHandler, useForm } from "react-hook-form";
 import { toast } from "sonner";
-
+import { Button } from "@/components/ui/button";
+import { Separator } from "@/components/ui/separator";
+import {
+    type Finding,
+    type FindingFormValues,
+    FindingInputSchema,
+} from "../lib/schemas/findings.schema";
 import CauseConsequence from "./sections/CauseConsequence";
 import FindingDetails from "./sections/FindingDetails";
 import FindingMeta from "./sections/FindingMeta";
@@ -15,12 +19,6 @@ import RCASection from "./sections/RCASection";
 import RecommendationSection from "./sections/RecommendationSection";
 import RecordsSection from "./sections/RecordsSection";
 import WorkingPapersSection from "./sections/WorkingPapersSection";
-
-import {
-    FindingInputSchema,
-    type Finding,
-    type FindingFormValues,
-} from "../lib/schemas/findings.schema";
 
 const FindingsForm = memo(function FindingsForm({
     defaultEngagementId,

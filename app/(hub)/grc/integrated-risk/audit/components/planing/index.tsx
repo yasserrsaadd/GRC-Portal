@@ -1,21 +1,19 @@
-import { Button, Input } from "@/components/common";
-import LoadingSpinner from "@/components/ui/LoadingSpinner";
-import { useAlert } from "@/context/alert-context";
-import Requests from "@/lib/api";
-import usePlanningStore from "@/store/audit/planningStore";
-import { useEffect, useState } from "react";
-import { AuditPlanForm } from "./AuditPlanForm";
-import CapacityPlanning from "./CapacityPlanning";
-
-
-import GlobalAccordion from "@/components/globalAccordion/GlobalAccordion";
-import { SimpleModal } from "@/components/SimpleModal";
-import { Checkbox } from "@/components/ui/checkbox";
-import { Plan } from "@/lib/types/auditplanning.types";
 import { Search } from "lucide-react";
+import { useEffect, useState } from "react";
 import { BsStars } from "react-icons/bs";
 import { FaRegCheckSquare } from "react-icons/fa";
 import { FaCircleCheck } from "react-icons/fa6";
+import { Button, Input } from "@/components/common";
+import GlobalAccordion from "@/components/globalAccordion/GlobalAccordion";
+import { SimpleModal } from "@/components/SimpleModal";
+import { Checkbox } from "@/components/ui/checkbox";
+import LoadingSpinner from "@/components/ui/LoadingSpinner";
+import { useAlert } from "@/context/alert-context";
+import Requests from "@/lib/api";
+import type { Plan } from "@/lib/types/auditplanning.types";
+import usePlanningStore from "@/store/audit/planningStore";
+import { AuditPlanForm } from "./AuditPlanForm";
+import CapacityPlanning from "./CapacityPlanning";
 import AiPlanningInsight from "./engagements/aiPlanningInsight/AiPlanningInsight";
 import EngagementsTable from "./engagements/EngagementsTable";
 

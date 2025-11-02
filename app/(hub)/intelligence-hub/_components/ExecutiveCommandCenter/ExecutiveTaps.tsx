@@ -1,14 +1,14 @@
 'use client';
 
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
-import NativeDashboards from "./NativeDashboards/NativeDashboards";
-import PowerBIIntegration from "./PowerBIIntegration/PowerBIIntegration";
-import AIvsDataDashboards from "./AIvsDataDashboards/AIvsDataDashboards";
 import { BiGridSmall } from "react-icons/bi";
 import { MdInsertChart } from "react-icons/md";
 import { SiAlternativeto } from "react-icons/si";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import AIvsDataDashboards from "./AIvsDataDashboards/AIvsDataDashboards";
+import NativeDashboards from "./NativeDashboards/NativeDashboards";
+import PowerBIIntegration from "./PowerBIIntegration/PowerBIIntegration";
 
 
 export default function ExecutiveTaps() {

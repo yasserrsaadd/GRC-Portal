@@ -1,7 +1,7 @@
 "use client";
 
 import { cn } from "@/lib/utils";
-import { Status } from "../../lib/types";
+import type { Status } from "../../lib/types";
 
 
 export const statusStyles = {

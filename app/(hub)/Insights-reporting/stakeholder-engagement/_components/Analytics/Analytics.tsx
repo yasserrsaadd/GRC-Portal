@@ -1,10 +1,10 @@
 'use client';
 import { useEffect, useState } from 'react';
+import Loading from '../common/loading';
 import DistributionCharts from './DistributionCharts';
 import FeedbacksCharts from './FeedbacksCharts';
 import SentimentTrend from './SentimentTrend';
 import StaticsCards from './StaticsCards';
-import Loading from '../common/loading';
 
 // API client using environment variables
 const API_URL = process.env.NEXT_PUBLIC_S3_URL;

@@ -1,5 +1,6 @@
 'use client';
 
+import { Bar, BarChart, CartesianGrid, XAxis } from 'recharts';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import {
     type ChartConfig,
@@ -10,7 +11,6 @@ import {
     ChartTooltipContent,
 } from '@/components/ui/chart';
 import type { MonthlyInfo } from '@/lib/types/stakeholder.types';
-import { Bar, BarChart, CartesianGrid, XAxis } from 'recharts';
 
 type DashboardChartsProps = {
   data: MonthlyInfo[];

@@ -1,6 +1,11 @@
 // components/Popup.tsx
 'use client';
 
+import * as Dialog from '@radix-ui/react-dialog';
+import { motion } from 'framer-motion';
+import { Loader2, X } from 'lucide-react';
+import type React from 'react';
+import { createContext, useContext, useEffect } from 'react';
 import { usePopupStore } from '@/lib/stores/popupStore';
 import type {
   PopupBodyProps,
@@ -11,11 +16,6 @@ import type {
   PopupOptions,
 } from '@/lib/types/popup.types';
 import { cn } from '@/lib/utils/cn';
-import * as Dialog from '@radix-ui/react-dialog';
-import { motion } from 'framer-motion';
-import { Loader2, X } from 'lucide-react';
-import type React from 'react';
-import { createContext, useContext, useEffect } from 'react';
 
 const PopupContext = createContext<PopupContextValue | null>(null);
 const usePopupContext = () => {

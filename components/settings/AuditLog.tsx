@@ -2,6 +2,7 @@
 
 import React from 'react';
 import {
+  FiAlertCircle,
   FiAlertTriangle,
   FiCpu,
   FiGlobe,
@@ -25,10 +26,10 @@ import {
 } from '@/components/ui/select';
 import { cn } from '@/lib/utils/index';
 import {
-  useAuditLogStore,
   type AuditLogEntry,
   type AuditLogMetadataItem,
   type AuditLogSeverity,
+  useAuditLogStore,
 } from '@/store/auditLogStore';
 
 const actionIconMap: Record<string, React.ComponentType<{ className?: string }>> = {
@@ -72,8 +73,25 @@ const metadataToneBadge: Record<NonNullable<AuditLogMetadataItem['tone']>, strin
 
 export default function AuditLog() {
   const entries = useAuditLogStore((state) => state.entries);
+  const fetchEntries = useAuditLogStore((state) => state.fetchEntries);
+  const refreshEntries = useAuditLogStore((state) => state.refreshEntries);
+  const loadMore = useAuditLogStore((state) => state.loadMore);
+  const isLoading = useAuditLogStore((state) => state.isLoading);
+  const isRefreshing = useAuditLogStore((state) => state.isRefreshing);
+  const isLoadingMore = useAuditLogStore((state) => state.isLoadingMore);
+  const hasLoaded = useAuditLogStore((state) => state.hasLoaded);
+  const error = useAuditLogStore((state) => state.error);
+  const hasMore = useAuditLogStore((state) => state.pagination.hasMore);
   const [actionFilter, setActionFilter] = React.useState<string>('all');
   const [entityFilter, setEntityFilter] = React.useState<string>('all');
+
+  React.useEffect(() => {
+    fetchEntries();
+  }, [fetchEntries]);
+
+  const handleRetry = React.useCallback(() => {
+    fetchEntries({ force: true, skipCache: true });
+  }, [fetchEntries]);
 
   const actionOptions = React.useMemo(() => {
     const unique = new Set(entries.map((entry) => entry.actionType));
@@ -93,6 +111,8 @@ export default function AuditLog() {
     });
   }, [actionFilter, entries, entityFilter]);
 
+  const isInitialLoading = isLoading && !hasLoaded;
+
   return (
     <section className="space-y-6 rounded-3xl border border-border-muted bg-bg-1 p-6 shadow-sm">
       <header className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
@@ -102,10 +122,35 @@ export default function AuditLog() {
             Monitor privileged actions and authentication events across the platform.
           </p>
         </div>
-        <Button type="button" variant="outline" className="gap-2 text-sm">
-          <FiRefreshCw className="size-4" /> Refresh
+        <Button
+          type="button"
+          variant="outline"
+          className="gap-2 text-sm"
+          onClick={refreshEntries}
+          disabled={isRefreshing || isLoading}
+        >
+          <FiRefreshCw className={cn('size-4', (isRefreshing || isLoading) && 'animate-spin')} />
+          {isRefreshing || isLoading ? 'Refreshing…' : 'Refresh'}
         </Button>
       </header>
+
+      {error ? (
+        <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-danger/30 bg-danger/5 px-4 py-3 text-sm text-danger">
+          <div className="flex items-center gap-2">
+            <FiAlertCircle className="text-base" />
+            <span>{error}</span>
+          </div>
+          <Button
+            size="sm"
+            variant="outline"
+            className="ml-auto border-danger/40 text-danger"
+            onClick={handleRetry}
+            disabled={isLoading}
+          >
+            Retry
+          </Button>
+        </div>
+      ) : null}
 
       <div className="grid gap-4 rounded-2xl border border-border-muted bg-bg-2/40 p-4 sm:grid-cols-2">
         <div className="flex flex-col gap-2">
@@ -144,17 +189,38 @@ export default function AuditLog() {
         </div>
       </div>
 
-      <div className="space-y-4">
-        {filteredEntries.map((entry) => (
-          <AuditLogCard key={entry.id} entry={entry} />
-        ))}
+  <div className="space-y-4 max-h-[60vh] overflow-auto pr-1 lg:max-h-[calc(100vh-280px)]">
+        {isInitialLoading ? (
+          <div className="space-y-4">
+            {Array.from({ length: 4 }).map((_, index) => (
+              <div
+                key={`audit-log-skeleton-${index}`}
+                className="h-32 w-full animate-pulse rounded-2xl border border-border-muted bg-bg-2"
+              />
+            ))}
+          </div>
+        ) : filteredEntries.length === 0 ? (
+          <div className="rounded-2xl border border-border-muted bg-bg-2/40 p-6 text-center text-sm text-text-muted">
+            No audit log entries match the selected filters.
+          </div>
+        ) : (
+          filteredEntries.map((entry) => <AuditLogCard key={entry.id} entry={entry} />)
+        )}
       </div>
 
-      <div className="flex justify-center">
-        <Button type="button" variant="outline" className="px-6">
-          Load More Entries
-        </Button>
-      </div>
+      {hasLoaded && entries.length > 0 ? (
+        <div className="flex justify-center">
+          <Button
+            type="button"
+            variant="outline"
+            className="px-6"
+            onClick={loadMore}
+            disabled={isLoadingMore || !hasMore}
+          >
+            {isLoadingMore ? 'Loading…' : 'Load More Entries'}
+          </Button>
+        </div>
+      ) : null}
     </section>
   );
 }

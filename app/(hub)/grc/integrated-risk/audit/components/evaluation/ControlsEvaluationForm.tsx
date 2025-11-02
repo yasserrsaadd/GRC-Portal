@@ -9,36 +9,16 @@ import { useAlert } from "@/context/alert-context";
 import { ControlledSelect } from "@/hooks/useFormAdapters";
 import Requests from "@/lib/api";
 import { type EvaluationFormValues, evaluationSchema } from "@/schemas/audit-system/evaluationSchema";
+
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useEffect, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
-import Heading from "../common/Heading";
 import { EvaluationTextArea } from "./EvaluationTextArea";
+
+
+import Heading from "../common/Heading";
 import FormActions from "./FormActions";
 import FormField from "./FormField";
-
-export interface EvaluationData {
-  _id: string;
-  category: string;
-  comment: string;
-  controlDesign: string;
-  controlOperatingEffectiveness: number;
-  createdAt: string;
-  updatedAt: string;
-  file?: string;
-  mitigationStrategyId: string;
-  name: string;
-  objectives: string;
-  owner: string;
-  progress: number;
-  relatedRisks: string[];
-  tagColleagues: string[];
-  targetImplementationDate: string;
-  userId: string;
-  controlOwner: string;
-  controlOperator: string;
-  controlFrequency: string;
-}
 
 interface ControlTypes {
   preventive: boolean;

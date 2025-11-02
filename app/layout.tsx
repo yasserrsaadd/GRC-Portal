@@ -1,15 +1,13 @@
 import '@/styles/globals.css';
+import type { Metadata } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
+import NextTopLoader from 'nextjs-toploader';
 import type React from 'react';
-
-
 import { AlertContainer } from '@/components/layout/alerts';
 import { PopupProvider } from '@/components/popup/PopupProvider';
 import { ThemeProvider } from '@/components/theme-provider';
 import { AuthProvider } from '@/context';
 import { AlertProvider } from '@/context/alert-context';
-import type { Metadata } from 'next';
-import NextTopLoader from 'nextjs-toploader';
 
 
 const geistSans = Geist({
@@ -102,6 +100,7 @@ export default function layout({ children }: Props) {
               <main className="w-full">
                 <div className="flex flex-1 flex-col gap-4 w-full">{children}</div>
                 <PopupProvider />
+                {/* <PopupProvider /> */}
               </main>
             </ThemeProvider>
           </AuthProvider>

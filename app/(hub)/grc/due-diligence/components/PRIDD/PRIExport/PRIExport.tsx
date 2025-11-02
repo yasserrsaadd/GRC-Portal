@@ -1,12 +1,11 @@
 'use client';
-import { Checkbox } from '@/components/ui/checkbox';
 import { useForm } from 'react-hook-form';
 import { MdOutlineFileDownload } from 'react-icons/md';
-// import { Button } from '@/components/ui/button';
-import { Form, FormControl, FormField, FormItem, FormLabel } from '@/components/ui/form';
-import { useFormField } from '@/components/ui/form';
-import { alignmentStatus, DATA_EXPORT } from '@/data/DueDiligence';
 import { Button } from '@/components/common';
+import { Checkbox } from '@/components/ui/checkbox';
+// import { Button } from '@/components/ui/button';
+import { Form, FormControl, FormField, FormItem, FormLabel, useFormField } from '@/components/ui/form';
+import { alignmentStatus, DATA_EXPORT } from '@/data/DueDiligence';
 
 interface FormData {
   esgCriteria: string[];

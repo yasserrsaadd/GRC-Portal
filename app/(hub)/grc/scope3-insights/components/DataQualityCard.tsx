@@ -1,10 +1,10 @@
 "use client";
 
+import { CheckCircle2, TriangleAlert } from "lucide-react";
+import * as React from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { Separator } from "@/components/ui/separator";
-import { CheckCircle2, TriangleAlert } from "lucide-react";
-import * as React from "react";
 import type { DataQuality, PriorityAction } from "../lib/insights";
 
 export const DataQualityCard = React.memo(function DataQualityCard({

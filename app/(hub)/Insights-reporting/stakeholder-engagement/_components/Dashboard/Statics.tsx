@@ -1,7 +1,7 @@
-import type { StaticsCardProps, StaticsProps } from '@/lib/types/stakeholder.types';
 import { BiSolidBellRing } from 'react-icons/bi';
 import { FaCalendar } from 'react-icons/fa';
 import { PiSigmaBold } from 'react-icons/pi';
+import type { StaticsCardProps, StaticsProps } from '@/lib/types/stakeholder.types';
 import StaticsCard from './StaticsCard';
 
 function Statics({ data }: StaticsProps) {

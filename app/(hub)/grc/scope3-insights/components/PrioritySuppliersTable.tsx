@@ -1,13 +1,13 @@
 "use client";
 
+import { TrendingUp } from "lucide-react";
+import * as React from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import {
   Table, TableBody, TableCell, TableHead, TableHeader, TableRow,
 } from "@/components/ui/table";
-import { TrendingUp } from "lucide-react";
-import * as React from "react";
 import type { PrioritySupplierRow } from "../lib/insights";
 
 function formatNumber(n: number) {

@@ -1,7 +1,7 @@
 'use client';
-import { Button } from '@/components/common';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
+import { Button } from '@/components/common';
 import Loading from '../common/loading';
 import SurveysSection from './SurveysSection';
 

@@ -1,7 +1,7 @@
 'use client';
 
-import { variants } from '@/lib/ui/animation';
 import { motion } from 'framer-motion';
+import { variants } from '@/lib/ui/animation';
 
 type Stat = { label: string; value: string; sub?: string; color?: string };
 

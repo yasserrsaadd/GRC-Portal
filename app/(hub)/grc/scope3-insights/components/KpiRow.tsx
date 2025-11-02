@@ -1,7 +1,7 @@
 "use client";
 
-import { Card, CardContent } from "@/components/ui/card";
 import * as React from "react";
+import { Card, CardContent } from "@/components/ui/card";
 
 type KpiProps = {
   title: string;

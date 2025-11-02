@@ -1,7 +1,7 @@
+import type { ChangeEvent, FC, KeyboardEvent } from 'react';
 import { LuChevronLeft, LuChevronRight, LuCircleMinus, LuCirclePlus } from 'react-icons/lu';
 import { TbFileDownload } from 'react-icons/tb';
 import { Button } from '@/components/common';
-import { ChangeEvent, FC, KeyboardEvent } from 'react';
 
 export interface ToolbarProps {
   currentPage: number;

@@ -1,9 +1,9 @@
 "use client";
 
-import { ScrollArea } from "@/components/ui/scroll-area";
-import { cn } from "@/lib/utils";
 import { ChevronRight } from "lucide-react";
 import { memo, useMemo, useState } from "react";
+import { ScrollArea } from "@/components/ui/scroll-area";
+import { cn } from "@/lib/utils";
 import type { EngagementItem } from "../lib/schemas/findings.schema";
 
 type Props = { items: EngagementItem[] };

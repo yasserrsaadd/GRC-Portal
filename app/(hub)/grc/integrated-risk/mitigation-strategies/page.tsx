@@ -1,8 +1,8 @@
 'use client';
 
+import { useState } from "react";
 import ControlEffectivenessAssessment from "@/components/MitigationStrategies/ControlEffectivenessAssessment";
 import MitigationStrategyLibrary from "@/components/MitigationStrategies/MitigationStrategyLibrary";
-import { useState } from "react";
 export default function MitigationStrategiesPage() {
   const [activeTab, setActiveTab] = useState('assessment');
 
