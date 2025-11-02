@@ -18,6 +18,7 @@ import FinanceGuard from './finance-guard';
 import GenAI from './genai';
 import ISSB from './issb';
 import LLMDeployment from './llm-deployment';
+import Logs from './logs';
 import Notification from './notification';
 import PCAF from './pcaf';
 import PDFExtraction from './pdf-extraction';
@@ -72,6 +73,7 @@ export const Requests: IRequests = {
   Roles: new Roles(),
   Permissions: new Permissions(),
   Components: new Components(),
+  Logs: new Logs(),
 };
 
 export default Requests;

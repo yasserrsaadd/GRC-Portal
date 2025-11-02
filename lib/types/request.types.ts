@@ -16,6 +16,7 @@ import type FinanceGuard from "../api/finance-guard";
 import type GenAI from "../api/genai";
 import type ISSB from "../api/issb";
 import type LLMDeployment from "../api/llm-deployment";
+import type Logs from "../api/logs";
 import type Notification from "../api/notification";
 import type PCAF from "../api/pcaf";
 import type PDFExtraction from "../api/pdf-extraction";
@@ -70,4 +71,5 @@ export interface IRequests {
     Roles: Roles;
     Permissions: Permissions;
     Components: Components;
+    Logs: Logs;
 }
