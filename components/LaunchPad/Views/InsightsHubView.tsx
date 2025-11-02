@@ -1,8 +1,8 @@
+import { SupplyChainHomeIcon } from '@/public/assets/launchPadIcons';
 import { CgPerformance } from "react-icons/cg";
 import { GrDirections } from "react-icons/gr";
 import { MdDashboard } from 'react-icons/md';
 import { TbCopyCheckFilled } from "react-icons/tb";
-import { SupplyChainHomeIcon } from '@/public/assets/launchPadIcons';
 import ModulCard from '../ModulCard/ModulCard';
 
 const insightsHubData = [
@@ -10,7 +10,20 @@ const insightsHubData = [
         id: 1,
         title: "User Dashboards",
         subtitle: "Cross-platform notifications & collaboration feed",
-        icon: <MdDashboard className='text-accent' />,
+        icon:
+            <div className="relative text-2xl">
+                <svg width="0" height="0" className="absolute">
+                    <defs>
+                        <linearGradient id="academyIconGradient1" x1="2" y1="23" x2="13." y2="14" gradientUnits="userSpaceOnUse">
+                            <stop stopColor="#2C5A8C" />
+                            <stop offset="0" stopColor="#1C889C" />
+                            <stop offset="1" stopColor="#13B1A8" />
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <MdDashboard className='text-accent' style={{ fill: 'url(#academyIconGradient1)' }} />
+            </div>
+        ,
         link: "#",
     },
     {
