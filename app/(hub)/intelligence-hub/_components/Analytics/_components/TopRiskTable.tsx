@@ -3,9 +3,9 @@ import { useEffect, useRef, useState } from 'react';
 import { Spinner } from '@/components/ui/spinner';
 import { Table, TableBody, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import Requests from '@/lib/api';
-import { ExportIcon } from '@/public/assets/icons';
 import * as htmlToImage from 'html-to-image';
 import TopRiskRow from './TopRiskRow';
+import { ImageDown } from 'lucide-react';
 
 const TopRiskTable = () => {
   const [tableData, settableData] = useState<ITopRisks[]>([]);
@@ -75,7 +75,7 @@ const TopRiskTable = () => {
           onClick={handleExportPNG}
           className="bg-primary/15 text-primary flex justify-between items-center rounded-xl p-3 gap-2 hover:bg-primary/25 transition-colors"
         >
-          <ExportIcon />
+          <ImageDown />
           <span className="text-sm font-bold">PNG Export</span>
         </button>
       </div>

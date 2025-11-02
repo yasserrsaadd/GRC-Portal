@@ -9,7 +9,7 @@ import {
 } from '@/components/ui/chart';
 import { Spinner } from '@/components/ui/spinner';
 import Requests from '@/lib/api';
-import { ExportIcon } from '@/public/assets/icons';
+import { ImageDown } from 'lucide-react';
 import * as htmlToImage from 'html-to-image';
 import { useEffect, useRef, useState } from 'react';
 import { Cell, Pie, PieChart } from 'recharts';
@@ -97,7 +97,7 @@ const OpenIssues = () => {
           onClick={handleExportPNG}
           className="bg-primary/15 text-primary flex justify-between items-center rounded-xl p-3 gap-2 hover:bg-primary/25 transition-colors"
         >
-          <ExportIcon />
+          <ImageDown />
           <span className="text-sm font-bold">PNG Export</span>
         </button>
       </div>

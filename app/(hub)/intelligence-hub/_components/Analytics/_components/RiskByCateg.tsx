@@ -1,7 +1,6 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import * as htmlToImage from 'html-to-image';
-import { ExportIcon } from '@/public/assets/icons';
 import Requests from '@/lib/api';
 import { Bar, BarChart, CartesianGrid, XAxis, YAxis } from 'recharts';
 import {
@@ -12,6 +11,7 @@ import {
   ChartTooltipContent,
 } from '@/components/ui/chart';
 import type { ChartConfig } from '@/components/ui/chart';
+import { ImageDown } from 'lucide-react';
 
 
 
@@ -98,7 +98,7 @@ const RiskByCateg = () => {
           onClick={handleExportPNG}
           className="bg-primary/15 text-primary flex justify-between items-center rounded-xl p-3 gap-2 hover:bg-primary/25 transition-colors"
         >
-          <ExportIcon />
+          <ImageDown />
           <span className="text-sm font-bold">PNG Export</span>
         </button>
       </div>
