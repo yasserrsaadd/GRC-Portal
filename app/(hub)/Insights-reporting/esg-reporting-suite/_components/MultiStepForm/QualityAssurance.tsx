@@ -1,9 +1,9 @@
-import axios from "axios";
 import { useEffect, useState } from "react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useAlertActions } from '@/context/alert-context';
+import Requests from "@/lib/api";
 import type { QualityAssuranceProps } from "@/lib/types";
 
 
@@ -27,10 +27,6 @@ const METHODOLOGY_OPTIONS = [
   "Industry-specific methodology",
   "Standard methodology",
 ];
-
-const ISSB_API_URL = process.env.NEXT_PUBLIC_ISSB_URL;
-const AUTH_TOKEN = process.env.NEXT_PUBLIC_TOKEN;
-
 
 const QualityAssurance = ({ topicId, quality_assurance }: QualityAssuranceProps) => {
   const [dataSource, setDataSource] = useState("");
@@ -79,18 +75,8 @@ const QualityAssurance = ({ topicId, quality_assurance }: QualityAssuranceProps)
       return;
     }
 
-    const payload: QualityAssurancePayload = { [field]: value };
     try {
-      const response = await axios.patch<QualityAssuranceResponse>(`${ISSB_API_URL}/api/v1/topics/${topicId}/quality-assurance`, payload, {
-        headers: {
-          Authorization: `Bearer ${AUTH_TOKEN}`,
-        },
-      });
-      // if (!response.ok) {
-      //   throw new Error(`Failed to update data quality: ${response.statusText}`);
-      // }
-      const data = response.data;
-
+      const data = await Requests.ISSB.updateQualityAssurance(topicId, field, value);
 
       setDataSource(field === "data_source" ? value : (data.topic.quality_assurance.data_source || dataSource));
       setVerificationStatus(field === "verification" ? value : (data.topic.quality_assurance.verification || verificationStatus));
@@ -99,7 +85,6 @@ const QualityAssurance = ({ topicId, quality_assurance }: QualityAssuranceProps)
       const newLabel = data.topic.quality_assurance.quality_label || "Unknown";
       const newScore = data.topic.quality_assurance.quality_score != null ? data.topic.quality_assurance.quality_score : "N/A";
       setDataQualityScore(`${newLabel} (${newScore})`);
-
 
     } catch (error) {
       console.error("Error updating data quality:", error);

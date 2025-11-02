@@ -1,6 +1,6 @@
 'use client';
-import { Interaction } from '@/lib/types/stakeholder.types';
 import { useEffect, useState } from 'react';
+import type { Interaction } from '@/lib/types/stakeholder.types';
 import Loading from '../common/loading';
 import InteractionsTable from './InteractionsTable';
 

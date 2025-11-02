@@ -1,4 +1,5 @@
 "use client";
+import type React from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -6,8 +7,7 @@ import {
   SelectContent, SelectItem,
   SelectTrigger, SelectValue,
 } from "@/components/ui/select";
-import React from "react";
-import { Status } from "../../lib/types";
+import type { Status } from "../../lib/types";
 
 type Props = {
   query: string;

@@ -1,8 +1,8 @@
 'use client';
 
-import { MultiSelect } from '@/components/Multiselect';
-import { User, UsersResponse } from '@/lib/types/ddiligence.types';
 import { useCallback, useEffect, useState } from 'react';
+import { MultiSelect } from '@/components/Multiselect';
+import type { User, UsersResponse } from '@/lib/types/ddiligence.types';
 
 const AUTH_URL = process.env.NEXT_PUBLIC_AUTH_URL;
 const AUTH_TOKEN = process.env.NEXT_PUBLIC_TOKEN;

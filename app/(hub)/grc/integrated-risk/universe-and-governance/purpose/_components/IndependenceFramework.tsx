@@ -3,8 +3,8 @@ import React from 'react';
 import { RiScales3Line } from 'react-icons/ri';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Checkbox } from '@/components/ui/checkbox';
-import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 
 // Define the props interface
@@ -84,7 +84,7 @@ export default function IndependenceFramework({
                   <SelectTrigger id="independence-policy" className="w-full">
                     <SelectValue placeholder="Pick status" />
                   </SelectTrigger>
-                  <SelectContent className='bg-white'>
+                  <SelectContent className='bg-white dark:bg-[#1E1E1E]'>
                     <SelectItem value="Annual">Annual</SelectItem>
                     <SelectItem value="Quarterly">Quarterly</SelectItem>
                     <SelectItem value="Ongoing">Ongoing</SelectItem>
@@ -119,7 +119,7 @@ export default function IndependenceFramework({
                   <SelectTrigger id="independence-status" className="w-full">
                     <SelectValue placeholder="Pick status" />
                   </SelectTrigger>
-                  <SelectContent className='bg-white'>
+                  <SelectContent className='bg-white dark:bg-[#1E1E1E]'>
                     <SelectItem value="Clear">Clear</SelectItem>
                     <SelectItem value="Impaired">Impaired</SelectItem>
                     <SelectItem value="Minor Issues">Minor Issues</SelectItem>

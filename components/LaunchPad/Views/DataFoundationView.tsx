@@ -1,6 +1,5 @@
-import React from 'react'
 import { TbCopyCheckFilled } from 'react-icons/tb';
-import { ConnectorsHomeIcon} from '@/public/assets/launchPadIcons';
+import { ConnectorsHomeIcon } from '@/public/assets/launchPadIcons';
 import ModulCard from '../ModulCard/ModulCard';
 
 const dataFoundationModules = [
@@ -9,7 +8,7 @@ const dataFoundationModules = [
     title: "Data Collection",
     subtitle: "Automated connectors",
     icon: <ConnectorsHomeIcon />,
-    link: "#",
+    link: "/data-collection",
   },
   {
     id: 2,

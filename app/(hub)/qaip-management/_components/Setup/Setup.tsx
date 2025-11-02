@@ -1,5 +1,5 @@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { StepTabValue } from '@/lib/types/qaip.types';
+import type { StepTabValue } from '@/lib/types/qaip.types';
 import Guide from '../common/Guide';
 import CustomImport from './CustomImport';
 import GIASAssessment from './GIASAssessment';

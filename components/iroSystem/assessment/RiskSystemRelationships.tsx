@@ -1,6 +1,6 @@
-import { Button } from "@/components/common"
 import { FaCircleCheck } from "react-icons/fa6"
 import { MdAttachment } from "react-icons/md"
+import { Button } from "@/components/common"
 
 const RiskSystemRelationships = () => {
   return (

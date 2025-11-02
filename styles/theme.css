@@ -437,10 +437,10 @@
   /* ──────────────────────────────────────────────────────────────────────
      INTERACTIVE STATES
   ────────────────────────────────────────────────────────────────────── */
-  --focus-ring: oklch(0.65 0.15 196.03 / 0.5);      /* Brighter focus ring */
-  --selection-bg: oklch(0.65 0.15 196.03 / 0.25);   /* Text selection */
-  --hover-overlay: oklch(0.96 0.02 196.03 / 0.08);  /* Light hover tint */
-  --active-overlay: oklch(0.96 0.02 196.03 / 0.12); /* Light active tint */
+  --focus-ring: hsl(175, 32%, 59%, 0.5);      /* Brighter focus ring */
+  --selection-bg: hsl(175, 32%, 59%, 0.25);   /* Text selection */
+  --hover-overlay: hsl(90, 5%, 98%, 0.08);    /* Light hover tint */
+  --active-overlay: hsl(90, 5%, 98%, 0.12);   /* Light active tint */
 }
 
 /* ============================================================================
@@ -450,9 +450,11 @@
    Usage: bg-bg-1, text-primary, border-border, etc.
 ============================================================================ */
 /* biome-ignore lint/css/noUnknownAtRules: Tailwind v4 @theme directive */
+@import 'tailwindcss/theme' layer(theme);
+
 @theme {
   /* ──────────────────────────────────────────────────────────────────────
-     FONT FAMILIES
+     FONT FAMILIES - Override Tailwind's default fonts
   ────────────────────────────────────────────────────────────────────── */
   --font-ar-heading: 'Amiri', serif;
   --font-ar-body: 'Cairo', sans-serif;
@@ -461,7 +463,31 @@
   --font-sans: 'Font', system-ui, -apple-system, sans-serif;
 
   /* ──────────────────────────────────────────────────────────────────────
-     BACKGROUND COLORS
+     SHADCN/UI COLORS - Map to Tailwind utilities
+     Usage: bg-background, text-foreground, bg-card, etc.
+  ────────────────────────────────────────────────────────────────────── */
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+
+  /* ──────────────────────────────────────────────────────────────────────
+     CUSTOM BACKGROUND COLORS
      Usage: bg-bg-1, bg-bg-2, etc.
   ────────────────────────────────────────────────────────────────────── */
   --color-bg-1: var(--bg-1);
@@ -477,7 +503,7 @@
   --color-bg-lighter: var(--bg-lighter);
 
   /* ──────────────────────────────────────────────────────────────────────
-     TEXT COLORS
+     CUSTOM TEXT COLORS
      Usage: text-text, text-text-muted, etc.
   ────────────────────────────────────────────────────────────────────── */
   --color-text: var(--text);
@@ -485,25 +511,25 @@
   --color-text-subtle: var(--text-subtle);
 
   /* ──────────────────────────────────────────────────────────────────────
-     BORDER COLORS
-     Usage: border-border, border-border-muted, etc.
+     CUSTOM BORDER COLORS
+     Usage: border-border-main, border-border-muted, etc.
   ────────────────────────────────────────────────────────────────────── */
-  --color-border: var(--border);
+  --color-border-main: var(--border-main);
   --color-border-highlight: var(--border-highlight);
   --color-border-muted: var(--border-muted);
   --color-border-strong: var(--border-strong);
   --color-border-subtle: var(--border-subtle);
 
   /* ──────────────────────────────────────────────────────────────────────
-     BRAND COLORS
-     Usage: bg-primary, text-primary, hover:bg-primary-hover, etc.
+     CUSTOM BRAND COLORS
+     Usage: bg-primary-main, text-primary-main, hover:bg-primary-hover, etc.
   ────────────────────────────────────────────────────────────────────── */
-  --color-primary: var(--primary);
+  --color-primary-main: var(--primary-main);
   --color-primary-hover: var(--primary-hover);
   --color-primary-active: var(--primary-active);
   --color-primary-muted: var(--primary-muted);
   
-  --color-secondary: var(--secondary);
+  --color-secondary-main: var(--secondary-main);
   --color-secondary-hover: var(--secondary-hover);
   --color-secondary-active: var(--secondary-active);
 
@@ -548,7 +574,7 @@
 
   /* ──────────────────────────────────────────────────────────────────────
      ALPHA VARIANTS
-     Usage: bg-bg-overlay, bg-bg-glass, shadow-shadow-md, etc.
+     Usage: bg-bg-overlay, bg-bg-glass, etc.
   ────────────────────────────────────────────────────────────────────── */
   --color-bg-overlay: var(--bg-overlay);
   --color-bg-glass: var(--bg-glass);
@@ -569,6 +595,14 @@
   --color-selection-bg: var(--selection-bg);
   --color-hover-overlay: var(--hover-overlay);
   --color-active-overlay: var(--active-overlay);
+
+  /* ──────────────────────────────────────────────────────────────────────
+     BORDER RADIUS
+  ────────────────────────────────────────────────────────────────────── */
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
 }
 
 /* ============================================================================
@@ -587,9 +621,10 @@
   outline-offset: 2px;
 }
   
-/* Smooth transitions for theme switching */
-* {
-  transition-property: background-color, border-color, color, fill, stroke;
+/* Smooth transitions for theme switching - only apply to specific properties */
+:root,
+:root * {
+  transition-property: background-color, border-color, color;
   transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
   transition-duration: 200ms;
 }

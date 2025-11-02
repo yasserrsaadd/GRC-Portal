@@ -1,10 +1,10 @@
 // components/AuditPlanForm.tsx
 "use client";
 
+import { AiOutlineSave } from "react-icons/ai";
+import { BiFile } from "react-icons/bi";
+import { MdOutlineFileDownload } from "react-icons/md";
 import { Button } from "@/components/common";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
 
 import {
   Accordion,
@@ -12,10 +12,10 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
 import usePlanningStore from "@/store/audit/planningStore";
-import { AiOutlineSave } from "react-icons/ai";
-import { BiFile } from "react-icons/bi";
-import { MdOutlineFileDownload } from "react-icons/md";
 
 export function AuditPlanForm() {
   const { currentPlan, setCurrentPlan } = usePlanningStore()
@@ -44,7 +44,7 @@ export function AuditPlanForm() {
           </div>
         </AccordionTrigger>
         <AccordionContent className="flex flex-col gap-4 text-balance">
-          <div>
+          <div className="p-2">
             <>
               {/* Inputs */}
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">

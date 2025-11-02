@@ -6,9 +6,6 @@ import * as React from "react";
 import { useForm } from "react-hook-form";
 import { FiMail } from "react-icons/fi";
 import { z } from "zod";
-
-import type { Supplier as SupplierModel } from "../../lib/types";
-
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -24,6 +21,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { useAlertActions } from "@/context/alert-context";
 import { api } from "../../lib/api";
 import { invalidateSuppliers } from "../../lib/supplier-events";
+import type { Supplier as SupplierModel } from "../../lib/types";
 import { ActionIcon } from "./ActionIcon";
 
 const emailSchema = z.object({

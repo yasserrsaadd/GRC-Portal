@@ -1,9 +1,8 @@
 "use client";
 
 import { MoreHorizontalIcon } from "lucide-react";
-
+import type React from "react";
 import { Button } from "@/components/ui/button";
-
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -12,10 +11,9 @@ import {
   DropdownMenuLabel,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import React from "react";
 
 export default function TableActions({ actions = [] ,selectTitle}: { 
-  actions: { label: string | React.ReactElement; onClick: () => void; disabled?: boolean }[] ,
+  actions: { label: string | React.ReactElement; onClick?: () => void; disabled?: boolean }[] ,
   selectTitle?: string
 }) {
   const handleAction = (onClick: () => void) => {
@@ -38,9 +36,9 @@ export default function TableActions({ actions = [] ,selectTitle}: {
           <DropdownMenuGroup>
             {actions.map((action, index) => (
               <DropdownMenuItem
-              className="hover:bg-selection-bg"
+              className="hover:bg-selection-bg text-text-muted"
                 key={index}
-                onSelect={() => handleAction(action.onClick)}
+                onSelect={() => action.onClick && handleAction(action.onClick)}
                 disabled={action.disabled}
               >
                 {action.label}

@@ -1,5 +1,5 @@
-import { PRIALIGNMENT } from '@/data/DueDiligence';
 import { IoMdCheckmarkCircle } from 'react-icons/io';
+import { PRIALIGNMENT } from '@/data/DueDiligence';
 
 function PRIAlignment() {
   return (

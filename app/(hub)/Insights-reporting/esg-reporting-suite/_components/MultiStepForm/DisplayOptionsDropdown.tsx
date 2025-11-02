@@ -1,5 +1,6 @@
 "use client";
 
+import { IoSettingsOutline } from "react-icons/io5";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
   DropdownMenu,
@@ -8,7 +9,6 @@ import {
   DropdownMenuLabel,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { IoSettingsOutline } from "react-icons/io5";
 
 type VisibilityState = {
   details: boolean;

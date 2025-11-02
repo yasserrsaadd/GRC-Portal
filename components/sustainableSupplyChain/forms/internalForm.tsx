@@ -1,3 +1,4 @@
+import { type FC, useState } from 'react';
 import { Input } from '@/components/common';
 import {
   Select,
@@ -6,7 +7,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { FC, useState } from 'react';
 
 import { useAlert } from '@/context/alert-context';
 import Requests from '@/lib/api';

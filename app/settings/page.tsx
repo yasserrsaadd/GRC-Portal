@@ -1,5 +1,6 @@
 'use client';
 
+import { useState } from 'react';
 import { AssetsConfig } from '@/components/settings/AssetsConfig';
 import AuditLog from '@/components/settings/AuditLog';
 import { CompanyConfigForm } from '@/components/settings/CompanyConfigForm';
@@ -10,7 +11,6 @@ import RolesOverview from '@/components/settings/RolesOverview';
 import { SubsidiariesConfig } from '@/components/settings/SubsidiariesConfig';
 import UserAssignments from '@/components/settings/UserAssignments';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { useState } from 'react';
 
 export default function SettingsPage() {
   const [roleBasedActiveTab, setRoleBasedActiveTab] = useState('roles-overview');
@@ -59,9 +59,7 @@ export default function SettingsPage() {
           ))}
         </div>
 
-        <div className="p-6 bg-bg-light rounded-xl border border-border-muted">
-          {activeRoleBasedSection?.component}
-        </div>
+        {activeRoleBasedSection?.component}
       </div>
     ) },
     { value: 'company-settings', label: 'Company Settings', content: (
@@ -90,7 +88,7 @@ export default function SettingsPage() {
 
   return (
     <div className="p-6 bg-bg min-h-screen">
-      <Tabs defaultValue="company-settings" className="w-full">
+      <Tabs defaultValue="role-based-access" className="w-full">
         <div>
           <TabsList className="flex w-full gap-2 p-3 bg-bg-light h-full border-2 border-border-muted rounded-xl">
             {tabs.map((t) => (
