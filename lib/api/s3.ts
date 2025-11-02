@@ -7,12 +7,11 @@ interface IS3 {
   getFindingsChart(): Promise<any>;
 }
 class S3 implements IS3 {
-  // Add your API methods here
-  // Example:
-  // async getData() {
-  //   const response = await Request.get('/s3');
-  //   return response.data;
-  // }
+
+  async getMitigationStrategyTypes() {
+    const response = await Request.get('/s3/mitigation-strategy-types');
+    return response.data;
+  }
 
   async getRisks() {
     const response = await Request.get('/s3/risk/topRisks');
