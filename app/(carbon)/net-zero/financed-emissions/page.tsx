@@ -1,10 +1,5 @@
 "use client";
 
-// import { useState } from "react";
-// import { useTranslation } from "react-i18next";
-// import AutoLoansView from "@/app/(hub)/(carbon)/net-zero/financed-emissions/AutoLoans/page";
-// import BusinessLoansView from "@/app/(carbon)/net-zero/financed-emissions/BusinessLoans/page";
-// import ListedEquityView from "@/app/(carbon)/net-zero/financed-emissions/ListedEquity/page";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
   AutoLoans,
