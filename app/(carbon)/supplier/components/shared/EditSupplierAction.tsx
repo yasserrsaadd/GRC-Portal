@@ -8,9 +8,6 @@ import { useForm } from "react-hook-form";
 import { FaSpinner } from "react-icons/fa";
 import { FiEdit2 } from "react-icons/fi";
 import { z } from "zod";
-
-import type { Supplier as SupplierModel } from "../../lib/types";
-
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -25,6 +22,7 @@ import { Label } from "@/components/ui/label";
 import { useAlertActions } from "@/context/alert-context";
 import { api } from "../../lib/api";
 import { invalidateSuppliers } from "../../lib/supplier-events";
+import type { Supplier as SupplierModel } from "../../lib/types";
 import { ActionIcon } from "./ActionIcon";
 
 const editSchema = z.object({

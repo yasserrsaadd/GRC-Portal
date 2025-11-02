@@ -1,8 +1,8 @@
 "use client";
 
-import { cn } from "@/lib/utils";
 import { useRouter } from "next/navigation";
-import React from "react";
+import type React from "react";
+import { cn } from "@/lib/utils";
 
 export interface UniverseTab {
   id: string;

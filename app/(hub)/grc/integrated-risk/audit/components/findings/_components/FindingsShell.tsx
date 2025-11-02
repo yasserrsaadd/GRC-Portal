@@ -1,9 +1,9 @@
 "use client";
 
+import { memo, useMemo } from "react";
 import { Card } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { cn } from "@/lib/utils";
-import { memo, useMemo } from "react";
 import type { EngagementItem } from "../lib/schemas/findings.schema";
 import FindingsForm from "./FindingsForm";
 import SidebarEngagements from "./SidebarEngagements";

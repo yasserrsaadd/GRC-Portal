@@ -1,4 +1,4 @@
-import { Log } from '@/lib/types/timetracking.types';
+import type { Log } from '@/lib/types/timetracking.types';
 
 interface ManagerDashboardProps {
   logs: Log[];

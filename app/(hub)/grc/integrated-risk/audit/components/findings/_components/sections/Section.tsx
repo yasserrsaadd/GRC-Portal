@@ -1,8 +1,8 @@
 "use client";
 
 
-import { Card } from "@/components/ui/card";
 import { memo, type PropsWithChildren } from "react";
+import { Card } from "@/components/ui/card";
 
 
 const Section = memo(function Section({ title, children }: PropsWithChildren<{ title: string }>) {

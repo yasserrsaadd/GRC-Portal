@@ -1,38 +1,43 @@
 'use client';
 
+import { useState } from "react";
 import ControlEffectivenessAssessment from "@/components/MitigationStrategies/ControlEffectivenessAssessment";
 import MitigationStrategyLibrary from "@/components/MitigationStrategies/MitigationStrategyLibrary";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 export default function MitigationStrategiesPage() {
+  const [activeTab, setActiveTab] = useState('assessment');
 
   return (
     <div>
-      <h1 className="text-2xl mb-2">
-        Mitigation Strategies
-      </h1>
-      <div className="mt-6">
-        <Tabs defaultValue="assessment" className="w-full mb-3">
-          <TabsList className="grid grid-cols-2 gap-3 mb-3">
-            <TabsTrigger  
-              value="assessment"
-              className="p-4 hover:bg-primary/10 data-[state=active]:bg-primary data-[state=active]:text-white"
-            >
-              Control Effectiveness Assessment
-            </TabsTrigger>
-            <TabsTrigger 
-              value="library"
-              className="p-4 hover:bg-primary/10 data-[state=active]:bg-primary data-[state=active]:text-white"
-            >
-              Mitigation Strategy Library
-            </TabsTrigger>
-          </TabsList>
-          <TabsContent value="assessment" className="mt-5">
+
+      <div className="w-full mb-3">
+        <div className="grid grid-cols-2 gap-4 mb-3">
+          <button
+            onClick={() => setActiveTab('assessment')}
+            className={`rounded-xl p-4 w-full text-left transition-all ${activeTab === 'assessment'
+                ? 'bg-primary/10 border-primary text-primary font-medium border-l-4'
+                : 'bg-transparent border-2 border-border-muted hover:bg-primary/5'
+              }`}
+          >
+            Control Effectiveness Assessment
+          </button>
+          <button
+            onClick={() => setActiveTab('library')}
+            className={`rounded-xl p-4 w-full text-left transition-all ${activeTab === 'library'
+                ? 'bg-primary/10 border-primary text-primary font-medium border-l-4'
+                : 'bg-transparent border-2 border-border-muted hover:bg-primary/5'
+              }`}
+          >
+            Mitigation Strategy Library
+          </button>
+        </div>
+
+        <div className="mt-5">
+          {activeTab === 'assessment' ? (
             <ControlEffectivenessAssessment />
-          </TabsContent>
-          <TabsContent value="library" className="mt-5">
-            <MitigationStrategyLibrary />
-          </TabsContent>
-        </Tabs>
+          ) : (
+            <MitigationStrategyLibrary openAssessment={()=> setActiveTab('assessment')} />
+          )}
+        </div>
       </div>
     </div>
   )

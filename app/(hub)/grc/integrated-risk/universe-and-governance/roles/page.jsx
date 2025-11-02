@@ -1,5 +1,7 @@
 'use client';
 
+import { useEffect, useRef, useState } from "react";
+import { IoAddCircleOutline } from "react-icons/io5";
 import { Input } from "@/components/ui/input";
 import {
   Table,
@@ -10,8 +12,6 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { useAlertActions } from "@/context/alert-context";
-import { useEffect, useRef, useState } from "react";
-import { IoAddCircleOutline } from "react-icons/io5";
 import GuideModalButton from "./_components/GuideModalButton";
 import Guide from "./_components/ResponsibilitiesGuide";
 

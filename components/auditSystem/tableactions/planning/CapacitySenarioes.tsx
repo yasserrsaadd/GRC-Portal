@@ -1,6 +1,6 @@
+import { useState } from "react";
 import { Button, Input } from "@/components/common";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { useState } from "react";
 
 // ========================= Helpers & Tests =========================
 export type Scenario = {

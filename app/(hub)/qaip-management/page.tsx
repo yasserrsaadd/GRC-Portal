@@ -1,7 +1,7 @@
 'use client';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { QAIPTabValue } from '@/lib/types/qaip.types';
 import { useState } from 'react';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import type { QAIPTabValue } from '@/lib/types/qaip.types';
 import Dashboard from './_components/Dashboard/Dashboard';
 import Setup from './_components/Setup/Setup';
 import Standards from './_components/Standards/Standards';

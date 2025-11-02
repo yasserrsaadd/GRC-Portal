@@ -1,0 +1,4594 @@
+	{
+		"info": {
+			"_postman_id": "c77bb990-bc35-4168-ad35-1bd72702810e",
+			"name": "Auth",
+			"description": "Postman collection for testing API endpoints",
+			"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+			"_exporter_id": "37432545",
+			"_collection_link": "https://red-resonance-230064.postman.co/workspace/LevelUp~7f5a4a0c-a649-4984-8bb7-7300788bd312/collection/37432545-c77bb990-bc35-4168-ad35-1bd72702810e?action=share&source=collection_link&creator=37432545"
+		},
+		"item": [
+			{
+				"name": "Auth",
+				"item": [
+					{
+						"name": "Issue Access Token by Credentials",
+						"request": {
+							"method": "POST",
+							"header": [],
+							"body": {
+								"mode": "raw",
+								"raw": "{\n    \"email\": \"islam.hany@levelupesg.co\",\n    \"password\": \"Islam@01026155096\"\n}\n//{\n//    \"email\": \"dipo.ishola@lssbiadvisory.com\",\n//    \"password\": \"Av9oIa*f\"\n//}\n//{\n//    \"email\": \"ahmed@levelupesg.co\",\n//    \"password\": \"TPv4$2fn\"\n//}\n// {\n//     \"email\": \"islam01jul2000@gmail.com\",\n//     \"password\": \"Islam@01026155096\"\n// }",
+								"options": {
+									"raw": {
+										"language": "json"
+									}
+								}
+							},
+							"url": {
+								"raw": "{{auth_masterpiece}}/api/v1/auth/token",
+								"host": [
+									"{{auth_masterpiece}}"
+								],
+								"path": [
+									"api",
+									"v1",
+									"auth",
+									"token"
+								]
+							}
+						},
+						"response": []
+					},
+					{
+						"name": "Issue Access Token by Refresh Token",
+						"request": {
+							"method": "POST",
+							"header": [],
+							"body": {
+								"mode": "raw",
+								"raw": "{\n    \"refresh_token\": \"D1UypPaBl1DHFY0mSAs1dnzSgNrdEhr4ZAT_Q7ujdFg\"\n}",
+								"options": {
+									"raw": {
+										"language": "json"
+									}
+								}
+							},
+							"url": {
+								"raw": "{{auth_masterpiece}}/api/v1/auth/token/refresh",
+								"host": [
+									"{{auth_masterpiece}}"
+								],
+								"path": [
+									"api",
+									"v1",
+									"auth",
+									"token",
+									"refresh"
+								]
+							}
+						},
+						"response": []
+					},
+					{
+						"name": "Verfay 2FA",
+						"request": {
+							"method": "POST",
+							"header": [],
+							"body": {
+								"mode": "raw",
+								"raw": "{\n    \"email\": \"Islam.Hany@levelupesg.co\", \n    \"otp\": \"531909\"\n}",
+								"options": {
+									"raw": {
+										"language": "json"
+									}
+								}
+							},
+							"url": {
+								"raw": "{{auth_masterpiece}}/api/v1/auth/2fa/verify-otp",
+								"host": [
+									"{{auth_masterpiece}}"
+								],
+								"path": [
+									"api",
+									"v1",
+									"auth",
+									"2fa",
+									"verify-otp"
+								]
+							}
+						},
+						"response": []
+					},
+					{
+						"name": "Send Password Reset OTP",
+						"request": {
+							"method": "POST",
+							"header": [],
+							"body": {
+								"mode": "raw",
+								"raw": "{\n    \"email\": \"islam01jul2000@gmail.com\"\n}",
+								"options": {
+									"raw": {
+										"language": "json"
+									}
+								}
+							},
+							"url": {
+								"raw": "{{auth_masterpiece}}/api/v1/auth/reset-password/send-otp",
+								"host": [
+									"{{auth_masterpiece}}"
+								],
+								"path": [
+									"api",
+									"v1",
+									"auth",
+									"reset-password",
+									"send-otp"
+								]
+							}
+						},
+						"response": []
+					},
+					{
+						"name": "Verify Password Reset OTP",
+						"request": {
+							"method": "POST",
+							"header": [],
+							"body": {
+								"mode": "raw",
+								"raw": "{\n    \"email\": \"islam01jul2000@gmail.com\",\n    \"otp\": \"273753\"\n}",
+								"options": {
+									"raw": {
+										"language": "json"
+									}
+								}
+							},
+							"url": {
+								"raw": "{{auth_masterpiece}}/api/v1/auth/reset-password/verify-otp",
+								"host": [
+									"{{auth_masterpiece}}"
+								],
+								"path": [
+									"api",
+									"v1",
+									"auth",
+									"reset-password",
+									"verify-otp"
+								]
+							}
+						},
+						"response": []
+					},
+					{
+						"name": "Reset Password",
+						"request": {
+							"method": "POST",
+							"header": [],
+							"body": {
+								"mode": "raw",
+								"raw": "{\n    \"email\": \"islam01jul2000@gmail.com\",\n    \"token\": \"d36e696f998706b017d3c91b6c34b80ed2e5094426d699d8b2a5e2e0a1638664cec78cee266eb958b1402529b8dd715cf2a1e60b4d4cb3f50fabb430e1aa35f6\",\n    \"password\": \"Islam@01026155096\"\n}",
+								"options": {
+									"raw": {
+										"language": "json"
+									}
+								}
+							},
+							"url": {
+								"raw": "{{auth_masterpiece}}/api/v1/auth/reset-password",
+								"host": [
+									"{{auth_masterpiece}}"
+								],
+								"path": [
+									"api",
+									"v1",
+									"auth",
+									"reset-password"
+								]
+							}
+						},
+						"response": []
+					}
+				]
+			},
+			{
+				"name": "OAuth",
+				"item": [
+					{
+						"name": "Issue Access Token",
+						"request": {
+							"method": "POST",
+							"header": [],
+							"body": {
+								"mode": "raw",
+								"raw": "{\n    \"grant_type\": \"client_credentials\",\n    \"client_id\": \"MDRmOWNjZDctNDdhYy00OGFhLWI2YzktZWQxYTM3YjNlNGY3\",\n    \"client_secret\": \"MzEwNjkxYjUtN2FkMS00ZjZmLWE5MjAtMjAxMTc0N2ZmM2Rm\"\n}",
+								"options": {
+									"raw": {
+										"language": "json"
+									}
+								}
+							},
+							"url": {
+								"raw": "{{auth_masterpiece}}/api/v1/oauth/token",
+								"host": [
+									"{{auth_masterpiece}}"
+								],
+								"path": [
+									"api",
+									"v1",
+									"oauth",
+									"token"
+								]
+							}
+						},
+						"response": []
+					}
+				]
+			},
+			{
+				"name": "Current Organization",
+				"item": [
+					{
+						"name": "Subsidiaries",
+						"item": [
+							{
+								"name": "Get Subsidiaries",
+								"request": {
+									"auth": {
+										"type": "bearer",
+										"bearer": [
+											{
+												"key": "token",
+												"value": "{{token}}",
+												"type": "string"
+											}
+										]
+									},
+									"method": "GET",
+									"header": [],
+									"url": {
+										"raw": "{{auth_masterpiece}}/api/v1/organizations/current/subsidiaries",
+										"host": [
+											"{{auth_masterpiece}}"
+										],
+										"path": [
+											"api",
+											"v1",
+											"organizations",
+											"current",
+											"subsidiaries"
+										]
+									}
+								},
+								"response": []
+							},
+							{
+								"name": "Create Subsidiary",
+								"request": {
+									"auth": {
+										"type": "bearer",
+										"bearer": [
+											{
+												"key": "token",
+												"value": "{{token}}",
+												"type": "string"
+											}
+										]
+									},
+									"method": "POST",
+									"header": [],
+									"body": {
+										"mode": "raw",
+										"raw": "{\n    \"name\": \"Subsidiary 1\",\n    \"email\": \"subsidiary1@levelupesg.co\",\n    \"country\": \"EG\"\n}",
+										"options": {
+											"raw": {
+												"language": "json"
+											}
+										}
+									},
+									"url": {
+										"raw": "{{auth_masterpiece}}/api/v1/organizations/current/subsidiaries",
+										"host": [
+											"{{auth_masterpiece}}"
+										],
+										"path": [
+											"api",
+											"v1",
+											"organizations",
+											"current",
+											"subsidiaries"
+										]
+									}
+								},
+								"response": []
+							}
+						]
+					},
+					{
+						"name": "Departments",
+						"item": [
+							{
+								"name": "Get Departments",
+								"request": {
+									"auth": {
+										"type": "bearer",
+										"bearer": [
+											{
+												"key": "token",
+												"value": "{{token}}",
+												"type": "string"
+											}
+										]
+									},
+									"method": "GET",
+									"header": [],
+									"url": {
+										"raw": "{{auth_masterpiece}}/api/v1/organizations/current/departments",
+										"host": [
+											"{{auth_masterpiece}}"
+										],
+										"path": [
+											"api",
+											"v1",
+											"organizations",
+											"current",
+											"departments"
+										]
+									}
+								},
+								"response": [
+									{
+										"name": "200",
+										"originalRequest": {
+											"method": "GET",
+											"header": [],
+											"url": {
+												"raw": "{{auth_masterpiece}}/api/v1/organizations/current/departments",
+												"host": [
+													"{{auth_masterpiece}}"
+												],
+												"path": [
+													"api",
+													"v1",
+													"organizations",
+													"current",
+													"departments"
+												]
+											}
+										},
+										"status": "OK",
+										"code": 200,
+										"_postman_previewlanguage": "JSON",
+										"header": [
+											{
+												"key": "Content-Length",
+												"value": "6520",
+												"type": "text"
+											},
+											{
+												"key": "Content-Type",
+												"value": "application/json; charset=utf-8",
+												"type": "text"
+											},
+											{
+												"key": "Date",
+												"value": "Wed, 17 Sep 2025 12:08:29 GMT",
+												"type": "text"
+											},
+											{
+												"key": "Access-Control-Allow-Origin",
+												"value": "*",
+												"type": "text"
+											},
+											{
+												"key": "ETag",
+												"value": "W/\"1978-u9dLmy5rQ8rFgrCxM5b6515d2rU\"",
+												"type": "text"
+											},
+											{
+												"key": "X-Powered-By",
+												"value": "Express",
+												"type": "text"
+											}
+										],
+										"cookie": [],
+										"body": "{\n    \"departments\": [\n        {\n            \"id\": 3,\n            \"name\": \"Department 1\",\n            \"region\": null,\n            \"country\": \"United Kingdom\",\n            \"sectors\": [],\n            \"employees_range\": null,\n            \"locations_range\": null,\n            \"assets_range\": null,\n            \"status\": \"active\",\n            \"created_at\": \"2025-09-14T11:26:10.268Z\",\n            \"updated_at\": \"2025-09-14T11:26:10.268Z\",\n            \"organization_id\": 1\n        },\n        {\n            \"id\": 4,\n            \"name\": \"test\",\n            \"region\": null,\n            \"country\": \"Qatar\",\n            \"sectors\": [],\n            \"employees_range\": null,\n            \"locations_range\": null,\n            \"assets_range\": null,\n            \"status\": \"active\",\n            \"created_at\": \"2025-09-14T11:26:41.648Z\",\n            \"updated_at\": \"2025-09-14T11:26:41.648Z\",\n            \"organization_id\": 1\n        },\n        {\n            \"id\": 5,\n            \"name\": \"Department 0\",\n            \"region\": null,\n            \"country\": \"United Kingdom\",\n            \"sectors\": [],\n            \"employees_range\": null,\n            \"locations_range\": null,\n            \"assets_range\": null,\n            \"status\": \"active\",\n            \"created_at\": \"2025-09-14T11:26:47.424Z\",\n            \"updated_at\": \"2025-09-14T11:26:47.424Z\",\n            \"organization_id\": 1\n        },\n        {\n            \"id\": 1,\n            \"name\": \"special operation department\",\n            \"region\": null,\n            \"country\": \"Egypt\",\n            \"sectors\": [],\n            \"employees_range\": null,\n            \"locations_range\": null,\n            \"assets_range\": null,\n            \"status\": \"inactive\",\n            \"created_at\": \"2025-06-26T16:54:50.670Z\",\n            \"updated_at\": \"2025-09-14T12:44:41.068Z\",\n            \"organization_id\": 1\n        },\n        {\n            \"id\": 6,\n            \"name\": \"Department_Operation\",\n            \"region\": null,\n            \"country\": \"Qatar\",\n            \"sectors\": [],\n            \"employees_range\": null,\n            \"locations_range\": null,\n            \"assets_range\": null,\n            \"status\": \"active\",\n            \"created_at\": \"2025-09-14T15:39:43.388Z\",\n            \"updated_at\": \"2025-09-14T15:39:43.388Z\",\n            \"organization_id\": 1\n        },\n        {\n            \"id\": 7,\n            \"name\": \"Department 00\",\n            \"region\": null,\n            \"country\": \"United Kingdom\",\n            \"sectors\": [],\n            \"employees_range\": null,\n            \"locations_range\": null,\n            \"assets_range\": null,\n            \"status\": \"active\",\n            \"created_at\": \"2025-09-14T23:38:09.058Z\",\n            \"updated_at\": \"2025-09-14T23:38:09.058Z\",\n            \"organization_id\": 1\n        },\n        {\n            \"id\": 8,\n            \"name\": \"Department 090\",\n            \"region\": null,\n            \"country\": \"United Kingdom\",\n            \"sectors\": [],\n            \"employees_range\": null,\n            \"locations_range\": null,\n            \"assets_range\": null,\n            \"status\": \"active\",\n            \"created_at\": \"2025-09-14T23:39:14.495Z\",\n            \"updated_at\": \"2025-09-14T23:39:14.495Z\",\n            \"organization_id\": 1\n        },\n        {\n            \"id\": 9,\n            \"name\": \"Department 0900\",\n            \"region\": null,\n            \"country\": \"United Kingdom\",\n            \"sectors\": [],\n            \"employees_range\": null,\n            \"locations_range\": null,\n            \"assets_range\": null,\n            \"status\": \"active\",\n            \"created_at\": \"2025-09-14T23:39:39.820Z\",\n            \"updated_at\": \"2025-09-14T23:39:39.820Z\",\n            \"organization_id\": 1\n        },\n        {\n            \"id\": 12,\n            \"name\": \"Department 009000\",\n            \"region\": null,\n            \"country\": \"United Kingdom\",\n            \"sectors\": [],\n            \"employees_range\": null,\n            \"locations_range\": null,\n            \"assets_range\": null,\n            \"status\": \"active\",\n            \"created_at\": \"2025-09-15T09:53:58.020Z\",\n            \"updated_at\": \"2025-09-15T09:53:58.020Z\",\n            \"organization_id\": 1\n        },\n        {\n            \"id\": 13,\n            \"name\": \"Department_Logistics & Procurement\",\n            \"region\": null,\n            \"country\": \"Qatar\",\n            \"sectors\": [],\n            \"employees_range\": null,\n            \"locations_range\": null,\n            \"assets_range\": null,\n            \"status\": \"active\",\n            \"created_at\": \"2025-09-15T13:58:10.516Z\",\n            \"updated_at\": \"2025-09-15T13:58:10.516Z\",\n            \"organization_id\": 1\n        },\n        {\n            \"id\": 14,\n            \"name\": \"Department_Logistics\",\n            \"region\": null,\n            \"country\": \"Qatar\",\n            \"sectors\": [],\n            \"employees_range\": null,\n            \"locations_range\": null,\n            \"assets_range\": null,\n            \"status\": \"active\",\n            \"created_at\": \"2025-09-15T13:59:16.578Z\",\n            \"updated_at\": \"2025-09-15T13:59:16.578Z\",\n            \"organization_id\": 1\n        },\n        {\n            \"id\": 10,\n            \"name\": \"Department 9900\",\n            \"region\": null,\n            \"country\": \"United Kingdom\",\n            \"sectors\": [],\n            \"employees_range\": null,\n            \"locations_range\": null,\n            \"assets_range\": null,\n            \"status\": \"inactive\",\n            \"created_at\": \"2025-09-14T23:41:15.238Z\",\n            \"updated_at\": \"2025-09-15T14:08:46.720Z\",\n            \"organization_id\": 1\n        },\n        {\n            \"id\": 11,\n            \"name\": \"Department 09000\",\n            \"region\": null,\n            \"country\": \"United Kingdom\",\n            \"sectors\": [],\n            \"employees_range\": null,\n            \"locations_range\": null,\n            \"assets_range\": null,\n            \"status\": \"inactive\",\n            \"created_at\": \"2025-09-15T09:52:16.305Z\",\n            \"updated_at\": \"2025-09-15T14:08:58.024Z\",\n            \"organization_id\": 1\n        },\n        {\n            \"id\": 15,\n            \"name\": \"Logistics\",\n            \"region\": null,\n            \"country\": \"Qatar\",\n            \"sectors\": [],\n            \"employees_range\": null,\n            \"locations_range\": null,\n            \"assets_range\": null,\n            \"status\": \"active\",\n            \"created_at\": \"2025-09-15T14:57:04.404Z\",\n            \"updated_at\": \"2025-09-15T14:57:04.404Z\",\n            \"organization_id\": 1\n        },\n        {\n            \"id\": 16,\n            \"name\": \"Department Logistics\",\n            \"region\": null,\n            \"country\": \"Qatar\",\n            \"sectors\": [],\n            \"employees_range\": null,\n            \"locations_range\": null,\n            \"assets_range\": null,\n            \"status\": \"active\",\n            \"created_at\": \"2025-09-15T15:04:50.032Z\",\n            \"updated_at\": \"2025-09-15T15:04:50.032Z\",\n            \"organization_id\": 1\n        },\n        {\n            \"id\": 17,\n            \"name\": \"test 2\",\n            \"region\": null,\n            \"country\": \"United Arab Emirates\",\n            \"sectors\": [],\n            \"employees_range\": null,\n            \"locations_range\": null,\n            \"assets_range\": null,\n            \"status\": \"active\",\n            \"created_at\": \"2025-09-15T16:37:59.017Z\",\n            \"updated_at\": \"2025-09-15T16:37:59.017Z\",\n            \"organization_id\": 1\n        },\n        {\n            \"id\": 18,\n            \"name\": \"last test\",\n            \"region\": null,\n            \"country\": \"United Kingdom\",\n            \"sectors\": [],\n            \"employees_range\": null,\n            \"locations_range\": null,\n            \"assets_range\": null,\n            \"status\": \"active\",\n            \"created_at\": \"2025-09-15T16:45:09.574Z\",\n            \"updated_at\": \"2025-09-15T16:45:09.574Z\",\n            \"organization_id\": 1\n        },\n        {\n            \"id\": 19,\n            \"name\": \"new name\",\n            \"region\": null,\n            \"country\": \"Saudi Arabia\",\n            \"sectors\": [],\n            \"employees_range\": null,\n            \"locations_range\": null,\n            \"assets_range\": null,\n            \"status\": \"active\",\n            \"created_at\": \"2025-09-15T17:06:36.284Z\",\n            \"updated_at\": \"2025-09-15T17:06:36.284Z\",\n            \"organization_id\": 1\n        },\n        {\n            \"id\": 2,\n            \"name\": \"Department 2\",\n            \"region\": null,\n            \"country\": \"Egypt\",\n            \"sectors\": [],\n            \"employees_range\": null,\n            \"locations_range\": null,\n            \"assets_range\": null,\n            \"status\": \"inactive\",\n            \"created_at\": \"2025-06-26T16:55:11.144Z\",\n            \"updated_at\": \"2025-09-16T14:47:30.345Z\",\n            \"organization_id\": 1\n        },\n        {\n            \"id\": 20,\n            \"name\": \"Department 09900\",\n            \"region\": null,\n            \"country\": \"United Kingdom\",\n            \"sectors\": [],\n            \"employees_range\": null,\n            \"locations_range\": null,\n            \"assets_range\": null,\n            \"status\": \"active\",\n            \"created_at\": \"2025-09-16T15:55:13.094Z\",\n            \"updated_at\": \"2025-09-16T15:55:13.094Z\",\n            \"organization_id\": 1\n        },\n        {\n            \"id\": 21,\n            \"name\": \"Department 22\",\n            \"region\": null,\n            \"country\": \"United Kingdom\",\n            \"sectors\": [],\n            \"employees_range\": null,\n            \"locations_range\": null,\n            \"assets_range\": null,\n            \"status\": \"active\",\n            \"created_at\": \"2025-09-16T16:55:14.854Z\",\n            \"updated_at\": \"2025-09-16T16:55:14.854Z\",\n            \"organization_id\": 1\n        },\n        {\n            \"id\": 22,\n            \"name\": \"Department 232\",\n            \"region\": null,\n            \"country\": \"United Kingdom\",\n            \"sectors\": [],\n            \"employees_range\": null,\n            \"locations_range\": null,\n            \"assets_range\": null,\n            \"status\": \"active\",\n            \"created_at\": \"2025-09-16T16:56:14.211Z\",\n            \"updated_at\": \"2025-09-16T16:56:14.211Z\",\n            \"organization_id\": 1\n        },\n        {\n            \"id\": 23,\n            \"name\": \"Departmen_HR\",\n            \"region\": null,\n            \"country\": \"Qatar\",\n            \"sectors\": [],\n            \"employees_range\": null,\n            \"locations_range\": null,\n            \"assets_range\": null,\n            \"status\": \"active\",\n            \"created_at\": \"2025-09-16T20:28:02.432Z\",\n            \"updated_at\": \"2025-09-16T20:28:02.432Z\",\n            \"organization_id\": 1\n        },\n        {\n            \"id\": 24,\n            \"name\": \"department12\",\n            \"region\": null,\n            \"country\": \"Saudi Arabia\",\n            \"sectors\": [],\n            \"employees_range\": null,\n            \"locations_range\": null,\n            \"assets_range\": null,\n            \"status\": \"active\",\n            \"created_at\": \"2025-09-17T09:28:47.555Z\",\n            \"updated_at\": \"2025-09-17T09:28:47.555Z\",\n            \"organization_id\": 1\n        }\n    ],\n    \"pagination\": {\n        \"page\": 1,\n        \"total_pages\": 1\n    }\n}"
+									}
+								]
+							},
+							{
+								"name": "Create Department",
+								"request": {
+									"auth": {
+										"type": "bearer",
+										"bearer": [
+											{
+												"key": "token",
+												"value": "{{token}}",
+												"type": "string"
+											}
+										]
+									},
+									"method": "POST",
+									"header": [],
+									"body": {
+										"mode": "raw",
+										"raw": "{\n    \"name\": \"Test Department\",\n    \"country\": \"GB\"\n}\n",
+										"options": {
+											"raw": {
+												"language": "json"
+											}
+										}
+									},
+									"url": {
+										"raw": "{{auth_masterpiece}}/api/v1/organizations/current/departments",
+										"host": [
+											"{{auth_masterpiece}}"
+										],
+										"path": [
+											"api",
+											"v1",
+											"organizations",
+											"current",
+											"departments"
+										]
+									}
+								},
+								"response": [
+									{
+										"name": "201",
+										"originalRequest": {
+											"method": "POST",
+											"header": [],
+											"body": {
+												"mode": "raw",
+												"raw": "{\n    \"name\": \"Test Department\",\n    \"country\": \"GB\"\n}\n",
+												"options": {
+													"raw": {
+														"language": "json"
+													}
+												}
+											},
+											"url": {
+												"raw": "{{auth_masterpiece}}/api/v1/organizations/current/departments",
+												"host": [
+													"{{auth_masterpiece}}"
+												],
+												"path": [
+													"api",
+													"v1",
+													"organizations",
+													"current",
+													"departments"
+												]
+											}
+										},
+										"status": "Created",
+										"code": 201,
+										"_postman_previewlanguage": "JSON",
+										"header": [
+											{
+												"key": "Content-Length",
+												"value": "287",
+												"type": "text"
+											},
+											{
+												"key": "Content-Type",
+												"value": "application/json; charset=utf-8",
+												"type": "text"
+											},
+											{
+												"key": "Date",
+												"value": "Wed, 17 Sep 2025 12:09:11 GMT",
+												"type": "text"
+											},
+											{
+												"key": "Access-Control-Allow-Origin",
+												"value": "*",
+												"type": "text"
+											},
+											{
+												"key": "ETag",
+												"value": "W/\"11f-/5P2o4U2TASkrgtrSjgfUSrDxHA\"",
+												"type": "text"
+											},
+											{
+												"key": "X-Powered-By",
+												"value": "Express",
+												"type": "text"
+											}
+										],
+										"cookie": [],
+										"body": "{\n    \"department\": {\n        \"sectors\": [],\n        \"employees_range\": null,\n        \"locations_range\": null,\n        \"assets_range\": null,\n        \"id\": 25,\n        \"name\": \"Test Department\",\n        \"country\": \"United Kingdom\",\n        \"status\": \"active\",\n        \"organization_id\": 1,\n        \"updated_at\": \"2025-09-17T12:09:11.761Z\",\n        \"created_at\": \"2025-09-17T12:09:11.761Z\",\n        \"region\": null\n    }\n}"
+									}
+								]
+							}
+						]
+					},
+					{
+						"name": "External Parties",
+						"item": [
+							{
+								"name": "Get External Parties",
+								"request": {
+									"auth": {
+										"type": "bearer",
+										"bearer": [
+											{
+												"key": "token",
+												"value": "{{token}}",
+												"type": "string"
+											}
+										]
+									},
+									"method": "GET",
+									"header": [],
+									"url": {
+										"raw": "{{auth_masterpiece}}/api/v1/organizations/current/external-parties",
+										"host": [
+											"{{auth_masterpiece}}"
+										],
+										"path": [
+											"api",
+											"v1",
+											"organizations",
+											"current",
+											"external-parties"
+										]
+									}
+								},
+								"response": []
+							},
+							{
+								"name": "Create External Party",
+								"request": {
+									"auth": {
+										"type": "bearer",
+										"bearer": [
+											{
+												"key": "token",
+												"value": "{{token}}",
+												"type": "string"
+											}
+										]
+									},
+									"method": "POST",
+									"header": [],
+									"body": {
+										"mode": "raw",
+										"raw": "{\n    \"name\": \"External Party 2\",\n    \"email\": \"external.party@levelupesg.co\"\n}\n",
+										"options": {
+											"raw": {
+												"language": "json"
+											}
+										}
+									},
+									"url": {
+										"raw": "{{auth_masterpiece}}/api/v1/organizations/current/external-parties",
+										"host": [
+											"{{auth_masterpiece}}"
+										],
+										"path": [
+											"api",
+											"v1",
+											"organizations",
+											"current",
+											"external-parties"
+										]
+									}
+								},
+								"response": []
+							}
+						]
+					},
+					{
+						"name": "Clients",
+						"item": [
+							{
+								"name": "Get Clients",
+								"request": {
+									"auth": {
+										"type": "bearer",
+										"bearer": [
+											{
+												"key": "token",
+												"value": "{{token}}",
+												"type": "string"
+											}
+										]
+									},
+									"method": "GET",
+									"header": [],
+									"url": {
+										"raw": "{{auth_masterpiece}}/api/v1/organizations/current/clients",
+										"host": [
+											"{{auth_masterpiece}}"
+										],
+										"path": [
+											"api",
+											"v1",
+											"organizations",
+											"current",
+											"clients"
+										]
+									}
+								},
+								"response": []
+							},
+							{
+								"name": "Create Client",
+								"request": {
+									"auth": {
+										"type": "bearer",
+										"bearer": [
+											{
+												"key": "token",
+												"value": "{{token}}",
+												"type": "string"
+											}
+										]
+									},
+									"method": "POST",
+									"header": [],
+									"body": {
+										"mode": "raw",
+										"raw": "{\n    \"name\": \"FinanceGuard\"\n}",
+										"options": {
+											"raw": {
+												"language": "json"
+											}
+										}
+									},
+									"url": {
+										"raw": "{{auth_masterpiece}}/api/v1/organizations/current/clients",
+										"host": [
+											"{{auth_masterpiece}}"
+										],
+										"path": [
+											"api",
+											"v1",
+											"organizations",
+											"current",
+											"clients"
+										]
+									}
+								},
+								"response": []
+							}
+						]
+					},
+					{
+						"name": "Users",
+						"item": [
+							{
+								"name": "Get Users",
+								"request": {
+									"auth": {
+										"type": "bearer",
+										"bearer": [
+											{
+												"key": "token",
+												"value": "{{token}}",
+												"type": "string"
+											}
+										]
+									},
+									"method": "GET",
+									"header": [],
+									"url": {
+										"raw": "{{auth_masterpiece}}/api/v1/organizations/current/users",
+										"host": [
+											"{{auth_masterpiece}}"
+										],
+										"path": [
+											"api",
+											"v1",
+											"organizations",
+											"current",
+											"users"
+										],
+										"query": [
+											{
+												"key": "limit",
+												"value": "20",
+												"disabled": true
+											},
+											{
+												"key": "include_roles",
+												"value": "true",
+												"disabled": true
+											},
+											{
+												"key": "search",
+												"value": "Hady",
+												"disabled": true
+											},
+											{
+												"key": "include_permissions",
+												"value": "true",
+												"disabled": true
+											}
+										]
+									}
+								},
+								"response": []
+							},
+							{
+								"name": "Create User",
+								"request": {
+									"auth": {
+										"type": "bearer",
+										"bearer": [
+											{
+												"key": "token",
+												"value": "{{token}}",
+												"type": "string"
+											}
+										]
+									},
+									"method": "POST",
+									"header": [],
+									"body": {
+										"mode": "raw",
+										"raw": "{\n    \"name\": \"User\",\n    \"email\": \"user1@levelupesg.co\",\n    \"password\": \"User1@12345678\"\n}",
+										"options": {
+											"raw": {
+												"language": "json"
+											}
+										}
+									},
+									"url": {
+										"raw": "{{auth_masterpiece}}/api/v1/organizations/current/users",
+										"host": [
+											"{{auth_masterpiece}}"
+										],
+										"path": [
+											"api",
+											"v1",
+											"organizations",
+											"current",
+											"users"
+										]
+									}
+								},
+								"response": []
+							}
+						]
+					},
+					{
+						"name": "Roles",
+						"item": [
+							{
+								"name": "Get Roles",
+								"request": {
+									"auth": {
+										"type": "bearer",
+										"bearer": [
+											{
+												"key": "token",
+												"value": "{{token}}",
+												"type": "string"
+											}
+										]
+									},
+									"method": "GET",
+									"header": [],
+									"url": {
+										"raw": "{{auth_masterpiece}}/api/v1/organizations/current/roles?include_permissions=true",
+										"host": [
+											"{{auth_masterpiece}}"
+										],
+										"path": [
+											"api",
+											"v1",
+											"organizations",
+											"current",
+											"roles"
+										],
+										"query": [
+											{
+												"key": "include_permissions",
+												"value": "true"
+											}
+										]
+									}
+								},
+								"response": []
+							},
+							{
+								"name": "Create Role",
+								"request": {
+									"auth": {
+										"type": "bearer",
+										"bearer": [
+											{
+												"key": "token",
+												"value": "{{token}}",
+												"type": "string"
+											}
+										]
+									},
+									"method": "POST",
+									"header": [],
+									"body": {
+										"mode": "raw",
+										"raw": "{\n    \"name\": \"Policy Contributor\"\n}",
+										"options": {
+											"raw": {
+												"language": "json"
+											}
+										}
+									},
+									"url": {
+										"raw": "{{auth_masterpiece}}/api/v1/organizations/current/roles",
+										"host": [
+											"{{auth_masterpiece}}"
+										],
+										"path": [
+											"api",
+											"v1",
+											"organizations",
+											"current",
+											"roles"
+										]
+									}
+								},
+								"response": []
+							}
+						]
+					},
+					{
+						"name": "Componets",
+						"item": [
+							{
+								"name": "Get Components",
+								"request": {
+									"auth": {
+										"type": "bearer",
+										"bearer": [
+											{
+												"key": "token",
+												"value": "{{token}}",
+												"type": "string"
+											}
+										]
+									},
+									"method": "GET",
+									"header": [],
+									"url": {
+										"raw": "{{auth_masterpiece}}/api/v1/organizations/current/components?scope=platform",
+										"host": [
+											"{{auth_masterpiece}}"
+										],
+										"path": [
+											"api",
+											"v1",
+											"organizations",
+											"current",
+											"components"
+										],
+										"query": [
+											{
+												"key": "scope",
+												"value": "platform"
+											}
+										]
+									}
+								},
+								"response": []
+							},
+							{
+								"name": "Get Components Tree",
+								"request": {
+									"auth": {
+										"type": "bearer",
+										"bearer": [
+											{
+												"key": "token",
+												"value": "{{token}}",
+												"type": "string"
+											}
+										]
+									},
+									"method": "GET",
+									"header": [],
+									"url": {
+										"raw": "{{auth_masterpiece}}/api/v1/organizations/current/components/tree",
+										"host": [
+											"{{auth_masterpiece}}"
+										],
+										"path": [
+											"api",
+											"v1",
+											"organizations",
+											"current",
+											"components",
+											"tree"
+										]
+									}
+								},
+								"response": []
+							}
+						]
+					},
+					{
+						"name": "Logs",
+						"item": [
+							{
+								"name": "Get Logs",
+								"request": {
+									"auth": {
+										"type": "bearer",
+										"bearer": [
+											{
+												"key": "token",
+												"value": "{{token}}",
+												"type": "string"
+											}
+										]
+									},
+									"method": "GET",
+									"header": [],
+									"url": {
+										"raw": "{{auth_masterpiece}}/api/v1/organizations/current/logs",
+										"host": [
+											"{{auth_masterpiece}}"
+										],
+										"path": [
+											"api",
+											"v1",
+											"organizations",
+											"current",
+											"logs"
+										]
+									}
+								},
+								"response": []
+							}
+						]
+					},
+					{
+						"name": "Get Organization",
+						"request": {
+							"auth": {
+								"type": "bearer",
+								"bearer": [
+									{
+										"key": "token",
+										"value": "{{token}}",
+										"type": "string"
+									}
+								]
+							},
+							"method": "GET",
+							"header": [],
+							"url": {
+								"raw": "{{auth_masterpiece}}/api/v1/organizations/current",
+								"host": [
+									"{{auth_masterpiece}}"
+								],
+								"path": [
+									"api",
+									"v1",
+									"organizations",
+									"current"
+								]
+							}
+						},
+						"response": []
+					},
+					{
+						"name": "Get Organization Overview",
+						"request": {
+							"auth": {
+								"type": "bearer",
+								"bearer": [
+									{
+										"key": "token",
+										"value": "{{token}}",
+										"type": "string"
+									}
+								]
+							},
+							"method": "GET",
+							"header": [],
+							"url": {
+								"raw": "{{auth_masterpiece}}/api/v1/organizations/current/overview",
+								"host": [
+									"{{auth_masterpiece}}"
+								],
+								"path": [
+									"api",
+									"v1",
+									"organizations",
+									"current",
+									"overview"
+								]
+							}
+						},
+						"response": []
+					},
+					{
+						"name": "Update Organizaion Logo",
+						"request": {
+							"auth": {
+								"type": "bearer",
+								"bearer": [
+									{
+										"key": "token",
+										"value": "{{token}}",
+										"type": "string"
+									}
+								]
+							},
+							"method": "PUT",
+							"header": [],
+							"body": {
+								"mode": "formdata",
+								"formdata": [
+									{
+										"key": "file",
+										"type": "file",
+										"src": "/home/islam/Downloads/dcbb6801405609df97d37a0fa0f53567.png"
+									}
+								]
+							},
+							"url": {
+								"raw": "{{auth_masterpiece}}/api/v1/organizations/current/logo",
+								"host": [
+									"{{auth_masterpiece}}"
+								],
+								"path": [
+									"api",
+									"v1",
+									"organizations",
+									"current",
+									"logo"
+								]
+							}
+						},
+						"response": []
+					},
+					{
+						"name": "Remove Organizaion Logo",
+						"request": {
+							"auth": {
+								"type": "bearer",
+								"bearer": [
+									{
+										"key": "token",
+										"value": "{{token}}",
+										"type": "string"
+									}
+								]
+							},
+							"method": "DELETE",
+							"header": [],
+							"url": {
+								"raw": "{{auth_masterpiece}}/api/v1/organizations/current/logo",
+								"host": [
+									"{{auth_masterpiece}}"
+								],
+								"path": [
+									"api",
+									"v1",
+									"organizations",
+									"current",
+									"logo"
+								]
+							}
+						},
+						"response": []
+					}
+				]
+			},
+			{
+				"name": "Current Client",
+				"item": [
+					{
+						"name": "Get Current Client",
+						"request": {
+							"auth": {
+								"type": "bearer",
+								"bearer": [
+									{
+										"key": "token",
+										"value": "{{token}}",
+										"type": "string"
+									}
+								]
+							},
+							"method": "GET",
+							"header": [
+								{
+									"key": "Authorization",
+									"value": "Bearer {{token}}",
+									"name": "authorization",
+									"type": "text"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "no-cache",
+									"name": "cache-control",
+									"type": "text"
+								},
+								{
+									"key": "Postman-Token",
+									"value": "<calculated when request is sent>",
+									"name": "postman-token",
+									"type": "text"
+								},
+								{
+									"key": "Host",
+									"value": "<calculated when request is sent>",
+									"name": "host",
+									"type": "text"
+								},
+								{
+									"key": "User-Agent",
+									"value": "PostmanRuntime/7.39.1",
+									"name": "user-agent",
+									"type": "text"
+								},
+								{
+									"key": "Accept",
+									"value": "*/*",
+									"name": "accept",
+									"type": "text"
+								},
+								{
+									"key": "Accept-Encoding",
+									"value": "gzip, deflate, br",
+									"name": "accept-encoding",
+									"type": "text"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive",
+									"name": "connection",
+									"type": "text"
+								},
+								{
+									"key": "include_permissions",
+									"value": "true",
+									"type": "text",
+									"disabled": true
+								}
+							],
+							"url": {
+								"raw": "{{auth_masterpiece}}/api/v1/clients/current?include_permissions=true&include_organization=true",
+								"host": [
+									"{{auth_masterpiece}}"
+								],
+								"path": [
+									"api",
+									"v1",
+									"clients",
+									"current"
+								],
+								"query": [
+									{
+										"key": "include_permissions",
+										"value": "true"
+									},
+									{
+										"key": "include_organization",
+										"value": "true"
+									}
+								]
+							}
+						},
+						"response": []
+					}
+				]
+			},
+			{
+				"name": "Current User",
+				"item": [
+					{
+						"name": "Update Current User",
+						"request": {
+							"auth": {
+								"type": "bearer",
+								"bearer": [
+									{
+										"key": "token",
+										"value": "{{token}}",
+										"type": "string"
+									}
+								]
+							},
+							"method": "PATCH",
+							"header": [],
+							"body": {
+								"mode": "raw",
+								"raw": "{\n    \"phone\": \"+201126353369\"\n}",
+								"options": {
+									"raw": {
+										"language": "json"
+									}
+								}
+							},
+							"url": {
+								"raw": "{{auth_masterpiece}}/api/v1/users/current",
+								"host": [
+									"{{auth_masterpiece}}"
+								],
+								"path": [
+									"api",
+									"v1",
+									"users",
+									"current"
+								]
+							}
+						},
+						"response": []
+					},
+					{
+						"name": "Update Current User Profile Image",
+						"request": {
+							"auth": {
+								"type": "bearer",
+								"bearer": [
+									{
+										"key": "token",
+										"value": "{{token}}",
+										"type": "string"
+									}
+								]
+							},
+							"method": "PUT",
+							"header": [],
+							"body": {
+								"mode": "formdata",
+								"formdata": [
+									{
+										"key": "file",
+										"type": "file",
+										"src": "/home/islam/Downloads/Image.png"
+									}
+								],
+								"options": {
+									"formdata": {
+										"language": "json"
+									}
+								}
+							},
+							"url": {
+								"raw": "{{auth_masterpiece}}/api/v1/users/current/image",
+								"host": [
+									"{{auth_masterpiece}}"
+								],
+								"path": [
+									"api",
+									"v1",
+									"users",
+									"current",
+									"image"
+								]
+							}
+						},
+						"response": []
+					},
+					{
+						"name": "Update Current User Password",
+						"request": {
+							"auth": {
+								"type": "bearer",
+								"bearer": [
+									{
+										"key": "token",
+										"value": "{{token}}",
+										"type": "string"
+									}
+								]
+							},
+							"method": "PUT",
+							"header": [],
+							"body": {
+								"mode": "raw",
+								"raw": "{\n    \"old_password\": \"Is@00000000\",\n    \"new_password\": \"Islam@010261555096\"\n}",
+								"options": {
+									"raw": {
+										"language": "json"
+									}
+								}
+							},
+							"url": {
+								"raw": "{{auth_masterpiece}}/api/v1/users/current/password",
+								"host": [
+									"{{auth_masterpiece}}"
+								],
+								"path": [
+									"api",
+									"v1",
+									"users",
+									"current",
+									"password"
+								]
+							}
+						},
+						"response": []
+					},
+					{
+						"name": "Update Current User Settings",
+						"request": {
+							"auth": {
+								"type": "bearer",
+								"bearer": [
+									{
+										"key": "token",
+										"value": "{{token}}",
+										"type": "string"
+									}
+								]
+							},
+							"method": "PUT",
+							"header": [],
+							"body": {
+								"mode": "raw",
+								"raw": "{\n    \"settings\": {\n        \"two_factor_authentication\": false\n    }\n}",
+								"options": {
+									"raw": {
+										"language": "json"
+									}
+								}
+							},
+							"url": {
+								"raw": "{{auth_masterpiece}}/api/v1/users/current/settings",
+								"host": [
+									"{{auth_masterpiece}}"
+								],
+								"path": [
+									"api",
+									"v1",
+									"users",
+									"current",
+									"settings"
+								]
+							}
+						},
+						"response": []
+					},
+					{
+						"name": "Get Current User",
+						"request": {
+							"auth": {
+								"type": "bearer",
+								"bearer": [
+									{
+										"key": "token",
+										"value": "{{token}}",
+										"type": "string"
+									}
+								]
+							},
+							"method": "GET",
+							"header": [],
+							"url": {
+								"raw": "{{auth_masterpiece}}/api/v1/users/current",
+								"host": [
+									"{{auth_masterpiece}}"
+								],
+								"path": [
+									"api",
+									"v1",
+									"users",
+									"current"
+								],
+								"query": [
+									{
+										"key": "include_permissions",
+										"value": "true",
+										"disabled": true
+									},
+									{
+										"key": "include_roles",
+										"value": "true",
+										"disabled": true
+									},
+									{
+										"key": "include_organization",
+										"value": "true",
+										"disabled": true
+									}
+								]
+							}
+						},
+						"response": []
+					}
+				]
+			},
+			{
+				"name": "Organizations",
+				"item": [
+					{
+						"name": "Subsidiaries",
+						"item": [
+							{
+								"name": "Get Subsidiaries",
+								"request": {
+									"auth": {
+										"type": "bearer",
+										"bearer": [
+											{
+												"key": "token",
+												"value": "{{token}}",
+												"type": "string"
+											}
+										]
+									},
+									"method": "GET",
+									"header": [],
+									"url": {
+										"raw": "{{auth_masterpiece}}/api/v1/organizations/1/subsidiaries",
+										"host": [
+											"{{auth_masterpiece}}"
+										],
+										"path": [
+											"api",
+											"v1",
+											"organizations",
+											"1",
+											"subsidiaries"
+										],
+										"query": [
+											{
+												"key": "page",
+												"value": "1",
+												"disabled": true
+											},
+											{
+												"key": "limit",
+												"value": "20",
+												"disabled": true
+											}
+										]
+									}
+								},
+								"response": []
+							},
+							{
+								"name": "Create Subsidiary",
+								"request": {
+									"auth": {
+										"type": "bearer",
+										"bearer": [
+											{
+												"key": "token",
+												"value": "{{token}}",
+												"type": "string"
+											}
+										]
+									},
+									"method": "POST",
+									"header": [],
+									"body": {
+										"mode": "raw",
+										"raw": "{\n    \"name\": \"Subsidiary 1\",\n    \"email\": \"Impact@subsidiary1.co\",\n    \"country\": \"United Kingdom\"\n}\n",
+										"options": {
+											"raw": {
+												"language": "json"
+											}
+										}
+									},
+									"url": {
+										"raw": "{{auth_masterpiece}}/api/v1/organizations/1/subsidiaries",
+										"host": [
+											"{{auth_masterpiece}}"
+										],
+										"path": [
+											"api",
+											"v1",
+											"organizations",
+											"1",
+											"subsidiaries"
+										]
+									}
+								},
+								"response": []
+							}
+						]
+					},
+					{
+						"name": "Departments",
+						"item": [
+							{
+								"name": "Get Departments",
+								"request": {
+									"auth": {
+										"type": "bearer",
+										"bearer": [
+											{
+												"key": "token",
+												"value": "{{token}}",
+												"type": "string"
+											}
+										]
+									},
+									"method": "GET",
+									"header": [],
+									"url": {
+										"raw": "{{auth_masterpiece}}/api/v1/organizations/1/departments",
+										"host": [
+											"{{auth_masterpiece}}"
+										],
+										"path": [
+											"api",
+											"v1",
+											"organizations",
+											"1",
+											"departments"
+										],
+										"query": [
+											{
+												"key": "page",
+												"value": "1",
+												"disabled": true
+											},
+											{
+												"key": "limit",
+												"value": "20",
+												"disabled": true
+											}
+										]
+									}
+								},
+								"response": [
+									{
+										"name": "200",
+										"originalRequest": {
+											"method": "GET",
+											"header": [],
+											"url": {
+												"raw": "{{auth_masterpiece}}/api/v1/organizations/1/departments",
+												"host": [
+													"{{auth_masterpiece}}"
+												],
+												"path": [
+													"api",
+													"v1",
+													"organizations",
+													"1",
+													"departments"
+												],
+												"query": [
+													{
+														"key": "page",
+														"value": "1",
+														"disabled": true
+													},
+													{
+														"key": "limit",
+														"value": "20",
+														"disabled": true
+													}
+												]
+											}
+										},
+										"status": "OK",
+										"code": 200,
+										"_postman_previewlanguage": "JSON",
+										"header": [
+											{
+												"key": "Content-Length",
+												"value": "6520",
+												"type": "text"
+											},
+											{
+												"key": "Content-Type",
+												"value": "application/json; charset=utf-8",
+												"type": "text"
+											},
+											{
+												"key": "Date",
+												"value": "Wed, 17 Sep 2025 12:05:22 GMT",
+												"type": "text"
+											},
+											{
+												"key": "Access-Control-Allow-Origin",
+												"value": "*",
+												"type": "text"
+											},
+											{
+												"key": "ETag",
+												"value": "W/\"1978-u9dLmy5rQ8rFgrCxM5b6515d2rU\"",
+												"type": "text"
+											},
+											{
+												"key": "X-Powered-By",
+												"value": "Express",
+												"type": "text"
+											}
+										],
+										"cookie": [],
+										"body": "{\n    \"departments\": [\n        {\n            \"id\": 3,\n            \"name\": \"Department 1\",\n            \"region\": null,\n            \"country\": \"United Kingdom\",\n            \"sectors\": [],\n            \"employees_range\": null,\n            \"locations_range\": null,\n            \"assets_range\": null,\n            \"status\": \"active\",\n            \"created_at\": \"2025-09-14T11:26:10.268Z\",\n            \"updated_at\": \"2025-09-14T11:26:10.268Z\",\n            \"organization_id\": 1\n        },\n        {\n            \"id\": 4,\n            \"name\": \"test\",\n            \"region\": null,\n            \"country\": \"Qatar\",\n            \"sectors\": [],\n            \"employees_range\": null,\n            \"locations_range\": null,\n            \"assets_range\": null,\n            \"status\": \"active\",\n            \"created_at\": \"2025-09-14T11:26:41.648Z\",\n            \"updated_at\": \"2025-09-14T11:26:41.648Z\",\n            \"organization_id\": 1\n        },\n        {\n            \"id\": 5,\n            \"name\": \"Department 0\",\n            \"region\": null,\n            \"country\": \"United Kingdom\",\n            \"sectors\": [],\n            \"employees_range\": null,\n            \"locations_range\": null,\n            \"assets_range\": null,\n            \"status\": \"active\",\n            \"created_at\": \"2025-09-14T11:26:47.424Z\",\n            \"updated_at\": \"2025-09-14T11:26:47.424Z\",\n            \"organization_id\": 1\n        },\n        {\n            \"id\": 1,\n            \"name\": \"special operation department\",\n            \"region\": null,\n            \"country\": \"Egypt\",\n            \"sectors\": [],\n            \"employees_range\": null,\n            \"locations_range\": null,\n            \"assets_range\": null,\n            \"status\": \"inactive\",\n            \"created_at\": \"2025-06-26T16:54:50.670Z\",\n            \"updated_at\": \"2025-09-14T12:44:41.068Z\",\n            \"organization_id\": 1\n        },\n        {\n            \"id\": 6,\n            \"name\": \"Department_Operation\",\n            \"region\": null,\n            \"country\": \"Qatar\",\n            \"sectors\": [],\n            \"employees_range\": null,\n            \"locations_range\": null,\n            \"assets_range\": null,\n            \"status\": \"active\",\n            \"created_at\": \"2025-09-14T15:39:43.388Z\",\n            \"updated_at\": \"2025-09-14T15:39:43.388Z\",\n            \"organization_id\": 1\n        },\n        {\n            \"id\": 7,\n            \"name\": \"Department 00\",\n            \"region\": null,\n            \"country\": \"United Kingdom\",\n            \"sectors\": [],\n            \"employees_range\": null,\n            \"locations_range\": null,\n            \"assets_range\": null,\n            \"status\": \"active\",\n            \"created_at\": \"2025-09-14T23:38:09.058Z\",\n            \"updated_at\": \"2025-09-14T23:38:09.058Z\",\n            \"organization_id\": 1\n        },\n        {\n            \"id\": 8,\n            \"name\": \"Department 090\",\n            \"region\": null,\n            \"country\": \"United Kingdom\",\n            \"sectors\": [],\n            \"employees_range\": null,\n            \"locations_range\": null,\n            \"assets_range\": null,\n            \"status\": \"active\",\n            \"created_at\": \"2025-09-14T23:39:14.495Z\",\n            \"updated_at\": \"2025-09-14T23:39:14.495Z\",\n            \"organization_id\": 1\n        },\n        {\n            \"id\": 9,\n            \"name\": \"Department 0900\",\n            \"region\": null,\n            \"country\": \"United Kingdom\",\n            \"sectors\": [],\n            \"employees_range\": null,\n            \"locations_range\": null,\n            \"assets_range\": null,\n            \"status\": \"active\",\n            \"created_at\": \"2025-09-14T23:39:39.820Z\",\n            \"updated_at\": \"2025-09-14T23:39:39.820Z\",\n            \"organization_id\": 1\n        },\n        {\n            \"id\": 12,\n            \"name\": \"Department 009000\",\n            \"region\": null,\n            \"country\": \"United Kingdom\",\n            \"sectors\": [],\n            \"employees_range\": null,\n            \"locations_range\": null,\n            \"assets_range\": null,\n            \"status\": \"active\",\n            \"created_at\": \"2025-09-15T09:53:58.020Z\",\n            \"updated_at\": \"2025-09-15T09:53:58.020Z\",\n            \"organization_id\": 1\n        },\n        {\n            \"id\": 13,\n            \"name\": \"Department_Logistics & Procurement\",\n            \"region\": null,\n            \"country\": \"Qatar\",\n            \"sectors\": [],\n            \"employees_range\": null,\n            \"locations_range\": null,\n            \"assets_range\": null,\n            \"status\": \"active\",\n            \"created_at\": \"2025-09-15T13:58:10.516Z\",\n            \"updated_at\": \"2025-09-15T13:58:10.516Z\",\n            \"organization_id\": 1\n        },\n        {\n            \"id\": 14,\n            \"name\": \"Department_Logistics\",\n            \"region\": null,\n            \"country\": \"Qatar\",\n            \"sectors\": [],\n            \"employees_range\": null,\n            \"locations_range\": null,\n            \"assets_range\": null,\n            \"status\": \"active\",\n            \"created_at\": \"2025-09-15T13:59:16.578Z\",\n            \"updated_at\": \"2025-09-15T13:59:16.578Z\",\n            \"organization_id\": 1\n        },\n        {\n            \"id\": 10,\n            \"name\": \"Department 9900\",\n            \"region\": null,\n            \"country\": \"United Kingdom\",\n            \"sectors\": [],\n            \"employees_range\": null,\n            \"locations_range\": null,\n            \"assets_range\": null,\n            \"status\": \"inactive\",\n            \"created_at\": \"2025-09-14T23:41:15.238Z\",\n            \"updated_at\": \"2025-09-15T14:08:46.720Z\",\n            \"organization_id\": 1\n        },\n        {\n            \"id\": 11,\n            \"name\": \"Department 09000\",\n            \"region\": null,\n            \"country\": \"United Kingdom\",\n            \"sectors\": [],\n            \"employees_range\": null,\n            \"locations_range\": null,\n            \"assets_range\": null,\n            \"status\": \"inactive\",\n            \"created_at\": \"2025-09-15T09:52:16.305Z\",\n            \"updated_at\": \"2025-09-15T14:08:58.024Z\",\n            \"organization_id\": 1\n        },\n        {\n            \"id\": 15,\n            \"name\": \"Logistics\",\n            \"region\": null,\n            \"country\": \"Qatar\",\n            \"sectors\": [],\n            \"employees_range\": null,\n            \"locations_range\": null,\n            \"assets_range\": null,\n            \"status\": \"active\",\n            \"created_at\": \"2025-09-15T14:57:04.404Z\",\n            \"updated_at\": \"2025-09-15T14:57:04.404Z\",\n            \"organization_id\": 1\n        },\n        {\n            \"id\": 16,\n            \"name\": \"Department Logistics\",\n            \"region\": null,\n            \"country\": \"Qatar\",\n            \"sectors\": [],\n            \"employees_range\": null,\n            \"locations_range\": null,\n            \"assets_range\": null,\n            \"status\": \"active\",\n            \"created_at\": \"2025-09-15T15:04:50.032Z\",\n            \"updated_at\": \"2025-09-15T15:04:50.032Z\",\n            \"organization_id\": 1\n        },\n        {\n            \"id\": 17,\n            \"name\": \"test 2\",\n            \"region\": null,\n            \"country\": \"United Arab Emirates\",\n            \"sectors\": [],\n            \"employees_range\": null,\n            \"locations_range\": null,\n            \"assets_range\": null,\n            \"status\": \"active\",\n            \"created_at\": \"2025-09-15T16:37:59.017Z\",\n            \"updated_at\": \"2025-09-15T16:37:59.017Z\",\n            \"organization_id\": 1\n        },\n        {\n            \"id\": 18,\n            \"name\": \"last test\",\n            \"region\": null,\n            \"country\": \"United Kingdom\",\n            \"sectors\": [],\n            \"employees_range\": null,\n            \"locations_range\": null,\n            \"assets_range\": null,\n            \"status\": \"active\",\n            \"created_at\": \"2025-09-15T16:45:09.574Z\",\n            \"updated_at\": \"2025-09-15T16:45:09.574Z\",\n            \"organization_id\": 1\n        },\n        {\n            \"id\": 19,\n            \"name\": \"new name\",\n            \"region\": null,\n            \"country\": \"Saudi Arabia\",\n            \"sectors\": [],\n            \"employees_range\": null,\n            \"locations_range\": null,\n            \"assets_range\": null,\n            \"status\": \"active\",\n            \"created_at\": \"2025-09-15T17:06:36.284Z\",\n            \"updated_at\": \"2025-09-15T17:06:36.284Z\",\n            \"organization_id\": 1\n        },\n        {\n            \"id\": 2,\n            \"name\": \"Department 2\",\n            \"region\": null,\n            \"country\": \"Egypt\",\n            \"sectors\": [],\n            \"employees_range\": null,\n            \"locations_range\": null,\n            \"assets_range\": null,\n            \"status\": \"inactive\",\n            \"created_at\": \"2025-06-26T16:55:11.144Z\",\n            \"updated_at\": \"2025-09-16T14:47:30.345Z\",\n            \"organization_id\": 1\n        },\n        {\n            \"id\": 20,\n            \"name\": \"Department 09900\",\n            \"region\": null,\n            \"country\": \"United Kingdom\",\n            \"sectors\": [],\n            \"employees_range\": null,\n            \"locations_range\": null,\n            \"assets_range\": null,\n            \"status\": \"active\",\n            \"created_at\": \"2025-09-16T15:55:13.094Z\",\n            \"updated_at\": \"2025-09-16T15:55:13.094Z\",\n            \"organization_id\": 1\n        },\n        {\n            \"id\": 21,\n            \"name\": \"Department 22\",\n            \"region\": null,\n            \"country\": \"United Kingdom\",\n            \"sectors\": [],\n            \"employees_range\": null,\n            \"locations_range\": null,\n            \"assets_range\": null,\n            \"status\": \"active\",\n            \"created_at\": \"2025-09-16T16:55:14.854Z\",\n            \"updated_at\": \"2025-09-16T16:55:14.854Z\",\n            \"organization_id\": 1\n        },\n        {\n            \"id\": 22,\n            \"name\": \"Department 232\",\n            \"region\": null,\n            \"country\": \"United Kingdom\",\n            \"sectors\": [],\n            \"employees_range\": null,\n            \"locations_range\": null,\n            \"assets_range\": null,\n            \"status\": \"active\",\n            \"created_at\": \"2025-09-16T16:56:14.211Z\",\n            \"updated_at\": \"2025-09-16T16:56:14.211Z\",\n            \"organization_id\": 1\n        },\n        {\n            \"id\": 23,\n            \"name\": \"Departmen_HR\",\n            \"region\": null,\n            \"country\": \"Qatar\",\n            \"sectors\": [],\n            \"employees_range\": null,\n            \"locations_range\": null,\n            \"assets_range\": null,\n            \"status\": \"active\",\n            \"created_at\": \"2025-09-16T20:28:02.432Z\",\n            \"updated_at\": \"2025-09-16T20:28:02.432Z\",\n            \"organization_id\": 1\n        },\n        {\n            \"id\": 24,\n            \"name\": \"department12\",\n            \"region\": null,\n            \"country\": \"Saudi Arabia\",\n            \"sectors\": [],\n            \"employees_range\": null,\n            \"locations_range\": null,\n            \"assets_range\": null,\n            \"status\": \"active\",\n            \"created_at\": \"2025-09-17T09:28:47.555Z\",\n            \"updated_at\": \"2025-09-17T09:28:47.555Z\",\n            \"organization_id\": 1\n        }\n    ],\n    \"pagination\": {\n        \"page\": 1,\n        \"total_pages\": 1\n    }\n}"
+									}
+								]
+							},
+							{
+								"name": "Create Departments",
+								"request": {
+									"auth": {
+										"type": "bearer",
+										"bearer": [
+											{
+												"key": "token",
+												"value": "{{token}}",
+												"type": "string"
+											}
+										]
+									},
+									"method": "POST",
+									"header": [],
+									"body": {
+										"mode": "raw",
+										"raw": "{\n    \"name\": \"Department 2\",\n    \"email\": \"Impact@subsidiary1.co\",\n    \"country\": \"United Kingdom\"\n}\n",
+										"options": {
+											"raw": {
+												"language": "json"
+											}
+										}
+									},
+									"url": {
+										"raw": "{{auth_masterpiece}}/api/v1/organizations/1/departments",
+										"host": [
+											"{{auth_masterpiece}}"
+										],
+										"path": [
+											"api",
+											"v1",
+											"organizations",
+											"1",
+											"departments"
+										]
+									}
+								},
+								"response": []
+							}
+						]
+					},
+					{
+						"name": "External Parties",
+						"item": [
+							{
+								"name": "Get External Parties",
+								"request": {
+									"auth": {
+										"type": "bearer",
+										"bearer": [
+											{
+												"key": "token",
+												"value": "{{token}}",
+												"type": "string"
+											}
+										]
+									},
+									"method": "GET",
+									"header": [],
+									"url": {
+										"raw": "{{auth_masterpiece}}/api/v1/organizations/1/external-parties",
+										"host": [
+											"{{auth_masterpiece}}"
+										],
+										"path": [
+											"api",
+											"v1",
+											"organizations",
+											"1",
+											"external-parties"
+										],
+										"query": [
+											{
+												"key": "page",
+												"value": "1",
+												"disabled": true
+											},
+											{
+												"key": "limit",
+												"value": "20",
+												"disabled": true
+											}
+										]
+									}
+								},
+								"response": []
+							},
+							{
+								"name": "Create External Party",
+								"request": {
+									"auth": {
+										"type": "bearer",
+										"bearer": [
+											{
+												"key": "token",
+												"value": "{{token}}",
+												"type": "string"
+											}
+										]
+									},
+									"method": "POST",
+									"header": [],
+									"body": {
+										"mode": "raw",
+										"raw": "{\n    \"name\": \"External Party 2\",\n    \"email\": \"islam01jul2000@gmail.com\"\n}\n",
+										"options": {
+											"raw": {
+												"language": "json"
+											}
+										}
+									},
+									"url": {
+										"raw": "{{auth_masterpiece}}/api/v1/organizations/1/external-parties",
+										"host": [
+											"{{auth_masterpiece}}"
+										],
+										"path": [
+											"api",
+											"v1",
+											"organizations",
+											"1",
+											"external-parties"
+										]
+									}
+								},
+								"response": []
+							}
+						]
+					},
+					{
+						"name": "Clients",
+						"item": [
+							{
+								"name": "Get Clients",
+								"request": {
+									"auth": {
+										"type": "bearer",
+										"bearer": [
+											{
+												"key": "token",
+												"value": "{{token}}",
+												"type": "string"
+											}
+										]
+									},
+									"method": "GET",
+									"header": [],
+									"url": {
+										"raw": "{{auth_masterpiece}}/api/v1/organizations/1/clients",
+										"host": [
+											"{{auth_masterpiece}}"
+										],
+										"path": [
+											"api",
+											"v1",
+											"organizations",
+											"1",
+											"clients"
+										],
+										"query": [
+											{
+												"key": "page",
+												"value": "1",
+												"disabled": true
+											},
+											{
+												"key": "limit",
+												"value": "20",
+												"disabled": true
+											}
+										]
+									}
+								},
+								"response": []
+							},
+							{
+								"name": "Create Client",
+								"request": {
+									"auth": {
+										"type": "bearer",
+										"bearer": [
+											{
+												"key": "token",
+												"value": "{{token}}",
+												"type": "string"
+											}
+										]
+									},
+									"method": "POST",
+									"header": [],
+									"body": {
+										"mode": "raw",
+										"raw": "{\n    \"name\": \"Department 2\",\n    \"email\": \"Impact@subsidiary1.co\",\n    \"country\": \"United Kingdom\"\n}\n",
+										"options": {
+											"raw": {
+												"language": "json"
+											}
+										}
+									},
+									"url": {
+										"raw": "{{auth_masterpiece}}/api/v1/organizations/1/clients",
+										"host": [
+											"{{auth_masterpiece}}"
+										],
+										"path": [
+											"api",
+											"v1",
+											"organizations",
+											"1",
+											"clients"
+										]
+									}
+								},
+								"response": []
+							}
+						]
+					},
+					{
+						"name": "Users",
+						"item": [
+							{
+								"name": "Get Users",
+								"request": {
+									"auth": {
+										"type": "bearer",
+										"bearer": [
+											{
+												"key": "token",
+												"value": "{{token}}",
+												"type": "string"
+											}
+										]
+									},
+									"method": "GET",
+									"header": [],
+									"url": {
+										"raw": "{{auth_masterpiece}}/api/v1/organizations/1/users?include_roles=true&include_permissions=true",
+										"host": [
+											"{{auth_masterpiece}}"
+										],
+										"path": [
+											"api",
+											"v1",
+											"organizations",
+											"1",
+											"users"
+										],
+										"query": [
+											{
+												"key": "page",
+												"value": "1",
+												"disabled": true
+											},
+											{
+												"key": "limit",
+												"value": "100",
+												"disabled": true
+											},
+											{
+												"key": "include_roles",
+												"value": "true"
+											},
+											{
+												"key": "include_permissions",
+												"value": "true"
+											}
+										]
+									}
+								},
+								"response": []
+							},
+							{
+								"name": "Create User",
+								"request": {
+									"auth": {
+										"type": "bearer",
+										"bearer": [
+											{
+												"key": "token",
+												"value": "{{token}}",
+												"type": "string"
+											}
+										]
+									},
+									"method": "POST",
+									"header": [],
+									"body": {
+										"mode": "raw",
+										"raw": "{\n    \"name\": \"Islam Hany\",\n    \"email\": \"islam01jul2000@gmail.com\"\n}",
+										"options": {
+											"raw": {
+												"language": "json"
+											}
+										}
+									},
+									"url": {
+										"raw": "{{auth_masterpiece}}/api/v1/organizations/32/users",
+										"host": [
+											"{{auth_masterpiece}}"
+										],
+										"path": [
+											"api",
+											"v1",
+											"organizations",
+											"32",
+											"users"
+										]
+									}
+								},
+								"response": []
+							}
+						]
+					},
+					{
+						"name": "Roles",
+						"item": [
+							{
+								"name": "Get Roles",
+								"request": {
+									"auth": {
+										"type": "bearer",
+										"bearer": [
+											{
+												"key": "token",
+												"value": "{{token}}",
+												"type": "string"
+											}
+										]
+									},
+									"method": "GET",
+									"header": [],
+									"url": {
+										"raw": "{{auth_masterpiece}}/api/v1/organizations/24/roles",
+										"host": [
+											"{{auth_masterpiece}}"
+										],
+										"path": [
+											"api",
+											"v1",
+											"organizations",
+											"24",
+											"roles"
+										],
+										"query": [
+											{
+												"key": "page",
+												"value": "1",
+												"disabled": true
+											},
+											{
+												"key": "limit",
+												"value": "20",
+												"disabled": true
+											}
+										]
+									}
+								},
+								"response": []
+							},
+							{
+								"name": "Create Role",
+								"request": {
+									"auth": {
+										"type": "bearer",
+										"bearer": [
+											{
+												"key": "token",
+												"value": "{{token}}",
+												"type": "string"
+											}
+										]
+									},
+									"method": "POST",
+									"header": [],
+									"body": {
+										"mode": "raw",
+										"raw": "{\n    \"name\": \"Auditor\"\n}",
+										"options": {
+											"raw": {
+												"language": "json"
+											}
+										}
+									},
+									"url": {
+										"raw": "{{auth_masterpiece}}/api/v1/organizations/1/roles",
+										"host": [
+											"{{auth_masterpiece}}"
+										],
+										"path": [
+											"api",
+											"v1",
+											"organizations",
+											"1",
+											"roles"
+										]
+									}
+								},
+								"response": []
+							}
+						]
+					},
+					{
+						"name": "Components",
+						"item": [
+							{
+								"name": "Get Components",
+								"request": {
+									"auth": {
+										"type": "bearer",
+										"bearer": [
+											{
+												"key": "token",
+												"value": "{{token}}",
+												"type": "string"
+											}
+										]
+									},
+									"method": "GET",
+									"header": [],
+									"url": {
+										"raw": "{{auth_masterpiece}}/api/v1/organizations/1/components",
+										"host": [
+											"{{auth_masterpiece}}"
+										],
+										"path": [
+											"api",
+											"v1",
+											"organizations",
+											"1",
+											"components"
+										]
+									}
+								},
+								"response": []
+							},
+							{
+								"name": "Get Components Tree",
+								"request": {
+									"auth": {
+										"type": "bearer",
+										"bearer": [
+											{
+												"key": "token",
+												"value": "{{token}}",
+												"type": "string"
+											}
+										]
+									},
+									"method": "GET",
+									"header": [],
+									"url": {
+										"raw": "{{auth_masterpiece}}/api/v1/organizations/1/components/tree",
+										"host": [
+											"{{auth_masterpiece}}"
+										],
+										"path": [
+											"api",
+											"v1",
+											"organizations",
+											"1",
+											"components",
+											"tree"
+										]
+									}
+								},
+								"response": []
+							},
+							{
+								"name": "Update Components",
+								"request": {
+									"auth": {
+										"type": "bearer",
+										"bearer": [
+											{
+												"key": "token",
+												"value": "{{token}}",
+												"type": "string"
+											}
+										]
+									},
+									"method": "PUT",
+									"header": [],
+									"body": {
+										"mode": "raw",
+										"raw": "{\n    \"components\": [\n        1,\n        26\n    ]\n}",
+										"options": {
+											"raw": {
+												"language": "json"
+											}
+										}
+									},
+									"url": {
+										"raw": "{{auth_masterpiece}}/api/v1/organizations/33/components",
+										"host": [
+											"{{auth_masterpiece}}"
+										],
+										"path": [
+											"api",
+											"v1",
+											"organizations",
+											"33",
+											"components"
+										]
+									}
+								},
+								"response": []
+							}
+						]
+					},
+					{
+						"name": "Get Organizations",
+						"request": {
+							"auth": {
+								"type": "bearer",
+								"bearer": [
+									{
+										"key": "token",
+										"value": "{{token}}",
+										"type": "string"
+									}
+								]
+							},
+							"method": "GET",
+							"header": [],
+							"url": {
+								"raw": "{{auth_masterpiece}}/api/v1/organizations",
+								"host": [
+									"{{auth_masterpiece}}"
+								],
+								"path": [
+									"api",
+									"v1",
+									"organizations"
+								],
+								"query": [
+									{
+										"key": "page",
+										"value": "1",
+										"disabled": true
+									},
+									{
+										"key": "limit",
+										"value": "100",
+										"disabled": true
+									}
+								]
+							}
+						},
+						"response": []
+					},
+					{
+						"name": "Get Organization",
+						"request": {
+							"auth": {
+								"type": "bearer",
+								"bearer": [
+									{
+										"key": "token",
+										"value": "{{token}}",
+										"type": "string"
+									}
+								]
+							},
+							"method": "GET",
+							"header": [],
+							"url": {
+								"raw": "{{auth_masterpiece}}/api/v1/organizations/1",
+								"host": [
+									"{{auth_masterpiece}}"
+								],
+								"path": [
+									"api",
+									"v1",
+									"organizations",
+									"1"
+								]
+							}
+						},
+						"response": []
+					},
+					{
+						"name": "Get Organization Overview",
+						"request": {
+							"auth": {
+								"type": "bearer",
+								"bearer": [
+									{
+										"key": "token",
+										"value": "{{token}}",
+										"type": "string"
+									}
+								]
+							},
+							"method": "GET",
+							"header": [],
+							"url": {
+								"raw": "{{auth_masterpiece}}/api/v1/organizations/1/overview",
+								"host": [
+									"{{auth_masterpiece}}"
+								],
+								"path": [
+									"api",
+									"v1",
+									"organizations",
+									"1",
+									"overview"
+								]
+							}
+						},
+						"response": []
+					},
+					{
+						"name": "Create Organization",
+						"request": {
+							"auth": {
+								"type": "bearer",
+								"bearer": [
+									{
+										"key": "token",
+										"value": "{{token}}",
+										"type": "string"
+									}
+								]
+							},
+							"method": "POST",
+							"header": [],
+							"body": {
+								"mode": "raw",
+								"raw": "{\n    \"name\": \"Test\",\n    \"email\": \"islam01jul2000@gmail.com\",\n    \"country\": \"EG\"\n}\n",
+								"options": {
+									"raw": {
+										"language": "json"
+									}
+								}
+							},
+							"url": {
+								"raw": "{{auth_masterpiece}}/api/v1/organizations",
+								"host": [
+									"{{auth_masterpiece}}"
+								],
+								"path": [
+									"api",
+									"v1",
+									"organizations"
+								]
+							}
+						},
+						"response": []
+					},
+					{
+						"name": "Update Organization",
+						"request": {
+							"auth": {
+								"type": "bearer",
+								"bearer": [
+									{
+										"key": "token",
+										"value": "{{token}}",
+										"type": "string"
+									}
+								]
+							},
+							"method": "PATCH",
+							"header": [],
+							"body": {
+								"mode": "raw",
+								"raw": "{\n    \"name\": \"LevelUp ESG\"\n}",
+								"options": {
+									"raw": {
+										"language": "json"
+									}
+								}
+							},
+							"url": {
+								"raw": "{{auth_masterpiece}}/api/v1/organizations/1",
+								"host": [
+									"{{auth_masterpiece}}"
+								],
+								"path": [
+									"api",
+									"v1",
+									"organizations",
+									"1"
+								]
+							}
+						},
+						"response": []
+					},
+					{
+						"name": "Update Organization Logo",
+						"request": {
+							"auth": {
+								"type": "bearer",
+								"bearer": [
+									{
+										"key": "token",
+										"value": "{{token}}",
+										"type": "string"
+									}
+								]
+							},
+							"method": "PUT",
+							"header": [],
+							"body": {
+								"mode": "formdata",
+								"formdata": [
+									{
+										"key": "file",
+										"type": "file",
+										"src": "/home/islam/Downloads/circular-primary-logo-Bhujjjo5.png"
+									}
+								],
+								"options": {
+									"formdata": {
+										"language": "json"
+									}
+								}
+							},
+							"url": {
+								"raw": "{{auth_masterpiece}}/api/v1/organizations/current/logo",
+								"host": [
+									"{{auth_masterpiece}}"
+								],
+								"path": [
+									"api",
+									"v1",
+									"organizations",
+									"current",
+									"logo"
+								]
+							}
+						},
+						"response": []
+					},
+					{
+						"name": "Update Status",
+						"request": {
+							"auth": {
+								"type": "bearer",
+								"bearer": [
+									{
+										"key": "token",
+										"value": "{{token}}",
+										"type": "string"
+									}
+								]
+							},
+							"method": "PUT",
+							"header": [],
+							"body": {
+								"mode": "raw",
+								"raw": "{\n    \"status\": \"active\"\n    //\"status\": \"inactive\"\n}",
+								"options": {
+									"raw": {
+										"language": "json"
+									}
+								}
+							},
+							"url": {
+								"raw": "{{auth_masterpiece}}/api/v1/organizations/1/status",
+								"host": [
+									"{{auth_masterpiece}}"
+								],
+								"path": [
+									"api",
+									"v1",
+									"organizations",
+									"1",
+									"status"
+								]
+							}
+						},
+						"response": []
+					}
+				]
+			},
+			{
+				"name": "Departments",
+				"item": [
+					{
+						"name": "Get Departments",
+						"request": {
+							"auth": {
+								"type": "bearer",
+								"bearer": [
+									{
+										"key": "token",
+										"value": "{{token}}",
+										"type": "string"
+									}
+								]
+							},
+							"method": "GET",
+							"header": [],
+							"url": {
+								"raw": "{{auth_masterpiece}}/api/v1/departments",
+								"host": [
+									"{{auth_masterpiece}}"
+								],
+								"path": [
+									"api",
+									"v1",
+									"departments"
+								]
+							}
+						},
+						"response": []
+					},
+					{
+						"name": "Get Department",
+						"request": {
+							"auth": {
+								"type": "bearer",
+								"bearer": [
+									{
+										"key": "token",
+										"value": "{{token}}",
+										"type": "string"
+									}
+								]
+							},
+							"method": "GET",
+							"header": [],
+							"url": {
+								"raw": "{{auth_masterpiece}}/api/v1/departments/1",
+								"host": [
+									"{{auth_masterpiece}}"
+								],
+								"path": [
+									"api",
+									"v1",
+									"departments",
+									"1"
+								]
+							}
+						},
+						"response": [
+							{
+								"name": "200",
+								"originalRequest": {
+									"method": "GET",
+									"header": [],
+									"url": {
+										"raw": "{{auth_masterpiece}}/api/v1/departments/1",
+										"host": [
+											"{{auth_masterpiece}}"
+										],
+										"path": [
+											"api",
+											"v1",
+											"departments",
+											"1"
+										]
+									}
+								},
+								"status": "OK",
+								"code": 200,
+								"_postman_previewlanguage": "JSON",
+								"header": [
+									{
+										"key": "Content-Length",
+										"value": "292",
+										"type": "text"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json; charset=utf-8",
+										"type": "text"
+									},
+									{
+										"key": "Date",
+										"value": "Wed, 17 Sep 2025 12:10:06 GMT",
+										"type": "text"
+									},
+									{
+										"key": "Access-Control-Allow-Origin",
+										"value": "*",
+										"type": "text"
+									},
+									{
+										"key": "ETag",
+										"value": "W/\"124-shWGfwxF/zG1M3iUpjmpAPCRSAg\"",
+										"type": "text"
+									},
+									{
+										"key": "X-Powered-By",
+										"value": "Express",
+										"type": "text"
+									}
+								],
+								"cookie": [],
+								"body": "{\n    \"department\": {\n        \"id\": 1,\n        \"name\": \"special operation department\",\n        \"region\": null,\n        \"country\": \"Egypt\",\n        \"sectors\": [],\n        \"employees_range\": null,\n        \"locations_range\": null,\n        \"assets_range\": null,\n        \"status\": \"inactive\",\n        \"created_at\": \"2025-06-26T16:54:50.670Z\",\n        \"updated_at\": \"2025-09-14T12:44:41.068Z\",\n        \"organization_id\": 1\n    }\n}"
+							}
+						]
+					},
+					{
+						"name": "Create Department",
+						"request": {
+							"auth": {
+								"type": "bearer",
+								"bearer": [
+									{
+										"key": "token",
+										"value": "{{token}}",
+										"type": "string"
+									}
+								]
+							},
+							"method": "POST",
+							"header": [],
+							"body": {
+								"mode": "raw",
+								"raw": "{\n    \"name\": \"Department 2\",\n    \"country\": \"EG\",\n    \"organization_id\": 1\n}\n",
+								"options": {
+									"raw": {
+										"language": "json"
+									}
+								}
+							},
+							"url": {
+								"raw": "{{auth_masterpiece}}/api/v1/departments",
+								"host": [
+									"{{auth_masterpiece}}"
+								],
+								"path": [
+									"api",
+									"v1",
+									"departments"
+								]
+							}
+						},
+						"response": []
+					},
+					{
+						"name": "Update Department",
+						"request": {
+							"auth": {
+								"type": "bearer",
+								"bearer": [
+									{
+										"key": "token",
+										"value": "{{token}}",
+										"type": "string"
+									}
+								]
+							},
+							"method": "PATCH",
+							"header": [],
+							"body": {
+								"mode": "raw",
+								"raw": "{\n    \"country\": \"EG\"\n}\n",
+								"options": {
+									"raw": {
+										"language": "json"
+									}
+								}
+							},
+							"url": {
+								"raw": "{{auth_masterpiece}}/api/v1/departments/1",
+								"host": [
+									"{{auth_masterpiece}}"
+								],
+								"path": [
+									"api",
+									"v1",
+									"departments",
+									"1"
+								]
+							}
+						},
+						"response": [
+							{
+								"name": "200",
+								"originalRequest": {
+									"method": "PATCH",
+									"header": [],
+									"body": {
+										"mode": "raw",
+										"raw": "{\n    \"country\": \"EG\"\n}\n",
+										"options": {
+											"raw": {
+												"language": "json"
+											}
+										}
+									},
+									"url": {
+										"raw": "{{auth_masterpiece}}/api/v1/departments/1",
+										"host": [
+											"{{auth_masterpiece}}"
+										],
+										"path": [
+											"api",
+											"v1",
+											"departments",
+											"1"
+										]
+									}
+								},
+								"status": "OK",
+								"code": 200,
+								"_postman_previewlanguage": "JSON",
+								"header": [
+									{
+										"key": "Content-Length",
+										"value": "292",
+										"type": "text"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json; charset=utf-8",
+										"type": "text"
+									},
+									{
+										"key": "Date",
+										"value": "Wed, 17 Sep 2025 12:10:39 GMT",
+										"type": "text"
+									},
+									{
+										"key": "Access-Control-Allow-Origin",
+										"value": "*",
+										"type": "text"
+									},
+									{
+										"key": "ETag",
+										"value": "W/\"124-shWGfwxF/zG1M3iUpjmpAPCRSAg\"",
+										"type": "text"
+									},
+									{
+										"key": "X-Powered-By",
+										"value": "Express",
+										"type": "text"
+									}
+								],
+								"cookie": [],
+								"body": "{\n    \"department\": {\n        \"id\": 1,\n        \"name\": \"special operation department\",\n        \"region\": null,\n        \"country\": \"Egypt\",\n        \"sectors\": [],\n        \"employees_range\": null,\n        \"locations_range\": null,\n        \"assets_range\": null,\n        \"status\": \"inactive\",\n        \"created_at\": \"2025-06-26T16:54:50.670Z\",\n        \"updated_at\": \"2025-09-14T12:44:41.068Z\",\n        \"organization_id\": 1\n    }\n}"
+							}
+						]
+					},
+					{
+						"name": "Update Department Status",
+						"request": {
+							"auth": {
+								"type": "bearer",
+								"bearer": [
+									{
+										"key": "token",
+										"value": "{{token}}",
+										"type": "string"
+									}
+								]
+							},
+							"method": "PUT",
+							"header": [],
+							"body": {
+								"mode": "raw",
+								"raw": "{\n    \"status\": \"active\"\n}\n",
+								"options": {
+									"raw": {
+										"language": "json"
+									}
+								}
+							},
+							"url": {
+								"raw": "{{auth_masterpiece}}/api/v1/departments/1/status",
+								"host": [
+									"{{auth_masterpiece}}"
+								],
+								"path": [
+									"api",
+									"v1",
+									"departments",
+									"1",
+									"status"
+								]
+							}
+						},
+						"response": [
+							{
+								"name": "200",
+								"originalRequest": {
+									"method": "PUT",
+									"header": [],
+									"body": {
+										"mode": "raw",
+										"raw": "{\n    \"status\": \"active\"\n}\n",
+										"options": {
+											"raw": {
+												"language": "json"
+											}
+										}
+									},
+									"url": {
+										"raw": "{{auth_masterpiece}}/api/v1/departments/1/status",
+										"host": [
+											"{{auth_masterpiece}}"
+										],
+										"path": [
+											"api",
+											"v1",
+											"departments",
+											"1",
+											"status"
+										]
+									}
+								},
+								"status": "OK",
+								"code": 200,
+								"_postman_previewlanguage": "JSON",
+								"header": [
+									{
+										"key": "Content-Length",
+										"value": "290",
+										"type": "text"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json; charset=utf-8",
+										"type": "text"
+									},
+									{
+										"key": "Date",
+										"value": "Wed, 17 Sep 2025 12:11:13 GMT",
+										"type": "text"
+									},
+									{
+										"key": "Access-Control-Allow-Origin",
+										"value": "*",
+										"type": "text"
+									},
+									{
+										"key": "ETag",
+										"value": "W/\"122-PNYVAbErkA0o/j3Y9cDFSNiXH98\"",
+										"type": "text"
+									},
+									{
+										"key": "X-Powered-By",
+										"value": "Express",
+										"type": "text"
+									}
+								],
+								"cookie": [],
+								"body": "{\n    \"department\": {\n        \"id\": 1,\n        \"name\": \"special operation department\",\n        \"region\": null,\n        \"country\": \"Egypt\",\n        \"sectors\": [],\n        \"employees_range\": null,\n        \"locations_range\": null,\n        \"assets_range\": null,\n        \"status\": \"active\",\n        \"created_at\": \"2025-06-26T16:54:50.670Z\",\n        \"updated_at\": \"2025-09-17T12:11:13.680Z\",\n        \"organization_id\": 1\n    }\n}"
+							}
+						]
+					}
+				]
+			},
+			{
+				"name": "External Parties",
+				"item": [
+					{
+						"name": "Get External Parties",
+						"request": {
+							"auth": {
+								"type": "bearer",
+								"bearer": [
+									{
+										"key": "token",
+										"value": "{{token}}",
+										"type": "string"
+									}
+								]
+							},
+							"method": "GET",
+							"header": [],
+							"url": {
+								"raw": "{{auth_masterpiece}}/api/v1/external-parties",
+								"host": [
+									"{{auth_masterpiece}}"
+								],
+								"path": [
+									"api",
+									"v1",
+									"external-parties"
+								]
+							}
+						},
+						"response": []
+					},
+					{
+						"name": "Get External Party",
+						"request": {
+							"auth": {
+								"type": "bearer",
+								"bearer": [
+									{
+										"key": "token",
+										"value": "{{token}}",
+										"type": "string"
+									}
+								]
+							},
+							"method": "GET",
+							"header": [],
+							"url": {
+								"raw": "{{auth_masterpiece}}/api/v1/external-parties/3",
+								"host": [
+									"{{auth_masterpiece}}"
+								],
+								"path": [
+									"api",
+									"v1",
+									"external-parties",
+									"3"
+								]
+							}
+						},
+						"response": []
+					},
+					{
+						"name": "Create External Party",
+						"request": {
+							"auth": {
+								"type": "bearer",
+								"bearer": [
+									{
+										"key": "token",
+										"value": "{{token}}",
+										"type": "string"
+									}
+								]
+							},
+							"method": "POST",
+							"header": [],
+							"body": {
+								"mode": "raw",
+								"raw": "{\n    \"name\": \"External Party 1\",\n    \"email\": \"islam01jul2000@gmail.com\",\n    \"organization_id\": 1\n}\n",
+								"options": {
+									"raw": {
+										"language": "json"
+									}
+								}
+							},
+							"url": {
+								"raw": "{{auth_masterpiece}}/api/v1/external-parties",
+								"host": [
+									"{{auth_masterpiece}}"
+								],
+								"path": [
+									"api",
+									"v1",
+									"external-parties"
+								]
+							}
+						},
+						"response": []
+					},
+					{
+						"name": "Update External Party",
+						"request": {
+							"auth": {
+								"type": "bearer",
+								"bearer": [
+									{
+										"key": "token",
+										"value": "{{token}}",
+										"type": "string"
+									}
+								]
+							},
+							"method": "PATCH",
+							"header": [],
+							"body": {
+								"mode": "raw",
+								"raw": "{\n    \"name\": \"External Party\"\n}\n",
+								"options": {
+									"raw": {
+										"language": "json"
+									}
+								}
+							},
+							"url": {
+								"raw": "{{auth_masterpiece}}/api/v1/external-parties/3",
+								"host": [
+									"{{auth_masterpiece}}"
+								],
+								"path": [
+									"api",
+									"v1",
+									"external-parties",
+									"3"
+								]
+							}
+						},
+						"response": []
+					},
+					{
+						"name": "Update  External Party Status",
+						"request": {
+							"auth": {
+								"type": "bearer",
+								"bearer": [
+									{
+										"key": "token",
+										"value": "{{token}}",
+										"type": "string"
+									}
+								]
+							},
+							"method": "PUT",
+							"header": [],
+							"body": {
+								"mode": "raw",
+								"raw": "{\n    \"status\": \"inactive\"\n}\n",
+								"options": {
+									"raw": {
+										"language": "json"
+									}
+								}
+							},
+							"url": {
+								"raw": "{{auth_masterpiece}}/api/v1/external-parties/3/status",
+								"host": [
+									"{{auth_masterpiece}}"
+								],
+								"path": [
+									"api",
+									"v1",
+									"external-parties",
+									"3",
+									"status"
+								]
+							}
+						},
+						"response": []
+					},
+					{
+						"name": "Delete External Party",
+						"request": {
+							"auth": {
+								"type": "bearer",
+								"bearer": [
+									{
+										"key": "token",
+										"value": "{{token}}",
+										"type": "string"
+									}
+								]
+							},
+							"method": "DELETE",
+							"header": [],
+							"body": {
+								"mode": "raw",
+								"raw": "{\n    \"status\": \"inactive\"\n}\n",
+								"options": {
+									"raw": {
+										"language": "json"
+									}
+								}
+							},
+							"url": {
+								"raw": "{{auth_masterpiece}}/api/v1/external-parties/3",
+								"host": [
+									"{{auth_masterpiece}}"
+								],
+								"path": [
+									"api",
+									"v1",
+									"external-parties",
+									"3"
+								]
+							}
+						},
+						"response": []
+					}
+				]
+			},
+			{
+				"name": "Clients",
+				"item": [
+					{
+						"name": "Permissions",
+						"item": [
+							{
+								"name": "Get Permissions",
+								"protocolProfileBehavior": {
+									"disableBodyPruning": true
+								},
+								"request": {
+									"auth": {
+										"type": "bearer",
+										"bearer": [
+											{
+												"key": "token",
+												"value": "{{token}}",
+												"type": "string"
+											}
+										]
+									},
+									"method": "GET",
+									"header": [],
+									"body": {
+										"mode": "raw",
+										"raw": "{\n    \"permissions\": [\n        {\n            \"id\": 1,\n            \"scope\": \"platform\"\n        },\n        {\n            \"id\": 3,\n            \"scope\": \"platform\"\n        }\n    ]\n}",
+										"options": {
+											"raw": {
+												"language": "json"
+											}
+										}
+									},
+									"url": {
+										"raw": "{{auth_masterpiece}}/api/v1/clients/YjZjNDllNDItNmEzNi00Mzk1LTgwNTctMjhkYjc5NDZjY2Y4/permissions",
+										"host": [
+											"{{auth_masterpiece}}"
+										],
+										"path": [
+											"api",
+											"v1",
+											"clients",
+											"YjZjNDllNDItNmEzNi00Mzk1LTgwNTctMjhkYjc5NDZjY2Y4",
+											"permissions"
+										]
+									}
+								},
+								"response": []
+							},
+							{
+								"name": "Update Permissions",
+								"request": {
+									"auth": {
+										"type": "bearer",
+										"bearer": [
+											{
+												"key": "token",
+												"value": "{{token}}",
+												"type": "string"
+											}
+										]
+									},
+									"method": "PUT",
+									"header": [],
+									"body": {
+										"mode": "raw",
+										"raw": "{\n    \"permissions\": [\n        {\n            \"id\": 7,\n            \"scope\": \"platform\"\n        },\n        {\n            \"id\": 8,\n            \"scope\": \"platform\"\n        },\n        {\n            \"id\": 15,\n            \"scope\": \"platform\"\n        },\n        {\n            \"id\": 16,\n            \"scope\": \"platform\"\n        },\n        {\n            \"id\": 17,\n            \"scope\": \"platform\"\n        },\n        {\n            \"id\": 18,\n            \"scope\": \"platform\"\n        }\n    ]\n}",
+										"options": {
+											"raw": {
+												"language": "json"
+											}
+										}
+									},
+									"url": {
+										"raw": "{{auth_masterpiece}}/api/v1/clients/YjZjNDllNDItNmEzNi00Mzk1LTgwNTctMjhkYjc5NDZjY2Y4/permissions",
+										"host": [
+											"{{auth_masterpiece}}"
+										],
+										"path": [
+											"api",
+											"v1",
+											"clients",
+											"YjZjNDllNDItNmEzNi00Mzk1LTgwNTctMjhkYjc5NDZjY2Y4",
+											"permissions"
+										]
+									}
+								},
+								"response": []
+							}
+						]
+					},
+					{
+						"name": "Get Clients",
+						"request": {
+							"auth": {
+								"type": "bearer",
+								"bearer": [
+									{
+										"key": "token",
+										"value": "{{token}}",
+										"type": "string"
+									}
+								]
+							},
+							"method": "GET",
+							"header": [],
+							"url": {
+								"raw": "{{auth_masterpiece}}/api/v1/clients",
+								"host": [
+									"{{auth_masterpiece}}"
+								],
+								"path": [
+									"api",
+									"v1",
+									"clients"
+								]
+							}
+						},
+						"response": []
+					},
+					{
+						"name": "Get Client",
+						"request": {
+							"auth": {
+								"type": "bearer",
+								"bearer": [
+									{
+										"key": "token",
+										"value": "{{token}}",
+										"type": "string"
+									}
+								]
+							},
+							"method": "GET",
+							"header": [],
+							"url": {
+								"raw": "{{auth_masterpiece}}/api/v1/clients/OWZmZjM0M2QtMDMxZC00MjJlLWJhMzUtYTA2NzdmMmRhOWRj",
+								"host": [
+									"{{auth_masterpiece}}"
+								],
+								"path": [
+									"api",
+									"v1",
+									"clients",
+									"OWZmZjM0M2QtMDMxZC00MjJlLWJhMzUtYTA2NzdmMmRhOWRj"
+								]
+							}
+						},
+						"response": []
+					},
+					{
+						"name": "Create Client",
+						"request": {
+							"auth": {
+								"type": "bearer",
+								"bearer": [
+									{
+										"key": "token",
+										"value": "{{token}}",
+										"type": "string"
+									}
+								]
+							},
+							"method": "POST",
+							"header": [],
+							"body": {
+								"mode": "raw",
+								"raw": "{\n    \"name\": \"Data Validation\",\n    \"organization_id\": 1\n}",
+								"options": {
+									"raw": {
+										"language": "json"
+									}
+								}
+							},
+							"url": {
+								"raw": "{{auth_masterpiece}}/api/v1/clients",
+								"host": [
+									"{{auth_masterpiece}}"
+								],
+								"path": [
+									"api",
+									"v1",
+									"clients"
+								]
+							}
+						},
+						"response": []
+					},
+					{
+						"name": "Update Client",
+						"request": {
+							"auth": {
+								"type": "bearer",
+								"bearer": [
+									{
+										"key": "token",
+										"value": "{{token}}",
+										"type": "string"
+									}
+								]
+							},
+							"method": "PATCH",
+							"header": [],
+							"body": {
+								"mode": "raw",
+								"raw": "{\n    \"name\": \"Task System\"\n}",
+								"options": {
+									"raw": {
+										"language": "json"
+									}
+								}
+							},
+							"url": {
+								"raw": "{{auth_masterpiece}}/api/v1/clients/OWZmZjM0M2QtMDMxZC00MjJlLWJhMzUtYTA2NzdmMmRhOWRj",
+								"host": [
+									"{{auth_masterpiece}}"
+								],
+								"path": [
+									"api",
+									"v1",
+									"clients",
+									"OWZmZjM0M2QtMDMxZC00MjJlLWJhMzUtYTA2NzdmMmRhOWRj"
+								]
+							}
+						},
+						"response": []
+					},
+					{
+						"name": "Update Status",
+						"request": {
+							"auth": {
+								"type": "bearer",
+								"bearer": [
+									{
+										"key": "token",
+										"value": "{{token}}",
+										"type": "string"
+									}
+								]
+							},
+							"method": "PUT",
+							"header": [],
+							"body": {
+								"mode": "raw",
+								"raw": "{\n    \"status\": \"active\"\n}",
+								"options": {
+									"raw": {
+										"language": "json"
+									}
+								}
+							},
+							"url": {
+								"raw": "{{auth_masterpiece}}/api/v1/clients/HENCahOHojlQOzwc0X_LFd76jhwBAkGACkvK-SjBRso/status",
+								"host": [
+									"{{auth_masterpiece}}"
+								],
+								"path": [
+									"api",
+									"v1",
+									"clients",
+									"HENCahOHojlQOzwc0X_LFd76jhwBAkGACkvK-SjBRso",
+									"status"
+								]
+							}
+						},
+						"response": []
+					},
+					{
+						"name": "Regenerate Secret",
+						"request": {
+							"auth": {
+								"type": "bearer",
+								"bearer": [
+									{
+										"key": "token",
+										"value": "{{token}}",
+										"type": "string"
+									}
+								]
+							},
+							"method": "PUT",
+							"header": [],
+							"url": {
+								"raw": "{{auth_masterpiece}}/api/v1/clients/NTFmMzI5ZjYtMDQ2MC00NDFmLWI4ZWYtOGU2YmVkMDcyYWQ0/secret",
+								"host": [
+									"{{auth_masterpiece}}"
+								],
+								"path": [
+									"api",
+									"v1",
+									"clients",
+									"NTFmMzI5ZjYtMDQ2MC00NDFmLWI4ZWYtOGU2YmVkMDcyYWQ0",
+									"secret"
+								]
+							}
+						},
+						"response": []
+					}
+				]
+			},
+			{
+				"name": "Users",
+				"item": [
+					{
+						"name": "Roles",
+						"item": [
+							{
+								"name": "Get Roles",
+								"request": {
+									"auth": {
+										"type": "bearer",
+										"bearer": [
+											{
+												"key": "token",
+												"value": "{{token}}",
+												"type": "string"
+											}
+										]
+									},
+									"method": "GET",
+									"header": [],
+									"url": {
+										"raw": "{{auth_masterpiece}}/api/v1/users/48/roles",
+										"host": [
+											"{{auth_masterpiece}}"
+										],
+										"path": [
+											"api",
+											"v1",
+											"users",
+											"48",
+											"roles"
+										]
+									}
+								},
+								"response": []
+							},
+							{
+								"name": "Update Roles",
+								"request": {
+									"auth": {
+										"type": "bearer",
+										"bearer": [
+											{
+												"key": "token",
+												"value": "{{token}}",
+												"type": "string"
+											}
+										]
+									},
+									"method": "PUT",
+									"header": [],
+									"body": {
+										"mode": "raw",
+										"raw": "{\n    \"roles\": [\n        1,\n        3\n    ]\n}",
+										"options": {
+											"raw": {
+												"language": "json"
+											}
+										}
+									},
+									"url": {
+										"raw": "{{auth_masterpiece}}/api/v1/users/25/roles",
+										"host": [
+											"{{auth_masterpiece}}"
+										],
+										"path": [
+											"api",
+											"v1",
+											"users",
+											"25",
+											"roles"
+										]
+									}
+								},
+								"response": []
+							}
+						]
+					},
+					{
+						"name": "Permissions",
+						"item": [
+							{
+								"name": "Get Permissions",
+								"request": {
+									"auth": {
+										"type": "bearer",
+										"bearer": [
+											{
+												"key": "token",
+												"value": "{{token}}",
+												"type": "string"
+											}
+										]
+									},
+									"method": "GET",
+									"header": [],
+									"url": {
+										"raw": "{{auth_masterpiece}}/api/v1/users/48/permissions",
+										"host": [
+											"{{auth_masterpiece}}"
+										],
+										"path": [
+											"api",
+											"v1",
+											"users",
+											"48",
+											"permissions"
+										]
+									}
+								},
+								"response": []
+							}
+						]
+					},
+					{
+						"name": "Get Users",
+						"request": {
+							"auth": {
+								"type": "bearer",
+								"bearer": [
+									{
+										"key": "token",
+										"value": "{{token}}",
+										"type": "string"
+									}
+								]
+							},
+							"method": "GET",
+							"header": [],
+							"url": {
+								"raw": "{{auth_masterpiece}}/api/v1/users?limit=100&include_roles=true&search=You&include_permissions=true",
+								"host": [
+									"{{auth_masterpiece}}"
+								],
+								"path": [
+									"api",
+									"v1",
+									"users"
+								],
+								"query": [
+									{
+										"key": "page",
+										"value": "1",
+										"disabled": true
+									},
+									{
+										"key": "limit",
+										"value": "100"
+									},
+									{
+										"key": "include_roles",
+										"value": "true"
+									},
+									{
+										"key": "search",
+										"value": "You"
+									},
+									{
+										"key": "include_permissions",
+										"value": "true"
+									}
+								]
+							}
+						},
+						"response": []
+					},
+					{
+						"name": "Get User",
+						"request": {
+							"auth": {
+								"type": "bearer",
+								"bearer": [
+									{
+										"key": "token",
+										"value": "{{token}}",
+										"type": "string"
+									}
+								]
+							},
+							"method": "GET",
+							"header": [],
+							"url": {
+								"raw": "{{auth_masterpiece}}/api/v1/users/16?include_roles=true&include_permissions=true",
+								"host": [
+									"{{auth_masterpiece}}"
+								],
+								"path": [
+									"api",
+									"v1",
+									"users",
+									"16"
+								],
+								"query": [
+									{
+										"key": "include_roles",
+										"value": "true"
+									},
+									{
+										"key": "include_permissions",
+										"value": "true"
+									},
+									{
+										"key": "include_organization",
+										"value": "true",
+										"disabled": true
+									}
+								]
+							}
+						},
+						"response": []
+					},
+					{
+						"name": "Create User",
+						"request": {
+							"auth": {
+								"type": "bearer",
+								"bearer": [
+									{
+										"key": "token",
+										"value": "{{token}}",
+										"type": "string"
+									}
+								]
+							},
+							"method": "POST",
+							"header": [],
+							"body": {
+								"mode": "raw",
+								"raw": "{\n    \"name\": \"Aya Marei\",\n    \"email\": \"aya.marei@levelupesg.co\",\n    \"organization_id\": 1\n}",
+								"options": {
+									"raw": {
+										"language": "json"
+									}
+								}
+							},
+							"url": {
+								"raw": "{{auth_masterpiece}}/api/v1/users",
+								"host": [
+									"{{auth_masterpiece}}"
+								],
+								"path": [
+									"api",
+									"v1",
+									"users"
+								]
+							}
+						},
+						"response": []
+					},
+					{
+						"name": "Update User",
+						"request": {
+							"auth": {
+								"type": "bearer",
+								"bearer": [
+									{
+										"key": "token",
+										"value": "{{token}}",
+										"type": "string"
+									}
+								]
+							},
+							"method": "PATCH",
+							"header": [],
+							"body": {
+								"mode": "raw",
+								"raw": "{\n    \"about\": \"Backend Software Engineer with experience in building scalable and efficient systems. Completed the ALX Software Engineering Program and has one year of professional experience developing APIs and server-side applications.\"\n}",
+								"options": {
+									"raw": {
+										"language": "json"
+									}
+								}
+							},
+							"url": {
+								"raw": "{{auth_masterpiece}}/api/v1/users/51",
+								"host": [
+									"{{auth_masterpiece}}"
+								],
+								"path": [
+									"api",
+									"v1",
+									"users",
+									"51"
+								]
+							}
+						},
+						"response": []
+					},
+					{
+						"name": "Update Settings",
+						"request": {
+							"auth": {
+								"type": "bearer",
+								"bearer": [
+									{
+										"key": "token",
+										"value": "{{token}}",
+										"type": "string"
+									}
+								]
+							},
+							"method": "PUT",
+							"header": [],
+							"body": {
+								"mode": "raw",
+								"raw": "{\n    \"settings\": {\n        \"two_factor_authentication\": false\n    }\n}",
+								"options": {
+									"raw": {
+										"language": "json"
+									}
+								}
+							},
+							"url": {
+								"raw": "{{auth_masterpiece}}/api/v1/users/51/settings",
+								"host": [
+									"{{auth_masterpiece}}"
+								],
+								"path": [
+									"api",
+									"v1",
+									"users",
+									"51",
+									"settings"
+								]
+							}
+						},
+						"response": []
+					},
+					{
+						"name": "Update Status",
+						"request": {
+							"auth": {
+								"type": "bearer",
+								"bearer": [
+									{
+										"key": "token",
+										"value": "{{token}}",
+										"type": "string"
+									}
+								]
+							},
+							"method": "PUT",
+							"header": [],
+							"body": {
+								"mode": "raw",
+								"raw": "{\n    \"status\": \"active\"\n    //\"status\": \"inactive\"\n}",
+								"options": {
+									"raw": {
+										"language": "json"
+									}
+								}
+							},
+							"url": {
+								"raw": "{{auth_masterpiece}}/api/v1/users/51/status",
+								"host": [
+									"{{auth_masterpiece}}"
+								],
+								"path": [
+									"api",
+									"v1",
+									"users",
+									"51",
+									"status"
+								]
+							}
+						},
+						"response": []
+					},
+					{
+						"name": "Delete User",
+						"request": {
+							"auth": {
+								"type": "bearer",
+								"bearer": [
+									{
+										"key": "token",
+										"value": "{{token}}",
+										"type": "string"
+									}
+								]
+							},
+							"method": "DELETE",
+							"header": [],
+							"url": {
+								"raw": "{{auth_masterpiece}}/api/v1/users/108",
+								"host": [
+									"{{auth_masterpiece}}"
+								],
+								"path": [
+									"api",
+									"v1",
+									"users",
+									"108"
+								]
+							}
+						},
+						"response": []
+					}
+				]
+			},
+			{
+				"name": "Roles",
+				"item": [
+					{
+						"name": "Permissions",
+						"item": [
+							{
+								"name": "Get Permissions",
+								"request": {
+									"auth": {
+										"type": "bearer",
+										"bearer": [
+											{
+												"key": "token",
+												"value": "{{token}}",
+												"type": "string"
+											}
+										]
+									},
+									"method": "GET",
+									"header": [],
+									"url": {
+										"raw": "{{auth_masterpiece}}/api/v1/roles/26/permissions",
+										"host": [
+											"{{auth_masterpiece}}"
+										],
+										"path": [
+											"api",
+											"v1",
+											"roles",
+											"26",
+											"permissions"
+										]
+									}
+								},
+								"response": []
+							},
+							{
+								"name": "Update Permissions",
+								"request": {
+									"auth": {
+										"type": "bearer",
+										"bearer": [
+											{
+												"key": "token",
+												"value": "{{token}}",
+												"type": "string"
+											}
+										]
+									},
+									"method": "PUT",
+									"header": [],
+									"body": {
+										"mode": "raw",
+										"raw": "// {\n//     \"permissions\": [\n//         {\n//             \"id\": 1,\n//             \"scope\": \"tenant\"\n//         },\n//         {\n//             \"id\": 2,\n//             \"scope\": \"tenant\"\n//         },\n//         {\n//             \"id\": 3,\n//             \"scope\": \"tenant\"\n//         },\n//         {\n//             \"id\": 4,\n//             \"scope\": \"tenant\"\n//         },\n//         {\n//             \"id\": 5,\n//             \"scope\": \"tenant\"\n//         },\n//         {\n//             \"id\": 6,\n//             \"scope\": \"tenant\"\n//         },\n//         {\n//             \"id\": 7,\n//             \"scope\": \"tenant\"\n//         },\n//         {\n//             \"id\": 8,\n//             \"scope\": \"tenant\"\n//         },\n//         {\n//             \"id\": 9,\n//             \"scope\": \"tenant\"\n//         },\n//         {\n//             \"id\": 10,\n//             \"scope\": \"tenant\"\n//         },\n//         {\n//             \"id\": 11,\n//             \"scope\": \"tenant\"\n//         },\n//         {\n//             \"id\": 12,\n//             \"scope\": \"tenant\"\n//         },\n//         {\n//             \"id\": 13,\n//             \"scope\": \"tenant\"\n//         },\n//         {\n//             \"id\": 14,\n//             \"scope\": \"tenant\"\n//         },\n//         {\n//             \"id\": 15,\n//             \"scope\": \"tenant\"\n//         },\n//         {\n//             \"id\": 16,\n//             \"scope\": \"tenant\"\n//         },\n//         {\n//             \"id\": 17,\n//             \"scope\": \"tenant\"\n//         },\n//         {\n//             \"id\": 18,\n//             \"scope\": \"tenant\"\n//         },\n//         {\n//             \"id\": 19,\n//             \"scope\": \"tenant\"\n//         },\n//         {\n//             \"id\": 20,\n//             \"scope\": \"tenant\"\n//         },\n//         {\n//             \"id\": 21,\n//             \"scope\": \"tenant\"\n//         },\n//         {\n//             \"id\": 25,\n//             \"scope\": \"tenant\"\n//         },\n//         {\n//             \"id\": 26,\n//             \"scope\": \"tenant\"\n//         },\n//         {\n//             \"id\": 27,\n//             \"scope\": \"tenant\"\n//         }\n//     ]\n// }\n{\n    \"permissions\": [\n        {\n            \"id\": 25,\n            \"scope\": \"tenant\"\n        },\n        {\n            \"id\": 27,\n            \"scope\": \"tenant\"\n        }\n    ]\n}",
+										"options": {
+											"raw": {
+												"language": "json"
+											}
+										}
+									},
+									"url": {
+										"raw": "{{auth_masterpiece}}/api/v1/roles/52/permissions",
+										"host": [
+											"{{auth_masterpiece}}"
+										],
+										"path": [
+											"api",
+											"v1",
+											"roles",
+											"52",
+											"permissions"
+										]
+									}
+								},
+								"response": []
+							}
+						]
+					},
+					{
+						"name": "Get Roles",
+						"request": {
+							"auth": {
+								"type": "bearer",
+								"bearer": [
+									{
+										"key": "token",
+										"value": "{{token}}",
+										"type": "string"
+									}
+								]
+							},
+							"method": "GET",
+							"header": [],
+							"url": {
+								"raw": "{{auth_masterpiece}}/api/v1/roles",
+								"host": [
+									"{{auth_masterpiece}}"
+								],
+								"path": [
+									"api",
+									"v1",
+									"roles"
+								],
+								"query": [
+									{
+										"key": "page",
+										"value": "1",
+										"disabled": true
+									},
+									{
+										"key": "limit",
+										"value": "100",
+										"disabled": true
+									}
+								]
+							}
+						},
+						"response": []
+					},
+					{
+						"name": "Get Role",
+						"request": {
+							"auth": {
+								"type": "bearer",
+								"bearer": [
+									{
+										"key": "token",
+										"value": "{{token}}",
+										"type": "string"
+									}
+								]
+							},
+							"method": "GET",
+							"header": [],
+							"url": {
+								"raw": "{{auth_masterpiece}}/api/v1/roles/1?include_permissions=true",
+								"host": [
+									"{{auth_masterpiece}}"
+								],
+								"path": [
+									"api",
+									"v1",
+									"roles",
+									"1"
+								],
+								"query": [
+									{
+										"key": "include_permissions",
+										"value": "true"
+									}
+								]
+							}
+						},
+						"response": []
+					},
+					{
+						"name": "Create Role",
+						"request": {
+							"auth": {
+								"type": "bearer",
+								"bearer": [
+									{
+										"key": "token",
+										"value": "{{token}}",
+										"type": "string"
+									}
+								]
+							},
+							"method": "POST",
+							"header": [],
+							"body": {
+								"mode": "raw",
+								"raw": "{\n    \"name\": \"HR\",\n    \"organization_id\": 1\n}",
+								"options": {
+									"raw": {
+										"language": "json"
+									}
+								}
+							},
+							"url": {
+								"raw": "{{auth_masterpiece}}/api/v1/roles",
+								"host": [
+									"{{auth_masterpiece}}"
+								],
+								"path": [
+									"api",
+									"v1",
+									"roles"
+								]
+							}
+						},
+						"response": []
+					},
+					{
+						"name": "Update Role",
+						"request": {
+							"auth": {
+								"type": "bearer",
+								"bearer": [
+									{
+										"key": "token",
+										"value": "{{token}}",
+										"type": "string"
+									}
+								]
+							},
+							"method": "PATCH",
+							"header": [],
+							"body": {
+								"mode": "raw",
+								"raw": "{\n    \"name\": \"Aduitor\"\n}",
+								"options": {
+									"raw": {
+										"language": "json"
+									}
+								}
+							},
+							"url": {
+								"raw": "{{auth_masterpiece}}/api/v1/roles/26",
+								"host": [
+									"{{auth_masterpiece}}"
+								],
+								"path": [
+									"api",
+									"v1",
+									"roles",
+									"26"
+								]
+							}
+						},
+						"response": []
+					},
+					{
+						"name": "Update Status",
+						"request": {
+							"auth": {
+								"type": "bearer",
+								"bearer": [
+									{
+										"key": "token",
+										"value": "{{token}}",
+										"type": "string"
+									}
+								]
+							},
+							"method": "PUT",
+							"header": [],
+							"body": {
+								"mode": "raw",
+								"raw": "{\n    \"status\": \"active\"\n    //\"status\": \"inactive\"\n}",
+								"options": {
+									"raw": {
+										"language": "json"
+									}
+								}
+							},
+							"url": {
+								"raw": "{{auth_masterpiece}}/api/v1/roles/26/status",
+								"host": [
+									"{{auth_masterpiece}}"
+								],
+								"path": [
+									"api",
+									"v1",
+									"roles",
+									"26",
+									"status"
+								]
+							}
+						},
+						"response": []
+					}
+				]
+			},
+			{
+				"name": "Components",
+				"item": [
+					{
+						"name": "Permissions",
+						"item": [
+							{
+								"name": "Get Permissions",
+								"request": {
+									"auth": {
+										"type": "bearer",
+										"bearer": [
+											{
+												"key": "token",
+												"value": "{{token}}",
+												"type": "string"
+											}
+										]
+									},
+									"method": "GET",
+									"header": [],
+									"url": {
+										"raw": "{{auth_masterpiece}}/api/v1/components/3/permissions",
+										"host": [
+											"{{auth_masterpiece}}"
+										],
+										"path": [
+											"api",
+											"v1",
+											"components",
+											"3",
+											"permissions"
+										]
+									}
+								},
+								"response": []
+							},
+							{
+								"name": "Create Permission",
+								"request": {
+									"auth": {
+										"type": "bearer",
+										"bearer": [
+											{
+												"key": "token",
+												"value": "{{token}}",
+												"type": "string"
+											}
+										]
+									},
+									"method": "POST",
+									"header": [],
+									"body": {
+										"mode": "raw",
+										"raw": "{\n  \"name\": \"Contribute to Policies\"\n}\n",
+										"options": {
+											"raw": {
+												"language": "json"
+											}
+										}
+									},
+									"url": {
+										"raw": "{{auth_masterpiece}}/api/v1/components/42/permissions",
+										"host": [
+											"{{auth_masterpiece}}"
+										],
+										"path": [
+											"api",
+											"v1",
+											"components",
+											"42",
+											"permissions"
+										]
+									}
+								},
+								"response": []
+							}
+						]
+					},
+					{
+						"name": "Children",
+						"item": [
+							{
+								"name": "Get Children",
+								"request": {
+									"auth": {
+										"type": "bearer",
+										"bearer": [
+											{
+												"key": "token",
+												"value": "{{token}}",
+												"type": "string"
+											}
+										]
+									},
+									"method": "GET",
+									"header": [],
+									"url": {
+										"raw": "{{auth_masterpiece}}/api/v1/components/3/children",
+										"host": [
+											"{{auth_masterpiece}}"
+										],
+										"path": [
+											"api",
+											"v1",
+											"components",
+											"3",
+											"children"
+										]
+									}
+								},
+								"response": []
+							},
+							{
+								"name": "Create Child",
+								"request": {
+									"auth": {
+										"type": "bearer",
+										"bearer": [
+											{
+												"key": "token",
+												"value": "{{token}}",
+												"type": "string"
+											}
+										]
+									},
+									"method": "POST",
+									"header": [],
+									"body": {
+										"mode": "raw",
+										"raw": "{\n    \"name\": \"DocVault\"\n}",
+										"options": {
+											"raw": {
+												"language": "json"
+											}
+										}
+									},
+									"url": {
+										"raw": "{{auth_masterpiece}}/api/v1/components/3/children",
+										"host": [
+											"{{auth_masterpiece}}"
+										],
+										"path": [
+											"api",
+											"v1",
+											"components",
+											"3",
+											"children"
+										]
+									}
+								},
+								"response": []
+							}
+						]
+					},
+					{
+						"name": "Get Components",
+						"request": {
+							"auth": {
+								"type": "bearer",
+								"bearer": [
+									{
+										"key": "token",
+										"value": "{{token}}",
+										"type": "string"
+									}
+								]
+							},
+							"method": "GET",
+							"header": [],
+							"url": {
+								"raw": "{{auth_masterpiece}}/api/v1/components",
+								"host": [
+									"{{auth_masterpiece}}"
+								],
+								"path": [
+									"api",
+									"v1",
+									"components"
+								]
+							}
+						},
+						"response": []
+					},
+					{
+						"name": "Get Components Tree",
+						"request": {
+							"auth": {
+								"type": "bearer",
+								"bearer": [
+									{
+										"key": "token",
+										"value": "{{token}}",
+										"type": "string"
+									}
+								]
+							},
+							"method": "GET",
+							"header": [],
+							"url": {
+								"raw": "{{auth_masterpiece}}/api/v1/components/tree",
+								"host": [
+									"{{auth_masterpiece}}"
+								],
+								"path": [
+									"api",
+									"v1",
+									"components",
+									"tree"
+								]
+							}
+						},
+						"response": []
+					},
+					{
+						"name": "Get Component",
+						"request": {
+							"auth": {
+								"type": "bearer",
+								"bearer": [
+									{
+										"key": "token",
+										"value": "{{token}}",
+										"type": "string"
+									}
+								]
+							},
+							"method": "GET",
+							"header": [],
+							"url": {
+								"raw": "{{auth_masterpiece}}/api/v1/components/9",
+								"host": [
+									"{{auth_masterpiece}}"
+								],
+								"path": [
+									"api",
+									"v1",
+									"components",
+									"9"
+								]
+							}
+						},
+						"response": []
+					},
+					{
+						"name": "Create Component",
+						"request": {
+							"auth": {
+								"type": "bearer",
+								"bearer": [
+									{
+										"key": "token",
+										"value": "{{token}}",
+										"type": "string"
+									}
+								]
+							},
+							"method": "POST",
+							"header": [],
+							"body": {
+								"mode": "raw",
+								"raw": "{\n    \"name\": \"Board Governance\",\n    \"parent_id\": 15\n}",
+								"options": {
+									"raw": {
+										"language": "json"
+									}
+								}
+							},
+							"url": {
+								"raw": "{{auth_masterpiece}}/api/v1/components",
+								"host": [
+									"{{auth_masterpiece}}"
+								],
+								"path": [
+									"api",
+									"v1",
+									"components"
+								]
+							}
+						},
+						"response": []
+					},
+					{
+						"name": "Update Component",
+						"request": {
+							"auth": {
+								"type": "bearer",
+								"bearer": [
+									{
+										"key": "token",
+										"value": "{{token}}",
+										"type": "string"
+									}
+								]
+							},
+							"method": "PATCH",
+							"header": [],
+							"body": {
+								"mode": "raw",
+								"raw": "{\n    \"name\": \"Control Panel\"\n}",
+								"options": {
+									"raw": {
+										"language": "json"
+									}
+								}
+							},
+							"url": {
+								"raw": "{{auth_masterpiece}}/api/v1/components/1",
+								"host": [
+									"{{auth_masterpiece}}"
+								],
+								"path": [
+									"api",
+									"v1",
+									"components",
+									"1"
+								]
+							}
+						},
+						"response": []
+					},
+					{
+						"name": "Update Status",
+						"request": {
+							"auth": {
+								"type": "bearer",
+								"bearer": [
+									{
+										"key": "token",
+										"value": "{{token}}",
+										"type": "string"
+									}
+								]
+							},
+							"method": "PUT",
+							"header": [],
+							"body": {
+								"mode": "raw",
+								"raw": "{\n    //\"status\": \"active\"\n    \"status\": \"inactive\"\n}",
+								"options": {
+									"raw": {
+										"language": "json"
+									}
+								}
+							},
+							"url": {
+								"raw": "{{auth_masterpiece}}/api/v1/components/80/status",
+								"host": [
+									"{{auth_masterpiece}}"
+								],
+								"path": [
+									"api",
+									"v1",
+									"components",
+									"80",
+									"status"
+								]
+							}
+						},
+						"response": []
+					}
+				]
+			},
+			{
+				"name": "Permissions",
+				"item": [
+					{
+						"name": "Get Permissions",
+						"request": {
+							"auth": {
+								"type": "bearer",
+								"bearer": [
+									{
+										"key": "token",
+										"value": "{{token}}",
+										"type": "string"
+									}
+								]
+							},
+							"method": "GET",
+							"header": [],
+							"url": {
+								"raw": "{{auth_masterpiece}}/api/v1/permissions",
+								"host": [
+									"{{auth_masterpiece}}"
+								],
+								"path": [
+									"api",
+									"v1",
+									"permissions"
+								]
+							}
+						},
+						"response": []
+					},
+					{
+						"name": "Get Permission",
+						"request": {
+							"auth": {
+								"type": "bearer",
+								"bearer": [
+									{
+										"key": "token",
+										"value": "{{token}}",
+										"type": "string"
+									}
+								]
+							},
+							"method": "GET",
+							"header": [],
+							"url": {
+								"raw": "{{auth_masterpiece}}/api/v1/permissions/1",
+								"host": [
+									"{{auth_masterpiece}}"
+								],
+								"path": [
+									"api",
+									"v1",
+									"permissions",
+									"1"
+								]
+							}
+						},
+						"response": []
+					},
+					{
+						"name": "Create Permission",
+						"request": {
+							"auth": {
+								"type": "bearer",
+								"bearer": [
+									{
+										"key": "token",
+										"value": "{{token}}",
+										"type": "string"
+									}
+								]
+							},
+							"method": "POST",
+							"header": [],
+							"body": {
+								"mode": "raw",
+								"raw": "{\n    \"name\": \"Access Board Governance\",\n    \"component_id\": 43\n}",
+								"options": {
+									"raw": {
+										"language": "json"
+									}
+								}
+							},
+							"url": {
+								"raw": "{{auth_masterpiece}}/api/v1/permissions",
+								"host": [
+									"{{auth_masterpiece}}"
+								],
+								"path": [
+									"api",
+									"v1",
+									"permissions"
+								]
+							}
+						},
+						"response": []
+					},
+					{
+						"name": "Update Permission",
+						"request": {
+							"auth": {
+								"type": "bearer",
+								"bearer": [
+									{
+										"key": "token",
+										"value": "{{token}}",
+										"type": "string"
+									}
+								]
+							},
+							"method": "PATCH",
+							"header": [],
+							"body": {
+								"mode": "raw",
+								"raw": "{\n    \"name\": \"View Logs\"\n}",
+								"options": {
+									"raw": {
+										"language": "json"
+									}
+								}
+							},
+							"url": {
+								"raw": "{{auth_masterpiece}}/api/v1/permissions/25",
+								"host": [
+									"{{auth_masterpiece}}"
+								],
+								"path": [
+									"api",
+									"v1",
+									"permissions",
+									"25"
+								]
+							}
+						},
+						"response": []
+					},
+					{
+						"name": "Update Status",
+						"request": {
+							"auth": {
+								"type": "bearer",
+								"bearer": [
+									{
+										"key": "token",
+										"value": "{{token}}",
+										"type": "string"
+									}
+								]
+							},
+							"method": "PUT",
+							"header": [],
+							"body": {
+								"mode": "raw",
+								"raw": "{\n    \"status\": \"active\"\n    //\"status\": \"inactive\"\n}",
+								"options": {
+									"raw": {
+										"language": "json"
+									}
+								}
+							},
+							"url": {
+								"raw": "{{auth_masterpiece}}/api/v1/permissions/9/status",
+								"host": [
+									"{{auth_masterpiece}}"
+								],
+								"path": [
+									"api",
+									"v1",
+									"permissions",
+									"9",
+									"status"
+								]
+							}
+						},
+						"response": []
+					}
+				]
+			},
+			{
+				"name": "Logs",
+				"item": [
+					{
+						"name": "Get Logs",
+						"request": {
+							"auth": {
+								"type": "bearer",
+								"bearer": [
+									{
+										"key": "token",
+										"value": "{{token}}",
+										"type": "string"
+									}
+								]
+							},
+							"method": "GET",
+							"header": [],
+							"url": {
+								"raw": "{{auth_masterpiece}}/api/v1/logs?entity=Component",
+								"host": [
+									"{{auth_masterpiece}}"
+								],
+								"path": [
+									"api",
+									"v1",
+									"logs"
+								],
+								"query": [
+									{
+										"key": "action",
+										"value": "delete",
+										"disabled": true
+									},
+									{
+										"key": "entity",
+										"value": "Component"
+									},
+									{
+										"key": "page",
+										"value": "10",
+										"disabled": true
+									},
+									{
+										"key": "limit",
+										"value": "10",
+										"disabled": true
+									}
+								]
+							}
+						},
+						"response": []
+					}
+				]
+			},
+			{
+				"name": "Identity",
+				"item": [
+					{
+						"name": "Get Identity",
+						"request": {
+							"auth": {
+								"type": "bearer",
+								"bearer": [
+									{
+										"key": "token",
+										"value": "{{token}}",
+										"type": "string"
+									}
+								]
+							},
+							"method": "GET",
+							"header": [],
+							"url": {
+								"raw": "{{auth_masterpiece}}/api/v1/identity",
+								"host": [
+									"{{auth_masterpiece}}"
+								],
+								"path": [
+									"api",
+									"v1",
+									"identity"
+								],
+								"query": [
+									{
+										"key": "include_permissions",
+										"value": "true",
+										"disabled": true
+									}
+								]
+							}
+						},
+						"response": []
+					}
+				]
+			}
+		]
+	}

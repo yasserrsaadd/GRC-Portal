@@ -1,4 +1,4 @@
-import { EngagementItem } from "./schemas/findings.schema";
+import type { EngagementItem } from "./schemas/findings.schema";
 
 export async function getEngagementTree(): Promise<EngagementItem[]> {
     return [

@@ -1,4 +1,3 @@
-import axios from "axios";
 import { useEffect, useState } from "react";
 import { FaRegCheckCircle, FaRegTrashAlt } from "react-icons/fa";
 import { FiPlus } from "react-icons/fi";
@@ -23,6 +22,7 @@ import {
 import { useAlertActions } from '@/context/alert-context';
 import Qualitative from "@/data/Qualitative";
 import Quantitative from "@/data/Quantitative";
+import Requests from "@/lib/api";
 import type { PerformanceProps } from "@/lib/types";
 
 // Type definitions for the component
@@ -64,9 +64,6 @@ type ApiResponse = {
     }>;
   };
 };
-
-const ISSB_API_URL = process.env.NEXT_PUBLIC_ISSB_URL;
-const AUTH_TOKEN = process.env.NEXT_PUBLIC_TOKEN;
 
 const Performance = ({
   topicId,
@@ -126,17 +123,8 @@ const Performance = ({
   const deleteQuantitativeRow = async (index: number) => {
     const row = quantitativeData[index];
     if (row.id) {
-      if (!AUTH_TOKEN) {
-        addAlert({ type: 'error', title: 'Authorization Error', description: 'Authorization token is missing', duration: 3000 });
-        return;
-      }
       try {
-        const response = await axios.delete(`${ISSB_API_URL}/api/v1/topics/${topicId}/quantitative_metrics/${row.id}`,
-          { headers: { Authorization: `Bearer ${AUTH_TOKEN}` } }
-        );
-        if (response.status !== 200) {
-          throw new Error(`Failed to delete quantitative metric: ${response.statusText}`);
-        }
+        await Requests.ISSB.deleteQuantitativeMetric(topicId, row.id);
       } catch (error) {
         console.error("Error deleting quantitative metric:", error);
         const errorMessage = error instanceof Error ? error.message : 'Unknown error occurred';
@@ -168,42 +156,30 @@ const Performance = ({
       addAlert({ type: 'error', title: 'Validation Error', description: 'Current and target values must be numbers', duration: 3000 });
       return;
     }
-    if (!AUTH_TOKEN) {
-      addAlert({ type: 'error', title: 'Authorization Error', description: 'Authorization token is missing', duration: 3000 });
-      return;
-    }
+
     try {
-      let response;
+      let data: ApiResponse;
       if (row.id) {
-        const payload: QuantitativePayload = {};
-        if (row.current !== "") payload.current_value = currentValue;
-        if (row.target !== "") payload.target_value = targetValue;
-        if (Object.keys(payload).length === 0) {
+        const hasCurrentValue = row.current !== "";
+        const hasTargetValue = row.target !== "";
+
+        if (!hasCurrentValue && !hasTargetValue) {
           addAlert({ type: 'error', title: 'Submission Error', description: 'No changes to submit', duration: 3000 });
           return;
         }
-        response = await axios.patch(
-          `${ISSB_API_URL}/api/v1/topics/${topicId}/quantitative_metrics/${row.id}`,
-          payload,
-          { headers: { Authorization: `Bearer ${AUTH_TOKEN}` } }
+        data = await Requests.ISSB.updateQuantitativeMetric(
+          topicId,
+          row.id,
+          hasCurrentValue ? currentValue : undefined,
+          hasTargetValue ? targetValue : undefined
         );
       } else {
-        response = await axios.post(
-          `${ISSB_API_URL}/api/v1/topics/${topicId}/quantitative_metrics`,
-          {
-            metric_name: row.metric,
-            current_value: currentValue,
-            target_value: targetValue,
-          },
-          { headers: { Authorization: `Bearer ${AUTH_TOKEN}` } }
+        data = await Requests.ISSB.createQuantitativeMetric(
+          topicId,
+          row.metric,
+          currentValue,
+          targetValue
         );
-      }
-
-      // Axios response has parsed data in response.data
-      const data: ApiResponse = response.data;
-
-      if (response.status !== 200) {
-        throw new Error(`Failed to process quantitative metric: ${response.statusText}`);
       }
 
       // Update quantitativeData with the response
@@ -249,17 +225,8 @@ const Performance = ({
   const deleteQualitativeRow = async (index: number) => {
     const row = qualitativeData[index];
     if (row.id) {
-      if (!AUTH_TOKEN) {
-        addAlert({ type: 'error', title: 'Authorization Error', description: 'Authorization token is missing', duration: 3000 });
-        return;
-      }
       try {
-        const response = await axios.delete(`${ISSB_API_URL}/api/v1/topics/${topicId}/qualitative-metrics/${row.id}`, {
-          headers: { Authorization: `Bearer ${AUTH_TOKEN}` }
-        });
-        if (response.status !== 200) {
-          throw new Error(`Failed to delete qualitative metric: ${response.statusText}`);
-        }
+        await Requests.ISSB.deleteQualitativeMetric(topicId, row.id);
       } catch (error) {
         console.error("Error deleting qualitative metric:", error);
         const errorMessage = error instanceof Error ? error.message : 'Unknown error occurred';
@@ -285,44 +252,32 @@ const Performance = ({
       addAlert({ type: 'error', title: 'Submission Error', description: 'Please select all fields (metric, current, target, status)', duration: 3000 });
       return;
     }
-    if (!AUTH_TOKEN) {
-      addAlert({ type: 'error', title: 'Authorization Error', description: 'Authorization token is missing', duration: 3000 });
-      return;
-    }
     try {
-      let response;
+      let data: ApiResponse;
       if (row.id) {
-        const payload: QualitativePayload = {};
-        if (row.current !== "") payload.current_value = row.current;
-        if (row.target !== "") payload.target_value = row.target;
-        if (row.status) payload.status = row.status;
-        if (Object.keys(payload).length === 0) {
+        const hasCurrentValue = row.current !== "";
+        const hasTargetValue = row.target !== "";
+        const hasStatus = !!row.status;
+
+        if (!hasCurrentValue && !hasTargetValue && !hasStatus) {
           addAlert({ type: 'error', title: 'Submission Error', description: 'No changes to submit', duration: 3000 });
           return;
         }
-        response = await axios.patch(
-          `${ISSB_API_URL}/api/v1/topics/${topicId}/qualitative-metrics/${row.id}`,
-          payload,
-          { headers: { Authorization: `Bearer ${AUTH_TOKEN}` } }
+        data = await Requests.ISSB.updateQualitativeMetric(
+          topicId,
+          row.id,
+          hasCurrentValue ? row.current : undefined,
+          hasTargetValue ? row.target : undefined,
+          hasStatus ? row.status : undefined
         );
       } else {
-        response = await axios.post(
-          `${ISSB_API_URL}/api/v1/topics/${topicId}/qualitative-metrics`,
-          {
-            metric_name: row.metric,
-            current_value: row.current,
-            target_value: row.target,
-            status: row.status,
-          },
-          { headers: { Authorization: `Bearer ${AUTH_TOKEN}` } }
+        data = await Requests.ISSB.createQualitativeMetric(
+          topicId,
+          row.metric,
+          row.current,
+          row.target,
+          row.status
         );
-      }
-
-      // Axios response has parsed data in response.data
-      const data: ApiResponse = response.data;
-
-      if (response.status !== 200) {
-        throw new Error(`Failed to process qualitative metric: ${response.statusText}`);
       }
 
       // Update qualitativeData with the response

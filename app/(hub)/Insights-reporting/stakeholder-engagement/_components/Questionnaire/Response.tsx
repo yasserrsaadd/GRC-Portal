@@ -1,5 +1,6 @@
 'use client';
 
+import { CalendarIcon } from 'lucide-react';
 import {
     Accordion,
     AccordionContent,
@@ -11,7 +12,6 @@ import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import type { AnalyticsProps } from '@/lib/types/questionnaire.types';
-import { CalendarIcon } from 'lucide-react';
 
 function Response({ survey, analytics }: AnalyticsProps) {
   const responses = survey || [];

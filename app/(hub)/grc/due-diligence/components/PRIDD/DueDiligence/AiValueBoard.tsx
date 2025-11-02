@@ -1,7 +1,6 @@
-import { AiOutlineLineChart } from 'react-icons/ai';
-import { CgFileDocument } from 'react-icons/cg';
-import { AiOutlineCheckCircle } from 'react-icons/ai';
+import { AiOutlineCheckCircle, AiOutlineLineChart } from 'react-icons/ai';
 import { BsStars } from 'react-icons/bs';
+import { CgFileDocument } from 'react-icons/cg';
 import { ValueData } from '@/data/DueDiligence';
 
 const iconComponents = {

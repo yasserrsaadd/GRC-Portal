@@ -1,9 +1,9 @@
 'use client';
-import { DDAnalysisCard } from '@/lib/types/ddiligence.types';
 import { useState } from 'react';
 import { AiOutlineLineChart } from 'react-icons/ai';
 import { IoMdCheckmark } from 'react-icons/io';
 import { MdKeyboardArrowDown, MdKeyboardArrowUp } from 'react-icons/md';
+import type { DDAnalysisCard } from '@/lib/types/ddiligence.types';
 
 interface AnalysisCardProps {
   card: DDAnalysisCard;

@@ -1,11 +1,10 @@
 "use client"
 
-import axios from "axios";
 import { motion } from "framer-motion";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { IoCheckmarkSharp } from "react-icons/io5";
-import { Input } from "@/components/ui/input"
+import { Input } from "@/components/ui/input";
 import {
   Select,
   SelectContent,
@@ -13,12 +12,9 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import Requests from "@/lib/api";
 import { CSRD, Filter, GRI, ISSB, TNFD } from "@/public/assets/icons";
 import ReportCard from "./_components/LastReport/ReportCard";
-
-// API client using environment variables
-const ISSB_API_URL = process.env.NEXT_PUBLIC_ISSB_URL;
-const AUTH_TOKEN = process.env.NEXT_PUBLIC_TOKEN;
 
 // Framework data
 const frameworkData = [
@@ -93,26 +89,12 @@ const ESGReportingSuite = () => {
   const handleFrameworkDoubleClick = (link: string) => {
     router.push(link);
   };
+
   useEffect(() => {
     const fetchReports = async () => {
       try {
-        if (!ISSB_API_URL) {
-          console.error("ISSB API URL is not configured");
-          return;
-        }
-        if (!AUTH_TOKEN) {
-          console.error("Authentication token is not configured");
-          return;
-        }
-
-        const response = await axios.get(`${ISSB_API_URL}/api/v1/reports`, {
-          headers: {
-            'Content-Type': 'application/json',
-            'Authorization': `Bearer ${AUTH_TOKEN}`,
-          },
-          params: { limit: 1000 }
-        });
-        setReports(response.data.reports || []);
+        const reportsData = await Requests.ISSB.getReports({ limit: 1000 });
+        setReports(reportsData || []);
       } catch (error) {
         console.error("Error fetching reports:", error);
         // Set empty array on error to prevent UI issues
@@ -186,14 +168,14 @@ const ESGReportingSuite = () => {
       <div className="flex flex-col gap-5">
         <div className="rounded-xl w-full border-2 bg-white p-6 shadow-sm transition-all dark:bg-bg-3 dark:text-white border-[#E8E7EA] flex flex-col gap-6">
           <div>
-          <h3 className="text-2xl font-bold text-[#494949] dark:text-[#A8B7B8]">Choose Reporting Framework</h3>
-          <p className="font-medium text-lg text-[#494949] dark:text-[#A8B7B8]">Select a framework to start creating your ESG report. Each framework has specific requirements and guidelines.</p>
+            <h3 className="text-2xl font-bold text-[#494949] dark:text-[#A8B7B8]">Choose Reporting Framework</h3>
+            <p className="font-medium text-lg text-[#494949] dark:text-[#A8B7B8]">Select a framework to start creating your ESG report. Each framework has specific requirements and guidelines.</p>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-4 md:gap-6">
             {frameworkData.map((framework) => (
               <motion.div
                 key={framework.id}
-                className="border-2 p-6 py-8 rounded-xl cursor-pointer border-[#52525299] hover:border-[#359A9B] shadow-md"
+                className="border-2 p-4 md:p-6 py-6 md:py-8 rounded-xl cursor-pointer border-[#52525299] hover:border-[#359A9B] shadow-md"
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{
@@ -215,24 +197,22 @@ const ESGReportingSuite = () => {
                 }}
                 onDoubleClick={() => handleFrameworkDoubleClick(framework.link)}
               >
-                <div
-                  className=" mb-4"
-                >
+                <div className="mb-4">
                   {framework.icon}
                 </div>
-                <div className="flex justify-between mb-3">
+                <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-2 mb-3">
                   <motion.h4
-                    className="text-2xl font-semibold text-[#272727] dark:text-white"
+                    className="text-xl md:text-2xl font-semibold text-[#272727] dark:text-white"
                     whileHover={{ scale: 1.05 }}
                     transition={{ duration: 0.2 }}
                   >
                     {framework.title}
                   </motion.h4>
-                  <span className="text-sm font-medium text-white rounded-full py-1.5 px-6 bg-[#359A9B]">{framework.subtitle}</span>
+                  <span className="text-xs md:text-sm font-medium text-white rounded-full py-1 md:py-1.5 px-4 md:px-6 bg-[#359A9B] w-fit">{framework.subtitle}</span>
                 </div>
-                <p className="text-gray-600 dark:text-gray-400 text-sm mb-4">{framework.description}</p>
+                <p className="text-gray-600 dark:text-gray-400 text-xs md:text-sm mb-3 md:mb-4 line-clamp-2">{framework.description}</p>
                 <motion.ul
-                  className="space-y-2"
+                  className="space-y-1.5 md:space-y-2"
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   transition={{ delay: 0.3 + framework.id * 0.1 }}
@@ -240,7 +220,7 @@ const ESGReportingSuite = () => {
                   {framework.features.map((feature, index) => (
                     <motion.li
                       key={index}
-                      className="text-sm flex items-center"
+                      className="text-xs md:text-sm flex items-start"
                       initial={{ opacity: 0, x: -20 }}
                       animate={{ opacity: 1, x: 0 }}
                       transition={{
@@ -249,7 +229,7 @@ const ESGReportingSuite = () => {
                       }}
                       whileHover={{ x: 5 }}
                     >
-                      <IoCheckmarkSharp className="mr-2 text-[#359A9B] text-lg font-black" />
+                      <IoCheckmarkSharp className="mr-2 text-[#359A9B] text-base md:text-lg font-black shrink-0 mt-0.5" />
                       <span className="text-gray-700 dark:text-gray-300">{feature}</span>
                     </motion.li>
                   ))}
@@ -269,27 +249,27 @@ const ESGReportingSuite = () => {
               View, manage, and create ESG reports
             </p>
           </div>
-          <div className="flex max-md:flex-col justify-between w-full gap-6 items-center my-8 dark:bg-bg-3 dark:text-white dark:border-[#E8E7EA]">
+          <div className="flex flex-col lg:flex-row justify-between w-full gap-4 items-stretch lg:items-center my-8">
             <Input
               type="text"
               placeholder="Search"
-              className="rounded w-full md:w-1/3 border-[#E8E7EA]"
+              className="rounded w-full lg:w-1/3 border-[#E8E7EA]"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
             />
-            <div className="flex max-md:flex-col items-center justify-between gap-2 w-full md:w-[60%]">
-              <div className="text-[#494949] dark:text-[#A8B7B8] inline-flex justify-between items-center gap-2">
+            <div className="flex flex-col lg:flex-row items-stretch lg:items-center gap-4 w-full lg:w-auto lg:flex-1">
+              <div className="text-[#494949] dark:text-[#A8B7B8] inline-flex items-center gap-2 shrink-0">
                 <span>
                   <Filter />
                 </span>
                 Filters:
               </div>
-              <div className="flex items-center justify-between max-md:flex-col gap-2 w-full">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 w-full lg:flex-1">
                 <Select
                   value={statusFilter || "all"}
                   onValueChange={(value) => setStatusFilter(value === "all" ? "" : value)}
                 >
-                  <SelectTrigger className="w-[180px] border-[#E8E7EA]">
+                  <SelectTrigger className="w-full border-[#E8E7EA]">
                     <SelectValue placeholder="Status" />
                   </SelectTrigger>
                   <SelectContent className="bg-white dark:bg-bg-3">
@@ -303,7 +283,7 @@ const ESGReportingSuite = () => {
                   value={frameworkFilter || "all"}
                   onValueChange={(value) => setFrameworkFilter(value === "all" ? "" : value)}
                 >
-                  <SelectTrigger className="w-[180px] border-[#E8E7EA]">
+                  <SelectTrigger className="w-full border-[#E8E7EA]">
                     <SelectValue placeholder="Framework" />
                   </SelectTrigger>
                   <SelectContent className="bg-white dark:bg-bg-3">
@@ -317,7 +297,7 @@ const ESGReportingSuite = () => {
                   value={yearFilter || "all"}
                   onValueChange={(value) => setYearFilter(value === "all" ? "" : value)}
                 >
-                  <SelectTrigger className="w-[180px] border-[#E8E7EA]">
+                  <SelectTrigger className="w-full border-[#E8E7EA]">
                     <SelectValue placeholder="Year" />
                   </SelectTrigger>
                   <SelectContent className="bg-white dark:bg-bg-3">

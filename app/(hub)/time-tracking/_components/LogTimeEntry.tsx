@@ -1,3 +1,6 @@
+import { format } from 'date-fns';
+import { CalendarIcon, Plus } from 'lucide-react';
+import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Calendar } from '@/components/ui/calendar';
 import {
@@ -21,11 +24,8 @@ import { Textarea } from '@/components/ui/textarea';
 import { useAlert } from '@/context/alert-context';
 import { useTimeTracking } from '@/context/TimeTrackingContext';
 import Requests from '@/lib/api';
-import { EntryData } from '@/lib/types/timetracking.types';
+import type { EntryData } from '@/lib/types/timetracking.types';
 import { cn } from '@/lib/utils';
-import { format } from 'date-fns';
-import { CalendarIcon, Plus } from 'lucide-react';
-import { useState } from 'react';
 import {
   SELECT_CONTENT_CLASS,
   SELECT_ITEM_CLASS,
