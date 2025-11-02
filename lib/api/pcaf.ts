@@ -17,6 +17,12 @@ class PCAF {
     return response.data;    
   }
 
+  async projectFinance(data: any) {
+    const response = await Request.post('/pcaf/project-finance', data);
+    return response;
+  }
+
+
 }
 
 export default PCAF;
