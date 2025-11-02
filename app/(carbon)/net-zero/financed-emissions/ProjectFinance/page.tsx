@@ -336,7 +336,7 @@ const ProjectFinanceView: React.FC = () => {
 
     try {
       const response = await Requests.PCAF.projectFinance(requestData);
-      if (response.error) {
+      if (response.success === false) {
         setError("Failed to calculate emissions. Please try again.");
         return;
       } else {
