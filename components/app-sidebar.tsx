@@ -37,7 +37,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
       {/* This is the first sidebar */}
       {/* We disable collapsible and adjust width to icon. */}
       {/* This will make the sidebar appear as icons. */}
-      <Sidebar collapsible="none" className="w-[calc(var(--sidebar-width-icon)+25px)]! border-r border-border">
+      <Sidebar collapsible="none" className="w-[calc(var(--sidebar-width-icon)+25px)]! border-r border">
         <SidebarHeader>
           <SidebarMenu>
             <SidebarMenuItem>
@@ -62,7 +62,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
         <SidebarContent>
           <SidebarGroup>
             <SidebarGroupContent className="px-1.5 md:px-0">
-              <SidebarMenu>
+              <SidebarMenu className='gap-5'>
                 {GetStart.map((item) => (
                   <SidebarMenuItem key={item.menuTitle} className="my-2">
                     <SidebarMenuButton
@@ -76,9 +76,9 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                         setOpen(true);
                       }}
                       isActive={activeItem?.menuTitle === item.menuTitle}
-                      className="px-2.5 md:px-2 justify-center [&>svg]:!size-6"
+                      className="p-5 px-2.5 md:px-2.5 justify-center [&>svg]:!size-7"
                     >
-                      <item.systemIcon className="text-primary" />
+                      <item.systemIcon className="text-primary bg-gradient-to-br from-bg-primary/20 to-bg-primary/10" />
                     </SidebarMenuButton>
                   </SidebarMenuItem>
                 ))}
