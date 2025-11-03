@@ -1,5 +1,6 @@
 import DataHeder from "./DataHeder"
 import ProgressBar from "./ProgressBar";
+import TabsView from "./TabsView";
 import { SmartFramework, type FrameworkCard } from './SmartFramework';
 
 export default function DataCollection({percentComplete}: {percentComplete: number}) {
@@ -59,6 +60,7 @@ export default function DataCollection({percentComplete}: {percentComplete: numb
       <DataHeder />
       <ProgressBar percentComplete={percentComplete} />
       <SmartFramework frameworks={frameworksData} />
+      <TabsView />
     </div>
   )
 }

@@ -1,0 +1,47 @@
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { BsDatabase } from "react-icons/bs";
+import { AiFillSetting, AiOutlineClockCircle } from "react-icons/ai";
+import { GrDocumentDownload } from "react-icons/gr";
+
+export default function TabsView() {
+  return (
+    <Tabs defaultValue="Data" className="w-full">
+      <div className="border border-border-main p-2 px-4 rounded-md">
+        <TabsList className=" bg-white/50 border-b border-border-main w-full h-auto p-0 flex justify-start rounded-none">
+        <TabsTrigger
+          value="Data"
+          className="data-[state=active]:bg-transparent data-[state=active]:text-primary data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none border-b-2 data-[state=active]:border-t-0 data-[state=active]:border-l-0 data-[state=active]:border-r-0 border-transparent px-4 py-3 text-gray-600 font-medium"
+        >
+          <BsDatabase className="inline-block mr-2" />
+          Data Status
+        </TabsTrigger>
+        <TabsTrigger
+          value="Configure Report"
+          className="data-[state=active]:bg-transparent data-[state=active]:text-primary data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none border-b-2 data-[state=active]:border-t-0 data-[state=active]:border-l-0 data-[state=active]:border-r-0 border-transparent px-4 py-3 text-gray-600 font-medium"
+        >
+          <AiFillSetting className="inline-block mr-2" />
+          Configure Report
+        </TabsTrigger>
+        <TabsTrigger
+          value="Export"
+          className="data-[state=active]:bg-transparent data-[state=active]:text-primary data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none border-b-2 data-[state=active]:border-t-0 data-[state=active]:border-l-0 data-[state=active]:border-r-0 border-transparent px-4 py-3 text-gray-600 font-medium"
+        >
+          <GrDocumentDownload className="inline-block mr-2" />
+          Export
+        </TabsTrigger>
+        <TabsTrigger
+          value="History"
+          className="data-[state=active]:bg-transparent data-[state=active]:text-primary data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none border-b-2 data-[state=active]:border-t-0 data-[state=active]:border-l-0 data-[state=active]:border-r-0 border-transparent px-4 py-3 text-gray-600 font-medium"
+        >
+          <AiOutlineClockCircle className="inline-block mr-2" />
+          History
+        </TabsTrigger>
+      </TabsList>
+      </div>
+      <TabsContent value="Data">Make changes to your data here.</TabsContent>
+      <TabsContent value="Configure Report">Change your report settings here.</TabsContent>
+      <TabsContent value="Export">Export your data here.</TabsContent>
+      <TabsContent value="History">View your history here.</TabsContent>
+    </Tabs>
+  )
+}
