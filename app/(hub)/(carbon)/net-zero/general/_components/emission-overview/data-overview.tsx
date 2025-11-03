@@ -16,15 +16,15 @@ const DataOverview = () => {
   };
   return (
     <Card
-      className="my-4 lg:my-6 lg:col-span-5 xl:col-span-5 rounded-xl  dark:bg-[#282828] "
+      className="my-4 lg:my-6 lg:col-span-5 xl:col-span-5 rounded-xl bg-card"
       cardTitle="Emissions Overview"
       viewAllLink="#"
     >
-      <div className="bg-white  dark:bg-[#282828] flex justify-center py-4 lg:py-5 rounded-lg">
+      <div className="bg-card flex justify-center py-4 lg:py-5 rounded-lg">
         <AIestimationModal />
       </div>
 
-      <div className="bg-white dark:bg-[#282828] flex w-full flex-col p-3 lg:p-4 overflow-hidden mt-3 rounded-lg shadow-md space-y-4">
+      <div className="bg-card flex w-full flex-col p-3 lg:p-4 overflow-hidden mt-3 rounded-lg shadow-md space-y-4">
         {/* Current Net Zero Overview */}
         <div className="flex flex-col items-center border-b pb-4">
           <h1 className="font-bold text-lg lg:text-xl text-center mb-4">
@@ -32,15 +32,15 @@ const DataOverview = () => {
           </h1>
           <div className="flex flex-col sm:flex-row w-full justify-center sm:justify-between gap-4 max-w-md sm:max-w-none mx-auto">
             <div className="flex flex-col items-center">
-              <p className="text-lg lg:text-2xl dark:text-white">CO2 e</p>
-              <p className="font-bold text-2xl lg:text-3xl text-[#07838F] dark:text-[#70D162]">
+              <p className="text-lg lg:text-2xl text-foreground">CO2 e</p>
+              <p className="font-bold text-2xl lg:text-3xl text-primary">
                 {netZeroData
                             ? netZeroData.difference.toLocaleString()
                             : "Loading..."}
               </p>
             </div>
-            <div className="flex flex-col items-center dark:text-white">
-              <p className="text-lg lg:text-2xl font-bold text-center dark:text-[#70D162]">
+            <div className="flex flex-col items-center text-foreground">
+              <p className="text-lg lg:text-2xl font-bold text-center text-primary">
                 From last month
               </p>
               <p className="flex flex-row items-center justify-center font-bold text-2xl lg:text-3xl text-[#70D162]">
@@ -59,18 +59,18 @@ const DataOverview = () => {
 
         {/* Monthly Net Zero Target */}
         <div className="flex flex-col items-center">
-          <h1 className="font-bold text-lg lg:text-xl text-center mb-4 dark:text-white">
+          <h1 className="font-bold text-lg lg:text-xl text-center mb-4 text-foreground">
             Monthly Net Zero Target
           </h1>
           <div className="flex flex-col sm:flex-row w-full justify-center sm:justify-between gap-4 max-w-md sm:max-w-none mx-auto">
             <div className="flex flex-col items-center">
-              <p className="text-lg lg:text-2xl dark:text-white">CO2 e</p>
-              <p className="font-bold text-2xl lg:text-3xl text-[#07838F] dark:text-[#70D162]">
+              <p className="text-lg lg:text-2xl text-foreground">CO2 e</p>
+              <p className="font-bold text-2xl lg:text-3xl text-primary">
                 412,314
               </p>
             </div>
-            <div className="flex flex-col items-center dark:text-white">
-              <p className="text-lg lg:text-2xl font-bold text-center dark:text-[#70D162]">
+            <div className="flex flex-col items-center text-foreground">
+              <p className="text-lg lg:text-2xl font-bold text-center text-primary">
                 From last month
               </p>
               <p className="flex flex-row items-center justify-center font-bold text-2xl lg:text-3xl text-[#70D162]">

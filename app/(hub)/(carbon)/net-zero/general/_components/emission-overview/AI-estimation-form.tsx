@@ -14,11 +14,8 @@ import axios from 'axios';
 import Cookies from 'js-cookie';
 import { useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
-// import countries from 'world-countries';
 import * as z from 'zod';
 import countries from '@/Utils/countries.json';
-// import Countries from "../../Measure/Partials/Emissions Breakdown/Partials/Countries/Countries";
-
 const prioritized = [
   'United Kingdom',
   'United Arab Emirates',
@@ -144,7 +141,7 @@ function AIestimationForm() {
     <>
       <form
         onSubmit={handleSubmit(onSubmit)}
-        className="grid grid-cols-2 items-center mt-4 gap-4 dark:bg-[#282828] dark:text-white"
+        className="grid grid-cols-2 items-center mt-4 gap-4 bg-popover text-popover-foreground"
       >
         {/* Company Sector */}
         <div className="space-y-2">
@@ -154,10 +151,10 @@ function AIestimationForm() {
             control={control}
             render={({ field }) => (
               <Select onValueChange={field.onChange} value={field.value}>
-                <SelectTrigger className="w-full h-10 dark:bg-[#2d2d2d] dark:text-white dark:border-gray-700">
+                <SelectTrigger className="w-full h-10 bg-input text-foreground border-input">
                   <SelectValue placeholder="Select sector" />
                 </SelectTrigger>
-                <SelectContent className="bg-white dark:bg-[#2d2d2d]">
+                <SelectContent className="bg-popover">
                   {companySectors.map((sector) => (
                     <SelectItem
                       key={sector}
@@ -184,7 +181,7 @@ function AIestimationForm() {
             render={({ field }) => (
               <Input
                 {...field}
-                className="w-full h-10 dark:bg-[#2d2d2d] dark:text-white dark:border-gray-700"
+                className="w-full h-10 bg-input text-foreground border-input"
                 placeholder="Enter industry"
               />
             )}
@@ -204,7 +201,7 @@ function AIestimationForm() {
               <Input
                 {...field}
                 type="number"
-                className="w-full h-10 dark:bg-[#2d2d2d] dark:text-white dark:border-gray-700"
+                className="w-full h-10 bg-input text-foreground border-input"
                 placeholder="Enter number"
               />
             )}
@@ -222,10 +219,10 @@ function AIestimationForm() {
             control={control}
             render={({ field }) => (
               <Select onValueChange={field.onChange} value={field.value}>
-                <SelectTrigger className="w-full h-10 dark:bg-[#2d2d2d] dark:text-white dark:border-gray-700">
+                <SelectTrigger className="w-full h-10 bg-input text-foreground border-input">
                   <SelectValue placeholder="Select country" />
                 </SelectTrigger>
-                <SelectContent className="bg-white dark:bg-[#2d2d2d] max-h-[300px]">
+                <SelectContent className="bg-popover max-h-[300px]">
                   {sortedCountries.map((country) => (
                     <SelectItem
                       key={country.cca3}
@@ -253,7 +250,7 @@ function AIestimationForm() {
               <Input
                 {...field}
                 type="number"
-                className="w-full h-10 dark:bg-[#2d2d2d] dark:text-white dark:border-gray-700"
+                className="w-full h-10 bg-input text-foreground border-input"
                 placeholder="Enter office space"
               />
             )}
@@ -273,7 +270,7 @@ function AIestimationForm() {
               <Input
                 {...field}
                 type="number"
-                className="w-full h-10 dark:bg-[#2d2d2d] dark:text-white dark:border-gray-700"
+                className="w-full h-10 bg-input text-foreground border-input"
                 placeholder="Enter turnover rate"
               />
             )}
@@ -291,10 +288,10 @@ function AIestimationForm() {
             control={control}
             render={({ field }) => (
               <Select onValueChange={field.onChange} value={field.value}>
-                <SelectTrigger className="w-full h-10 dark:bg-[#2d2d2d] dark:text-white dark:border-gray-700">
+                <SelectTrigger className="w-full h-10 bg-input text-foreground border-input">
                   <SelectValue placeholder="Select year" />
                 </SelectTrigger>
-                <SelectContent className="bg-white dark:bg-[#2d2d2d]">
+                <SelectContent className="bg-popover">
                   {estimatedYears.map((year) => (
                     <SelectItem key={year} value={year}>
                       {year}
@@ -313,10 +310,10 @@ function AIestimationForm() {
         <div className="space-y-2">
           <Label htmlFor="use_data">Want to use our data for emissions estimation?</Label>
           <Select onValueChange={setEmissionsEstimation} value={emissionsEstimation}>
-            <SelectTrigger className="w-full h-10 dark:bg-[#2d2d2d] dark:text-white dark:border-gray-700">
+            <SelectTrigger className="w-full h-10 bg-input text-foreground border-input">
               <SelectValue />
             </SelectTrigger>
-            <SelectContent className="bg-white dark:bg-[#2d2d2d]">
+            <SelectContent className="bg-popover">
               <SelectItem value="Yes">
                 Yes
               </SelectItem>
@@ -339,7 +336,7 @@ function AIestimationForm() {
                   <Input
                     {...field}
                     type="number"
-                    className="w-full h-10 dark:bg-[#2d2d2d] dark:text-white dark:border-gray-700 pr-16"
+                    className="w-full h-10 bg-input text-foreground border-input pr-16"
                     placeholder="Enter emissions"
                   />
                   <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-gray-500">
@@ -398,7 +395,7 @@ function AIestimationForm() {
               Estimated Emissions For
               <span className="text-gray-500 text-lg font-bold">2025</span>
             </p>
-            <p className="pb-4 text-center text-lg font-bold font-inter text-black dark:text-white mt-5">
+            <p className="pb-4 text-center text-lg font-bold font-inter text-foreground mt-5">
               {data?.ai_response?.value}
             </p>
           </div>

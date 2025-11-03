@@ -26,7 +26,7 @@ const EmissionOverview = () => {
   console.log(data)
   return (
     <>
-      <div className="w-full justify-end flex items-center py-5 px-3 dark:bg-[#282828] dark:text-white ">
+      <div className="w-full justify-end flex items-center py-5 px-3 bg-bg-3 text-text">
         <GuideModalButton buttonText="Emission Overview Guide ">
           <CarbonSystemUserGuide />
         </GuideModalButton>

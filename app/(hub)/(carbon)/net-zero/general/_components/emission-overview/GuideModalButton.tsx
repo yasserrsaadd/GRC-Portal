@@ -18,7 +18,7 @@ export default function GuideModalButton({
             {buttonText}
           </span>
         </DialogTrigger>
-        <DialogContent className="bg-white max-w-[1200px] dark:bg-[#282828] dark:text-gray-300 max-md:max-w-[90%]">
+        <DialogContent className="bg-popover text-popover-foreground max-w-[1200px] max-md:max-w-[90%]">
           <DialogHeader>
             <DialogTitle className="text-2xl font-bold mb-4">Emission Overview Guide</DialogTitle>
           </DialogHeader>

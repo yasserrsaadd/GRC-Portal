@@ -72,7 +72,7 @@ const AwardCard = ({ img, alt, title, description, isActive }: AwardCardProps) =
     <div
       className={`rounded-2xl shadow-md ${
         isActive
-          ? 'bg-white dark:bg-[#282828] dark:text-white'
+          ? 'bg-card text-card-foreground'
           : 'bg-gradient-to-tr from-[#0000003e] to-[#fffefe47]'
       }`}
     >

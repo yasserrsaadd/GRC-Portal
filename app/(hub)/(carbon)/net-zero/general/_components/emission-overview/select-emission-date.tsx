@@ -40,7 +40,7 @@ const SelectionEmissionDate = () => {
         </Button>
       </PopoverTrigger>
       <PopoverContent className="w-[200px] p-0">
-        <Command className="bg-white dark:bg-[#282828] border-0">
+        <Command className="bg-popover border-0">
           <CommandInput placeholder="Search Date..." />
           <CommandEmpty>No Dates found.</CommandEmpty>
           <CommandGroup>

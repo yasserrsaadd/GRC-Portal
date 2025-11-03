@@ -85,12 +85,12 @@ const BreakdownCard = () => {
   }, [selectedDates, data, transformChartData]);
   return (
     <Card
-      className="my-4 lg:my-6 bg-white dark:bg-[#282828] dark:text-white shadow-md lg:col-span-7 xl:col-span-7 rounded-xl w-ful"
+      className="my-4 lg:my-6 bg-card text-card-foreground shadow-md lg:col-span-7 xl:col-span-7 rounded-xl w-ful"
       cardTitle="Emissions Breakdown"
       viewAllLink="#"
     >
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 px-4 mb-4">
-        <h3 className="text-base lg:text-lg font-semibold dark:text-white">Emission Data</h3>
+        <h3 className="text-base lg:text-lg font-semibold text-foreground">Emission Data</h3>
         <SelectionEmissionDate />
       </div>
 
@@ -104,7 +104,7 @@ const BreakdownCard = () => {
                   <CartesianGrid strokeDasharray="3 3" className="stroke-muted" />
                   <XAxis dataKey="month" tickLine={false} axisLine={false} className="text-xs" />
                   <YAxis tickLine={false} axisLine={false} className="text-xs" />
-                  <ChartTooltip content={<ChartTooltipContent className="bg-white" />} />
+                  <ChartTooltip content={<ChartTooltipContent className="bg-popover" />} />
                   {assetNames.map((name, index) => (
                     <Bar
                       key={name}
@@ -118,7 +118,7 @@ const BreakdownCard = () => {
               </ChartContainer>
             </div>
           ) : (
-            <p className="text-center dark:text-gray-400">Loading chart data...</p>
+            <p className="text-center text-muted-foreground">Loading chart data...</p>
           )}
         </div>
 
