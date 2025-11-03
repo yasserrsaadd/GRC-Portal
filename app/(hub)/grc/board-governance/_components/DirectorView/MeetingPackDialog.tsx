@@ -46,30 +46,57 @@ export function MeetingPackDialog({ open, onOpenChange, meetingTitle }: MeetingP
           </div>
         </div>
         <div className="flex-1 flex flex-col mt-2 overflow-hidden">
-          <Tabs defaultValue="agenda" className="flex-1 flex flex-col w-full h-full">
-            <TabsList className="grid w-full grid-cols-5 flex-none border border-border">
-              <TabsTrigger value="agenda">Agenda</TabsTrigger>
-              <TabsTrigger value="board-book">Board Book</TabsTrigger>
-              <TabsTrigger value="minutes">Minutes</TabsTrigger>
-              <TabsTrigger value="actions">Actions</TabsTrigger>
-              <TabsTrigger value="voting">Voting</TabsTrigger>
-            </TabsList>
-            <TabsContent value="agenda" className="flex-1 overflow-y-auto mt-4 p-0">
-              <MeetingAgendaTab />
-            </TabsContent>
-            <TabsContent value="board-book" className="flex-1 overflow-y-auto mt-4 p-0 h-full">
-              <MeetingBoardBookTab />
-            </TabsContent>
-            <TabsContent value="minutes" className="flex-1 overflow-y-auto mt-4 p-0 h-full">
-              <MeetingMinutesTab />
-            </TabsContent>
-            <TabsContent value="actions" className="flex-1 overflow-y-auto mt-4 p-0 h-full">
-              <MeetingActionsTab />
-            </TabsContent>
-            <TabsContent value="voting" className="flex-1 overflow-y-auto mt-4 p-0 h-full">
-              <MeetingVotingTab />
-            </TabsContent>
-          </Tabs>
+          <div>
+            <Tabs defaultValue="agenda" className=" w-full">
+              <TabsList className="grid w-full grid-cols-5 p-2 border border-border h-full bg-transparent">
+                <TabsTrigger
+                  value="agenda"
+                  className="py-2 data-[state=active]:bg-primary/10 data-[state=active]:text-primary"
+                >
+                  Agenda
+                </TabsTrigger>
+                <TabsTrigger
+                  value="board-book"
+                  className="py-2 data-[state=active]:bg-primary/10 data-[state=active]:text-primary"
+                >
+                  Board Book
+                </TabsTrigger>
+                <TabsTrigger
+                  value="minutes"
+                  className="py-2 data-[state=active]:bg-primary/10 data-[state=active]:text-primary"
+                >
+                  Minutes
+                </TabsTrigger>
+                <TabsTrigger
+                  value="actions"
+                  className="py-2 data-[state=active]:bg-primary/10 data-[state=active]:text-primary"
+                >
+                  Actions
+                </TabsTrigger>
+                <TabsTrigger
+                  value="voting"
+                  className="py-2 data-[state=active]:bg-primary/10 data-[state=active]:text-primary"
+                >
+                  Voting
+                </TabsTrigger>
+              </TabsList>
+              <TabsContent value="agenda" className="flex-1 overflow-y-auto mt-4 p-0">
+                <MeetingAgendaTab />
+              </TabsContent>
+              <TabsContent value="board-book" className="flex-1 overflow-y-auto mt-4 p-0 h-full">
+                <MeetingBoardBookTab />
+              </TabsContent>
+              <TabsContent value="minutes" className="flex-1 overflow-y-auto mt-4 p-0 h-full">
+                <MeetingMinutesTab />
+              </TabsContent>
+              <TabsContent value="actions" className="flex-1 overflow-y-auto mt-4 p-0 h-full">
+                <MeetingActionsTab />
+              </TabsContent>
+              <TabsContent value="voting" className="flex-1 overflow-y-auto mt-4 p-0 h-full">
+                <MeetingVotingTab />
+              </TabsContent>
+            </Tabs>
+          </div>
         </div>
       </DialogContent>
     </Dialog>
