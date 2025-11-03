@@ -1,17 +1,17 @@
+import { Button, Input } from "@/components/common";
+import GlobalAccordion from "@/components/globalAccordion/GlobalAccordion";
+import { SimpleModal } from "@/components/SimpleModal";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Spinner } from "@/components/ui/spinner";
+import { useAlert } from "@/context/alert-context";
+import Requests from "@/lib/api";
+import type { Plan } from "@/lib/types/auditplanning.types";
+import usePlanningStore from "@/store/audit/planningStore";
 import { Search } from "lucide-react";
 import { useEffect, useState } from "react";
 import { BsStars } from "react-icons/bs";
 import { FaRegCheckSquare } from "react-icons/fa";
 import { FaCircleCheck } from "react-icons/fa6";
-import { Button, Input } from "@/components/common";
-import GlobalAccordion from "@/components/globalAccordion/GlobalAccordion";
-import { SimpleModal } from "@/components/SimpleModal";
-import { Checkbox } from "@/components/ui/checkbox";
-import LoadingSpinner from "@/components/ui/LoadingSpinner";
-import { useAlert } from "@/context/alert-context";
-import Requests from "@/lib/api";
-import type { Plan } from "@/lib/types/auditplanning.types";
-import usePlanningStore from "@/store/audit/planningStore";
 import { AuditPlanForm } from "./AuditPlanForm";
 import CapacityPlanning from "./CapacityPlanning";
 import AiPlanningInsight from "./engagements/aiPlanningInsight/AiPlanningInsight";
@@ -70,7 +70,7 @@ export default function AuditPlanningPage() {
           >
 
             {
-              loading && <LoadingSpinner />
+              loading && <Spinner />
             }
 
             <GlobalAccordion title={'Strategic Plans'}>
