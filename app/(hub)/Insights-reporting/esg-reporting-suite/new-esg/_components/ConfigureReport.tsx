@@ -10,6 +10,7 @@ import {
 } from "@/components/ui/popover";
 import { Calendar as CalendarIcon } from 'lucide-react';
 import { useState } from 'react';
+import { BiSolidDownload } from "react-icons/bi";
 
 function formatDate(date: Date | undefined) {
   if (!date) {
@@ -77,7 +78,7 @@ export default function ConfigureReport() {
           <div
             onClick={() => setSelectedReportType('multi')}
             className={`relative p-6 rounded-lg border-2 cursor-pointer transition-all ${selectedReportType === 'multi'
-              ? 'border-primary bg-accent'
+              ? 'border-[#CB30E0] bg-[#6750A414]'
               : 'border-border-main bg-background hover:border-gray-300'
               }`}
           >
@@ -85,7 +86,7 @@ export default function ConfigureReport() {
               SMART
             </div>
             <h4 className={`text-lg font-semibold mb-2 ${selectedReportType === 'multi'
-              ? 'text-primary'
+              ? 'text-[#CB30E0]'
               : 'text-text'
               }`}>Multi-Framework Report</h4>
             <p className='text-sm text-muted-foreground'>Combine multiple frameworks with auto-mapping</p>
@@ -96,18 +97,24 @@ export default function ConfigureReport() {
       {/* Primary Framework Section */}
       <div className='space-y-3'>
         <h3 className='font-semibold text-text'>Primary Framework</h3>
+        {selectedReportType === 'multi' && (
+          <p className='text-text bg-[#6750A414] border p-2 px-4 rounded-lg border-[#CB30E0]'><span className='font-bold'>Smart Mode:</span> Data entered once auto-populates all selected frameworks with validated confidence scores</p>
+        )}
         <div className='grid grid-cols-3 gap-4'>
           {frameworks.map((framework) => (
             <div
               key={framework.id}
               onClick={() => setSelectedFramework(framework.id)}
               className={`p-6 rounded-lg border-2 cursor-pointer transition-all text-center ${selectedFramework === framework.id
-                ? 'bg-primary border-primary text-white'
+                ? `${selectedReportType === 'single'
+                  ? 'bg-primary border-primary text-white'
+                  : 'text-[#CB30E0] bg-[#4F378A14]'
+                } `
                 : 'border-border-main bg-background text-text hover:border-gray-300'
                 }`}
             >
               <h4 className='text-lg font-semibold mb-1'>{framework.name}</h4>
-              <p className={`text-sm ${selectedFramework === framework.id ? 'text-white/90' : 'text-gray-600'}`}>
+              <p className={`text-sm`}>
                 {framework.percentage}%
               </p>
             </div>
@@ -228,7 +235,8 @@ export default function ConfigureReport() {
       </div>
 
       {/* Generate Button */}
-      <Button className='w-full py-6 text-base font-semibold'>
+      <Button className={`w-full py-6 text-base font-semibold ${selectedReportType === 'multi' ? 'bg-[#CB30E0] hover:bg-[#df53f1] text-white' : ''} `}>
+        <BiSolidDownload />
         Generate Report Preview
       </Button>
     </div>
