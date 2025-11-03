@@ -2,6 +2,11 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { BsDatabase } from "react-icons/bs";
 import { AiFillSetting, AiOutlineClockCircle } from "react-icons/ai";
 import { GrDocumentDownload } from "react-icons/gr";
+import History from "./History";
+import Export from "./Export";
+import ConfigureReport from "./ConfigureReport";
+import DataStatus from "./DataStatus";
+
 
 export default function TabsView() {
   return (
@@ -38,10 +43,10 @@ export default function TabsView() {
         </TabsTrigger>
       </TabsList>
       </div>
-      <TabsContent value="Data">Make changes to your data here.</TabsContent>
-      <TabsContent value="Configure Report">Change your report settings here.</TabsContent>
-      <TabsContent value="Export">Export your data here.</TabsContent>
-      <TabsContent value="History">View your history here.</TabsContent>
+      <TabsContent value="Data"><DataStatus /></TabsContent>
+      <TabsContent value="Configure Report"><ConfigureReport /></TabsContent>
+      <TabsContent value="Export"><Export /></TabsContent>
+      <TabsContent value="History"><History /></TabsContent>
     </Tabs>
   )
 }
