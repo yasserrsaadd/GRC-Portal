@@ -22,27 +22,33 @@ const FindingsShell = memo(function FindingsShell({ engagements }: Props) {
         <div className="w-full px-3 md:px-6 py-4">
             <div
                 className={cn(
+
                     "grid gap-6",
                     hasEngagements ? "grid-cols-[260px_1fr]" : "grid-cols-1"
                 )}
             >
                 {/* Sidebar */}
                 {hasEngagements && (
-                    <aside className="border-r bg-card/50 rounded-md md:rounded-none md:border-r p-3 md:p-0 md:border-0">
+                    <aside
+                        className={cn(
 
-                        <div className="hidden md:block h-10 px-3 font-medium items-center">
+                            "border border-strong bg-card/50 rounded-md p-3"
+                        )}
+                    >
+
+                        <div className="hidden md:flex h-10 items-center px-3 font-medium">
                             Engagements
                         </div>
+
                         <SidebarEngagements items={engagements!} />
                     </aside>
                 )}
 
                 {/* Main */}
                 <main className="min-w-0">
+
                     <Card className="p-4 md:p-6">
-                        <h1 className="text-xl font-semibold tracking-tight">
-                            Findings Register
-                        </h1>
+                        <h1 className="text-xl font-semibold tracking-tight">Findings Register</h1>
                         <p className="text-sm text-muted-foreground">
                             Create a finding, then review linked findings &amp; working papers.
                         </p>
