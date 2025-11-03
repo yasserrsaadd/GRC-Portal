@@ -8,6 +8,15 @@ interface IS3 {
 }
 class S3 implements IS3 {
 
+  async getAllRisks(params?: any) {
+    try {
+      const response = await Request.get(`/s3/risk${params}`);
+      return response.data;
+    } catch (error) {
+      return error;
+    }
+  }
+
   async getMitigationStrategyTypes() {
     const response = await Request.get('/s3/mitigation-strategy-types');
     return response.data;
