@@ -37,6 +37,10 @@ export const tabsData: TabData[] = [
     meetings: [
       { year: '2025', date: 'June 15', title: 'Comp Meeting' },
       { year: '2025', date: 'March 20', title: 'Q1 Board Review' },
+      { year: '2025', date: 'March 20', title: 'Q1 Board Review' },
+      { year: '2025', date: 'March 20', title: 'Q1 Board Review' },
+      { year: '2025', date: 'March 20', title: 'Q1 Board Review' },
+      { year: '2025', date: 'March 20', title: 'Q1 Board Review' },
       { year: '2024', date: 'December 12', title: 'Annual Board' },
     ],
     governanceDocs: [{ title: 'Compensation Charter' }, { title: 'Executive Comp Policy' }],

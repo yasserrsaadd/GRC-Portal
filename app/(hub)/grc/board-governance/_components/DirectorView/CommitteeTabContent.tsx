@@ -11,6 +11,8 @@ import {
 import { CardItem, TabData } from '@/lib/types/board-governance.types';
 import { useState } from 'react';
 import { GovernanceCard } from './GovernanceCard';
+import { GovernanceDocumentDialog } from './GovernanceDocumentDialog';
+import { MeetingPackDialog } from './MeetingPackDialog';
 
 interface CommitteeTabContentProps {
   data: TabData;
@@ -19,6 +21,10 @@ interface CommitteeTabContentProps {
 export function CommitteeTabContent({ data }: CommitteeTabContentProps) {
   const [selectedYear, setSelectedYear] = useState('2025');
   const [showAllMeetings, setShowAllMeetings] = useState(false);
+  const [selectedDocument, setSelectedDocument] = useState<string | null>(null);
+  const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const [selectedMeeting, setSelectedMeeting] = useState<string | null>(null);
+  const [isMeetingDialogOpen, setIsMeetingDialogOpen] = useState(false);
 
   const filteredMeetings = showAllMeetings
     ? data.meetings
@@ -27,6 +33,16 @@ export function CommitteeTabContent({ data }: CommitteeTabContentProps) {
   const availableYears = [...new Set(data.meetings.map((m) => m.year))].sort(
     (a, b) => parseInt(b) - parseInt(a),
   );
+
+  const handleGovernanceCardClick = (title: string) => {
+    setSelectedDocument(title);
+    setIsDialogOpen(true);
+  };
+
+  const handleMeetingCardClick = (title: string) => {
+    setSelectedMeeting(title);
+    setIsMeetingDialogOpen(true);
+  };
 
   return (
     <div className="space-y-6">
@@ -64,7 +80,7 @@ export function CommitteeTabContent({ data }: CommitteeTabContentProps) {
               {showAllMeetings ? 'All Meeting Materials' : `${selectedYear} Meeting Materials`}
             </h5>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-6 gap-10 p-8 bg-background">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-6 gap-10 p-8 bg-background">
             {filteredMeetings.length > 0 ? (
               filteredMeetings.map((meeting) => {
                 const cardItem: CardItem = {
@@ -72,10 +88,13 @@ export function CommitteeTabContent({ data }: CommitteeTabContentProps) {
                   subtitle: `${meeting.year} - ${meeting.date}`,
                 };
                 return (
-                  <GovernanceCard
+                  <div
                     key={`${meeting.year}-${meeting.date}-${meeting.title}`}
-                    item={cardItem}
-                  />
+                    onClick={() => handleMeetingCardClick(meeting.title)}
+                    className="cursor-pointer"
+                  >
+                    <GovernanceCard item={cardItem} />
+                  </div>
                 );
               })
             ) : (
@@ -92,15 +111,37 @@ export function CommitteeTabContent({ data }: CommitteeTabContentProps) {
         <div className="bg-primary p-4">
           <h5 className="text-md font-semibold text-white">Governance & Reference Library</h5>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-6 gap-10 p-8 bg-background">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-6 gap-10 p-8 bg-background">
           {data.governanceDocs.map((doc, index) => {
             const cardItem: CardItem = {
               title: doc.title,
             };
-            return <GovernanceCard key={`${doc.title}-${index}`} item={cardItem} />;
+            return (
+              <div
+                key={`${doc.title}-${index}`}
+                onClick={() => handleGovernanceCardClick(doc.title)}
+                className="cursor-pointer"
+              >
+                <GovernanceCard item={cardItem} />
+              </div>
+            );
           })}
         </div>
       </div>
+
+      {/* Governance Document Dialog */}
+      <GovernanceDocumentDialog
+        open={isDialogOpen}
+        onOpenChange={setIsDialogOpen}
+        documentTitle={selectedDocument || ''}
+      />
+
+      {/* Meeting Pack Dialog */}
+      <MeetingPackDialog
+        open={isMeetingDialogOpen}
+        onOpenChange={setIsMeetingDialogOpen}
+        meetingTitle={selectedMeeting || ''}
+      />
     </div>
   );
 }
