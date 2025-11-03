@@ -29,7 +29,7 @@ export function CommitteeTabContent({ data }: CommitteeTabContentProps) {
   );
 
   return (
-    <div className="space-y-6 p-6">
+    <div className="space-y-6">
       {/* Meeting Materials Section */}
       <div>
         <div className="mb-4">
@@ -42,9 +42,9 @@ export function CommitteeTabContent({ data }: CommitteeTabContentProps) {
               <SelectTrigger className="w-[120px]">
                 <SelectValue placeholder="Year" />
               </SelectTrigger>
-              <SelectContent>
+              <SelectContent className="border-border">
                 {availableYears.map((year) => (
-                  <SelectItem key={year} value={year}>
+                  <SelectItem key={year} value={year} className="cursor-pointer">
                     {year}
                   </SelectItem>
                 ))}
@@ -64,7 +64,7 @@ export function CommitteeTabContent({ data }: CommitteeTabContentProps) {
               {showAllMeetings ? 'All Meeting Materials' : `${selectedYear} Meeting Materials`}
             </h5>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 p-4 bg-muted/30">
+          <div className="grid grid-cols-1 md:grid-cols-6 gap-10 p-8 bg-background">
             {filteredMeetings.length > 0 ? (
               filteredMeetings.map((meeting) => {
                 const cardItem: CardItem = {
@@ -92,7 +92,7 @@ export function CommitteeTabContent({ data }: CommitteeTabContentProps) {
         <div className="bg-primary p-4">
           <h5 className="text-md font-semibold text-white">Governance & Reference Library</h5>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 p-4 bg-muted/30">
+        <div className="grid grid-cols-1 md:grid-cols-6 gap-10 p-8 bg-background">
           {data.governanceDocs.map((doc, index) => {
             const cardItem: CardItem = {
               title: doc.title,

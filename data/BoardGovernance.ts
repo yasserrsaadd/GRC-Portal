@@ -35,11 +35,11 @@ export const tabsData: TabData[] = [
     title: 'Board of Directors',
     nextMeetingDate: 'June 15, 2025',
     meetings: [
-      { year: '2025', date: 'June 15', title: 'Board Meeting' },
+      { year: '2025', date: 'June 15', title: 'Comp Meeting' },
       { year: '2025', date: 'March 20', title: 'Q1 Board Review' },
       { year: '2024', date: 'December 12', title: 'Annual Board' },
     ],
-    governanceDocs: [{ title: 'Board Charter' }, { title: 'Corporate Governance Guidelines' }],
+    governanceDocs: [{ title: 'Compensation Charter' }, { title: 'Executive Comp Policy' }],
   },
   {
     id: 'audit',
@@ -50,7 +50,7 @@ export const tabsData: TabData[] = [
       { year: '2025', date: 'April 10', title: 'Financial Audit' },
       { year: '2024', date: 'November 5', title: 'Year-End Audit' },
     ],
-    governanceDocs: [{ title: 'Audit Charter' }, { title: 'Internal Audit Policy' }],
+    governanceDocs: [{ title: 'Compensation Charter' }, { title: 'Executive Comp Policy' }],
   },
   {
     id: 'compensation',
