@@ -33,17 +33,24 @@ interface FindingFormData {
 
 
 
-
-
+interface EngagementResponse {
+  data: any; // Specify the correct type here
+  message: string;
+  success: boolean;
+}
 class Audit {
   // Add your API methods here
   // Example:
+  async generalGet(apiName  : string) {
+    const response = await Request.get(`/audit-management/${apiName}`);
+    return response.data;
+  }
+  
   async getFinings() {
     const response = await Request.get('/audit-management/findings');
     return response.data;
   }
-
-
+  
   async getUsers() {
     const response = await Request.get('/audit-management/suggestions/users');
     return response.data;
@@ -114,6 +121,61 @@ class Audit {
   async getRelatedStrategiesData() {
     const response = await Request.get(`/audit-management/evaluations`);
     return response.data;
+  }
+
+  async createEngagement(data: any): Promise<EngagementResponse> {
+    const response = await Request.post(`/audit-management/engagements`, data);
+    return response as EngagementResponse;
+  }
+
+  async getEngagement(params: any) {
+    try {
+      const response = 
+      await Request.get(`/audit-management/${params}`);
+      return response.data;
+    } catch (error) {
+      return error;
+    }
+  }
+
+  async getAiInsights() {
+    try {
+      const response = 
+      await Request.get(`/audit-management/suggestions/engagements`);
+      return response.data;
+    } catch (error) {
+      return error;
+    }
+  }
+
+  async createEngagementWithAISuggestion(data: any) {
+    try {
+      const response = 
+      await Request.post(`/audit-management/engagements/suggestions`,data);
+      return response.data;
+    } catch (error) {
+      return error;
+    }
+  }
+
+
+  async createEvaluation(data: any) {
+    try {
+      const response = 
+      await Request.post(`/audit-management/evaluation`,data);
+      return response.data;
+    } catch (error) {
+      return error;
+    }
+  }
+
+  async getMitigationStrategyTypes() {
+    try {
+      const response = await Request.get(`/audit-management/mitigation-strategy-types`);
+      return response.data;
+    } catch (error) {
+      return error;
+    }
   }
 
   

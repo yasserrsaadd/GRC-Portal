@@ -1,7 +1,7 @@
 'use client';
 
-import { Category } from '@/lib/types/ddiligence.types';
 import { Loader2 } from 'lucide-react';
+import type { Category } from '@/lib/types/ddiligence.types';
 import { DueDiligenceTable } from './DueDiligenceTable';
 
 interface GovernanceProps {

@@ -1,13 +1,12 @@
 'use client';
 
+import { Button } from '@/components/common';
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/core/tooltip/tooltip';
+import { cn } from '@/lib/utils';
 import { Slot } from '@radix-ui/react-slot';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { PanelLeftIcon } from 'lucide-react';
 import * as React from 'react';
-import { Button } from '@/components/common';
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/core/tooltip/tooltip';
-import { ButtonProps } from '@/lib/types';
-import { cn } from '@/lib/utils';
 
 
 const SIDEBAR_COOKIE_NAME = 'sidebar_state';
@@ -111,7 +110,7 @@ function SidebarProvider({
             } as React.CSSProperties
           }
           className={cn(
-            'group/sidebar-wrapper has-data-[variant=inset]:bg-bg flex min-h-svh w-full',
+            'group/sidebar-wrapper has-data-[variant=inset]:bg-bg-light flex min-h-svh w-full',
             className,
           )}
           {...props}
@@ -142,7 +141,7 @@ function Sidebar({
       <div
         data-slot="sidebar"
         className={cn(
-          'bg-bg text-text flex h-full w-(--sidebar-width) flex-col border-border-strong',
+          'bg-bg-light text-text flex h-full w-(--sidebar-width) flex-col border-border',
           className,
         )}
         {...props}
@@ -176,7 +175,7 @@ function Sidebar({
       <div
         data-slot="sidebar-container"
         className={cn(
-          'border-border-strong fixed inset-y-0 z-10 hidden h-svh w-(--sidebar-width) transition-[left,right,width] duration-200 ease-linear md:flex',
+          'border-border fixed inset-y-0 z-10 hidden h-svh w-(--sidebar-width) transition-[left,right,width] duration-200 ease-linear md:flex',
           side === 'left'
             ? 'left-0 group-data-[collapsible=offcanvas]:left-[calc(var(--sidebar-width)*-1)]'
             : 'right-0 group-data-[collapsible=offcanvas]:right-[calc(var(--sidebar-width)*-1)]',
@@ -191,7 +190,7 @@ function Sidebar({
         <div
           data-sidebar="sidebar"
           data-slot="sidebar-inner"
-          className="bg-bg group-data-[variant=floating]:border-border flex h-full w-full flex-col group-data-[variant=floating]:rounded-lg group-data-[variant=floating]:border group-data-[variant=floating]:shadow-sm"
+          className="bg-bg-light group-data-[variant=floating]:border-border flex h-full w-full flex-col group-data-[variant=floating]:rounded-lg group-data-[variant=floating]:border group-data-[variant=floating]:shadow-sm"
         >
           {children}
         </div>
@@ -209,12 +208,12 @@ function SidebarTrigger() {
       data-slot="sidebar-trigger"
       variant="ghost"
       size="icon"
-      className={'size-7 flex items-center justify-center p-0'}
+      className={'size-10 flex items-center justify-center p-2 hover:bg-foreground/10'}
       onClick={() => {
         toggleSidebar();
       }}
     >
-      <PanelLeftIcon />
+      <PanelLeftIcon className='fill-none stroke-primary-active' />
       <span className="sr-only">Toggle Sidebar</span>
     </Button>
   );
@@ -239,7 +238,7 @@ function SidebarHeader({ className, ...props }: React.ComponentProps<'div'>) {
     <div
       data-slot="sidebar-header"
       data-sidebar="header"
-      className={cn('flex flex-col gap-2 p-2 border-border-strong', className)}
+      className={cn('flex flex-col gap-2 p-2 border-border', className)}
       {...props}
     />
   );
@@ -399,5 +398,6 @@ export {
   SidebarMenuItem,
   SidebarProvider,
   SidebarTrigger,
-  useSidebar,
+  useSidebar
 };
+

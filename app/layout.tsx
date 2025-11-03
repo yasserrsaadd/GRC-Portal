@@ -1,16 +1,13 @@
 import '@/styles/globals.css';
+import type { Metadata } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
+import NextTopLoader from 'nextjs-toploader';
 import type React from 'react';
-
-
 import { AlertContainer } from '@/components/layout/alerts';
-import { ProtectedRoute } from '@/components/layout/auth';
 import { PopupProvider } from '@/components/popup/PopupProvider';
 import { ThemeProvider } from '@/components/theme-provider';
 import { AuthProvider } from '@/context';
 import { AlertProvider } from '@/context/alert-context';
-import type { Metadata } from 'next';
-import NextTopLoader from 'nextjs-toploader';
 
 
 const geistSans = Geist({
@@ -65,11 +62,24 @@ export default function layout({ children }: Props) {
         <link rel="icon" href="/favicon.ico" sizes="16x16" />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         <link rel="apple-touch-icon" href="/favicon-96x96.png" />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              (function() {
+                try {
+                  const theme = localStorage.getItem('portal-ui-theme') || 'light';
+                  document.documentElement.setAttribute('data-theme', theme);
+                  document.documentElement.style.colorScheme = theme;
+                } catch (e) {}
+              })();
+            `,
+          }}
+        />
       </head>
       <body
         data-new-gr-c-s-check-loaded="8.931.0"
         data-gr-ext-installed=""
-        className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen bg-bg-dark font-sans`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen bg-bg font-sans`}
       >
         <NextTopLoader
           color="var(--primary)"
@@ -85,14 +95,14 @@ export default function layout({ children }: Props) {
 
         <AlertProvider position="bottom-right" /* defaultDuration left undefined => persist by default */>
           <AuthProvider>
-            <ProtectedRoute>
-              <ThemeProvider>
-                <main className="w-full">
-                  <div className="flex flex-1 flex-col gap-4 w-full">{children}</div>
-                  <PopupProvider />
-                </main>
-              </ThemeProvider>
-            </ProtectedRoute>
+
+            <ThemeProvider>
+              <main className="w-full">
+                <div className="flex flex-1 flex-col gap-4 w-full">{children}</div>
+                <PopupProvider />
+                {/* <PopupProvider /> */}
+              </main>
+            </ThemeProvider>
           </AuthProvider>
           <AlertContainer />
         </AlertProvider>

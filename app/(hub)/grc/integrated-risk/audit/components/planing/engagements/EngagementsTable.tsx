@@ -1,48 +1,86 @@
-"use client";
+import { useState } from 'react';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { Badge } from "@/components/ui/badge";
 
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
+// import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from "@/components/ui/sheet";
 
-export function EngagementsTable() {
+import { Filter } from 'lucide-react';
+import Link from "next/link";
+import { BiTable } from "react-icons/bi";
+import { Button } from "@/components/common";
+import EngagementsTableData from "./EngagementsTableData";
+import EngagementTimeLine from "./EngagementTimeLine";
+
+
+export default function EngagementsTable({planId}: {planId: number | string}) {
+  const [engagementsView, setEngagementsView] = useState<'table' | 'timeline'>('table');
+
+
   return (
-    <Table>
-      <TableHeader>
-        <TableRow>
-          <TableHead>Engagement</TableHead>
-          <TableHead>Eng. Objective</TableHead>
-          <TableHead>Eng. Scope</TableHead>
-          <TableHead>Audit Lead</TableHead>
-          <TableHead>Process Owner</TableHead>
-          <TableHead>Priority</TableHead>
-          <TableHead>Status</TableHead>
-          <TableHead>Start</TableHead>
-          <TableHead>End</TableHead>
-        </TableRow>
-      </TableHeader>
 
-      <TableBody>
-        <TableRow>
-          <TableCell className="font-semibold">test</TableCell>
-          <TableCell>test</TableCell>
-          <TableCell>test</TableCell>
-          <TableCell>-</TableCell>
-          <TableCell>User</TableCell>
-          <TableCell>
-            <span className="px-2 py-1 text-xs rounded bg-color-page text-color-primary">
-              Medium
-            </span>
-          </TableCell>
-          <TableCell>Planned</TableCell>
-          <TableCell>16/09/2025</TableCell>
-          <TableCell>16/09/2025</TableCell>
-        </TableRow>
-      </TableBody>
-    </Table>
+    <>
+
+      <div className="flex rounded-xl">
+
+        {/* Right Panel */}
+        <>
+
+          {/* MAIN ACCORDION */}
+          <Accordion type="multiple" defaultValue={["overview", "capacity", "engagements"]} className="space-y-4 border-2 border-border-strong w-full p-2 rounded-xl">
+
+            {/* Engagements Section */}
+            <AccordionItem value="engagements">
+              <AccordionTrigger>
+                <div className="flex items-center gap-2">
+                  <BiTable size={20} />
+                  Engagements (Multi-Year)
+                </div>
+              </AccordionTrigger>
+              <AccordionContent>
+                <div className="flex items-center justify-between mb-3">
+                  <div className="flex gap-2">
+                    <Badge className="bg-success text-white">{Math.min(6, 7)}/{4} High Risks Covered</Badge>
+                    <Badge className="bg-warning text-black">{6} Critical Risks Unaddressed</Badge>
+                  </div>
+                  <div className="flex gap-2">
+                    <Button
+                      onClick={() => setEngagementsView('table')}
+                      className={`${(engagementsView === 'table'
+                          ? 'bg-primary text-white'
+                          : 'text-primary bg-bg-4'
+                        )}`
+                      }
+                    >
+                      Table
+                    </Button>
+                    <Button
+                      onClick={() => setEngagementsView('timeline')}
+                      className={`${(engagementsView === 'timeline'
+                          ? 'bg-primary text-white'
+                          : 'text-primary bg-bg-4'
+                        )}`
+                      }
+                    >
+                      Timeline
+                    </Button>
+                    <Button className="flex items-center bg-primary text-white gap-1"><Filter className="h-4 w-4" />Filter</Button>
+                    <Link target="_self" href={`/grc/integrated-risk/create-engagement?planId=${planId}`} className="flex items-center gap-1 bg-primary p-2 rounded-lg text-white">+ Add Engagement</Link>
+                  </div>
+                </div>
+
+                {engagementsView === 'table' && (
+                  <EngagementsTableData />
+                )}
+
+                {engagementsView === 'timeline' && (
+                    <EngagementTimeLine />
+                )}
+              </AccordionContent>
+            </AccordionItem>
+          </Accordion>
+        </>
+      </div>
+    </>
+
   );
 }

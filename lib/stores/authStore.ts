@@ -1,10 +1,10 @@
 // src/lib/store/auth.ts
 'use client';
 
-import Requests from '@/lib/api'; // your API singleton with login(), setTokens(), clearTokens()
-import { CurrentUser } from '@/lib/types/user.types';
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
+import Requests from '@/lib/api'; // your API singleton with login(), setTokens(), clearTokens()
+import type { CurrentUser } from '@/lib/types/user.types';
 
 interface AuthState {
     accessToken: string | null;
@@ -14,6 +14,7 @@ interface AuthState {
     user: CurrentUser | null;
     // eslint-disable-next-line no-unused-vars
     login: (email: string, password: string, rememberMe?: boolean) => Promise<void>;
+    updateUser: (user: any) => void;
     logout: () => void;
     clearError: () => void;
     initializeFromStorage: () => Promise<void>;
@@ -50,6 +51,8 @@ export const useAuthStore = create<AuthState>()(
             isLoading: false,
             error: null,
 
+            updateUser: (user: any) => set((state) => ({ user: { ...state.user, ...user } })),
+
             login: async (email, password, rememberMe = false) => {
                 set({ isLoading: true, error: null });
                 try {
@@ -60,7 +63,6 @@ export const useAuthStore = create<AuthState>()(
 
                     // Call your backend for login
                     const res = await Requests.Auth.login({ email, password });
-                    console.log(res);
                     
                     // Check if login failed
                     if (!res.success || !res.data?.access_token) {
@@ -79,7 +81,6 @@ export const useAuthStore = create<AuthState>()(
                         rememberMe
                     );
                     const user = await Requests.Auth.getUser();
-                    console.log(user);
                     
                     // Check if getting user failed
                     if (!user.success || !user.data?.user) {
@@ -99,7 +100,6 @@ export const useAuthStore = create<AuthState>()(
                         error: null,
                     });
                 } catch (e: any) {
-                    console.error('Login error:', e);
                     set({
                         isLoading: false,
                         error: e?.message || 'Login failed. Please try again.',
@@ -107,7 +107,6 @@ export const useAuthStore = create<AuthState>()(
                     });
                 }
             },
-
 
             logout: () => {
                 Requests.Auth.clearTokens();
@@ -120,7 +119,6 @@ export const useAuthStore = create<AuthState>()(
                     isAuthenticated: false,
                     error: null,
                 });
-                console.log('logout');
             },
 
             clearError: () => set({ error: null }),
@@ -187,8 +185,6 @@ export const useAuthStore = create<AuthState>()(
             }),
             // Add hydration to restore tokens on page load
             onRehydrateStorage: () => (state) => {
-                console.log('Rehydrated auth store from storage');
-                console.log(state?.accessToken);
                 if (state?.accessToken && state?.user && state?.isAuthenticated) {
                     // Restore tokens to cookies when rehydrating
                     const rememberMe = typeof window !== 'undefined' && localStorage.getItem('auth:remember') === '1';

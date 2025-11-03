@@ -1,8 +1,8 @@
 'use client';
 
-import { variants } from '@/lib/ui/animation';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useState } from 'react';
+import { variants } from '@/lib/ui/animation';
 import ActivityLogs from './ActivityLogs';
 import CompanyTable from './CompanyTable';
 import ResourceManagement from './ResourceManagement';

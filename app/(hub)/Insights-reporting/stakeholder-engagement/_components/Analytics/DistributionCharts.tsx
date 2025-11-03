@@ -1,5 +1,6 @@
 'use client';
 
+import { LabelList, Pie, PieChart } from 'recharts';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import {
     type ChartConfig,
@@ -10,7 +11,6 @@ import {
     ChartTooltipContent,
 } from '@/components/ui/chart';
 import type { AnalyticsData } from '@/lib/types/stakeholder.types';
-import { LabelList, Pie, PieChart } from 'recharts';
 
 // Map distributionAnalysis to chart data for ESG Distribution
 const esgChartData = (data: AnalyticsData) => [

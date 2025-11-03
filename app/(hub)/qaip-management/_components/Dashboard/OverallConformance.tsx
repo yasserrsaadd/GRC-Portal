@@ -1,7 +1,7 @@
 'use client';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { ChartConfig, ChartContainer } from '@/components/ui/chart';
 import { Label, Pie, PieChart } from 'recharts';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { type ChartConfig, ChartContainer } from '@/components/ui/chart';
 
 const conformanceData = [
   { name: 'completed', value: 82, fill: '#F4A619' },
@@ -37,16 +37,16 @@ const coverageConfig = {
 
 function OverallConformance() {
   return (
-    <Card className="flex flex-col border-subtle rounded-md bg-[#FAFBFA] dark:bg-transparent shadow-none">
+    <Card className="flex flex-col border-border-muted rounded-md bg-[#FAFBFA] dark:bg-transparent shadow-none">
       <CardHeader className="items-center pb-0">
-        <CardTitle className="text-accent text-2xl font-bold">Overall Conformance</CardTitle>
+        <CardTitle className="text-primary text-2xl font-bold">Overall Conformance</CardTitle>
         <div className="flex flex-col gap-2 items-end">
-          <p className="border border-subtle px-2 py-1 rounded-lg flex gap-1 text-secondery min-w-[240px]">
-            <span className="text-accent font-medium">Last assessed:</span>
+          <p className="border border-border-muted px-2 py-1 rounded-lg flex gap-1 text-secondery min-w-[240px]">
+            <span className="text-primary font-medium">Last assessed:</span>
             2025‑09‑01
           </p>
-          <p className="border border-subtle px-2 py-1 rounded-lg flex gap-1 text-secondery min-w-[240px]">
-            <span className="text-accent font-medium">Next review due:</span>
+          <p className="border border-border-muted px-2 py-1 rounded-lg flex gap-1 text-secondery min-w-[240px]">
+            <span className="text-primary font-medium">Next review due:</span>
             2025‑09‑01
           </p>
         </div>

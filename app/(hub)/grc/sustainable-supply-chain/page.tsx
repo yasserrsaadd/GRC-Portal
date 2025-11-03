@@ -1,9 +1,8 @@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import data from '@/data/SustinableSupplyChainData.json';
+import { getIcon, type IconKey } from '@/data/sustinableSupplyChainiconMap';
 import FrameWorkCard from '../../../../components/sustainableSupplyChain/main/frameWorkCard';
 import SustinableSupplyChainReporting from '../../../../components/sustainableSupplyChain/Report/sustinableSupplyChainReporting';
-
-import data from '@/data/SustinableSupplyChainData.json';
-import { getIcon, IconKey } from '@/data/sustinableSupplyChainiconMap';
 
 const SustinableSupplyChain = () => {
   return (

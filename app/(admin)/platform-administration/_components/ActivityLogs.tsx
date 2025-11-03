@@ -1,11 +1,8 @@
 
 'use client';
 
-import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel } from '@/components/ui/select';
-import { Requests } from '@/lib/api';
 import dayjs from 'dayjs';
 import { useEffect, useState } from 'react';
-
 import {
     Pagination,
     PaginationContent,
@@ -16,6 +13,7 @@ import {
     PaginationPrevious,
 } from '@/components/ui/pagination';
 import { ScrollArea } from '@/components/ui/scroll-area';
+import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel } from '@/components/ui/select';
 import {
     Table,
     TableBody,
@@ -23,6 +21,7 @@ import {
     TableHeader,
     TableRow
 } from '@/components/ui/table';
+import { Requests } from '@/lib/api';
 
 export default function ActivityLogs() {
     const [loading, setLoading] = useState(false);

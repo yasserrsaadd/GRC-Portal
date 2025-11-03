@@ -1,5 +1,7 @@
 'use client';
 
+import { ArrowDown, Loader2, Search } from 'lucide-react';
+import { useEffect, useState } from 'react';
 import { Button } from '@/components/common';
 import { Input } from '@/components/ui/input';
 import {
@@ -12,9 +14,7 @@ import {
 } from '@/components/ui/table';
 import { useAlert } from '@/context/alert-context';
 import { ReadinessLevel } from '@/lib/constants/readiness-config';
-import { Category } from '@/lib/types/ddiligence.types';
-import { ArrowDown, Loader2, Search } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import type { Category } from '@/lib/types/ddiligence.types';
 import { INPUT_CLASS } from '../../components/DueDiliStyles';
 import { EvidenceUpload } from './EvidenceUpload';
 import { OwnerSelect } from './OwnerSelect';

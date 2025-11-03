@@ -4,7 +4,6 @@ import { CiCircleInfo } from "react-icons/ci";
 import { HiSparkles } from "react-icons/hi2";
 import { IoIosArrowRoundBack, IoIosArrowRoundForward } from "react-icons/io";
 import { Button } from "@/components/ui/button";
-// import { useUserStore } from "@/lib/stores/useUser";
 import {
   Dialog,
   DialogContent,

@@ -1,16 +1,16 @@
 'use client';
 
+import { AnimatePresence, motion } from 'framer-motion';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Button } from '@/components/ui/button';
-import LoadingSpinner from '@/components/ui/LoadingSpinner';
 import { PaginationContent, PaginationEllipsis, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious } from '@/components/ui/pagination';
+import { Spinner as LoadingSpinner } from "@/components/ui/spinner";
 import Requests from '@/lib/api';
 // import { companies as initial } from '@/lib/data/companies';
 import { usePopupStore } from '@/lib/stores/popupStore';
 import { useSuperAdminStore } from '@/lib/stores/superAdminStore';
-import { CurrentUser, UserRole } from '@/lib/types';
+import type { CurrentUser, UserRole } from '@/lib/types';
 import { cn } from '@/lib/utils';
-import { AnimatePresence, motion } from 'framer-motion';
-import { useCallback, useEffect, useMemo, useState } from 'react';
 
 export default function CompanyTable() {
     const [query, setQuery] = useState('');
@@ -173,20 +173,20 @@ export default function CompanyTable() {
             </div>
 
             <div className="overflow-x-auto">
-                <table className="min-w-full text-sm">
+                <table className="min-w-full text-sm min-h-5">
                     <thead className="bg-bg-3 text-text-muted">
-                        <tr>
-                            <th className="text-left px-4 py-2">Company</th>
-                            <th className="text-left px-4 py-2">Email</th>
-                            <th className="text-left px-4 py-2">Country</th>
-                            <th className="text-left px-4 py-2">Users</th>
-                            <th className="text-left px-4 py-2">Component Access</th>
-                            <th className="text-left px-4 py-2">Status</th>
-                            <th className="text-right px-4 py-2">Actions</th>
+                        <tr className='text-center'>
+                            <th className="px-4 py-2">Company</th>
+                            <th className="px-4 py-2">Email</th>
+                            <th className="px-4 py-2">Country</th>
+                            <th className="px-4 py-2">Users</th>
+                            <th className="px-4 py-2">Component Access</th>
+                            <th className="px-4 py-2">Status</th>
+                            <th className="px-4 py-2">Actions</th>
                         </tr>
                     </thead>
-                    <tbody className='text-text-muted'>
-                        {loading ? <div>Loading...</div> : <AnimatePresence initial={false}>
+                    <tbody className='text-text-muted min-h-10 h-50'>
+                        {!loading && <AnimatePresence mode='popLayout'>
                             {filteredCompanies.map((c) => {
                                 return (
                                     <motion.tr
@@ -201,24 +201,30 @@ export default function CompanyTable() {
                                         <td className="px-4 py-3">
                                             <div className="">{c.email}</div>
                                         </td>
-                                        <td className="px-4 py-3">
+                                        <td className="px-4 py-3 text-center">
                                             <div className="">{c.country}</div>
                                         </td>
                                         <td className="px-4 py-3">
-                                            <Button
-                                                onClick={() => openCompanyUsersModal(c.id, openPopup, closePopup)}
-                                                className=""
-                                            >
-                                                View Users
-                                            </Button>
+                                            <div className='w-full flex justify-center items-center'>
+                                                <Button
+                                                    onClick={() => openCompanyUsersModal(c.id, openPopup, closePopup)}
+                                                    className=""
+                                                >
+                                                    View Users
+                                                </Button>
+                                            </div>
                                         </td>
                                         <td className="px-4 py-3">
-                                            <Button
-                                                onClick={() => openCompanyComponentAccess(c.id, openPopup, closePopup)}
-                                                className=""
-                                            >
-                                                View Component Access
-                                            </Button>
+                                            <div className='w-full flex justify-center items-center'>
+
+                                                <Button
+                                                    onClick={() => openCompanyComponentAccess(c.id, openPopup, closePopup)}
+                                                    className=""
+                                                >
+                                                    View Component Access
+                                                </Button>
+                                            </div>
+
                                         </td>
                                         <td className="px-4 py-3">
                                             <span className={`px-2 py-1 rounded text-xs ${c.status === 'Active' ? 'bg-emerald-50 text-emerald-700' : 'bg-gray-100 text-gray-600'}`}>
@@ -226,7 +232,7 @@ export default function CompanyTable() {
                                             </span>
                                         </td>
                                         <td className="px-4 py-3 text-right">
-                                            <div className="inline-flex gap-2">
+                                            <div className="gap-1 justify-between flex">
                                                 <Button
                                                     variant="outline"
                                                     className="px-2 py-1  text-blue-600 "
@@ -260,16 +266,14 @@ export default function CompanyTable() {
                         }
                     </tbody>
                 </table>
-            </div>
+                {loading && <div aria-colspan={7} className='flex flex-row items-center justify-center w-full'><LoadingSpinner /></div>}
 
-            {filteredCompanies.length === 0 && (
-                <div className="p-6 text-center text-text-muted">No companies match your filters.</div>
-            )}
+            </div>
         </div>
     );
 }
 
-const openCompanyComponentAccess = (companyId: string, openPopup : any, closePopup:any) => {
+const openCompanyComponentAccess = (companyId: string, openPopup: any, closePopup: any) => {
 
     const ComponentAccessContent = () => {
         const [components, setComponents] = useState<any[]>([]);
@@ -352,7 +356,7 @@ const openCompanyComponentAccess = (companyId: string, openPopup : any, closePop
                 const flattenComponents = (comps: any[]): any[] => {
                     let result: any[] = [];
                     comps.forEach(comp => {
-                        if(comp.has_access){
+                        if (comp.has_access) {
                             result.push(comp.id);
                         }
                         if (comp.children && comp.children.length > 0) {
@@ -364,9 +368,8 @@ const openCompanyComponentAccess = (companyId: string, openPopup : any, closePop
 
                 const accessData = flattenComponents(components);
                 const response = await Requests.Auth.updateCompanyComponentAccess(companyId, accessData);
-                
+
                 if (response.success) {
-                    console.log('Component access updated successfully');
                     // You might want to add a toast notification here
                 } else {
                     console.error('Failed to update component access:', response.error);
@@ -385,7 +388,7 @@ const openCompanyComponentAccess = (companyId: string, openPopup : any, closePop
 
             return (
                 <div className="w-full">
-                    <div 
+                    <div
                         className={cn(
                             "flex items-center py-2 px-3 hover:bg-bg-2 rounded-md transition-colors",
                             !component.has_access && "opacity-60"
@@ -427,7 +430,7 @@ const openCompanyComponentAccess = (companyId: string, openPopup : any, closePop
                                 onChange={() => handleToggleAccess(component.id, component.has_access)}
                                 className="w-4 h-4 rounded border-border text-primary focus:ring-2 focus:ring-primary focus:ring-offset-0 cursor-pointer"
                             />
-                            
+
                             {/* Component Info */}
                             <div className="ml-3 flex-1">
                                 <div className="flex items-center gap-2">
@@ -456,7 +459,7 @@ const openCompanyComponentAccess = (companyId: string, openPopup : any, closePop
                             {/* Status Badge */}
                             <span className={cn(
                                 "text-xs px-2 py-1 rounded ml-2",
-                                component.has_access 
+                                component.has_access
                                     ? "bg-emerald-50 text-emerald-700"
                                     : "bg-gray-100 text-gray-600"
                             )}>
@@ -469,9 +472,9 @@ const openCompanyComponentAccess = (companyId: string, openPopup : any, closePop
                     {hasChildren && isExpanded && (
                         <div className="mt-1">
                             {component.children.map((child: any) => (
-                                <ComponentNode 
-                                    key={child.id} 
-                                    component={child} 
+                                <ComponentNode
+                                    key={child.id}
+                                    component={child}
                                     level={level + 1}
                                 />
                             ))}
@@ -498,7 +501,7 @@ const openCompanyComponentAccess = (companyId: string, openPopup : any, closePop
                             Configure which components this company can access. Disabling a parent will disable all children.
                         </p>
                     </div>
-                    <Button 
+                    <Button
                         onClick={handleSaveChanges}
                         disabled={isSaving}
                         className="min-w-[120px]"
@@ -548,7 +551,7 @@ const openCompanyComponentAccess = (companyId: string, openPopup : any, closePop
     });
 };
 
-const openCompanyUsersModal =  (companyId: string,openPopup : any, closePopup:any) => {
+const openCompanyUsersModal = (companyId: string, openPopup: any, closePopup: any) => {
     const UsersTableContent = () => {
         const [users, setUsers] = useState<CurrentUser[]>([]);
         const [loading, setLoading] = useState(true);
@@ -557,7 +560,7 @@ const openCompanyUsersModal =  (companyId: string,openPopup : any, closePopup:an
         const [limit, setLimit] = useState(10);
         const [totalPages, setTotalPages] = useState(1);
         const [changeUserStatusLoading, setChangeUserStatusLoading] = useState<string[]>([]);
-        const [errors, setErrors] = useState<{[key: string]: string}>({});
+        const [errors, setErrors] = useState<{ [key: string]: string }>({});
 
         const fetchUsers = useCallback(async () => {
             try {
@@ -567,7 +570,6 @@ const openCompanyUsersModal =  (companyId: string,openPopup : any, closePopup:an
                     setFetchNewUsersLoading(true);
                 }
                 const response = await Requests.Auth.getOrginationUsers(companyId, page, limit);
-                console.log(response);
                 // Handle different possible response structures
                 if (response.success && response.data) {
                     if (Array.isArray(response.data)) {
@@ -601,44 +603,43 @@ const openCompanyUsersModal =  (companyId: string,openPopup : any, closePopup:an
                     email: ''
                 });
                 const [isSubmitting, setIsSubmitting] = useState(false);
-                const [errors, setErrors] = useState<{name?: string, email?: string}>({});
+                const [errors, setErrors] = useState<{ name?: string, email?: string }>({});
 
                 const validateForm = () => {
-                    const newErrors: {name?: string, email?: string} = {};
-                    
+                    const newErrors: { name?: string, email?: string } = {};
+
                     if (!formData.name.trim()) {
                         newErrors.name = 'Name is required';
                     }
-                    
+
                     if (!formData.email.trim()) {
                         newErrors.email = 'Email is required';
                     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
                         newErrors.email = 'Please enter a valid email address';
                     }
-                    
+
                     setErrors(newErrors);
                     return Object.keys(newErrors).length === 0;
                 };
 
                 const handleSubmit = async () => {
                     if (!validateForm()) return;
-                    
+
                     try {
                         setIsSubmitting(true);
-                        
+
                         // Create user API call
                         const response = await Requests.Auth.addCompanyNewUser(companyId, {
                             name: formData.name.trim(),
                             email: formData.email.trim()
                         });
-                        
+
                         if (response.success) {
                             // Close the user creation modal
                             closePopup(userCreationId);
                             // Refresh the users list
                             fetchUsers();
                             // Show success message (you might want to add a toast notification here)
-                            console.log('User created successfully. Password sent to email.');
                         } else {
                             setErrors({ email: response.error || 'Failed to create user' });
                         }
@@ -655,7 +656,7 @@ const openCompanyUsersModal =  (companyId: string,openPopup : any, closePopup:an
                         ...prev,
                         [field]: value
                     }));
-                    
+
                     // Clear error when user starts typing
                     if (errors[field]) {
                         setErrors(prev => ({
@@ -668,7 +669,7 @@ const openCompanyUsersModal =  (companyId: string,openPopup : any, closePopup:an
                 return (
                     <div className="p-6">
                         <h3 className="text-2xl font-bold mb-6">Create New User</h3>
-                        
+
                         <div className="space-y-4">
                             <div>
                                 <label className="block text-sm font-medium text-text mb-2">
@@ -678,9 +679,8 @@ const openCompanyUsersModal =  (companyId: string,openPopup : any, closePopup:an
                                     type="text"
                                     value={formData.name}
                                     onChange={(e) => handleInputChange('name', e.target.value)}
-                                    className={`w-full px-3 py-2 border rounded-md bg-bg-1 text-text ${
-                                        errors.name ? 'border-red-500' : 'border-border'
-                                    } focus:outline-none focus:ring-2 focus:ring-primary`}
+                                    className={`w-full px-3 py-2 border rounded-md bg-bg-1 text-text ${errors.name ? 'border-red-500' : 'border-border'
+                                        } focus:outline-none focus:ring-2 focus:ring-primary`}
                                     placeholder="Enter user's full name"
                                     disabled={isSubmitting}
                                 />
@@ -697,9 +697,8 @@ const openCompanyUsersModal =  (companyId: string,openPopup : any, closePopup:an
                                     type="email"
                                     value={formData.email}
                                     onChange={(e) => handleInputChange('email', e.target.value)}
-                                    className={`w-full px-3 py-2 border rounded-md bg-bg-1 text-text ${
-                                        errors.email ? 'border-red-500' : 'border-border'
-                                    } focus:outline-none focus:ring-2 focus:ring-primary`}
+                                    className={`w-full px-3 py-2 border rounded-md bg-bg-1 text-text ${errors.email ? 'border-red-500' : 'border-border'
+                                        } focus:outline-none focus:ring-2 focus:ring-primary`}
                                     placeholder="Enter user's email address"
                                     disabled={isSubmitting}
                                 />
@@ -710,7 +709,7 @@ const openCompanyUsersModal =  (companyId: string,openPopup : any, closePopup:an
 
                             <div className="bg-blue-50 border border-blue-200 rounded-md p-3 mt-4">
                                 <p className="text-blue-800 text-sm">
-                                    ℹ️ A temporary password will be generated and sent to the user&apos;s email address. 
+                                    ℹ️ A temporary password will be generated and sent to the user&apos;s email address.
                                     They will be prompted to change it on their first login.
                                 </p>
                             </div>
@@ -764,11 +763,11 @@ const openCompanyUsersModal =  (companyId: string,openPopup : any, closePopup:an
             setPage(1); // Reset to first page when changing limit
         };
         const changeUserStatus = async (userId: string, newStatus: 'active' | 'inactive') => {
-            try{
+            try {
                 setErrors({});
                 setChangeUserStatusLoading((prev) => [...prev, userId]);
                 const res = await Requests.Auth.changeUserStatus(userId, newStatus);
-                if(!res.success){
+                if (!res.success) {
                     throw new Error(res.error || 'Failed to change user status');
                 }
                 setChangeUserStatusLoading((prev) => prev.filter((id) => id !== userId));
@@ -777,11 +776,11 @@ const openCompanyUsersModal =  (companyId: string,openPopup : any, closePopup:an
                         user.id.toString() === userId ? { ...user, status: newStatus } : user
                     )
                 );
-            }catch(error){
+            } catch (error) {
                 setErrors((prev) => ({
                     ...prev,
                     [userId]: 'Failed to change user status. Please try again.'
-                }) );
+                }));
                 setChangeUserStatusLoading((prev) => prev.filter((id) => id !== userId));
             }
         };
@@ -796,7 +795,7 @@ const openCompanyUsersModal =  (companyId: string,openPopup : any, closePopup:an
                 </div>
                 {errors && Object.values(errors).length > 0 && (
                     <div className="mb-4">
-                        {Object.values(errors).map((errorMsg, index) => ( 
+                        {Object.values(errors).map((errorMsg, index) => (
                             <div key={index} className="text-red-500">
                                 {errorMsg}
                             </div>
@@ -851,17 +850,16 @@ const openCompanyUsersModal =  (companyId: string,openPopup : any, closePopup:an
                                                     )}
                                                 </td>
                                                 <td className="px-4 py-3">
-                                                    <span className={`px-2 py-1 rounded text-xs ${
-                                                        user.status === 'active' 
-                                                            ? 'bg-emerald-50 text-emerald-700' 
-                                                            : 'bg-gray-100 text-gray-600'
-                                                    }`}>
+                                                    <span className={`px-2 py-1 rounded text-xs ${user.status === 'active'
+                                                        ? 'bg-emerald-50 text-emerald-700'
+                                                        : 'bg-gray-100 text-gray-600'
+                                                        }`}>
                                                         {user.status || 'Active'}
                                                     </span>
                                                 </td>
                                                 <td className="px-4 py-3">
                                                     <div className="inline-flex gap-2">
-                                                        <Button variant={user.status === 'active' ? "destructive" : "outline"} size="sm" onClick={()=>{changeUserStatus(user.id.toString(), user.status === 'active' ? 'inactive' : 'active')}}>
+                                                        <Button variant={user.status === 'active' ? "destructive" : "outline"} size="sm" onClick={() => { changeUserStatus(user.id.toString(), user.status === 'active' ? 'inactive' : 'active') }}>
                                                             <div className='flex flex-row justify-center items-center'>
                                                                 {changeUserStatusLoading.includes(user.id.toString()) ? <LoadingSpinner /> : (user.status === 'active' ? 'Disable' : 'Enable')}
                                                             </div>
@@ -896,19 +894,19 @@ const openCompanyUsersModal =  (companyId: string,openPopup : any, closePopup:an
 
                             <PaginationContent>
                                 <PaginationItem>
-                                    <PaginationPrevious 
-                                        onClick={() => handlePageChange(page - 1)} 
+                                    <PaginationPrevious
+                                        onClick={() => handlePageChange(page - 1)}
                                         className={page <= 1 ? 'pointer-events-none opacity-50' : 'cursor-pointer'}
                                     />
                                 </PaginationItem>
-                                
+
                                 {/* Current page */}
                                 <PaginationItem>
                                     <PaginationLink className='bg-active-overlay cursor-pointer' onClick={() => handlePageChange(page)}>
                                         {page}
                                     </PaginationLink>
                                 </PaginationItem>
-                                
+
                                 {/* Next page (only show if not last page) */}
                                 {page < totalPages && (
                                     <PaginationItem>
@@ -917,7 +915,7 @@ const openCompanyUsersModal =  (companyId: string,openPopup : any, closePopup:an
                                         </PaginationLink>
                                     </PaginationItem>
                                 )}
-                                
+
                                 {/* Page after next (only show if we have at least 2 more pages) */}
                                 {page + 1 < totalPages && (
                                     <PaginationItem>
@@ -926,14 +924,14 @@ const openCompanyUsersModal =  (companyId: string,openPopup : any, closePopup:an
                                         </PaginationLink>
                                     </PaginationItem>
                                 )}
-                                
+
                                 {/* Ellipsis (only show if there are more pages beyond the displayed ones) */}
                                 {page + 2 < totalPages && (
                                     <PaginationItem>
                                         <PaginationEllipsis />
                                     </PaginationItem>
                                 )}
-                                
+
                                 {/* Last page (only show if we're not already showing it) */}
                                 {page + 2 < totalPages && (
                                     <PaginationItem>
@@ -942,10 +940,10 @@ const openCompanyUsersModal =  (companyId: string,openPopup : any, closePopup:an
                                         </PaginationLink>
                                     </PaginationItem>
                                 )}
-                                
+
                                 <PaginationItem>
-                                    <PaginationNext 
-                                        onClick={() => handlePageChange(page + 1)} 
+                                    <PaginationNext
+                                        onClick={() => handlePageChange(page + 1)}
                                         className={page >= totalPages ? 'pointer-events-none opacity-50' : 'cursor-pointer'}
                                     />
                                 </PaginationItem>

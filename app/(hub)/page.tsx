@@ -1,11 +1,11 @@
 'use client';
 
+import { useSearchParams } from "next/navigation";
+import { Suspense } from "react";
 import CoreView from "@/components/LaunchPad/Views/CoreView";
 import DataFoundationView from "@/components/LaunchPad/Views/DataFoundationView";
 import InsightsHubView from "@/components/LaunchPad/Views/InsightsHubView";
 import KnowledgeHubView from "@/components/LaunchPad/Views/KnowledgeHubView";
-import { useSearchParams } from "next/navigation";
-import { Suspense } from "react";
 
 export const dynamic = 'force-dynamic'; // avoid SSG timeout on this route
 
@@ -13,7 +13,7 @@ const Page = () => {
   const searchParams = useSearchParams();
   const query = searchParams.get("tab");
   return (
-    <div className='bg-bg-dark text-text text-xl h-full px-10'>
+    <div className='text-text text-xl h-full px-10'>
       {(query === 'Core' || query === null) && <CoreView />}
       {query === 'Insights' && <InsightsHubView />}
       {query === 'Data' && <DataFoundationView />}

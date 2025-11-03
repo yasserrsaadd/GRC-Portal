@@ -1,11 +1,10 @@
 'use client';
 
-import { SimpleModal } from '@/components/SimpleModal';
 import { useParams } from 'next/navigation';
 import React from 'react';
 import { FaCheckCircle } from 'react-icons/fa';
-import { FaArrowRightLong } from 'react-icons/fa6';
 import { PiBuildingApartmentLight, PiUsersThree } from 'react-icons/pi';
+import { SimpleModal } from '@/components/SimpleModal';
 import InternalForm from '../../../../../components/sustainableSupplyChain/forms/internalForm';
 import SupplierInformationForm from '../../../../../components/sustainableSupplyChain/forms/supplierInformationForm';
 import AssessmentDataTable from '../../../../../components/sustainableSupplyChain/main/assessmentDataTable';
@@ -79,11 +78,7 @@ const SustinableSupplyChainFramWork = () => {
                                     </div>
                                 ))}
                             </div>
-                            <SimpleModal Button={
-                                <button className="self-end font-semibold mt-4 flex gap-2 items-center hover:underline">
-                                    Start Assessment <FaArrowRightLong />
-                                </button>
-                            } >
+                            <SimpleModal buttonName="Start Assessment">
                                 <InternalForm framework={framework} refetchFn={()=> setRefetch(!refetch)} />
                             </SimpleModal>
                         </div>
@@ -118,11 +113,7 @@ const SustinableSupplyChainFramWork = () => {
                                     </div>
                                 ))}
                             </div>
-                            <SimpleModal Button={
-                                <h5 className="self-end font-semibold mt-4 flex gap-2 items-center hover:underline cursor-pointer">
-                                    Start Assessment <FaArrowRightLong />
-                                </h5>
-                            }>
+                            <SimpleModal buttonName='Start Assessment'>
                                 <SupplierInformationForm framework={framework} refetchFn={ ()=> setRefetch(!refetch) } />
                             </SimpleModal>
                         </div>

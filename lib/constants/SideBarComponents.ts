@@ -1,32 +1,27 @@
+import { CarbonIcon, DashboardIcon, DataFoundationIcon, DocumentCenterIcon, GreenHubIcon, InsightsReportingIcon, LevelUpGRCIcon } from '@/public/assets/icons';
 import type { ComponentType } from 'react';
 import { RiSafe3Fill } from 'react-icons/ri';
-import { 
+import {
   TbBrain,
   TbCalculatorFilled,
   TbCircleCheck,
   TbClipboardSearch,
-  TbCloudFilled,
   TbCoin,
   TbDatabaseImport,
   TbEyeSearch,
   TbFileCertificate,
-  TbFoldersFilled,
   TbGavel,
-  TbLayoutDashboardFilled,
   TbLeaf,
   TbRecycle,
   TbReport,
   TbReportSearch,
-  TbShieldCheckFilled,
   TbShieldDollar,
   TbTargetArrow,
   TbTopologyStar3,
   TbUsers,
   TbView360Arrow
 } from 'react-icons/tb';
-import { HiDocumentReport } from "react-icons/hi";
-import { FaDatabase } from 'react-icons/fa6';
-import { BiSolidLeaf } from 'react-icons/bi';
+import { MODULE_URLS } from './moduleUrls';
 
 type IconComponent = ComponentType<Record<string, unknown>>;
 
@@ -46,84 +41,84 @@ export interface MenuSection {
 export const GetStart: MenuSection[] = [
   {
     menuTitle: 'Dashboard',
-    systemIcon: TbLayoutDashboardFilled,
+    systemIcon: DashboardIcon,
     isActive: true,
     menuLinks: [
       {
         title: 'Your Dashboard',
-        url: '/dashboard/notifications',
+        url: MODULE_URLS.DASHBOARD,
       },
 
       {
         Icon: TbBrain,
         title: 'Intelligence Hub',
-        url: '/dashboard/intelligence-hub',
+        url: MODULE_URLS.INTELLIGENCE_HUB,
       },
     ],
   },
   {
     menuTitle: 'Carbon',
-    systemIcon: TbCloudFilled,
+    systemIcon: CarbonIcon,
     isActive: false,
     menuLinks: [
       {
         Icon: TbCalculatorFilled,
         title: 'Emissions Calculation',
-        url: '/net-zero/general',
+        url: MODULE_URLS.EMISSIONS_CALCULATION,
       },
       {
         Icon: TbTopologyStar3,
         title: 'Scope3Connect',
-        url: '/net-zero/suppliers/Add-Supplier',
+        url: MODULE_URLS.SCOPE3_CONNECT,
       },
       {
         Icon: TbLeaf,
         title: 'Decarbonisation',
-        url: '/net-zero/decarbonize',
+        url: MODULE_URLS.DECARBONISATION,
       },
       {
         Icon: TbCoin,
         title: 'Financed Emissions',
-        url: '/net-zero/financed-emissions',
+        url: MODULE_URLS.FINANCED_EMISSIONS,
       },
     ],
   },
   //Levelup GRC
   {
     menuTitle: 'LevelUp GRC',
-    systemIcon: TbShieldCheckFilled,
+    systemIcon: LevelUpGRCIcon,
     isActive: false,
     menuLinks: [
       {
         Icon: TbReportSearch,
         title: 'Integrated Risk & Audit',
-        url: '/grc/integrated-risk',
+        url: MODULE_URLS.INTEGRATED_RISK,
       },
 
       {
         Icon: TbClipboardSearch,
         title: 'Due Diligence',
-        url: '/grc/due-diligence',
+        url: MODULE_URLS.DUE_DILIGENCE,
       },
       {
         Icon: TbFileCertificate,
         title: 'Regulatory Readiness',
-        url: '/Grc/regulatory-readiness',
+        url: MODULE_URLS.REGULATORY_READINESS,
       },
       {
         Icon: TbEyeSearch,
         title: 'ChainSight',
-        url: '/Grc/chain-sight',
+        url: MODULE_URLS.CHAIN_SIGHT,
       },
       {
         Icon: TbGavel,
         title: 'Anti-greenwashing Rule',
-        url: '/Grc/anti-green-washing',
+        url: MODULE_URLS.ANTI_GREENWASHING,
       },
       {
         Icon: TbRecycle,
         title: 'Sustainable Supply Chain',
-        url: '/grc/sustainable-supply-chain',
+        url: MODULE_URLS.SUSTAINABLE_SUPPLY_CHAIN,
       },
     ],
   },
@@ -131,57 +126,56 @@ export const GetStart: MenuSection[] = [
   // Reporting
   {
     menuTitle: 'Insights & Reporting',
-    systemIcon: HiDocumentReport,
+    systemIcon: InsightsReportingIcon,
     isActive: false,
     menuLinks: [
       {
         Icon: TbView360Arrow,
         title: 'Sustain360',
-        url: '/Insights-Insights-reporting/greensight',
+        url: MODULE_URLS.SUSTAIN_360,
       },
       {
         Icon: TbUsers,
         title: 'Stakeholder Engagement',
-        url: '/Insights-reporting/stakeholder-engagement',
+        url: MODULE_URLS.STAKEHOLDER_ENGAGEMENT,
       },
       {
         Icon: TbReport,
         title: 'Materiality Assessment',
-        url: '/Insights-reporting/materiality-assessment',
+        url: MODULE_URLS.MATERIALITY_ASSESSMENT,
       },
       {
         Icon: TbReport,
         title: 'ESG Reporting Suite',
-        url: '/Insights-reporting/esg-reporting-suite',
+        url: MODULE_URLS.ESG_REPORTING_SUITE,
       },
       {
         Icon: TbShieldDollar,
         title: 'FinanceGuard',
-        url: '/Insights-reporting/financeguard',
+        url: MODULE_URLS.FINANCE_GUARD,
       },
       {
         Icon: TbTargetArrow,
         title: 'SDG & Impact',
-        url: '/Insights-reporting/sdg-impact',
+        url: MODULE_URLS.SDG_IMPACT,
       },
     ],
   },
-
   // Data Foundation
   {
     menuTitle: 'Data Foundation',
-    systemIcon: FaDatabase,
+    systemIcon: DataFoundationIcon,
     isActive: false,
     menuLinks: [
       {
         Icon: TbDatabaseImport,
         title: 'Data Collection',
-        url: '/Data-foundation/data-collection',
+        url: MODULE_URLS.DATA_COLLECTION,
       },
       {
         Icon: TbCircleCheck,
         title: 'Data Validation',
-        url: '/net-zero/data-validation',
+        url: MODULE_URLS.DATA_VALIDATION,
       },
     ],
   },
@@ -189,13 +183,13 @@ export const GetStart: MenuSection[] = [
   // Document Center
   {
     menuTitle: 'Document Center',
-    systemIcon: TbFoldersFilled,
+    systemIcon: DocumentCenterIcon,
     isActive: false,
     menuLinks: [
       {
         Icon: RiSafe3Fill,
         title: 'DocVault',
-        url: '/Document-Center/docvault',
+        url: MODULE_URLS.DOC_VAULT,
       },
     ],
   },
@@ -203,24 +197,24 @@ export const GetStart: MenuSection[] = [
   // Green Hub
   {
     menuTitle: 'GreenHub',
-    systemIcon: BiSolidLeaf,
+    systemIcon: GreenHubIcon,
     isActive: false,
     menuLinks: [
       {
         title: 'Your GreenHub',
-        url: '/green-shield/main-page',
+        url: MODULE_URLS.GREEN_HUB_MAIN,
       },
       {
         title: 'Peer Community',
-        url: '/green-shield/peers-community',
+        url: MODULE_URLS.GREEN_HUB_PEERS,
       },
       {
         title: 'Academy',
-        url: '/green-shield/academy',
+        url: MODULE_URLS.GREEN_HUB_ACADEMY,
       },
       {
         title: 'Resources',
-        url: '/green-shield/resources',
+        url: MODULE_URLS.GREEN_HUB_RESOURCES,
       },
     ],
   },
