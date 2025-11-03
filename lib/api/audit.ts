@@ -1,4 +1,3 @@
-import type { EngagementForm } from "../types/auditplanning.types";
 import Request from "./request";
 
 export interface QuickCapAssignmentForm {
@@ -34,8 +33,11 @@ interface FindingFormData {
 
 
 
-
-
+interface EngagementResponse {
+  data: any; // Specify the correct type here
+  message: string;
+  success: boolean;
+}
 class Audit {
   // Add your API methods here
   // Example:
@@ -121,13 +123,9 @@ class Audit {
     return response.data;
   }
 
-  async createEngagement(data: EngagementForm) {
-    try {
-      const response = await Request.post(`/audit-management/engagements`, data);
-      return response.data;
-    } catch (error) {
-      return error;
-    }
+  async createEngagement(data: any): Promise<EngagementResponse> {
+    const response = await Request.post(`/audit-management/engagements`, data);
+    return response as EngagementResponse;
   }
 
   async getEngagement(params: any) {

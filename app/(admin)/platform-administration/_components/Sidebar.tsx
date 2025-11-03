@@ -25,7 +25,7 @@ export default function Sidebar() {
     return (
         <>
             {/* Fixed sidebar (lg+) */}
-            <aside className="hidden lg:flex w-60 shrink-0 bg-bg-1 border-r border-border">
+            <aside className="hidden lg:flex w-60 shrink-0 bg-bg-1 border-r border">
                 <div className="flex flex-col p-4 gap-2 w-full">
                     <div className="text-primary font-bold text-lg px-2">SustainGrc</div>
                     <nav className="mt-4 flex flex-col">

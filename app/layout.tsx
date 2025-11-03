@@ -100,6 +100,7 @@ export default function layout({ children }: Props) {
               <main className="w-full">
                 <div className="flex flex-1 flex-col gap-4 w-full">{children}</div>
                 <PopupProvider />
+                {/* <PopupProvider /> */}
               </main>
             </ThemeProvider>
           </AuthProvider>

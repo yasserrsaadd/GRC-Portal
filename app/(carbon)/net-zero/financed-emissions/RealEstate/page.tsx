@@ -1,3 +1,4 @@
+"use client"
 import { useState } from "react";
 import Requests from "@/lib/api/index";
 import CommercialProperties from "./_components/CommercialRealEstate";

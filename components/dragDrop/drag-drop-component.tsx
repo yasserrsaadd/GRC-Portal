@@ -171,7 +171,7 @@ const FileDropzone: React.FC<FileDropzoneProps> = ({
         />
 
         <div className="flex flex-col items-center justify-center space-y-3">
-          <div className={`p-3 rounded-full`}>
+          <div className={`p-3 rounded-full bg-bg-4`}>
             <Upload className="w-8 h-8" />
           </div>
 
