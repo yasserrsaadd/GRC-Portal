@@ -9,7 +9,7 @@ export default function DataHeder() {
         <p className='text-muted-foreground'>Complete all sections for multi-framework reporting</p>
       </div>
       <div>
-        <Button variant='outline' size='sm' className='bg-primary text-white border-border-main block'>
+        <Button>
         Generate Report
       </Button>
       </div>

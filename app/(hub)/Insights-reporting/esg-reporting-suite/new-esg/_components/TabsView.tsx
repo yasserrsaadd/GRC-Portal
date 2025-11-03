@@ -11,8 +11,8 @@ import DataStatus from "./DataStatus";
 export default function TabsView() {
   return (
     <Tabs defaultValue="Data" className="w-full">
-      <div className="border border-border-main p-2 px-4 rounded-md">
-        <TabsList className=" bg-white/50 border-b border-border-main w-full h-auto p-0 flex justify-start rounded-none">
+      <div className="border border-border-main p-2 px-4 rounded-md mb-4">
+        <TabsList className="bg-background border-b border-border-main w-full h-auto p-0 flex justify-start rounded-none">
         <TabsTrigger
           value="Data"
           className="data-[state=active]:bg-transparent data-[state=active]:text-primary data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none border-b-2 data-[state=active]:border-t-0 data-[state=active]:border-l-0 data-[state=active]:border-r-0 border-transparent px-4 py-3 text-gray-600 font-medium"
