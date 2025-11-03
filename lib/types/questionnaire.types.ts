@@ -1,7 +1,7 @@
 export interface Question {
   questionId: string;
   questionText: string;
-  type: "text" | "radio" | "checkbox";
+  type: 'text' | 'radio' | 'checkbox';
   responseCount: number;
   required: boolean;
   textResponses?: string[];
@@ -28,15 +28,15 @@ export interface Survey {
   __v?: number;
 }
 
-export type SurveyTabValue = "distribute" | "results"
-export type DistributeTabValue = "surveyLink" | "sendInvitations"
-export type ResultsTabValue = "analytics" | "response"
-export type CreateQuesTabValue = "builder" | "preview"
+export type SurveyTabValue = 'distribute' | 'results';
+export type DistributeTabValue = 'surveyLink' | 'sendInvitations';
+export type ResultsTabValue = 'analytics' | 'response';
+export type CreateQuesTabValue = 'builder' | 'preview';
 
 export interface AnalyticsProps {
   survey: any;
   analytics: any;
-  surveyInfo?: { 
+  surveyInfo?: {
     title: string;
     target: string;
     createdAt: string;
@@ -46,7 +46,7 @@ export interface AnalyticsProps {
 
 export interface BuilderQuestion {
   text: string;
-  type: "text" | "radio" | "checkbox";
+  type: 'text' | 'radio' | 'checkbox';
   options: string[];
   required: boolean;
   [key: string]: any;
@@ -73,7 +73,12 @@ export interface SurveyBuilderProps {
   removeGroup: (groupId: number) => void;
   handleAddQuestion: (groupId: number) => void;
   handleQuestionChange: (groupId: number, questionIndex: number, field: string, value: any) => void;
-  handleOptionChange: (groupId: number, questionIndex: number, optionIndex: number, value: string) => void;
+  handleOptionChange: (
+    groupId: number,
+    questionIndex: number,
+    optionIndex: number,
+    value: string,
+  ) => void;
   handleAddOption: (groupId: number, questionIndex: number) => void;
   removeQuestion: (groupId: number, questionIndex: number) => void;
   moveQuestionUp: (groupId: number, questionIndex: number) => void;
@@ -90,4 +95,25 @@ export interface SurveyOverviewProps {
     createdAt: string;
     totalResponses: number;
   } | null;
+}
+
+export interface CreateSurvey {
+  title: string;
+  description: string;
+  target: string;
+  oneTimeresponse: boolean;
+  groups: Array<{
+    groupTitle: string;
+    groupDescription: string;
+    questions: BuilderQuestion[];
+  }>;
+}
+
+export interface SendEmailPayload {
+  name: string;
+  senderEmail: string;
+  companyName: string;
+  message: string;
+  link: string;
+  destination: string[];
 }

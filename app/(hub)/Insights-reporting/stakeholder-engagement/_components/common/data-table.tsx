@@ -1,42 +1,42 @@
 'use client';
 
-import {
-    type ColumnDef,
-    type ColumnFiltersState,
-    flexRender,
-    getCoreRowModel,
-    getFilteredRowModel,
-    getPaginationRowModel,
-    type PaginationState,
-    useReactTable,
-} from '@tanstack/react-table';
-import * as React from 'react';
-import { MdOutlineFileDownload } from 'react-icons/md';
 import { Button } from '@/components/common';
 import { Dialog, DialogContent, DialogTrigger } from '@/components/ui/dialog';
 import {
-    Pagination,
-    PaginationContent,
-    PaginationItem,
-    PaginationLink,
-    PaginationNext,
-    PaginationPrevious,
+  Pagination,
+  PaginationContent,
+  PaginationItem,
+  PaginationLink,
+  PaginationNext,
+  PaginationPrevious,
 } from '@/components/ui/pagination';
 import {
-    Select,
-    SelectContent,
-    SelectItem,
-    SelectTrigger,
-    SelectValue,
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
 } from '@/components/ui/select';
 import {
-    Table,
-    TableBody,
-    TableCell,
-    TableHead,
-    TableHeader,
-    TableRow,
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
 } from '@/components/ui/table';
+import {
+  type ColumnDef,
+  type ColumnFiltersState,
+  flexRender,
+  getCoreRowModel,
+  getFilteredRowModel,
+  getPaginationRowModel,
+  type PaginationState,
+  useReactTable,
+} from '@tanstack/react-table';
+import * as React from 'react';
+import { MdOutlineFileDownload } from 'react-icons/md';
 
 type FilterConfig = {
   column: string;
@@ -93,8 +93,43 @@ export function DataTable<TData, TValue>({
 
   const pageCount = Math.ceil(table.getFilteredRowModel().rows.length / pagination.pageSize);
 
+  // generate  pagination numbers
+  const getPaginationRange = () => {
+    const currentPage = table.getState().pagination.pageIndex + 1;
+    const delta = 2;
+    const range: number[] = [];
+    const rangeWithDots: (number | string)[] = [];
+    let l: number | undefined;
+
+    range.push(1);
+
+    for (let i = currentPage - delta; i <= currentPage + delta; i++) {
+      if (i > 1 && i < pageCount) {
+        range.push(i);
+      }
+    }
+
+    if (pageCount > 1) {
+      range.push(pageCount);
+    }
+
+    range.forEach((i) => {
+      if (l) {
+        if (i - l === 2) {
+          rangeWithDots.push(l + 1);
+        } else if (i - l !== 1) {
+          rangeWithDots.push('...');
+        }
+      }
+      rangeWithDots.push(i);
+      l = i;
+    });
+
+    return rangeWithDots;
+  };
+
   return (
-  <div className="border border-subtle p-4 rounded-md bg-bg-2">
+    <div className="border border-subtle p-4 rounded-md bg-bg-2">
       <div className="flex flex-col gap-5 sm:flex-row justify-between items-center">
         {/* Filters */}
         <div className="flex items-center space-x-4">
@@ -139,7 +174,7 @@ export function DataTable<TData, TValue>({
 
         {/* Buttons */}
         <div className="flex gap-4 items-center">
-          {/* Dialogs here*/}
+          {/* Dialogs */}
           {dialogs?.map((dialog, index) => (
             <Dialog key={index} open={dialog.open} onOpenChange={dialog.onOpenChange}>
               <DialogTrigger asChild>{dialog.trigger}</DialogTrigger>
@@ -204,11 +239,10 @@ export function DataTable<TData, TValue>({
         </Table>
       </div>
 
-      {/* pagination */}
       <div className="flex items-center justify-end space-x-2 mt-5">
         <Pagination>
           <PaginationContent>
-            {/* prev*/}
+            {/* Previous button */}
             <PaginationItem>
               <PaginationPrevious
                 onClick={() => table.previousPage()}
@@ -220,24 +254,29 @@ export function DataTable<TData, TValue>({
               />
             </PaginationItem>
 
-            {/* pages numbers */}
-            {Array.from({ length: pageCount }, (_, i) => i + 1).map((pageNum) => (
-              <PaginationItem key={pageNum} className="cursor-pointer">
-                <PaginationLink
-                  onClick={() => table.setPageIndex(pageNum - 1)}
-                  isActive={table.getState().pagination.pageIndex === pageNum - 1}
-                  className={`${
-                    table.getState().pagination.pageIndex === pageNum - 1
-                      ? 'border-0 bg-primary text-bg-1 hover:bg-primary-hover'
-                      : 'border-0 bg-transparent text-text-muted hover:bg-primary-muted hover:text-primary'
-                  } text-[13px]`}
-                >
-                  {pageNum}
-                </PaginationLink>
+            {/* page numbers with ellipsis */}
+            {getPaginationRange().map((pageNum, index) => (
+              <PaginationItem key={`${pageNum}-${index}`} className="cursor-pointer">
+                {pageNum === '...' ? (
+                  <span className="px-4 text-text-muted">...</span>
+                ) : (
+                  // Page number button
+                  <PaginationLink
+                    onClick={() => table.setPageIndex((pageNum as number) - 1)}
+                    isActive={table.getState().pagination.pageIndex === (pageNum as number) - 1}
+                    className={`${
+                      table.getState().pagination.pageIndex === (pageNum as number) - 1
+                        ? 'border-0 bg-primary text-bg-1 hover:bg-primary-hover'
+                        : 'border-0 bg-transparent text-text-muted hover:bg-primary-muted hover:text-primary'
+                    } text-[13px]`}
+                  >
+                    {pageNum}
+                  </PaginationLink>
+                )}
               </PaginationItem>
             ))}
 
-            {/* next */}
+            {/* Next button */}
             <PaginationItem>
               <PaginationNext
                 onClick={() => table.nextPage()}

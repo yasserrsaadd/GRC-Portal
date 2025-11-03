@@ -1,36 +1,33 @@
 'use client';
+
+import { Button } from '@/components/common';
+import Requests from '@/lib/api';
+import { Survey } from '@/lib/types/questionnaire.types';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { Button } from '@/components/common';
 import Loading from '../common/loading';
 import SurveysSection from './SurveysSection';
 
-// API client using environment variables
-const API_URL = process.env.NEXT_PUBLIC_S3_URL;
-const AUTH_TOKEN = process.env.NEXT_PUBLIC_TOKEN;
-
 function Questionnaire() {
-  const [surveys, setSurveys] = useState(null);
+  const [surveys, setSurveys] = useState<Survey[] | null>(null);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     async function fetchSurveys() {
       try {
-        const response = await fetch(`${API_URL}/surveys`, {
-          headers: {
-            'Content-Type': 'application/json',
-            Authorization: `Bearer ${AUTH_TOKEN}`,
-          },
-        });
+        setLoading(true);
+        setError(null);
 
-        if (!response.ok) {
-          throw new Error('Failed to fetch data');
+        const response = await Requests.S3.getSurveys();
+
+        if (!response) {
+          throw new Error('No surveys data received');
         }
-        const data = await response.json();
-        setSurveys(data);
+
+        setSurveys(response);
       } catch (err: any) {
-        setError(err.message);
+        setError(err.message || 'Failed to fetch data');
       } finally {
         setLoading(false);
       }
@@ -39,9 +36,8 @@ function Questionnaire() {
     fetchSurveys();
   }, []);
 
-  // Handle loading and error states
-  if (loading || !surveys) return <Loading />;
-  if (error) return <div>Error: {error}</div>;
+  if (loading) return <Loading />;
+  if (error) return <div className="p-4 text-red-500">Error: {error}</div>;
 
   return (
     <div>
