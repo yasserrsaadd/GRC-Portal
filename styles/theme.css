@@ -92,7 +92,7 @@
   /* ──────────────────────────────────────────────────────────────────────
      BORDERS - Subtle separation
   ────────────────────────────────────────────────────────────────────── */
-  --border-main: hsl(165, 8%, 85%);      /* Default borders - matches border */
+  --border-main: #E8E7EA;      /* Default borders - matches border */
   --border-highlight: hsl(220, 14%, 99%); /* Subtle borders */
   --border-muted: hsl(155, 24%, 93%);     /* Subtle borders */
   --border-strong: hsl(165, 8%, 70%);     /* Emphasized borders */
