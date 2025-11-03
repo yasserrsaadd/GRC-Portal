@@ -3,15 +3,16 @@
 import { Button } from "@/components/ui/button";
 import { memo, useId, useMemo } from "react";
 
+import FileDropzone from "@/components/dragDrop/drag-drop-component";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
-    Select,
-    SelectContent,
-    SelectItem,
-    SelectTrigger,
-    SelectValue,
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
 } from "@/components/ui/select";
 import { Separator } from "@/components/ui/separator";
 import { Textarea } from "@/components/ui/textarea";
@@ -114,18 +115,7 @@ const LinkWorkingPaperDialog = memo(function LinkWorkingPaperDialog({
           {/* Evidence Uploads */}
           <div className="mt-4 space-y-2">
             <Label>Evidence Uploads</Label>
-            <div className="flex h-28 w-full items-center justify-center rounded-md border border-dashed text-center">
-              <div className="text-xs text-muted-foreground">
-                <div className="mb-1 text-2xl">📎</div>
-                <div>Drag &amp; drop files here or</div>
-                <button
-                  type="button"
-                  className="underline underline-offset-2 hover:text-foreground"
-                >
-                  Choose files
-                </button>
-              </div>
-            </div>
+            <FileDropzone />
           </div>
 
           {/* Sampling Helper */}
