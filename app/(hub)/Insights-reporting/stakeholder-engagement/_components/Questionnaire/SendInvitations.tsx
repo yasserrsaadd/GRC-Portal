@@ -1,18 +1,15 @@
 'use client';
 
-import mammoth from 'mammoth';
-import type React from 'react';
-import { useEffect, useRef, useState } from 'react';
 import { Button } from '@/components/common';
 import { MultiSelect } from '@/components/Multiselect';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useAlert } from '@/context/alert-context';
+import Requests from '@/lib/api';
+import mammoth from 'mammoth';
+import type React from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { INPUT_CLASS } from '../../utils/styles';
-
-const API_URL = process.env.NEXT_PUBLIC_S3_URL;
-const AUTH_TOKEN = process.env.NEXT_PUBLIC_TOKEN;
-const AUTH_URL = process.env.NEXT_PUBLIC_AUTH_URL;
 
 interface SendInvitationsProps {
   surveyLink: { url: string } | null;
@@ -28,6 +25,7 @@ function SendInvitations({ surveyLink }: SendInvitationsProps) {
   const [senderEmail, setSenderEmail] = useState('');
   const [companyName, setCompanyName] = useState('');
   const [message, setMessage] = useState('');
+  const [isLoadingEmails, setIsLoadingEmails] = useState(true);
 
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -64,6 +62,7 @@ function SendInvitations({ surveyLink }: SendInvitationsProps) {
             type: 'error',
             title: 'Unsupported file type',
             description: 'Please upload a .txt, .csv, or .docx file',
+            duration: 5000,
           });
           return;
       }
@@ -74,6 +73,7 @@ function SendInvitations({ surveyLink }: SendInvitationsProps) {
           type: 'error',
           title: 'No emails found',
           description: 'No emails were found in the file.',
+          duration: 5000,
         });
         return;
       }
@@ -86,6 +86,7 @@ function SendInvitations({ surveyLink }: SendInvitationsProps) {
         type: 'error',
         title: 'Read error',
         description: 'An error occurred while reading the file. Please try again.',
+        duration: 5000,
       });
     }
   };
@@ -102,6 +103,7 @@ function SendInvitations({ surveyLink }: SendInvitationsProps) {
         title: 'Validation Error',
         description:
           'Please fill in all required fields: Sender Name, Sender Email, Company Name, and Survey Link.',
+        duration: 5000,
       });
       return;
     }
@@ -118,6 +120,7 @@ function SendInvitations({ surveyLink }: SendInvitationsProps) {
         title: 'No Recipients',
         description:
           'Please provide at least one recipient email (via manual entry, file upload, or company employees selection).',
+        duration: 5000,
       });
       return;
     }
@@ -132,20 +135,9 @@ function SendInvitations({ surveyLink }: SendInvitationsProps) {
     };
 
     try {
-      const response = await fetch(`${API_URL}/support/send`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${AUTH_TOKEN}`,
-        },
-        body: JSON.stringify(payload),
-      });
+      await Requests.S3.sendEmailInvitations(payload);
 
-      if (!response.ok) {
-        throw new Error(`HTTP error! status: ${response.status}`);
-      }
-
-      // Reset form on success
+      // Reset form
       setSenderName('');
       setSenderEmail('');
       setCompanyName('');
@@ -158,37 +150,44 @@ function SendInvitations({ surveyLink }: SendInvitationsProps) {
         type: 'success',
         title: 'Success',
         description: `Emails sent successfully to ${allRecipients.length} recipients!`,
+        duration: 5000,
       });
-      console.log('Emails sent successfully:', response);
     } catch (error) {
       console.error('Error sending emails:', error);
       addAlert({
         type: 'error',
         title: 'Error',
         description: 'Failed to send emails. Please try again.',
+        duration: 5000,
       });
     }
   };
 
   useEffect(() => {
     async function fetchCompanyEmails() {
-      const response = await fetch(`${AUTH_URL}/organizations/current/users?limit=1000`, {
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${AUTH_TOKEN}`,
-        },
-      });
-      if (!response.ok) {
-        throw new Error('Failed to fetch data');
-      }
-      const data = await response.json();
+      try {
+        setIsLoadingEmails(true);
+        const response = await Requests.Auth.getCurrentOrginationUsers(1, 1000);
 
-      setCompanyEmails(
-        data.users.map((user: any) => ({
-          label: user.name,
-          value: user.email,
-        })),
-      );
+        const usersData = Array.isArray(response.data) ? response.data : response.data?.users || [];
+
+        setCompanyEmails(
+          usersData.map((user: any) => ({
+            label: user.name,
+            value: user.email,
+          })),
+        );
+      } catch (error) {
+        console.error('Error fetching company emails:', error);
+        addAlert({
+          type: 'error',
+          title: 'Error',
+          description: 'Failed to load company employees.',
+          duration: 5000,
+        });
+      } finally {
+        setIsLoadingEmails(false);
+      }
     }
     fetchCompanyEmails();
   }, []);
@@ -275,7 +274,7 @@ function SendInvitations({ surveyLink }: SendInvitationsProps) {
           data={companyEmails}
           value={selectedEmails}
           onChange={setSelectedEmails}
-          placeholder="Select employees to invite"
+          placeholder={isLoadingEmails ? 'Loading employees...' : 'Select employees to invite'}
         />
       </div>
 
@@ -291,7 +290,7 @@ function SendInvitations({ surveyLink }: SendInvitationsProps) {
         <Button variant="PRIMARY" className="mb-2" onClick={handleExtractButtonClick}>
           Extract Emails From File
         </Button>
-        <p className='text-muted text-sm'>Supported formats: .txt, .docx, .csv</p>
+        <p className="text-muted text-sm">Supported formats: .txt, .docx, .csv</p>
       </div>
 
       <div className="space-y-2 mb-6">

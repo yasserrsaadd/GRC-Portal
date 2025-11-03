@@ -1,52 +1,34 @@
 'use client';
+
+import Requests from '@/lib/api';
+import { FeedbackStatics } from '@/lib/types/stakeholder.types';
 import { useEffect, useState } from 'react';
 import Loading from '../common/loading';
 import FeedbackTable from './FeedbackTable';
 import FeedbackTrends from './FeedbackTrends';
 import StaticsSection from './StaticsSection';
 
-// API client using environment variables
-const API_URL = process.env.NEXT_PUBLIC_S3_URL;
-const AUTH_TOKEN = process.env.NEXT_PUBLIC_TOKEN;
-
 function Feedback() {
-  const [overview, setOverview] = useState(null);
-  const [feedbacks, setFeedbacks] = useState(null);
+  const [overview, setOverview] = useState<FeedbackStatics | null>(null);
+  const [feedbacks, setFeedbacks] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     async function fetchData() {
       try {
+        setLoading(true);
+        setError(null);
+
         const [overviewRes, feedbacksRes] = await Promise.all([
-          fetch(`${API_URL}/feedbacks/overview`, {
-            headers: {
-              'Content-Type': 'application/json',
-              Authorization: `Bearer ${AUTH_TOKEN}`,
-            },
-          }),
-          fetch(`${API_URL}/feedbacks`, {
-            headers: {
-              'Content-Type': 'application/json',
-              Authorization: `Bearer ${AUTH_TOKEN}`,
-            },
-          }),
+          Requests.S3.getFeedbacksOverview(),
+          Requests.S3.getFeedbacks(),
         ]);
 
-        if (!overviewRes.ok) {
-          throw new Error('Failed to fetch overview data');
-        }
-        if (!feedbacksRes.ok) {
-          throw new Error('Failed to fetch feedbacks data');
-        }
-
-        const overviewData = await overviewRes.json();
-        const feedbacksData = await feedbacksRes.json();
-
-        setOverview(overviewData);
-        setFeedbacks(feedbacksData);
+        setOverview(overviewRes);
+        setFeedbacks(feedbacksRes);
       } catch (err: any) {
-        setError(err.message);
+        setError(err.message || 'Failed to fetch data');
       } finally {
         setLoading(false);
       }
@@ -55,9 +37,8 @@ function Feedback() {
     fetchData();
   }, []);
 
-  // Handle loading and error states
-  if (loading || !overview || !feedbacks) return <Loading />;
-  if (error) return <div>Error: {error}</div>;
+  if (loading) return <Loading />;
+  if (error) return <div className="p-4 text-red-500">Error: {error}</div>;
 
   return (
     <>
