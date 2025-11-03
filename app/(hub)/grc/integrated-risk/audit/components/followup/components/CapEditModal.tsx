@@ -1,9 +1,9 @@
-import { useEffect, useState } from "react";
 import { Input } from "@/components/ui/input";
-import LoadingSpinner from "@/components/ui/LoadingSpinner";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Spinner } from "@/components/ui/spinner";
 import { useAlert } from "@/context/alert-context";
 import Requests from "@/lib/api";
+import { useEffect, useState } from "react";
 
 interface Owner {
   id?: number | string;
@@ -185,7 +185,7 @@ export default function CapEditModal({ close, data, users, getRemediation }: Cap
               type="submit"
               className="px-4 py-2 rounded bg-accent flex cursor-pointer"
             >
-              {loading ? <> <LoadingSpinner /> Saving...</> : "Save Changes"}
+              {loading ? <> <Spinner /> Saving...</> : "Save Changes"}
             </button>
           </div>
           {/* Close button in top right */}
