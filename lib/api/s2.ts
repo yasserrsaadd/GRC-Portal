@@ -1,12 +1,14 @@
-import Request from "./request";
+import { Request } from './request';
 
-class S2 {
-  // Add your API methods here
-  // Example:
-  // async getData() {
-  //   const response = await Request.get('/s2');
-  //   return response.data;
-  // }
+interface IS2 {
+  getChartData(): Promise<any>;
+}
+
+class S2 implements IS2 {
+  async getChartData() {
+    const response = await Request.get('/s2/carbon-factors/get-charts-data');
+    return response.data;
+  }
 }
 
 export default S2;
