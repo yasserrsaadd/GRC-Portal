@@ -9,6 +9,22 @@ const nextConfig: NextConfig = {
   },
   output: 'standalone',
   
+  // Development proxy to handle CORS issues
+  async rewrites() {
+    if (process.env.NODE_ENV === 'development' && process.env.DEV_PROXY_TARGET) {
+      return [
+        {
+          source: '/api/proxy/:path*',
+          destination: `${process.env.DEV_PROXY_TARGET}/:path*`,
+        },
+      ];
+    }
+    if (process.env.NODE_ENV === 'development') {
+      console.warn('DEV_PROXY_TARGET environment variable is not set. API proxy will not be enabled.');
+    }
+    return [];
+  },
+  
   // Webpack configuration
   webpack: (config) => {
     // Add path aliases

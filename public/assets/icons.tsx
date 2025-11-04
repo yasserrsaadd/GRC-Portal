@@ -133,6 +133,117 @@ export const OwnershipTasksIcon = () => {
     </svg>
   );
 };
+
+export const MeasureWindIcon = (color: string) => {
+  return (
+    <svg
+      width="24"
+      height="25"
+      viewBox="0 0 24 25"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M15 22.9844L15 6.48438C15 4.55438 16.57 2.98437 18.5 2.98437C20.43 2.98437 22 4.55437 22 6.48437C22 8.41437 20.43 9.98437 18.5 9.98437L18 9.98437"
+        stroke={color || "#07838F"}
+        strokeWidth="1.5"
+        strokeMiterlimit="10"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M12 22.9844L12 6.48437C12 4.56437 10.43 2.98437 8.5 2.98437C6.58 2.98437 5 4.56438 5 6.48438C5 8.40437 6.57 9.98437 8.5 9.98437L9 9.98437"
+        stroke={color || "#07838F"}
+        strokeWidth="1.5"
+        strokeMiterlimit="10"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M8.99719 22.9844L8.99719 15.6744C8.99719 14.1844 7.78719 12.9844 6.30719 12.9844C4.81719 12.9844 3.61719 14.1944 3.61719 15.6744C3.61719 17.1644 4.82719 18.3644 6.30719 18.3644L6.68719 18.3644"
+        stroke={color || "#07838F"}
+        strokeWidth="1.5"
+        strokeMiterlimit="10"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+};
+
+export const MeasurDocumentcloudIcon = (color: string) => {
+  return (
+    <svg
+      width="25"
+      height="25"
+      viewBox="0 0 25 25"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M14.9766 2.98438H9.97656C4.97656 2.98438 2.97656 4.98438 2.97656 9.98438V15.9844C2.97656 20.9844 4.97656 22.9844 9.97656 22.9844"
+        stroke={color || "#07838F"}
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M22.9766 10.9844V13.9844"
+        stroke={color || "#07838F"}
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M22.9766 10.9844H18.9766C15.9766 10.9844 14.9766 9.98438 14.9766 6.98438V2.98438L22.9766 10.9844Z"
+        stroke={color || "#07838F"}
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M14.7391 19.2462C12.3891 19.4162 12.3891 22.8162 14.7391 22.9862H20.2991C20.9691 22.9862 21.6291 22.7361 22.1191 22.2861C23.7691 20.8461 22.8891 17.9661 20.7191 17.6961C19.9391 13.0061 13.1591 14.7861 14.7591 19.2561"
+        stroke={color || "#07838F"}
+        strokeWidth="1.5"
+        strokeMiterlimit="10"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+};
+
+export const ExportIcon = () => (
+  <svg
+    width="21"
+    height="21"
+    viewBox="0 0 21 21"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <path
+      d="M11.6777 9.66732L18.5111 2.83398"
+      stroke="white"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+    <path
+      d="M19.1777 6.16602V2.16602H15.1777"
+      stroke="white"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+    <path
+      d="M10.0117 2.16602H8.34505C4.17839 2.16602 2.51172 3.83268 2.51172 7.99935V12.9993C2.51172 17.166 4.17839 18.8327 8.34505 18.8327H13.3451C17.5117 18.8327 19.1784 17.166 19.1784 12.9993V11.3327"
+      stroke="white"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  </svg>
+);
 export const KeyMilestonesIcon = () => {
   return (
     <svg
