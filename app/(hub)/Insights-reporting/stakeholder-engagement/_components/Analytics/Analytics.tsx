@@ -1,4 +1,6 @@
 'use client';
+import Requests from '@/lib/api';
+import { AnalyticsData } from '@/lib/types/stakeholder.types';
 import { useEffect, useState } from 'react';
 import Loading from '../common/loading';
 import DistributionCharts from './DistributionCharts';
@@ -6,32 +8,25 @@ import FeedbacksCharts from './FeedbacksCharts';
 import SentimentTrend from './SentimentTrend';
 import StaticsCards from './StaticsCards';
 
-// API client using environment variables
-const API_URL = process.env.NEXT_PUBLIC_S3_URL;
-const AUTH_TOKEN = process.env.NEXT_PUBLIC_TOKEN;
-
 function Analytics() {
-  const [data, setData] = useState(null);
+  const [data, setData] = useState<AnalyticsData | null>(null);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     async function fetchData() {
       try {
-        const response = await fetch(`${API_URL}/stakeholder-interactions/analysis`, {
-          headers: {
-            'Content-Type': 'application/json',
-            Authorization: `Bearer ${AUTH_TOKEN}`,
-          },
-        });
+        setLoading(true);
+        setError(null);
+        const response = await Requests.S3.getAnalytics();
 
-        if (!response.ok) {
-          throw new Error('Failed to fetch data');
+        if (!response) {
+          throw new Error('No data received from server');
         }
-        const apiData = await response.json();
-        setData(apiData);
+
+        setData(response as AnalyticsData);
       } catch (err: any) {
-        setError(err.message);
+        setError(err.message || 'Failed to fetch data');
       } finally {
         setLoading(false);
       }
@@ -40,14 +35,13 @@ function Analytics() {
     fetchData();
   }, []);
 
-  // Handle loading and error states
-  if (loading || !data) return <Loading />;
-  if (error) return <div>Error: {error}</div>;
+  if (loading) return <Loading />;
+  if (error) return <div className="p-4 text-red-500">Error: {error}</div>;
 
   return (
     <>
       <FeedbacksCharts />
-      <DistributionCharts data={data} />
+      <DistributionCharts data={data!} />
       <SentimentTrend />
       <StaticsCards />
     </>
