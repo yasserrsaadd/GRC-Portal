@@ -1,86 +1,40 @@
-import envConfig from "@/config";
-import axios, { AxiosInstance } from "axios";
-import Cookies from "js-cookie";
 import { ManualFormValues } from "../types/collect.types";
 import { EmissionDetailsParams } from "../types/measure.types";
+import Request from "./request";
 
 interface IS2 {
   getChartData(): Promise<any>;
 }
 
 class S2 implements IS2 {
-  private baseURL: string;
-  private axiosInstance: AxiosInstance;
 
-  constructor() {
-    if (!envConfig.S2_URL) {
-      throw new Error("S2_URL is not defined in environment variables");
-    }
-    this.baseURL = envConfig.S2_URL;
-    
-    // Create axios instance for S2 API calls
-    this.axiosInstance = axios.create({
-      baseURL: this.baseURL,
-      timeout: 30000,
-    });
-    
-    // Add authentication interceptor
-    this.axiosInstance.interceptors.request.use(
-      (config) => {
-        const accessToken = this.getAccessToken();
-        if (accessToken) {
-          config.headers = config.headers ?? {};
-          config.headers.Authorization = `Bearer ${accessToken}`;
-        }
-        return config;
-      },
-      (error) => Promise.reject(error),
-    );
-  }
-
-  private getAccessToken() {
-    if (typeof window !== 'undefined') {
-      const accessToken = Cookies.get("accessToken"); // Use js-cookie
-            if (accessToken) {
-              return accessToken;
-            }
-          }
-    return null;
-  }
-
-  private getRequestConfig() {
-    return {
-      timeout: 30000, // 30 seconds
-    };
-  }
-
+ // emission overview
   async getChartData() {
-    try {
-      const response = await this.axiosInstance.get("/carbon-factors/get-charts-data");
-      return { data: response.data, success: true };
-    } catch (error: any) {
-      return { data: null, success: false, message: error.message };
-    }
+    const response = await Request.get('/s2/carbon-factors/get-charts-data');
+    return response.data;
   }
+
   async getAllAssetTypes(){
     try {
-      const response = await this.axiosInstance.get("/carbon-factors/get-all-asset-types");
+      const response = await Request.get('/s2/carbon-factors/get-all-asset-types');
       return { data: response.data, success: true };
     } catch (error: any) {
       return { data: null, success: false, message: error.message };
     }
   }
+
   async getCompanyAssets (){
     try {
-      const response = await this.axiosInstance.get("/carbon-factors/get-all-company-assets");
+      const response = await Request.get('/s2/carbon-factors/get-all-company-assets');
       return { data: response.data, success: true };
     } catch (error: any) {
       return { data: null, success: false, message: error.message };
     }
   }
+
     async getTableData (page: number, inputTypes: string){
       try {
-        const response = await this.axiosInstance.get(
+        const response = await Request.get(
           `/admin/list-company-input-records?page=${page}&perPage=10`,
           {
             headers: {
@@ -93,9 +47,10 @@ class S2 implements IS2 {
         return { data: null, success: false, message: error.message };
       }
     }
+
   async getDepartmentProjects (){
     try {
-      const response = await this.axiosInstance.get("/organizations/current/departments");
+      const response = await Request.get('/s2/organizations/current/departments');
       return { data: response.data, success: true };
     } catch (error: any) {
       return { data: null, success: false, message: error.message };
@@ -103,7 +58,7 @@ class S2 implements IS2 {
   }
     async getEmissionSources (assetId: number){
     try {
-      const response = await this.axiosInstance.get("/carbon-factors/get-items-associated-with-company-asset", {
+      const response = await Request.get('/s2/carbon-factors/get-items-associated-with-company-asset', {
         headers: {
           "company-asset-id": assetId,
         }
@@ -113,18 +68,20 @@ class S2 implements IS2 {
       return { data: null, success: false, message: error.message };
     }
   }
+
   async getItemSpecificities (){
     try {
-      const response = await this.axiosInstance.get("/carbon-factors/get_item_specificities");
+      const response = await Request.get('/s2/carbon-factors/get_item_specificities');
       return { data: response.data, success: true };
     } catch (error: any) {
       return { data: null, success: false, message: error.message };
     }
   }
+
   async uploadEvidenceFiles(formData: ManualFormValues['file']) {
     try {
-      const response = await this.axiosInstance.post(
-        "/carbon-factors/upload_evidence_files",
+      const response = await Request.post(
+        '/s2/carbon-factors/upload_evidence_files',
         formData,
         {
           headers: {
@@ -137,10 +94,11 @@ class S2 implements IS2 {
       return { data: null, success: false, message: error.message };
     }
   }
+
   async submitManualInputForm(payload: any) {
     try {
-      const response = await this.axiosInstance.post(
-        "/carbon-factors/submit-manual-input-record",
+      const response = await Request.post(
+        '/s2/carbon-factors/submit-manual-input-record',
         payload
       );
       return { data: response.data, success: true };
@@ -151,7 +109,7 @@ class S2 implements IS2 {
 
   async getTdAssetTypes() {
     try {
-      const response = await this.axiosInstance.get("/carbon-factors/get-td-asset-types");
+      const response = await Request.get('/s2/carbon-factors/get-td-asset-types');
       return { data: response.data, success: true };
     } catch (error: any) {
       return { data: null, success: false, message: error.message, response: error.response };
@@ -160,9 +118,9 @@ class S2 implements IS2 {
 
   async getEmissionResource(payload: any) {
     try {
-      const response = await this.axiosInstance.post("/emission_resource", payload);
+      const response = await Request.post('/s2/emission_resource', payload);
       // Pass status back, as original store logic checks it
-      return { data: response.data, success: true, status: response.status };
+      return { data: response.data, success: true, status: (response as any).status };
     } catch (error: any) {
       return { data: null, success: false, message: error.message, response: error.response };
     }
@@ -170,7 +128,7 @@ class S2 implements IS2 {
 
   async createCustomFactors(payload: any) {
     try {
-      const response = await this.axiosInstance.post("/admin/create-custom-factors", payload);
+      const response = await Request.post('/s2/admin/create-custom-factors', payload);
       return { data: response.data, success: true };
     } catch (error: any) {
       // Pass full error response so store can check for 'existing_factors'
@@ -180,8 +138,8 @@ class S2 implements IS2 {
 
   async submitManualInputsForm(payload: any) {
     try {
-      const response = await this.axiosInstance.post(
-        "/carbon-factors/submit-manual-inputs-form",
+      const response = await Request.post(
+        '/s2/carbon-factors/submit-manual-inputs-form',
         payload
       );
       return { data: response.data, success: true };
@@ -192,8 +150,8 @@ class S2 implements IS2 {
 
   async confirmInputs(datasetId: string) {
     try {
-      const response = await this.axiosInstance.post(
-        "/batch_inputs/confirm_inputs",
+      const response = await Request.post(
+        '/s2/batch_inputs/confirm_inputs',
         {},
         { headers: { datasetId: datasetId } }
       );
@@ -205,69 +163,72 @@ class S2 implements IS2 {
 
   async storeFilledTemplate(formData: FormData, selectedAssetType: string, selectedLocation: string, selectedSourceService: string, selectedSourcePhysical: string) {
     try {
-          const response = await this.axiosInstance.post(
-            "/batch_inputs/process_batch_file",
-            formData,
-            {
-              headers: {
-                "Content-Type": "multipart/form-data",
-                "Asset-Type": selectedAssetType,
-                "Location-Specificity": selectedLocation,
-                "Source-Service": selectedSourceService,
-                "Source-Physical": selectedSourcePhysical,
-              },
-            }
-          );
-          return { data: response.data, success: true };
-        } catch (error: any) {
-          return { data: null, success: false, message: error.message };
+      const response = await Request.post(
+        '/s2/batch_inputs/process_batch_file',
+        formData,
+        {
+          headers: {
+            "Content-Type": "multipart/form-data",
+            "Asset-Type": selectedAssetType,
+            "Location-Specificity": selectedLocation,
+            "Source-Service": selectedSourceService,
+            "Source-Physical": selectedSourcePhysical,
+          },
         }
+      );
+      return { data: response.data, success: true };
+    } catch (error: any) {
+      return { data: null, success: false, message: error.message };
     }
-    async getEmissionsOverview(){
+  }
+
+  async getEmissionsOverview(){
       try {
-        const response = await this.axiosInstance.get("/admin/get-emissions-overview");
+        const response = await Request.get('/s2/admin/get-emissions-overview');
         
         return { data: response.data, success: true };
       } catch (error: any) {
         return { data: null, success: false, message: error.message };
       }
-    };
-    async getEmissionsBreakdown(){
+  };
+
+  async getEmissionsBreakdown(){
       try{
-        const response = await this.axiosInstance.get("/admin/get-emissions-breakdown");
+        const response = await Request.get('/s2/admin/get-emissions-breakdown');
                 
         return { data: response.data, success: true };
       } catch (error: any) {
         return { data: null, success: false, message: error.message };
       }
-    }
-    async getEmissionDetails ({ type, value }: EmissionDetailsParams) {
+  }
+
+  async getEmissionDetails ({ type, value }: EmissionDetailsParams) {
       try {
-        const { data } = await this.axiosInstance.get(`/admin/get-emission-details?${type}=${value}`);
+        const { data } = await Request.get(`/s2/admin/get-emission-details?${type}=${value}`);
         return data;
       } catch (error) {
         console.error("Error fetching emissions data:", error);
         throw error;
       }
-    };
+  };
     
-    async get(url: string, config?: any) {
+  async get(url: string, config?: any) {
       try {
-        const response = await this.axiosInstance.get(url, config);
+        const response = await Request.get(url, config);
         return { data: response.data, success: true };
       } catch (error: any) {
         return { data: null, success: false, message: error.message };
       }
-    }
-    
-    async post(url: string, data?: any, config?: any) {
-      try {
-        const response = await this.axiosInstance.post(url, data, config);
-        return { data: response.data, success: true };
-      } catch (error: any) {
-        return { data: null, success: false, message: error.message };
-      }
-    }
   }
+    
+  async post(url: string, data?: any, config?: any) {
+      try {
+        const response = await Request.post(url, data, config);
+        return { data: response.data, success: true };
+      } catch (error: any) {
+        return { data: null, success: false, message: error.message };
+      }
+    }
+}
     
 export default S2;

@@ -2,8 +2,8 @@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useNetZeroStore } from "@/lib/stores/netZeroStore";
 import type {
-  CollectViewProps,
-  StatusMap
+    CollectViewProps,
+    StatusMap
 } from "@/lib/types/collect.types";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -144,9 +144,9 @@ export default function CollectView({ target }: CollectViewProps) {
             value="Transportation-and-distribution"
             className={`text-lg mx-auto
               ${
-              activeTab == "Transportation-and-distribution"
+                activeTab == "Transportation-and-distribution"
                 ? "text-primary font-bold rounded-none border-b-primary"
-                : " border-none"
+                  : " border-none"
               } 
               py-3 font-semibold hover:bg-transparent hover:opacity-100 mx-4
               data-[state=active]:shadow-none data-[state=active]:bg-transparent`} // Added to override default shadcn active styles
