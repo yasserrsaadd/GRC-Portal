@@ -1,6 +1,5 @@
 'use client';
 
-import * as React from 'react';
 import { Button } from '@/components/common';
 import { Label } from '@/components/ui/label';
 import {
@@ -12,17 +11,15 @@ import {
 } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
 import { useAlert } from '@/context/alert-context';
+import Requests from '@/lib/api';
 import type { Feedback } from '@/lib/types/stakeholder.types';
+import * as React from 'react';
 import {
   feedStatusStyles,
   SELECT_CONTENT_CLASS,
   SELECT_ITEM_CLASS,
   SELECT_TRIGGER_CLASS,
 } from '../../utils/styles';
-
-// API client using environment variables
-const API_URL = process.env.NEXT_PUBLIC_S3_URL;
-const AUTH_TOKEN = process.env.NEXT_PUBLIC_TOKEN;
 
 interface FeedbackDetailsProps {
   data: Feedback | null;
@@ -52,39 +49,29 @@ function FeedbackDetails({ data, onClose }: FeedbackDetailsProps) {
     setisUpdating(true);
 
     try {
-      const response = await fetch(`${API_URL}/feedbacks/${data.id}`, {
-        method: 'PATCH',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${AUTH_TOKEN}`,
-        },
-        body: JSON.stringify({ status: updateData.status }),
-      });
+      const updateBody = {
+        status: updateData.status,
+      };
 
-      if (response.ok) {
-        addAlert({
-          type: 'success',
-          title: 'Success',
-          description: 'Feedback status updated successfully',
-        });
-        onClose();
-      } else {
-        let errorMessage = 'Failed to update feedback';
-        try {
-          const errorData = await response.json();
-          errorMessage = errorData.message || errorMessage;
-        } catch {}
-        addAlert({
-          type: 'error',
-          title: 'Update Error',
-          description: errorMessage,
-        });
-      }
-    } catch (error) {
+      const response = await Requests.S3.updateFeedback(data.id.toString(), updateBody);
+
+      console.log('Update Response:', response);
+
+      addAlert({
+        type: 'success',
+        title: 'Success',
+        description: 'Feedback status updated successfully',
+        duration: 5000,
+      });
+      onClose();
+    } catch (error: any) {
+      let errorMessage = 'Failed to update feedback';
+
       addAlert({
         type: 'error',
-        title: 'Network Error',
-        description: 'An error occurred while updating the feedback. Please try again later.',
+        title: 'Update Error',
+        description: errorMessage,
+        duration: 5000,
       });
     } finally {
       setisUpdating(false);

@@ -1,16 +1,13 @@
 'use client';
 
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import type { ResultsTabValue } from '@/lib/types/questionnaire.types';
 import { useParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import Requests from '@/lib/api';
+import type { ResultsTabValue } from '@/lib/types/questionnaire.types';
 import Loading from '../common/loading';
 import Analytics from './Analytics';
 import Response from './Response';
-
-// API client using environment variables
-const API_URL = process.env.NEXT_PUBLIC_S3_URL;
-const AUTH_TOKEN = process.env.NEXT_PUBLIC_TOKEN;
 
 const tabs: { value: ResultsTabValue; label: string }[] = [
   { value: 'analytics', label: 'Analytics' },
@@ -38,39 +35,31 @@ function SurveyResults() {
     }
 
     async function fetchData() {
-      setLoading(true);
       try {
+        setLoading(true);
+
         const [responsesRes, analyticsRes] = await Promise.all([
-          fetch(`${API_URL}/surveys/${surveyId}/responses`, {
-            headers: {
-              'Content-Type': 'application/json',
-              Authorization: `Bearer ${AUTH_TOKEN}`,
-            },
-          }),
-          fetch(`${API_URL}/analytics/${surveyId}/completion`, {
-            headers: {
-              'Content-Type': 'application/json',
-              Authorization: `Bearer ${AUTH_TOKEN}`,
-            },
-          }),
+          Requests.S3.getSurveyResponses(surveyId),
+          Requests.S3.getSurveyAnalytics(surveyId),
         ]);
 
-        if (!responsesRes.ok) throw new Error('Failed to fetch responses');
-        if (!analyticsRes.ok) throw new Error('Failed to fetch analytics');
+        if (!responsesRes) {
+          throw new Error('No responses data received');
+        }
+        if (!analyticsRes) {
+          throw new Error('No analytics data received');
+        }
 
-        const responsesData = await responsesRes.json();
-        const analyticsData = await analyticsRes.json();
+        setResponse(responsesRes);
+        setAnalytics(analyticsRes);
 
-        setResponse(responsesData);
-        setAnalytics(analyticsData);
-
-        if (responsesData && responsesData.length > 0) {
-          const firstResponse = responsesData[0];
+        if (responsesRes && responsesRes.length > 0) {
+          const firstResponse = responsesRes[0];
           setSurveyInfo({
             title: firstResponse.survey.title,
             target: firstResponse.survey.target || '',
             createdAt: firstResponse.survey.createdAt || '',
-            totalResponses: responsesData.length,
+            totalResponses: responsesRes.length,
           });
         } else {
           setSurveyInfo({
@@ -80,7 +69,8 @@ function SurveyResults() {
             totalResponses: 0,
           });
         }
-      } catch (error) {
+      } catch (err: any) {
+        console.error('Fetch error:', err);
         setSurveyInfo(null);
       } finally {
         setLoading(false);
@@ -112,14 +102,6 @@ function SurveyResults() {
         return null;
     }
   };
-
-  // const formattedDate = surveyInfo.createdAt
-  //   ? new Date(surveyInfo.createdAt).toLocaleDateString('en-US', {
-  //       year: 'numeric',
-  //       month: 'long',
-  //       day: 'numeric',
-  //     })
-  //   : 'Date not available';
 
   const noResponsesMessage =
     surveyInfo.totalResponses === 0 ? (

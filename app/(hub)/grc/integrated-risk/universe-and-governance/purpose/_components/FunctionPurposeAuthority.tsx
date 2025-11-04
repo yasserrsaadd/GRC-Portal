@@ -1,11 +1,11 @@
 
 
-import { AIRecommendations } from '@/public/assets/ImageSVG';
 import React from 'react';
 import { PiTargetBold } from 'react-icons/pi';
-import { Textarea } from '@/components/ui/textarea';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Label } from '@/components/ui/label';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Textarea } from '@/components/ui/textarea';
+import { AIRecommendations } from '@/public/assets/ImageSVG';
 
 // Define the props interface
 interface FunctionPurposeAuthorityProps {
@@ -30,7 +30,7 @@ export default function FunctionPurposeAuthority({
     <>
       <div className="mx-auto p-6">
         {/* Main Content */}
-        <div className="bg-white rounded-lg border border-gray-200 p-6">
+        <div className="bg-white dark:bg-[#1E1E1E] rounded-lg border border-gray-200 p-6">
           <div className="flex items-center mb-6 text-[#07838F]">
             <div className="flex items-center justify-center rounded mr-2">
               <PiTargetBold className='w-5 h-5' />
@@ -80,10 +80,10 @@ export default function FunctionPurposeAuthority({
                 value={reportingRelationship || ''}
                 onValueChange={(value) => onReportingRelationshipChange(value || null)}
               >
-                <SelectTrigger id="reporting-relationship" className="w-full bg-white border-gray-300">
+                <SelectTrigger id="reporting-relationship" className="w-full bg-white dark:bg-[#1E1E1E] border-gray-300">
                   <SelectValue placeholder="Pick status" />
                 </SelectTrigger>
-                <SelectContent className="bg-white">
+                <SelectContent className="bg-white dark:bg-[#1E1E1E]">
                   <SelectItem value="Audit Committee">Audit Committee</SelectItem>
                   <SelectItem value="Board">Board</SelectItem>
                   <SelectItem value="CEO">CEO</SelectItem>
@@ -101,10 +101,10 @@ export default function FunctionPurposeAuthority({
                 value={administrativeReporting || ''}
                 onValueChange={(value) => onAdministrativeReportingChange(value || null)}
               >
-                <SelectTrigger id="administrative-reporting" className="w-full bg-white border-gray-300">
+                <SelectTrigger id="administrative-reporting" className="w-full bg-white dark:bg-[#1E1E1E] border-gray-300">
                   <SelectValue placeholder="Pick status" />
                 </SelectTrigger>
-                <SelectContent className="bg-white">
+                <SelectContent className="bg-white dark:bg-[#1E1E1E]">
                   <SelectItem value="CEO">CEO</SelectItem>
                   <SelectItem value="CFO">CFO</SelectItem>
                   <SelectItem value="CRO">CRO</SelectItem>

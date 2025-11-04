@@ -1,15 +1,13 @@
-import '@/styles/globals.css';
-import { Geist, Geist_Mono } from 'next/font/google';
-import type React from 'react';
-
-
 import { AlertContainer } from '@/components/layout/alerts';
 import { PopupProvider } from '@/components/popup/PopupProvider';
 import { ThemeProvider } from '@/components/theme-provider';
 import { AuthProvider } from '@/context';
 import { AlertProvider } from '@/context/alert-context';
+import '@/styles/globals.css';
 import type { Metadata } from 'next';
+import { Geist, Geist_Mono } from 'next/font/google';
 import NextTopLoader from 'nextjs-toploader';
+import type React from 'react';
 
 
 const geistSans = Geist({
@@ -84,7 +82,7 @@ export default function layout({ children }: Props) {
         className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen bg-bg font-sans`}
       >
         <NextTopLoader
-          color="var(--primary)"
+          color="#36999b"
           initialPosition={0.08}
           crawlSpeed={200}
           height={7}
@@ -92,7 +90,7 @@ export default function layout({ children }: Props) {
           showSpinner={false}
           easing="ease"
           speed={200}
-          shadow="0 0 10px var(--primary),0 0 5px var(--primary)"
+          shadow="#36999b,0 0 5px #36999b"
         />
 
         <AlertProvider position="bottom-right" /* defaultDuration left undefined => persist by default */>
@@ -102,6 +100,7 @@ export default function layout({ children }: Props) {
               <main className="w-full">
                 <div className="flex flex-1 flex-col gap-4 w-full">{children}</div>
                 <PopupProvider />
+                {/* <PopupProvider /> */}
               </main>
             </ThemeProvider>
           </AuthProvider>

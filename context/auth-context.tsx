@@ -1,9 +1,9 @@
 'use client';
 
-import { useAuthInitialization } from '@/hooks/use-auth-initialization';
-import type { CurrentUser } from '@/lib/types';
 import { createContext, type ReactNode, useContext } from 'react';
 import { Spinner } from '@/components/ui/spinner';
+import { useAuthInitialization } from '@/hooks/use-auth-initialization';
+import type { CurrentUser } from '@/lib/types';
 
 interface AuthContextType {
   user: CurrentUser | null;

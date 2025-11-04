@@ -1,10 +1,10 @@
 'use client';
-import { Button } from '@/components/common';
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
-import type { Interaction } from '@/lib/types/stakeholder.types';
 import { createColumnHelper } from '@tanstack/react-table';
 import * as React from 'react';
 import { FaEye, FaPlus } from 'react-icons/fa';
+import { Button } from '@/components/common';
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import type { Interaction } from '@/lib/types/stakeholder.types';
 import { impactStyles, priorityStyles, statusStyles } from '../../utils/styles';
 import { DataTable } from '../common/data-table';
 import InteractionDetails from '../common/InteractionDetails';

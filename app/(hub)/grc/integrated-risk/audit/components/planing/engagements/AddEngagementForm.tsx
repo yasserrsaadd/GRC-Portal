@@ -1,151 +1,198 @@
-import { Calendar } from "lucide-react";
+'use client'
 import { useCallback, useEffect, useState } from "react";
 import { AiFillCheckSquare, AiFillWarning, AiOutlineTeam } from "react-icons/ai";
-import { BiSave } from "react-icons/bi";
 import { CgFileDocument } from "react-icons/cg";
 import { MdDateRange } from "react-icons/md";
 import { PiTargetBold } from "react-icons/pi";
 
 // shadcn/ui imports
+import GlobalSelect from "@/components/globalSelect/GlobalSelect";
+import { MultiSelect } from "@/components/Multiselect";
 import { Button } from "@/components/ui/button";
-import { Calendar as CalendarComponent } from "@/components/ui/calendar";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import {
-    Popover,
-    PopoverContent,
-    PopoverTrigger,
-} from "@/components/ui/popover";
-import {
-    Select,
-    SelectContent,
-    SelectItem,
-    SelectTrigger,
-    SelectValue,
-} from "@/components/ui/select";
 import { Separator } from "@/components/ui/separator";
 import { Textarea } from "@/components/ui/textarea";
+import { useAlert } from "@/context/alert-context";
 import Requests from "@/lib/api";
-import { EngagementForm } from "@/lib/types/auditplanning.types";
-import { cn } from "@/lib/utils";
-
-interface AuditEngagementModalProps {
-  planId?: string | number;
-  refetchEngDataFn?: () => void;
-}
 
 
-const formatDate = (date: string) => {
-  if (!date) return "";
-  const d = new Date(date);
-  const month = String(d.getMonth() + 1).padStart(2, "0");
-  const day = String(d.getDate()).padStart(2, "0");
-  const year = d.getFullYear();
-  return `${month}/${day}/${year}`;
+// Constants for demo
+const DUMMY_ID = "ENG-2025-04";
+
+type Owner = {
+  id: string;
+  name: string;
 };
 
-export default function AddEngagementForm({
-  planId,
-  refetchEngDataFn,
-}: AuditEngagementModalProps) {
-  const [owners, setOwners] = useState([]);
+
+
+export default function AddEngagementForm() {
+  const { addAlert } = useAlert();
+
+  // Get plan ID from URL query string
+  const searchParams = typeof window !== "undefined" ? new URLSearchParams(window.location.search) : null;
+  const planIdFromUrl = searchParams ? searchParams.get("planId") : null;
+
+  const [owners, setOwners] = useState<Owner[]>([]);
   const [loading, setLoading] = useState(false);
-  
-  const [form, setForm] = useState<EngagementForm>({
-    engagementName: "",
-    engagementType: "",
-    engagementObjective: "",
-    engagementScope: "",
-    teamLead: "",
-    processOwner: "",
-    teamMembers: [],
-    additionalResources: [],
-    estimatedHours: 0,
-    teamSize: 0,
-    riskCategory: "",
-    priorityLevel: "",
-    riskRationale: "",
-    plannedQuarter: "",
-    currentStatus: "",
-    plannedStartDate: null,
-    plannedEndDate: null,
-    strategicAlignment: "",
-    additionalNotes: "",
+
+  // Updated form state to use correct API prop names for mapping
+  const [form, setForm] = useState<any>({
+    name: "",
+    scope: "",
+    objectives: "",
+    kris: "",
+    notes: "",
+    risk_category: "",
+    risk_rationale: "",
+    resources: [],
+    annual_hours_per_resource: 0,
+    estimated_effort_hours: 0,
+    actual_effort_hours: 0,
+    priority: "",
+    quarter: "",
+    status: "",
+    start_at: "",
+    end_at: "",
+    auditor_id: "",
+    owner_id: "",
+    member_ids: [],
+    additional_member_ids: [],
+    owners: [],
   });
 
-  const [errors, setErrors] = useState({});
 
   const stats = [
-    { label: "Total Hours", value: form.estimatedHours },
+    { label: "Total Hours", value: form.estimated_effort_hours || 0 },
     { label: "Est. Cost", value: 0 },
     { label: "Evaluation (weeks)", value: 0 },
     { label: "Plan Capacity", value: "0.0%" },
   ];
 
   const validate = () => {
-    const newErrors = {};
-    // if (!form.engagementName) newErrors.engagementName = "Engagement Name is required";
-    setErrors(newErrors);
-    return Object.keys(newErrors).length === 0;
+    // Validate required fields for API per the errors in the screenshot:
+    if (!form.risk_category || form.risk_category.trim() === "") {
+      addAlert({
+        title: "Risk category is required.",
+        type: "error",
+        duration: 4000,
+      });
+      return false;
+    }
+
+    if (!form.priority || form.priority.trim() === "") {
+      addAlert({
+        title: "Priority is required.",
+        type: "error",
+        duration: 4000,
+      });
+      return false;
+    }
+
+    if (!form.quarter || form.quarter.trim() === "") {
+      addAlert({
+        title: "Planned quarter is required.",
+        type: "error",
+        duration: 4000,
+      });
+      return false;
+    }
+
+    if (!form.status || form.status.trim() === "") {
+      addAlert({
+        title: "Status is required.",
+        type: "error",
+        duration: 4000,
+      });
+      return false;
+    }
+
+    // Dates must be present and valid (non-empty, not just whitespace)
+    if (!form.start_at || form.start_at.trim() === "") {
+      addAlert({
+        title: "Start date is required.",
+        type: "error",
+        duration: 4000,
+      });
+      return false;
+    }
+    if (!form.end_at || form.end_at.trim() === "") {
+      addAlert({
+        title: "End date is required.",
+        type: "error",
+        duration: 4000,
+      });
+      return false;
+    }
+
+    return true;
   };
 
+  // Map form values into correct API shape
   const handleSubmit = async () => {
     if (!validate()) return;
 
-    const notEmptyValues = {};
-    // if (form.engagementName) notEmptyValues.name = form.engagementName;
-    // if (form.engagementType) notEmptyValues.type = form.engagementType;
-    // if (form.engagementObjective) notEmptyValues.objectives = form.engagementObjective;
-    // if (form.engagementScope) notEmptyValues.scope = form.engagementScope;
-    // if (form.teamLead) notEmptyValues.resources = [Number(form.teamLead)];
-    // if (form.processOwner) notEmptyValues.owner_id = Number(form.processOwner);
-    // if (form.teamMembers && form.teamMembers.length) notEmptyValues.member_ids = form.teamMembers.map(Number);
-    // if (form.additionalResources && form.additionalResources.length) notEmptyValues.additional_member_ids = form.additionalResources.map(Number);
-    // if (form.estimatedHours) notEmptyValues.estimated_effort_hours = form.estimatedHours;
-    // if (form.teamSize) notEmptyValues.team_size = form.teamSize;
-    // if (form.riskCategory) notEmptyValues.risk_category = form.riskCategory;
-    // if (form.priorityLevel) notEmptyValues.priority = form.priorityLevel;
-    // if (form.riskRationale) notEmptyValues.risk_rationale = form.riskRationale;
-    // if (form.plannedQuarter) notEmptyValues.quarter = form.plannedQuarter;
-    // if (form.currentStatus) notEmptyValues.status = form.currentStatus;
-    // if (form.plannedStartDate) notEmptyValues.start_at = form.plannedStartDate;
-    // if (form.plannedEndDate) notEmptyValues.end_at = form.plannedEndDate;
-    // if (form.strategicAlignment) notEmptyValues.kris = form.strategicAlignment;
-    // if (form.additionalNotes) notEmptyValues.notes = form.additionalNotes;
+    // Build payload matching the required prop names
+    const data: any = {
+      plan_id: planIdFromUrl ? Number(planIdFromUrl) : 1, // fallback for demo
+      name: form.name || DUMMY_ID, // fallback to dummy for demo
+      scope: form.scope,
+      objectives: form.objectives,
+      kris: form.kris,
+      notes: form.notes,
+      risk_category: form.risk_category,
+      risk_rationale: form.risk_rationale,
+      resources: form.resources.length ? form.resources.map(Number) : [],
+      annual_hours_per_resource: typeof form.annual_hours_per_resource !== "undefined" ? Number(form.annual_hours_per_resource) : undefined,
+      estimated_effort_hours: typeof form.estimated_effort_hours !== "undefined" ? Number(form.estimated_effort_hours) : undefined,
+      actual_effort_hours: typeof form.actual_effort_hours !== "undefined" ? Number(form.actual_effort_hours) : undefined,
+      priority: form.priority,
+      quarter: form.quarter,
+      status: form.status,
+      start_at: form.start_at || null,
+      end_at: form.end_at || null,
+      auditor_id: form.auditor_id ? Number(form.auditor_id) : undefined,
+      owner_id: form.owner_id ? Number(form.owner_id) : undefined,
+      member_ids: form.member_ids && form.member_ids.length ? form.member_ids.map(Number) : [],
+      additional_member_ids: form.additional_member_ids && form.additional_member_ids.length ? form.additional_member_ids.map(Number) : [],
+    };
 
-    const data = {
-        ...form,plan_id: planId,
+    // Remove undefined/null fields except for required nulls
+    Object.keys(data).forEach(key => {
+      if (
+        typeof data[key] === "undefined" ||
+        (Array.isArray(data[key]) && data[key].length === 0)
+      ) {
+        delete data[key];
       }
+    });
 
     try {
       setLoading(true);
-      await Requests.Audit.createEngagement(data);
-      close();
-    //   setForm({
-    //     engagementName: "",
-    //     engagementType: "",
-    //     engagementObjective: "",
-    //     engagementScope: "",
-    //     teamLead: "",
-    //     processOwner: "",
-    //     teamMembers: [],
-    //     additionalResources: [],
-    //     estimatedHours: 0,
-    //     teamSize: 0,
-    //     riskCategory: "",
-    //     priorityLevel: "",
-    //     riskRationale: "",
-    //     plannedQuarter: "",
-    //     currentStatus: "",
-    //     plannedStartDate: null,
-    //     plannedEndDate: null,
-    //     strategicAlignment: "",
-    //     additionalNotes: "",
-    //   });
-    //   refetchEngDataFn();
+      const res = await Requests.Audit.createEngagement(data);
+      if (res.data != null) {
+        addAlert({
+          title: "Engagement created successfully!",
+          type: "success",
+          duration: 5000,
+        });
+      // INSERT_YOUR_CODE
+      setTimeout(() => {
+        if (typeof window !== "undefined") {
+          window.history.back();
+        }
+      }, 2000);
+      } else {
+        addAlert({
+          title: res.message || "Failed to create engagement. client error.",
+          type: "error",
+          duration: 5000,
+        });
+      }
+      // close(); // Optional: Uncomment if you use a modal/dialog
     } catch (error) {
       console.error("Error:", error);
-      
     } finally {
       setLoading(false);
     }
@@ -154,7 +201,8 @@ export default function AddEngagementForm({
   const getAllOwners = useCallback(async () => {
     try {
       const response = await Requests.Audit.generalGet("/suggestions/users");
-      setOwners(response.data || []);
+      console.log("🚀 ~ AddEngagementForm ~ response:", response)
+      setOwners(response || []);
     } catch (error) {
       console.error("Error:", error);
     }
@@ -165,378 +213,329 @@ export default function AddEngagementForm({
   }, [getAllOwners]);
 
   return (
-    <div className="my-5">
-          <>Create New Audit Engagement</>
+    <div className="my-5 p-4 border-2 border-border-muted rounded-xl">
 
-        <Separator className="my-4" />
+      {/* Basic Information */}
+      <div className="mb-6">
+        <h3 className="text-lg font-semibold mb-4 flex items-center gap-2 ">
+          <CgFileDocument size={20} /> Basic Information
+        </h3>
 
-        {/* Basic Information */}
-        <div className="mb-6">
-          <h3 className="text-lg font-semibold mb-4 flex items-center gap-2 text-[#07838F]">
-            <CgFileDocument size={20} /> Basic Information
-          </h3>
-          
-          <div className="grid grid-cols-2 gap-4">
-            <div>
-              <Label>Engagement ID</Label>
-              <Input placeholder="ENG-2025-04" disabled />
-              <p className="text-xs text-muted-foreground mt-1">Auto-generated based on current year</p>
-            </div>
+        <div className="grid grid-cols-2 gap-4">
+          <div className="space-y-3">
+            <Label>Engagement ID</Label>
+            <Input placeholder={DUMMY_ID} value={'form.name || DUMMY_ID'} disabled />
+            <p className="text-xs text-muted-foreground mt-1">Auto-generated based on current year</p>
+          </div>
 
-            <div>
-              <Label>Engagement Name *</Label>
-              <Input
-                placeholder="Engagement Name"
-                value={form.engagementName}
-                onChange={(e) => setForm({ ...form, engagementName: e.target.value })}
-              />
-              {/* {errors.engagementName && <p className="text-xs text-red-500 mt-1">{errors.engagementName}</p>} */}
-            </div>
+          <div className="space-y-3">
+            <Label>Engagement Name *</Label>
+            <Input
+              placeholder="Engagement Name"
+              value={form.name}
+              onChange={(e) => setForm({ ...form, name: e.target.value })}
+            />
+          </div>
 
-            <div>
-              <Label>Engagement Type</Label>
-              <Select value={form.engagementType} onValueChange={(val) => setForm({ ...form, engagementType: val })}>
-                <SelectTrigger>
-                  <SelectValue placeholder="Select Engagement Type" />
-                </SelectTrigger>
-                <SelectContent>
-                  {["Operational", "Financial", "Compliance"].map((type) => (
-                    <SelectItem key={type} value={type}>{type}</SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
+          {/* Omitted Engagement Type because not in API fields. Add if your backend expects it. */}
 
-            <div className="col-span-2">
-              <Label>Engagement Objective</Label>
-              <Textarea
-                placeholder="e.g., Third-Party Due Diligence Assessment"
-                value={form.engagementObjective}
-                onChange={(e) => setForm({ ...form, engagementObjective: e.target.value })}
-                rows={2}
-              />
-              <p className="text-xs text-muted-foreground mt-1">Clear, concise statement of what this engagement aims to achieve</p>
-            </div>
+          <div className="col-span-2 space-y-3">
+            <Label>Engagement Objective</Label>
+            <Textarea
+              placeholder="e.g., Third-Party Due Diligence Assessment"
+              value={form.objectives}
+              onChange={(e) => setForm({ ...form, objectives: e.target.value })}
+            />
+            <p className="text-xs text-muted-foreground mt-1">Clear, concise statement of what this engagement aims to achieve</p>
+          </div>
 
-            <div className="col-span-2">
-              <Label>Engagement Scope</Label>
-              <Textarea
-                placeholder="Describe the scope, boundaries, and specific areas to be covered in this engagement..."
-                value={form.engagementScope}
-                onChange={(e) => setForm({ ...form, engagementScope: e.target.value })}
-                rows={2}
-              />
-              <p className="text-xs text-muted-foreground mt-1">Define what will and will not be included in this audit engagement</p>
-            </div>
+          <div className="col-span-2 space-y-3">
+            <Label>Engagement Scope</Label>
+            <Textarea
+              placeholder="Describe the scope, boundaries, and specific areas to be covered in this engagement..."
+              value={form.scope}
+              onChange={(e) => setForm({ ...form, scope: e.target.value })}
+              rows={2}
+            />
+            <p className="text-xs text-muted-foreground mt-1">Define what will and will not be included in this audit engagement</p>
+          </div>
+        </div>
+      </div>
+
+      <Separator className="my-4" />
+
+      {/* Team & Resource Allocation */}
+      <div className="mb-6">
+        <h3 className="text-lg font-semibold mb-4 flex items-center gap-2 ">
+          <AiOutlineTeam size={20} /> Team & Resource Allocation
+        </h3>
+
+        <div className="grid grid-cols-2 gap-4">
+
+          <GlobalSelect
+            label="Team Lead / Auditor"
+            placeholder="Select Team Lead"
+            items={owners.map(o => ({ itemName: o.name, value: o.id }))}
+            value={form.auditor_id}
+            onChange={(val) => setForm({ ...form, auditor_id: val, resources: val ? [val] : [] })}
+          />
+
+          <div className="space-y-2 mt-2">
+          <Label> Select Owners</Label>
+          <MultiSelect
+            data={owners.map(o => ({ label: o.name, value: o.id }))}
+            value={form.owners ? form.owners : []}
+            onChange={(val) => setForm({ ...form, owners: val })} // Single select behavior
+          />
+          </div>
+
+          <div className="space-y-2 mt-2">
+            <Label>Select Team Members</Label>
+            <MultiSelect
+              data={owners.map(o => ({ label: o.name, value: o.id }))}
+              value={form.member_ids ? form.member_ids : []}
+              onChange={(vals) => setForm({ ...form, member_ids: vals })}
+              placeholder="Select team members"
+            />
+          </div>
+
+          {/* Add missing space below */}
+          <div className="space-y-2 mt-2">
+            <Label>Select Additional Resources</Label>
+            <MultiSelect
+              data={owners.map(o => ({ label: o.name, value: o.id }))}
+              value={form.additional_member_ids ? form.additional_member_ids : []}
+              onChange={(vals) => setForm({ ...form, additional_member_ids: vals })}
+              placeholder="Select additional resources"
+            />
+          </div>
+
+          {/* Added the missing spacing here */}
+          <div className="space-y-3 mt-2">
+            <Label>Annual Hours per Resource</Label>
+            <Input
+              type="number"
+              placeholder="e.g., 35"
+              value={form.annual_hours_per_resource || 0}
+              onChange={(e) => setForm({ ...form, annual_hours_per_resource: e.target.value })}
+              min={0}
+            />
+            <p className="text-xs text-muted-foreground mt-1">Annual expected hours for each assigned auditor</p>
+          </div>
+
+          <div className="space-y-3 mt-2">
+            <Label>Estimated Effort Hours</Label>
+            <Input
+              type="number"
+              placeholder="e.g., 120"
+              value={form.estimated_effort_hours || ""}
+              onChange={(e) => setForm({ ...form, estimated_effort_hours: e.target.value })}
+              min={0}
+            />
+            <p className="text-xs text-muted-foreground mt-1">Total estimated audit hours for this engagement</p>
+          </div>
+
+          <div className="space-y-3 mt-2">
+            <Label>Actual Effort Hours</Label>
+            <Input
+              type="number"
+              placeholder="e.g., 120"
+              value={form.actual_effort_hours || ""}
+              onChange={(e) => setForm({ ...form, actual_effort_hours: e.target.value })}
+              min={0}
+            />
+            <p className="text-xs text-muted-foreground mt-1">Actual audit hours spent (if available)</p>
           </div>
         </div>
 
-        <Separator className="my-4" />
-
-        {/* Team & Resource Allocation */}
-        <div className="mb-6">
-          <h3 className="text-lg font-semibold mb-4 flex items-center gap-2 text-[#07838F]">
-            <AiOutlineTeam size={20} /> Team & Resource Allocation
-          </h3>
-
-          <div className="grid grid-cols-2 gap-4">
-            <div>
-              <Label>Team Lead / Audit Manager</Label>
-              <Select value={form.teamLead} onValueChange={(val) => setForm({ ...form, teamLead: val })}>
-                <SelectTrigger>
-                  <SelectValue placeholder="Select Team Lead" />
-                </SelectTrigger>
-                <SelectContent>
-                  {/* {ownersOptions.map((owner) => (
-                    <SelectItem key={owner.value} value={owner.value}>{owner.label}</SelectItem>
-                  ))} */}
-                </SelectContent>
-              </Select>
-            </div>
-
-            <div>
-              <Label>Process Owner</Label>
-              <Select value={form.processOwner} onValueChange={(val) => setForm({ ...form, processOwner: val })}>
-                <SelectTrigger>
-                  <SelectValue placeholder="Select Process Owner" />
-                </SelectTrigger>
-                <SelectContent>
-                  {/* {ownersOptions.map((owner) => (
-                    <SelectItem key={owner.value} value={owner.value}>{owner.label}</SelectItem>
-                  ))} */}
-                </SelectContent>
-              </Select>
-            </div>
-
-            <div>
-              <Label>Team Members</Label>
-              <Select
-                value={form.teamMembers.join(",")}
-                // onValueChange={(val) => setForm({ ...form, teamMembers: toggleArrayValue(form.teamMembers, val) })}
+        {/* Resource Allocation Preview */}
+        <div className="mt-6">
+          <h4 className="font-semibold  mb-3">Resource Allocation Preview</h4>
+          <div className="grid grid-cols-4 gap-4">
+            {stats.map((stat, index) => (
+              <div
+                key={index}
+                className="p-4 bg-bg-3 border-l-4 border-primary rounded flex flex-col items-center justify-center min-h-[90px]"
               >
-                <SelectTrigger>
-                  <SelectValue placeholder="Select team members" />
-                </SelectTrigger>
-                <SelectContent>
-                  {/* {ownersOptions.map((owner) => (
-                    <SelectItem key={owner.value} value={owner.value}>{owner.label}</SelectItem>
-                  ))} */}
-                </SelectContent>
-              </Select>
-            </div>
+                <p className="text-2xl font-semibold text-primary">{stat.value}</p>
+                <p className="text-sm">{stat.label}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
 
-            <div>
-              <Label>Additional Resources</Label>
-              <Select
-                value={form.additionalResources.join(",")}
-                // onValueChange={(val) => setForm({ ...form, additionalResources: toggleArrayValue(form.additionalResources, val) })}
-              >
-                <SelectTrigger>
-                  <SelectValue placeholder="Select additional resources" />
-                </SelectTrigger>
-                <SelectContent>
-                  {/* {ownersOptions.map((owner) => (
-                    <SelectItem key={owner.value} value={owner.value}>{owner.label}</SelectItem>
-                  ))} */}
-                </SelectContent>
-              </Select>
-            </div>
+      <Separator className="my-4" />
 
-            <div>
-              <Label>Estimated Hours</Label>
-              <Input
-                type="number"
-                placeholder="e.g., 120"
-                value={form.estimatedHours}
-                onChange={(e) => setForm({ ...form, estimatedHours: Number(e.target.value) })}
-                min={0}
-              />
-              <p className="text-xs text-muted-foreground mt-1">Total estimated audit hours for this engagement</p>
-            </div>
+      {/* Priority & Risk Assessment */}
+      <div className="mb-6">
+        <h3 className="text-lg font-semibold mb-4 flex items-center gap-2 ">
+          <AiFillWarning size={20} /> Priority & Risk Assessment
+        </h3>
 
-            <div>
-              <Label>Team Size</Label>
-              <Input
-                type="number"
-                placeholder="e.g., 3"
-                value={form.teamSize}
-                onChange={(e) => setForm({ ...form, teamSize: Number(e.target.value) })}
-                min={0}
-              />
-              <p className="text-xs text-muted-foreground mt-1">Number of team members assigned</p>
+        <div className="grid grid-cols-2 gap-4">
+          <GlobalSelect
+            label="Risk Category"
+            placeholder="Select Risk Category"
+            items={[
+              { itemName: "Operational", value: "Operational" },
+              { itemName: "Compliance", value: "Compliance" },
+              { itemName: "Strategic", value: "Strategic" },
+            ]}
+            value={form.risk_category}
+            onChange={(val) => setForm({ ...form, risk_category: val })}
+          />
+
+          <div>
+            <Label>Priority</Label>
+            <div className="flex gap-2 mt-2">
+              {[
+                { label: "Critical", color: "bg-danger hover:bg-red-600" },
+                { label: "High", color: "bg-info hover:bg-blue-600" },
+                { label: "Medium", color: "bg-warning hover:bg-yellow-600" },
+                { label: "Low", color: "bg-success hover:bg-green-600" },
+              ].map(({ label, color }) => (
+                <Button
+                  key={label}
+                  size="sm"
+                  variant={form.priority === label ? "default" : "outline"}
+                  className={form.priority === label ? color : ""}
+                  onClick={() => setForm({ ...form, priority: label })}
+                >
+                  {label}
+                </Button>
+              ))}
             </div>
+            <p className="text-xs text-muted-foreground mt-2">Based on risk assessment and business impact</p>
           </div>
 
-          {/* Resource Allocation Preview */}
-          <div className="mt-6">
-            <h4 className="font-semibold text-[#07838F] mb-3">Resource Allocation Preview</h4>
-            <div className="grid grid-cols-4 gap-4">
-              {stats.map((stat, index) => (
-                <div
-                  key={index}
-                  className="p-4 bg-gray-50 border-l-4 border-[#07838F] rounded flex flex-col items-center justify-center min-h-[90px]"
+          <div className="col-span-2 space-y-3">
+            <Label>Risk Rationale</Label>
+            <Textarea
+              placeholder="Explain why this engagement..."
+              value={form.risk_rationale}
+              onChange={(e) => setForm({ ...form, risk_rationale: e.target.value })}
+              rows={2}
+            />
+            <p className="text-xs text-muted-foreground mt-1">Justification for priority level and risk assessment</p>
+          </div>
+        </div>
+      </div>
+
+      <Separator className="my-4" />
+
+      {/* Timeline & Status */}
+      <div className="mb-6">
+        <h3 className="text-lg font-semibold mb-4 flex items-center gap-2 ">
+          <MdDateRange size={20} /> Timeline & Status
+        </h3>
+
+        <div className="grid grid-cols-2 gap-4">
+          <GlobalSelect
+            label="Planned Quarter"
+            placeholder="Select Planned Quarter"
+            items={[
+              { itemName: 'Q1', value: 'Q1' },
+              { itemName: 'Q2', value: 'Q2' },
+              { itemName: 'Q3', value: 'Q3' },
+              { itemName: 'Q4', value: 'Q4' }
+            ]}
+            value={form.quarter}
+            onChange={(val) => setForm({ ...form, quarter: val })}
+          />
+
+          <div className="space-y-3 mt-2">
+            <Label>Status</Label>
+            <div className="flex gap-2 mt-2">
+              {["Planned", "Approved", "In Progress", "On Hold"].map((status) => (
+                <Button
+                  key={status}
+                  size="sm"
+                  variant={form.status === status ? "default" : "outline"}
+                  className={form.status === status ? "bg-[#07838F] hover:bg-[#065f68]" : ""}
+                  onClick={() => setForm({ ...form, status: status })}
                 >
-                  <p className="text-2xl font-semibold text-[#07838F]">{stat.value}</p>
-                  <p className="text-sm text-gray-600">{stat.label}</p>
-                </div>
+                  {status}
+                </Button>
               ))}
             </div>
           </div>
-        </div>
 
-        <Separator className="my-4" />
+          <div className="space-y-3">
+            <Label>Start Date</Label>
+            <Input
+              type="datetime-local"
+              value={form.start_at || ""}
+              onChange={(e) => setForm({ ...form, start_at: e.target.value })}
+              className="w-full"
+            />
+            <p className="text-xs text-muted-foreground mt-1">Expected commencement date</p>
+          </div>
 
-        {/* Priority & Risk Assessment */}
-        <div className="mb-6">
-          <h3 className="text-lg font-semibold mb-4 flex items-center gap-2 text-[#07838F]">
-            <AiFillWarning size={20} /> Priority & Risk Assessment
-          </h3>
-
-          <div className="grid grid-cols-2 gap-4">
-            <div>
-              <Label>Risk Category</Label>
-              <Select value={form.riskCategory} onValueChange={(val) => setForm({ ...form, riskCategory: val })}>
-                <SelectTrigger>
-                  <SelectValue placeholder="Select Risk Category" />
-                </SelectTrigger>
-                <SelectContent>
-                  {["Operational", "Compliance", "Strategic"].map((cat) => (
-                    <SelectItem key={cat} value={cat}>{cat}</SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
-
-            <div>
-              <Label>Priority Level</Label>
-              <div className="flex gap-2 mt-2">
-                {[
-                  { label: "Critical", color: "bg-red-500 hover:bg-red-600" },
-                  { label: "High", color: "bg-blue-500 hover:bg-blue-600" },
-                  { label: "Medium", color: "bg-yellow-500 hover:bg-yellow-600" },
-                  { label: "Low", color: "bg-green-500 hover:bg-green-600" },
-                ].map(({ label, color }) => (
-                  <Button
-                    key={label}
-                    size="sm"
-                    variant={form.priorityLevel === label ? "default" : "outline"}
-                    className={form.priorityLevel === label ? color : ""}
-                    onClick={() => setForm({ ...form, priorityLevel: label })}
-                  >
-                    {label}
-                  </Button>
-                ))}
-              </div>
-              <p className="text-xs text-muted-foreground mt-2">Based on risk assessment and business impact</p>
-            </div>
-
-            <div className="col-span-2">
-              <Label>Risk Rationale</Label>
-              <Textarea
-                placeholder="Explain why this engagement..."
-                value={form.riskRationale}
-                onChange={(e) => setForm({ ...form, riskRationale: e.target.value })}
-                rows={2}
-              />
-              <p className="text-xs text-muted-foreground mt-1">Justification for priority level and risk assessment</p>
-            </div>
+          <div className="space-y-3">
+            <Label>End Date</Label>
+            <Input
+              type="datetime-local"
+              value={form.end_at || ""}
+              onChange={(e) => setForm({ ...form, end_at: e.target.value })}
+              className="w-full"
+            />
+            <p className="text-xs text-muted-foreground mt-1">Expected completion date</p>
           </div>
         </div>
+      </div>
 
-        <Separator className="my-4" />
+      <Separator className="my-4" />
 
-        {/* Timeline & Status */}
-        <div className="mb-6">
-          <h3 className="text-lg font-semibold mb-4 flex items-center gap-2 text-[#07838F]">
-            <MdDateRange size={20} /> Timeline & Status
-          </h3>
+      {/* Strategic Alignment */}
+      <div className="mb-6">
+        <h3 className="text-lg font-semibold mb-4 flex items-center gap-2 ">
+          <PiTargetBold size={20} /> Strategic Alignment
+        </h3>
 
-          <div className="grid grid-cols-2 gap-4">
-            <div>
-              <Label>Planned Quarter</Label>
-              <Select value={form.plannedQuarter} onValueChange={(val) => setForm({ ...form, plannedQuarter: val })}>
-                <SelectTrigger>
-                  <SelectValue placeholder="Select Planned Quarter" />
-                </SelectTrigger>
-                <SelectContent>
-                  {["Q1", "Q2", "Q3", "Q4"].map((q) => (
-                    <SelectItem key={q} value={q}>{q}</SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
+        <div className="space-y-4">
+          <div className="space-y-3">
+            <Label>Strategic Alignment / KRI</Label>
+            <Input
+              placeholder="Link to strategic objectives, KRIs, or board priorities.."
+              value={form.kris}
+              onChange={(e) => setForm({ ...form, kris: e.target.value })}
+            />
+            <p className="text-xs text-muted-foreground mt-1">How this engagement supports organizational strategy and key risk indicators</p>
+          </div>
 
-            <div>
-              <Label>Current Status</Label>
-              <div className="flex gap-2 mt-2">
-                {["Planned", "Approved", "In Progress", "On Hold"].map((status) => (
-                  <Button
-                    key={status}
-                    size="sm"
-                    variant={form.currentStatus === status ? "default" : "outline"}
-                    className={form.currentStatus === status ? "bg-[#07838F] hover:bg-[#065f68]" : ""}
-                    onClick={() => setForm({ ...form, currentStatus: status })}
-                  >
-                    {status}
-                  </Button>
-                ))}
-              </div>
-            </div>
-
-            <div>
-              <Label>Planned Start Date</Label>
-              <Popover>
-                <PopoverTrigger asChild>
-                  <Button variant="outline" className={cn("w-full justify-start text-left font-normal", !form.plannedStartDate && "text-muted-foreground")}>
-                    <Calendar className="mr-2 h-4 w-4" />
-                    {/* {form.plannedStartDate ? format(form.plannedStartDate, "MM/dd/yyyy") : "Pick start date"} */}
-                  </Button>
-                </PopoverTrigger>
-                <PopoverContent className="w-auto p-0">
-                  <CalendarComponent
-                    mode="single"
-                    // selected={form.plannedStartDate}
-                    // onSelect={(date) => setForm({ ...form, plannedStartDate: date })}
-                  />
-                </PopoverContent>
-              </Popover>
-              <p className="text-xs text-muted-foreground mt-1">Expected commencement date</p>
-            </div>
-
-            <div>
-              <Label>Planned End Date</Label>
-              <Popover>
-                <PopoverTrigger asChild>
-                  <Button variant="outline" className={cn("w-full justify-start text-left font-normal", !form.plannedEndDate && "text-muted-foreground")}>
-                    <Calendar className="mr-2 h-4 w-4" />
-                    {/* {form.plannedEndDate ? format(form.plannedEndDate, "MM/dd/yyyy") : "Pick end date"} */}
-                  </Button>
-                </PopoverTrigger>
-                <PopoverContent className="w-auto p-0">
-                  <CalendarComponent
-                    // mode="single"
-                    // selected={form.plannedEndDate}
-                    // onSelect={(date) => setForm({ ...form, plannedEndDate: date })}
-                  />
-                </PopoverContent>
-              </Popover>
-              <p className="text-xs text-muted-foreground mt-1">Expected completion date</p>
-            </div>
+          <div className="space-y-3">
+            <Label>Additional Notes</Label>
+            <Textarea
+              placeholder="Any additional information, special requirements, dependencies, or constraints for this engagement..."
+              value={form.notes}
+              onChange={(e) => setForm({ ...form, notes: e.target.value })}
+              rows={2}
+            />
+            <p className="text-xs text-muted-foreground mt-1">Optional: Special considerations, dependencies, or implementation notes</p>
           </div>
         </div>
+      </div>
 
-        <Separator className="my-4" />
+      <Separator className="my-4" />
 
-        {/* Strategic Alignment */}
-        <div className="mb-6">
-          <h3 className="text-lg font-semibold mb-4 flex items-center gap-2 text-[#07838F]">
-            <PiTargetBold size={20} /> Strategic Alignment
-          </h3>
-
-          <div className="space-y-4">
-            <div>
-              <Label>Strategic Alignment / KRI</Label>
-              <Input
-                placeholder="Link to strategic objectives, KRIs, or board priorities.."
-                value={form.strategicAlignment}
-                onChange={(e) => setForm({ ...form, strategicAlignment: e.target.value })}
-              />
-              <p className="text-xs text-muted-foreground mt-1">How this engagement supports organizational strategy and key risk indicators</p>
-            </div>
-
-            <div>
-              <Label>Additional Notes</Label>
-              <Textarea
-                placeholder="Any additional information, special requirements, dependencies, or constraints for this engagement..."
-                value={form.additionalNotes}
-                onChange={(e) => setForm({ ...form, additionalNotes: e.target.value })}
-                rows={2}
-              />
-              <p className="text-xs text-muted-foreground mt-1">Optional: Special considerations, dependencies, or implementation notes</p>
-            </div>
-          </div>
+      {/* Actions */}
+      <div className="flex justify-end items-center pt-4">
+        <div className="flex gap-2">
+          {/* <Button variant="outline" className="bg-success hover:bg-success/90 text-white" disabled={loading}>
+            <BiSave className="mr-2" size={20} />
+            Save Draft
+          </Button> */}
+          <Button className="bg-primary hover:bg-primary/90" onClick={handleSubmit} disabled={loading}>
+            {loading ? "Creating..." : (
+              <>
+                <AiFillCheckSquare className="mr-2" size={20} />
+                Create Engagement
+              </>
+            )}
+          </Button>
         </div>
-
-        <Separator className="my-4" />
-
-        {/* Actions */}
-        <div className="flex justify-between items-center pt-4">
-          <div className="flex gap-2">
-            <Button variant="outline" className="bg-green-500 hover:bg-green-600 text-white" disabled={loading}>
-              <BiSave className="mr-2" size={20} />
-              Save Draft
-            </Button>
-            <Button className="bg-[#07838F] hover:bg-[#065f68]" onClick={handleSubmit} disabled={loading}>
-              {loading ? "Creating..." : (
-                <>
-                  <AiFillCheckSquare className="mr-2" size={20} />
-                  Create Engagement
-                </>
-              )}
-            </Button>
-          </div>
-        </div>
-
+      </div>
     </div>
   );
 }

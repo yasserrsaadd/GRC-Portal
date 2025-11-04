@@ -1,6 +1,6 @@
-import { getIcon, IconKey } from '@/data/sustinableSupplyChainiconMap';
 import Link from 'next/link';
-import { FC, ReactNode } from 'react';
+import type { FC, ReactNode } from 'react';
+import { getIcon, type IconKey } from '@/data/sustinableSupplyChainiconMap';
 
 interface FrameWork {
   // icon is optional and can be a ReactNode or undefined

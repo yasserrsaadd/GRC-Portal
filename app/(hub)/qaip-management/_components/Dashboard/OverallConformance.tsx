@@ -1,7 +1,7 @@
 'use client';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { ChartConfig, ChartContainer } from '@/components/ui/chart';
 import { Label, Pie, PieChart } from 'recharts';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { type ChartConfig, ChartContainer } from '@/components/ui/chart';
 
 const conformanceData = [
   { name: 'completed', value: 82, fill: '#F4A619' },

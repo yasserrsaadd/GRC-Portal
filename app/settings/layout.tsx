@@ -1,13 +1,5 @@
-import { AppSidebar } from '@/components/app-sidebar';
 import type React from 'react';
-// import {
-//     Breadcrumb,
-//     BreadcrumbItem,
-//     BreadcrumbLink,
-//     BreadcrumbList,
-//     BreadcrumbPage,
-//     BreadcrumbSeparator,
-// } from '@/components/ui/breadcrumb';
+import { AppSidebar } from '@/components/app-sidebar';
 import { ProtectedRoute } from '@/components/layout/auth';
 import { SidebarInset, SidebarProvider } from '@/components/ui/sidebar';
 

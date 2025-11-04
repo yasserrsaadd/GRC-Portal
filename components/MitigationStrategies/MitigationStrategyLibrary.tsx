@@ -1,8 +1,9 @@
 import { Filter, Plus, Search } from 'lucide-react';
 import { useState } from 'react';
+import { Button } from '../common';
 import ControlTable from './ControlTable';
 
-const MitigationStrategyLibrary = () => {
+const MitigationStrategyLibrary = ({openAssessment}: {openAssessment: ()=> void}) => {
   const [searchQuery, setSearchQuery] = useState('');
 
   const controls = [
@@ -26,19 +27,13 @@ const MitigationStrategyLibrary = () => {
     { label: 'ESG & Sustainability', color: 'bg-teal-100 text-teal-700 border-teal-300', count: 16 }
   ];
 
-  const handleAddControl = () => {
-    // Logic to add new control
-    console.log('Add new control');
-  };
-;
-
 
   return (
     <div className="space-y-6">
       {/* Search and Filter Bar */}
-      <div className="bg-white border rounded-lg p-4 flex items-center justify-between">
+      <div className="border rounded-lg p-4 flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <button className="flex items-center gap-2 px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 text-sm transition-colors">
+          <button className="flex items-center gap-2 px-4 py-2 border border-border-muted rounded-lg text-sm transition-colors">
             <Filter className="w-4 h-4" />
             Columns
           </button>
@@ -49,17 +44,17 @@ const MitigationStrategyLibrary = () => {
               placeholder="Search controls..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="pl-10 pr-4 py-2 border border-gray-300 rounded-lg text-sm w-64 focus:ring-2 focus:ring-teal-500 focus:border-teal-500"
+              className="pl-10 pr-4 py-2 border border-border-muted rounded-lg text-sm w-64 focus:ring-2 focus:ring-teal-500 focus:border-teal-500"
             />
           </div>
         </div>
-        <button
-          onClick={handleAddControl}
+        <Button
+          onClick={openAssessment}
           className="flex items-center gap-2 px-4 py-2 bg-teal-600 text-white rounded-lg hover:bg-teal-700 text-sm font-medium transition-colors shadow-sm"
         >
           <Plus className="w-4 h-4" />
           Add Control
-        </button>
+        </Button>
       </div>
 
       {/* Category Filter Buttons */}
@@ -78,55 +73,31 @@ const MitigationStrategyLibrary = () => {
       </div>
 
       {/* ESG Tags Info Box */}
-      <div className="bg-white border rounded-lg p-4">
-        <div className="flex items-center justify-between mb-3">
-          <span className="text-sm font-medium text-gray-700">Cross-Cutting ESG Tags:</span>
-          <div className="flex gap-2">
-            <button className="px-3 py-1 text-xs rounded border-2 border-teal-300 bg-teal-50 text-teal-700 font-medium hover:bg-teal-100 transition-colors">
-              All Controls
-            </button>
-            <button className="px-3 py-1 text-xs rounded border border-gray-300 text-gray-600 hover:bg-gray-50 flex items-center gap-1 transition-colors">
-              <span className="w-2 h-2 rounded-full bg-green-500"></span>
-              Environmental (E)
-            </button>
-            <button className="px-3 py-1 text-xs rounded border border-gray-300 text-gray-600 hover:bg-gray-50 flex items-center gap-1 transition-colors">
-              <span className="w-2 h-2 rounded-full bg-blue-500"></span>
-              Social (S)
-            </button>
-            <button className="px-3 py-1 text-xs rounded border border-gray-300 text-gray-600 hover:bg-gray-50 flex items-center gap-1 transition-colors">
-              <span className="w-2 h-2 rounded-full bg-purple-500"></span>
-              Governance (G)
-            </button>
-          </div>
-        </div>
-        <div className="text-xs text-gray-500">
-          💡 <strong>Hybrid Approach:</strong> ESG appears as both a dedicated category (for pure sustainability controls) and as cross-cutting tags (any control can be tagged E, S, or G)
-        </div>
-      </div>
+
 
               {/* Controls Table */}
         <ControlTable />
 
       {/* Summary Statistics */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-        <div className="bg-white border rounded-lg p-4">
-          <div className="text-xs text-gray-500 mb-1">Total Controls</div>
-          <div className="text-2xl font-bold text-gray-800">{controls.length}</div>
+        <div className=" border rounded-lg p-4">
+          <div className="text-xs mb-1">Total Controls</div>
+          <div className="text-2xl font-bold">{controls.length}</div>
         </div>
-        <div className="bg-white border rounded-lg p-4">
-          <div className="text-xs text-gray-500 mb-1">Avg Effectiveness</div>
+        <div className=" border rounded-lg p-4">
+          <div className="text-xs mb-1">Avg Effectiveness</div>
           <div className="text-2xl font-bold text-teal-600">
             {(controls.reduce((sum, c) => sum + c.effectiveness, 0) / controls.length).toFixed(1)}
           </div>
         </div>
-        <div className="bg-white border rounded-lg p-4">
-          <div className="text-xs text-gray-500 mb-1">Total Linked Risks</div>
+        <div className=" border rounded-lg p-4">
+          <div className="text-xs mb-1">Total Linked Risks</div>
           <div className="text-2xl font-bold text-orange-600">
             {controls.reduce((sum, c) => sum + c.risks, 0)}
           </div>
         </div>
-        <div className="bg-white border rounded-lg p-4">
-          <div className="text-xs text-gray-500 mb-1">Highly Effective (4-5)</div>
+        <div className=" border rounded-lg p-4">
+          <div className="text-xs mb-1">Highly Effective (4-5)</div>
           <div className="text-2xl font-bold text-green-600">
             {controls.filter(c => c.effectiveness >= 4).length}
           </div>

@@ -1,5 +1,5 @@
 "use client";
-import * as React from "react";
+import type * as React from "react";
 import type { TabValue } from "../TabsBar";
 
 export function GuideContent({ tab }: { tab: TabValue }) {

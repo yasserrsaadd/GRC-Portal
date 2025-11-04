@@ -1,12 +1,10 @@
 'use client';
-import { Interaction } from '@/lib/types/stakeholder.types';
+
+import Requests from '@/lib/api';
+import type { Interaction } from '@/lib/types/stakeholder.types';
 import { useEffect, useState } from 'react';
 import Loading from '../common/loading';
 import InteractionsTable from './InteractionsTable';
-
-// API client using environment variables
-const API_URL = process.env.NEXT_PUBLIC_S3_URL;
-const AUTH_TOKEN = process.env.NEXT_PUBLIC_TOKEN;
 
 function Interactions() {
   const [interactionsData, setInteractionsData] = useState<Interaction[] | null>(null);
@@ -17,19 +15,15 @@ function Interactions() {
   useEffect(() => {
     async function fetchInteractions() {
       try {
-        const response = await fetch(`${API_URL}/stakeholder-interactions`, {
-          headers: {
-            'Content-Type': 'application/json',
-            Authorization: `Bearer ${AUTH_TOKEN}`,
-          },
-        });
+        setLoading(true);
+        setError(null);
+        const response = await Requests.S3.getInteractions();
 
-        if (!response.ok) {
+        if (!response) {
           throw new Error('Failed to fetch data');
         }
-        const data = await response.json();
-        setInteractionsData(data);
-        
+
+        setInteractionsData(response);
       } catch (error: any) {
         setError(error.message);
       } finally {

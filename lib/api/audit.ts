@@ -1,4 +1,3 @@
-import { EngagementForm } from "../types/auditplanning.types";
 import Request from "./request";
 
 export interface QuickCapAssignmentForm {
@@ -34,8 +33,11 @@ interface FindingFormData {
 
 
 
-
-
+interface EngagementResponse {
+  data: any; // Specify the correct type here
+  message: string;
+  success: boolean;
+}
 class Audit {
   // Add your API methods here
   // Example:
@@ -121,9 +123,55 @@ class Audit {
     return response.data;
   }
 
-  async createEngagement(data: EngagementForm) {
+  async createEngagement(data: any): Promise<EngagementResponse> {
+    const response = await Request.post(`/audit-management/engagements`, data);
+    return response as EngagementResponse;
+  }
+
+  async getEngagement(params: any) {
     try {
-      const response = await Request.post(`/audit-management/engagements`, data);
+      const response = 
+      await Request.get(`/audit-management/${params}`);
+      return response.data;
+    } catch (error) {
+      return error;
+    }
+  }
+
+  async getAiInsights() {
+    try {
+      const response = 
+      await Request.get(`/audit-management/suggestions/engagements`);
+      return response.data;
+    } catch (error) {
+      return error;
+    }
+  }
+
+  async createEngagementWithAISuggestion(data: any) {
+    try {
+      const response = 
+      await Request.post(`/audit-management/engagements/suggestions`,data);
+      return response.data;
+    } catch (error) {
+      return error;
+    }
+  }
+
+
+  async createEvaluation(data: any) {
+    try {
+      const response = 
+      await Request.post(`/audit-management/evaluation`,data);
+      return response.data;
+    } catch (error) {
+      return error;
+    }
+  }
+
+  async getMitigationStrategyTypes() {
+    try {
+      const response = await Request.get(`/audit-management/mitigation-strategy-types`);
       return response.data;
     } catch (error) {
       return error;

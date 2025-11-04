@@ -1,7 +1,7 @@
 import { TimeTrackingProvider } from '@/context/TimeTrackingContext';
 import LogTimeEntry from './LogTimeEntry';
-import MyTimesheet from './MyTimesheet';
 import MyTimeSummary from './MyTimeSummary';
+import MyTimesheet from './MyTimesheet';
 
 function MyView() {
   return (

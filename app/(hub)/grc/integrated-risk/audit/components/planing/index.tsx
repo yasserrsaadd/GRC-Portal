@@ -1,26 +1,28 @@
 import { Button, Input } from "@/components/common";
-import LoadingSpinner from "@/components/ui/LoadingSpinner";
+import GlobalAccordion from "@/components/globalAccordion/GlobalAccordion";
+import { SimpleModal } from "@/components/SimpleModal";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Spinner } from "@/components/ui/spinner";
 import { useAlert } from "@/context/alert-context";
 import Requests from "@/lib/api";
+import type { Plan } from "@/lib/types/auditplanning.types";
 import usePlanningStore from "@/store/audit/planningStore";
-import { useEffect, useState } from "react";
-import { AuditPlanForm } from "./AuditPlanForm";
-import CapacityPlanning from "./CapacityPlanning";
-
-
-import AiButton from "@/components/aiButton/AiButton";
-import GlobalAccordion from "@/components/globalAccordion/GlobalAccordion";
-import { Checkbox } from "@/components/ui/checkbox";
-import { Plan } from "@/lib/types/auditplanning.types";
 import { Search } from "lucide-react";
+import { useEffect, useState } from "react";
+import { BsStars } from "react-icons/bs";
 import { FaRegCheckSquare } from "react-icons/fa";
 import { FaCircleCheck } from "react-icons/fa6";
+import { AuditPlanForm } from "./AuditPlanForm";
+import CapacityPlanning from "./CapacityPlanning";
+import AiPlanningInsight from "./engagements/aiPlanningInsight/AiPlanningInsight";
 import EngagementsTable from "./engagements/EngagementsTable";
 
 
 export default function AuditPlanningPage() {
   const { addAlert } = useAlert();
   const { currentPlan, setCurrentPlan } = usePlanningStore()
+
+  const planId = 1
 
 
   const [plans, setPlans] = useState<Array<Plan>>([]);
@@ -56,12 +58,6 @@ export default function AuditPlanningPage() {
 
   return (
     <div className="py-6 space-y-6 bg-color-page min-h-screen">
-      {/* 
-      <AuditPlanForm />
-      <Engagements />
-      <AuditPlanHistory />
-      <QualityAssuranceSection /> */}
-
 
       <div className="flex lg:flex-row flex-col gap-6 h-full">
         <div className="w-[20%] p-2 rounded-xl border-2 border-border-strong bg-bg-1">
@@ -74,7 +70,7 @@ export default function AuditPlanningPage() {
           >
 
             {
-              loading && <LoadingSpinner />
+              loading && <Spinner />
             }
 
             <GlobalAccordion title={'Strategic Plans'}>
@@ -111,26 +107,37 @@ export default function AuditPlanningPage() {
               </div>
 
             </GlobalAccordion>
-        </div>
+          </div>
         </div>
 
 
         <div className="w-full h-full px-2">
           <div className="flex items-center justify-between mb-4">
             <h1 className="text-2xl font-semibold">{currentPlan?.name}</h1>
+
+
             <div className="flex items-center gap-2">
-              <AiButton target="_blank" link="/grc/integrated-risk/ai-planning-insight" isLink={true} aiIcon={true} title="AI Insights" />
+              <SimpleModal leftIcon={<BsStars size={20} />} aiDesign buttonName={"AI Insights"}>
+                <AiPlanningInsight planId={planId} refetchData={() => { }} />
+              </SimpleModal>
               <Button className="bg-bg-1 border-2 border-border-muted">Duplicate Plan</Button>
 
             </div>
           </div>
+
+
           <div className="flex flex-col gap-6 rounded-xl border-2 border-border-strong p-4 bg-bg-1">
             <AuditPlanForm />
-            <CapacityPlanning />
-            <EngagementsTable />
 
-            <GlobalAccordion leftIcon={<FaRegCheckSquare size={20}  />} withBorder="border-2 border-border-strong rounded-xl p-2 " title="Quality Control Checklist">
-            <Checkbox />
+
+            <CapacityPlanning />
+
+
+            <EngagementsTable planId={planId} />
+
+
+            <GlobalAccordion leftIcon={<FaRegCheckSquare size={20} />} withBorder="border-2 border-border-strong rounded-xl p-2 " title="Quality Control Checklist">
+              <Checkbox />
               {[
                 "Risk assessment methodology documented",
                 "Stakeholder consultation completed",
@@ -146,7 +153,7 @@ export default function AuditPlanningPage() {
                 </li>
               ))}
 
-              </GlobalAccordion>
+            </GlobalAccordion>
 
           </div>
         </div>
