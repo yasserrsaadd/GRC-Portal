@@ -101,24 +101,26 @@ export default function ConfigureReport() {
           <p className='text-text bg-[#6750A414] border p-2 px-4 rounded-lg border-[#CB30E0]'><span className='font-bold'>Smart Mode:</span> Data entered once auto-populates all selected frameworks with validated confidence scores</p>
         )}
         <div className='grid grid-cols-3 gap-4'>
-          {frameworks.map((framework) => (
-            <div
-              key={framework.id}
-              onClick={() => setSelectedFramework(framework.id)}
-              className={`p-6 rounded-lg border-2 cursor-pointer transition-all text-center ${selectedFramework === framework.id
-                ? `${selectedReportType === 'single'
-                  ? 'bg-primary border-primary text-white'
-                  : 'text-[#CB30E0] bg-[#4F378A14]'
-                } `
-                : 'border-border-main bg-background text-text hover:border-gray-300'
-                }`}
-            >
-              <h4 className='text-lg font-semibold mb-1'>{framework.name}</h4>
-              <p className={`text-sm`}>
-                {framework.percentage}%
-              </p>
-            </div>
-          ))}
+          {frameworks
+            .slice(0, selectedReportType === 'multi' ? 3 : frameworks.length)
+            .map((framework) => (
+              <div
+                key={framework.id}
+                onClick={() => setSelectedFramework(framework.id)}
+                className={`p-6 rounded-lg border-2 cursor-pointer transition-all text-center ${selectedFramework === framework.id
+                  ? `${selectedReportType === 'single'
+                    ? 'bg-primary border-primary text-white'
+                    : 'text-[#CB30E0] bg-[#4F378A14]'
+                  } `
+                  : 'border-border-main bg-background text-text hover:border-gray-300'
+                  }`}
+              >
+                <h4 className='text-lg font-semibold mb-1'>{framework.name}</h4>
+                <p className={`text-sm`}>
+                  {framework.percentage}%
+                </p>
+              </div>
+            ))}
         </div>
       </div>
 
