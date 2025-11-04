@@ -15,7 +15,16 @@ interface IS3 {
   getFindingsChart(): Promise<any>;
 }
 class S3 implements IS3 {
-  async getMitigationStrategyTypes() {
+
+  async getAllRisks(params?: any) {
+    try {
+      const response = await Request.get(`/s3/risk${params}`);
+      return response.data;
+    } catch (error) {
+      return error;
+    }
+  }
+async getMitigationStrategyTypes() {
     const response = await Request.get('/s3/mitigation-strategy-types');
     return response.data;
   }

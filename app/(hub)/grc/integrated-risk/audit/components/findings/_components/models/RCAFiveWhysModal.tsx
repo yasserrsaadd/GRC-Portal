@@ -202,17 +202,14 @@ const WhyCard = memo(function WhyCard({
 
 // ===== Modal with Issue/Success switcher (States are independent) =====
 const RCAFiveWhysModal = memo(function RCAFiveWhysModal({ open, onOpenChange }: ModalProps) {
-
   const [successState, setSuccessState] = useState<RCAFormState>(initialState);
   const [issueState, setIssueState] = useState<RCAFormState>(initialState);
   const [mode, setMode] = useState<ViewMode>("success"); // افتراضيًا Success
-
 
   const createEmptyWhy = useCallback(
     (): WhyItem => ({ id: uid(), answer: "", category: "Process", evidenceRefs: [], notes: "" }),
     []
   );
-
 
   useEffect(() => {
     if (open && mode === "success" && successState.whys.length === 0) {
@@ -220,13 +217,11 @@ const RCAFiveWhysModal = memo(function RCAFiveWhysModal({ open, onOpenChange }: 
     }
   }, [open, mode, successState.whys.length, createEmptyWhy]);
 
-
   useEffect(() => {
     if (open && mode === "issue" && issueState.whys.length === 0) {
       setIssueState((s) => ({ ...s, whys: [createEmptyWhy()] }));
     }
   }, [open, mode, issueState.whys.length, createEmptyWhy]);
-
 
   useEffect(() => {
     if (!open) {
@@ -235,12 +230,10 @@ const RCAFiveWhysModal = memo(function RCAFiveWhysModal({ open, onOpenChange }: 
     }
   }, [open]);
 
-
   const current = mode === "success" ? successState : issueState;
   const setCurrent = mode === "success" ? setSuccessState : setIssueState;
   const isSuccess = mode === "success";
   const isIssue = mode === "issue";
-
 
   const canAddWhy = current.whys.length < MAX_WHYS;
   const addWhy = useCallback(() => {
@@ -256,10 +249,9 @@ const RCAFiveWhysModal = memo(function RCAFiveWhysModal({ open, onOpenChange }: 
     setCurrent((s) => ({ ...s, whys: s.whys.map((w) => (w.id === id ? { ...w, ...patch } : w)) }));
   }, [setCurrent]);
 
-
   const removeWhy = useCallback((id: string) => {
     setCurrent((s) => {
-      if (s.whys.length <= 1) return s; 
+      if (s.whys.length <= 1) return s;
       return { ...s, whys: s.whys.filter((w) => w.id !== id) };
     });
   }, [setCurrent]);
@@ -275,7 +267,7 @@ const RCAFiveWhysModal = memo(function RCAFiveWhysModal({ open, onOpenChange }: 
   );
 
   const onClickIssue = useCallback(() => setMode("issue"), []);
-  const onClickSuccess = useCallback(() => setMode("issue"), []);
+  const onClickSuccess = useCallback(() => setMode("success"), []); 
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -299,7 +291,6 @@ const RCAFiveWhysModal = memo(function RCAFiveWhysModal({ open, onOpenChange }: 
           </DialogHeader>
 
           <Separator />
-
 
           <div className="flex-1 overflow-y-auto px-5 py-4">
             <div className="space-y-4">
@@ -369,7 +360,7 @@ const RCAFiveWhysModal = memo(function RCAFiveWhysModal({ open, onOpenChange }: 
                         index={i}
                         item={w}
                         onToggle={() => toggleWhy(w.id)}
-                        onRemove={() => removeWhy(w.id)} 
+                        onRemove={() => removeWhy(w.id)}
                         onChange={(patch) => updateWhy(w.id, patch)}
                       />
                     </motion.div>
