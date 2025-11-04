@@ -7,18 +7,6 @@ const actions = [
     due: '2025-07-01',
     status: 'Open',
   },
-  // {
-  //   title: 'Review Investment Strategy',
-  //   owner: 'CIO',
-  //   due: '2025-06-15',
-  //   status: 'In Progress',
-  // },
-  // {
-  //   title: 'Board Training Schedule',
-  //   owner: 'Corporate Secretary',
-  //   due: '2025-08-01',
-  //   status: 'Open',
-  // },
 ];
 
 export function MeetingActionsTab() {

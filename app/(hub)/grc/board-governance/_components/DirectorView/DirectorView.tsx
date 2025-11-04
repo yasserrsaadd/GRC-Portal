@@ -16,7 +16,7 @@ function DirectorView() {
             <TabsTrigger
               key={tab.id}
               value={tab.id}
-              className="p-4 h-auto flex flex-col items-start justify-start border border-border data-[state=active]:border-primary dark:data-[state=active]:border-primary data-[state=active]:shadow-md rounded-md"
+              className="p-4 h-auto flex flex-col items-start justify-start border border-border data-[state=active]:border-primary dark:data-[state=active]:border-primary data-[state=active]:shadow-md data-[state=active]:bg-primary/10 rounded-md"
             >
               <h4 className="text-lg text-primary font-bold mb-2">{tab.title}</h4>
               <p className="text-sm text-text-muted">Next: {tab.nextMeetingDate}</p>
