@@ -83,13 +83,14 @@ ENV NEXT_ENV=${NEXT_ENV}
 ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
 
-# Increase memory for Node.js build process (adjust based on available memory)
-# Bitbucket Pipelines: default is 1GB, 2x is 4GB, 4x is 8GB
-ENV NODE_OPTIONS="--max-old-space-size=6144"
+# Increase memory and optimize garbage collection for Node.js build
+# Bitbucket Pipelines 4x = 8GB, allocate 7GB with aggressive GC
+ENV NODE_OPTIONS="--max-old-space-size=7168 --max-semi-space-size=128"
 ENV SKIP_TYPE_CHECK=true
 
-# Build the application (type checking skipped to reduce memory usage)
-RUN npm run build:docker
+# Temporarily rename postbuild to prevent sitemap generation (saves memory)
+RUN npm pkg set scripts.postbuild="echo 'Skipping postbuild in Docker'" && \
+    npm run build:docker
 
 FROM base AS runner
 WORKDIR /app
