@@ -4,9 +4,9 @@ definitions:
   services:
     docker:
       memory: 4066  
-  caches:
-    node: ~/.npm
-    cypress: ~/.cache/Cypress
+  #caches:
+    #node: ~/.npm
+    #cypress: ~/.cache/Cypress
 pipelines:
   branches:
     main:
@@ -51,7 +51,7 @@ pipelines:
               --build-arg NEXT_PUBLIC_API_TOKEN="$NEXT_PUBLIC_API_TOKEN" \
               --build-arg NEXT_ENV="$NEXT_ENV" \
                  .
-            - docker save -o portal-ui.tar $IMAGE_NAME
+            #- docker save -o portal-ui.tar $IMAGE_NAME
             - docker tag $IMAGE_NAME $ACR_USERNAME.azurecr.io/portal-ui:staging
             - docker login $ACR_USERNAME.azurecr.io --username "$ACR_USERNAME" -p "$ACR_PASSWORD"
             - docker push $ACR_USERNAME.azurecr.io/portal-ui:staging
@@ -62,8 +62,8 @@ pipelines:
             - docker tag $IMAGE_NAME europe-west2-docker.pkg.dev/mythic-origin-469721-d7/sustaingrcregistry/portal-ui:staging
             - docker push europe-west2-docker.pkg.dev/mythic-origin-469721-d7/sustaingrcregistry/portal-ui:staging
             #- docker save -o portal-ui.tar $IMAGE_NAME
-          artifacts:
-            - portal-ui.tar
+          #artifacts:
+            #- portal-ui.tar
       # - step:
       #     name: 'Run Cypress Tests'
       #     size: 2x
