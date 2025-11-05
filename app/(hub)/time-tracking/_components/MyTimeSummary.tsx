@@ -11,7 +11,7 @@ import {
   YAxis,
 } from 'recharts';
 import { Card, CardContent } from '@/components/ui/card';
-import LoadingSpinner from '@/components/ui/LoadingSpinner';
+import { Spinner } from '@/components/ui/spinner';
 import { useAlert } from '@/context/alert-context';
 import { useTimeTracking } from '@/context/TimeTrackingContext';
 import Requests from '@/lib/api';
@@ -48,7 +48,7 @@ function MyTimeSummary() {
       <div className="mt-5 bg-bg-light rounded-md p-5">
         <h3 className="text-xl text-primary font-bold">My Time Summary</h3>
         <div className="text-primary text-3xl flex justify-center py-10">
-          <LoadingSpinner />
+          <Spinner />
         </div>
       </div>
     );

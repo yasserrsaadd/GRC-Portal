@@ -10,7 +10,7 @@ import {
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { MdOutlineRemoveRedEye } from "react-icons/md";
-import { PDFViewer } from "@/components/common/pdf/PDFViewer";
+// import { PDFViewer } from "@/components/common/pdf/PDFViewer";
 
 interface ViewPDFProps {
   pdfUrl: string;
@@ -27,7 +27,7 @@ export default function ViewPDF({
 }: ViewPDFProps) {
   const { t } = useTranslation();
   const [opened, setOpened] = useState(false);
-  const [error, setError] = useState<Error | null>(null);
+  // const [error, setError] = useState<Error | null>(null);
 
   return (
     <>
@@ -47,7 +47,7 @@ export default function ViewPDF({
             <DialogTitle>{t(text)}</DialogTitle>
           </DialogHeader>
           <div className="flex-1 overflow-hidden">
-            {error ? (
+            {/* {error ? (
               <div className="flex flex-col items-center justify-center h-full p-6">
                 <p className="text-destructive mb-4">
                   Failed to load PDF: {error.message}
@@ -74,7 +74,7 @@ export default function ViewPDF({
                 enableTextSelection={true}
                 onLoadError={(err) => setError(err)}
               />
-            )}
+            )} */}
           </div>
         </DialogContent>
       </Dialog>
