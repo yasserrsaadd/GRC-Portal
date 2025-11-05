@@ -9,7 +9,7 @@ const Section = memo(function Section({ title, children }: PropsWithChildren<{ t
 return (
 <Card className="p-4 md:p-5">
 <h2 className="mb-3 text-sm font-medium tracking-wide text-muted-foreground">{title}</h2>
-<div className="grid gap-3 md:gap-4 md:grid-cols-2">{children}</div>
+<div className="grid gap-3 md:gap-4">{children}</div>
 </Card>
 );
 });

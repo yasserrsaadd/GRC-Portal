@@ -98,10 +98,10 @@ const HeatMap = () => {
     return 'bg-danger-muted';
   };
   return (
-    <div className="border-2 border-border-muted rounded-lg p-6 shadow-sm">
+    <div className=" rounded-lg p-6 shadow-sm">
       <div className=" mb-6">
         <div className="mb-4">
-          <h3 className="font-semibold text-lg text-primary">Risk Heat Map</h3>
+          <h3 className="font-semibold text-lg text-primary">Visual Heat Map</h3>
           <p className="text-xs mt-1">Click on cells to filter risks by score range</p>
         </div>
 
@@ -132,9 +132,9 @@ const HeatMap = () => {
                           {cell && cell.score > 12 && 'Extreme'}
                         </div>
                         <div className="mt-1">
-                          {cell && cell.score <= 6 && <span className="text-green-600 text-lg">✓</span>}
+                          {cell && cell.score <= 6 && <span className="text-[#16a34a] text-lg">✓</span>}
                           {cell && cell.score > 6 && cell.score <= 12 &&<FaArrowUp className="text-success" />}
-                          {cell && cell.score > 12 && <span className="text-red-600 text-lg">✕</span>}
+                          {cell && cell.score > 12 && <span className="text-[#dc2626] text-lg">✕</span>}
                         </div>
                       </div>
                       );

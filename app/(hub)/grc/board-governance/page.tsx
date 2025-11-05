@@ -11,13 +11,13 @@ const Page = () => {
       <div className="flex items-center justify-between md:justify-start gap-20 mb-6">
         <h2 className="text-primary text-xl md:text-3xl font-bold">Board Governance</h2>
 
-        <div className="flex gap-1 bg-[#EFF3F8] p-1 rounded-full">
+        <div className="flex gap-1 bg-bg-light border-border border p-1 rounded-full">
           <button
             onClick={() => setActiveTab('admin')}
             className={`px-6 py-2 rounded-full transition-all ${
               activeTab === 'admin'
                 ? 'bg-primary text-white z-10 scale-100'
-                : 'bg-transparent text-gray-600 hover:text-gray-900'
+                : 'bg-transparent text-gray-600 dark:text-white'
             }`}
           >
             Admin View
@@ -27,7 +27,7 @@ const Page = () => {
             className={`px-6 py-2 rounded-full transition-all ${
               activeTab === 'director'
                 ? 'bg-primary text-white z-10 scale-100'
-                : 'bg-transparent text-gray-600 hover:text-gray-900'
+                : 'bg-transparent text-gray-600 dark:text-white'
             }`}
           >
             Director View

@@ -11,7 +11,6 @@ import { useEffect, useState } from "react";
 
 
 import useToggleStore from "@/store/sharedStore";
-import EngagementDetails from "./EngagementDetails";
 
 const EngagementsTableData = () => {
     const { isToggled } = useToggleStore();
@@ -105,12 +104,10 @@ const EngagementsTableData = () => {
                             {dialogType === 'delete' && 'Delete Engagement'}
                         </DialogTitle>
                         <DialogDescription>
-                            {dialogType === 'view' && <EngagementDetails engagement={engagementData} />}
                             {
                                 dialogType === 'duplicate' &&
                                 <>Are you sure you want to duplicate the engagement <b>{engagementData?.name}</b>?</>
                             }
-                            {dialogType === 'edit' && 'Edit Engagement'}
                         </DialogDescription>
                     </DialogHeader>
                     <DialogFooter>
@@ -180,8 +177,18 @@ const EngagementsTableData = () => {
                             <TableCell >
                                 <TableActions
                                     actions={[
-                                        { label: <><Eye /> View Details</>, onClick: () => handleOpenDialog('view', eng) },
-                                        { label: <><Edit className="text-primary" /> Edit</>, onClick: () => handleOpenDialog('edit', eng) },
+                                        { 
+                                            label: <><Eye /> View Details</>, 
+                                            onClick: () => {
+                                                window.location.href = `/grc/integrated-risk/audit/update-view-engagements/${eng.id}?type=view`;
+                                            } 
+                                        },
+                                        { 
+                                            label: <><Edit className="text-primary" /> Edit</>, 
+                                            onClick: () => {
+                                                window.location.href = `/grc/integrated-risk/audit/update-view-engagements/${eng.id}?type=edit`;
+                                            }
+                                        },
                                         {
                                             label: <><Copy className="text-text-muted" /> Duplicate</>,
                                             onClick: () => handleOpenDialog('duplicate', eng)
