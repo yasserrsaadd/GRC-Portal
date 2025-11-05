@@ -4,30 +4,87 @@
 import { AiOutlineSave } from "react-icons/ai";
 import { BiFile } from "react-icons/bi";
 import { MdOutlineFileDownload } from "react-icons/md";
-import { Button } from "@/components/common";
 
+import GlobalSelect from "@/components/globalSelect/GlobalSelect";
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Spinner } from "@/components/ui/spinner";
 import { Textarea } from "@/components/ui/textarea";
+import { useAlert } from "@/context/alert-context";
+import Requests from "@/lib/api";
 import usePlanningStore from "@/store/audit/planningStore";
+import { useCallback, useEffect, useState } from "react";
+
+type Owner = {
+  id: string;
+  name: string;
+};
+
 
 export function AuditPlanForm() {
-  const { currentPlan, setCurrentPlan } = usePlanningStore()
+  const { addAlert } = useAlert();
 
-  // INSERT_YOUR_CODE
+  const { currentPlan, setCurrentPlan,isPlanNull } = usePlanningStore()
+
+
   const handleChange = (field: string, value: any) => {
     if (!currentPlan) return;
+
     setCurrentPlan({
       ...currentPlan,
       [field]: value,
     });
   };
+
+
+  const [owners, setOwners] = useState<Owner[]>([]);
+  const [loading, setLoading] = useState('');
+
+
+  const getAllOwners = useCallback(async () => {
+    setLoading('fetch');
+    try {
+      const response = await Requests.Audit.generalGet("/suggestions/users");
+      setOwners(response || []);
+    } catch (error) {
+      console.error("Error:", error);
+    } finally {
+      setLoading('');
+    }
+  }, []);
+
+  const submitPlan = useCallback(async () => {
+    setLoading('submit');
+    try {
+      const res = await Requests.Audit.createPlan(currentPlan);
+      if(res == null){
+        addAlert({
+          type: 'error',
+          title: 'Plan Creation Failed',
+          description: 'Failed to create audit plan. Please try again.',
+        });
+      }
+      console.log("🚀 ~ AuditPlanForm ~ res:", res)
+    } catch (error) {
+      console.error("Error:", error);
+    } finally {
+      setLoading('');
+    }
+  }, []);
+
+  useEffect(() => {
+    getAllOwners();
+  }, [getAllOwners]);
+
+
+
 
 
   return (
@@ -50,7 +107,7 @@ export function AuditPlanForm() {
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
 
                 <div className="flex flex-col gap-1">
-                  <Label className="text-sm text-color-primary">Plan Name</Label>
+                  <Label className="text-sm mb-2">Plan Name</Label>
                   <Input
                     placeholder="Plan Name"
                     className="border-border-strong focus:border-none border outline-none focus:outline-none"
@@ -61,22 +118,24 @@ export function AuditPlanForm() {
 
 
                 <div className="flex flex-col gap-1">
-                  <Label className="text-sm text-color-primary">Plan Owner</Label>
-                  <Input
-                    placeholder="Plan Owner"
-                    className="border-border-strong focus:border-none border outline-none focus:outline-none"
-                    value={currentPlan?.kris || ""}
-                    onChange={e => handleChange("kris", e.target.value)}
+                  <GlobalSelect
+                    label="Plan Owner"
+                    placeholder="Select owner..."
+                    items={owners.map(o => ({ itemName: o.name, value: String(o.id) }))}
+                    value={String(currentPlan?.owner_id) || ""}
+                    onChange={(val) => handleChange("owner_id", val)}
+                    disabled={loading == 'fetch'}
+                    loading={loading == 'fetch'}
                   />
                 </div>
 
 
                 <div className="flex flex-col gap-1">
-                  <Label className="text-sm text-color-primary">Period</Label>
+                  <Label className="text-sm mb-2">Period <span className="text-xs text-accent-foreground">(YYYY-YYYY ex: 2024 or 2024-2025)</span></Label>
                   <Input
                     onChange={(e) => handleChange("period", e.target.value)}
                     className="border-border-strong"
-                    placeholder="YYYY-YYYY"
+                    placeholder="YYYY-YYYY ex: 2024-2025"
                     value={
                       currentPlan?.period || ''
                     }
@@ -85,12 +144,12 @@ export function AuditPlanForm() {
 
 
                 <div className="flex flex-col gap-1">
-                  <Label className="text-sm text-color-primary">Last Updated</Label>
+                  <Label className="text-sm mb-2">Last Updated</Label>
                   <Input
                     disabled
                     className="border-border-strong bg-bg-5"
                     placeholder="Oct 18, 2025"
-                    value="Oct 18, 2025"
+                    // value="Oct 18, 2025"
                   />
                 </div>
 
@@ -98,7 +157,7 @@ export function AuditPlanForm() {
 
               <div className="grid grid-cols-1 gap-4 mt-4">
                 <div className="flex flex-col gap-1">
-                  <Label className="text-sm font-semibold text-color-primary">
+                  <Label className="text-sm font-semibold mb-2">
                     Plan Objectives
                   </Label>
                   <Textarea
@@ -107,7 +166,7 @@ export function AuditPlanForm() {
                   />
                 </div>
                 <div className="flex flex-col gap-1">
-                  <Label className="text-sm font-semibold text-color-primary">
+                  <Label className="text-sm font-semibold mb-2">
                     Methodology Summary
                   </Label>
                   <Textarea
@@ -120,9 +179,9 @@ export function AuditPlanForm() {
 
               {/* Actions */}
               <div className="flex items-center justify-end gap-3 mt-4">
-                <Button className="bg-primary text-white gap-2 flex items-center">
+                <Button onClick={submitPlan} disabled={loading == 'submit'} className={` ${loading == 'submit' ? 'bg-success-muted' : 'bg-primary'} text-white gap-2 flex items-center`}>
                   <AiOutlineSave />
-                  Save
+                  {isPlanNull ? 'Create Plan': 'Save'} {loading == 'submit' && <Spinner />}
                 </Button>
                 <Button className="bg-bg-1 border gap-2 border-border-muted flex items-center text-primary">
                 <MdOutlineFileDownload size={20}/>

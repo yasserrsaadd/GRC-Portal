@@ -1,21 +1,21 @@
 export interface Plan {
-  annual_hours_per_resource: number;
-  code: string;
-  created_at: string;
-  id: number;
-  kris: string;
-  method: string;
   name: string;
-  objectives: string | null;
-  planned_hours: number;
-  resources: number;
-  status: string;
-  summary: string;
-  updated_at: string;
-  year: number;
   period: string;
-  startYear: string;
-  endYear?: string;
+  summary: string;
+  objectives: string;
+  ftes: number;
+  work_days_per_fte: number;
+  hours_per_day: number;
+  non_audit_percent: number;
+  training_percent: number;
+  admin_percent: number;
+  planned_hours: number;
+  utilization_percent: number;
+  utilized_hours: number;
+  total_available_hours: number;
+  buffer_hours: number;
+  id?: number | string;
+  owner_id?: number | string;
 }
 
 export interface EngagementForm {

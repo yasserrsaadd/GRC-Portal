@@ -20,7 +20,7 @@ import EngagementsTable from "./engagements/EngagementsTable";
 
 export default function AuditPlanningPage() {
   const { addAlert } = useAlert();
-  const { currentPlan, setCurrentPlan } = usePlanningStore()
+  const { currentPlan, setCurrentPlan, setIsPlanNull } = usePlanningStore()
 
   const planId = 1
 
@@ -33,14 +33,40 @@ export default function AuditPlanningPage() {
     setLoading(true);
     try {
       const res = await Requests.Audit.generalGet('plans');
-      setPlans(res.plans);
-      setCurrentPlan(res.plans[0]);
+      console.log("🚀 ~ getUsers ~ res:", res)
+      if(res != null){
+        setPlans(res.plans);
+        setCurrentPlan(res.plans[0]);
+
+      }else {
+        setIsPlanNull();
+        setCurrentPlan(
+          {
+            "name": "",
+            "period": "",
+            "summary": "",
+            "objectives": "",
+            "ftes": 0,
+            "work_days_per_fte": 0,
+            "hours_per_day": 0,
+            "non_audit_percent": 0,
+            "training_percent": 0,
+            "admin_percent": 0,
+            "planned_hours": 0,
+            "utilization_percent": 0,
+            "utilized_hours": 0,
+            "total_available_hours": 0,
+            "buffer_hours": 0,
+            "owner_id": ""
+        }
+        );
+      }
     } catch (er) {
-      addAlert({
-        title: "An error occurred. Please try again." + er,
-        type: "error",
-        duration: 5000,
-      })
+      // addAlert({
+      //   title: "An error occurred. Please try again." + er,
+      //   type: "error",
+      //   duration: 5000,
+      // })
     } finally {
       setLoading(false);
     }
