@@ -5,8 +5,6 @@ import { useTranslation } from "react-i18next";
 import { HiOutlineDocumentDownload } from "react-icons/hi";
 import { toast } from "sonner";
 
-// shadcn/ui components
-import Loading from "@/components/Loading";
 import { Button } from "@/components/ui/button";
 import {
     Select,
@@ -23,6 +21,7 @@ import {
 } from "@/components/ui/tooltip";
 import Requests from "@/lib/api";
 import { cn } from "@/lib/utils";
+import { Spinner } from "@/components/ui/spinner";
 
 const templateOptions = [
   "Refrigerants",
@@ -123,7 +122,7 @@ export default function DownloadTemplate() {
                     disabled={!SelectedTemplate || loading}
                   >
                     {loading ? (
-                      <Loading />
+                      <Spinner />
                     ) : (
                       <>
                         <span>

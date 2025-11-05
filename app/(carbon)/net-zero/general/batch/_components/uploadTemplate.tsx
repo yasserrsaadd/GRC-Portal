@@ -8,8 +8,6 @@ import { LuCopyCheck } from "react-icons/lu";
 import { PiExportLight } from "react-icons/pi";
 import { toast } from "sonner";
 
-// Shadcn UI Components
-import Loading from "@/components/Loading";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -28,8 +26,7 @@ import {
 } from "@/components/ui/tooltip";
 import { AllItemSpecificities, AssetType } from "@/lib/types/collect.types";
 import { cn } from "@/lib/utils";
-
-// Shared Types
+import { Spinner } from "@/components/ui/spinner";
 
 interface UploadTemplateProps {
   assetTypeAll: AssetType[];
@@ -169,7 +166,7 @@ export default function UploadTemplate({
                         "Upload-Completed-Template flex border-none bg-[#1e293b] text-white items-center justify-center gap-4 p-5  shadow-md rounded-xl cursor-pointer",
                         !selectedAssetType
                           ? "opacity-50"
-                          : "bg-secondary-300 text-white"
+                          : "bg-secondary-30"
                       )}
                     >
                       <Label htmlFor="upload_File" className="cursor-pointer flex items-center gap-4">
@@ -215,7 +212,7 @@ export default function UploadTemplate({
                       disabled={!file}
                       className={cn(
                         "flex items-center justify-center border-none bg-[#1e293b] text-white gap-4 p-5 shadow-md rounded-xl cursor-pointer",
-                        !file ? "opacity-50" : "bg-secondary-300 text-white"
+                        !file ? "opacity-50" : "bg-secondary-30"
                       )}
                     >
                       <Label htmlFor="upload_template" className="cursor-pointer flex items-center gap-4">
@@ -416,7 +413,7 @@ export default function UploadTemplate({
                   disabled={!isStep2Complete || !isStep3Complete || loading}
                 >
                   {loading ? (
-                    <Loading />
+                    <Spinner />
                   ) : (
                     <span className="flex items-center">
                       <LuCopyCheck className="me-1" />

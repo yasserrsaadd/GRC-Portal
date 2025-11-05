@@ -4,7 +4,6 @@ import React, { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { CiSearch } from "react-icons/ci";
 
-// Shadcn UI Components
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -17,7 +16,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { AssetType, BatchDataSet, StatusMap } from "@/lib/types/collect.types";
-import { formateTextFunction } from "@/lib/utils/formatText";
+import { formatTextFunction } from "@/lib/utils/formatText";
 
 // Shared Types
 
@@ -131,7 +130,7 @@ export default function PopUpTable({
                 Object.entries(items.customFactor.activity).map(
                   ([key, value]) => (
                     <p key={key} className="mt-2">
-                      {formateTextFunction(key)}: {String(value)}
+                      {formatTextFunction(key)}: {String(value)}
                     </p>
                   )
                 )}
@@ -143,7 +142,7 @@ export default function PopUpTable({
                 Object.entries(items.customFactor.eFactors).map(
                   ([key, value]) => (
                     <p key={key} className="mt-2">
-                      {formateTextFunction(key)}: {String(value)}
+                      {formatTextFunction(key)}: {String(value)}
                     </p>
                   )
                 )}
@@ -154,7 +153,7 @@ export default function PopUpTable({
               {items?.customFactor?.uom &&
                 Object.entries(items.customFactor.uom).map(([key, value]) => (
                   <p key={key} className="mt-2">
-                    {formateTextFunction(key)}: {String(value)}
+                    {formatTextFunction(key)}: {String(value)}
                   </p>
                 ))}
             </div>
@@ -164,7 +163,7 @@ export default function PopUpTable({
               {items?.quantity &&
                 Object.entries(items.quantity).map(([key, value]) => (
                   <p key={key} className="mt-2">
-                    {formateTextFunction(key)}: {String(value)}
+                    {formatTextFunction(key)}: {String(value)}
                   </p>
                 ))}
             </div>

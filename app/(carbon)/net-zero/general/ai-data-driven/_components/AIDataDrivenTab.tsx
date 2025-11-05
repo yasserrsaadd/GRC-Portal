@@ -1,6 +1,5 @@
 "use client";
 
-import Loading from "@/components/Loading";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useAiDataDrivenStore } from "@/lib/stores/useAiDataDrivenStore";
@@ -9,6 +8,7 @@ import { useTranslation } from "react-i18next";
 import { FiUpload } from "react-icons/fi";
 import AIDataDrivenTable from "./AIDataDrivenTable";
 import ShowUploadedFiles from "./ShowUploadedFiles";
+import { Spinner } from "@/components/ui/spinner";
 
 interface AIDataDrivenTabProps {
   activeTab: string; // Keep prop for potential future use
@@ -89,7 +89,7 @@ const [files, setFiles] = useState<File[]>([]);
             disabled={uploadLoading || files.length === 0}
             className="px-8 text-lg text-white shadow-md bg-[#05808b] rounded-md disabled:cursor-not-allowed"
           >
-            {uploadLoading && <Loading />}
+            {uploadLoading && <Spinner />}
             <span>{t("Extract")}</span>
           </Button>
         </div>

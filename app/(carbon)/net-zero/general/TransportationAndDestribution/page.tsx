@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 
 const TransportationAndDestribution = () => {
   const { t } = useTranslation();
-  const [activeSubTab, setActiveSubTab] = useState("Upstream");
+  const [activeSubTab, setActiveSubTab] = useState<"Upstream" | "Downstream">("Upstream");
 
   const mainTabs = ["Transportation", "Distribution", "Analytics"];
 
@@ -88,7 +88,12 @@ const TransportationAndDestribution = () => {
             </Button>
           </div>
 
-          <TransportationAndDistributionForm TransportationOrDistribution={activeMainTab} upStreamOrDownstream={activeSubTab} />
+          {["Transportation", "Distribution"].includes(activeMainTab) && (
+            <TransportationAndDistributionForm
+              TransportationOrDistribution={activeMainTab as "Transportation" | "Distribution"}
+              upStreamOrDownstream={activeSubTab}
+            />
+          )}
         </>
       )}
     </div>

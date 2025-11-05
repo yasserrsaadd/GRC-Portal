@@ -6,12 +6,10 @@ import React, { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 
-// Icons
 import { AiOutlineExport } from "react-icons/ai";
 import { CiSearch } from "react-icons/ci";
 import { GoDatabase } from "react-icons/go";
 
-// Shadcn UI Components
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -33,10 +31,10 @@ import {
 } from "@/components/ui/table";
 
 // Shared Types
-import Loading from "@/components/Loading";
 import { AssetType, BatchData, BatchDataSet, StatusMap } from "@/lib/types/collect.types";
 import CollectMultiselectFilter from "../../manuals/_components/CollectMultiselectFilter";
 import BatchInputPopUp from "./BatchInputPopUp";
+import { Spinner } from "@/components/ui/spinner";
 
 interface BatchTableProps {
   assetTypeAll: AssetType[];
@@ -75,7 +73,6 @@ export default function BatchTable({
   }, []);
 
   useEffect(() => {
-    // Update current page when data prop changes (e.g., from pagination)
     setCurrentPage(data?.pagination?.page || 1);
   }, [data?.pagination?.page]);
 
@@ -250,7 +247,7 @@ export default function BatchTable({
                       variant="link"
                       disabled={isLoadingDownload[indx]}
                     >
-                      {isLoadingDownload[indx] ? <Loading /> : key}
+                      {isLoadingDownload[indx] ? <Spinner /> : key}
                     </Button>
                   ))
                 : "N/A"}
@@ -275,7 +272,7 @@ export default function BatchTable({
   return (
     <>
       {!data || loading ? (
-        <Loading />
+        <Spinner />
       ) : (
         <div className="bg-white dark:bg-[#282828] dark:text-white mt-7 p-1 rounded-lg overflow-hidden">
           <div className="p-2 mt-1 grid items-center xl:justify-between px-4 bg-white xl:grid-cols-3 rounded-t-lg w-full dark:bg-[#282828]">

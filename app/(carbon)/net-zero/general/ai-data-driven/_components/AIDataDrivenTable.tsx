@@ -1,6 +1,5 @@
 "use client";
 
-import Loading from "@/components/Loading";
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import {
@@ -22,6 +21,7 @@ import {
 } from "react-icons/ri";
 import EditDataPopUp from "./EditDataPopUp";
 import ViewPDF from "./ViewPDF";
+import { Spinner } from "@/components/ui/spinner";
 
 export default function AIDataDrivenTable() {
   const [currentPage, setCurrentPage] = useState(1);
@@ -80,7 +80,7 @@ export default function AIDataDrivenTable() {
             }}
             disabled={!!deletingId}
           >
-            {deletingId === id ? <Loading /> : <RiDeleteBin6Line className="h-4 w-4" />}
+            {deletingId === id ? <Spinner /> : <RiDeleteBin6Line className="h-4 w-4" />}
           </Button>
         </TableCell>
         <TableCell>
@@ -142,7 +142,7 @@ export default function AIDataDrivenTable() {
             {dataLoading ? (
               <TableRow>
                 <TableCell colSpan={10} className="h-24 text-center">
-                  <Loading />
+                  <Spinner />
                 </TableCell>
               </TableRow>
             ) : rows.length === 0 ? (

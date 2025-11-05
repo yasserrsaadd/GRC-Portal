@@ -1,6 +1,5 @@
 "use client";
 
-import Loading from "@/components/Loading";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -21,6 +20,7 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { Spinner } from "@/components/ui/spinner";
 import { useAiDataDrivenStore } from "@/lib/stores/useAiDataDrivenStore";
 import { BillingData } from "@/lib/types/collect.types";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -146,7 +146,7 @@ const { updateLoading: loading, handleUpdateData } = useAiDataDrivenStore();
           className="text-green-600 border-green-600 hover:bg-green-50 hover:text-green-700"
         >
           {loading ? (
-            <Loading/>
+            <Spinner/>
           ) : (
             <RiEdit2Line className="h-4 w-4" />
           )}
@@ -199,7 +199,7 @@ const { updateLoading: loading, handleUpdateData } = useAiDataDrivenStore();
                   className="bg-primary hover:bg-[#37868F]"
                 >
                   {loading && (
-                    <Loading />
+                    <Spinner />
                   )}
                   Submit
                 </Button>
@@ -207,7 +207,7 @@ const { updateLoading: loading, handleUpdateData } = useAiDataDrivenStore();
             </form>
           </Form>
         ) : (
-          <Loading />
+          <Spinner />
         )}
       </DialogContent>
     </Dialog>

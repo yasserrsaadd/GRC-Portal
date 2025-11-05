@@ -3,7 +3,6 @@
 import React from "react";
 import PopUpTable from "./PopUpTable";
 
-// Shadcn UI Components
 import {
   Dialog,
   DialogContent,
@@ -12,7 +11,6 @@ import {
 } from "@/components/ui/dialog";
 import { AssetType, BatchDataSet, StatusMap } from "@/lib/types/collect.types";
 
-// Shared Types
 
 interface BatchInputPopUpProps {
   opened: boolean;
@@ -32,6 +30,10 @@ export default function BatchInputPopUp({
   // Status is defined here as it was in the original component.
   // It could also be passed down from BatchTable if it's identical.
   const Status: StatusMap = {
+    key: {
+      bg: "#ffffff",
+      text: "#000000",
+    },
     Pending: {
       bg: "#ffeecd",
       text: "#FFAB07",
