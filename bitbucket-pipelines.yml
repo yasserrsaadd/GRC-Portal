@@ -3,7 +3,7 @@ image: mcr.microsoft.com/azure-cli
 definitions:
   services:
     docker:
-      memory: 4066
+      memory: 4066  
   caches:
     node: ~/.npm
     cypress: ~/.cache/Cypress
@@ -12,7 +12,7 @@ pipelines:
     main:
       - step:
           name: 'Build and Push Docker Image'
-          size: 2x # Increase memory
+          size: 4x # Increase memory
           deployment: staging
           image: google/cloud-sdk:slim
           services:
