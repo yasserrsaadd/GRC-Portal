@@ -16,7 +16,7 @@ pipelines:
           caches:
             - node
           script:
-            - npm ci
+            - npm install
             - npm run typecheck
             - npm run lint
       - step:

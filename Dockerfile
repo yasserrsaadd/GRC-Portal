@@ -5,10 +5,10 @@ RUN apt-get update && apt-get install -y libc6
 WORKDIR /app
 
 # Copy package files
-COPY package.json package-lock.json* ./
+COPY package.json ./
 
-# Install dependencies with clean install for reproducible builds
-RUN npm ci --only=production --ignore-scripts && \
+# Install dependencies (production only)
+RUN npm install --only=production --ignore-scripts && \
     npm cache clean --force
 
 FROM base AS builder

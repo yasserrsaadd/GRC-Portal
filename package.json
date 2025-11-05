@@ -6,7 +6,7 @@
     "// dev & serve": "─────────────────────────────────────────",
     "dev": "next dev --turbopack",
     "build": "next build",
-    "build:docker": "SKIP_TYPE_CHECK=true next build",
+    "build:docker": "next build",
     "postbuild": "npm run sitemap",
     "start": "next start",
     "// quality": "──────────────────────────────────────────",
