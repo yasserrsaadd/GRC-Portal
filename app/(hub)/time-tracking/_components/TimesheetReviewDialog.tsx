@@ -8,7 +8,7 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
-import LoadingSpinner from '@/components/ui/LoadingSpinner';
+import { Spinner } from '@/components/ui/spinner';
 import {
   Select,
   SelectContent,
@@ -259,7 +259,7 @@ function TimesheetReviewDialog({
           <div className="w-full">
             {isLoadingTimesheet ? (
               <div className="flex items-center justify-center py-10">
-                <LoadingSpinner />
+                <Spinner />
               </div>
             ) : (
               <div className="border border-border-muted rounded-lg overflow-x-auto">

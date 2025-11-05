@@ -23,7 +23,7 @@ export default function layout({ children }: Props) {
                     <div className="h-[64px] bg-bg-light z-50 top-0 flex shrink-0 items-center gap-2 border-b border-border px-4 sticky">
                         <NavBar />
                     </div>
-                    <div className="flex flex-1 flex-col gap-4 p-4 w-full bg-background">{children}</div>
+                    <div className="flex flex-1 flex-col gap-4 p-4 w-full bg-background-page">{children}</div>
                 </SidebarInset>
             </SidebarProvider>
         </ProtectedRoute>

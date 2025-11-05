@@ -4,13 +4,20 @@ FROM base AS deps
 RUN apt-get update && apt-get install -y libc6
 WORKDIR /app
 
+# Copy package files
 COPY package.json ./
 
-RUN npm install
+# Install dependencies (production only)
+RUN npm install --only=production --ignore-scripts && \
+    npm cache clean --force
 
 FROM base AS builder
 WORKDIR /app
+
+# Copy dependencies from deps stage
 COPY --from=deps /app/node_modules ./node_modules
+
+# Copy application files
 COPY . .
 
 
@@ -76,11 +83,13 @@ ENV NEXT_ENV=${NEXT_ENV}
 ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
 
-ENV NEXT_TELEMETRY_DISABLED=1
+# Increase memory for Node.js build process (adjust based on available memory)
+# Bitbucket Pipelines: default is 1GB, 2x is 4GB, 4x is 8GB
+ENV NODE_OPTIONS="--max-old-space-size=6144"
+ENV SKIP_TYPE_CHECK=true
 
-RUN mkdir -p public
-
-RUN  npm run build
+# Build the application (type checking skipped to reduce memory usage)
+RUN npm run build:docker
 
 FROM base AS runner
 WORKDIR /app

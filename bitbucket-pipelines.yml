@@ -3,7 +3,7 @@ image: mcr.microsoft.com/azure-cli
 definitions:
   services:
     docker:
-      memory: 4066
+      memory: 4066  
   caches:
     node: ~/.npm
     cypress: ~/.cache/Cypress
@@ -11,8 +11,17 @@ pipelines:
   branches:
     main:
       - step:
+          name: 'Type Check & Lint'
+          image: node:22-bookworm-slim
+          caches:
+            - node
+          script:
+            - npm install
+            - npm run typecheck
+            - npm run lint
+      - step:
           name: 'Build and Push Docker Image'
-          size: 2x # Increase memory
+          size: 4x # Increase memory
           deployment: staging
           image: google/cloud-sdk:slim
           services:

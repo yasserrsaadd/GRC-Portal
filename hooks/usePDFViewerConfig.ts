@@ -1,6 +1,5 @@
-
 import { useMemo } from 'react';
-import type { PDFViewerConfig } from '@/lib/types';
+import { PDFViewerConfig } from '@/lib/types';
 
 export const usePDFViewerConfig = (): PDFViewerConfig => {
   return useMemo(() => ({
