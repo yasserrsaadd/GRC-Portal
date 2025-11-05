@@ -1,3 +1,9 @@
+import { Card, CardContent } from '@/components/ui/card';
+import { Spinner } from '@/components/ui/spinner';
+import { useAlert } from '@/context/alert-context';
+import { useTimeTracking } from '@/context/TimeTrackingContext';
+import Requests from '@/lib/api';
+import type { SummaryData } from '@/lib/types/timetracking.types';
 import { BarChart3 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import {
@@ -10,12 +16,6 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { Card, CardContent } from '@/components/ui/card';
-import { Spinner } from '@/components/ui/spinner';
-import { useAlert } from '@/context/alert-context';
-import { useTimeTracking } from '@/context/TimeTrackingContext';
-import Requests from '@/lib/api';
-import type { SummaryData } from '@/lib/types/timetracking.types';
 
 function MyTimeSummary() {
   const { addAlert } = useAlert();
@@ -48,7 +48,7 @@ function MyTimeSummary() {
       <div className="mt-5 bg-bg-light rounded-md p-5">
         <h3 className="text-xl text-primary font-bold">My Time Summary</h3>
         <div className="text-primary text-3xl flex justify-center py-10">
-          <Spinner />
+          <Spinner className="size-8" />
         </div>
       </div>
     );
@@ -95,7 +95,7 @@ function MyTimeSummary() {
         </div>
 
         {/* Chart or Empty State */}
-        <Card className="border-0 shadow-none p-0">
+        <Card className="border-0 shadow-none p-0 bg-transparent">
           <CardContent className="p-0">
             {hasChartData ? (
               <ResponsiveContainer width="100%" height={400}>
@@ -116,7 +116,7 @@ function MyTimeSummary() {
                   <Tooltip />
                   <Bar dataKey="hours" radius={[8, 8, 0, 0]}>
                     {chartData.map((entry, index) => (
-                      <Cell key={`cell-${index}`} fill={index % 2 === 0 ? '#59ACAD' : '#F2F9F8'} />
+                      <Cell key={`cell-${index}`} fill={index % 2 === 0 ? '#59ACAD' : '#59ACAD'} />
                     ))}
                   </Bar>
                 </BarChart>
