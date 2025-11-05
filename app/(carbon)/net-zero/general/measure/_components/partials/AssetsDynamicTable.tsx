@@ -25,7 +25,7 @@
 // import { useTranslation } from "react-i18next";
 // import { useNetZeroStore } from "@/lib/stores/netZeroStore";
 // import { formatNumber } from "@/lib/utils/formatNumber";
-// import Loading from "@/components/Loading";
+// import { Spinner } from "@/components/ui/spinner";
 
 
 
@@ -142,7 +142,7 @@
 //   return (
 //     <S2Layout navbarTitle={"Measure"}>
 //       {loading ? (
-//         <Loading />
+//         <Spinner />
 //       ) : (
 //         <>
 //           <div

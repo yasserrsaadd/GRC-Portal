@@ -1,15 +1,16 @@
 'use client';
-import React, { useEffect } from 'react';
+import { useEmissionOverviewStore } from '@/lib/stores/emissionOverviewStore';
+import { useEffect } from 'react';
 import GuideModalButton from './GuideModalButton';
 import Awards from './awards';
-import CarbonSystemUserGuide from './emission-guide';
-import { useEmissionOverviewStore } from '@/lib/stores/emissionOverviewStore';
-import Loading from '@/components/Loading';
 import BreakdownCard from './breakdown-card';
 import DataOverview from './data-overview';
+import CarbonSystemUserGuide from './emission-guide';
+import { Spinner } from "@/components/ui/spinner";
+
 
 const EmissionOverview = () => {
-  const { data,isLoading, fetchData } = useEmissionOverviewStore();
+  const { data, isLoading, fetchData } = useEmissionOverviewStore();
 
   useEffect(() => {
     fetchData();
@@ -18,7 +19,7 @@ const EmissionOverview = () => {
   if (isLoading) {
     return (
       <div className="w-full h-screen flex items-center justify-center">
-        <Loading />
+        <Spinner />
       </div>
     );
   }

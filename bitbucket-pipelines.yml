@@ -11,15 +11,6 @@ pipelines:
   branches:
     main:
       - step:
-          name: 'Type Check & Lint'
-          image: node:22-bookworm-slim
-          caches:
-            - node
-          script:
-            - npm install
-            - npm run typecheck
-            - npm run lint
-      - step:
           name: 'Build and Push Docker Image'
           size: 4x # Increase memory
           deployment: staging

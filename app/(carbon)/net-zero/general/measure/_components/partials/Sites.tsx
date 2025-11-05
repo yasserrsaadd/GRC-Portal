@@ -1,18 +1,17 @@
-
-import Loading from "@/components/Loading";
+import { Spinner } from "@/components/ui/spinner";
 import { SitesProps } from "@/lib/types/measure.types";
 import { formatNumber } from "@/lib/utils/formatNumber";
 import { BreakdownCountriesIcon } from "@/public/assets/ImageSVG";
 import Link from "next/link";
 import { FaRegEye } from "react-icons/fa";
 
-export default function Sites({ SitesData, loading,totalEmissionsValue }: SitesProps) {
+export default function Sites({ SitesData, loading, totalEmissionsValue }: SitesProps) {
   console.log(SitesData);
 
   return (
     <>
       {loading ? (
-        <Loading />
+        <Spinner />
       ) : (
         <div>
           <div className="flex justify-between items-center">

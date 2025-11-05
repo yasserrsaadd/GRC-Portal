@@ -5,7 +5,7 @@ import Requests from '@/lib/api';
 import { Survey } from '@/lib/types/questionnaire.types';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import Loading from '../common/loading';
+import { Spinner } from "@/components/ui/spinner";
 import SurveysSection from './SurveysSection';
 
 function Questionnaire() {
@@ -36,7 +36,7 @@ function Questionnaire() {
     fetchSurveys();
   }, []);
 
-  if (loading) return <Loading />;
+  if (loading) return <Spinner />;
   if (error) return <div className="p-4 text-red-500">Error: {error}</div>;
 
   return (

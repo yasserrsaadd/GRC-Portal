@@ -1,4 +1,4 @@
-import Loading from "@/components/Loading";
+import { Spinner } from "@/components/ui/spinner";
 import { AssetsProps } from "@/lib/types/measure.types";
 import { formatNumber } from "@/lib/utils/formatNumber";
 import { BreakdownAssetIcon } from "@/public/assets/ImageSVG";
@@ -6,12 +6,12 @@ import Link from "next/link";
 import { FaRegEye } from "react-icons/fa";
 
 
-export default function Assets({ AssetData, loading,totalEmissionsValue = 0 }: AssetsProps) {
+export default function Assets({ AssetData, loading, totalEmissionsValue = 0 }: AssetsProps) {
 
   return (
     <>
       {loading ? (
-        <Loading />
+        <Spinner />
       ) : (
         <div>
           <div className="flex justify-between items-center dark:bg-[var(--bg-elevated)] dark:text-[var(--text-primary)]">
@@ -21,7 +21,7 @@ export default function Assets({ AssetData, loading,totalEmissionsValue = 0 }: A
             <p className="p-2 bg-white rounded-lg font-medium text-base dark:bg-[var(--bg-elevated)] dark:text-[var(--text-primary)]">
               Total Emission: {" "}
               <span className="text-primary font-bold dark:text-[var(--text-primary)]">
-              {formatNumber((totalEmissionsValue || 0) / 1000)}
+                {formatNumber((totalEmissionsValue || 0) / 1000)}
               </span>
               <small>(T CO₂e)</small>
             </p>

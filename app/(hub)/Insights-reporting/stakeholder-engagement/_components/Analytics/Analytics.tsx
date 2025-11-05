@@ -2,7 +2,7 @@
 import Requests from '@/lib/api';
 import { AnalyticsData } from '@/lib/types/stakeholder.types';
 import { useEffect, useState } from 'react';
-import Loading from '../common/loading';
+import { Spinner } from "@/components/ui/spinner";
 import DistributionCharts from './DistributionCharts';
 import FeedbacksCharts from './FeedbacksCharts';
 import SentimentTrend from './SentimentTrend';
@@ -35,7 +35,7 @@ function Analytics() {
     fetchData();
   }, []);
 
-  if (loading) return <Loading />;
+  if (loading) return <Spinner />;
   if (error) return <div className="p-4 text-red-500">Error: {error}</div>;
 
   return (

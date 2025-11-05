@@ -5,7 +5,7 @@ import { useTranslation } from "react-i18next";
 import { AiOutlineExport } from "react-icons/ai";
 import { CiSearch } from "react-icons/ci";
 
-import Loading from "@/components/Loading";
+import { Spinner } from "@/components/ui/spinner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Pagination, PaginationContent, PaginationItem, PaginationNext, PaginationPrevious } from "@/components/ui/pagination";
@@ -132,9 +132,9 @@ export default function ManualTable({
       quantity,
       reportingYear;
     const evidence = item?.uploadFileLinks?.evidence;
-    const evidenceKey = evidence !== undefined ?  Object.keys(evidence) : [];
+    const evidenceKey = evidence !== undefined ? Object.keys(evidence) : [];
     const del = (e: React.MouseEvent<HTMLElement>) => {
-      (e.target as HTMLElement).closest("tr")?.remove();    
+      (e.target as HTMLElement).closest("tr")?.remove();
     };
     item.items.forEach((items: any) => {
       const assets = assetTypeAll.find(
@@ -152,7 +152,7 @@ export default function ManualTable({
     });
 
     const evidenceFile = item.uploadFileLinks?.evidence || {};
-return (
+    return (
       <TableRow
         key={index}
         className="text-sm font-bold text-muted text-left dark:bg-[var(--bg-elevated)] dark:text-[var(--text-primary)] text-wrap"
@@ -297,7 +297,7 @@ return (
   return (
     <>
       {!data || loading ? (
-        <Loading />
+        <Spinner />
       ) : (
         <div className="bg-white mt-7 p-1 rounded-lg dark:bg-[var(--bg-elevated)] dark:text-[var(--text-primary)]">
           <div className="p-2 mt-1  grid items-center  xl:justify-between px-4 bg-white xl:grid-cols-3 rounded-t-lg w-full dark:bg-[var(--bg-elevated)] dark:text-[var(--text-primary)]">
@@ -315,10 +315,10 @@ return (
                   value={search}
                   onChange={(e) => handleSearchChange(e.target.value)}
                   className="pl-10 dark:bg-[var(--bg-inset)] dark:text-[var(--text-primary)] dark:border-[var(--border-default)]"
-                  // disabled
+                // disabled
                 />
               </div>
-                {" "}
+              {" "}
               <div className=" md:col-span-1 m-3 Filter-manual-collect bg-white hover:bg-white border-2 border-[var(--border-subtle)] rounded-lg shadow-sm md:ms-auto mx-auto w-full">
                 <CollectMultiselectFilter
                   setValue={setValue}
@@ -372,44 +372,42 @@ return (
                   </Table>
                 </div>
                 <div className="md:flex justify-between mt-5">
-                    <Pagination
-                      className={`flex justify-center mt-5 ${!sortedData?.length ? "hidden" : ""}`}
-                    >
-                      <PaginationContent>
-                        <PaginationItem>
-                          <PaginationPrevious
-                            href="#" // Add href for <a> tag semantics
-                            onClick={(e: React.MouseEvent) => {
-                              e.preventDefault();
-                              data?.pagination?.has_prev && changePage(currentPage - 1);
-                            }}
-                            // Apply visual disabling based on your logic
-                            aria-disabled={!data?.pagination?.has_prev}
-                            className={`rounded-none ${
-                              !data?.pagination?.has_prev
-                                ? "pointer-events-none opacity-50"
-                                : "cursor-pointer"
+                  <Pagination
+                    className={`flex justify-center mt-5 ${!sortedData?.length ? "hidden" : ""}`}
+                  >
+                    <PaginationContent>
+                      <PaginationItem>
+                        <PaginationPrevious
+                          href="#" // Add href for <a> tag semantics
+                          onClick={(e: React.MouseEvent) => {
+                            e.preventDefault();
+                            data?.pagination?.has_prev && changePage(currentPage - 1);
+                          }}
+                          // Apply visual disabling based on your logic
+                          aria-disabled={!data?.pagination?.has_prev}
+                          className={`rounded-none ${!data?.pagination?.has_prev
+                            ? "pointer-events-none opacity-50"
+                            : "cursor-pointer"
                             }`}
-                          />
-                        </PaginationItem>
-                        <PaginationItem>
-                          <PaginationNext
-                            href="#" // Add href for <a> tag semantics
-                            onClick={(e: React.MouseEvent) => {
-                              e.preventDefault();
-                              data?.pagination?.has_next && changePage(currentPage + 1);
-                            }}
-                            // Apply visual disabling based on your logic
-                            aria-disabled={!data?.pagination?.has_next}
-                            className={`rounded-none ${
-                              !data?.pagination?.has_next
-                                ? "pointer-events-none opacity-50"
-                                : "cursor-pointer"
+                        />
+                      </PaginationItem>
+                      <PaginationItem>
+                        <PaginationNext
+                          href="#" // Add href for <a> tag semantics
+                          onClick={(e: React.MouseEvent) => {
+                            e.preventDefault();
+                            data?.pagination?.has_next && changePage(currentPage + 1);
+                          }}
+                          // Apply visual disabling based on your logic
+                          aria-disabled={!data?.pagination?.has_next}
+                          className={`rounded-none ${!data?.pagination?.has_next
+                            ? "pointer-events-none opacity-50"
+                            : "cursor-pointer"
                             }`}
-                          />
-                        </PaginationItem>
-                      </PaginationContent>
-                    </Pagination>
+                        />
+                      </PaginationItem>
+                    </PaginationContent>
+                  </Pagination>
 
                 </div>
               </div>

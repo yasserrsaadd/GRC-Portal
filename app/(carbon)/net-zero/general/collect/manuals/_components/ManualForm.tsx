@@ -1,5 +1,6 @@
 "use client";
-import Loading from "@/components/Loading";
+
+import { Spinner } from "@/components/ui/spinner";
 import { useNetZeroStore } from "@/lib/stores/netZeroStore";
 import type {
   ManualFormProps,
@@ -613,7 +614,7 @@ export default function ManualForm({
   return (
     <>
       {loading ? (
-        <Loading />
+        <Spinner />
       ) : AssetsError ? (
         <h1 className="capitalize text-center">{AssetsError}</h1>
       ) : (
@@ -717,7 +718,7 @@ export default function ManualForm({
               {/* --- Assets --- */}
               {companyAssetsLoad ? (
                 <div className="col-span-1 md:col-span-2 lg:col-span-3">
-                  <Loading />
+                  <Spinner />
                 </div>
               ) : (
                 // --- [CHANGED] Wrapped in FormField ---
@@ -1598,7 +1599,7 @@ export default function ManualForm({
                       disabled={submitLoading} // Disable button when loading
                     >
                       {submitLoading ? (
-                        <Loading />
+                        <Spinner />
                       ) : (
                         <span className="flex items-center ">
                           <FaRegCircleCheck className="me-1" /> {t("Confirm")}

@@ -1,6 +1,6 @@
 "use client";
 
-import Loading from "@/components/Loading";
+import { Spinner } from "@/components/ui/spinner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useAiDataDrivenStore } from "@/lib/stores/useAiDataDrivenStore";
@@ -89,7 +89,7 @@ const [files, setFiles] = useState<File[]>([]);
             disabled={uploadLoading || files.length === 0}
             className="px-8 text-lg text-white shadow-md bg-primary rounded-md disabled:cursor-not-allowed"
           >
-            {uploadLoading && <Loading />}
+            {uploadLoading && <Spinner />}
             <span>{t("Extract")}</span>
           </Button>
         </div>
