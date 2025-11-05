@@ -3,7 +3,7 @@ image: mcr.microsoft.com/azure-cli
 definitions:
   services:
     docker:
-      memory: 4066
+      memory: 8192  
   caches:
     node: ~/.npm
     cypress: ~/.cache/Cypress
