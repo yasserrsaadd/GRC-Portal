@@ -2,9 +2,9 @@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useNetZeroStore } from "@/lib/stores/netZeroStore";
 import type {
-    CollectViewProps,
-    StatusMap
+  StatusMap
 } from "@/lib/types/collect.types";
+import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import AIDataDrivenTab from "./ai-data-driven/_components/AIDataDrivenTab";
@@ -13,10 +13,12 @@ import ManualInputsTab from "./manuals/_components/ManualInputsTap";
 import TransportationAndDestribution from "./TransportationAndDestribution/page";
 
 
-export default function CollectView({ target }: CollectViewProps) {
+export default function CollectView() {
+  const searchParams = useSearchParams();
+  const target = searchParams.get('target') || undefined;
   const { t } = useTranslation();
   const [activeTab, setActiveTab] = useState<string | null>(target ? target : "manual-input");
-  
+
   // Use Zustand store
   const {
     // State
@@ -31,7 +33,7 @@ export default function CollectView({ target }: CollectViewProps) {
     isLoadingRecords,
     isLoadingSpecificities,
     error,
-    
+
     // Actions
     fetchAssetTypes,
     fetchCompanyAssets,
@@ -96,10 +98,9 @@ export default function CollectView({ target }: CollectViewProps) {
           <TabsTrigger
             value="manual-input"
             className={`text-lg mx-auto Enter-records 
-              ${
-                activeTab == "manual-input"
-                  ? "text-primary font-bold rounded-none  border-b-primary dark:text-[var(--text-primary)]"
-                  : " border-none "
+              ${activeTab == "manual-input"
+                ? "text-primary font-bold rounded-none  border-b-primary dark:text-[var(--text-primary)]"
+                : " border-none "
               } 
               py-3 font-semibold hover:bg-transparent hover:opacity-100 mx-4
               data-[state=active]:shadow-none data-[state=active]:bg-transparent`}
@@ -109,11 +110,10 @@ export default function CollectView({ target }: CollectViewProps) {
 
           <TabsTrigger
             value="batch-input"
-            className={`text-lg mx-auto ${
-              activeTab == "batch-input"
+            className={`text-lg mx-auto ${activeTab == "batch-input"
                 ? "text-primary font-bold rounded-none border-b-primary"
                 : " border-none"
-            } 
+              } 
             py-3 font-semibold hover:bg-transparent hover:opacity-100 mx-4
             data-[state=active]:shadow-none data-[state=active]:bg-transparent`} // Added to override default shadcn active styles
           >
@@ -123,10 +123,9 @@ export default function CollectView({ target }: CollectViewProps) {
           <TabsTrigger
             value="AIDataDriven"
             className={`text-lg mx-auto bg-gray-300 
-              ${
-                activeTab == "AIDataDriven"
-                  ? "bg-gradient-to-r font-bold from-[var(--warning-50)] via-[var(--blue-50)] to-[var(--success-50)] text-[var(--text-primary)]"
-                  : "border-none"
+              ${activeTab == "AIDataDriven"
+                ? "bg-gradient-to-r font-bold from-[var(--warning-50)] via-[var(--blue-50)] to-[var(--success-50)] text-[var(--text-primary)]"
+                : "border-none"
               } font-semibold rounded-lg hover:bg-gray-300 hover:opacity-100 border-none mx-4
               data-[state=active]:shadow-none`} // Added to override default shadcn active styles
           >
@@ -143,10 +142,9 @@ export default function CollectView({ target }: CollectViewProps) {
           <TabsTrigger
             value="Transportation-and-distribution"
             className={`text-lg mx-auto
-              ${
-                activeTab == "Transportation-and-distribution"
+              ${activeTab == "Transportation-and-distribution"
                 ? "text-primary font-bold rounded-none border-b-primary"
-                  : " border-none"
+                : " border-none"
               } 
               py-3 font-semibold hover:bg-transparent hover:opacity-100 mx-4
               data-[state=active]:shadow-none data-[state=active]:bg-transparent`} // Added to override default shadcn active styles
@@ -186,7 +184,7 @@ export default function CollectView({ target }: CollectViewProps) {
         </TabsContent>
 
         <TabsContent value="AIDataDriven">
-            <AIDataDrivenTab activeTab={activeTab || ""} />
+          <AIDataDrivenTab activeTab={activeTab || ""} />
         </TabsContent>
 
         <TabsContent value="Transportation-and-distribution">

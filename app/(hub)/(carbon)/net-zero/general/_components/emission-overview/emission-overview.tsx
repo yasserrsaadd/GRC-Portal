@@ -4,7 +4,7 @@ import GuideModalButton from './GuideModalButton';
 import Awards from './awards';
 import CarbonSystemUserGuide from './emission-guide';
 import { useEmissionOverviewStore } from '@/lib/stores/emissionOverviewStore';
-import Loading from '@/components/loading';
+import Loading from '@/components/Loading';
 import BreakdownCard from './breakdown-card';
 import DataOverview from './data-overview';
 

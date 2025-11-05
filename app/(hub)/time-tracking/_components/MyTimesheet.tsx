@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import LoadingSpinner from '@/components/ui/LoadingSpinner';
+import  { Spinner } from '@/components/ui/spinner';
 import { useAlert } from '@/context/alert-context';
 import { useTimeTracking } from '@/context/TimeTrackingContext';
 import Requests from '@/lib/api';
@@ -185,7 +185,7 @@ function MyTimesheet() {
   if (isLoading) {
     return (
       <div className="p-4 mt-5 rounded-md flex items-center justify-center bg-bg-light">
-        <LoadingSpinner />
+        <Spinner />
       </div>
     );
   }
