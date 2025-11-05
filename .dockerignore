@@ -1,0 +1,49 @@
+# Ignore node_modules from host (you rebuild inside Docker)
+node_modules
+npm-debug.log
+yarn-debug.log
+yarn-error.log
+
+# Build output
+.next
+out
+dist
+build
+
+# Test / coverage files
+coverage
+cypress/
+cypress/videos
+cypress/screenshots
+
+# Logs
+*.log
+logs
+*.pid
+*.seed
+*.pid.lock
+
+# Git and CI/CD
+.git
+.gitignore
+.bitbucket-pipelines.yml
+
+# Environment files
+.env
+.env.local
+.env.development
+.env.production
+.env.test
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Docker artifacts
+docker-compose.yml
+Dockerfile*
+
+# Editor settings
+.vscode
+.idea
+*.swp
