@@ -4,10 +4,9 @@ FROM base AS deps
 RUN apt-get update && apt-get install -y libc6
 WORKDIR /app
 
-COPY package.json ./
+COPY package.json package-lock.json* ./
 
-RUN npm install
-
+RUN npm ci --prefer-offline --no-audit
 FROM base AS builder
 WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
@@ -75,12 +74,12 @@ ENV NEXT_PUBLIC_API_TOKEN=${NEXT_PUBLIC_API_TOKEN}
 ENV NEXT_ENV=${NEXT_ENV}
 ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
-ENV NODE_OPTIONS="--max-old-space-size=4096"
+ENV NODE_OPTIONS="--max-old-space-size=7168"
 
 
 RUN mkdir -p public
 
-RUN  npm run build
+RUN npm run build
 
 FROM base AS runner
 WORKDIR /app
@@ -104,5 +103,6 @@ EXPOSE 3000
 
 ENV PORT=3000
 ENV HOSTNAME="0.0.0.0"
+ENV NODE_OPTIONS=""
 
 CMD ["node", "server.js"]
