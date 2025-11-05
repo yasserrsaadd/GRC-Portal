@@ -20,7 +20,7 @@ import Requests from '@/lib/api';
 import type { Log, User } from '@/lib/types/timetracking.types';
 import { CheckCircle2, ChevronDown, ChevronRight, Download, Eye } from 'lucide-react';
 import { useState } from 'react';
-import TimesheetReviewDialog from './TimesheetReviewDialog';
+import TimesheetReview from './TimesheetReview';
 
 interface TimesheetTableProps {
   logs: Log[];
@@ -555,11 +555,20 @@ function TimesheetTable({ logs, setLogs, users, getUserName, getWeekEnding }: Ti
         </div>
       </div>
 
-      <TimesheetReviewDialog
+      {/* <TimesheetReviewDialog
         isOpen={isDialogOpen}
         onClose={() => setIsDialogOpen(false)}
         log={selectedLog}
         logs={logs}
+        getUserName={getUserName}
+        getWeekEnding={getWeekEnding}
+        onLogUpdate={handleLogUpdate}
+      /> */}
+
+      <TimesheetReview
+        isOpen={isDialogOpen}
+        onClose={() => setIsDialogOpen(false)}
+        log={selectedLog}
         getUserName={getUserName}
         getWeekEnding={getWeekEnding}
         onLogUpdate={handleLogUpdate}
