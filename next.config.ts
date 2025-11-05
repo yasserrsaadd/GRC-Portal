@@ -4,6 +4,11 @@ const nextConfig: NextConfig = {
   eslint: {
     ignoreDuringBuilds: true,
   },
+  typescript: {
+    // Skip type checking during Docker builds to reduce memory usage
+    // Type checking should be done in CI/CD before the build step
+    ignoreBuildErrors: process.env.SKIP_TYPE_CHECK === 'true',
+  },
   experimental: {
     globalNotFound: true,
   },
