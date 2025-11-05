@@ -1,6 +1,7 @@
 import { AlertContainer } from '@/components/layout/alerts';
 import { PopupProvider } from '@/components/popup/PopupProvider';
 import { ThemeProvider } from '@/components/theme-provider';
+import { Toaster } from '@/components/ui/sonner';
 import { AuthProvider } from '@/context';
 import { AlertProvider } from '@/context/alert-context';
 import '@/styles/globals.css';
@@ -106,6 +107,7 @@ export default function layout({ children }: Props) {
           </AuthProvider>
           <AlertContainer />
         </AlertProvider>
+        <Toaster />
       </body>
     </html >
   );
