@@ -1,6 +1,3 @@
-import { format } from 'date-fns';
-import { CalendarIcon, Plus } from 'lucide-react';
-import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Calendar } from '@/components/ui/calendar';
 import {
@@ -26,6 +23,9 @@ import { useTimeTracking } from '@/context/TimeTrackingContext';
 import Requests from '@/lib/api';
 import type { EntryData } from '@/lib/types/timetracking.types';
 import { cn } from '@/lib/utils';
+import { format } from 'date-fns';
+import { CalendarIcon, Plus } from 'lucide-react';
+import { useState } from 'react';
 import {
   SELECT_CONTENT_CLASS,
   SELECT_ITEM_CLASS,
@@ -302,13 +302,13 @@ function LogTimeEntry() {
             <DialogTrigger asChild>
               <Button
                 variant="ghost"
-                className="text-primary hover:text-secondary px-8 duration-300 transition-all hover:translate-y-0.5"
+                className="text-primary hover:text-primary px-8 duration-300 transition-all hover:translate-y-0.5"
               >
                 <Plus className="w-4 h-4 mr-1" />
                 Add Activity Type
               </Button>
             </DialogTrigger>
-            <DialogContent className="bg-bg-light lg:max-w-2xl">
+            <DialogContent className="bg-bg-light border-border lg:max-w-2xl">
               <DialogHeader>
                 <DialogTitle className="border-b pb-3">Add Custom Activity Type</DialogTitle>
               </DialogHeader>

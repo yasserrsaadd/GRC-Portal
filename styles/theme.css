@@ -44,7 +44,9 @@
   /* ──────────────────────────────────────────────────────────────────────
      SHADCN/UI CORE COLORS - Required for components to work
   ────────────────────────────────────────────────────────────────────── */
-  --background: 90 5% 98%;           /* hsl(90, 5%, 98%) #FAFAFA */
+  --background: 0, 0%, 100%, 1; /* hsla(0, 0%, 100%, 1) #FFFFFF */
+  --background-page: 90 5% 98%;           /* hsl(90, 5%, 98%) #FAFAFA */
+  --background-gray: 260, 7%, 91%, 1; /*hsla(260, 7%, 91%, 1)*/
   --foreground: 186 20% 10%;         /* hsl(186, 20%, 10%) #141E1F */
   --card: 220 14% 97%;               /* hsl(220, 14%, 97%) #F6F7F8 */
   --card-foreground: 186 20% 10%;    /* Same as foreground */
@@ -69,7 +71,7 @@
      CUSTOM BACKGROUNDS - Neutral surfaces with subtle brand tint
      L: 98 → 90 (lightest to darkest) | C: 0.02 → 0.08 (very subtle)
   ────────────────────────────────────────────────────────────────────── */
-  --bg-1: hsl(220, 14%, 99%);        /* Lightest - overlays, cards */
+  --bg-1: hsla(0, 0%, 100%, 1);        /* Lightest - overlays, cards */
   --bg-2: hsl(90, 5%, 98%);          /* Page background - matches background */
   --bg-3: hsl(220, 14%, 97%);        /* Default surface - matches card */
   --bg-4: hsl(155, 24%, 93%);        /* Hover states - matches muted */
@@ -85,14 +87,15 @@
      --text on --bg-3 = 15.2:1 contrast (WCAG AAA ✓)
      --text-muted on --bg-3 = 4.8:1 contrast (WCAG AA ✓)
   ────────────────────────────────────────────────────────────────────── */
-  --text: hsl(186, 20%, 10%);        /* Primary text - matches foreground */
+  --text: hsla(185, 87%, 3%, 1);        /* Primary text - matches foreground */
   --text-muted: hsl(186, 15%, 35%);  /* Secondary text */
   --text-subtle: hsl(165, 8%, 60%);  /* Tertiary text */
+  
 
   /* ──────────────────────────────────────────────────────────────────────
      BORDERS - Subtle separation
   ────────────────────────────────────────────────────────────────────── */
-  --border-main: hsl(165, 8%, 85%);      /* Default borders - matches border */
+  --border-main: hsla(260, 7%, 91%, 1); ;      /* Default borders - matches border */
   --border-highlight: hsl(220, 14%, 99%); /* Subtle borders */
   --border-muted: hsl(155, 24%, 93%);     /* Subtle borders */
   --border-strong: hsl(165, 8%, 70%);     /* Emphasized borders */
@@ -185,7 +188,9 @@
   /* ──────────────────────────────────────────────────────────────────────
      SHADCN/UI CORE COLORS - Dark mode
   ────────────────────────────────────────────────────────────────────── */
-  --background: 0 0% 8%;             /* hsl(0, 0%, 8%) Dark background */
+  --background: 0, 0%, 12%, 1; /* hsla(0, 0%, 12%, 1) */
+  --background-page: 0 0% 8%;             /* hsl(0, 0%, 8%) Dark background */
+  --background-gray: 260, 7%, 91%, 1; /*hsla(260, 7%, 91%, 1)*/
   --foreground: 90 5% 98%;           /* hsl(90, 5%, 98%) #FAFAFA */
   --card: 0 0% 16%;                  /* hsl(0, 0%, 16%) #2D2D2D */
   --card-foreground: 90 5% 98%;      /* Same as foreground */
@@ -366,6 +371,11 @@
   --color-bg: var(--bg);
   --color-bg-light: var(--bg-light);
   --color-bg-lighter: var(--bg-lighter);
+  /* ──────────────────────────────────────────────────────────────────────
+    CUSTOM BACKGROUND GRAY
+    Usage: bg-bg-gray
+  ────────────────────────────────────────────────────────────────────── */
+  --color-bg-gray: hsl(var(--background-gray));
 
   /* ──────────────────────────────────────────────────────────────────────
      CUSTOM TEXT COLORS
@@ -452,7 +462,7 @@
   --shadow-md: 0 4px 6px -1px var(--shadow-md), 0 2px 4px -2px var(--shadow-md);
   --shadow-lg: 0 10px 15px -3px var(--shadow-lg), 0 4px 6px -4px var(--shadow-lg);
 
-  /* ──────────────────────────────────────────────────────────────────────
+  /* ───────────────────────────────────────────────────────────────────
      INTERACTIVE STATES
      Usage: ring-focus-ring, bg-selection-bg, etc.
   ────────────────────────────────────────────────────────────────────── */

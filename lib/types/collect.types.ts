@@ -1,9 +1,23 @@
+import { EmissionBreakdownData, EmissionItem } from '@/lib/types/measure.types';
+
+export interface ReportData {
+  report_url: string;
+  reporting_year?: string;
+  created_at?: string;
+  id?: string | number;
+}
+
+export interface ReportHistoryItem {
+  id: string | number;
+  created_at: string;
+  reporting_year: string;
+  report_url: string;
+}
+
 interface ManualFormProps {
-  AssetsError: string | null;
+  AssetsError: string | null | undefined;
   loading: boolean;
-  assetTypeDrop: string[];
-  assetTypeAll: AssetType[];
-  getTableData: (type: string, page?: number) => Promise<void>;
+  getTableData: (type: string | "manual" | "batch", page?: number) => void | Promise<void>;
   allItemSpecificities: {
     location_specificity: { location: string }[];
     source_physical: { source: string }[];
@@ -81,12 +95,12 @@ interface AssetType {
 }
 
 interface ManualTableProps {
-  data?: ApiData;
+  data: ApiData | undefined;
   loading: boolean;
   Status: StatusMap;
   assetTypeAll: AssetType[];
-  getTableData: (type: string, page?: number) => void;
-  error?: string;
+  getTableData: (type: string | "manual" | "batch", page?: number) => void | Promise<void>;
+  error?: string | undefined;
 }
 
 interface CollectMultiselectFilterProps {
@@ -352,6 +366,11 @@ interface AIDataDrivenStore {
   setLoading: (loading: boolean) => void;
 }
 
+export interface EmissionsOverviewData {
+  total_emissions: number;
+  [key: string]: any;
+}
+
 interface NetZeroState {
   // --- Net Zero Loading States ---
   isLoadingAssetTypes: boolean;
@@ -363,7 +382,7 @@ interface NetZeroState {
 
   // --- Net Zero Error State ---
   error: string | null;
-
+  loading: boolean;
   // --- Net Zero Data States ---
   assetTypes: AssetType[];
   assetTypeDrop: string[];
@@ -372,7 +391,6 @@ interface NetZeroState {
   manualRecords: PaginatedManualData | null;
   batchRecords: PaginatedManualData | null;
   itemSpecificities: Specificity | null;
-
   // --- Net Zero Form States ---
   selectedAssetId: number | null;
   emissionSourceData: EmissionSourceData | null;
@@ -383,12 +401,32 @@ interface NetZeroState {
   selectedLocation: string | undefined;
   selectedSourcePhysical: string | undefined;
   selectedSourceService: string | undefined;
+  // --- NEW: AI Data Driven State ---
+  aiData: ExtractedDataItem[];
+  aiFiles: File[]; // For upload
+  isLoadingAiData: boolean; // For table data
+  isLoadingAiUpload: boolean;
+  isLoadingAiDelete: boolean;
+  isLoadingAiUpdate: boolean;
 
   tdLoading: boolean;
   tdSubmitLoading: boolean;
   tdError: string | null;
   tdDynamicFactors: any[]; // TODO: Define proper type
   tdEmissionSourceId: number | null;
+
+  isLoadingEmissionsOverview: boolean;
+  emissionsOverview: EmissionsOverviewData | null;
+  totalEmissions: number | null; // For the specific value
+  isLoadingEmissionsBreakdown: boolean;
+  emissionsBreakdown: EmissionBreakdownData | null;
+  emissionDetails: EmissionItem[];
+
+  // Report states
+  isLoadingReport: boolean;
+  reportData: ReportData | null;
+  isLoadingReportHistory: boolean;
+  reportHistory: ReportHistoryItem[] | null;
 
   fetchTdEmissionSourceId: (activeMethod: string, transportOrDistribution: string, upOrDownstream: string) => Promise<void>,
   fetchTdDynamicFactors: (upStreamOrDownstream: string, approachType: string, activeMethod: string, formState: any) => Promise<void>,
@@ -430,14 +468,12 @@ interface NetZeroState {
   resetState: () => void;
   isStep2Complete: () => boolean;
   isStep3Complete: () => boolean;
+  fetchEmissionsOverview: () => Promise<void>;
+  fetchEmissionsBreakdown: () => Promise<void>;
+  fetchEmissionDetails: (type: string, value: string) => Promise<void>;
+  generateReport: (reportingYear: string) => Promise<void>;
+  getReportHistory: () => Promise<void>;
 
-  // --- NEW: AI Data Driven State ---
-  aiData: ExtractedDataItem[];
-  aiFiles: File[]; // For upload
-  isLoadingAiData: boolean; // For table data
-  isLoadingAiUpload: boolean;
-  isLoadingAiDelete: boolean;
-  isLoadingAiUpdate: boolean;
   // Note: 'error' state is shared
 
   // --- NEW: AI Data Driven Actions ---

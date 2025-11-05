@@ -1,7 +1,7 @@
-import { useEffect, useState } from 'react';
-import LoadingSpinner from '@/components/ui/LoadingSpinner';
+import { Spinner } from '@/components/ui/spinner';
 import Requests from '@/lib/api';
 import type { Log, User } from '@/lib/types/timetracking.types';
+import { useEffect, useState } from 'react';
 import ManagerDashboard from './ManagerDashboard';
 import TimesheetTable from './TimesheetTable';
 
@@ -72,8 +72,8 @@ function ManagerView() {
   return (
     <div className="mt-8">
       {isLoading ? (
-        <div className="p-4 mt-5 rounded-md flex items-center justify-center">
-          <LoadingSpinner />
+        <div className="p-4 mt-5 text-primary rounded-md flex items-center justify-center">
+          <Spinner className="size-8" />
         </div>
       ) : (
         <>

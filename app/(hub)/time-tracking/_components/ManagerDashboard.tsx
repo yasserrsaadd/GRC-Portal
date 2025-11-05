@@ -25,7 +25,7 @@ function ManagerDashboard({ logs, getWeekEnding }: ManagerDashboardProps) {
   const declinedCount = logs.filter((log) => log.status === 'DECLINED').length;
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mt-5 bg-bg-light p-5 text-center rounded-md border border-border-muted">
+    <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mt-5 bg-bg-light p-5 text-center rounded-md border border-border">
       <div className="p-4">
         <div className="text-text-muted">Avg Hours/Week</div>
         <div className=" font-bold ">{avgHoursPerWeek}</div>

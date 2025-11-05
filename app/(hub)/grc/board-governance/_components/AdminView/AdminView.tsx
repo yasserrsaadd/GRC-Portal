@@ -1,10 +1,5 @@
 'use client';
 
-import { Edit, Plus, Search, Trash2 } from 'lucide-react';
-import { useState } from 'react';
-import { BiSolidDashboard, BiSolidShield } from 'react-icons/bi';
-import { HiUsers } from 'react-icons/hi';
-import { HiClipboardDocumentCheck, HiDocumentText } from 'react-icons/hi2';
 import { Button } from '@/components/ui/button';
 import {
   Dialog,
@@ -16,6 +11,11 @@ import {
 } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import type { Committee, Document } from '@/lib/types/board-governance.types';
+import { Edit, Plus, Search, Trash2 } from 'lucide-react';
+import { useState } from 'react';
+import { BiSolidDashboard, BiSolidShield } from 'react-icons/bi';
+import { HiUsers } from 'react-icons/hi';
+import { HiClipboardDocumentCheck, HiDocumentText } from 'react-icons/hi2';
 import { CommitteeForm } from './CommitteeForm';
 import { DocumentsList } from './DocumentsList';
 import { UploadDocumentForm } from './UploadDocumentForm';
@@ -117,7 +117,7 @@ function AdminView() {
           <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-text-subtle" />
           <Input
             placeholder="Search documents..."
-            className="pl-10 focus-visible:ring-0 bg-bg-light border-2 border-border-muted py-5"
+            className="pl-10 focus-visible:ring-0 bg-bg-light border border-border py-5"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
           />
@@ -126,14 +126,14 @@ function AdminView() {
 
       <div className="grid lg:grid-cols-[350px_1fr] gap-5">
         {/* Categories */}
-        <div className="border-2 border-border-muted bg-bg-light p-5 rounded-md space-y-4 min-h-[600px]">
+        <div className="border border-border bg-bg-light p-5 rounded-md space-y-4 min-h-[600px]">
           <h4 className="font-semibold">Categories</h4>
           {/* all docs card */}
           <div
-            className={`border border-border-muted bg-bg-light hover:border-primary hover:bg-[#E7F3F4] dark:hover:bg-transparent p-4 rounded-md flex items-center justify-between cursor-pointer transition-colors ${
+            className={`border border-border bg-bg-light hover:border-primary hover:bg-primary/10 p-4 rounded-md flex items-center justify-between cursor-pointer transition-colors ${
               selectedCommitteeId === null
                 ? 'border-primary bg-primary/10'
-                : 'hover:border-primary hover:bg-[#E7F3F4] dark:hover:bg-transparent'
+                : 'hover:border-primary hover:bg-primary/10'
             }`}
             onClick={() => handleCommitteeClick(null)}
           >
@@ -145,7 +145,7 @@ function AdminView() {
                 <h4 className="font-semibold">All Documents</h4>
               </div>
             </div>
-            <div className="w-7 h-7 rounded-full bg-bg-3 flex items-center justify-center text-black text-xs">
+            <div className="w-7 h-7 rounded-full bg-bg-3 flex items-center justify-center text-xs">
               {totalDocs}
             </div>
           </div>
@@ -156,7 +156,7 @@ function AdminView() {
               return (
                 <div
                   key={committee.id}
-                  className={`relative border border-border-muted bg-bg-light hover:border-primary hover:bg-[#E7F3F4] dark:hover:bg-transparent p-4 rounded-md flex items-center justify-between cursor-pointer hover:bg-accent group transition-colors ${
+                  className={`relative border border-border bg-bg-light hover:border-primary p-4 rounded-md flex items-center justify-between cursor-pointer hover:bg-primary/10 group transition-colors ${
                     selectedCommitteeId === committee.id ? 'border-primary bg-primary/10' : ''
                   }`}
                   onClick={() => handleCommitteeClick(committee.id)}
@@ -204,7 +204,7 @@ function AdminView() {
 
           <Button
             variant="outline"
-            className="w-full border-dashed border-2 border-primary bg-[#E7F3F4] hover:bg-[#E7F3F4] hover:translate-y-0.5 h-10 text-primary hover:text-primary py-5"
+            className="w-full border-dashed border-2 border-primary bg-primary/10 hover:bg-primary/10 hover:translate-y-0.5 h-10 text-primary hover:text-primary py-5"
             onClick={() => openForm()}
           >
             <Plus className="h-4 w-4 mr-2" />
@@ -213,7 +213,7 @@ function AdminView() {
         </div>
 
         {/* Documents */}
-        <div className="border-2 border-border-muted bg-bg-light p-5 rounded-md space-y-4">
+        <div className="border border-border bg-bg-light p-5 rounded-md space-y-4">
           <div className="flex justify-between items-center">
             <h3 className="text-lg font-semibold">
               {selectedCommitteeObj ? selectedCommitteeObj.name : 'All Documents'}

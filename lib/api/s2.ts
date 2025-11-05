@@ -211,6 +211,26 @@ class S2 implements IS2 {
         throw error;
       }
   };
+
+  async generateReport(reportingYear: string) {
+    try {
+      const response = await Request.post('/s2/admin/generate_report', {
+        reporting_year: reportingYear,
+      });
+      return { data: response.data, success: true };
+    } catch (error: any) {
+      return { data: null, success: false, message: error.message };
+    }
+  }
+
+  async getReportHistory() {
+    try {
+      const response = await Request.get('/s2/admin/get_report_history');
+      return { data: response.data, success: true };
+    } catch (error: any) {
+      return { data: null, success: false, message: error.message };
+    }
+  }
     
   async get(url: string, config?: any) {
       try {

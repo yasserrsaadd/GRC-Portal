@@ -158,6 +158,16 @@ class Audit {
     }
   }
 
+  async updateEngagement(data: any,id: number | string) {
+    try {
+      const response = 
+      await Request.patch(`/audit-management/engagements/${id}`,data);
+      return response.data;
+    } catch (error) {
+      return error;
+    }
+  }
+
 
   async createEvaluation(data: any) {
     try {

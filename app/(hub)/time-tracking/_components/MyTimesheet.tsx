@@ -1,11 +1,11 @@
-import { useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import LoadingSpinner from '@/components/ui/LoadingSpinner';
+import { Spinner } from '@/components/ui/spinner';
 import { useAlert } from '@/context/alert-context';
 import { useTimeTracking } from '@/context/TimeTrackingContext';
 import Requests from '@/lib/api';
 import type { TimesheetEntry, TimesheetResponse } from '@/lib/types/timetracking.types';
+import { useEffect, useState } from 'react';
 
 function MyTimesheet() {
   const { addAlert } = useAlert();
@@ -184,8 +184,8 @@ function MyTimesheet() {
 
   if (isLoading) {
     return (
-      <div className="p-4 mt-5 rounded-md flex items-center justify-center bg-bg-light">
-        <LoadingSpinner />
+      <div className="p-4 mt-5 rounded-md text-primary flex items-center justify-center bg-bg-light">
+        <Spinner className="size-8" />
       </div>
     );
   }

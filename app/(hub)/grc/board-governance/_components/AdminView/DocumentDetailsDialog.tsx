@@ -1,7 +1,7 @@
-import { Download, Eye } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import type { Document } from '@/lib/types/board-governance.types';
+import { Download, Eye } from 'lucide-react';
 
 interface DocumentDetailsDialogProps {
   open: boolean;
@@ -39,7 +39,7 @@ export function DocumentDetailsDialog({
       <DialogContent className="bg-bg-light lg:max-w-2xl border-border-muted">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">{document.name}</DialogTitle>
-          <div className="flex items-center gap-3 text-sm text-muted-foreground pt-2 flex-wrap text-text-muted">
+          <div className="flex items-center gap-3 text-sm text-muted-foreground pt-2 flex-wrap">
             <span>{document.category || 'General'} Committee</span>
             <span>•</span>
             <span>{document.pages} pages</span>

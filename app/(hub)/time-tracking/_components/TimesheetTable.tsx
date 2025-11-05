@@ -1,5 +1,3 @@
-import { CheckCircle2, Download, Eye } from 'lucide-react';
-import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import {
@@ -17,19 +15,12 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from '@/components/ui/table';
 import { useAlert } from '@/context/alert-context';
 import Requests from '@/lib/api';
 import type { Log, User } from '@/lib/types/timetracking.types';
-import TimesheetReviewDialog from './TimesheetReviewDialog';
-import { SELECT_CONTENT_CLASS, SELECT_ITEM_CLASS } from './timeTrackingStyles';
+import { CheckCircle2, ChevronDown, ChevronRight, Download, Eye } from 'lucide-react';
+import { useState } from 'react';
+import TimesheetReview from './TimesheetReview';
 
 interface TimesheetTableProps {
   logs: Log[];
@@ -39,7 +30,16 @@ interface TimesheetTableProps {
   getWeekEnding: (dateString: string) => string;
 }
 
-function TimesheetTable({ logs, setLogs, getUserName, getWeekEnding }: TimesheetTableProps) {
+interface GroupedEngagement {
+  userId: number;
+  engagement: string;
+  logs: Log[];
+  totalHours: number;
+  weekStart: string;
+  weekEnd: string;
+}
+
+function TimesheetTable({ logs, setLogs, users, getUserName, getWeekEnding }: TimesheetTableProps) {
   const { addAlert } = useAlert();
   const [selectedLog, setSelectedLog] = useState<Log | null>(null);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
@@ -50,7 +50,8 @@ function TimesheetTable({ logs, setLogs, getUserName, getWeekEnding }: Timesheet
   const [sortOption, setSortOption] = useState<string>('');
   const [currentPage, setCurrentPage] = useState(1);
   const [isExporting, setIsExporting] = useState(false);
-  const logsPerPage = 10;
+  const [expandedRows, setExpandedRows] = useState<Set<string>>(new Set());
+  const logsPerPage = 5;
 
   const handleReview = (log: Log) => {
     setSelectedLog(log);
@@ -79,18 +80,95 @@ function TimesheetTable({ logs, setLogs, getUserName, getWeekEnding }: Timesheet
     setLogs(logs.map((log) => (log.id === updatedLog.id ? updatedLog : log)));
   };
 
-  //CSV generation to export
+  const toggleRow = (key: string) => {
+    const newExpanded = new Set(expandedRows);
+    if (newExpanded.has(key)) {
+      newExpanded.delete(key);
+    } else {
+      newExpanded.add(key);
+    }
+    setExpandedRows(newExpanded);
+  };
+
+  const getWeekStart = (dateString: string) => {
+    const date = new Date(dateString);
+    const day = date.getDay();
+    const diff = date.getDate() - day + (day === 0 ? -6 : 1);
+    const monday = new Date(date.setDate(diff));
+    return monday.toISOString().split('T')[0];
+  };
+
+  const getWeekEndFromStart = (weekStart: string) => {
+    const date = new Date(weekStart);
+    date.setDate(date.getDate() + 6);
+    return date.toISOString().split('T')[0];
+  };
+
+  const groupEngagements = (logsToGroup: Log[]): GroupedEngagement[] => {
+    const groups = new Map<string, GroupedEngagement>();
+
+    logsToGroup.forEach((log) => {
+      const key = `${log.created_by}-${log.engagement}`;
+      const weekStart = getWeekStart(log.date);
+
+      if (!groups.has(key)) {
+        groups.set(key, {
+          userId: log.created_by,
+          engagement: log.engagement,
+          logs: [],
+          totalHours: 0,
+          weekStart,
+          weekEnd: getWeekEndFromStart(weekStart),
+        });
+      }
+
+      const group = groups.get(key)!;
+      group.logs.push(log);
+      group.totalHours += parseFloat(log.hours_worked || '0');
+    });
+
+    return Array.from(groups.values());
+  };
+
+  const getDayName = (dateString: string) => {
+    const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    const date = new Date(dateString);
+    return days[date.getDay()];
+  };
+
+  const formatDate = (dateString: string) => {
+    const date = new Date(dateString);
+    const day = date.getDate().toString().padStart(2, '0');
+    const month = date.toLocaleString('en-US', { month: 'short' });
+    const year = date.getFullYear();
+    return `${day} ${month} ${year}`;
+  };
+
+  const getStatusColor = (status: string) => {
+    switch (status) {
+      case 'APPROVED':
+        return 'text-green-700 bg-green-50 border-green-300';
+      case 'PENDING':
+        return 'text-amber-700 bg-amber-50 border-amber-300';
+      case 'DECLINED':
+        return 'text-red-700 bg-red-50 border-red-300';
+      default:
+        return 'text-gray-700 bg-gray-50 border-gray-300';
+    }
+  };
+
   const generateCSV = (logsToExport: Log[]) => {
     if (logsToExport.length === 0) {
       return '';
     }
 
     const headers = [
-      'ID',
-      'Date',
+      'Team Member',
       'Engagement',
-      'Activity Type',
+      'Date',
+      'Day',
       'Hours Worked',
+      'Activity Type',
       'Description',
       'Status',
     ];
@@ -105,11 +183,12 @@ function TimesheetTable({ logs, setLogs, getUserName, getWeekEnding }: Timesheet
 
     const csvRows = logsToExport.map((log) =>
       [
-        log.id,
-        formatDate(log.date || ''),
+        getUserName(log.created_by),
         log.engagement || '',
-        log.activity_type || '',
+        formatDate(log.date || ''),
+        getDayName(log.date || ''),
         log.hours_worked || '',
+        log.activity_type || '',
         log.description || '',
         log.status || '',
       ]
@@ -136,11 +215,9 @@ function TimesheetTable({ logs, setLogs, getUserName, getWeekEnding }: Timesheet
       }
 
       const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-
       const link = document.createElement('a');
       const url = URL.createObjectURL(blob);
 
-      // Generate filename
       const date = new Date();
       const fileName = `timesheet_export_${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}.csv`;
 
@@ -151,7 +228,6 @@ function TimesheetTable({ logs, setLogs, getUserName, getWeekEnding }: Timesheet
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
-
       URL.revokeObjectURL(url);
 
       addAlert({
@@ -168,27 +244,6 @@ function TimesheetTable({ logs, setLogs, getUserName, getWeekEnding }: Timesheet
     } finally {
       setIsExporting(false);
     }
-  };
-
-  const getStatusColor = (status: string) => {
-    switch (status) {
-      case 'APPROVED':
-        return 'text-green-600 bg-green-50 border-green-200';
-      case 'PENDING':
-        return 'text-yellow-600 bg-yellow-50 border-yellow-200';
-      case 'DECLINED':
-        return 'text-red-600 bg-red-50 border-red-200';
-      default:
-        return 'text-gray-600 bg-gray-50 border-gray-200';
-    }
-  };
-
-  const formatDate = (dateString: string) => {
-    const date = new Date(dateString);
-    const day = date.getDate().toString().padStart(2, '0');
-    const month = date.toLocaleString('en-US', { month: 'short' });
-    const year = date.getFullYear();
-    return `${day} ${month} ${year}`;
   };
 
   // Apply filters
@@ -212,12 +267,11 @@ function TimesheetTable({ logs, setLogs, getUserName, getWeekEnding }: Timesheet
     return sortOption === 'Low to High' ? hoursA - hoursB : hoursB - hoursA;
   });
 
-  // Pagination
-  const totalPages = Math.ceil(sortedLogs.length / logsPerPage);
+  const groupedEngagements = groupEngagements(sortedLogs);
+  const totalPages = Math.ceil(groupedEngagements.length / logsPerPage);
   const startIndex = (currentPage - 1) * logsPerPage;
-  const paginatedLogs = sortedLogs.slice(startIndex, startIndex + logsPerPage);
+  const paginatedGroups = groupedEngagements.slice(startIndex, startIndex + logsPerPage);
 
-  // Generate page numbers
   const getPageNumbers = () => {
     const pages = [];
     const startPage = Math.max(1, currentPage - 1);
@@ -228,147 +282,239 @@ function TimesheetTable({ logs, setLogs, getUserName, getWeekEnding }: Timesheet
     return pages;
   };
 
-  const formatHours = (hoursWorked: string) => {
-    const hours = parseFloat(hoursWorked || '0');
-    return hours.toFixed(1);
-  };
-
   return (
     <>
-      <div className="p-5 bg-bg-light rounded-md border border-border-muted">
-        <h3 className="text-primary font-bold text-xl mb-5">Team Time Overview</h3>
-        <div className="mb-4 grid grid-cols-1 md:grid-cols-5 gap-4">
+      <div className="p-6 bg-bg-light border border-border rounded-md">
+        <div className="mb-6">
+          <h3 className="text-primary font-bold text-2xl mb-2">Team Time Overview</h3>
+        </div>
+
+        <div className="mb-5 grid grid-cols-1 md:grid-cols-5 gap-3">
           <Input
             placeholder="Filter by team member"
             value={nameFilter}
             onChange={(e) => setNameFilter(e.target.value)}
-            className="w-full border-border-muted focus-visible:ring-0"
+            className="w-full focus-visible:ring-2"
           />
           <Input
             placeholder="Filter by engagement"
             value={engagementFilter}
             onChange={(e) => setEngagementFilter(e.target.value)}
-            className="w-full focus-visible:ring-0 border-border-muted"
+            className="w-full focus-visible:ring-2"
           />
           <input
             type="date"
             value={dateFilter || ''}
             onChange={(e) => setDateFilter(e.target.value || null)}
-            className="w-full border rounded-md px-3 py-2 text-sm focus:outline-none text-text-subtle border-border-muted"
+            className="w-full border border-border text-text-muted rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
             placeholder="Filter by date"
           />
           <Select value={statusFilter} onValueChange={setStatusFilter}>
-            <SelectTrigger className="w-full border-border-muted text-text-subtle">
+            <SelectTrigger className="w-full">
               <SelectValue placeholder="Filter by status" />
             </SelectTrigger>
-            <SelectContent className={SELECT_CONTENT_CLASS}>
-              <SelectItem value="All" className={SELECT_ITEM_CLASS}>
-                All
-              </SelectItem>
-              <SelectItem value="APPROVED" className={SELECT_ITEM_CLASS}>
-                Approved
-              </SelectItem>
-              <SelectItem value="PENDING" className={SELECT_ITEM_CLASS}>
-                Pending
-              </SelectItem>
-              <SelectItem value="DECLINED" className={SELECT_ITEM_CLASS}>
-                Declined
-              </SelectItem>
+            <SelectContent className="border-border">
+              <SelectItem value="All">All Statuses</SelectItem>
+              <SelectItem value="APPROVED">Approved</SelectItem>
+              <SelectItem value="PENDING">Pending</SelectItem>
+              <SelectItem value="DECLINED">Declined</SelectItem>
             </SelectContent>
           </Select>
           <Select value={sortOption} onValueChange={setSortOption}>
-            <SelectTrigger className="w-full border-border-muted text-text-subtle">
-              <SelectValue placeholder="Sort by hours" />
+            <SelectTrigger className="w-full">
+              <SelectValue placeholder="Sort by" />
             </SelectTrigger>
-            <SelectContent className={SELECT_CONTENT_CLASS}>
-              <SelectItem value="Recent" className={SELECT_ITEM_CLASS}>
-                Recent
-              </SelectItem>
-              <SelectItem value="High to Low" className={SELECT_ITEM_CLASS}>
-                High to Low
-              </SelectItem>
-              <SelectItem value="Low to High" className={SELECT_ITEM_CLASS}>
-                Low to High
-              </SelectItem>
+            <SelectContent className="border-border">
+              <SelectItem value="Recent">Most Recent</SelectItem>
+              <SelectItem value="High to Low">Hours: High to Low</SelectItem>
+              <SelectItem value="Low to High">Hours: Low to High</SelectItem>
             </SelectContent>
           </Select>
         </div>
-        <div className="border border-border-muted rounded-md overflow-hidden">
-          <Table>
-            <TableHeader>
-              <TableRow className="bg-gray-50 dark:bg-transparent border-border-muted text-text-subtle">
-                <TableHead className="font-semibold py-4 text-center">Team Member</TableHead>
-                <TableHead className="font-semibold py-4 text-center">Engagement</TableHead>
-                <TableHead className="font-semibold py-4 text-center">Date</TableHead>
-                <TableHead className="font-semibold py-4 text-center">Week Ending</TableHead>
-                <TableHead className="font-semibold py-4 text-center">Total Hours</TableHead>
-                <TableHead className="font-semibold py-4 text-center">Status</TableHead>
-                <TableHead className="font-semibold py-4 text-center">Actions</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {paginatedLogs.length === 0 ? (
-                <TableRow>
-                  <TableCell colSpan={7} className="text-center text-gray-500 py-8">
-                    No timesheet entries found
-                  </TableCell>
-                </TableRow>
-              ) : (
-                paginatedLogs.map((log) => (
-                  <TableRow
-                    key={log.id}
-                    className={`hover:bg-gray-50 dark:hover:bg-transparent text-text-muted ${log === paginatedLogs[paginatedLogs.length - 1] ? '' : 'border-b border-border-muted'}`}
-                  >
-                    <TableCell className="text-center font-medium">
-                      {getUserName(log.created_by)}
-                    </TableCell>
-                    <TableCell className="text-center">{log.engagement}</TableCell>
-                    <TableCell className="text-center">{formatDate(log.date)}</TableCell>
-                    <TableCell className="text-center">{getWeekEnding(log.date)}</TableCell>
-                    <TableCell className="text-center">{formatHours(log.hours_worked)}</TableCell>
-                    <TableCell className="text-center">
-                      <span
-                        className={`inline-block px-3 py-1 rounded-full text-xs font-medium border ${getStatusColor(log.status)}`}
-                      >
-                        {log.status}
-                      </span>
-                    </TableCell>
-                    <TableCell className="text-center">
-                      <div className="flex gap-2 justify-center">
-                        <Button
-                          variant="outline"
-                          size="sm"
-                          onClick={() => handleReview(log)}
-                          className="flex items-center gap-1 border-primary text-primary bg-transparent hover:text-primary hover:bg-transparent duration-300 transition-all hover:translate-y-0.5"
-                        >
-                          <Eye className="w-4 h-4" />
-                          Review
-                        </Button>
-                        {log.status === 'PENDING' && (
-                          <Button
-                            variant="default"
-                            size="sm"
-                            onClick={() => handleApprove(log.id)}
-                            className="flex items-center gap-1 bg-primary hover:bg-primary-hover duration-300 transition-all hover:translate-y-0.5"
-                          >
-                            <CheckCircle2 className="w-4 h-4" />
-                            Approve
-                          </Button>
-                        )}
+
+        <div className="border border-border rounded-md overflow-hidden">
+          <div className="overflow-x-auto">
+            <table className="w-full">
+              <thead>
+                <tr className="bg-active-overlay/40 border-b border-border">
+                  <th className="py-4 px-4 text-left font-semibold text-sm w-12"></th>
+                  <th className="py-4 px-6 text-left font-semibold text-sm text-text-muted">
+                    Team Member
+                  </th>
+                  <th className="py-4 px-6 text-left font-semibold text-sm text-text-muted">
+                    Engagement
+                  </th>
+                  <th className="py-4 px-6 text-left font-semibold text-sm text-text-muted">
+                    Week Start
+                  </th>
+                  <th className="py-4 px-6 text-left font-semibold text-sm text-text-muted">
+                    Week End
+                  </th>
+                  <th className="py-4 px-6 text-left font-semibold text-sm text-text-muted">
+                    Total Hours
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {paginatedGroups.length === 0 ? (
+                  <tr>
+                    <td colSpan={6} className="text-center py-16">
+                      <div className="flex flex-col items-center gap-3">
+                        <p className="font-semibold text-lg text-text-muted">
+                          No timesheet entries found
+                        </p>
+                        <p className="text-sm text-text-muted">Try adjusting your filters</p>
                       </div>
-                    </TableCell>
-                  </TableRow>
-                ))
-              )}
-            </TableBody>
-          </Table>
+                    </td>
+                  </tr>
+                ) : (
+                  paginatedGroups.map((group, index) => {
+                    const rowKey = `${group.userId}-${group.engagement}`;
+                    const isExpanded = expandedRows.has(rowKey);
+                    const sortedGroupLogs = [...group.logs].sort(
+                      (a, b) => new Date(a.date).getTime() - new Date(b.date).getTime(),
+                    );
+
+                    return (
+                      <>
+                        <tr
+                          key={rowKey}
+                          onClick={() => toggleRow(rowKey)}
+                          className={`cursor-pointer transition-all hover:bg-accent ${
+                            isExpanded ? 'bg-accent' : ''
+                          } ${index === paginatedGroups.length - 1 && !isExpanded ? '' : 'border-b border-border'}`}
+                        >
+                          <td className="py-4 px-4">
+                            {isExpanded ? (
+                              <ChevronDown className="w-5 h-5 text-primary transition-transform" />
+                            ) : (
+                              <ChevronRight className="w-5 h-5 text-text-muted transition-transform" />
+                            )}
+                          </td>
+                          <td className="py-4 px-6 font-medium text-text-muted">
+                            {getUserName(group.userId)}
+                          </td>
+                          <td className="py-4 px-6 text-text-muted">{group.engagement}</td>
+                          <td className="py-4 px-6 text-text-muted">
+                            {formatDate(group.weekStart)}
+                          </td>
+                          <td className="py-4 px-6 text-text-muted">{formatDate(group.weekEnd)}</td>
+                          <td className="py-4 px-6 text-text-muted">
+                            <span className="text-center">{group.totalHours.toFixed(1)}</span>
+                          </td>
+                        </tr>
+
+                        {isExpanded && (
+                          <tr className="bg-background">
+                            <td colSpan={6} className="p-0">
+                              <div className="p-4">
+                                <div className=" rounded-lg border border-border overflow-hidden">
+                                  <table className="w-full">
+                                    <thead>
+                                      <tr className="bg-active-overlay/40 border-b border-border">
+                                        <th className="py-3 px-4 text-center text-text-muted font-semibold text-sm">
+                                          Hours
+                                        </th>
+                                        <th className="py-3 px-4 text-center text-text-muted font-semibold text-sm">
+                                          Day
+                                        </th>
+                                        <th className="py-3 px-4 text-center text-text-muted font-semibold text-sm">
+                                          Date
+                                        </th>
+                                        <th className="py-3 px-4 text-center text-text-muted font-semibold text-sm">
+                                          Activity Type
+                                        </th>
+                                        <th className="py-3 px-4 text-center text-text-muted font-semibold text-sm">
+                                          Status
+                                        </th>
+                                        <th className="py-3 px-4 text-center text-text-muted font-semibold text-sm">
+                                          Actions
+                                        </th>
+                                      </tr>
+                                    </thead>
+                                    <tbody>
+                                      {sortedGroupLogs.map((log, logIndex) => (
+                                        <tr
+                                          key={log.id}
+                                          className={`hover:bg-active-overlay/20 transition-colors ${
+                                            logIndex === sortedGroupLogs.length - 1
+                                              ? ''
+                                              : 'border-b border-border'
+                                          }`}
+                                        >
+                                          <td className="py-3 px-4 text-center font-semibold text-text-muted">
+                                            {parseFloat(log.hours_worked || '0').toFixed(1)}
+                                          </td>
+                                          <td className="py-3 px-4 text-center text-text-muted">
+                                            {getDayName(log.date)}
+                                          </td>
+                                          <td className="py-3 px-4 text-center text-text-muted">
+                                            {formatDate(log.date)}
+                                          </td>
+                                          <td className="py-3 px-4 text-center text-text-muted">
+                                            {log.activity_type || 'N/A'}
+                                          </td>
+                                          <td className="py-3 px-4 text-center">
+                                            <span
+                                              className={`inline-block px-2.5 py-1 rounded-full text-xs font-medium border ${getStatusColor(log.status)}`}
+                                            >
+                                              {log.status}
+                                            </span>
+                                          </td>
+                                          <td className="py-3 px-4 text-center">
+                                            <div className="flex gap-2 justify-center">
+                                              <Button
+                                                variant="outline"
+                                                size="sm"
+                                                onClick={(e) => {
+                                                  e.stopPropagation();
+                                                  handleReview(log);
+                                                }}
+                                                className="flex items-center gap-1.5 border-primary text-primary bg-transparent hover:text-primary hover:bg-transparent transition-all text-xs h-8 hover:translate-y-0.5"
+                                              >
+                                                <Eye className="w-3.5 h-3.5" />
+                                                Review
+                                              </Button>
+                                              {log.status === 'PENDING' && (
+                                                <Button
+                                                  variant="default"
+                                                  size="sm"
+                                                  onClick={(e) => {
+                                                    e.stopPropagation();
+                                                    handleApprove(log.id);
+                                                  }}
+                                                  className="flex items-center gap-1.5 text-white transition-all text-xs h-8 hover:translate-y-0.5"
+                                                >
+                                                  <CheckCircle2 className="w-3.5 h-3.5" />
+                                                  Approve
+                                                </Button>
+                                              )}
+                                            </div>
+                                          </td>
+                                        </tr>
+                                      ))}
+                                    </tbody>
+                                  </table>
+                                </div>
+                              </div>
+                            </td>
+                          </tr>
+                        )}
+                      </>
+                    );
+                  })
+                )}
+              </tbody>
+            </table>
+          </div>
         </div>
-        <div className="flex justify-between items-center mt-4">
+
+        <div className="flex justify-between items-center mt-5">
           <Button
             variant="outline"
             onClick={handleExport}
             disabled={isExporting}
-            className="flex items-center gap-2 border-primary text-primary bg-transparent hover:text-primary hover:bg-transparent duration-300 transition-all hover:translate-y-0.5"
+            className="flex items-center gap-2 text-primary border-primary bg-transparent hover:text-primary transition-all hover:translate-y-0.5 hover:bg-transparent"
           >
             <Download className="w-4 h-4" />
             {isExporting ? 'Exporting...' : 'Export CSV'}
@@ -387,7 +533,11 @@ function TimesheetTable({ logs, setLogs, getUserName, getWeekEnding }: Timesheet
                     <PaginationLink
                       onClick={() => setCurrentPage(page)}
                       isActive={currentPage === page}
-                      className="cursor-pointer"
+                      className={`cursor-pointer ${
+                        currentPage === page
+                          ? 'bg-primary text-white hover:bg-primary/90 hover:text-white'
+                          : ''
+                      }`}
                     >
                       {page}
                     </PaginationLink>
@@ -405,11 +555,20 @@ function TimesheetTable({ logs, setLogs, getUserName, getWeekEnding }: Timesheet
         </div>
       </div>
 
-      <TimesheetReviewDialog
+      {/* <TimesheetReviewDialog
         isOpen={isDialogOpen}
         onClose={() => setIsDialogOpen(false)}
         log={selectedLog}
         logs={logs}
+        getUserName={getUserName}
+        getWeekEnding={getWeekEnding}
+        onLogUpdate={handleLogUpdate}
+      /> */}
+
+      <TimesheetReview
+        isOpen={isDialogOpen}
+        onClose={() => setIsDialogOpen(false)}
+        log={selectedLog}
         getUserName={getUserName}
         getWeekEnding={getWeekEnding}
         onLogUpdate={handleLogUpdate}

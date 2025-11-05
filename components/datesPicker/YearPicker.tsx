@@ -4,6 +4,8 @@ import { Button } from '@/components/ui/button';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Label } from '../ui/label';
 
+import { IoIosArrowDown } from 'react-icons/io';
+
 export default function YearPicker({ label, start = 2000, yearsCount = 20, selectedYear, setSelectedYear }: {
   start?: number, yearsCount?: number, selectedYear: number | null,
   label: string, setSelectedYear: (year: number) => void
@@ -21,11 +23,10 @@ export default function YearPicker({ label, start = 2000, yearsCount = 20, selec
       <Popover open={isOpen} onOpenChange={setIsOpen}>
         <PopoverTrigger asChild>
           <Button
-            variant="outline"
-            className="w-full justify-start text-left font-normal"
+            className="w-full justify-between text-left font-normal"
           >
             <Calendar className="mr-2 h-4 w-4" />
-            {selectedYear ? selectedYear : "Pick a year"}
+            {selectedYear ? selectedYear : <IoIosArrowDown/>}
           </Button>
         </PopoverTrigger>
         <PopoverContent className="w-64 p-1 border border-border-strong  bg-bg-1" align="start">
@@ -53,12 +54,6 @@ export default function YearPicker({ label, start = 2000, yearsCount = 20, selec
           </div>
         </PopoverContent>
       </Popover>
-
-      {/* {selectedYear && (
-          <p className="mt-4 text-sm text-gray-600">
-            Selected year: <span className="font-semibold">{selectedYear}</span>
-          </p>
-        )} */}
     </div>
   );
 }
