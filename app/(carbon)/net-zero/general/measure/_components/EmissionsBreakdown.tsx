@@ -1,5 +1,4 @@
-
-import Loading from "@/components/Loading";
+import { Spinner } from "@/components/ui/spinner";
 import {
   Tabs,
   TabsContent,
@@ -19,7 +18,7 @@ import Tier2Factor from "./partials/Tier2Factors";
 
 interface EmissionsBreakdownViewProps {
   target?: string;
-  loading: boolean; 
+  loading: boolean;
   totalEmissions?: any;
   totalEmissionsValue: number;
 }
@@ -169,7 +168,7 @@ export default function EmissionsBreakdownView({
         </TabsList>
 
         {loading ? (
-          <Loading />
+          <Spinner />
         ) : (
           tabs.map((tab) => (
             <TabsContent key={tab.value} value={tab.value} className="mt-0">

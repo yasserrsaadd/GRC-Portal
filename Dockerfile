@@ -9,7 +9,7 @@ COPY package.json ./
 
 # Install dependencies (production only)
 RUN npm install --only=production --ignore-scripts && \
-    npm cache clean --force
+  npm cache clean --force
 
 FROM base AS builder
 WORKDIR /app

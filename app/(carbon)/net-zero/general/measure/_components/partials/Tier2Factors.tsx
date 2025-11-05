@@ -1,4 +1,4 @@
-import Loading from "@/components/Loading";
+import { Spinner } from "@/components/ui/spinner";
 import { Tier2FactorProps } from "@/lib/types/measure.types";
 import { formatNumber } from "@/lib/utils/formatNumber";
 import { BreakdownCountriesIcon } from "@/public/assets/ImageSVG";
@@ -13,7 +13,7 @@ export default function Tier2Factor({
   return (
     <>
       {loading ? (
-        <Loading />
+        <Spinner />
       ) : (
         <div>
           <div className="flex justify-between items-center">

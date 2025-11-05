@@ -2,7 +2,7 @@
 
 import Requests from '@/lib/api';
 import { useEffect, useState } from 'react';
-import Loading from '../common/loading';
+import { Spinner } from "@/components/ui/spinner";
 import IncidentsTable from './IncidentsTable';
 
 function Incidents() {
@@ -32,7 +32,7 @@ function Incidents() {
     fetchIncidentsData();
   }, []);
 
-  if (loading || !incidentsData) return <Loading />;
+  if (loading || !incidentsData) return <Spinner />;
   if (error) return <div>Error: {error}</div>;
 
   return <IncidentsTable incidentsData={incidentsData} />;

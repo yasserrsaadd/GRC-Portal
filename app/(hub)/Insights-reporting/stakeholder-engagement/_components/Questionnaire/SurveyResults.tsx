@@ -1,13 +1,13 @@
 'use client';
 
-import { useParams } from 'next/navigation';
-import { useEffect, useState } from 'react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import Requests from '@/lib/api';
 import type { ResultsTabValue } from '@/lib/types/questionnaire.types';
-import Loading from '../common/loading';
+import { useParams } from 'next/navigation';
+import { useEffect, useState } from 'react';
 import Analytics from './Analytics';
 import Response from './Response';
+import { Spinner } from "@/components/ui/spinner";
 
 const tabs: { value: ResultsTabValue; label: string }[] = [
   { value: 'analytics', label: 'Analytics' },
@@ -81,7 +81,7 @@ function SurveyResults() {
   }, [surveyId]);
 
   if (loading) {
-    return <Loading />;
+    return <Spinner />;
   }
 
   if (!surveyInfo) {

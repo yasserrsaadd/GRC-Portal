@@ -9,7 +9,7 @@ import { PiExportLight } from "react-icons/pi";
 import { toast } from "sonner";
 
 // Shadcn UI Components
-import Loading from "@/components/Loading";
+import { Spinner } from "@/components/ui/spinner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -416,7 +416,7 @@ export default function UploadTemplate({
                   disabled={!isStep2Complete || !isStep3Complete || loading}
                 >
                   {loading ? (
-                    <Loading />
+                    <Spinner />
                   ) : (
                     <span className="flex items-center">
                       <LuCopyCheck className="me-1" />

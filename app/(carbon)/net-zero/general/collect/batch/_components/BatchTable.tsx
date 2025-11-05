@@ -33,7 +33,7 @@ import {
 } from "@/components/ui/table";
 
 // Shared Types
-import Loading from "@/components/Loading";
+import { Spinner } from "@/components/ui/spinner";
 import { AssetType, BatchData, BatchDataSet, StatusMap } from "@/lib/types/collect.types";
 import CollectMultiselectFilter from "../../manuals/_components/CollectMultiselectFilter";
 import BatchInputPopUp from "./BatchInputPopUp";
@@ -250,7 +250,7 @@ export default function BatchTable({
                       variant="link"
                       disabled={isLoadingDownload[indx]}
                     >
-                      {isLoadingDownload[indx] ? <Loading /> : key}
+                      {isLoadingDownload[indx] ? <Spinner /> : key}
                     </Button>
                   ))
                 : "N/A"}
@@ -275,7 +275,7 @@ export default function BatchTable({
   return (
     <>
       {!data || loading ? (
-        <Loading />
+        <Spinner />
       ) : (
         <div className="bg-white dark:bg-[var(--bg-elevated)] dark:text-[var(--text-primary)] mt-7 p-1 rounded-lg overflow-hidden">
           <div className="p-2 mt-1 grid items-center xl:justify-between px-4 bg-white xl:grid-cols-3 rounded-t-lg w-full dark:bg-[var(--bg-elevated)]">

@@ -1,6 +1,6 @@
 "use client";
 
-import Loading from "@/components/Loading";
+import { Spinner } from "@/components/ui/spinner";
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -117,7 +117,7 @@ const TransportationAndDistributionForm = ({
     setReportingYearValue("");
     setSelected("actual");
     setQtyInputs({});
-    resetTdState(); 
+    resetTdState();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [TransportationOrDistribution, activeMethod]);
 
@@ -197,7 +197,7 @@ const TransportationAndDistributionForm = ({
       <div className="grid lg:grid-cols-3 gap-4 ">
         {methodList.map((method: any) => (
           <Button
-            variant={"ghost"}  
+            variant={"ghost"}
             key={method.methodType}
             title={method.name}
             className={cn(
@@ -208,11 +208,11 @@ const TransportationAndDistributionForm = ({
             )}
             onClick={() => setActiveMethod(method.methodType)}
           >
-            <div 
-            className={cn("font-bold",
-              activeMethod === method.methodType
-              ? "text-primary": ""
-            )}>{method.name}</div>
+            <div
+              className={cn("font-bold",
+                activeMethod === method.methodType
+                  ? "text-primary" : ""
+              )}>{method.name}</div>
             <div className="text-sm text-wrap text-muted-foreground font-normal">
               {method.description}
             </div>
@@ -232,7 +232,7 @@ const TransportationAndDistributionForm = ({
       <div className="bg-white dark:bg-[var(--bg-elevated)] border-2 p-4 rounded-xl mt-3 relative border-neutral-300">
         {tdLoading && (
           <div className="absolute inset-0 w-full h-full z-10 bg-background/80 flex justify-center items-center">
-            <Loading />
+            <Spinner />
           </div>
         )}
 
@@ -260,7 +260,7 @@ const TransportationAndDistributionForm = ({
                 </SelectContent>
               </Select>
             </div>
-            
+
             {/* Department Select */}
             <div className="space-y-2">
               <Label>{t("Enter Project / Departement ...")}</Label>
@@ -384,7 +384,7 @@ const TransportationAndDistributionForm = ({
                   </Select>
                 </div>
               </div>
-              
+
               {/* Date Pickers */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="space-y-2">
@@ -396,7 +396,7 @@ const TransportationAndDistributionForm = ({
                         className={cn(
                           "w-full justify-start text-left font-normal",
                           !customFactorValues.from_date &&
-                            "text-muted-foreground"
+                          "text-muted-foreground"
                         )}
                       >
                         <CalendarIcon className="mr-2 h-4 w-4" />
@@ -451,7 +451,7 @@ const TransportationAndDistributionForm = ({
                   </Popover>
                 </div>
               </div>
-              
+
               {/* Dynamic Factor Selects */}
               {Object.entries(tdDynamicFactors)
                 .filter(
@@ -570,7 +570,7 @@ const TransportationAndDistributionForm = ({
           className="my-4 w-full bg-primary hover:bg-[var(--accent-hover)] text-[var(--text-on-accent)] font-bold py-3 px-6 rounded-md text-md"
         >
           {tdSubmitLoading ? (
-            <Loading />
+            <Spinner />
           ) : null}
           {t("Calculate")}
         </Button>

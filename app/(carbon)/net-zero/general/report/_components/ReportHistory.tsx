@@ -1,18 +1,18 @@
 "use client";
 
-import Loading from "@/components/Loading";
+import { Spinner } from "@/components/ui/spinner";
 import {
-    Dialog,
-    DialogContent,
+  Dialog,
+  DialogContent,
 } from "@/components/ui/dialog";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import {
-    Table,
-    TableBody,
-    TableCell,
-    TableHead,
-    TableHeader,
-    TableRow,
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
 } from "@/components/ui/table";
 import type { ReportHistoryItem } from "@/lib/types/collect.types";
 
@@ -63,7 +63,7 @@ export default function ReportHistory({
         <div className="flex-1 flex flex-col min-h-0 overflow-hidden">
           {loading ? (
             <div className="flex items-center justify-center flex-1 p-8">
-              <Loading />
+              <Spinner />
             </div>
           ) : (
             <ScrollArea className="flex-1 w-full">

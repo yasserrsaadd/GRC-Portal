@@ -3,7 +3,7 @@
 import Requests from '@/lib/api';
 import type { Interaction } from '@/lib/types/stakeholder.types';
 import { useEffect, useState } from 'react';
-import Loading from '../common/loading';
+import { Spinner } from "@/components/ui/spinner";
 import InteractionsTable from './InteractionsTable';
 
 function Interactions() {
@@ -34,7 +34,7 @@ function Interactions() {
     fetchInteractions();
   }, []);
 
-  if (loading || !interactionsData) return <Loading />;
+  if (loading || !interactionsData) return <Spinner />;
   if (error) return <div>Error: {error}</div>;
 
   return (

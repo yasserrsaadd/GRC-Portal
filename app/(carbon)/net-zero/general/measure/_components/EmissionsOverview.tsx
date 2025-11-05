@@ -10,8 +10,7 @@ import { useNetZeroStore } from "@/lib/stores/netZeroStore";
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 
-
-import Loading from "@/components/Loading";
+import { Spinner } from "@/components/ui/spinner";
 import { formatNumber } from "@/lib/utils/formatNumber";
 import {
   ArcElement,
@@ -122,7 +121,7 @@ export default function EmissionsOverView({
             <CardContent className="my-1 py-5 flex flex-col justify-center gap-y-4 h-full">
               {isLoadingEmissionsOverview ? (
                 <div className="absolute inset-0 flex items-center justify-center bg-secondary-primary-lite/20 rounded-lg z-10">
-                  <Loading />
+                  <Spinner />
                 </div>
               ) : (
                 <>
@@ -159,7 +158,7 @@ export default function EmissionsOverView({
             <CardContent className="p-5 flex flex-col justify-center h-full">
               {isLoadingEmissionsOverview ? (
                 <div className="flex items-center justify-center h-full">
-                  <Loading />
+                  <Spinner />
                 </div>
               ) : (
                 <h1 className="text-2xl font-bold text-primary">
@@ -182,7 +181,7 @@ export default function EmissionsOverView({
           <CardContent className="px-10 pb-6 relative">
             {isLoadingEmissionsOverview ? (
               <div className="absolute inset-0 flex items-center justify-center bg-secondary-primary-lite/20 rounded-lg z-10">
-                  <Loading />
+                <Spinner />
               </div>
             ) : (
               <div className="flex flex-row justify-between items-center overflow-hidden">
@@ -215,7 +214,7 @@ export default function EmissionsOverView({
           <CardContent className="px-10 pb-6 relative">
             {isLoadingEmissionsOverview ? (
               <div className="absolute inset-0 flex items-center justify-center bg-secondary-primary-lite/20 rounded-lg z-10">
-                  <Loading />
+                <Spinner />
               </div>
             ) : (
               <div className="flex flex-row justify-between items-center overflow-hidden">

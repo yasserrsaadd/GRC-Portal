@@ -1,6 +1,6 @@
 "use client";
 
-import Loading from "@/components/Loading";
+import { Spinner } from "@/components/ui/spinner";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -146,7 +146,7 @@ const { updateLoading: loading, handleUpdateData } = useAiDataDrivenStore();
           className="text-green-600 border-green-600 hover:bg-green-50 hover:text-green-700"
         >
           {loading ? (
-            <Loading/>
+            <Spinner />
           ) : (
             <RiEdit2Line className="h-4 w-4" />
           )}
@@ -199,7 +199,7 @@ const { updateLoading: loading, handleUpdateData } = useAiDataDrivenStore();
                   className="bg-primary hover:bg-[#37868F]"
                 >
                   {loading && (
-                    <Loading />
+                    <Spinner />
                   )}
                   Submit
                 </Button>
@@ -207,7 +207,7 @@ const { updateLoading: loading, handleUpdateData } = useAiDataDrivenStore();
             </form>
           </Form>
         ) : (
-          <Loading />
+          <Spinner />
         )}
       </DialogContent>
     </Dialog>

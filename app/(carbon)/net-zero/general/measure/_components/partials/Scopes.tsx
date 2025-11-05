@@ -1,6 +1,6 @@
 "use client";
 
-import Loading from "@/components/Loading";
+import { Spinner } from "@/components/ui/spinner";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ScopesProps } from "@/lib/types/measure.types";
 import { formatNumber } from "@/lib/utils/formatNumber";
@@ -21,7 +21,7 @@ export default function Scopes({
   return (
     <>
       {loading ? (
-        <Loading />
+        <Spinner />
       ) : (
         <div>
           <div className="flex justify-between items-center">
@@ -56,7 +56,7 @@ export default function Scopes({
               </TabsList>
 
               {loading ? (
-                <Loading />
+                <Spinner />
               ) : (
                 Array.isArray(ScopesData) && ScopesData.map((scopeObj) => (
                   <TabsContent key={scopeObj.scope} value={scopeObj.scope}>

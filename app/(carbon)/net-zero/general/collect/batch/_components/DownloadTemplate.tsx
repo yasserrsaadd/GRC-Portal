@@ -6,7 +6,7 @@ import { HiOutlineDocumentDownload } from "react-icons/hi";
 import { toast } from "sonner";
 
 // shadcn/ui components
-import Loading from "@/components/Loading";
+import { Spinner } from "@/components/ui/spinner";
 import { Button } from "@/components/ui/button";
 import {
     Select,
@@ -114,16 +114,16 @@ export default function DownloadTemplate() {
                 >
                   <Button
                     className={cn(
-                      "Download-Empty-Template border-neutral-200 flex justify-center items-center rounded-xl shadow-md border-2",
+                      "Download-Empty-Template border-border-main flex justify-center items-center rounded-xl shadow-md border-2",
                       !SelectedTemplate
-                        ? "opacity-50 border-slate-800 text-slate-800"
+                        ? "opacity-50 text-slate-800"
                         : "border-secondary-300 text-white bg-secondary-300 hover:bg-secondary-300/90"
                     )}
                     onClick={downloadSelectedTemplate}
                     disabled={!SelectedTemplate || loading}
                   >
                     {loading ? (
-                      <Loading />
+                      <Spinner />
                     ) : (
                       <>
                         <span>
