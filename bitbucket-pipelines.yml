@@ -3,7 +3,7 @@ image: mcr.microsoft.com/azure-cli
 definitions:
   services:
     docker:
-      memory: 4066  
+      memory: 7128  
   #caches:
     #node: ~/.npm
     #cypress: ~/.cache/Cypress
@@ -22,6 +22,8 @@ pipelines:
             - export IMAGE_NAME=portal-ui
             - |
               docker build -t $IMAGE_NAME \
+              --memory="7g" \
+              --memory-swap="7g" \
               --build-arg NEXT_PUBLIC_AUTH_URL="$NEXT_PUBLIC_AUTH_URL" \
               --build-arg NEXT_PUBLIC_AI_URL="$NEXT_PUBLIC_AI_URL" \
               --build-arg NEXT_PUBLIC_GREEN_HUB_URL="$NEXT_PUBLIC_GREEN_HUB_URL" \
