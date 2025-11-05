@@ -7,9 +7,9 @@ WORKDIR /app
 # Copy package files
 COPY package.json ./
 
-# Install dependencies (production only)
-RUN npm install --only=production --ignore-scripts && \
-  npm cache clean --force
+# Install ALL dependencies (needed for build)
+RUN npm install --ignore-scripts && \
+    npm cache clean --force
 
 FROM base AS builder
 WORKDIR /app
