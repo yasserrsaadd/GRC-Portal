@@ -60,7 +60,9 @@ const initialState: Omit<
   | "resetTdState"
   | "fetchEmissionsOverview"
   | "fetchEmissionsBreakdown"
-  | "fetchEmissionDetails"  
+  | "fetchEmissionDetails"
+  | "generateReport"
+  | "getReportHistory"
 > = {
   // Net Zero States
   isLoadingAssetTypes: false,
@@ -107,6 +109,11 @@ const initialState: Omit<
   totalEmissions: null,
   emissionDetails: [],
   loading: true,
+  // Report states
+  isLoadingReport: false,
+  reportData: null,
+  isLoadingReportHistory: false,
+  reportHistory: null,
 };
 
 export const useNetZeroStore = create<NetZeroState>()(
@@ -804,6 +811,53 @@ export const useNetZeroStore = create<NetZeroState>()(
           const errorMessage = error.message || "Failed to upload AI files";
           set({ error: errorMessage, isLoadingAiUpload: false });
           toast.error(errorMessage);
+        }
+      },
+
+      generateReport: async (reportingYear: string) => {
+        set({ isLoadingReport: true, error: null, reportData: null });
+        try {
+          const response = await Requests.S2.generateReport(reportingYear);
+          if (response.success && response.data) {
+            set({
+              reportData: response.data,
+              isLoadingReport: false,
+            });
+            toast.success("Report Generated successfully");
+          } else {
+            throw new Error(response.message || "Failed to generate report");
+          }
+        } catch (error: any) {
+          const errorMessage = error.message || "Failed to generate report";
+          set({
+            error: errorMessage,
+            isLoadingReport: false,
+            reportData: null,
+          });
+          toast.error(errorMessage);
+        }
+      },
+
+      getReportHistory: async () => {
+        set({ isLoadingReportHistory: true, error: null });
+        try {
+          const response = await Requests.S2.getReportHistory();
+          if (response.success && response.data) {
+            set({
+              reportHistory: response.data,
+              isLoadingReportHistory: false,
+            });
+          } else {
+            throw new Error(response.message || "Failed to fetch report history");
+          }
+        } catch (error: any) {
+          const errorMessage = error.message || "Failed to fetch report history";
+          set({
+            error: errorMessage,
+            isLoadingReportHistory: false,
+            reportHistory: null,
+          });
+          console.error("Error fetching report history:", error);
         }
       },
     }),

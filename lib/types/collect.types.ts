@@ -1,4 +1,19 @@
 import { EmissionBreakdownData, EmissionItem } from '@/lib/types/measure.types';
+
+export interface ReportData {
+  report_url: string;
+  reporting_year?: string;
+  created_at?: string;
+  id?: string | number;
+}
+
+export interface ReportHistoryItem {
+  id: string | number;
+  created_at: string;
+  reporting_year: string;
+  report_url: string;
+}
+
 interface ManualFormProps {
   AssetsError: string | null | undefined;
   loading: boolean;
@@ -406,6 +421,12 @@ interface NetZeroState {
   emissionsBreakdown: EmissionBreakdownData | null;
   emissionDetails: EmissionItem[];
 
+  // Report states
+  isLoadingReport: boolean;
+  reportData: ReportData | null;
+  isLoadingReportHistory: boolean;
+  reportHistory: ReportHistoryItem[] | null;
+
   fetchTdEmissionSourceId: (activeMethod: string, transportOrDistribution: string, upOrDownstream: string) => Promise<void>,
   fetchTdDynamicFactors: (upStreamOrDownstream: string, approachType: string, activeMethod: string, formState: any) => Promise<void>,
   
@@ -449,6 +470,8 @@ interface NetZeroState {
   fetchEmissionsOverview: () => Promise<void>;
   fetchEmissionsBreakdown: () => Promise<void>;
   fetchEmissionDetails: (type: string, value: string) => Promise<void>;
+  generateReport: (reportingYear: string) => Promise<void>;
+  getReportHistory: () => Promise<void>;
 
   // Note: 'error' state is shared
 
