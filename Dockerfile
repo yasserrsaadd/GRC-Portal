@@ -4,20 +4,13 @@ FROM base AS deps
 RUN apt-get update && apt-get install -y libc6
 WORKDIR /app
 
-# Copy package files
 COPY package.json ./
 
-# Install ALL dependencies (needed for build)
-RUN npm install --ignore-scripts && \
-    npm cache clean --force
+RUN npm install
 
 FROM base AS builder
 WORKDIR /app
-
-# Copy dependencies from deps stage
 COPY --from=deps /app/node_modules ./node_modules
-
-# Copy application files
 COPY . .
 
 
@@ -82,15 +75,12 @@ ENV NEXT_PUBLIC_API_TOKEN=${NEXT_PUBLIC_API_TOKEN}
 ENV NEXT_ENV=${NEXT_ENV}
 ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
+ENV NODE_OPTIONS="--max-old-space-size=4096"
 
-# Increase memory and optimize garbage collection for Node.js build
-# Bitbucket Pipelines 4x = 8GB, allocate 7GB with aggressive GC
-ENV NODE_OPTIONS="--max-old-space-size=7168 --max-semi-space-size=128"
-ENV SKIP_TYPE_CHECK=true
 
-# Temporarily rename postbuild to prevent sitemap generation (saves memory)
-RUN npm pkg set scripts.postbuild="echo 'Skipping postbuild in Docker'" && \
-    npm run build:docker
+RUN mkdir -p public
+
+RUN  npm run build
 
 FROM base AS runner
 WORKDIR /app
