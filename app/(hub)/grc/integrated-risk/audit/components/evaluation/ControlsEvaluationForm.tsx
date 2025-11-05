@@ -1,3 +1,5 @@
+
+
 "use client";
 import FileDropzone from "@/components/dragDrop/drag-drop-component";
 import GlobalSelect from "@/components/globalSelect/GlobalSelect";
@@ -19,6 +21,7 @@ import { EvaluationTextArea } from "./EvaluationTextArea";
 import Heading from "../common/Heading";
 import FormActions from "./FormActions";
 import FormField from "./FormField";
+import LinkedRisksComponent from "./linkedRisks";
 
 interface ControlTypes {
   preventive: boolean;
@@ -75,6 +78,14 @@ const FREQUENCY_OPTIONS = [
   { value: "ad_hoc", label: "Ad Hoc" },
 ];
 
+const USERS_OPTIONS = [
+  { value: "user1", label: "Jane Doe, Compliance Manager" },
+  { value: "user2", label: "John Smith, Risk Officer" },
+  { value: "user3", label: "Sarah Johnson, Internal Auditor" },
+  { value: "user4", label: "Michael Brown, Operations Manager" },
+  { value: "user5", label: "Emily Davis, IT Security Lead" },
+];
+
 export default function ControlsEvaluationForm() {
   const { addAlert } = useAlert();
 
@@ -94,6 +105,9 @@ export default function ControlsEvaluationForm() {
     dataAnalytics: true,
     inspectionDocs: true,
   });
+
+  const [controlOwner, setControlOwner] = useState<string>("user1");
+  const [controlOperator, setControlOperator] = useState<string>("");
 
   const handleControlChange = (key: keyof ControlTypes): void => {
     setControlTypes((prev) => ({ ...prev, [key]: !prev[key] }));
@@ -129,6 +143,12 @@ export default function ControlsEvaluationForm() {
         }
       });
 
+      // أضف الـ Control Owner و Operator للـ form data
+      formData.append("control_owner", controlOwner);
+      if (controlOperator) {
+        formData.append("control_operator", controlOperator);
+      }
+
       const res = await Requests.Audit.createEvaluation(formData);
 
       if (res != null) {
@@ -148,6 +168,8 @@ export default function ControlsEvaluationForm() {
       console.log("✅ Sent:", res);
 
       reset(defaultEvaluationValues);
+      setControlOwner("user1");
+      setControlOperator("");
       setFormKey((prev) => prev + 1);
     } catch (err) {
       console.error("❌ Error submitting:", err);
@@ -156,6 +178,8 @@ export default function ControlsEvaluationForm() {
 
   const handleClear = () => {
     reset(defaultEvaluationValues);
+    setControlOwner("user1");
+    setControlOperator("");
     setFormKey((prev) => prev + 1);
   };
 
@@ -188,13 +212,43 @@ export default function ControlsEvaluationForm() {
     };
   }, []);
 
+  // لما تيجي الـ API بتاعة الـ Users، استخدم ده:
+  // useEffect(() => {
+  //   let isMounted = true;
+  //
+  //   async function getUsers() {
+  //     try {
+  //       const response = await Requests.Users.getAll();
+  //
+  //       if (isMounted) {
+  //         setUsersOptions(
+  //           response.map((user: any) => ({
+  //             value: user._id,
+  //             label: `${user.name}, ${user.role}`,
+  //           }))
+  //         );
+  //       }
+  //     } catch (error) {
+  //       if (isMounted) {
+  //         console.error("❌ Error fetching users:", error);
+  //       }
+  //     }
+  //   }
+  //
+  //   getUsers();
+  //
+  //   return () => {
+  //     isMounted = false;
+  //   };
+  // }, []);
+
   return (
     <form
       key={formKey}
       onSubmit={handleSubmit(onSubmit)}
       className="mx-auto p-6 bg-color-page shadow rounded-lg space-y-6"
     >
-      <Heading title="Controls Evaluation" />
+      <Heading className="text-[#359A9B] text-2xl " title="Controls Evaluation" />
 
       {/* Top Section - 2 Column Grid */}
       <div className="grid grid-cols-2 gap-4">
@@ -258,11 +312,12 @@ export default function ControlsEvaluationForm() {
           <Label className="block text-sm font-medium mb-1" htmlFor="control-owner">
             Control Owner
           </Label>
-          <Input
-            id="control-owner"
-            placeholder="Jane Doe, Compliance Manager (from Mitigation Strategy)"
-            value="Jane Doe, Compliance Manager (from Mitigation Strategy)"
-            disabled
+          <GlobalSelect
+            label=""
+            placeholder="Select control owner"
+            items={USERS_OPTIONS.map(opt => ({ itemName: opt.label, value: opt.value }))}
+            value={controlOwner}
+            onChange={setControlOwner}
           />
         </FormField>
 
@@ -270,16 +325,20 @@ export default function ControlsEvaluationForm() {
           <Label className="block text-sm font-medium mb-1" htmlFor="control-operator">
             Control Operator <span className="text-xs text-muted-foreground">(if different)</span>
           </Label>
-          <Input id="control-operator" placeholder="Enter operator name" />
-        </FormField>
-
-        <FormField label="">
-          <Label className="block text-sm font-medium mb-1" htmlFor="linked-risks">
-            Linked Risks
-          </Label>
-          <Input id="linked-risks" placeholder="Enter linked risks" />
+          <GlobalSelect
+            label=""
+            placeholder="Same as owner"
+            items={USERS_OPTIONS.map(opt => ({ itemName: opt.label, value: opt.value }))}
+            value={controlOperator}
+            onChange={setControlOperator}
+          />
         </FormField>
       </div>
+
+
+     {/* linked risks */}
+        <LinkedRisksComponent/>
+
 
       {/* Control Objective - Full Width */}
       <FormField label="">
@@ -291,7 +350,6 @@ export default function ControlsEvaluationForm() {
           className="block w-full rounded-md border border-input bg-background px-3 py-2 text-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
           placeholder="What risk is being mitigated? What should this control achieve?"
           rows={2}
-        // No Controller: must handle value and onChange manually or via form state/init values
         />
       </FormField>
 
@@ -442,6 +500,18 @@ export default function ControlsEvaluationForm() {
         </div>
       </div>
 
+
+    {/* Implementation Status */}
+     <FormField label="">
+        <GlobalSelect
+          label="Implementation Status"
+          placeholder="Select Implementation"
+          items={FREQUENCY_OPTIONS.map(opt => ({ itemName: opt.label, value: opt.value }))}
+          value={""}
+          onChange={() => { }}
+        />
+      </FormField>
+
       {/* Design & Operating Effectiveness - 2 Column Grid */}
       <div className="grid grid-cols-2 gap-4">
         <Controller
@@ -471,14 +541,25 @@ export default function ControlsEvaluationForm() {
         />
       </div>
 
+     
+
       {/* Evaluation - Full Width */}
-      <FormField label="Evaluation">
-        <Controller
-          name="evaluation"
-          control={control}
-          render={({ field }) => <EvaluationTextArea {...field} />}
-        />
-      </FormField>
+   
+
+      <FormField label="Evaluation Details">
+  <Controller
+    name="evaluation"
+    control={control}
+    render={({ field }) => (
+      <Textarea
+        {...field}
+        placeholder="Enter detailed evaluation findings, testing results, and observations..."
+        rows={4}
+        className="w-full"
+      />
+    )}
+  />
+</FormField>
 
       {/* Test Date & Evaluator - 2 Column Grid */}
       <div className="grid grid-cols-2 gap-4">
