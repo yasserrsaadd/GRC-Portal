@@ -25,21 +25,21 @@ function ManagerDashboard({ logs, getWeekEnding }: ManagerDashboardProps) {
   const declinedCount = logs.filter((log) => log.status === 'DECLINED').length;
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mt-5 bg-bg-light p-5 text-center rounded-md border border-border">
-      <div className="p-4">
-        <div className="text-text-muted">Avg Hours/Week</div>
-        <div className=" font-bold ">{avgHoursPerWeek}</div>
-      </div>
-      <div className="p-4">
-        <div className="text-text-muted">Pending Approvals</div>
+    <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-5 bg-bg-light p-5 text-center rounded-md border border-border">
+      {/* <div className="p-4 text-text-muted">
+        <div>Avg Hours/Week</div>
+        <div className="font-bold">{avgHoursPerWeek}</div>
+      </div> */}
+      <div className="p-4 text-text-muted">
+        <div>Pending Approvals</div>
         <div className="font-bold">{pendingApprovals}</div>
       </div>
-      <div className="p-4">
-        <div className="text-text-muted">Approved</div>
+      <div className="p-4 text-text-muted">
+        <div>Approved</div>
         <div className="font-bold">{approvedCount}</div>
       </div>
-      <div className="p-4">
-        <div className="text-text-muted">Declined</div>
+      <div className="p-4 text-text-muted">
+        <div>Declined</div>
         <div className="font-bold">{declinedCount}</div>
       </div>
     </div>

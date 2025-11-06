@@ -1,4 +1,5 @@
 import { Card, CardContent } from '@/components/ui/card';
+import { ChartTooltip } from '@/components/ui/chart';
 import { Spinner } from '@/components/ui/spinner';
 import { useAlert } from '@/context/alert-context';
 import { useTimeTracking } from '@/context/TimeTrackingContext';
@@ -6,16 +7,7 @@ import Requests from '@/lib/api';
 import type { SummaryData } from '@/lib/types/timetracking.types';
 import { BarChart3 } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import {
-  Bar,
-  BarChart,
-  CartesianGrid,
-  Cell,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from 'recharts';
+import { Bar, BarChart, CartesianGrid, Cell, ResponsiveContainer, XAxis, YAxis } from 'recharts';
 
 function MyTimeSummary() {
   const { addAlert } = useAlert();
@@ -45,11 +37,8 @@ function MyTimeSummary() {
 
   if (isLoading) {
     return (
-      <div className="mt-5 bg-bg-light rounded-md p-5">
-        <h3 className="text-xl text-primary font-bold">My Time Summary</h3>
-        <div className="text-primary text-3xl flex justify-center py-10">
-          <Spinner className="size-8" />
-        </div>
+      <div className="mt-5 text-primary flex items-center justify-center border border-border rounded-md bg-bg-light h-64">
+        <Spinner className="size-8" />
       </div>
     );
   }
@@ -58,38 +47,55 @@ function MyTimeSummary() {
     return null;
   }
 
-  // Prepare chart data
-  const chartData = summary.top_logs_this_month.map((log) => ({
-    name: log.engagement,
-    hours: log.hours,
-  }));
+  // Aggregate hours by engagement name
+  const aggregatedData = summary.top_logs_this_month.reduce(
+    (acc, log) => {
+      const engagement = log.engagement;
+      const hours = Number(log.hours);
+
+      if (acc[engagement]) {
+        acc[engagement] += hours;
+      } else {
+        acc[engagement] = hours;
+      }
+      return acc;
+    },
+    {} as Record<string, number>,
+  );
+
+  const chartData = Object.entries(aggregatedData)
+    .map(([name, hours]) => ({
+      name,
+      hours: Number(hours.toFixed(1)),
+    }))
+    .sort((a, b) => b.hours - a.hours);
 
   const hasChartData = chartData.length > 0;
 
   return (
-    <div className="mt-5 bg-bg-light rounded-md p-5 border border-border-muted">
+    <div className="mt-5 bg-bg-light rounded-md p-5 border border-border">
       <h3 className="text-xl text-primary font-bold">My Time Summary</h3>
 
       <div className="mt-5">
         {/* Summary Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-          <div className="text-center">
-            <p className="text-text-muted">Total Hours This Week</p>
+          <div className="text-center text-text-muted">
+            <p>Total Hours This Week</p>
             <p className="font-medium">{summary.total_hours_week}</p>
           </div>
 
-          <div className="text-center">
-            <p className="text-text-muted">Total Hours This Month</p>
+          <div className="text-center text-text-muted">
+            <p>Total Hours This Month</p>
             <p className="font-medium">{summary.total_hours_month}</p>
           </div>
 
-          <div className="text-center">
-            <p className="text-text-muted">Pending Approvals</p>
+          <div className="text-center text-text-muted">
+            <p>Pending Approvals</p>
             <p className="font-medium">{summary.pending_approvals}</p>
           </div>
 
-          <div className="text-center">
-            <p className="text-text-muted">Approved</p>
+          <div className="text-center text-text-muted">
+            <p>Approved</p>
             <p className="font-medium">{summary.approved_approvals}</p>
           </div>
         </div>
@@ -113,8 +119,9 @@ function MyTimeSummary() {
                     ticks={[0, 10, 20, 30, 40, 50]}
                     label={{ value: 'Hours', angle: -90, position: 'insideLeft' }}
                   />
-                  <Tooltip />
-                  <Bar dataKey="hours" radius={[8, 8, 0, 0]}>
+                  {/* <Tooltip/> */}
+                  <ChartTooltip cursor={false} labelClassName="text-black" />
+                  <Bar dataKey="hours" radius={[8, 8, 0, 0]} className="hover:bg-transparent">
                     {chartData.map((entry, index) => (
                       <Cell key={`cell-${index}`} fill={index % 2 === 0 ? '#59ACAD' : '#59ACAD'} />
                     ))}
@@ -123,9 +130,9 @@ function MyTimeSummary() {
               </ResponsiveContainer>
             ) : (
               <div className="flex flex-col items-center justify-center h-[400px] text-center px-4">
-                <BarChart3 className="w-24 h-24 text-gray-300 mb-4" />
-                <h4 className="text-lg font-medium text-gray-700 mb-2">No Time Logs Yet</h4>
-                <p className="text-sm text-gray-500 max-w-md">
+                <BarChart3 className="w-24 h-24 text-text-muted mb-4" />
+                <h4 className="text-lg font-medium text-text-muted mb-2">No Time Logs Yet</h4>
+                <p className="text-sm text-text-muted max-w-md">
                   Start tracking your time to see your engagement breakdown here. Your top
                   engagements for the month will appear in this chart.
                 </p>
