@@ -47,17 +47,8 @@ class TimeTracking {
     return response.data;
   }
 
-  async getUtilization(from?: string, to?: string) {
-    const params: { [key: string]: string } = {};
-
-    if (from) {
-      params.from = from;
-    }
-    if (to) {
-      params.to = to;
-    }
-
-    const response = await Request.get('/time-tracking/utilization', { params });
+  async getUtilization(params?: { from?: string; to?: string }) {
+    const response = await Request.get('/decision-sight/time-tracking/utilization', params);
     return response.data;
   }
 }
