@@ -45,11 +45,8 @@ function MyTimeSummary() {
 
   if (isLoading) {
     return (
-      <div className="mt-5 bg-bg-light rounded-md p-5">
-        <h3 className="text-xl text-primary font-bold">My Time Summary</h3>
-        <div className="text-primary text-3xl flex justify-center py-10">
-          <Spinner className="size-8" />
-        </div>
+      <div className="mt-5 text-primary flex items-center justify-center border border-border rounded-md bg-bg-light h-64">
+        <Spinner className="size-8" />
       </div>
     );
   }
@@ -58,38 +55,55 @@ function MyTimeSummary() {
     return null;
   }
 
-  // Prepare chart data
-  const chartData = summary.top_logs_this_month.map((log) => ({
-    name: log.engagement,
-    hours: log.hours,
-  }));
+  // Aggregate hours by engagement name
+  const aggregatedData = summary.top_logs_this_month.reduce(
+    (acc, log) => {
+      const engagement = log.engagement;
+      const hours = Number(log.hours);
+
+      if (acc[engagement]) {
+        acc[engagement] += hours;
+      } else {
+        acc[engagement] = hours;
+      }
+      return acc;
+    },
+    {} as Record<string, number>,
+  );
+
+  const chartData = Object.entries(aggregatedData)
+    .map(([name, hours]) => ({
+      name,
+      hours: Number(hours.toFixed(1)),
+    }))
+    .sort((a, b) => b.hours - a.hours);
 
   const hasChartData = chartData.length > 0;
 
   return (
-    <div className="mt-5 bg-bg-light rounded-md p-5 border border-border-muted">
+    <div className="mt-5 bg-bg-light rounded-md p-5 border border-border">
       <h3 className="text-xl text-primary font-bold">My Time Summary</h3>
 
       <div className="mt-5">
         {/* Summary Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-          <div className="text-center">
-            <p className="text-text-muted">Total Hours This Week</p>
+          <div className="text-center text-text-muted">
+            <p>Total Hours This Week</p>
             <p className="font-medium">{summary.total_hours_week}</p>
           </div>
 
-          <div className="text-center">
-            <p className="text-text-muted">Total Hours This Month</p>
+          <div className="text-center text-text-muted">
+            <p>Total Hours This Month</p>
             <p className="font-medium">{summary.total_hours_month}</p>
           </div>
 
-          <div className="text-center">
-            <p className="text-text-muted">Pending Approvals</p>
+          <div className="text-center text-text-muted">
+            <p>Pending Approvals</p>
             <p className="font-medium">{summary.pending_approvals}</p>
           </div>
 
-          <div className="text-center">
-            <p className="text-text-muted">Approved</p>
+          <div className="text-center text-text-muted">
+            <p>Approved</p>
             <p className="font-medium">{summary.approved_approvals}</p>
           </div>
         </div>

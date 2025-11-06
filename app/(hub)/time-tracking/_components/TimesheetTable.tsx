@@ -284,7 +284,7 @@ function TimesheetTable({ logs, setLogs, users, getUserName, getWeekEnding }: Ti
 
   return (
     <>
-      <div className="p-6 bg-bg-light border border-border rounded-md">
+      <div className="p-5 bg-bg-light border border-border rounded-md">
         <div className="mb-6">
           <h3 className="text-primary font-bold text-2xl mb-2">Team Time Overview</h3>
         </div>

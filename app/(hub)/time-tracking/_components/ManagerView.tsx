@@ -72,7 +72,7 @@ function ManagerView() {
   return (
     <div>
       {isLoading ? (
-        <div className="text-primary flex items-center justify-center">
+        <div className="text-primary flex items-center justify-center border border-border rounded-md bg-bg-light h-64">
           <Spinner className="size-8" />
         </div>
       ) : (
