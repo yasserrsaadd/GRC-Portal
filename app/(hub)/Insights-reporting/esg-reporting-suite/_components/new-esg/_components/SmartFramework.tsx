@@ -3,7 +3,6 @@ import {Stars} from "@/public/assets/icons"
 
 export interface FrameworkCard {
   id: string;
-  name: string;
   abbreviation: string;
   description: string;
   coverage: number;
@@ -24,13 +23,10 @@ export const SmartFramework: React.FC<SmartFrameworkProps> = ({
       className='rounded-3xl bg-accent border border-primary p-4 shadow-sm'
     >
       {/* Header */}
-      <div className="mb-8">
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 mb-4">
           <Stars />
-          <h2 className="text-2xl font-bold text-text">Smart Framework Coverage</h2>
+          <h2 className="text-2xl font-bold text-text">Choose your Framework</h2>
         </div>
-        <p className="text-lg text-muted-foreground">Your data automatically populates multiple frameworks with validated mappings</p>
-      </div>
 
       {/* Framework Cards Grid */}
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">

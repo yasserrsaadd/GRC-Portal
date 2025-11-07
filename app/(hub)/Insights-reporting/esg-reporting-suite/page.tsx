@@ -1,26 +1,13 @@
-'use client';
+import Header from "./_components/new-esg/_components/Header";
+import DataCollection from "./_components/new-esg/_components/DataCollection";
 
-import { Button } from "@/components/ui/button";
-import { useRouter } from "next/navigation";
 
-const ESGReportingSuite = () => {
-  const router = useRouter();
+export default function NewReporting() {
+
   return (
-    <div className="flex flex-col items-center justify-center space-y-6 mt-10">
-      <h1 className="text-3xl font-bold">ESG Reporting Suite</h1>
-      <div className="flex space-x-4">
-        <Button variant="default" size="lg" onClick={() => {
-          router.push('/Insights-reporting/esg-reporting-suite/new-esg');
-        }}>
-          Launch ESG Reporting Suite
-        </Button>
-        <Button variant="secondary" size="lg" onClick={() => {
-          router.push('/Insights-reporting/esg-reporting-suite/old');
-        }}>
-          View Previous Reports
-        </Button>
-      </div>
+    <div className="space-y-4">
+      <Header />
+      <DataCollection percentComplete={80} />
     </div>
-  );
-};
-export default ESGReportingSuite;
+  )
+}
