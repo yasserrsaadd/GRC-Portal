@@ -1,4 +1,8 @@
-import React, { useMemo, useState } from 'react';
+import { Button } from "@/components/common";
+import { Spinner } from '@/components/ui/spinner';
+import Requests from '@/lib/api';
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import React, { useEffect, useMemo, useState } from 'react';
 
 export function computeAvailableHours(
     ftes: number,
@@ -51,6 +55,64 @@ const EngagementTimeLine = () => {
   const coveredCritical = engagements.filter(e => e.risk === 'Critical').length;
   const uncoveredCritical = Math.max(riskCriticalTotal - coveredCritical, 0);
 
+  const [data, setData] = useState<any[]>([]);
+  console.log("🚀 ~ EngagementTimeLine ~ data:", data)
+  const [loading, setLoading] = useState(false);
+
+
+  const PAGE_SIZE = 7;
+
+
+  // Cursor-based pagination state
+  const [currentCursor, setCurrentCursor] = useState<string | null>(null);
+  const [nextCursor, setNextCursor] = useState<string | null>(null);
+  const [previousCursors, setPreviousCursors] = useState<string[]>([]);
+
+  const fetchData = async (cursor: string | null = null) => {
+    try {
+        setLoading(true);
+        const res = await Requests.Audit.generalGet(
+            `engagements/timeline${cursor ? `&cursor=${cursor}` : ""}`
+        );
+
+        setData(res.engagements || []);
+        setNextCursor(res.pagination?.next_cursor || null);
+
+    } catch (err: any) {
+        // addAlert?.({
+        //     type: 'error',
+        //     title: 'Error',
+        //     description: 'An error occurred while fetching engagements. Please try again.',
+        // });
+    } finally {
+        setLoading(false);
+    }
+};
+
+useEffect(() => {
+    fetchData(currentCursor);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+}, [currentCursor]);
+const handleNext = () => {
+  if (nextCursor) {
+      setPreviousCursors(prev => [...prev, currentCursor || '']);
+      setCurrentCursor(nextCursor);
+  }
+};
+
+const handlePrevious = () => {
+  if (previousCursors.length > 0) {
+      const newPreviousCursors = [...previousCursors];
+      const previousCursor = newPreviousCursors.pop();
+      setPreviousCursors(newPreviousCursors);
+      setCurrentCursor(previousCursor || null);
+  }
+};
+
+
+const hasPrevious = previousCursors.length > 0;
+const hasNext = nextCursor !== null;
+
   return (
     <div>
         <div className="grid" style={{ gridTemplateColumns: `240px repeat(${timelineColumns.length}, minmax(64px,1fr))` }}>
@@ -95,6 +157,37 @@ const EngagementTimeLine = () => {
                       <span className="inline-block h-3 w-3 rounded bg-amber-500"></span> Medium
                       <span className="inline-block h-3 w-3 rounded bg-green-500"></span> Low
                     </div>
+                    <div className="flex items-center justify-between px-4 py-3 border-t">
+                <div className="flex items-center gap-2">
+                    <Button
+                        onClick={handlePrevious}
+                        disabled={!hasPrevious}
+                        className={`flex items-center gap-1 px-3 py-2 text-sm border border-border-muted ${!hasPrevious ? 'bg-bg-5 cursor-not-allowed' : 'bg-bg-5 cursor-pointer'}`}
+                    >
+                        <ArrowLeft size={15} />
+                        Previous
+
+                    </Button>
+
+                    <span className="px-4 py-2 text-sm font-medium">
+                        Page {previousCursors.length + 1}
+                    </span>
+
+                    <Button
+                        onClick={handleNext}
+                        disabled={!hasNext || loading}
+                        className={`${loading ? 'cursor-not-allowed bg-text-muted' : ''} hover:bg-primary/30 bg-primary/10 flex items-center gap-1 px-3 py-2 text-sm border border-border-muted text-primary`}
+                    >
+                        Next
+                        <ArrowRight size={15} />
+                    </Button>
+                    {loading && <Spinner />}
+                </div>
+
+                <div className="text-sm">
+                    Showing {data.length} items
+                </div>
+            </div>
     </div>
   )
 }

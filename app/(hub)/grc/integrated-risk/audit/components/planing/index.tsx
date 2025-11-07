@@ -3,10 +3,10 @@ import GlobalAccordion from "@/components/globalAccordion/GlobalAccordion";
 import { SimpleModal } from "@/components/SimpleModal";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Spinner } from "@/components/ui/spinner";
-import { useAlert } from "@/context/alert-context";
 import Requests from "@/lib/api";
 import type { Plan } from "@/lib/types/auditplanning.types";
 import usePlanningStore from "@/store/audit/planningStore";
+import useToggleStore from "@/store/sharedStore";
 import { Search } from "lucide-react";
 import { useEffect, useState } from "react";
 import { BsStars } from "react-icons/bs";
@@ -19,8 +19,8 @@ import EngagementsTable from "./engagements/EngagementsTable";
 
 
 export default function AuditPlanningPage() {
-  const { addAlert } = useAlert();
   const { currentPlan, setCurrentPlan, setIsPlanNull } = usePlanningStore()
+  const { isToggled } = useToggleStore()
 
   const planId = 1
 
@@ -29,14 +29,15 @@ export default function AuditPlanningPage() {
 
   const [loading, setLoading] = useState(false);
 
-  const getUsers = async () => {
+  const getPlans = async () => {
     setLoading(true);
     try {
       const res = await Requests.Audit.generalGet('plans');
-      console.log("🚀 ~ getUsers ~ res:", res)
+      console.log("🚀 ~ getPlans ~ res:", res)
       if(res != null){
         setPlans(res.plans);
         setCurrentPlan(res.plans[0]);
+        console.log("🚀 ~ getPlans ~ res.plans[0]:", res.plans[0])
 
       }else {
         setIsPlanNull();
@@ -57,7 +58,8 @@ export default function AuditPlanningPage() {
             "utilized_hours": 0,
             "total_available_hours": 0,
             "buffer_hours": 0,
-            "owner_id": ""
+            "owner_id": "",
+            id: '',
         }
         );
       }
@@ -75,9 +77,9 @@ export default function AuditPlanningPage() {
   // INSERT_YOUR_CODE
 
   useEffect(() => {
-    getUsers();
+    getPlans();
     // eslint-disable-next-line
-  }, []);
+  }, [isToggled]);
 
 
 

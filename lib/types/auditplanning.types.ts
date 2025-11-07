@@ -16,6 +16,10 @@ export interface Plan {
   buffer_hours: number;
   id?: number | string;
   owner_id?: number | string;
+  created_at?: string;
+  updated_at?: string;
+  owner?: null;
+  code?: string;
 }
 
 export interface EngagementForm {

@@ -20,6 +20,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { useAlert } from "@/context/alert-context";
 import Requests from "@/lib/api";
 import usePlanningStore from "@/store/audit/planningStore";
+import useToggleStore from "@/store/sharedStore";
 import { useCallback, useEffect, useState } from "react";
 
 type Owner = {
@@ -29,9 +30,12 @@ type Owner = {
 
 
 export function AuditPlanForm() {
+  const { toggle } = useToggleStore()
   const { addAlert } = useAlert();
 
   const { currentPlan, setCurrentPlan,isPlanNull } = usePlanningStore()
+  console.log("🚀 ~ AuditPlanForm ~ isPlanNull:", isPlanNull)
+  console.log("🚀 ~ AuditPlanForm ~ currentPlan:", currentPlan)
 
 
   const handleChange = (field: string, value: any) => {
@@ -63,6 +67,7 @@ export function AuditPlanForm() {
   const submitPlan = useCallback(async () => {
     setLoading('submit');
     try {
+      
       const res = await Requests.Audit.createPlan(currentPlan);
       if(res == null){
         addAlert({
@@ -70,14 +75,58 @@ export function AuditPlanForm() {
           title: 'Plan Creation Failed',
           description: 'Failed to create audit plan. Please try again.',
         });
+      }else {
+      addAlert({
+        type: 'success',
+        title: 'Plan Created',
+        description: 'Audit plan created successfully.',
+      });
+      toggle()
       }
-      console.log("🚀 ~ AuditPlanForm ~ res:", res)
     } catch (error) {
       console.error("Error:", error);
     } finally {
       setLoading('');
     }
   }, []);
+
+  const updateCurrentPlan = async () => {
+    console.log("🚀 ~ updateCurrentPlan ~ currentPlan?.id:", currentPlan?.id)
+    if (!currentPlan || currentPlan.id === '' || currentPlan.id === undefined) return;
+    setLoading('submit');
+    try {
+      // Prepare payload by omitting fields: created_at, updated_at, owner, code
+      const {
+        created_at,
+        updated_at,
+        owner,
+        code,
+        id,
+        ...planUpdatePayload
+      } = currentPlan;
+
+      const res = await Requests.Audit.updatePlan(planUpdatePayload, currentPlan.id as string | number);
+
+      if (res == null) {
+        addAlert({
+          type: 'error',
+          title: 'Plan Update Failed',
+          description: 'Failed to update audit plan. Please try again.',
+        });
+      } else {
+        addAlert({
+          type: 'success',
+          title: 'Plan Updated',
+          description: 'Audit plan updated successfully.',
+        });
+        toggle();
+      }
+    } catch (error) {
+      console.error("Error:", error);
+    } finally {
+      setLoading('');
+    }
+  }
 
   useEffect(() => {
     getAllOwners();
@@ -123,7 +172,7 @@ export function AuditPlanForm() {
                     placeholder="Select owner..."
                     items={owners.map(o => ({ itemName: o.name, value: String(o.id) }))}
                     value={String(currentPlan?.owner_id) || ""}
-                    onChange={(val) => handleChange("owner_id", val)}
+                    onChange={(val) => handleChange("owner_id", Number(val))}
                     disabled={loading == 'fetch'}
                     loading={loading == 'fetch'}
                   />
@@ -179,7 +228,9 @@ export function AuditPlanForm() {
 
               {/* Actions */}
               <div className="flex items-center justify-end gap-3 mt-4">
-                <Button onClick={submitPlan} disabled={loading == 'submit'} className={` ${loading == 'submit' ? 'bg-success-muted' : 'bg-primary'} text-white gap-2 flex items-center`}>
+                <Button onClick={
+                  isPlanNull == true ? submitPlan : updateCurrentPlan
+                } disabled={loading == 'submit'} className={` ${loading == 'submit' ? 'bg-success-muted' : 'bg-primary'} text-white gap-2 flex items-center`}>
                   <AiOutlineSave />
                   {isPlanNull ? 'Create Plan': 'Save'} {loading == 'submit' && <Spinner />}
                 </Button>

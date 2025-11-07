@@ -15,6 +15,7 @@ import { Separator } from "@/components/ui/separator";
 import { Textarea } from "@/components/ui/textarea";
 import { useAlert } from "@/context/alert-context";
 import Requests from "@/lib/api";
+import PeriodSelector from "./PeriodSelector";
 
 
 // Constants for demo
@@ -61,7 +62,8 @@ export default function AddEngagementForm() {
     additional_member_ids: [],
     owners: [],
   });
-
+  
+  const [period, setPeriod] = useState({ start: "", end: "" });
 
   const stats = [
     { label: "Total Hours", value: form.estimated_effort_hours || 0 },
@@ -90,14 +92,14 @@ export default function AddEngagementForm() {
       return false;
     }
 
-    if (!form.quarter || form.quarter.trim() === "") {
-      addAlert({
-        title: "Planned quarter is required.",
-        type: "error",
-        duration: 4000,
-      });
-      return false;
-    }
+    // if (!form.quarter || form.quarter.trim() === "") {
+    //   addAlert({
+    //     title: "Planned quarter is required.",
+    //     type: "error",
+    //     duration: 4000,
+    //   });
+    //   return false;
+    // }
 
     if (!form.status || form.status.trim() === "") {
       addAlert({
@@ -156,6 +158,7 @@ export default function AddEngagementForm() {
       owner_id: form.owner_id ? Number(form.owner_id) : undefined,
       member_ids: form.member_ids && form.member_ids.length ? form.member_ids.map(Number) : [],
       additional_member_ids: form.additional_member_ids && form.additional_member_ids.length ? form.additional_member_ids.map(Number) : [],
+      period: `${period.start} - ${period.end}`,
     };
 
     // Remove undefined/null fields except for required nulls
@@ -430,8 +433,12 @@ export default function AddEngagementForm() {
           <MdDateRange size={20} /> Timeline & Status
         </h3>
 
-        <div className="grid grid-cols-2 gap-4">
-          <GlobalSelect
+        {/* <div className="border rounded-xl border-border-muted"> */}
+          <PeriodSelector period={period} setPeriod={(val:any) => setPeriod({ ...period, start: val.start, end: val.end })} />
+        {/* </div> */}
+
+        <div className="grid grid-cols-3 gap-4">
+          {/* <GlobalSelect
             label="Planned Quarter"
             placeholder="Select Planned Quarter"
             items={[
@@ -442,7 +449,7 @@ export default function AddEngagementForm() {
             ]}
             value={form.quarter}
             onChange={(val) => setForm({ ...form, quarter: val })}
-          />
+          /> */}
 
           <div className="space-y-3 mt-2">
             <Label>Status</Label>
@@ -452,7 +459,6 @@ export default function AddEngagementForm() {
                   key={status}
                   size="sm"
                   variant={form.status === status ? "default" : "outline"}
-                  className={form.status === status ? "bg-[#07838F] hover:bg-[#065f68]" : ""}
                   onClick={() => setForm({ ...form, status: status })}
                 >
                   {status}
@@ -461,10 +467,10 @@ export default function AddEngagementForm() {
             </div>
           </div>
 
-          <div className="space-y-3">
+          <div className="space-y-1">
             <Label>Start Date</Label>
             <Input
-              type="datetime-local"
+              type="date"
               value={form.start_at || ""}
               onChange={(e) => setForm({ ...form, start_at: e.target.value })}
               className="w-full"
@@ -472,10 +478,10 @@ export default function AddEngagementForm() {
             <p className="text-xs text-muted-foreground mt-1">Expected commencement date</p>
           </div>
 
-          <div className="space-y-3">
+          <div className="space-y-1">
             <Label>End Date</Label>
             <Input
-              type="datetime-local"
+              type="date"
               value={form.end_at || ""}
               onChange={(e) => setForm({ ...form, end_at: e.target.value })}
               className="w-full"
