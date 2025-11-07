@@ -13,8 +13,8 @@ function getEnv(key: string): string {
 
 export default defineConfig({
   e2e: {
-    baseUrl: getEnv("LOCAL_URL"), // For Local URL
-    // baseUrl: getEnv("STAGING_URL"), // For Staging URL
+    // baseUrl: getEnv("LOCAL_URL"), // For Local URL
+    baseUrl: getEnv("STAGING_URL"), // For Staging URL
     env: {
       E2E_EMAIL: getEnv("E2E_EMAIL"),
       E2E_PASSWORD: getEnv("E2E_PASSWORD")
