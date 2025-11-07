@@ -34,7 +34,7 @@ export default function DataCollection({ percentComplete }: { percentComplete: n
   ];
 
   return (
-    <div className="space-y-4 bg-background border-2 rounded-lg border-border-main p-4">
+    <div className="space-y-4">
       <SmartFramework frameworks={frameworksData} />
       <TabsView />
     </div>
