@@ -294,7 +294,7 @@ const modulesData = [
     icon: <MdPolicy />,
     category: ["Module", "GRC"],
     fullCategoryNames: ["Module", "GRC"],
-    link: "",
+    link: MODULE_URLS.POLICY_MANAGMENT,
     own: false
   },
 ];
