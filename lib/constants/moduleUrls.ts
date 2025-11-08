@@ -27,7 +27,7 @@ export const MODULE_URLS = {
   SUSTAIN_360: '/Insights-Insights-reporting/greensight',
   STAKEHOLDER_ENGAGEMENT: '/Insights-reporting/stakeholder-engagement',
   MATERIALITY_ASSESSMENT: '/Insights-reporting/materiality-assessment',
-  ESG_REPORTING_SUITE: '/Insights-reporting/esg-reporting-suite',
+  ESG_REPORTING_SUITE: '/Insights-reporting/esg-reporting-suite?tab=Framework&previous-report=issb',
   FINANCE_GUARD: '/Insights-reporting/financeguard',
   SDG_IMPACT: '/Insights-reporting/sdg-impact',
 
