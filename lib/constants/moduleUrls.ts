@@ -37,6 +37,7 @@ export const MODULE_URLS = {
 
   // Document Center
   DOC_VAULT: '/Document-Center/docvault',
+  POLICY_MANAGMENT: '/Document-Center/policy-management',
 
   // Green Hub
   GREEN_HUB_MAIN: '/green-shield/main-page',
