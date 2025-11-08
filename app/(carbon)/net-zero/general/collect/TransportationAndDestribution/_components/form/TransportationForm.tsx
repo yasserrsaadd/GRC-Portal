@@ -1,6 +1,5 @@
 "use client";
 
-import { Spinner } from "@/components/ui/spinner";
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -28,6 +27,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { methods, upStreamMethods } from "@/lib/constants/index";
+import { Spinner } from "@/components/ui/spinner";
 
 
 const TransportationAndDistributionForm = ({
@@ -121,7 +121,6 @@ const TransportationAndDistributionForm = ({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [TransportationOrDistribution, activeMethod]);
 
-  // 5. Update reporting year list when factors change
   useEffect(() => {
     if (tdDynamicFactors && typeof tdDynamicFactors === 'object' && 'emission_value_by_year' in tdDynamicFactors) {
       const emissionValueByYear = (tdDynamicFactors as any).emission_value_by_year;
@@ -220,7 +219,6 @@ const TransportationAndDistributionForm = ({
         ))}
       </div>
 
-      {/* Error Display */}
       {tdError && (
         <div className="bg-destructive/10 text-destructive p-4 rounded-lg mt-4">
           <p className="font-semibold">{t("Error")}:</p>
@@ -228,7 +226,6 @@ const TransportationAndDistributionForm = ({
         </div>
       )}
 
-      {/* Form Inputs */}
       <div className="bg-white dark:bg-[var(--bg-elevated)] border-2 p-4 rounded-xl mt-3 relative border-neutral-300">
         {tdLoading && (
           <div className="absolute inset-0 w-full h-full z-10 bg-background/80 flex justify-center items-center">
@@ -238,7 +235,6 @@ const TransportationAndDistributionForm = ({
 
         {activeMethod !== "" && (
           <div className="grid lg:grid-cols-2 gap-4">
-            {/* Asset Select */}
             <div className="space-y-2">
               <Label>{t("Select Assets")}</Label>
               <Select
@@ -260,8 +256,6 @@ const TransportationAndDistributionForm = ({
                 </SelectContent>
               </Select>
             </div>
-
-            {/* Department Select */}
             <div className="space-y-2">
               <Label>{t("Enter Project / Departement ...")}</Label>
               <Select
@@ -288,13 +282,11 @@ const TransportationAndDistributionForm = ({
           </div>
         )}
 
-        {/* Dynamic Form Section */}
         {tdDynamicFactors != null &&
           activeMethod != "" &&
           customFactorValues?.projectIds != undefined &&
           customFactorValues?.companyAssetIds != undefined && (
             <>
-              {/* Actual/Estimate Checkbox */}
               <div className="mt-5 mb-5 space-y-2">
                 <Label>{t("Actual / Estimate data")}</Label>
                 <div className="flex flex-row gap-5 cursor-pointer">
@@ -321,7 +313,6 @@ const TransportationAndDistributionForm = ({
                 </div>
               </div>
 
-              {/* Specificity Selects */}
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4 my-3">
                 <div className="space-y-2">
                   <Label>{t("Source Physical")}</Label>
@@ -384,8 +375,6 @@ const TransportationAndDistributionForm = ({
                   </Select>
                 </div>
               </div>
-
-              {/* Date Pickers */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="space-y-2">
                   <Label>{t("From")}</Label>
@@ -451,8 +440,6 @@ const TransportationAndDistributionForm = ({
                   </Popover>
                 </div>
               </div>
-
-              {/* Dynamic Factor Selects */}
               {Object.entries(tdDynamicFactors)
                 .filter(
                   ([key]) =>

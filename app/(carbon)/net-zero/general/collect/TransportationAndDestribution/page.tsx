@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 
 const TransportationAndDestribution = () => {
   const { t } = useTranslation();
-  const [activeSubTab, setActiveSubTab] = useState("Upstream");
+  const [activeSubTab, setActiveSubTab] = useState<"Upstream" | "Downstream">("Upstream");
 
   const mainTabs = ["Transportation", "Distribution", "Analytics"];
 
@@ -39,11 +39,6 @@ const TransportationAndDestribution = () => {
               </TabsTrigger>
             ))}
           </TabsList>
-          
-          {/* You will also need <TabsContent> components 
-            <TabsContent value="tab1">Content for Tab 1.</TabsContent>
-            <TabsContent value="tab2">Content for Tab 2.</TabsContent>
-          */}
         </Tabs>
       </div>
 

@@ -20,7 +20,6 @@ export default function CollectMultiselectFilter({
   const filterOptions = ["Pending", "Accepted", "Rejected"];
 
   const handleValueSelect = (val: string) => {
-    // Check if `value` is defined, default to empty array if not
     const current = value || [];
     
     setValue(
@@ -36,9 +35,7 @@ export default function CollectMultiselectFilter({
         <Button
           variant="ghost" // Use "ghost" for a button that looks like text
           className={cn(
-            // Base styles from your original component
             "font-semibold text-muted w-full flex justify-center items-center cursor-pointer py-2 text-nowrap",
-            // Dark mode styles from your original component
             "dark:bg-gray-900 dark:text-gray-300 dark:border dark:border-gray-700 rounded-md dark:hover:bg-gray-800 dark:hover:text-gray-200",
             style // Apply the user's custom style prop
           )}
@@ -50,8 +47,6 @@ export default function CollectMultiselectFilter({
 
       <DropdownMenuContent
         className="dark:bg-gray-900 dark:text-gray-300 dark:border dark:border-gray-700"
-        // This prevents the menu from closing every time a user clicks an item,
-        // which is standard behavior for a multi-select filter.
         onCloseAutoFocus={(e) => e.preventDefault()}
       >
         {filterOptions.map((item) => (

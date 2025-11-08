@@ -5,7 +5,6 @@ import { useTranslation } from "react-i18next";
 import { AiOutlineExport } from "react-icons/ai";
 import { CiSearch } from "react-icons/ci";
 
-import { Spinner } from "@/components/ui/spinner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Pagination, PaginationContent, PaginationItem, PaginationNext, PaginationPrevious } from "@/components/ui/pagination";
@@ -15,11 +14,11 @@ import { formatTextFunction } from "@/lib/utils/formatText";
 import axios from "axios";
 import Cookies from "js-cookie";
 import CollectMultiselectFilter from "./CollectMultiselectFilter";
+import { Spinner } from "@/components/ui/spinner";
 
-// Validate required environment variable at module initialization
 const DOCVAULT_BASE_URL = process.env.NEXT_PUBLIC_DOCVAULT_BASE_URL;
 if (!DOCVAULT_BASE_URL) {
-  console.error('NEXT_PUBLIC_DOCVAULT_BASE_URL environment variable is not defined');
+  console.log('NEXT_PUBLIC_DOCVAULT_BASE_URL environment variable is not defined');
 }
 
 export default function ManualTable({
@@ -88,8 +87,6 @@ export default function ManualTable({
   }, [value, search, currentData, filterByStatus, filterBySearch]);
 
   const handleSearchChange = (value: string) => setSearch(value);
-
-  // console.log(sortedData);
 
   const handleDownload = async (evidenceFile: Record<string, string>, index: number) => {
     const fileName = Object.keys(evidenceFile)[0];
@@ -207,7 +204,6 @@ export default function ManualTable({
         </TableCell>
         <TableCell>
           <div className="block mx-auto text-nowrap min-w-36">
-            {/* <p className="">{uom}</p> */}
             {uom &&
               Object.entries(uom).map(([key, value]: [string, any], idx) => (
                 <p className="mt-2" key={idx}>
@@ -218,7 +214,6 @@ export default function ManualTable({
         </TableCell>
         <TableCell>
           <div className="block mx-auto min-w-36 text-nowrap">
-            {/* <p className="">{quantity}</p> */}
             {quantity &&
               Object.entries(quantity).map(([key, value]: [string, any], idx) => (
                 <p className="mt-2" key={idx}>
@@ -268,7 +263,6 @@ export default function ManualTable({
         <TableCell>
           <div className="">
             <p className="w-full">
-              {/* {JSON.stringify(evidenceFile) } */}
               {evidenceKey && evidenceKey?.map((item, idx) => (
                 <Button
                   onClick={() => handleDownload(evidenceFile, index)}
@@ -276,8 +270,10 @@ export default function ManualTable({
                   variant="destructive"
                   disabled={isLoadingDownload[index]}
                 >
-                  <div className="flex ">
-                    {isLoadingDownload[index] ? t("Loading...") : item}
+                  <div className="flex items-center">
+                    {isLoadingDownload[index] ? <Spinner /> : null}
+                    <span className={isLoadingDownload[index] ? "ml-2" : ""}>{item}</span>
+
                   </div>
                 </Button>
               ))}
@@ -287,8 +283,6 @@ export default function ManualTable({
       </TableRow>
     );
   });
-  // The code below was part of your original snippet but outside the .map() loop,
-  // so it remains unchanged.
   const changePage = (page: number) => {
     setCurrentPage(page);
     getTableData("manual", page);
@@ -314,6 +308,7 @@ export default function ManualTable({
                   placeholder="Search by Topic Area or Assessment Question"
                   value={search}
                   onChange={(e) => handleSearchChange(e.target.value)}
+
                   className="pl-10 dark:bg-[var(--bg-inset)] dark:text-[var(--text-primary)] dark:border-[var(--border-default)]"
                 // disabled
                 />
@@ -372,37 +367,37 @@ export default function ManualTable({
                   </Table>
                 </div>
                 <div className="md:flex justify-between mt-5">
-                  <Pagination
-                    className={`flex justify-center mt-5 ${!sortedData?.length ? "hidden" : ""}`}
-                  >
-                    <PaginationContent>
-                      <PaginationItem>
-                        <PaginationPrevious
-                          href="#" // Add href for <a> tag semantics
-                          onClick={(e: React.MouseEvent) => {
-                            e.preventDefault();
-                            data?.pagination?.has_prev && changePage(currentPage - 1);
-                          }}
-                          // Apply visual disabling based on your logic
-                          aria-disabled={!data?.pagination?.has_prev}
-                          className={`rounded-none ${!data?.pagination?.has_prev
-                            ? "pointer-events-none opacity-50"
-                            : "cursor-pointer"
+                    <Pagination
+                      className={`flex justify-center mt-5 ${!sortedData?.length ? "hidden" : ""}`}
+                    >
+                      <PaginationContent>
+                        <PaginationItem>
+                          <PaginationPrevious
+                            href="#" 
+                            onClick={(e: React.MouseEvent) => {
+                              e.preventDefault();
+                              data?.pagination?.has_prev && changePage(currentPage - 1);
+                            }}
+                            aria-disabled={!data?.pagination?.has_prev}
+                            className={`rounded-none ${
+                              !data?.pagination?.has_prev
+                                ? "pointer-events-none opacity-50"
+                                : "cursor-pointer"
                             }`}
-                        />
-                      </PaginationItem>
-                      <PaginationItem>
-                        <PaginationNext
-                          href="#" // Add href for <a> tag semantics
-                          onClick={(e: React.MouseEvent) => {
-                            e.preventDefault();
-                            data?.pagination?.has_next && changePage(currentPage + 1);
-                          }}
-                          // Apply visual disabling based on your logic
-                          aria-disabled={!data?.pagination?.has_next}
-                          className={`rounded-none ${!data?.pagination?.has_next
-                            ? "pointer-events-none opacity-50"
-                            : "cursor-pointer"
+                          />
+                        </PaginationItem>
+                        <PaginationItem>
+                          <PaginationNext
+                            href="#"
+                            onClick={(e: React.MouseEvent) => {
+                              e.preventDefault();
+                              data?.pagination?.has_next && changePage(currentPage + 1);
+                            }}
+                            aria-disabled={!data?.pagination?.has_next}
+                            className={`rounded-none ${
+                              !data?.pagination?.has_next
+                                ? "pointer-events-none opacity-50"
+                                : "cursor-pointer"
                             }`}
                         />
                       </PaginationItem>
