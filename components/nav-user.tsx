@@ -20,7 +20,6 @@ import { CurrentUser } from '@/lib/types/user.types';
 import { motion } from 'framer-motion';
 import { BadgeCheck, Bell, LogOut, Sparkles } from 'lucide-react';
 import { useRouter } from 'next/navigation';
-import { useState } from 'react';
 import { IoSettingsOutline } from 'react-icons/io5';
 
 export function NavUser({
@@ -28,7 +27,7 @@ export function NavUser({
 }: {
   user: CurrentUser | null;
 }) {
-  const [isSuperAdmin, setIsSuperAdmin] = useState(user?.roles.some(role => role.name === "Platform Admin") || false);
+  const isSuperAdmin = user?.roles?.some((role) => role.name === 'Platform Admin') ?? false;
   // const [isCompanyAdmin, setIsCompanyAdmin] = useState(false);
   const router = useRouter();
   return (

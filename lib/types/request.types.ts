@@ -30,6 +30,7 @@ import type Sustain360 from "../api/sustain360";
 import type SustainableSupplyChain from "../api/sustainable-supply-chain";
 import type Task from "../api/task";
 import TimeTracking from "../api/time-tracking";
+import type PolicyManagement from "../api/policy-management";
 
 export interface IRequests {
     Auth: Auth;
@@ -64,4 +65,5 @@ export interface IRequests {
     EmissionFactorSearch: EmissionFactorSearch;
     Audit: Audit;
     TimeTracking: TimeTracking;
+    PolicyManagement: PolicyManagement;
 }
