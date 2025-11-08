@@ -1106,10 +1106,14 @@ export default function ManualForm({
                           onInputChange={(key: string, value: any) =>
                             handleInputChange(key, value, "quantityKeys")
                           }
+                          handleInputChange={(key: string, value: any) =>
+                            handleInputChange(key, value, "quantityKeys")
+                          }
                           title="Add Quantity"
                           item="quantityKeys"
                           inputValues={inputValues}
                           customFactors={dataByActivity}
+                          initialValues={inputValues?.quantityKeys || {}}
                         />
                         <DialogFooter>
                           <Button
@@ -1362,10 +1366,14 @@ export default function ManualForm({
                           <DialogTitle>Add Additional Payload</DialogTitle>
                         </DialogHeader>
                         <ManualInputPopUp
+                          data={dataByActivity?.[0]?.additionalPayload}
                           opened={isPayloadModalOpen}
                           close={() => setIsPayloadModalOpen(false)}
                           handleSaveAdditionalPayload={handleSaveAdditionalPayload}
                           t={t}
+                          onInputChange={(key: string, value: any) =>
+                            handleInputChange(key, value, "additional_payload")
+                          }
                           handleInputChange={(key: string, value: any) =>
                             handleInputChange(key, value, "additional_payload")
                           }
@@ -1373,6 +1381,7 @@ export default function ManualForm({
                           item="additional_payload"
                           inputValues={inputValues}
                           customFactors={dataByActivity}
+                          initialValues={inputValues?.additional_payload || {}}
                         />
                         <DialogFooter>
                           <Button
