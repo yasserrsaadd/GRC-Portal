@@ -1,6 +1,6 @@
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
-import {Stars} from "@/public/assets/icons"
+import { Stars } from "@/public/assets/icons"
 
 export interface FrameworkCard {
   id: string;
@@ -24,10 +24,10 @@ export const SmartFramework: React.FC<SmartFrameworkProps> = ({
       className='rounded-3xl bg-accent border border-primary p-4 shadow-sm'
     >
       {/* Header */}
-        <div className="flex items-center gap-2 mb-4">
-          <Stars />
-          <h2 className="text-2xl font-bold text-text">Choose your Framework</h2>
-        </div>
+      <div className="flex items-center gap-2 mb-4">
+        <Stars />
+        <h2 className="text-2xl font-bold text-text">Choose your Framework</h2>
+      </div>
 
       {/* Framework Cards Grid */}
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
@@ -65,9 +65,9 @@ export const SmartFramework: React.FC<SmartFrameworkProps> = ({
                 </p>
                 <p className="text-xs text-muted-foreground">{framework.requirements}</p>
               </div>
-                    <Button variant="outline" className="mt-6 w-full">
-        Start New Report
-      </Button>
+              <Button variant="outline" className="mt-6 w-full">
+                Start New Report
+              </Button>
             </div>
           </div>
         ))}
