@@ -22,7 +22,6 @@ export default function AuditPlanningPage() {
   const { currentPlan, setCurrentPlan, setIsPlanNull } = usePlanningStore()
   const { isToggled } = useToggleStore()
 
-  const planId = 1
 
 
   const [plans, setPlans] = useState<Array<Plan>>([]);
@@ -33,7 +32,8 @@ export default function AuditPlanningPage() {
     setLoading(true);
     try {
       const res = await Requests.Audit.generalGet('plans');
-      if(res != null){
+      console.log("🚀 ~ getPlans ~ res:", res)
+      if(res.plans.length > 0){
         setPlans(res.plans);
         setCurrentPlan(res.plans[0]);
 
@@ -144,7 +144,7 @@ export default function AuditPlanningPage() {
 
             <div className="flex items-center gap-2">
               <SimpleModal leftIcon={<BsStars size={20} />} aiDesign buttonName={"AI Insights"}>
-                <AiPlanningInsight planId={planId} refetchData={() => { }} />
+                <AiPlanningInsight />
               </SimpleModal>
               <Button className="bg-bg-1 border-2 border-border-muted">Duplicate Plan</Button>
 
@@ -159,7 +159,7 @@ export default function AuditPlanningPage() {
             <CapacityPlanning />
 
 
-            <EngagementsTable planId={planId} />
+            <EngagementsTable />
 
 
             <GlobalAccordion leftIcon={<FaRegCheckSquare size={20} />} withBorder="border-2 border-border-strong rounded-xl p-2 " title="Quality Control Checklist">

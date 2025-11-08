@@ -34,6 +34,7 @@ export function AuditPlanForm() {
   const { addAlert } = useAlert();
 
   const { currentPlan, setCurrentPlan,isPlanNull } = usePlanningStore()
+  console.log("🚀 ~ AuditPlanForm ~ currentPlan:", currentPlan)
 
   const handleChange = (field: string, value: any) => {
     if (!currentPlan) return;
@@ -112,7 +113,6 @@ export function AuditPlanForm() {
   }, [currentPlan, addAlert, toggle]);
 
   const updateCurrentPlan = async () => {
-    console.log("🚀 ~ updateCurrentPlan ~ currentPlan?.id:", currentPlan?.id)
     if (!currentPlan || currentPlan.id === '' || currentPlan.id === undefined) return;
     setLoading('submit');
     try {
@@ -198,8 +198,8 @@ export function AuditPlanForm() {
                     label="Plan Owner"
                     placeholder="Select owner..."
                     items={owners.map(o => ({ itemName: o.name, value: String(o.id) }))}
-                    value={String(currentPlan?.owner?.id)}
-                    onChange={(val) => handleChange("owner", {id: val})}
+                    value={String(currentPlan?.owner?.id) || ''}
+                    onChange={(val) => handleChange("owner", {id: Number(val)})}
                     disabled={loading == 'fetch'}
                     loading={loading == 'fetch'}
                   />
