@@ -86,19 +86,19 @@ const MitigationStrategyLibrary = ({openAssessment}: {openAssessment: ()=> void}
         </div>
         <div className=" border rounded-lg p-4">
           <div className="text-xs mb-1">Avg Effectiveness</div>
-          <div className="text-2xl font-bold text-teal-600">
+          <div className="text-2xl font-bold text-primary">
             {(controls.reduce((sum, c) => sum + c.effectiveness, 0) / controls.length).toFixed(1)}
           </div>
         </div>
         <div className=" border rounded-lg p-4">
           <div className="text-xs mb-1">Total Linked Risks</div>
-          <div className="text-2xl font-bold text-orange-600">
+          <div className="text-2xl font-bold text-danger">
             {controls.reduce((sum, c) => sum + c.risks, 0)}
           </div>
         </div>
         <div className=" border rounded-lg p-4">
           <div className="text-xs mb-1">Highly Effective (4-5)</div>
-          <div className="text-2xl font-bold text-green-600">
+          <div className="text-2xl font-bold text-success">
             {controls.filter(c => c.effectiveness >= 4).length}
           </div>
         </div>
