@@ -12,6 +12,8 @@ export interface FrameworkCard {
   coverage: number;
   requirements: string;
   color?: string;
+  reportId?: string;
+  frameworkName?: string;
 }
 
 export interface SmartFrameworkProps {
@@ -23,19 +25,24 @@ export const SmartFramework: React.FC<SmartFrameworkProps> = ({
 }) => {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const selectedFramework = searchParams.get('report') || searchParams.get('previous-report') || 'ISSB';
 
-  const handleContinueReport = (frameworkId: string) => {
+
+
+  const handleContinueReport = (framework: FrameworkCard) => {
     const params = new URLSearchParams(searchParams.toString());
     params.delete('report');
-    params.set('previous-report', frameworkId);
+    // استخدم reportId لو موجود، وإلا استخدم id
+    const reportId = framework.reportId || framework.id;
+    params.set('previous-report', reportId);
     router.push(`?${params.toString()}`, { scroll: false });
   };
 
-  const handleStartNewReport = (frameworkId: string) => {
+  const handleStartNewReport = (framework: FrameworkCard) => {
     const params = new URLSearchParams(searchParams.toString());
     params.delete('previous-report');
-    params.set('report', frameworkId);
+    // استخدم frameworkName لو موجود للـ new report، وإلا استخدم id
+    const frameworkName = framework.frameworkName || framework.id;
+    params.set('report', frameworkName);
     router.push(`?${params.toString()}`, { scroll: false });
   };
 
@@ -88,13 +95,13 @@ export const SmartFramework: React.FC<SmartFrameworkProps> = ({
               <div className='flex justify-between max-w-full mt-4 gap-2'>
                 <Button
                   variant="outline"
-                  onClick={() => handleContinueReport(framework.id)}
+                  onClick={() => handleContinueReport(framework)}
                 >
                   Continue Report
                 </Button>
                 <Button
                   variant="outline"
-                  onClick={() => handleStartNewReport(framework.id)}
+                  onClick={() => handleStartNewReport(framework)}
                 >
                   Start New Report
                 </Button>
