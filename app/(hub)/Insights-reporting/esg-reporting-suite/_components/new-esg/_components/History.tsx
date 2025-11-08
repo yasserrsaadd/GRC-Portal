@@ -12,6 +12,7 @@ import {
 import Requests from "@/lib/api";
 import { Filter } from "@/public/assets/icons";
 import ReportCard from "../../../_components/LastReport/ReportCard";
+import { Spinner } from "@/components/ui/spinner";
 
 
 const History = () => {
@@ -157,7 +158,7 @@ const History = () => {
           </div>
           {loading ? (
             <div className="flex items-center justify-center">
-              <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-[#29919B]"></div>
+              <Spinner className="size-8" />
             </div>
           ) : (
             <div>
