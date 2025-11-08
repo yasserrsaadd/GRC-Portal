@@ -24,13 +24,19 @@ const TransportationAndDestribution = () => {
 
       <div>
         <Tabs className="mt-5 bg-white dark:bg-[var(--bg-elevated)] border-2 border-border-subtle gap-5 py-3 px-6 mb-6 rounded-lg" value={activeMainTab} onValueChange={setActiveMainTab} defaultValue={mainTabs[0]}>
-          <TabsList className="w-full grid lg:grid-cols-3 h-auto gap-4 justify-center">
+          <TabsList className="w-full bg-transparent grid lg:grid-cols-3 h-auto gap-4 justify-center">
             {mainTabs.map((tabName) => (
               <TabsTrigger 
                 className="w-full 
-                    data-[state=active]:border-l-primary data-[state=active]:border-s-6 
-                    data-[state=active]:bg-[var(--bg-brand-light)] dark:data-[state=active]:bg-[var(--brand-800)] 
-                    data-[state=active]:border-y-transparent data-[state=active]:border-r-transparent
+                    transition-colors duration-200
+                    data-[state=active]:border-l-6 
+                    data-[state=active]:border-r-0 
+                    data-[state=active]:border-b-0 
+                    data-[state=active]:border-primary 
+                    data-[state=active]:bg-primary-muted/20 
+                    dark:data-[state=active]:bg-[var(--brand-800)] 
+                    data-[state=active]:border-t-0 
+                    data-[state=active]:border-r-transparent
                     hover:bg-gray-100 dark:hover:bg-neutral-700
                     border-gray-200 text-lg font-bold 
                     text-text-muted dark:text-white py-4 px-2" 
@@ -53,11 +59,11 @@ const TransportationAndDestribution = () => {
             role="tablist"
           >
             <Button
-              className={`text-xl bg-white font-bold border-border-subtle p-6 rounded-xl flex items-center justify-center gap-2 transition-colors duration-200
+              className={`text-xl bg-white font-bold border-border-subtle p-6 rounded-xl flex items-center justify-center gap-2 transition-colors duration-200 
                     ${
                       "Upstream" === activeSubTab
                         ? "bg-primary text-white hover:bg-primary"
-                        : "hover:bg-gray-100 border-2 bg-white dark:bg-primary-muted dark:hover:bg-neutral-800"
+                        : "text-black hover:bg-gray-100 border-2 bg-white dark:bg-primary-muted dark:hover:bg-neutral-800"
                     }
                     `}
               onClick={() => setActiveSubTab("Upstream")}
@@ -69,11 +75,11 @@ const TransportationAndDestribution = () => {
             </Button>
 
             <Button
-              className={`text-xl font-bold bg-white border-border-subtle p-6 rounded-xl flex items-center justify-center gap-2 transition-colors duration-200
+              className={`text-xl font-bold bg-white border-border-subtle p-6 rounded-xl flex items-center justify-center gap-2 transition-colors duration-200 
                     ${
                       "Downstream" === activeSubTab
                         ? "bg-primary text-white hover:bg-primary"
-                        : "hover:bg-gray-100 border-2 bg-white dark:bg-primary-muted dark:hover:bg-neutral-800"
+                        : "text-black hover:bg-gray-100 border-2 bg-white dark:bg-primary-muted dark:hover:bg-neutral-800"
                     }
                     `}
               onClick={() => setActiveSubTab("Downstream")}

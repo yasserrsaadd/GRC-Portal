@@ -81,14 +81,14 @@ export default function CollectView() {
     fetchDepartments();
     fetchItemSpecificities();
     fetchManualRecords();
-  }, []); // Remove function dependencies to prevent infinite loop
+  }, []);
 
   return (
     <div className="bg-[var(--bg-section)] font-inter dark:bg-[var(--bg-elevated)] dark:text-[var(--text-primary)]">
       <Tabs
         className=""
         defaultValue={activeTab || "manual-input"}
-        onValueChange={setActiveTab} // Prop renamed from 'onChange'
+        onValueChange={setActiveTab}
       >
         <TabsList
           className="w-full gap-6 mb-6 block h-auto md:flex md:justify-around text-muted py-3 overflow-hidden bg-white dark:bg-[var(--bg-elevated)] border-none"
@@ -113,7 +113,7 @@ export default function CollectView() {
                 : " border-none"
               } 
             py-3 font-semibold hover:bg-transparent hover:opacity-100 mx-4
-            data-[state=active]:shadow-none data-[state=active]:bg-transparent`} // Added to override default shadcn active styles
+            data-[state=active]:shadow-none data-[state=active]:bg-transparent`} 
           >
             {t("Batch Inputs")} {" "}
           </TabsTrigger>
@@ -122,15 +122,15 @@ export default function CollectView() {
             value="AIDataDriven"
             className={`text-lg mx-auto bg-gray-300 
               ${activeTab == "AIDataDriven"
-                ? "bg-gradient-to-r font-bold from-[var(--warning-50)] via-[var(--blue-50)] to-[var(--success-50)] text-[var(--text-primary)]"
-                : "border-none"
+                ? "bg-gradient-to-r font-bold from-warning/30 via-info/30 to-success/30 text-accent-foreground"
+                : " border-none "
               } font-semibold rounded-lg hover:bg-gray-300 hover:opacity-100 border-none mx-4
-              data-[state=active]:shadow-none`} // Added to override default shadcn active styles
+              data-[state=active]:shadow-none`}
           >
             <p>
               {t("AI Data-Driven")}{" "}
               {activeTab == "AIDataDriven" && (
-                <span className="text-[7px] text ml-1 bg-[var(--warning-600)] p-1 rounded-full text-[var(--text-on-accent)]">
+                <span className="text-[7px] text ml-1 bg-warning p-1 rounded-full text-accent">
                   Setup Required
                 </span>
               )}
@@ -145,7 +145,7 @@ export default function CollectView() {
                 : " border-none"
               } 
               py-3 font-semibold hover:bg-transparent hover:opacity-100 mx-4
-              data-[state=active]:shadow-none data-[state=active]:bg-transparent`} // Added to override default shadcn active styles
+              data-[state=active]:shadow-none data-[state=active]:bg-transparent`} 
           >
             {t("Transportation and Distribution")}{" "}
           </TabsTrigger>
