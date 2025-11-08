@@ -43,7 +43,7 @@ export default function Scopes({
                     key={scopeObj.scope}
                     value={scopeObj.scope}
                     className={
-                      "font-bold bg-white flex items-center justify-center border-0 text-base rounded-none shadow-none text-muted data-[state=active]:text-primary data-[state=active]:border-b-2 data-[state=active]:border-primary data-[state=active]:bg-white dark:data-[state=active]:bg-[var(--bg-inset)]"
+                      "font-bold bg-white flex items-center justify-center border-0 text-base rounded-none shadow-none text-muted-foreground data-[state=active]:text-primary data-[state=active]:border-b-2 data-[state=active]:border-primary data-[state=active]:bg-white dark:data-[state=active]:bg-[var(--bg-inset)]"
                     }
                   >
                     <div className="flex items-center justify-center gap-2">

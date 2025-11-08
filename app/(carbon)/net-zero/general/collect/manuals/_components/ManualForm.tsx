@@ -1366,13 +1366,14 @@ export default function ManualForm({
                           close={() => setIsPayloadModalOpen(false)}
                           handleSaveAdditionalPayload={handleSaveAdditionalPayload}
                           t={t}
-                          handleInputChange={(key: string, value: any) =>
+                          onInputChange={(key: string, value: any) =>
                             handleInputChange(key, value, "additional_payload")
                           }
                           title="Add Additional Payload"
                           item="additional_payload"
                           inputValues={inputValues}
                           customFactors={dataByActivity}
+                          data={dataByActivity?.[0]?.additionalPayload}
                         />
                         <DialogFooter>
                           <Button

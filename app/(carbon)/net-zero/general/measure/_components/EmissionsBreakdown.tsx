@@ -64,7 +64,7 @@ export default function EmissionsBreakdownView({
       label: t("Assets"),
       icon: (
         <BreakdownAssetIcon
-          color={activeTab === "Assets" ? "var(--primary)" : "var(--text-muted)"}
+          color={activeTab === "Assets" ? "var(--color-primary)" : "var(--text-muted)"}
         />
       ),
       component: (
@@ -80,7 +80,7 @@ export default function EmissionsBreakdownView({
       label: t("Scopes"),
       icon: (
         <BreakdownScopesIcon
-          color={activeTab === "Scopes" ? "var(--primary)" : "var(--text-muted)"}
+          color={activeTab === "Scopes" ? "var(--color-primary)" : "var(--text-muted)"}
         />
       ),
       component: (
@@ -96,7 +96,7 @@ export default function EmissionsBreakdownView({
       label: t("Countries"),
       icon: (
         <BreakdownCountriesIcon
-          color={activeTab === "Countries" ? "var(--primary)" : "var(--text-muted)"}
+          color={activeTab === "Countries" ? "var(--color-primary)" : "var(--text-muted)"}
         />
       ),
       component: (
@@ -112,7 +112,7 @@ export default function EmissionsBreakdownView({
       label: t("Sites"),
       icon: (
         <BreakdownSitesIcon
-          color={activeTab === "Sites" ? "var(--primary)" : "var(--text-muted)"}
+          color={activeTab === "Sites" ? "var(--color-primary)" : "var(--text-muted)"}
         />
       ),
       component: (
@@ -128,7 +128,7 @@ export default function EmissionsBreakdownView({
       label: t("Tier 2 Factor"),
       icon: (
         <BreakdownTier2Icon
-          color={activeTab === "Tier 2 Factor" ? "var(--primary)" : "var(--text-muted)"}
+          color={activeTab === "Tier 2 Factor" ? "var(--color-primary)" : "var(--text-muted)"}
         />
       ),
       component: (
@@ -151,7 +151,7 @@ export default function EmissionsBreakdownView({
               value={tab.value}
               className="
                 font-bold bg-white flex items-center justify-center
-                border-0 text-base text-muted rounded-none px-2 py-3
+                border-0 text-base text-muted-foreground rounded-none px-2 py-3
                 data-[state=active]:text-primary data-[state=active]:border-b-2 
                 data-[state=active]:border-primary data-[state=active]:bg-white
                 data-[state=active]:shadow-none
