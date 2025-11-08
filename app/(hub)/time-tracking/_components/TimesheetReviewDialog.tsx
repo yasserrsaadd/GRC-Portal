@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import {
   Dialog,
@@ -7,7 +8,7 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
-import LoadingSpinner from '@/components/ui/LoadingSpinner';
+import { Spinner } from '@/components/ui/spinner';
 import {
   Select,
   SelectContent,
@@ -25,8 +26,7 @@ import {
 } from '@/components/ui/table';
 import { useAlert } from '@/context/alert-context';
 import Requests from '@/lib/api';
-import { DailyHoursRow, Log } from '@/lib/types/timetracking.types';
-import { useEffect, useState } from 'react';
+import type { DailyHoursRow, Log } from '@/lib/types/timetracking.types';
 import { SELECT_CONTENT_CLASS, SELECT_ITEM_CLASS } from './timeTrackingStyles';
 
 interface TimesheetReviewDialogProps {
@@ -77,7 +77,7 @@ function TimesheetReviewDialog({
       weekStart.setDate(sunday.getDate() - 6); // Mon = Sun -6
 
       const dates: string[] = [];
-      let current = new Date(weekStart);
+      const current = new Date(weekStart);
       while (current <= sunday) {
         dates.push(current.toISOString().split('T')[0]);
         current.setDate(current.getDate() + 1);
@@ -259,7 +259,7 @@ function TimesheetReviewDialog({
           <div className="w-full">
             {isLoadingTimesheet ? (
               <div className="flex items-center justify-center py-10">
-                <LoadingSpinner />
+                <Spinner />
               </div>
             ) : (
               <div className="border border-border-muted rounded-lg overflow-x-auto">

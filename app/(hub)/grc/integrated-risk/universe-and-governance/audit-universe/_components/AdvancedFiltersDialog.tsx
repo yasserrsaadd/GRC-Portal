@@ -1,5 +1,6 @@
 "use client";
 
+import { Filter } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -14,7 +15,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Filter } from "lucide-react";
 
 interface AdvancedFiltersDialogProps {
   open: boolean;

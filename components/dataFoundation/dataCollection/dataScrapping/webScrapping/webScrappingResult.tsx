@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
@@ -9,7 +10,6 @@ import {
     TableRow,
 } from "@/components/ui/table";
 import { useAlert } from "@/context/alert-context";
-import { useEffect, useState } from "react";
 
 const WebScrappingResult = () => {
   const { addAlert } = useAlert();

@@ -73,31 +73,7 @@ const MitigationStrategyLibrary = ({openAssessment}: {openAssessment: ()=> void}
       </div>
 
       {/* ESG Tags Info Box */}
-      <div className="border rounded-lg p-4">
-        <div className="flex items-center justify-between mb-3">
-          <span className="text-sm font-medium">Cross-Cutting ESG Tags:</span>
-          <div className="flex gap-2">
-            <button className="px-3 py-1 text-xs rounded border-2 border-teal-300 bg-teal-50 text-teal-700 font-medium hover:bg-teal-100 transition-colors">
-              All Controls
-            </button>
-            <button className="px-3 py-1 text-xs rounded border border-gray-300 text-gray-600 hover:bg-gray-50 flex items-center gap-1 transition-colors">
-              <span className="w-2 h-2 rounded-full bg-green-500"></span>
-              Environmental (E)
-            </button>
-            <button className="px-3 py-1 text-xs rounded border border-gray-300 text-gray-600 hover:bg-gray-50 flex items-center gap-1 transition-colors">
-              <span className="w-2 h-2 rounded-full bg-blue-500"></span>
-              Social (S)
-            </button>
-            <button className="px-3 py-1 text-xs rounded border border-gray-300 text-gray-600 hover:bg-gray-50 flex items-center gap-1 transition-colors">
-              <span className="w-2 h-2 rounded-full bg-purple-500"></span>
-              Governance (G)
-            </button>
-          </div>
-        </div>
-        <div className="text-xs text-gray-500">
-          💡 <strong>Hybrid Approach:</strong> ESG appears as both a dedicated category (for pure sustainability controls) and as cross-cutting tags (any control can be tagged E, S, or G)
-        </div>
-      </div>
+
 
               {/* Controls Table */}
         <ControlTable />
@@ -110,19 +86,19 @@ const MitigationStrategyLibrary = ({openAssessment}: {openAssessment: ()=> void}
         </div>
         <div className=" border rounded-lg p-4">
           <div className="text-xs mb-1">Avg Effectiveness</div>
-          <div className="text-2xl font-bold text-teal-600">
+          <div className="text-2xl font-bold text-primary">
             {(controls.reduce((sum, c) => sum + c.effectiveness, 0) / controls.length).toFixed(1)}
           </div>
         </div>
         <div className=" border rounded-lg p-4">
           <div className="text-xs mb-1">Total Linked Risks</div>
-          <div className="text-2xl font-bold text-orange-600">
+          <div className="text-2xl font-bold text-danger">
             {controls.reduce((sum, c) => sum + c.risks, 0)}
           </div>
         </div>
         <div className=" border rounded-lg p-4">
           <div className="text-xs mb-1">Highly Effective (4-5)</div>
-          <div className="text-2xl font-bold text-green-600">
+          <div className="text-2xl font-bold text-success">
             {controls.filter(c => c.effectiveness >= 4).length}
           </div>
         </div>

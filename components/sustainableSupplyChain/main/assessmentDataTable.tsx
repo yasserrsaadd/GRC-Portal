@@ -1,3 +1,8 @@
+import Link from 'next/link';
+import { useEffect, useState } from 'react';
+import { CiShare2 } from 'react-icons/ci';
+import { FaRegEdit } from 'react-icons/fa';
+import { IoEyeOutline } from 'react-icons/io5';
 import {
   Table,
   TableBody,
@@ -6,11 +11,6 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import Link from 'next/link';
-import { useEffect, useState } from 'react';
-import { CiShare2 } from 'react-icons/ci';
-import { FaRegEdit } from 'react-icons/fa';
-import { IoEyeOutline } from 'react-icons/io5';
 
 const AssessmentDataTable = ({refetch}:{refetch: boolean}) => {
     const [loading, setLoading] = useState(false);

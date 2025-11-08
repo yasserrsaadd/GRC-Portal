@@ -1,9 +1,8 @@
 'use client';
-import { ScreeningCardTypes } from '@/lib/types/ddiligence.types';
 import { useState } from 'react';
 import { IoMdCheckmark } from 'react-icons/io';
-import { MdKeyboardArrowUp } from 'react-icons/md';
-import { MdKeyboardArrowDown } from 'react-icons/md';
+import { MdKeyboardArrowDown, MdKeyboardArrowUp } from 'react-icons/md';
+import type { ScreeningCardTypes } from '@/lib/types/ddiligence.types';
 
 interface ScreeningCardProps {
   card: ScreeningCardTypes;

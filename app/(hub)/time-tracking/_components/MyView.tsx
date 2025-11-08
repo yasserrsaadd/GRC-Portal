@@ -1,16 +1,14 @@
 import { TimeTrackingProvider } from '@/context/TimeTrackingContext';
 import LogTimeEntry from './LogTimeEntry';
-import MyTimesheet from './MyTimesheet';
 import MyTimeSummary from './MyTimeSummary';
+import MyTimesheet from './MyTimesheet';
 
 function MyView() {
   return (
     <TimeTrackingProvider>
-      <div className="pt-8">
-        <LogTimeEntry />
-        <MyTimesheet />
-        <MyTimeSummary />
-      </div>
+      <LogTimeEntry />
+      <MyTimesheet />
+      <MyTimeSummary />
     </TimeTrackingProvider>
   );
 }

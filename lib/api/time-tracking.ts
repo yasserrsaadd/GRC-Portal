@@ -1,4 +1,4 @@
-import { EntryData } from '../types/timetracking.types';
+import type { EntryData } from '../types/timetracking.types';
 import Request from './request';
 
 class TimeTracking {
@@ -44,6 +44,11 @@ class TimeTracking {
 
   async exportLogs() {
     const response = await Request.get('/time-tracking/export');
+    return response.data;
+  }
+
+  async getUtilization(params?: { from?: string; to?: string }) {
+    const response = await Request.get('/decision-sight/time-tracking/utilization', params);
     return response.data;
   }
 }

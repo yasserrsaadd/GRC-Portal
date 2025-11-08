@@ -6,7 +6,7 @@ import {
   TableRow
 } from "@/components/ui/table";
 import { AuditUniverseRow } from "./AuditUniverseRow";
-import { AuditEntity } from "./types";
+import type { AuditEntity } from "./types";
 
 interface AuditUniverseTableProps {
   data: AuditEntity[];

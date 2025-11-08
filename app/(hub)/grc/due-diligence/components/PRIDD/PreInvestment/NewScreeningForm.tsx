@@ -1,5 +1,11 @@
 'use client';
 
+import { zodResolver } from '@hookform/resolvers/zod';
+import { Check } from 'lucide-react';
+import React, { useState } from 'react';
+import { Controller, FormProvider, useForm } from 'react-hook-form';
+import { IoMdCheckmark } from 'react-icons/io';
+import * as z from 'zod';
 import { Button } from '@/components/common';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Input } from '@/components/ui/input';
@@ -13,12 +19,6 @@ import {
 } from '@/components/ui/select';
 import { useAlert } from '@/context/alert-context';
 import { AiAnalysis, ESGAnalysis, excludedSectors } from '@/data/DueDiligence';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { Check } from 'lucide-react';
-import React, { useState } from 'react';
-import { Controller, FormProvider, useForm } from 'react-hook-form';
-import { IoMdCheckmark } from 'react-icons/io';
-import * as z from 'zod';
 import UploadEvidence from '../../common/UploadEvidence';
 import {
   INPUT_CLASS,

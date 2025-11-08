@@ -1,138 +1,199 @@
 'use client'
 import { useCallback, useEffect, useState } from "react";
 import { AiFillCheckSquare, AiFillWarning, AiOutlineTeam } from "react-icons/ai";
-import { BiSave } from "react-icons/bi";
 import { CgFileDocument } from "react-icons/cg";
 import { MdDateRange } from "react-icons/md";
 import { PiTargetBold } from "react-icons/pi";
 
 // shadcn/ui imports
-import { Input } from "@/components/common";
 import GlobalSelect from "@/components/globalSelect/GlobalSelect";
+import { MultiSelect } from "@/components/Multiselect";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
 import { Textarea } from "@/components/ui/textarea";
+import { useAlert } from "@/context/alert-context";
 import Requests from "@/lib/api";
-import { EngagementForm } from "@/lib/types/auditplanning.types";
-
-interface AuditEngagementModalProps {
-  planId?: string | number;
-  refetchEngDataFn?: () => void;
-}
+import PeriodSelector from "./PeriodSelector";
 
 
-const formatDate = (date: string) => {
-  if (!date) return "";
-  const d = new Date(date);
-  const month = String(d.getMonth() + 1).padStart(2, "0");
-  const day = String(d.getDate()).padStart(2, "0");
-  const year = d.getFullYear();
-  return `${month}/${day}/${year}`;
+// Constants for demo
+const DUMMY_ID = "ENG-2025-04";
+
+type Owner = {
+  id: string;
+  name: string;
 };
 
-export default function AddEngagementForm({
-  planId,
-  refetchEngDataFn,
-}: AuditEngagementModalProps) {
-  const [owners, setOwners] = useState([]);
+
+
+export default function AddEngagementForm() {
+  const { addAlert } = useAlert();
+
+  // Get plan ID from URL query string
+  const searchParams = typeof window !== "undefined" ? new URLSearchParams(window.location.search) : null;
+  const planIdFromUrl = searchParams ? searchParams.get("planId") : null;
+
+  const [owners, setOwners] = useState<Owner[]>([]);
   const [loading, setLoading] = useState(false);
 
-  const [form, setForm] = useState<EngagementForm>({
-    engagementName: "",
-    engagementType: "",
-    engagementObjective: "",
-    engagementScope: "",
-    teamLead: "",
-    processOwner: "",
-    teamMembers: [],
-    additionalResources: [],
-    estimatedHours: 0,
-    teamSize: 0,
-    riskCategory: "",
-    priorityLevel: "",
-    riskRationale: "",
-    plannedQuarter: "",
-    currentStatus: "",
-    plannedStartDate: null,
-    plannedEndDate: null,
-    strategicAlignment: "",
-    additionalNotes: "",
+  // Updated form state to use correct API prop names for mapping
+  const [form, setForm] = useState<any>({
+    name: "",
+    scope: "",
+    objectives: "",
+    kris: "",
+    notes: "",
+    risk_category: "",
+    risk_rationale: "",
+    annual_hours_per_resource: 0,
+    estimated_effort_hours: 0,
+    actual_effort_hours: 0,
+    priority: "",
+    quarter: "",
+    status: "",
+    start_at: "",
+    end_at: "",
+    auditor_id: "",
+    owner_ids: [],
+    member_ids: [],
+    additional_member_ids: [],
+    owners: [],
   });
-
-  const [errors, setErrors] = useState({});
+  
+  const [period, setPeriod] = useState({ start: "", end: "" });
 
   const stats = [
-    { label: "Total Hours", value: form.estimatedHours },
+    { label: "Total Hours", value: form.estimated_effort_hours || 0 },
     { label: "Est. Cost", value: 0 },
     { label: "Evaluation (weeks)", value: 0 },
     { label: "Plan Capacity", value: "0.0%" },
   ];
 
   const validate = () => {
-    const newErrors = {};
-    // if (!form.engagementName) newErrors.engagementName = "Engagement Name is required";
-    setErrors(newErrors);
-    return Object.keys(newErrors).length === 0;
+    // Validate required fields for API per the errors in the screenshot:
+    if (!form.risk_category || form.risk_category.trim() === "") {
+      addAlert({
+        title: "Risk category is required.",
+        type: "error",
+        duration: 4000,
+      });
+      return false;
+    }
+
+    if (!form.priority || form.priority.trim() === "") {
+      addAlert({
+        title: "Priority is required.",
+        type: "error",
+        duration: 4000,
+      });
+      return false;
+    }
+
+    // if (!form.quarter || form.quarter.trim() === "") {
+    //   addAlert({
+    //     title: "Planned quarter is required.",
+    //     type: "error",
+    //     duration: 4000,
+    //   });
+    //   return false;
+    // }
+
+    if (!form.status || form.status.trim() === "") {
+      addAlert({
+        title: "Status is required.",
+        type: "error",
+        duration: 4000,
+      });
+      return false;
+    }
+
+    // Dates must be present and valid (non-empty, not just whitespace)
+    if (!form.start_at || form.start_at.trim() === "") {
+      addAlert({
+        title: "Start date is required.",
+        type: "error",
+        duration: 4000,
+      });
+      return false;
+    }
+    if (!form.end_at || form.end_at.trim() === "") {
+      addAlert({
+        title: "End date is required.",
+        type: "error",
+        duration: 4000,
+      });
+      return false;
+    }
+
+    return true;
   };
 
+  // Map form values into correct API shape
   const handleSubmit = async () => {
     if (!validate()) return;
 
-    const notEmptyValues = {};
-    // if (form.engagementName) notEmptyValues.name = form.engagementName;
-    // if (form.engagementType) notEmptyValues.type = form.engagementType;
-    // if (form.engagementObjective) notEmptyValues.objectives = form.engagementObjective;
-    // if (form.engagementScope) notEmptyValues.scope = form.engagementScope;
-    // if (form.teamLead) notEmptyValues.resources = [Number(form.teamLead)];
-    // if (form.processOwner) notEmptyValues.owner_id = Number(form.processOwner);
-    // if (form.teamMembers && form.teamMembers.length) notEmptyValues.member_ids = form.teamMembers.map(Number);
-    // if (form.additionalResources && form.additionalResources.length) notEmptyValues.additional_member_ids = form.additionalResources.map(Number);
-    // if (form.estimatedHours) notEmptyValues.estimated_effort_hours = form.estimatedHours;
-    // if (form.teamSize) notEmptyValues.team_size = form.teamSize;
-    // if (form.riskCategory) notEmptyValues.risk_category = form.riskCategory;
-    // if (form.priorityLevel) notEmptyValues.priority = form.priorityLevel;
-    // if (form.riskRationale) notEmptyValues.risk_rationale = form.riskRationale;
-    // if (form.plannedQuarter) notEmptyValues.quarter = form.plannedQuarter;
-    // if (form.currentStatus) notEmptyValues.status = form.currentStatus;
-    // if (form.plannedStartDate) notEmptyValues.start_at = form.plannedStartDate;
-    // if (form.plannedEndDate) notEmptyValues.end_at = form.plannedEndDate;
-    // if (form.strategicAlignment) notEmptyValues.kris = form.strategicAlignment;
-    // if (form.additionalNotes) notEmptyValues.notes = form.additionalNotes;
+    // Build payload matching the required prop names
+    const data: any = {
+      plan_id: planIdFromUrl ? Number(planIdFromUrl) : 1, // fallback for demo
+      name: form.name || DUMMY_ID, // fallback to dummy for demo
+      scope: form.scope,
+      objectives: form.objectives,
+      kris: form.kris,
+      notes: form.notes,
+      risk_category: form.risk_category,
+      risk_rationale: form.risk_rationale,
+      resources: form.resources.length ? form.resources.map(Number) : [],
+      annual_hours_per_resource: typeof form.annual_hours_per_resource !== "undefined" ? Number(form.annual_hours_per_resource) : undefined,
+      estimated_effort_hours: typeof form.estimated_effort_hours !== "undefined" ? Number(form.estimated_effort_hours) : undefined,
+      actual_effort_hours: typeof form.actual_effort_hours !== "undefined" ? Number(form.actual_effort_hours) : undefined,
+      priority: form.priority,
+      status: form.status,
+      start_at: form.start_at || null,
+      end_at: form.end_at || null,
+      auditor_id: form.auditor_id ? Number(form.auditor_id) : undefined,
+      owner_id: form.owner_id ? Number(form.owner_id) : undefined,
+      member_ids: form.member_ids && form.member_ids.length ? form.member_ids.map(Number) : [],
+      additional_member_ids: form.additional_member_ids && form.additional_member_ids.length ? form.additional_member_ids.map(Number) : [],
+      period: `${period.start} - ${period.end}`,
+    };
 
-    const data = {
-      ...form, plan_id: planId,
-    }
+    // Remove undefined/null fields except for required nulls
+    Object.keys(data).forEach(key => {
+      if (
+        typeof data[key] === "undefined" ||
+        (Array.isArray(data[key]) && data[key].length === 0)
+      ) {
+        delete data[key];
+      }
+    });
 
     try {
       setLoading(true);
-      await Requests.Audit.createEngagement(data);
-      close();
-      //   setForm({
-      //     engagementName: "",
-      //     engagementType: "",
-      //     engagementObjective: "",
-      //     engagementScope: "",
-      //     teamLead: "",
-      //     processOwner: "",
-      //     teamMembers: [],
-      //     additionalResources: [],
-      //     estimatedHours: 0,
-      //     teamSize: 0,
-      //     riskCategory: "",
-      //     priorityLevel: "",
-      //     riskRationale: "",
-      //     plannedQuarter: "",
-      //     currentStatus: "",
-      //     plannedStartDate: null,
-      //     plannedEndDate: null,
-      //     strategicAlignment: "",
-      //     additionalNotes: "",
-      //   });
-      //   refetchEngDataFn();
+      const res = await Requests.Audit.createEngagement(data);
+      if (res.data != null) {
+        addAlert({
+          title: "Engagement created successfully!",
+          type: "success",
+          duration: 5000,
+        });
+      // INSERT_YOUR_CODE
+      setTimeout(() => {
+        if (typeof window !== "undefined") {
+          window.history.back();
+        }
+      }, 2000);
+      } else {
+        addAlert({
+          title: res.message || "Failed to create engagement. client error.",
+          type: "error",
+          duration: 5000,
+        });
+      }
+      // close(); // Optional: Uncomment if you use a modal/dialog
     } catch (error) {
       console.error("Error:", error);
-
     } finally {
       setLoading(false);
     }
@@ -141,7 +202,8 @@ export default function AddEngagementForm({
   const getAllOwners = useCallback(async () => {
     try {
       const response = await Requests.Audit.generalGet("/suggestions/users");
-      setOwners(response.data || []);
+      console.log("🚀 ~ AddEngagementForm ~ response:", response)
+      setOwners(response || []);
     } catch (error) {
       console.error("Error:", error);
     }
@@ -161,39 +223,29 @@ export default function AddEngagementForm({
         </h3>
 
         <div className="grid grid-cols-2 gap-4">
-          <div>
-            <Input label="Engagement ID" placeholder="ENG-2025-04" disabled />
+          <div className="space-y-3">
+            <Label>Engagement ID</Label>
+            <Input placeholder={DUMMY_ID} value={'form.name || DUMMY_ID'} disabled />
             <p className="text-xs text-muted-foreground mt-1">Auto-generated based on current year</p>
           </div>
 
-          <div>
+          <div className="space-y-3">
+            <Label>Engagement Name *</Label>
             <Input
-              label="Engagement Name *"
               placeholder="Engagement Name"
-              value={form.engagementName}
-              onChange={(e) => setForm({ ...form, engagementName: e.target.value })}
+              value={form.name}
+              onChange={(e) => setForm({ ...form, name: e.target.value })}
             />
-            {/* {errors.engagementName && <p className="text-xs text-red-500 mt-1">{errors.engagementName}</p>} */}
           </div>
 
-            <GlobalSelect
-              label="Engagement Type"
-              placeholder="Select Engagement Type"
-              items={[
-                { itemName: 'Operational', value: 'Operational' },
-                { itemName: 'Financial', value: 'Financial' },
-                { itemName: 'Compliance', value: 'Compliance' },
-              ]}
-              value={form.engagementType}
-              onChange={(val) => setForm({ ...form, engagementType: val })}
-            />
+          {/* Omitted Engagement Type because not in API fields. Add if your backend expects it. */}
 
           <div className="col-span-2 space-y-3">
             <Label>Engagement Objective</Label>
             <Textarea
               placeholder="e.g., Third-Party Due Diligence Assessment"
-              value={form.engagementObjective}
-              onChange={(e) => setForm({ ...form, engagementObjective: e.target.value })}
+              value={form.objectives}
+              onChange={(e) => setForm({ ...form, objectives: e.target.value })}
             />
             <p className="text-xs text-muted-foreground mt-1">Clear, concise statement of what this engagement aims to achieve</p>
           </div>
@@ -202,8 +254,8 @@ export default function AddEngagementForm({
             <Label>Engagement Scope</Label>
             <Textarea
               placeholder="Describe the scope, boundaries, and specific areas to be covered in this engagement..."
-              value={form.engagementScope}
-              onChange={(e) => setForm({ ...form, engagementScope: e.target.value })}
+              value={form.scope}
+              onChange={(e) => setForm({ ...form, scope: e.target.value })}
               rows={2}
             />
             <p className="text-xs text-muted-foreground mt-1">Define what will and will not be included in this audit engagement</p>
@@ -220,62 +272,80 @@ export default function AddEngagementForm({
         </h3>
 
         <div className="grid grid-cols-2 gap-4">
+
           <GlobalSelect
-            label="Team Lead / Audit Manager"
+            label="Team Lead / Auditor"
             placeholder="Select Team Lead"
-            items={[]}
-            value={form.teamLead}
-            onChange={(val) => setForm({ ...form, teamLead: val })}
+            items={owners.map(o => ({ itemName: o.name, value: o.id }))}
+            value={form.auditor_id}
+            onChange={(val) => setForm({ ...form, auditor_id: val})}
           />
 
-          <GlobalSelect
-            label="Process Owner"
-            placeholder="Select Process Owner"
-            items={[]}
-            value={form.processOwner}
-            onChange={(val) => setForm({ ...form, processOwner: val })}
+          <div className="space-y-2 mt-2">
+          <Label> Select Owners</Label>
+          <MultiSelect
+            data={owners.map(o => ({ label: o.name, value: o.id }))}
+            value={form.owner_ids ? form.owner_ids : []}
+            onChange={(val) => setForm({ ...form, owner_ids: val })} // Single select behavior
           />
+          </div>
 
-            <GlobalSelect
-              label="Team Members"
+          <div className="space-y-2 mt-2">
+            <Label>Select Team Members</Label>
+            <MultiSelect
+              data={owners.map(o => ({ label: o.name, value: o.id }))}
+              value={form.member_ids ? form.member_ids : []}
+              onChange={(vals) => setForm({ ...form, member_ids: vals })}
               placeholder="Select team members"
-              items={[]}
-              // value={form.teamMembers}
-              onChange={(vals) => setForm({ ...form, teamMembers: Array.isArray(vals) ? vals : [vals] })}
             />
+          </div>
 
-          <GlobalSelect
-            label="Additional Resources"
-            placeholder="Select additional resources"
-            items={[]}
-            onChange={(vals) =>
-              setForm({ ...form, additionalResources: Array.isArray(vals) ? vals : [vals] })
-            }
-          />
+          {/* Add missing space below */}
+          <div className="space-y-2 mt-2">
+            <Label>Select Additional Resources</Label>
+            <MultiSelect
+              data={owners.map(o => ({ label: o.name, value: o.id }))}
+              value={form.additional_member_ids ? form.additional_member_ids : []}
+              onChange={(vals) => setForm({ ...form, additional_member_ids: vals })}
+              placeholder="Select additional resources"
+            />
+          </div>
 
-
-          <div>
+          {/* Added the missing spacing here */}
+          <div className="space-y-3 mt-2">
+            <Label>Annual Hours per Resource</Label>
             <Input
-              label="Estimated Hours"
+              type="number"
+              placeholder="e.g., 35"
+              value={form.annual_hours_per_resource || 0}
+              onChange={(e) => setForm({ ...form, annual_hours_per_resource: e.target.value })}
+              min={0}
+            />
+            <p className="text-xs text-muted-foreground mt-1">Annual expected hours for each assigned auditor</p>
+          </div>
+
+          <div className="space-y-3 mt-2">
+            <Label>Estimated Effort Hours</Label>
+            <Input
               type="number"
               placeholder="e.g., 120"
-              value={form.estimatedHours}
-              onChange={(e) => setForm({ ...form, estimatedHours: Number(e.target.value) })}
+              value={form.estimated_effort_hours || ""}
+              onChange={(e) => setForm({ ...form, estimated_effort_hours: e.target.value })}
               min={0}
             />
             <p className="text-xs text-muted-foreground mt-1">Total estimated audit hours for this engagement</p>
           </div>
 
-          <div>
+          <div className="space-y-3 mt-2">
+            <Label>Actual Effort Hours</Label>
             <Input
-              label="Team Size"
               type="number"
-              placeholder="e.g., 3"
-              value={form.teamSize}
-              onChange={(e) => setForm({ ...form, teamSize: Number(e.target.value) })}
+              placeholder="e.g., 120"
+              value={form.actual_effort_hours || ""}
+              onChange={(e) => setForm({ ...form, actual_effort_hours: e.target.value })}
               min={0}
             />
-            <p className="text-xs text-muted-foreground mt-1">Number of team members assigned</p>
+            <p className="text-xs text-muted-foreground mt-1">Actual audit hours spent (if available)</p>
           </div>
         </div>
 
@@ -305,20 +375,20 @@ export default function AddEngagementForm({
         </h3>
 
         <div className="grid grid-cols-2 gap-4">
-            <GlobalSelect
-              label="Risk Category"
-              placeholder="Select Risk Category"
-              items={[
-                { itemName: "Operational", value: "Operational" },
-                { itemName: "Compliance", value: "Compliance" },
-                { itemName: "Strategic", value: "Strategic" },
-              ]}
-              value={form.riskCategory}
-              onChange={(val) => setForm({ ...form, riskCategory: val })}
-            />
+          <GlobalSelect
+            label="Risk Category"
+            placeholder="Select Risk Category"
+            items={[
+              { itemName: "Operational", value: "Operational" },
+              { itemName: "Compliance", value: "Compliance" },
+              { itemName: "Strategic", value: "Strategic" },
+            ]}
+            value={form.risk_category}
+            onChange={(val) => setForm({ ...form, risk_category: val })}
+          />
 
           <div>
-            <Label>Priority Level</Label>
+            <Label>Priority</Label>
             <div className="flex gap-2 mt-2">
               {[
                 { label: "Critical", color: "bg-danger hover:bg-red-600" },
@@ -329,9 +399,9 @@ export default function AddEngagementForm({
                 <Button
                   key={label}
                   size="sm"
-                  variant={form.priorityLevel === label ? "default" : "outline"}
-                  className={form.priorityLevel === label ? color : ""}
-                  onClick={() => setForm({ ...form, priorityLevel: label })}
+                  variant={form.priority === label ? "default" : "outline"}
+                  className={form.priority === label ? color : ""}
+                  onClick={() => setForm({ ...form, priority: label })}
                 >
                   {label}
                 </Button>
@@ -344,8 +414,8 @@ export default function AddEngagementForm({
             <Label>Risk Rationale</Label>
             <Textarea
               placeholder="Explain why this engagement..."
-              value={form.riskRationale}
-              onChange={(e) => setForm({ ...form, riskRationale: e.target.value })}
+              value={form.risk_rationale}
+              onChange={(e) => setForm({ ...form, risk_rationale: e.target.value })}
               rows={2}
             />
             <p className="text-xs text-muted-foreground mt-1">Justification for priority level and risk assessment</p>
@@ -361,8 +431,12 @@ export default function AddEngagementForm({
           <MdDateRange size={20} /> Timeline & Status
         </h3>
 
-        <div className="grid grid-cols-2 gap-4">
-          <GlobalSelect
+        {/* <div className="border rounded-xl border-border-muted"> */}
+          <PeriodSelector period={period} setPeriod={(val:any) => setPeriod({ ...period, start: val.start, end: val.end })} />
+        {/* </div> */}
+
+        <div className="grid grid-cols-3 gap-4">
+          {/* <GlobalSelect
             label="Planned Quarter"
             placeholder="Select Planned Quarter"
             items={[
@@ -371,20 +445,19 @@ export default function AddEngagementForm({
               { itemName: 'Q3', value: 'Q3' },
               { itemName: 'Q4', value: 'Q4' }
             ]}
-            value={form.plannedQuarter}
-            onChange={(val) => setForm({ ...form, plannedQuarter: val })}
-          />
+            value={form.quarter}
+            onChange={(val) => setForm({ ...form, quarter: val })}
+          /> */}
 
           <div className="space-y-3 mt-2">
-            <Label>Current Status</Label>
+            <Label>Status</Label>
             <div className="flex gap-2 mt-2">
               {["Planned", "Approved", "In Progress", "On Hold"].map((status) => (
                 <Button
                   key={status}
                   size="sm"
-                  variant={form.currentStatus === status ? "default" : "outline"}
-                  className={form.currentStatus === status ? "bg-[#07838F] hover:bg-[#065f68]" : ""}
-                  onClick={() => setForm({ ...form, currentStatus: status })}
+                  variant={form.status === status ? "default" : "outline"}
+                  onClick={() => setForm({ ...form, status: status })}
                 >
                   {status}
                 </Button>
@@ -392,23 +465,23 @@ export default function AddEngagementForm({
             </div>
           </div>
 
-          <div>
+          <div className="space-y-1">
+            <Label>Start Date</Label>
             <Input
-            label="Planned Start Date"
               type="date"
-              // value={form.plannedStartDate ? form.plannedStartDate : ''}
-              onChange={(e) => setForm({ ...form, plannedStartDate: e.target.value })}
+              value={form.start_at || ""}
+              onChange={(e) => setForm({ ...form, start_at: e.target.value })}
               className="w-full"
             />
             <p className="text-xs text-muted-foreground mt-1">Expected commencement date</p>
           </div>
 
-          <div>
+          <div className="space-y-1">
+            <Label>End Date</Label>
             <Input
-              label="Planned End Date"
               type="date"
-              // value={form.plannedEndDate ? form.plannedEndDate : ""}
-              onChange={(e) => setForm({ ...form, plannedEndDate: e.target.value })}
+              value={form.end_at || ""}
+              onChange={(e) => setForm({ ...form, end_at: e.target.value })}
               className="w-full"
             />
             <p className="text-xs text-muted-foreground mt-1">Expected completion date</p>
@@ -425,12 +498,12 @@ export default function AddEngagementForm({
         </h3>
 
         <div className="space-y-4">
-          <div>
+          <div className="space-y-3">
+            <Label>Strategic Alignment / KRI</Label>
             <Input
-              label="Strategic Alignment / KRI"
               placeholder="Link to strategic objectives, KRIs, or board priorities.."
-              value={form.strategicAlignment}
-              onChange={(e) => setForm({ ...form, strategicAlignment: e.target.value })}
+              value={form.kris}
+              onChange={(e) => setForm({ ...form, kris: e.target.value })}
             />
             <p className="text-xs text-muted-foreground mt-1">How this engagement supports organizational strategy and key risk indicators</p>
           </div>
@@ -439,8 +512,8 @@ export default function AddEngagementForm({
             <Label>Additional Notes</Label>
             <Textarea
               placeholder="Any additional information, special requirements, dependencies, or constraints for this engagement..."
-              value={form.additionalNotes}
-              onChange={(e) => setForm({ ...form, additionalNotes: e.target.value })}
+              value={form.notes}
+              onChange={(e) => setForm({ ...form, notes: e.target.value })}
               rows={2}
             />
             <p className="text-xs text-muted-foreground mt-1">Optional: Special considerations, dependencies, or implementation notes</p>
@@ -453,10 +526,10 @@ export default function AddEngagementForm({
       {/* Actions */}
       <div className="flex justify-end items-center pt-4">
         <div className="flex gap-2">
-          <Button variant="outline" className="bg-success hover:bg-success/90 text-white" disabled={loading}>
+          {/* <Button variant="outline" className="bg-success hover:bg-success/90 text-white" disabled={loading}>
             <BiSave className="mr-2" size={20} />
             Save Draft
-          </Button>
+          </Button> */}
           <Button className="bg-primary hover:bg-primary/90" onClick={handleSubmit} disabled={loading}>
             {loading ? "Creating..." : (
               <>
@@ -467,7 +540,6 @@ export default function AddEngagementForm({
           </Button>
         </div>
       </div>
-
     </div>
   );
 }

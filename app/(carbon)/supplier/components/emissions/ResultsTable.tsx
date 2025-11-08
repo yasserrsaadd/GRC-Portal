@@ -1,11 +1,10 @@
 "use client";
+import * as React from "react";
+import { formatNumber } from "@/app/(hub)/Insights-reporting/materiality-assessment/_components/StaticData";
 import { Card, CardContent } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-
-import { formatNumber } from "@/app/(hub)/Insights-reporting/materiality-assessment/_components/StaticData";
-import * as React from "react";
-import { SupplierEstimate } from "../../lib/types";
+import type { SupplierEstimate } from "../../lib/types";
 import { ConfidenceBar } from "./ConfidenceBar";
 
 export const ResultsTable = React.memo(function ResultsTable({ rows }: { rows: ReadonlyArray<SupplierEstimate> }) {

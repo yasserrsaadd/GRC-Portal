@@ -1,5 +1,10 @@
 'use client';
 
+import { motion } from 'framer-motion';
+import { BadgeCheck, Bell, LogOut, Sparkles } from 'lucide-react';
+import { useRouter } from 'next/navigation';
+import { useState } from 'react';
+import { IoSettingsOutline } from 'react-icons/io5';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/core/avatar/avatar';
 import {
   DropdownMenu,
@@ -17,10 +22,7 @@ import {
 } from '@/components/ui/sidebar';
 import Requests from '@/lib/api';
 import { CurrentUser } from '@/lib/types/user.types';
-import { motion } from 'framer-motion';
-import { BadgeCheck, Bell, LogOut, Sparkles } from 'lucide-react';
-import { useRouter } from 'next/navigation';
-import { IoSettingsOutline } from 'react-icons/io5';
+
 
 export function NavUser({
   user,

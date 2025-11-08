@@ -1,4 +1,4 @@
-import { Domain, Outcome, Standard } from '@/lib/types/qaip.types';
+import type { Domain, Outcome, Standard } from '@/lib/types/qaip.types';
 
 export const importData = [
   'Upload any standards framework (Excel, CSV, PDF)',

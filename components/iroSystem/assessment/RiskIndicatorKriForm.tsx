@@ -1,8 +1,8 @@
 'use client'
 
+import { IoIosInformationCircleOutline } from "react-icons/io"
 import { Input } from "@/components/common"
 import GlobalSelect from "@/components/globalSelect/GlobalSelect"
-import { IoIosInformationCircleOutline } from "react-icons/io"
 
 const RiskIndicatorKriForm = () => {
     return (

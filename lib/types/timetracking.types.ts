@@ -85,3 +85,29 @@ export interface DailyHoursRow {
   sun: number;
   total: number;
 }
+
+export interface LastRecord {
+  date: string;
+  userId: number;
+}
+
+export interface UserUtilization {
+  baselineHours: number;
+  entries: number;
+  gapToMinimum: number;
+  totalHours: number;
+  userId: number;
+  utilisationPercent: number;
+}
+
+export interface UtilizationData {
+  averageHours: number;
+  averageUtilisation: number;
+  baselineHoursTotal: number;
+  lastRecord: LastRecord;
+  totalHoursAllUsers: number;
+  users: UserUtilization[];
+  weekEnd: string; // YYYY-MM-DD
+  weekStart: string; // YYYY-MM-DD
+  weeksCovered: number;
+}

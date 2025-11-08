@@ -27,3 +27,26 @@ export interface Document {
   tags?: string[];
   uploadedBy?: string;
 }
+
+export interface Meeting {
+  year: string;
+  date: string;
+  title: string;
+}
+
+export interface GovernanceDoc {
+  title: string;
+}
+
+export interface TabData {
+  id: string;
+  title: string;
+  nextMeetingDate: string;
+  meetings: Meeting[];
+  governanceDocs: GovernanceDoc[];
+}
+
+export interface CardItem {
+  title: string;
+  subtitle?: string;
+}

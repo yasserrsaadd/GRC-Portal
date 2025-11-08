@@ -1,6 +1,7 @@
-import { Alert, AlertDescription } from '@/components/ui/alert';
 import { File, Upload, X } from 'lucide-react';
-import React, { useCallback, useRef, useState } from 'react';
+import type React from 'react';
+import { useCallback, useRef, useState } from 'react';
+import { Alert, AlertDescription } from '@/components/ui/alert';
 
 // TypeScript Types
 interface FileDropzoneProps {
@@ -138,7 +139,7 @@ const FileDropzone: React.FC<FileDropzoneProps> = ({
     const k = 1024;
     const sizes = ['Bytes', 'KB', 'MB', 'GB'];
     const i = Math.floor(Math.log(bytes) / Math.log(k));
-    return Math.round(bytes / Math.pow(k, i) * 100) / 100 + ' ' + sizes[i];
+    return Math.round(bytes / k ** i * 100) / 100 + ' ' + sizes[i];
   };
 
   return (
@@ -170,7 +171,7 @@ const FileDropzone: React.FC<FileDropzoneProps> = ({
         />
 
         <div className="flex flex-col items-center justify-center space-y-3">
-          <div className={`p-3 rounded-full`}>
+          <div className={`p-3 rounded-full bg-bg-4`}>
             <Upload className="w-8 h-8" />
           </div>
 

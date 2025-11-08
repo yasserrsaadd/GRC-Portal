@@ -1,12 +1,12 @@
 'use client';
 
+import { Loader2, Shield } from 'lucide-react';
+import { useState } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
 import Requests from '@/lib/api';
 import { cn } from '@/lib/utils';
-import { Loader2, Shield } from 'lucide-react';
-import { useState } from 'react';
 
 interface SecuritySectionProps {
   isOtpEnabled: boolean;

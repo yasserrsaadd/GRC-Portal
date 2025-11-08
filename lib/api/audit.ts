@@ -1,4 +1,3 @@
-import { EngagementForm } from "../types/auditplanning.types";
 import Request from "./request";
 
 export interface QuickCapAssignmentForm {
@@ -34,8 +33,11 @@ interface FindingFormData {
 
 
 
-
-
+interface EngagementResponse {
+  data: any; // Specify the correct type here
+  message: string;
+  success: boolean;
+}
 class Audit {
   // Add your API methods here
   // Example:
@@ -121,13 +123,9 @@ class Audit {
     return response.data;
   }
 
-  async createEngagement(data: EngagementForm) {
-    try {
-      const response = await Request.post(`/audit-management/engagements`, data);
-      return response.data;
-    } catch (error) {
-      return error;
-    }
+  async createEngagement(data: any): Promise<EngagementResponse> {
+    const response = await Request.post(`/audit-management/engagements`, data);
+    return response as EngagementResponse;
   }
 
   async getEngagement(params: any) {
@@ -160,6 +158,16 @@ class Audit {
     }
   }
 
+  async updateEngagement(data: any,id: number | string) {
+    try {
+      const response = 
+      await Request.patch(`/audit-management/engagements/${id}`,data);
+      return response.data;
+    } catch (error) {
+      return error;
+    }
+  }
+
 
   async createEvaluation(data: any) {
     try {
@@ -180,7 +188,25 @@ class Audit {
     }
   }
 
-  
+  // *********************** Plans ********************************* \\
+  async createPlan(data: any) {
+    try {
+      const response = await Request.post(`/audit-management/plans`, data);
+      return response.data;
+    } catch (error) {
+      return error;
+    }
+  }
+
+
+  async updatePlan(data: any, id: number | string) {
+    try {
+      const response = await Request.patch(`/audit-management/plans/${id}`, data);
+      return response.data;
+    } catch (error) {
+      return error;
+    }
+  }
 }
 
 export default Audit;

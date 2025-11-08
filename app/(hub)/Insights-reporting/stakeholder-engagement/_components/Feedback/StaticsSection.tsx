@@ -2,10 +2,14 @@ import type { FeedbackStatics } from '@/lib/types/stakeholder.types';
 import StaticsCard from './StaticsCard';
 
 interface StaticsSectionProps {
-  staticsData: FeedbackStatics;
+  staticsData: FeedbackStatics | null;
 }
 
 function StaticsSection({ staticsData }: StaticsSectionProps) {
+  if (!staticsData) {
+    return null;
+  }
+
   const statics = [
     {
       title: 'Total Feedback Items',

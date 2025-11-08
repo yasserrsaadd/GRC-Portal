@@ -21,16 +21,11 @@ import { Textarea } from '@/components/ui/textarea';
 import { useAlert } from '@/context/alert-context';
 import { useTimeTracking } from '@/context/TimeTrackingContext';
 import Requests from '@/lib/api';
-import { EntryData } from '@/lib/types/timetracking.types';
+import type { EntryData } from '@/lib/types/timetracking.types';
 import { cn } from '@/lib/utils';
 import { format } from 'date-fns';
 import { CalendarIcon, Plus } from 'lucide-react';
 import { useState } from 'react';
-import {
-  SELECT_CONTENT_CLASS,
-  SELECT_ITEM_CLASS,
-  SELECT_TRIGGER_CLASS,
-} from './timeTrackingStyles';
 
 interface ActivityType {
   id: string;
@@ -187,7 +182,7 @@ function LogTimeEntry() {
   };
 
   return (
-    <div className="bg-bg-light rounded-md p-5 border border-border-muted">
+    <div className="bg-bg-light rounded-md p-5 border border-border">
       <div className="mb-8">
         <h3 className="text-primary font-bold text-xl">Log Time Entry</h3>
       </div>
@@ -195,11 +190,11 @@ function LogTimeEntry() {
         {/* Date and Activity Type */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="space-y-2">
-            <Label>Date</Label>
+            <Label className="text-text-muted">Date</Label>
             <Popover>
               <PopoverTrigger
                 asChild
-                className="border-border-muted hover:bg-transparent text-text-muted"
+                className="border-border hover:bg-transparent text-text-muted"
               >
                 <Button
                   variant="outline"
@@ -221,7 +216,9 @@ function LogTimeEntry() {
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="engagement">Engagement *</Label>
+            <Label className="text-text-muted" htmlFor="engagement">
+              Engagement *
+            </Label>
             <Input
               placeholder="Enter engagement title"
               id="engagement"
@@ -231,7 +228,7 @@ function LogTimeEntry() {
                 setFormData({ ...formData, engagement: e.target.value });
                 setErrors({ ...errors, engagement: '' });
               }}
-              className={`focus-visible:ring-0 border-border-muted text-text-muted ${errors.engagement ? 'border-danger' : ''}`}
+              className={`focus-visible:ring-0 border-border text-text-muted ${errors.engagement ? 'border-danger' : ''}`}
             />
             {errors.engagement && <p className="text-sm text-danger">{errors.engagement}</p>}
           </div>
@@ -240,17 +237,19 @@ function LogTimeEntry() {
         {/* Engagement and Hours Worked */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="space-y-2">
-            <Label htmlFor="activity_type">Activity Type *</Label>
+            <Label className="text-text-muted" htmlFor="activity_type">
+              Activity Type *
+            </Label>
             <Select value={formData.activity_type} onValueChange={handleActivityTypeChange}>
               <SelectTrigger
                 id="activity_type"
-                className={`w-full border-border-muted ${errors.activity_type ? 'border-danger' : ''}  ${SELECT_TRIGGER_CLASS}`}
+                className={`w-full border-border  ${errors.activity_type ? 'border-danger' : ''}`}
               >
                 <SelectValue placeholder="Select activity type" />
               </SelectTrigger>
-              <SelectContent className={SELECT_CONTENT_CLASS}>
+              <SelectContent className="border-border">
                 {activityTypes.map((type) => (
-                  <SelectItem key={type.id} value={type.id} className={SELECT_ITEM_CLASS}>
+                  <SelectItem key={type.id} value={type.id}>
                     {type.name}
                   </SelectItem>
                 ))}
@@ -263,7 +262,9 @@ function LogTimeEntry() {
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="hours_worked">Hours Worked</Label>
+            <Label className="text-text-muted" htmlFor="hours_worked">
+              Hours Worked
+            </Label>
             <Input
               id="hours_worked"
               type="number"
@@ -274,14 +275,16 @@ function LogTimeEntry() {
               onChange={(e) => {
                 setFormData({ ...formData, hours_worked: e.target.value });
               }}
-              className="focus-visible:ring-0 border-border-muted text-text-muted"
+              className="focus-visible:ring-0 border-border text-text-muted"
             />
           </div>
         </div>
 
         {/* Description */}
         <div className="space-y-2">
-          <Label htmlFor="description">Description *</Label>
+          <Label className="text-text-muted" htmlFor="description">
+            Description *
+          </Label>
           <Textarea
             placeholder="Add notes..."
             id="description"
@@ -291,7 +294,7 @@ function LogTimeEntry() {
               setFormData({ ...formData, description: e.target.value });
               setErrors({ ...errors, description: '' });
             }}
-            className={`focus-visible:ring-0 border-border-muted text-text-muted ${errors.description ? 'border-danger' : ''}`}
+            className={`focus-visible:ring-0 border-border text-text-muted ${errors.description ? 'border-danger' : ''}`}
           />
           {errors.description && <p className="text-sm text-danger">{errors.description}</p>}
         </div>
@@ -302,13 +305,13 @@ function LogTimeEntry() {
             <DialogTrigger asChild>
               <Button
                 variant="ghost"
-                className="text-primary hover:text-secondary px-8 duration-300 transition-all hover:translate-y-0.5"
+                className="text-primary hover:text-primary px-8 duration-300 transition-all hover:translate-y-0.5"
               >
                 <Plus className="w-4 h-4 mr-1" />
                 Add Activity Type
               </Button>
             </DialogTrigger>
-            <DialogContent className="bg-bg-light lg:max-w-2xl">
+            <DialogContent className="bg-bg-light border-border lg:max-w-2xl">
               <DialogHeader>
                 <DialogTitle className="border-b pb-3">Add Custom Activity Type</DialogTitle>
               </DialogHeader>
@@ -351,7 +354,7 @@ function LogTimeEntry() {
 
           <Button
             type="button"
-            className="px-8 duration-300 transition-all hover:translate-y-0.5"
+            className="px-8 duration-300 transition-all hover:translate-y-0.5 dark:text-white"
             onClick={handleSubmit}
             disabled={isSubmitting}
           >

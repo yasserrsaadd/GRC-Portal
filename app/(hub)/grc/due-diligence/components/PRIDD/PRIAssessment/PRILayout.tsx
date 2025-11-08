@@ -1,9 +1,9 @@
+import type React from 'react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import React from 'react';
+import type { PRITabValue } from '@/lib/types/ddiligence.types';
 import Environment from './Environment';
 import Governance from './Governance';
 import Social from './Social';
-import { PRITabValue } from '@/lib/types/ddiligence.types';
 
 const tabs: { value: PRITabValue; label: string }[] = [
   { value: 'environment', label: 'Environment' },

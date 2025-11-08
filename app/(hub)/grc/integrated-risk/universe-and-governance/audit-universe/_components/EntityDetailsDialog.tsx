@@ -8,7 +8,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { AuditEntity } from "./types";
+import type { AuditEntity } from "./types";
 
 interface EntityDetailsDialogProps {
   open: boolean;

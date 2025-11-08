@@ -1,7 +1,7 @@
 'use client';
 
-import { useSuperAdminStore } from '@/lib/stores/superAdminStore';
 import { motion } from 'framer-motion';
+import { useSuperAdminStore } from '@/lib/stores/superAdminStore';
 
 export default function Topbar({ title }: { title: string }) {
     const { toggleSidebar } = useSuperAdminStore();

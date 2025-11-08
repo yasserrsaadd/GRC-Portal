@@ -1,5 +1,6 @@
 "use client"
 
+import { Label, Pie, PieChart } from "recharts";
 import {
   Card,
   CardContent,
@@ -12,7 +13,6 @@ import {
   ChartTooltip,
   ChartTooltipContent,
 } from "@/components/ui/chart";
-import { Label, Pie, PieChart } from "recharts";
 
 export default function ReadinessScoreChart({ GetDynamicData }) {
   // Overall readiness score chart data

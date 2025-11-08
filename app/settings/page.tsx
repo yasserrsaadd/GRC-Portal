@@ -1,5 +1,6 @@
 'use client';
 
+import { useState } from 'react';
 import { AssetsConfig } from '@/components/settings/AssetsConfig';
 import AuditLog from '@/components/settings/AuditLog';
 import { CompanyConfigForm } from '@/components/settings/CompanyConfigForm';
@@ -10,7 +11,6 @@ import RolesOverview from '@/components/settings/RolesOverview';
 import { SubsidiariesConfig } from '@/components/settings/SubsidiariesConfig';
 import UserAssignments from '@/components/settings/UserAssignments';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { useState } from 'react';
 
 export default function SettingsPage() {
   const [roleBasedActiveTab, setRoleBasedActiveTab] = useState('roles-overview');
