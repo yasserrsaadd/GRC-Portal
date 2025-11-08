@@ -33,11 +33,9 @@ export default function AuditPlanningPage() {
     setLoading(true);
     try {
       const res = await Requests.Audit.generalGet('plans');
-      console.log("🚀 ~ getPlans ~ res:", res)
       if(res != null){
         setPlans(res.plans);
         setCurrentPlan(res.plans[0]);
-        console.log("🚀 ~ getPlans ~ res.plans[0]:", res.plans[0])
 
       }else {
         setIsPlanNull();
@@ -58,7 +56,7 @@ export default function AuditPlanningPage() {
             "utilized_hours": 0,
             "total_available_hours": 0,
             "buffer_hours": 0,
-            "owner_id": "",
+            "owner": {name: '',id: ''},
             id: '',
         }
         );

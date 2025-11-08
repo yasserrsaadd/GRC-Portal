@@ -140,8 +140,7 @@ const EngagementsTableData = () => {
             <Table>
                 <TableHeader className="sticky top-0 ">
                     <TableRow className="bg-bg-4">
-                        <TableHead>Year</TableHead>
-                        <TableHead>Quarter</TableHead>
+                        <TableHead>Period</TableHead>
                         <TableHead>Engagement</TableHead>
                         <TableHead>Risk</TableHead>
                         <TableHead>Owner</TableHead>
@@ -155,9 +154,8 @@ const EngagementsTableData = () => {
                 <TableBody>
                     {data && data?.map(eng => (
                         <TableRow key={eng.id}>
-                            <TableCell>{eng.year}</TableCell>
-                            <TableCell>{eng.quarter}</TableCell>
-                            <TableCell>{eng.title}</TableCell>
+                            <TableCell>{eng.period}</TableCell>
+                            <TableCell>{eng.name}</TableCell>
                             <TableCell>
                                 <Badge className={
                                     eng.priority === 'Critical' ? 'bg-danger text-white' :

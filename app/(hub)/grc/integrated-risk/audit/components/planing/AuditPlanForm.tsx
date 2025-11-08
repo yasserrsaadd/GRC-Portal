@@ -34,9 +34,6 @@ export function AuditPlanForm() {
   const { addAlert } = useAlert();
 
   const { currentPlan, setCurrentPlan,isPlanNull } = usePlanningStore()
-  console.log("🚀 ~ AuditPlanForm ~ isPlanNull:", isPlanNull)
-  console.log("🚀 ~ AuditPlanForm ~ currentPlan:", currentPlan)
-
 
   const handleChange = (field: string, value: any) => {
     if (!currentPlan) return;
@@ -67,28 +64,52 @@ export function AuditPlanForm() {
   const submitPlan = useCallback(async () => {
     setLoading('submit');
     try {
-      
-      const res = await Requests.Audit.createPlan(currentPlan);
-      if(res == null){
+      if (!currentPlan) {
+        addAlert({
+          type: 'error',
+          title: 'Plan Creation Failed',
+          description: 'No current plan data to submit.',
+        });
+        setLoading('');
+        return;
+      }
+
+      // Build a payload omitting fields that the API should not receive (like nested owner or code/id)
+      const {
+        created_at,
+        updated_at,
+        owner,
+        code,
+        id,
+        ...planPayload
+      } = currentPlan;
+
+      // Attach owner_id from owner sub-object if possible
+      if (owner && owner.id) {
+        planPayload.owner_id = owner.id;
+      }
+
+      const res = await Requests.Audit.createPlan(planPayload);
+      if (res == null) {
         addAlert({
           type: 'error',
           title: 'Plan Creation Failed',
           description: 'Failed to create audit plan. Please try again.',
         });
-      }else {
-      addAlert({
-        type: 'success',
-        title: 'Plan Created',
-        description: 'Audit plan created successfully.',
-      });
-      toggle()
+      } else {
+        addAlert({
+          type: 'success',
+          title: 'Plan Created',
+          description: 'Audit plan created successfully.',
+        });
+        toggle();
       }
     } catch (error) {
       console.error("Error:", error);
     } finally {
       setLoading('');
     }
-  }, []);
+  }, [currentPlan, addAlert, toggle]);
 
   const updateCurrentPlan = async () => {
     console.log("🚀 ~ updateCurrentPlan ~ currentPlan?.id:", currentPlan?.id)
@@ -96,6 +117,7 @@ export function AuditPlanForm() {
     setLoading('submit');
     try {
       // Prepare payload by omitting fields: created_at, updated_at, owner, code
+      // Destructure to omit fields, then add owner_id explicitly if owner exists
       const {
         created_at,
         updated_at,
@@ -104,6 +126,11 @@ export function AuditPlanForm() {
         id,
         ...planUpdatePayload
       } = currentPlan;
+
+      // Attach owner_id from owner sub-object if possible
+      if (owner && owner.id) {
+        planUpdatePayload.owner_id = owner.id;
+      }
 
       const res = await Requests.Audit.updatePlan(planUpdatePayload, currentPlan.id as string | number);
 
@@ -171,8 +198,8 @@ export function AuditPlanForm() {
                     label="Plan Owner"
                     placeholder="Select owner..."
                     items={owners.map(o => ({ itemName: o.name, value: String(o.id) }))}
-                    value={String(currentPlan?.owner_id) || ""}
-                    onChange={(val) => handleChange("owner_id", Number(val))}
+                    value={String(currentPlan?.owner?.id)}
+                    onChange={(val) => handleChange("owner", {id: val})}
                     disabled={loading == 'fetch'}
                     loading={loading == 'fetch'}
                   />
@@ -210,6 +237,8 @@ export function AuditPlanForm() {
                     Plan Objectives
                   </Label>
                   <Textarea
+                  value={currentPlan?.objectives || ''}
+                  onChange={(e) => handleChange("objectives", e.target.value)}
                     placeholder="Summarize key objectives for the plan"
                     className="h-20 resize-none border-border-strong"
                   />
@@ -219,6 +248,8 @@ export function AuditPlanForm() {
                     Methodology Summary
                   </Label>
                   <Textarea
+                  value={currentPlan?.summary || ''}
+                  onChange={(e) => handleChange("summary", e.target.value)}
                     placeholder="Describe how risk and strategy drive the plan"
                     className="h-20 resize-none border-border-strong"
                   />

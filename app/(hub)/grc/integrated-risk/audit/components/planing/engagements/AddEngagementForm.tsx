@@ -47,7 +47,6 @@ export default function AddEngagementForm() {
     notes: "",
     risk_category: "",
     risk_rationale: "",
-    resources: [],
     annual_hours_per_resource: 0,
     estimated_effort_hours: 0,
     actual_effort_hours: 0,
@@ -57,7 +56,7 @@ export default function AddEngagementForm() {
     start_at: "",
     end_at: "",
     auditor_id: "",
-    owner_id: "",
+    owner_ids: [],
     member_ids: [],
     additional_member_ids: [],
     owners: [],
@@ -150,7 +149,6 @@ export default function AddEngagementForm() {
       estimated_effort_hours: typeof form.estimated_effort_hours !== "undefined" ? Number(form.estimated_effort_hours) : undefined,
       actual_effort_hours: typeof form.actual_effort_hours !== "undefined" ? Number(form.actual_effort_hours) : undefined,
       priority: form.priority,
-      quarter: form.quarter,
       status: form.status,
       start_at: form.start_at || null,
       end_at: form.end_at || null,
@@ -280,15 +278,15 @@ export default function AddEngagementForm() {
             placeholder="Select Team Lead"
             items={owners.map(o => ({ itemName: o.name, value: o.id }))}
             value={form.auditor_id}
-            onChange={(val) => setForm({ ...form, auditor_id: val, resources: val ? [val] : [] })}
+            onChange={(val) => setForm({ ...form, auditor_id: val})}
           />
 
           <div className="space-y-2 mt-2">
           <Label> Select Owners</Label>
           <MultiSelect
             data={owners.map(o => ({ label: o.name, value: o.id }))}
-            value={form.owners ? form.owners : []}
-            onChange={(val) => setForm({ ...form, owners: val })} // Single select behavior
+            value={form.owner_ids ? form.owner_ids : []}
+            onChange={(val) => setForm({ ...form, owner_ids: val })} // Single select behavior
           />
           </div>
 

@@ -18,7 +18,10 @@ export interface Plan {
   owner_id?: number | string;
   created_at?: string;
   updated_at?: string;
-  owner?: null;
+  owner?: {
+    id: number | string;
+    name: string;
+  };
   code?: string;
 }
 
