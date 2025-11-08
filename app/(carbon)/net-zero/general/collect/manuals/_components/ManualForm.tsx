@@ -1,39 +1,25 @@
 "use client";
 
-import { Spinner } from "@/components/ui/spinner";
 import { useNetZeroStore } from "@/lib/stores/netZeroStore";
 import type {
   ManualFormProps,
   ManualFormValues,
 } from "@/lib/types/collect.types";
 
-// --- [CHANGED] Replaced @mantine/form with react-hook-form and zod
-import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import * as z from "zod";
-// --- [CHANGED] Replaced @mantine/notifications with sonner
+import { useForm } from "react-hook-form";
 import { toast } from "sonner";
+import * as z from "zod";
 
+import { DatePicker } from "@/components/date-picker";
 import dayjs from "dayjs";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { FaCalendarDay } from "react-icons/fa";
 import { FaRegCircleCheck } from "react-icons/fa6";
-import { IoIosArrowDown, IoIosCheckmarkCircle } from "react-icons/io";
+import { IoIosCheckmarkCircle } from "react-icons/io";
 import { MdOutlineUploadFile } from "react-icons/md";
 import ManualInputPopUp from "./ManualInputPopUp";
-import { DatePicker } from "@/components/date-picker";
 
-// --- [ADDED] shadcn/ui Form components
-import {
-  Form,
-  FormControl,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormMessage,
-} from "@/components/ui/form";
-// --- [ADDED] shadcn/ui Dialog components
 import {
   Dialog,
   DialogContent,
@@ -42,7 +28,19 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "@/components/ui/form";
 
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import {
   Select,
   SelectContent,
@@ -50,21 +48,15 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { Spinner } from "@/components/ui/spinner";
 import {
   Tooltip,
   TooltipContent,
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-// Checkbox is not used, but leaving in case
-import { Checkbox } from "@/components/ui/checkbox";
-import { Label } from "@/components/ui/label"; // Label is used by FormLabel, but also standalone
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { cn } from "@/lib/utils";
 
-// --- [CHANGED] Use zod schema for validation
 const formSchema = z.object({
   fromDate: z.string().min(1, "Start Date is required"),
   toDate: z.string().min(1, "End Date is required"),
@@ -72,10 +64,9 @@ const formSchema = z.object({
   assetsType: z.string().min(1, "Assets Type is required"),
   assets: z.string().min(1, "Assets is required"),
   activity: z.string().min(1, "Activity is required"),
-  // Custom refinements for conditional validation
-  eFactors: z.string(), // We will refine this later
-  uom: z.string(), // We will refine this later
-  quantity: z.any(), // We will refine this later
+  eFactors: z.string(), 
+  uom: z.string(), 
+  quantity: z.any(), 
   reportingYear: z.string().min(1, "Reporting Years required"),
   source_physical: z.string().min(1, "Source Physical required"),
   source_service: z.string().min(1, "Source Service required"),
@@ -85,7 +76,6 @@ const formSchema = z.object({
   additionalPayload: z.record(z.any()).optional().nullable(),
 });
 
-// Define type for form values from schema
 type FormValues = z.infer<typeof formSchema>;
 
 export default function ManualForm({
@@ -132,11 +122,10 @@ export default function ManualForm({
   >({});
 
   const [Quantity, SetQuantity] = useState<Record<string, any> | null>(null);
-  const [startDateValue, setStartDateValue] = useState<Date | null>(null);
-  const [endDateValue, setEndDateValue] = useState<Date | null>(null);
+  const [startDateValue, setStartDateValue] = useState<Date | undefined>(undefined);
+  const [endDateValue, setEndDateValue] = useState<Date | undefined>(undefined);
   const [selected, setSelected] = useState<"actual" | "estimate" | "">("");
 
-  // Department/Project related states
   const [departmentProjects, setDepartmentProjects] = useState<
     { value: string; label: string }[]
   >([]);
@@ -148,7 +137,6 @@ export default function ManualForm({
   >("");
   const [loadingDepartments, setLoadingDepartments] = useState<boolean>(false);
 
-  // Assets related states
   const [CompanyAssetAll, setCompanyAssetAll] = useState<any[]>([]);
   const [companyAssetDrop, setCompanyAssetDrop] = useState<string[]>([]);
   const [companyAssetSelected, setCompanyAssetSelected] = useState<
@@ -156,9 +144,7 @@ export default function ManualForm({
   >(null);
   const [companyAssetsLoad, setCompanyAssetsLoad] = useState<boolean>(false);
 
-  // emissions
   const [emissionsAll, setEmissionsAll] = useState<any[]>([]);
-  // FIX: Changed state type from string to string[] to match data
   const [emissions, setEmissions] = useState<string[]>([]);
   const [selectedEmissions, setSelectedEmissions] = useState<string>("");
   const [dataByActivity, setDataByActivity] = useState<any[]>([]);
@@ -173,20 +159,16 @@ export default function ManualForm({
   const [CustomFactors, setCustomFactors] = useState<any[]>([]);
   const [associatedFactors, setAssociatedFactors] = useState<any[]>([]);
 
-  // --- [CHANGED] Modal hooks replaced with state
   const [isPayloadModalOpen, setIsPayloadModalOpen] = useState(false);
   const [isQuantityModalOpen, setIsQuantityModalOpen] = useState(false);
 
-  // Use Zustand store data instead of local fetchAllAssets
   const getAssetsData = () => {
     return companyAssets;
   };
 
-  // Process departments and projects - using Zustand store data (no async calls to prevent loops)
   const processDepartmentProjects = () => {
     setLoadingDepartments(true);
     try {
-      // Use store data directly
       const assets = companyAssets;
       const departmentsData = departments;
 
@@ -196,23 +178,19 @@ export default function ManualForm({
         assets &&
         Array.isArray(assets)
       ) {
-        // Store full data for ID mapping
         setDepartmentProjectsData(departmentsData);
 
-        // Filter departments/projects that have assets attached to them
         const departmentsWithAssets = departmentsData.filter((item: any) => {
-          // Check if any asset has this department/project ID in its projectIds array
           return assets.some(
             (asset) => asset.projectIds && asset.projectIds.includes(item.id)
           );
         });
 
-        // Create dropdown data with value as ID and label as name
         const dropdownData = departmentsWithAssets
           .filter((item: any) => item.name && item.name.trim() !== "")
           .map((item: any) => ({
-            value: item.id.toString(), // Use ID as value
-            label: item.name, // Use name as label
+            value: item.id.toString(), 
+            label: item.name,
           }));
 
         setDepartmentProjects(dropdownData);
@@ -229,28 +207,22 @@ export default function ManualForm({
     }
   };
 
-  // Fetch assets based on selected department/project - using Zustand store data
   const fetchAssetsByDepartmentProject = async (departmentProjectId: string) => {
     setCompanyAssetsLoad(true);
     try {
-      // Filter assets that belong to the selected department/project using store data
       const filteredAssets = companyAssets.filter(
         (asset: any) =>
           asset.projectIds &&
           asset.projectIds.includes(parseInt(departmentProjectId))
       );
 
-      // Transform the filtered assets to match the expected format
       const transformedAssets = filteredAssets.map((asset) => ({
         ...asset,
-        id: asset.id,
-        assetName: asset.assetName,
       }));
 
       setCompanyAssetAll(transformedAssets);
       setCompanyAssetDrop(transformedAssets.map((item) => item.assetName));
     } catch (error) {
-      // --- [CHANGED] Replaced showNotification with toast
       toast.error("Failed to load assets for selected department/project");
       setCompanyAssetAll([]);
       setCompanyAssetDrop([]);
@@ -259,11 +231,9 @@ export default function ManualForm({
     }
   };
 
-  // Handle department/project selection
   const handleDepartmentProjectChange = (value: string | undefined) => {
     setSelectedDepartmentProject(value);
 
-    // Reset all dependent states
     setCompanyAssetSelected(null);
     setSelectedEmissions("");
     setSelectedActivity(null);
@@ -275,8 +245,7 @@ export default function ManualForm({
     setCompanyAssetAll([]);
     setCompanyAssetDrop([]);
 
-    // --- [ADDED] Reset RHF fields
-    form.setValue("assets", null as any);
+    form.setValue("assets", "");
     form.setValue("assetsType", "");
     form.setValue("activity", "");
     form.setValue("eFactors", "");
@@ -284,21 +253,17 @@ export default function ManualForm({
     form.setValue("quantity", "");
 
 
-    // Fetch assets for the selected department/project
     if (value) {
       fetchAssetsByDepartmentProject(value);
     }
   };
 
-  // call emission source based on company asset id using Zustand store
   const getEmissionSources = async (companyId: number) => {
     setSelectedEmissions("");
     setCompanyAssetsLoad(true);
     setInputValues({});
     try {
-      // Use Zustand store method instead of direct API call
       await fetchEmissionSourceData(companyId);
-      // The emission source data will be available in the store's emissionSourceData state
     } catch (er){
       console.error("Error fetching emission sources:", er);
     }
@@ -331,7 +296,6 @@ export default function ManualForm({
         (em) => em?.emissionSourceId === filtredEmissionId
       );
 
-      // استخراج الأنشطة الفريدة
       const activityValues = filtredCustomFactor.map((item) => item.activity);
       const uniqueActivities = Array.from(
         new Set(activityValues.map((item) => JSON.stringify(item)))
@@ -354,12 +318,10 @@ export default function ManualForm({
         );
       });
       setDataByActivity(dataByActivity);
-      // فلترة eFactors غير null
       const eFactorsValues = dataByActivity
         .map((item) => item.eFactors)
         .filter((eFactors) => eFactors !== null);
 
-      // تنسيق eFactors
       const uniqueEFactors = Array.from(
         new Set(eFactorsValues.map((item) => JSON.stringify(item)))
       ).map((item) => JSON.parse(item));
@@ -385,9 +347,8 @@ export default function ManualForm({
       setCustomFactors(dataByEfactor);
       const UOMValues = dataByEfactor
         .map((item) => item.uom)
-        .filter((uom) => uom !== null); // تجاهل null
+        .filter((uom) => uom !== null); 
 
-      // تنسيق UOM
       const uniqueUOM = Array.from(
         new Set(UOMValues.map((item) => JSON.stringify(item)))
       ).map((item) => JSON.parse(item));
@@ -411,7 +372,7 @@ export default function ManualForm({
       setCustomFactors(dataByUOM);
       const UOMValues = dataByUOM
         .map((item) => item.uom)
-        .filter((uom) => uom !== null); // تجاهل null
+        .filter((uom) => uom !== null);
 
       const uniqueUOM = Array.from(
         new Set(UOMValues.map((item) => JSON.stringify(item)))
@@ -425,14 +386,12 @@ export default function ManualForm({
     }
   };
 
-  // Process departments when store data is available
   useEffect(() => {
     if (companyAssets.length > 0 && departments.length > 0) {
       processDepartmentProjects();
     }
-  }, [companyAssets, departments]); // Process when store data changes
+  }, [companyAssets, departments]); 
 
-  // Sync emission source data from store to local state
   useEffect(() => {
     if (emissionSourceData) {
       setEmissionsAll(emissionSourceData.associated_emissions || []);
@@ -444,12 +403,10 @@ export default function ManualForm({
     }
   }, [emissionSourceData]);
 
-  // --- [CHANGED] Switched to react-hook-form
-  // We add dynamic refinements to the schema
   const refinedFormSchema = formSchema.refine(
     (data) => {
-      if (selectedEFactors === "No Options") return true; // Not required
-      return data.eFactors && data.eFactors.length > 0; // Required
+      if (selectedEFactors === "No Options") return true;
+      return data.eFactors && data.eFactors.length > 0; 
     },
     {
       message: "Efactors is required",
@@ -457,8 +414,8 @@ export default function ManualForm({
     }
   ).refine(
     (data) => {
-      if (selectedUom === "No Options") return true; // Not required
-      return data.uom && data.uom.length > 0; // Required
+      if (selectedUom === "No Options") return true; 
+      return data.uom && data.uom.length > 0; 
     },
     {
       message: "UOM is required",
@@ -467,10 +424,9 @@ export default function ManualForm({
   ).refine(
     (data) => {
       if (dataByActivity?.[0]?.quantityKeys !== null) {
-         // Required
         return data.quantity !== null && data.quantity !== undefined && data.quantity !== "";
       }
-      return true; // Not required
+      return true; 
     },
     {
       message: "Quantity is required",
@@ -479,9 +435,9 @@ export default function ManualForm({
   );
 
 
-  const form = useForm<FormValues>({
+  const form = useForm<FormValues, any, FormValues>({
     resolver: zodResolver(refinedFormSchema),
-    mode: "onBlur", // Validate on blur
+    mode: "onBlur", 
     defaultValues: {
       fromDate: "",
       toDate: "",
@@ -506,14 +462,12 @@ export default function ManualForm({
     try {
       setSubmitLoading(true);
 
-      // Prepare form values in the expected format
       const formValues: ManualFormValues = {
         fromDate: value.fromDate,
         toDate: value.toDate,
         departmentProject: value.departmentProject,
         assetsType: value.assetsType,
-        assets: value.assets || "",
-        // Use the STATE variables which hold the objects
+        assets: value.assets,
         activity:
           selectedActivity === "No Options"
             ? {}
@@ -526,44 +480,38 @@ export default function ManualForm({
           selectedUom === "No Options"
             ? {}
             : (selectedUom as Record<string, string>) || {},
-        quantity: Quantity || {}, // Use the state variable `Quantity` set from modal
+        quantity: Quantity || {}, 
         reportingYear:
           value.reportingYear === "No Options"
-            ? (null as any)
-            : Number(value.reportingYear) || (null as any),
-        additionalPayload: additionalPayloadData || (null as any), // Use state `additionalPayloadData`
+            ? ""
+            : Number(value.reportingYear),
+        additionalPayload: additionalPayloadData || {},
         file: value.file || [],
-        evidenceFiles: value.file || [],
+        evidenceFiles: value.file || [], // <-- Add this line
         source_physical: value.source_physical,
         source_service: value.source_service,
         location_specificity: value.location_specificity,
         actual_data: value.actual_data,
       };
 
-      // Use the Zustand store to submit the form
       const result = await submitManualForm(formValues);
 
       setSubmitLoading(false);
 
       if (result.success) {
-        // --- [CHANGED] Replaced showNotification with toast
         toast.success(result.message || "Form Data Added Successfully");
         restAllInputs();
         getTableData("manual");
       } else {
-        // --- [CHANGED] Replaced showNotification with toast
         toast.error(result.message || "Failed to submit form");
       }
     } catch (error: any) {
       setSubmitLoading(false);
-      // --- [CHANGED] Replaced showNotification with toast
       toast.error(error.message || "An error occurred while submitting the form");
     }
   };
 
-  // rest All Inputs Fun
   const restAllInputs = () => {
-    // --- [ADDED] Reset react-hook-form
     form.reset();
     
     setSelectedDepartmentProject("");
@@ -576,8 +524,8 @@ export default function ManualForm({
     setAdditionalPayloadData(null);
     setInputValues({});
     setDataByActivity([]);
-    setStartDateValue(null);
-    setEndDateValue(null);
+    setStartDateValue(undefined);
+    setEndDateValue(undefined);
     setSelected("");
     SetQuantity(null);
   };
@@ -638,9 +586,10 @@ export default function ManualForm({
                       placeholder="DD/MM/YYYY"
                       value={startDateValue || undefined}
                       onChange={(date) => {
-                        setStartDateValue(date || null);
+                        setStartDateValue(date || undefined);
                         field.onChange(date ? dayjs(date).format("DD/MM/YYYY") : "");
                       }}
+                      className={cn(form.formState.errors.fromDate && "border-red-500")}
                     />
                     <FormMessage />
                   </FormItem>
@@ -654,11 +603,11 @@ export default function ManualForm({
                   <FormItem className="To-Dates flex flex-col gap-1.5">
                     <DatePicker
                       label="To"
-                      className=""
+                      className={cn(form.formState.errors.toDate && "border-red-500")}
                       placeholder="DD/MM/YYYY"
                       value={endDateValue || undefined}
                       onChange={(date) => {
-                        setEndDateValue(date || null);
+                        setEndDateValue(date ?? undefined);
                         field.onChange(date ? dayjs(date).format("DD/MM/YYYY") : "");
                       }}
                     />
@@ -667,8 +616,6 @@ export default function ManualForm({
                 )}
               />
 
-              {/* --- Departments/Projects --- */}
-              {/* --- [CHANGED] Wrapped in FormField --- */}
               <FormField
                 control={form.control}
                 name="departmentProject"
@@ -715,13 +662,11 @@ export default function ManualForm({
                 )}
               />
 
-              {/* --- Assets --- */}
               {companyAssetsLoad ? (
                 <div className="col-span-1 md:col-span-2 lg:col-span-3">
                   <Spinner />
                 </div>
               ) : (
-                // --- [CHANGED] Wrapped in FormField ---
                 <FormField
                   control={form.control}
                   name="assets"
@@ -741,7 +686,6 @@ export default function ManualForm({
                           SetQuantity(null);
                           setInputValues({});
                           setDataByActivity([]);
-                          // --- [ADDED] Reset dependent fields
                           form.setValue("assetsType", "");
                           form.setValue("activity", "");
                           form.setValue("eFactors", "");
@@ -788,8 +732,6 @@ export default function ManualForm({
 
               {!companyAssetsLoad && (
                 <>
-                  {/* --- Emission Source --- */}
-                  {/* --- [CHANGED] Wrapped in FormField --- */}
                   <FormField
                     control={form.control}
                     name="assetsType"
@@ -804,7 +746,7 @@ export default function ManualForm({
                               <div>
                                 <Select
                                   onValueChange={(value) => {
-                                    field.onChange(value); // Update RHF
+                                    field.onChange(value); 
                                     setSelectedEmissions(value || "");
                                     assignDataBasedOnEmissions(value);
                                     setInputValues({});
@@ -814,7 +756,6 @@ export default function ManualForm({
                                     SetQuantity(null);
                                     setDataByActivity([]);
                                     setAdditionalPayload({});
-                                    // --- [ADDED] Reset dependent fields
                                     form.setValue("activity", "");
                                     form.setValue("eFactors", "");
                                     form.setValue("uom", "");
@@ -861,8 +802,6 @@ export default function ManualForm({
                     )}
                   />
 
-                  {/* --- Activity Selection --- */}
-                  {/* --- [CHANGED] Wrapped in FormField --- */}
                   <FormField
                     control={form.control}
                     name="activity"
@@ -877,7 +816,7 @@ export default function ManualForm({
                               <div>
                                 <Select
                                   onValueChange={(e) => {
-                                    field.onChange(e); // Update RHF
+                                    field.onChange(e);
                                     if (e) {
                                       if (e === "No Options") {
                                         setSelectedActivity("No Options");
@@ -912,7 +851,6 @@ export default function ManualForm({
                                     }
                                     setSelectedEFactors(null);
                                     setSelectedUom(null);
-                                    // --- [ADDED] Reset dependent fields
                                     form.setValue("eFactors", "");
                                     form.setValue("uom", "");
                                   }}
@@ -965,8 +903,6 @@ export default function ManualForm({
                     )}
                   />
 
-                  {/* --- E-Factors Selection --- */}
-                  {/* --- [CHANGED] Wrapped in FormField --- */}
                   <FormField
                     control={form.control}
                     name="eFactors"
@@ -977,7 +913,7 @@ export default function ManualForm({
                         </FormLabel>
                         <Select
                           onValueChange={(e) => {
-                            field.onChange(e); // Update RHF
+                            field.onChange(e); 
                             if (e) {
                               if (e === "No Options") {
                                 setSelectedEFactors("No Options");
@@ -1044,8 +980,6 @@ export default function ManualForm({
                     )}
                   />
 
-                  {/* --- UOM Selection --- */}
-                  {/* --- [CHANGED] Wrapped in FormField --- */}
                   <FormField
                     control={form.control}
                     name="uom"
@@ -1117,8 +1051,6 @@ export default function ManualForm({
                     )}
                   />
 
-                  {/* --- Quantity Button --- */}
-                  {/* --- [CHANGED] Wrapped in Dialog --- */}
                   <div className="flex items-start justify-end flex-col gap-1.5">
                     <label className="text-sm font-medium opacity-0">
                       Quantity (Hidden Label)
@@ -1147,7 +1079,6 @@ export default function ManualForm({
                                     ? "cursor-not-allowed text-muted hover:text-muted"
                                     : "cursor-pointer hover:text-primary"
                                 }`}
-                                // onClick={QuantityOpen} // Removed, DialogTrigger handles this
                               >
                                 + {t("Add Quantity")}
                                 {Quantity !== undefined && Quantity !== null && (
@@ -1166,18 +1097,13 @@ export default function ManualForm({
                           </TooltipContent>
                         </Tooltip>
                       </TooltipProvider>
-                      {/* --- [ADDED] Dialog Content --- */}
                       <DialogContent>
                         <DialogHeader>
                           <DialogTitle>Add Quantity</DialogTitle>
                         </DialogHeader>
-                        {/* Assuming ManualInputPopUp is the content */}
                         <ManualInputPopUp
-                          opened={isQuantityModalOpen}
-                          close={() => setIsQuantityModalOpen(false)}
-                          handleSaveAdditionalPayload={handleSaveAdditionalPayload}
-                          t={t}
-                          handleInputChange={(key: string, value: any) =>
+                          data={dataByActivity?.[0]?.quantityKeys}
+                          onInputChange={(key: string, value: any) =>
                             handleInputChange(key, value, "quantityKeys")
                           }
                           title="Add Quantity"
@@ -1202,18 +1128,16 @@ export default function ManualForm({
                         </DialogFooter>
                       </DialogContent>
                     </Dialog>
-                    {/* --- [ADDED] Manual error display for modal-driven field --- */}
                     {form.formState.errors.quantity && (
                       <p className="text-sm text-red-500 capitalize">
-                        {typeof form.formState.errors.quantity.message === 'string' 
-                          ? form.formState.errors.quantity.message 
-                          : String(form.formState.errors.quantity.message || '')}
+                        {String(
+                          form.formState.errors.quantity?.message ??
+                            form.formState.errors.quantity
+                        )}
                       </p>
                     )}
                   </div>
 
-                  {/* --- Reporting Year --- */}
-                  {/* --- [CHANGED] Wrapped in FormField --- */}
                   <FormField
                     control={form.control}
                     name="reportingYear"
@@ -1268,8 +1192,6 @@ export default function ManualForm({
                     )}
                   />
 
-                  {/* --- Location Specificity --- */}
-                  {/* --- [CHANGED] Wrapped in FormField --- */}
                   <FormField
                     control={form.control}
                     name="location_specificity"
@@ -1311,8 +1233,6 @@ export default function ManualForm({
                     )}
                   />
 
-                  {/* --- Source Physical --- */}
-                  {/* --- [CHANGED] Wrapped in FormField --- */}
                   <FormField
                     control={form.control}
                     name="source_physical"
@@ -1354,8 +1274,6 @@ export default function ManualForm({
                     )}
                   />
 
-                  {/* --- Source Service --- */}
-                  {/* --- [CHANGED] Wrapped in FormField --- */}
                   <FormField
                     control={form.control}
                     name="source_service"
@@ -1397,8 +1315,6 @@ export default function ManualForm({
                     )}
                   />
 
-                  {/* --- Additional Payload Button --- */}
-                  {/* --- [CHANGED] Wrapped in Dialog --- */}
                   <div className="flex items-end">
                     <Dialog
                       open={isPayloadModalOpen}
@@ -1426,7 +1342,6 @@ export default function ManualForm({
                                     ? "cursor-not-allowed text-muted hover:text-muted"
                                     : "cursor-pointer hover:text-primary"
                                 }`}
-                                // onClick={open} // Removed
                               >
                                 + {t("Add Additional Payload")}
                               </Button>
@@ -1442,7 +1357,6 @@ export default function ManualForm({
                             )}
                         </Tooltip>
                       </TooltipProvider>
-                      {/* --- [ADDED] Dialog Content --- */}
                       <DialogContent>
                         <DialogHeader>
                           <DialogTitle>Add Additional Payload</DialogTitle>
@@ -1481,8 +1395,6 @@ export default function ManualForm({
                     </Dialog>
                   </div>
 
-                  {/* --- Evidence File Upload --- */}
-                  {/* --- [CHANGED] Wrapped in FormField --- */}
                   <FormField
                     control={form.control}
                     name="file"
@@ -1512,7 +1424,6 @@ export default function ManualForm({
                                     onChange={(
                                       event: React.ChangeEvent<HTMLInputElement>
                                     ) => {
-                                      // --- [CHANGED] Update RHF value
                                       field.onChange(
                                         event.currentTarget.files
                                       );
@@ -1537,8 +1448,6 @@ export default function ManualForm({
                     )}
                   />
 
-                  {/* --- Actual / Estimate Data --- */}
-                  {/* --- [CHANGED] Wrapped in FormField --- */}
                   <FormField
                     control={form.control}
                     name="actual_data"
@@ -1590,7 +1499,6 @@ export default function ManualForm({
                     )}
                   />
 
-                  {/* --- Submit Button --- */}
                   <div className="flex items-end ">
                     <Button
                       type={submitLoading ? "reset" : "submit"}

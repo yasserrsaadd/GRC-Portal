@@ -63,7 +63,6 @@ export default function CollectView() {
     },
   };
 
-  // Legacy function to maintain compatibility
   const handelAssetType = async () => {
     await fetchAssetTypes();
   };
@@ -76,7 +75,6 @@ export default function CollectView() {
     }
   };
 
-  // Initialize data on component mount
   useEffect(() => {
     fetchAssetTypes();
     fetchCompanyAssets();
@@ -155,7 +153,7 @@ export default function CollectView() {
 
         <TabsContent value="manual-input">
           <ManualInputsTab
-            AssetsError={error || undefined}
+            AssetsError={error || null}
             error={error || undefined}
             assetTypeAll={assetTypes}
             assetTypeDrop={assetTypeDrop}
@@ -179,6 +177,7 @@ export default function CollectView() {
             loadingApprove={isLoadingRecords}
             Status={Status}
             activeTab={activeTab || ""}
+
             allItemSpecificities={itemSpecificities || undefined}
           />
         </TabsContent>
@@ -186,7 +185,6 @@ export default function CollectView() {
         <TabsContent value="AIDataDriven">
           <AIDataDrivenTab activeTab={activeTab || ""} />
         </TabsContent>
-
         <TabsContent value="Transportation-and-distribution">
           <TransportationAndDestribution />
         </TabsContent>

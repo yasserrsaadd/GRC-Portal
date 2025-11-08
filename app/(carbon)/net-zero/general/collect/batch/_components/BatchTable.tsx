@@ -6,12 +6,10 @@ import React, { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 
-// Icons
 import { AiOutlineExport } from "react-icons/ai";
 import { CiSearch } from "react-icons/ci";
 import { GoDatabase } from "react-icons/go";
 
-// Shadcn UI Components
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -32,11 +30,10 @@ import {
   TableRow,
 } from "@/components/ui/table";
 
-// Shared Types
-import { Spinner } from "@/components/ui/spinner";
 import { AssetType, BatchData, BatchDataSet, StatusMap } from "@/lib/types/collect.types";
 import CollectMultiselectFilter from "../../manuals/_components/CollectMultiselectFilter";
 import BatchInputPopUp from "./BatchInputPopUp";
+import { Spinner } from "@/components/ui/spinner";
 
 interface BatchTableProps {
   assetTypeAll: AssetType[];
@@ -75,7 +72,6 @@ export default function BatchTable({
   }, []);
 
   useEffect(() => {
-    // Update current page when data prop changes (e.g., from pagination)
     setCurrentPage(data?.pagination?.page || 1);
   }, [data?.pagination?.page]);
 

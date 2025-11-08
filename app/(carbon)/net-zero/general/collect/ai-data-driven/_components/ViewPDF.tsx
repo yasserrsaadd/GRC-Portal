@@ -2,14 +2,9 @@ import React from "react";
 import { Eye } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-/**
- * Mock ViewPDF component.
- * Opens the PDF URL in a new tab.
- * Uses shadcn/ui Button.
- */
 interface ViewPDFProps {
   pdfUrl: string;
-  btnStyle?: string; // Kept for compatibility, but shadcn is preferred
+  btnStyle?: string;
   text?: string;
 }
 
@@ -31,7 +26,6 @@ const ViewPDF: React.FC<ViewPDFProps> = ({ pdfUrl, btnStyle, text }) => {
     );
   }
 
-  // Button-only version (from the table)
   return (
     <Button
       variant="default"

@@ -339,6 +339,7 @@ const UpdateViewEngagement = () => {
                 value={Array.isArray(form.member_ids) ? form.member_ids : (form.member_ids == null ? [] : [form.member_ids])}
                 onChange={(vals) => setForm({ ...form, member_ids: vals })}
                 placeholder="Select team members"
+                disabled={type !== "edit"}
               />
             </div>
 
@@ -349,6 +350,7 @@ const UpdateViewEngagement = () => {
                 value={Array.isArray(form.additional_member_ids) ? form.additional_member_ids : (form.additional_member_ids == null ? [] : [form.additional_member_ids])}
                 onChange={(vals) => setForm({ ...form, additional_member_ids: vals })}
                 placeholder="Select additional resources"
+                disabled={type !== "edit"}
               />
             </div>
 
@@ -431,16 +433,17 @@ const UpdateViewEngagement = () => {
               ]}
               value={form.risk_category == null ? '' : form.risk_category}
               onChange={(val) => setForm({ ...form, risk_category: val })}
+              disabled={type !== "edit"}
             />
 
             <div>
               <Label>Priority</Label>
               <div className="flex gap-2 mt-2">
                 {[
-                  { label: "Critical", color: "bg-danger hover:bg-red-600" },
-                  { label: "High", color: "bg-info hover:bg-blue-600" },
-                  { label: "Medium", color: "bg-warning hover:bg-yellow-600" },
-                  { label: "Low", color: "bg-success hover:bg-green-600" },
+                  { label: "Critical", color: "bg-danger hover:bg-danger-muted" },
+                  { label: "High", color: "bg-info hover:bg-info-muted" },
+                  { label: "Medium", color: "bg-warning hover:bg-warning-muted" },
+                  { label: "Low", color: "bg-success hover:bg-success-muted" },
                 ].map(({ label, color }) => (
                   <Button
                     key={label}
@@ -492,6 +495,7 @@ const UpdateViewEngagement = () => {
               ]}
               value={form.quarter == null ? '' : form.quarter}
               onChange={(val) => setForm({ ...form, quarter: val })}
+              disabled={type !== "edit"}
             />
 
             <div className="space-y-3 mt-2">
@@ -503,7 +507,7 @@ const UpdateViewEngagement = () => {
                     size="sm"
                     variant={form.status === status ? "default" : "outline"}
                     className={
-                      (form.status === status ? "bg-[#07838F] hover:bg-[#065f68]" : "") +
+                      (form.status === status ? "bg-primary hover:bg-primary-hover" : "") +
                       (type !== "edit" ? " bg-muted cursor-not-allowed" : "")
                     }
                     onClick={type !== "edit" ? undefined : () => setForm({ ...form, status: status })}
@@ -594,7 +598,7 @@ const UpdateViewEngagement = () => {
               {loading ? <Spinner /> : (
                 <>
                   <AiFillCheckSquare className="mr-2" size={20} />
-                  Create Engagement
+                  Edit Engagement
                 </>
               )}
             </Button>

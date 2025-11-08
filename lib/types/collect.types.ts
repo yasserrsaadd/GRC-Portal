@@ -24,7 +24,6 @@ interface ManualFormProps {
     source_service: { source: string }[];
   } | null | undefined;
 }
-
 interface PaginationInfo {
   page: number;
   per_page: number;
@@ -161,7 +160,7 @@ interface AllItemSpecificities {
 interface ManualInputsTabProps {
   assetTypeDrop: string[];
   assetTypeAll: AssetType[];
-  AssetsError: string | undefined;
+  AssetsError: string | null;
   handelAssetType: () => Promise<void>;
   loading: boolean;
   getTableData: (type: "manual" | "batch", page?: number) => Promise<void>;
@@ -178,19 +177,21 @@ interface CustomFactor {
 }
 
 interface ManualInputPopUpProps {
-  opened: boolean;
-  close: () => void;
-  handleSaveAdditionalPayload: (item: string) => void;
-  t: (key: string) => string; // Basic t function type
-  handleInputChange: (key: string, value: any, section: string) => void;
-  title: string;
-  item: "quantityKeys" | "additional_payload";
-  inputValues: Record<string, Record<string, any>>;
+  opened?: boolean;
+  data: any;
+  close?: () => void;
+  handleSaveAdditionalPayload?: (item: string) => void;
+  t?: (key: string) => string; // Basic t function type
+  handleInputChange?: (key: string, value: any, section: string) => void;
+  title?: string;
+  item?: "quantityKeys" | "additional_payload";
+  inputValues?: Record<string, Record<string, any>>;
   customFactors?: CustomFactor[];
-  // These props are not used in the provided code, but I've typed them
   PopUpInputs?: any;
   assignDataBasedOnActivity?: () => void;
   handleModalChange?: () => void;
+  onInputChange: (key: string, value: any) => void;
+  initialValues: Record<string, any>;
 }
 
 interface PaginationInfo {

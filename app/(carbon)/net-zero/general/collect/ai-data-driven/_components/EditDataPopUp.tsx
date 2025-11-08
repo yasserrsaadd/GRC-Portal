@@ -1,6 +1,5 @@
 "use client";
 
-import { Spinner } from "@/components/ui/spinner";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -21,6 +20,7 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { Spinner } from "@/components/ui/spinner";
 import { useAiDataDrivenStore } from "@/lib/stores/useAiDataDrivenStore";
 import { BillingData } from "@/lib/types/collect.types";
 import { zodResolver } from "@hookform/resolvers/zod";

@@ -8,7 +8,6 @@ export default function ManualInputsTab({
   assetTypeDrop,
   assetTypeAll,
   AssetsError,
-  handelAssetType,
   loading,
   getTableData,
   loadingTable,
@@ -17,20 +16,21 @@ export default function ManualInputsTab({
   error,
   allItemSpecificities,
 }: ManualInputsTabProps) {
+
   const { t } = useTranslation();
 
-  // Remove redundant useEffect since data is already loaded in CollectView
-  // useEffect(() => {
-  //   handelAssetType();
-  // }, []);
-
+  const handleGetTableData = (type: string, page?: number) => {
+    return getTableData(type as "manual" | "batch", page);
+  };
 
   return (
     <>
       <ManualForm
-        getTableData={getTableData as any}
-        // dataCFByAT={dataCFByAT}
-        AssetsError={AssetsError || null}
+        getTableData={handleGetTableData}
+        AssetsError={AssetsError}
+        assetTypeAll={assetTypeAll}
+        assetTypeDrop={assetTypeDrop}
+
         loading={loading}
         allItemSpecificities={allItemSpecificities}
       />
@@ -41,7 +41,6 @@ export default function ManualInputsTab({
         loading={loadingTable}
         Status={Status}
         assetTypeAll={assetTypeAll}
-        // error={AssetsError}
         error={error}
       />
     </>

@@ -1,7 +1,5 @@
 "use client";
 
-import { useRouter } from "next/navigation";
-import React from "react";
 import { cn } from "@/lib/utils";
 import {
   ESGClipboardIcon,
@@ -10,6 +8,8 @@ import {
   ESGShieldIcon,
   ESGTaskIcon,
 } from "@/public/assets/icons";
+import { useRouter } from "next/navigation";
+import React from "react";
 
 export interface Tab {
   id: string;
