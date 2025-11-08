@@ -36,6 +36,7 @@ import Sustain360 from './sustain360';
 import SustainableSupplyChain from './sustainable-supply-chain';
 import Task from './task';
 import TimeTracking from './time-tracking';
+import PolicyManagement from './policy-management';
 
 export const Requests: IRequests = {
   Auth: new Auth(),
@@ -70,6 +71,9 @@ export const Requests: IRequests = {
   EmissionFactorSearch: new EmissionFactorSearch(),
   Audit: new Audit(),
   TimeTracking: new TimeTracking(),
+ 
+  PolicyManagement: new PolicyManagement(),
+  
   Roles: new Roles(),
   Permissions: new Permissions(),
   Components: new Components(),

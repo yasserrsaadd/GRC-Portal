@@ -1,4 +1,3 @@
-import { AiOutlineBarChart } from 'react-icons/ai';
 import CapacitySenarioes from '@/components/auditSystem/tableactions/planning/CapacitySenarioes';
 import { SimpleModal } from '@/components/SimpleModal';
 import {
@@ -9,9 +8,21 @@ import {
 } from "@/components/ui/accordion";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import usePlanningStore from '@/store/audit/planningStore';
+import { AiOutlineBarChart } from 'react-icons/ai';
 
 const CapacityPlanning = () => {
 
+  const { currentPlan, setCurrentPlan } = usePlanningStore()
+
+  const handleChange = (field: string, value: any) => {
+    if (!currentPlan) return;
+
+    setCurrentPlan({
+      ...currentPlan,
+      [field]: value,
+    });
+  };
     return (
         <div>
             <Accordion
@@ -35,11 +46,10 @@ const CapacityPlanning = () => {
                                     <Label className="text-sm text-color-primary">FTEs</Label>
                                     <Input
                                         type="number"
-                                        value={6}
+                                        value={currentPlan?.ftes}
                                         className="border-border-strong focus:border-none border outline-none focus:outline-none bg-color-page"
                                         onChange={(e) => {
-                                            // handle FTEs value change here
-                                            // example: setFTEs(e.target.value)
+                                            handleChange("ftes", Number(e.target.value));
                                         }}
                                     />
                                 </div>
@@ -47,11 +57,10 @@ const CapacityPlanning = () => {
                                     <Label className="text-sm text-color-primary">Workdays / FTE</Label>
                                     <Input
                                         type="number"
-                                        value={210}
+                                        value={currentPlan?.work_days_per_fte }
                                         className="border-border-strong focus:border-none border outline-none focus:outline-none bg-color-page"
                                         onChange={(e) => {
-                                            // handle Workdays per FTE value change here
-                                            // example: setWorkdays(e.target.value)
+                                            handleChange("work_days_per_fte", Number(e.target.value));
                                         }}
                                     />
                                 </div>
@@ -59,11 +68,10 @@ const CapacityPlanning = () => {
                                     <Label className="text-sm text-color-primary">Hours / Day</Label>
                                     <Input
                                         type="number"
-                                        value={7.5}
+                                        value={currentPlan?.hours_per_day}
                                         className="border-border-strong focus:border-none border outline-none focus:outline-none bg-color-page"
                                         onChange={(e) => {
-                                            // handle Hours per Day value change here
-                                            // example: setHoursPerDay(e.target.value)
+                                            handleChange("hours_per_day", Number(e.target.value));
                                         }}
                                     />
                                 </div>
@@ -71,11 +79,10 @@ const CapacityPlanning = () => {
                                     <Label className="text-sm text-color-primary">Non-Audit %</Label>
                                     <Input
                                         type="number"
-                                        value={20}
+                                        value={currentPlan?.non_audit_percent}
                                         className="border-border-strong focus:border-none border outline-none focus:outline-none bg-color-page"
                                         onChange={(e) => {
-                                            // handle Non-Audit % value change here
-                                            // example: setNonAuditPercent(e.target.value)
+                                            handleChange("non_audit_percent", Number(e.target.value));
                                         }}
                                     />
                                 </div>
@@ -83,11 +90,10 @@ const CapacityPlanning = () => {
                                     <Label className="text-sm text-color-primary">Training %</Label>
                                     <Input
                                         type="number"
-                                        value={5}
+                                        value={currentPlan?.training_percent}
                                         className="border-border-strong focus:border-none border outline-none focus:outline-none bg-color-page"
                                         onChange={(e) => {
-                                            // handle Training % value change here
-                                            // example: setTrainingPercent(e.target.value)
+                                            handleChange("training_percent", Number(e.target.value));
                                         }}
                                     />
                                 </div>
@@ -95,11 +101,10 @@ const CapacityPlanning = () => {
                                     <Label className="text-sm text-color-primary">Admin %</Label>
                                     <Input
                                         type="number"
-                                        value={5}
+                                        value={currentPlan?.admin_percent}
                                         className="border-border-strong focus:border-none border outline-none focus:outline-none bg-color-page"
                                         onChange={(e) => {
-                                            // handle Admin % value change here
-                                            // example: setAdminPercent(e.target.value)
+                                            handleChange("admin_percent", Number(e.target.value));
                                         }}
                                     />
                                 </div>
@@ -107,28 +112,49 @@ const CapacityPlanning = () => {
                             <div className="grid grid-cols-1 lg:grid-cols-4 gap-4 mb-4">
                                 <div className="flex flex-col gap-1">
                                     <Label className="text-sm text-color-primary">Total Available Hours</Label>
-                                    <Input defaultValue="6015" disabled className="border-border-strong focus:border-none border outline-none focus:outline-none bg-color-page" />
+                                    <Input
+                                    onChange={() =>  {}}
+                                        value={currentPlan?.total_available_hours}
+                                        disabled
+                                        className="border-border-strong focus:border-none border outline-none focus:outline-none bg-color-page"
+                                    />
                                 </div>
                                 <div className="flex flex-col gap-1">
                                     <Label className="text-sm text-color-primary">Planned Hours</Label>
-                                    <Input  defaultValue="5421" disabled className="border-border-strong focus:border-none border outline-none focus:outline-none bg-color-page" />
+                                    <Input
+                                    onChange={() =>  {}}
+                                        value={currentPlan?.planned_hours}
+                                        disabled
+                                        className="border-border-strong focus:border-none border outline-none focus:outline-none bg-color-page"
+                                    />
                                 </div>
                                 <div className="flex flex-col gap-1">
                                     <Label className="text-sm text-color-primary">Utilization</Label>
-                                    <Input defaultValue="14.2%" disabled className="border-border-strong focus:border-none border outline-none focus:outline-none bg-color-page text-orange-500 font-semibold" />
+                                    <Input
+                                    onChange={() =>  {}}
+                                        value={currentPlan?.utilization_percent}
+                                        disabled
+                                        className="border-border-strong focus:border-none border outline-none focus:outline-none bg-color-page text-orange-500 font-semibold"
+                                    />
                                 </div>
                                 <div className="flex flex-col gap-1">
                                     <Label className="text-sm text-color-primary">Buffer Hours</Label>
-                                    <Input  defaultValue="1073" disabled className="border-border-strong focus:border-none border outline-none focus:outline-none bg-color-page" />
+                                    <Input
+                                    onChange={() =>  {}}
+                                        value={currentPlan?.buffer_hours}
+                                        disabled
+                                        className="border-border-strong focus:border-none border outline-none focus:outline-none bg-color-page"
+                                    />
                                 </div>
                             </div>
                             <div className="flex items-center justify-end">
-                        <SimpleModal leftIcon={<AiOutlineBarChart size={20} />}
-                             className='bg-bg-1 hover:bg-primary/10 border-2 text-primary border-primary flex items-center gap-2' buttonName='View Scenarios'
-                            >
-                                <CapacitySenarioes/>
-                                
-                            </SimpleModal>
+                                <SimpleModal leftIcon={<AiOutlineBarChart size={20} />}
+                                    className='bg-bg-1 hover:bg-primary/10 border-2 text-primary border-primary flex items-center gap-2'
+                                    buttonName='View Scenarios'
+                                >
+                                    <CapacitySenarioes />
+
+                                </SimpleModal>
                             </div>
                         </div>
 

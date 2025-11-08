@@ -55,7 +55,7 @@ export function MultiSelect({ data, value, onChange, placeholder,disabled }: Mul
                   <Badge
                     key={`${val}-${index}`}
                     variant="secondary"
-                    className="flex items-center group gap-1 bg-bg-1 px-2 py-1"
+                    className="flex items-center group gap-1 bg-bg-5 text-primary px-2 py-1"
                   >
                     {opt?.label ?? val}
                     <div

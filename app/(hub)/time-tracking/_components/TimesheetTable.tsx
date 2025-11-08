@@ -284,7 +284,7 @@ function TimesheetTable({ logs, setLogs, users, getUserName, getWeekEnding }: Ti
 
   return (
     <>
-      <div className="p-6 bg-bg-light border border-border rounded-md">
+      <div className="p-5 bg-bg-light border border-border rounded-md">
         <div className="mb-6">
           <h3 className="text-primary font-bold text-2xl mb-2">Team Time Overview</h3>
         </div>
@@ -302,13 +302,20 @@ function TimesheetTable({ logs, setLogs, users, getUserName, getWeekEnding }: Ti
             onChange={(e) => setEngagementFilter(e.target.value)}
             className="w-full focus-visible:ring-2"
           />
-          <input
+          {/* <input
             type="date"
             value={dateFilter || ''}
             onChange={(e) => setDateFilter(e.target.value || null)}
             className="w-full border border-border text-text-muted rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
             placeholder="Filter by date"
+          /> */}
+          <Input
+            type="date"
+            value={dateFilter || ''}
+            onChange={(e) => setDateFilter(e.target.value || null)}
+            className="text-text-muted"
           />
+
           <Select value={statusFilter} onValueChange={setStatusFilter}>
             <SelectTrigger className="w-full">
               <SelectValue placeholder="Filter by status" />

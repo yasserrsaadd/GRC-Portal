@@ -188,7 +188,25 @@ class Audit {
     }
   }
 
-  
+  // *********************** Plans ********************************* \\
+  async createPlan(data: any) {
+    try {
+      const response = await Request.post(`/audit-management/plans`, data);
+      return response.data;
+    } catch (error) {
+      return error;
+    }
+  }
+
+
+  async updatePlan(data: any, id: number | string) {
+    try {
+      const response = await Request.patch(`/audit-management/plans/${id}`, data);
+      return response.data;
+    } catch (error) {
+      return error;
+    }
+  }
 }
 
 export default Audit;
