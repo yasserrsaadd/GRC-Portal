@@ -1,10 +1,13 @@
+'use client';
+
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
-import { Stars } from "@/public/assets/icons"
+import { Stars } from "@/public/assets/icons";
+import { useRouter, useSearchParams } from 'next/navigation';
 
 export interface FrameworkCard {
   id: string;
-  abbreviation: string;
+  framework: string;
   description: string;
   coverage: number;
   requirements: string;
@@ -18,6 +21,23 @@ export interface SmartFrameworkProps {
 export const SmartFramework: React.FC<SmartFrameworkProps> = ({
   frameworks,
 }) => {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const selectedFramework = searchParams.get('report') || searchParams.get('previous-report') || 'ISSB';
+
+  const handleContinueReport = (frameworkId: string) => {
+    const params = new URLSearchParams(searchParams.toString());
+    params.delete('report');
+    params.set('previous-report', frameworkId);
+    router.push(`?${params.toString()}`, { scroll: false });
+  };
+
+  const handleStartNewReport = (frameworkId: string) => {
+    const params = new URLSearchParams(searchParams.toString());
+    params.delete('previous-report');
+    params.set('report', frameworkId);
+    router.push(`?${params.toString()}`, { scroll: false });
+  };
 
   return (
     <div
@@ -41,7 +61,7 @@ export const SmartFramework: React.FC<SmartFrameworkProps> = ({
               {/* Header with abbreviation and percentage */}
               <div className="mb-4 flex items-start justify-between">
                 <h3 className="text-xl font-bold text-text">
-                  {framework.abbreviation}
+                  {framework.framework}
                 </h3>
                 <span
                   className='text-2xl text-primary font-bold'
@@ -65,9 +85,20 @@ export const SmartFramework: React.FC<SmartFrameworkProps> = ({
                 </p>
                 <p className="text-xs text-muted-foreground">{framework.requirements}</p>
               </div>
-              <Button variant="outline" className="mt-6 w-full">
-                Start New Report
-              </Button>
+              <div className='flex justify-between max-w-full mt-4 gap-2'>
+                <Button
+                  variant="outline"
+                  onClick={() => handleContinueReport(framework.id)}
+                >
+                  Continue Report
+                </Button>
+                <Button
+                  variant="outline"
+                  onClick={() => handleStartNewReport(framework.id)}
+                >
+                  Start New Report
+                </Button>
+              </div>
             </div>
           </div>
         ))}

@@ -5,28 +5,28 @@ export default function DataCollection() {
   const frameworksData: FrameworkCard[] = [
     {
       id: 'issb',
-      abbreviation: 'ISSB',
+      framework: 'ISSB',
       description: 'General Requirements',
       coverage: 78,
       requirements: '6/8 requirements',
     },
     {
       id: 'gri',
-      abbreviation: 'GRI',
+      framework: 'GRI',
       description: 'Universal Standards 2021',
       coverage: 92,
       requirements: '12/15 requirements',
     },
         {
       id: 'tnfd',
-      abbreviation: 'TNFD',
+      framework: 'TNFD',
       description: 'Climate (incl. TCFD)',
       coverage: 71,
       requirements: '6/10 requirements',
     },
     {
       id: 'csrd',
-      abbreviation: 'CSRD',
+      framework: 'CSRD',
       description: 'European Standards',
       coverage: 73,
       requirements: '8/12 requirements',
@@ -36,7 +36,7 @@ export default function DataCollection() {
   return (
     <div className="space-y-4">
       <SmartFramework frameworks={frameworksData} />
-      <TabsView />
+      <TabsView framework="ISSB" />
     </div>
   )
 }

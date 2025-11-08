@@ -8,7 +8,7 @@ import ConfigureReport from "./ConfigureReport";
 import DataStatus from "./DataStatus";
 
 
-export default function TabsView() {
+export default function TabsView({ framework }: { framework: string }) {
   return (
     <Tabs defaultValue="Data" className="w-full">
       <div className="border border-border-main p-2 px-4 rounded-md mb-4">
@@ -43,7 +43,7 @@ export default function TabsView() {
           </TabsTrigger>
         </TabsList>
       </div>
-      <TabsContent value="Data"><DataStatus /></TabsContent>
+      <TabsContent value="Data"><DataStatus framework={framework} /></TabsContent>
       <TabsContent value="Configure Report"><ConfigureReport /></TabsContent>
       <TabsContent value="Export"><Export /></TabsContent>
       <TabsContent value="History"><History /></TabsContent>
