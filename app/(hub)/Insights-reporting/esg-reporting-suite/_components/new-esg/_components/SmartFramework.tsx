@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
 import {Stars} from "@/public/assets/icons"
 
@@ -64,6 +65,9 @@ export const SmartFramework: React.FC<SmartFrameworkProps> = ({
                 </p>
                 <p className="text-xs text-muted-foreground">{framework.requirements}</p>
               </div>
+                    <Button variant="outline" className="mt-6 w-full">
+        Start New Report
+      </Button>
             </div>
           </div>
         ))}

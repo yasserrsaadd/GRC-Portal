@@ -1,7 +1,7 @@
 import TabsView from "./TabsView";
 import { SmartFramework, type FrameworkCard } from './SmartFramework';
 
-export default function DataCollection({ percentComplete }: { percentComplete: number }) {
+export default function DataCollection() {
   const frameworksData: FrameworkCard[] = [
     {
       id: 'issb',
