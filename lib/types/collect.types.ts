@@ -23,6 +23,7 @@ interface ManualFormProps {
     source_physical: { source: string }[];
     source_service: { source: string }[];
   } | null | undefined;
+  assetTypeAll: AssetType[];
 }
 interface PaginationInfo {
   page: number;
@@ -191,7 +192,7 @@ interface ManualInputPopUpProps {
   assignDataBasedOnActivity?: () => void;
   handleModalChange?: () => void;
   onInputChange: (key: string, value: any) => void;
-  initialValues: Record<string, any>;
+  initialValues?: Record<string, any>;
 }
 
 interface PaginationInfo {
