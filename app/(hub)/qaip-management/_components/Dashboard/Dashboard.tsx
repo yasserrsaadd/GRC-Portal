@@ -4,6 +4,7 @@ import DomainPerformance from './DomainPerformance';
 import OverallConformance from './OverallConformance';
 import PriorityActions from './PriorityActions';
 import QAIPIntelligence from './QAIPIntelligence';
+import ReportHistory from './ReportHistory';
 
 function Dashboard() {
   return (
@@ -22,6 +23,7 @@ function Dashboard() {
         <DomainPerformance />
         <QAIPIntelligence />
       </div>
+      <ReportHistory />
     </div>
   );
 }
