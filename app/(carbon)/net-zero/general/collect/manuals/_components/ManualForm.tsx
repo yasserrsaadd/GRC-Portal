@@ -118,7 +118,7 @@ export default function ManualForm({
     Record<string, any> | null
   >({});
   const [inputValues, setInputValues] = useState<
-    Record<string, Record<string, any>>
+    Record<string, Record<string, any>> 
   >({});
 
   const [Quantity, SetQuantity] = useState<Record<string, any> | null>(null);
@@ -676,7 +676,7 @@ export default function ManualForm({
                       <Select
                         onValueChange={(value) => {
                           if (value === "No Option") return;
-                          field.onChange(value); // Update RHF
+                          field.onChange(value);
                           setCompanyAssetSelected(value);
                           selectCompanyAsset(value);
                           setSelectedEmissions("");
@@ -1070,7 +1070,7 @@ export default function ManualForm({
                                   dataByActivity?.[0]?.quantityKeys === null
                                 }
                                 size="lg"
-                                className={`relative z-10 w-full bg-[var(--bg-brand-light)] hover:bg-[var(--bg-brand-light)] text-[var(--text-primary)] font-bold text-lg ${
+                                className={`relative z-10 w-full bg-primary-muted text-muted font-bold text-lg ${
                                   form.formState.errors?.quantity
                                     ? "bg-destructive hover:bg-destructive text-[var(--text-on-accent)]"
                                     : ""
@@ -1335,7 +1335,7 @@ export default function ManualForm({
                                   dataByActivity?.[0]?.additionalPayload ===
                                     null
                                 }
-                                className={`w-full Additional-Payload bg-[var(--bg-brand-light)] hover:bg-[var(--bg-brand-light)] text-[var(--text-primary)] font-bold text-lg ${
+                                className={`w-full Additional-Payload bg-primary-muted text-muted font-bold text-lg ${
                                   form.formState.errors?.additionalPayload
                                     ? "bg-destructive hover:bg-destructive text-[var(--text-on-accent)]"
                                     : ""
@@ -1366,7 +1366,6 @@ export default function ManualForm({
                           <DialogTitle>Add Additional Payload</DialogTitle>
                         </DialogHeader>
                         <ManualInputPopUp
-                          data={dataByActivity?.[0]?.additionalPayload}
                           opened={isPayloadModalOpen}
                           close={() => setIsPayloadModalOpen(false)}
                           handleSaveAdditionalPayload={handleSaveAdditionalPayload}
@@ -1374,14 +1373,11 @@ export default function ManualForm({
                           onInputChange={(key: string, value: any) =>
                             handleInputChange(key, value, "additional_payload")
                           }
-                          handleInputChange={(key: string, value: any) =>
-                            handleInputChange(key, value, "additional_payload")
-                          }
                           title="Add Additional Payload"
                           item="additional_payload"
                           inputValues={inputValues}
                           customFactors={dataByActivity}
-                          initialValues={inputValues?.additional_payload || {}}
+                          data={dataByActivity?.[0]?.additionalPayload}
                         />
                         <DialogFooter>
                           <Button
@@ -1512,13 +1508,13 @@ export default function ManualForm({
                     <Button
                       type={submitLoading ? "reset" : "submit"}
                       title={submitLoading ? "Submitting..." : "Submit form"}
-                      className="w-full Click-Confirm-Button bg-primary text-[var(--text-on-accent)] font-bold text-md"
-                      disabled={submitLoading} // Disable button when loading
+                      className="w-full Click-Confirm-Button bg-primary text-accent font-bold text-md"
+                      disabled={submitLoading}
                     >
                       {submitLoading ? (
                         <Spinner />
                       ) : (
-                        <span className="flex items-center ">
+                        <span className="flex items-center">
                           <FaRegCircleCheck className="me-1" /> {t("Confirm")}
                         </span>
                       )}

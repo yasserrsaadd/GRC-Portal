@@ -7,7 +7,7 @@ import { CiSearch } from "react-icons/ci";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Pagination, PaginationContent, PaginationItem, PaginationNext, PaginationPrevious } from "@/components/ui/pagination";
+import { Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious } from "@/components/ui/pagination";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Dataset, ManualTableProps } from "@/lib/types/collect.types";
 import { formatTextFunction } from "@/lib/utils/formatText";
@@ -41,12 +41,11 @@ export default function ManualTable({
 
   useEffect(() => {
     if (!data) getTableData("manual");
-  }, [data]); // Remove getTableData from dependencies to prevent infinite loop
+  }, [data]);
 
   const currentData = useMemo(() => {
     return Array.isArray(data?.datasets) ? data.datasets : [];
   }, [data]);
-  // console.log(sortedData);
   const filterByStatus = useCallback((dataset: Dataset[]) => {
     switch (value[0]) {
       case "Pending":
@@ -148,11 +147,34 @@ export default function ManualTable({
       reportingYear = items?.reportingYear;
     });
 
+    const reviewStatus = {
+      null: {
+        text: "Pending",
+        className: "bg-warning-muted/30 text-warning",
+      },
+      true: {
+        text: "Accepted",
+        className: "bg-success-muted/30 text-success",
+      },
+      false: {
+        text: "Rejected",
+        className: "bg-danger-muted/30 text-danger",
+      },
+      default: {
+        text: "Not Found",
+        className: "bg-info-muted/30 text-info",
+      },
+    };
+
+    const stateKey = item.reviewState === null ? "null" : item.reviewState === true ? "true" : item.reviewState === false ? "false" : "default";
+    const { text, className } = reviewStatus[stateKey];
+
+
     const evidenceFile = item.uploadFileLinks?.evidence || {};
     return (
       <TableRow
         key={index}
-        className="text-sm font-bold text-muted text-left dark:bg-[var(--bg-elevated)] dark:text-[var(--text-primary)] text-wrap"
+        className="text-sm font-bold text-muted-foreground text-left dark:bg-[var(--bg-elevated)] dark:text-[var(--text-primary)] text-wrap"
       >
         <TableCell>
           <div className="w-20 block mx-auto">
@@ -193,7 +215,6 @@ export default function ManualTable({
         </TableCell>
         <TableCell>
           <div className="block mx-auto min-w-36 text-nowrap">
-            {/* <p className="">{eFactors}</p> */}
             {eFactors &&
               Object.entries(eFactors).map(([key, value]: [string, any], idx) => (
                 <p className="mt-2" key={idx}>
@@ -229,34 +250,8 @@ export default function ManualTable({
         </TableCell>
         <TableCell>
           <div className=" block mx-auto">
-            <p
-              className={`py-2 px-10 rounded-2xl`}
-              style={{
-                backgroundColor:
-                  item.reviewState === null
-                    ? Status.Pending.bg
-                    : item.reviewState === true
-                      ? Status.Accepted.bg
-                      : item.reviewState === false
-                        ? Status.Rejected.bg
-                        : "",
-                color:
-                  item.reviewState === null
-                    ? Status.Pending.text
-                    : item.reviewState === true
-                      ? Status.Accepted.text
-                      : item.reviewState === false
-                        ? Status.Rejected.text
-                        : "",
-              }}
-            >
-              {item.reviewState === null
-                ? "Pending"
-                : item.reviewState === true
-                  ? "Accepted"
-                  : item.reviewState === false
-                    ? "Rejected"
-                    : "Not Found"}
+            <p className={`py-2 px-10 rounded-2xl ${className}`}>
+              {text}
             </p>
           </div>
         </TableCell>
@@ -309,23 +304,22 @@ export default function ManualTable({
                   value={search}
                   onChange={(e) => handleSearchChange(e.target.value)}
 
-                  className="pl-10 dark:bg-[var(--bg-inset)] dark:text-[var(--text-primary)] dark:border-[var(--border-default)]"
-                // disabled
+                  className="pl-10 dark:bg-inset dark:text-primary dark:border-default"
                 />
               </div>
               {" "}
-              <div className=" md:col-span-1 m-3 Filter-manual-collect bg-white hover:bg-white border-2 border-[var(--border-subtle)] rounded-lg shadow-sm md:ms-auto mx-auto w-full">
+              <div className=" md:col-span-1 m-3 Filter-manual-collect bg-white hover:bg-white border-2 border-border-main rounded-lg shadow-sm md:ms-auto mx-auto w-full">
                 <CollectMultiselectFilter
                   setValue={setValue}
                   value={value}
                   style={
-                    "text-muted font-semibold  w-full flex justify-center items-center cursor-pointer py-2 text-nowrap"
+                    "text-muted-foreground font-semibold  w-full flex justify-center items-center cursor-pointer py-2 text-nowrap"
                   }
                 />
               </div>
               <div className="md:col-span-1 Export-Records  justify-center items-center  p-2 rounded-lg shadow-sm w-full">
-                <Button className="bg-[var(--bg-brand-light)] dark:text-[var(--text-on-accent)] dark:bg-primary text-primary hover:bg-[var(--bg-brand-light)] hover:text-primary rounded-lg w-full">
-                  {t("export")}
+                <Button className="bg-primary/10 font-bold text-lg dark:text-accent dark:bg-primary text-primary hover:bg-primary-10  rounded-lg w-full">
+                  {t("Export")}
                   <AiOutlineExport className="ms-2" />
                 </Button>
               </div>
@@ -341,7 +335,7 @@ export default function ManualTable({
               <div className="w-full">
                 <div className="w-full overflow-x-auto rounded-lg shadow-lg">
                   <Table className="p-2 bg-white dark:bg-[var(--bg-elevated)] dark:text-[var(--text-primary)] border-neutral-200">
-                    <TableHeader className="border-b-2 pb-6 bg-[var(--bg-inset)] dark:bg-[var(--bg-elevated)] dark:text-[var(--text-primary)] text-secondary-500 font-bold text-base">
+                    <TableHeader className="border-b-2 pb-6 bg-inset dark:bg-[var(--bg-elevated)] dark:text-[var(--text-primary)] text-secondary-500 font-bold text-base">
                       <TableRow className="text-sm font-bold text-muted text-left dark:text-[var(--text-primary)] border-none ">
                         <TableHead className="text-left">Timestamp</TableHead>
                         <TableHead className="text-left">From</TableHead>
@@ -367,43 +361,31 @@ export default function ManualTable({
                   </Table>
                 </div>
                 <div className="md:flex justify-between mt-5">
-                    <Pagination
-                      className={`flex justify-center mt-5 ${!sortedData?.length ? "hidden" : ""}`}
-                    >
+                  {sortedData?.length > 0 && totalPages > 1 && (
+                    <Pagination>
                       <PaginationContent>
                         <PaginationItem>
                           <PaginationPrevious
-                            href="#" 
-                            onClick={(e: React.MouseEvent) => {
-                              e.preventDefault();
-                              data?.pagination?.has_prev && changePage(currentPage - 1);
-                            }}
+                            onClick={() => changePage(currentPage - 1)}
                             aria-disabled={!data?.pagination?.has_prev}
-                            className={`rounded-none ${
-                              !data?.pagination?.has_prev
-                                ? "pointer-events-none opacity-50"
-                                : "cursor-pointer"
-                            }`}
+                            className={!data?.pagination?.has_prev ? "pointer-events-none opacity-50" : undefined}
                           />
                         </PaginationItem>
                         <PaginationItem>
+                          <PaginationLink isActive>
+                            {currentPage}
+                          </PaginationLink>
+                        </PaginationItem>
+                        <PaginationItem>
                           <PaginationNext
-                            href="#"
-                            onClick={(e: React.MouseEvent) => {
-                              e.preventDefault();
-                              data?.pagination?.has_next && changePage(currentPage + 1);
-                            }}
+                            onClick={() => changePage(currentPage + 1)}
                             aria-disabled={!data?.pagination?.has_next}
-                            className={`rounded-none ${
-                              !data?.pagination?.has_next
-                                ? "pointer-events-none opacity-50"
-                                : "cursor-pointer"
-                            }`}
-                        />
-                      </PaginationItem>
-                    </PaginationContent>
-                  </Pagination>
-
+                            className={!data?.pagination?.has_next ? "pointer-events-none opacity-50" : undefined}
+                          />
+                        </PaginationItem>
+                      </PaginationContent>
+                    </Pagination>
+                  )}
                 </div>
               </div>
             )}

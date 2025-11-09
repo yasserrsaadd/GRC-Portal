@@ -40,7 +40,7 @@ export default function CollectMultiselectFilter({
             style // Apply the user's custom style prop
           )}
         >
-          <CiFilter className="mx-2 text-muted" />
+          <CiFilter className="mx-2 text-muted-foreground" />
           Filter Status
         </Button>
       </DropdownMenuTrigger>

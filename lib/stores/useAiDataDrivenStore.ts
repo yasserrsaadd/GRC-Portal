@@ -1,18 +1,16 @@
 import { create } from "zustand";
 import { BillingData, ExtractedDataItem } from "../types/collect.types";
-import Requests from "../api"; // This should export your service instances, e.g., { pdfExtract: new PDFExtraction() }
-import { toast } from "sonner"; // Added for user feedback
+import Requests from "../api";
+import { toast } from "sonner";
 
-// Define the shape of the store's state
 interface AiDataDrivenState {
   data: ExtractedDataItem[];
-  loading: boolean; // For initial get
+  loading: boolean;
   deleteLoading: boolean;
   updateLoading: boolean;
   uploadLoading: boolean;
   error: string | null;
 
-  // Define the actions
   handleGetData: () => Promise<void>;
   handleDeleteData: (id: string | number) => Promise<void>;
   handleUpdateData: (
@@ -31,21 +29,15 @@ export const useAiDataDrivenStore = create<AiDataDrivenState>((set, get) => ({
   uploadLoading: false,
   error: null,
 
-  // --- ACTIONS ---
-
-  /**
-   * Fetches the list of data and updates the store.
-   */
   handleGetData: async () => {
     set({ loading: true, error: null });
     try {
-      // Correctly call the service instance method
       const response = await Requests.PDFExtraction.getList();
 
       if (response.success) {
         set({ data: (response.data as ExtractedDataItem[]) || [], loading: false });
       } else {
-        throw new Error(response.message || "Failed to fetch data");
+        console.log(response.message || "Failed to fetch data");
       }
     } catch (error: any) {
       console.error("Failed to get data:", error);
@@ -55,18 +47,14 @@ export const useAiDataDrivenStore = create<AiDataDrivenState>((set, get) => ({
     }
   },
 
-  /**
-   * Deletes an item by ID and then refreshes the data list.
-   */
   handleDeleteData: async (id: string | number) => {
     set({ deleteLoading: true, error: null });
     try {
-      // Correctly call the service instance method
       const response = await Requests.PDFExtraction.deleteData(id);
 
       if (response.success) {
         toast.success("Item deleted successfully");
-        await get().handleGetData(); // Refresh data list
+        await get().handleGetData();
       } else {
         throw new Error(response.message || "Failed to delete item");
       }
@@ -80,18 +68,14 @@ export const useAiDataDrivenStore = create<AiDataDrivenState>((set, get) => ({
     }
   },
 
-  /**
-   * Updates an item by ID and then refreshes the data list.
-   */
   handleUpdateData: async (updateData: BillingData, id: string | number) => {
     set({ updateLoading: true, error: null });
     try {
-      // Correctly call the service instance method
       const response = await Requests.PDFExtraction.updateData(id, updateData);
 
       if (response.success) {
         toast.success("Item updated successfully");
-        await get().handleGetData(); // Refresh data list
+        await get().handleGetData();
       } else {
         throw new Error(response.message || "Failed to update item");
       }
@@ -105,9 +89,7 @@ export const useAiDataDrivenStore = create<AiDataDrivenState>((set, get) => ({
     }
   },
 
-  /**
-   * Uploads files and then refreshes the data list.
-   */
+
   handleUploadData: async (files: File[]) => {
     if (!files || files.length === 0) {
       toast.warning("No files selected to upload.");
@@ -120,12 +102,11 @@ export const useAiDataDrivenStore = create<AiDataDrivenState>((set, get) => ({
     }
 
     try {
-      // Correctly call the service instance method
       const response = await Requests.PDFExtraction.uploadPdfs(formData);
 
       if (response.success) {
         toast.success("Files uploaded successfully");
-        await get().handleGetData(); // Refresh data list
+        await get().handleGetData();
       } else {
         throw new Error(response.message || "Failed to upload files");
       }

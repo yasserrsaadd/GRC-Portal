@@ -36,15 +36,12 @@ export default function BatchInputsTab({
     }
   }, [assetTypeAll, handelAssetType]);
 
-  // All driver.js logic remains commented out
-  // ...
 
   return (
     <div className="">
       <div className="bg-white rounded-lg p-5 dark:bg-[var(--bg-elevated)] dark:text-[var(--text-primary)]">
         <DownloadTemplate />
 
-        {/* Ensure allItemSpecificities and assetTypeAll are passed */}
         {allItemSpecificities && assetTypeAll ? (
           <UploadTemplate
             assetTypeAll={assetTypeAll}
@@ -52,13 +49,11 @@ export default function BatchInputsTab({
             allItemSpecificities={allItemSpecificities}
           />
         ) : (
-            // Optional: Show a loading state or placeholder
             <div>Loading required data...</div>
         )}
       </div>
 
       <div className="w-full dark:bg-[var(--bg-elevated)] dark:text-[var(--text-primary)]">
-        {/* Ensure all required props are passed */}
         {assetTypeAll ? (
           <BatchTable
             assetTypeAll={assetTypeAll}
@@ -69,7 +64,6 @@ export default function BatchInputsTab({
             Status={Status}
           />
         ) : (
-             // Optional: Show a loading state or placeholder
             <div>Loading table...</div>
         )}
       </div>

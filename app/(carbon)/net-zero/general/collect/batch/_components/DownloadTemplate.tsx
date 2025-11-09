@@ -32,8 +32,8 @@ const templateOptions = [
   "Company_Vehicles_Fuel_based",
   "Natural_Gas",
   "Purchased_Goods_and_Services",
-  "Capital_Goods", // Fixed typo
-  "Business_Travel", // Fixed casing
+  "Capital_Goods",
+  "Business_Travel",
 ];
 
 export default function DownloadTemplate() {
@@ -55,7 +55,7 @@ export default function DownloadTemplate() {
       if (data.file_url) {
         const link = document.createElement("a");
         link.href = data.file_url;
-        link.download = `${SelectedTemplate}.xlsx`; // Ensure .xlsx extension
+        link.download = `${SelectedTemplate}.xlsx`; 
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);
@@ -103,7 +103,7 @@ export default function DownloadTemplate() {
           </Select>
 
           <TooltipProvider>
-            <Tooltip open={!SelectedTemplate ? true : false}>
+            <Tooltip>
               <TooltipTrigger asChild>
                 <div
                   className={cn(
@@ -113,10 +113,10 @@ export default function DownloadTemplate() {
                 >
                   <Button
                     className={cn(
-                      "Download-Empty-Template border-border-main flex justify-center items-center rounded-xl shadow-md border-2",
-                      !SelectedTemplate
-                        ? "opacity-50 text-slate-800"
-                        : "border-secondary-300 text-white bg-secondary-300 hover:bg-secondary-300/90"
+                      "px-3 py-5 border-border-main bg-background flex justify-center items-center rounded-xl  border-2 shadow-md",
+                      SelectedTemplate
+                        ? "bg-primary text-accent border-none hover:bg-primary/80"
+                        : "text-muted-foreground"
                     )}
                     onClick={downloadSelectedTemplate}
                     disabled={!SelectedTemplate || loading}
@@ -128,7 +128,7 @@ export default function DownloadTemplate() {
                         <span>
                           <HiOutlineDocumentDownload size={20} />
                         </span>
-                        <span className="font-bold ">{t("Download Template")}</span>
+                        <span className="font-bold">{t("Download Template")}</span>
                       </>
                     )}
                   </Button>

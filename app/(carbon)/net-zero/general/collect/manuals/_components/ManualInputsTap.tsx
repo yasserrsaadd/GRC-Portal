@@ -28,6 +28,7 @@ export default function ManualInputsTab({
       <ManualForm
         getTableData={handleGetTableData}
         AssetsError={AssetsError}
+        assetTypeAll={assetTypeAll}
         loading={loading}
         allItemSpecificities={allItemSpecificities}
       />

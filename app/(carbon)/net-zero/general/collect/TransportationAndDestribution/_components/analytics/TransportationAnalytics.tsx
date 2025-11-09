@@ -18,7 +18,7 @@ const TransportationAndDestributionAnalytic = () => {
                     ${
                       "Upstream" === activeSubTab
                         ? "bg-primary text-white hover:bg-primary"
-                        : "hover:bg-gray-100 border-2 bg-white dark:bg-primary-muted dark:hover:bg-neutral-800"
+                        : "text-black hover:bg-gray-100 border-2 bg-white dark:bg-primary-muted dark:hover:bg-neutral-800"
                     }
                     `}
               onClick={() => setActiveSubTab("Upstream")}
@@ -34,7 +34,7 @@ const TransportationAndDestributionAnalytic = () => {
                     ${
                       "Downstream" === activeSubTab
                         ? "bg-primary text-white hover:bg-primary"
-                        : "hover:bg-gray-100 border-2 bg-white dark:bg-primary-muted dark:hover:bg-neutral-800"
+                        : "text-black hover:bg-gray-100 border-2 bg-white dark:bg-primary-muted dark:hover:bg-neutral-800"
                     }
                     `}
               onClick={() => setActiveSubTab("Downstream")}

@@ -66,7 +66,7 @@ export default function ManualInputPopUp({
                   placeholder="Enter Number..."
                   type="number"
                   value={inputValues?.[item]?.[key] || ""}
-                  onChange={(e: ChangeEvent<HTMLInputElement>) =>
+                  onChange={(e: ChangeEvent<HTMLInputElement>) => 
                     handleInputChange?.(key, e, item)
                   }
                   className="w-full"
@@ -85,7 +85,7 @@ export default function ManualInputPopUp({
                     <label className="text-sm font-medium">{key}</label>
                     <Select
                       value={inputValues?.[item]?.[key] || ""}
-                      onValueChange={(value: string) =>
+                      onValueChange={(value: string) => 
                         handleInputChange?.(key, { target: { value } }, item)
                       }
                     >
@@ -108,7 +108,7 @@ export default function ManualInputPopUp({
                       placeholder="Enter Number..."
                       type="number"
                       value={inputValues?.[item]?.[key] || ""}
-                      onChange={(e: ChangeEvent<HTMLInputElement>) =>
+                      onChange={(e: ChangeEvent<HTMLInputElement>) => 
                         handleInputChange?.(key, e, item)
                       }
                       className="w-full"
@@ -123,11 +123,11 @@ export default function ManualInputPopUp({
         )}
 
         <Button
-          onClick={() => item && handleSaveAdditionalPayload?.(item)}
+          onClick={() => handleSaveAdditionalPayload?.(item || "")}
           className="mt-4"
           size="lg"
         >
-          {t?.("save") || "Save"}
+          {t?.("save")}
         </Button>
       </DialogContent>
     </Dialog>
