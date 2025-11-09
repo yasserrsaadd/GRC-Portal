@@ -52,7 +52,6 @@ export default function ManualInputPopUp({
 
   return (
     <Dialog open={opened} onOpenChange={(open) => !open && close?.()}>
-    <Dialog open={opened} onOpenChange={(open) => !open && close?.()}>
       <DialogContent className="dark:bg-[var(--bg-elevated)] dark:text-[var(--text-primary)] max-w-6xl">
         <DialogHeader>
           <DialogTitle>{title}</DialogTitle>
