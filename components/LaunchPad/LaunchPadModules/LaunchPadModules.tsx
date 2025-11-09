@@ -320,8 +320,8 @@ const LaunchPadModules: React.FC<LaunchPadModulesProps> = ({ activeCategory, set
             }}
             onClick={() => setFilterOwn((value) => !value)}
           >
-            {filterOwn ? <IoMdStar className="text-xl text-white" /> : <IoMdStarOutline className="text-xl" />}
-            <span className={`font-semibold ${filterOwn ? 'text-white' : ''}`}>Own</span>
+            {filterOwn ? <IoMdStar className="text-xl text-warning" /> : <IoMdStarOutline className="text-xl" />}
+            <span className={`font-semibold ${filterOwn ? 'text-warning' : ''}`}>Own</span>
           </button>
 
           <button
