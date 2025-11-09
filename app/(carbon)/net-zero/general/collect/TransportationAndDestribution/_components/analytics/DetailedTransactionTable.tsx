@@ -101,7 +101,7 @@ const DetailedTransactionTable = () => {
     <div className="dark:bg-[var(--bg-elevated)]">
       <div className="flex items-center justify-between lg:flex-row flex-col gap-2">
         Detailed Transaction Table
-        <Button className="bg-primary hover:bg-[var(--accent-hover)] text-[var(--text-on-accent)] px-4 py-2 rounded-md ml-auto flex items-center justify-between gap-2">
+        <Button className="bg-primary hover:bg-[var(--accent-hover)] text-accent px-4 py-2 rounded-md ml-auto flex items-center justify-between gap-2">
           <ExportIcon />
           <span className="font-bold text-md">Export</span>
         </Button>
@@ -192,7 +192,7 @@ const DetailedTransactionTable = () => {
 
                       <AlertDialog>
                         <AlertDialogTrigger asChild>
-                          <Button variant="ghost" className="hover:bg-[var(--bg-destructive-soft)]" size="icon">
+                          <Button variant="ghost" className="hover:bg-destructive/20" size="icon">
                             <IoTrashOutline className="text-destructive h-4 w-4" />
                           </Button>
                         </AlertDialogTrigger>
@@ -211,7 +211,7 @@ const DetailedTransactionTable = () => {
                             <AlertDialogCancel>Cancel</AlertDialogCancel>
                             <AlertDialogAction
                               onClick={() => handleDelete(row.id)}
-                              className="text-destructive hover:text-[var(--text-destructive)] "
+                              className="text-destructive bg-destructive/20 hover:bg-destructive/30"
                             >
                               Delete
                             </AlertDialogAction>

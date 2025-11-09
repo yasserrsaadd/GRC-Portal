@@ -51,7 +51,7 @@ export default function ManualInputPopUp({
   const [quantity, setquantity] = useState(myObjQuantity);
 
   return (
-    <Dialog open={opened} onOpenChange={(open) => !open && close()}>
+    <Dialog open={opened} onOpenChange={(open) => !open && close?.()}>
       <DialogContent className="dark:bg-[var(--bg-elevated)] dark:text-[var(--text-primary)] max-w-6xl">
         <DialogHeader>
           <DialogTitle>{title}</DialogTitle>
@@ -67,7 +67,7 @@ export default function ManualInputPopUp({
                   type="number"
                   value={inputValues?.[item]?.[key] || ""}
                   onChange={(e: ChangeEvent<HTMLInputElement>) => 
-                    handleInputChange(key, e, item)
+                    handleInputChange?.(key, e, item)
                   }
                   className="w-full"
                   min={0}
@@ -86,7 +86,7 @@ export default function ManualInputPopUp({
                     <Select
                       value={inputValues?.[item]?.[key] || ""}
                       onValueChange={(value: string) => 
-                        handleInputChange(key, { target: { value } }, item)
+                        handleInputChange?.(key, { target: { value } }, item)
                       }
                     >
                       <SelectTrigger>
@@ -109,7 +109,7 @@ export default function ManualInputPopUp({
                       type="number"
                       value={inputValues?.[item]?.[key] || ""}
                       onChange={(e: ChangeEvent<HTMLInputElement>) => 
-                        handleInputChange(key, e, item)
+                        handleInputChange?.(key, e, item)
                       }
                       className="w-full"
                       min={0}
@@ -123,11 +123,11 @@ export default function ManualInputPopUp({
         )}
 
         <Button
-          onClick={() => handleSaveAdditionalPayload(item)}
+          onClick={() => handleSaveAdditionalPayload?.(item || "")}
           className="mt-4"
           size="lg"
         >
-          {t("save")}
+          {t?.("save")}
         </Button>
       </DialogContent>
     </Dialog>

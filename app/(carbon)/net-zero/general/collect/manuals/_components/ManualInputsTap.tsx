@@ -29,8 +29,6 @@ export default function ManualInputsTab({
         getTableData={handleGetTableData}
         AssetsError={AssetsError}
         assetTypeAll={assetTypeAll}
-        assetTypeDrop={assetTypeDrop}
-
         loading={loading}
         allItemSpecificities={allItemSpecificities}
       />
