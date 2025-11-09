@@ -1,7 +1,7 @@
 'use client';
-import { useState } from 'react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import type { QAIPTabValue } from '@/lib/types/qaip.types';
+import { useState } from 'react';
 import Dashboard from './_components/Dashboard/Dashboard';
 import Setup from './_components/Setup/Setup';
 import Standards from './_components/Standards/Standards';
@@ -45,14 +45,14 @@ const Page = () => {
         onValueChange={(value) => setActiveTab(value as QAIPTabValue)}
         className="w-full mt-8"
       >
-        <TabsList className="grid grid-cols-1 md:grid-cols-3 w-full h-full border border-border-muted p-1 bg-bg-light text-text-muted">
+        <TabsList className="bg-bg-light dark:bg-[#1F1F1F] p-3 grid grid-cols-1 md:grid-cols-3 w-full h-full border border-border text-text-muted gap-1 rounded-md">
           {tabs.map((tab, i) => (
             <TabsTrigger
               key={tab.value}
               value={tab.value}
-              className={`data-[state=active]:shadow-none data-[state=active]:text-primary cursor-pointer text-[17px] ${i === 0 || i === 1 ? ' md:border-2 border-b-border-muted md:border-r-border-subtle md:border-b-0 rounded-none' : ''}  group`}
+              className={`p-1 data-[state=active]:dark:text-primary data-[state=active]:dark:bg-primary/10 data-[state=active]:shadow-none data-[state=active]:text-primary cursor-pointer text-[17px] ${i === 0 || i === 1 ? ' md:border-2 border-b-border-muted md:border-r-border-muted md:border-b-0' : ''}  group`}
             >
-              <div className="w-[90%] p-3 rounded-lg transition-all duration-300 group-hover:bg-[#F3F4F6] dark:hover:bg-[#253133] group-hover:text-accent">
+              <div className="w-[90%] p-2 rounded-lg transition-all duration-300 group-hover:text-primary">
                 {tab.label}
               </div>
             </TabsTrigger>
