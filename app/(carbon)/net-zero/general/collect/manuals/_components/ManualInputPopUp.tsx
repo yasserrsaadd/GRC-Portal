@@ -33,30 +33,30 @@ export default function ManualInputPopUp({
 }: ManualInputPopUpProps) {
   const [selectedId, setSelectedId] = useState(0);
 
-  const myListQuantity = item === "quantityKeys" 
+  const myListQuantity = item === "quantityKeys"
     ? (customFactors[0]?.quantityKeys || []) as string[]
     : [];
 
   const myObjQuantity = item === "quantityKeys"
     ? myListQuantity.reduce<Record<string, null>>((obj, key) => {
-        obj[key] = null;
-        return obj;
-      }, {})
+      obj[key] = null;
+      return obj;
+    }, {})
     : {};
 
-  const myListPayload = item === "additional_payload" 
+  const myListPayload = item === "additional_payload"
     ? customFactors[0]?.additionalPayload || {}
     : {};
 
- const [quantity, setquantity] = useState(myObjQuantity);
+  const [quantity, setquantity] = useState(myObjQuantity);
 
   return (
-    <Dialog open={opened} onOpenChange={(open) => !open && close()}>
+    <Dialog open={opened} onOpenChange={(open) => !open && close?.()}>
       <DialogContent className="dark:bg-[var(--bg-elevated)] dark:text-[var(--text-primary)] max-w-6xl">
         <DialogHeader>
           <DialogTitle>{title}</DialogTitle>
         </DialogHeader>
-        
+
         {item === "quantityKeys" ? (
           <div className="flex gap-5">
             {Object.entries(quantity || {}).map(([key, value], i) => (
@@ -66,8 +66,8 @@ export default function ManualInputPopUp({
                   placeholder="Enter Number..."
                   type="number"
                   value={inputValues?.[item]?.[key] || ""}
-                  onChange={(e: ChangeEvent<HTMLInputElement>) => 
-                    handleInputChange(key, e, item)
+                  onChange={(e: ChangeEvent<HTMLInputElement>) =>
+                    handleInputChange?.(key, e, item)
                   }
                   className="w-full"
                   min={0}
@@ -85,8 +85,8 @@ export default function ManualInputPopUp({
                     <label className="text-sm font-medium">{key}</label>
                     <Select
                       value={inputValues?.[item]?.[key] || ""}
-                      onValueChange={(value: string) => 
-                        handleInputChange(key, { target: { value } }, item)
+                      onValueChange={(value: string) =>
+                        handleInputChange?.(key, { target: { value } }, item)
                       }
                     >
                       <SelectTrigger>
@@ -108,8 +108,8 @@ export default function ManualInputPopUp({
                       placeholder="Enter Number..."
                       type="number"
                       value={inputValues?.[item]?.[key] || ""}
-                      onChange={(e: ChangeEvent<HTMLInputElement>) => 
-                        handleInputChange(key, e, item)
+                      onChange={(e: ChangeEvent<HTMLInputElement>) =>
+                        handleInputChange?.(key, e, item)
                       }
                       className="w-full"
                       min={0}
@@ -121,13 +121,13 @@ export default function ManualInputPopUp({
             ))}
           </div>
         )}
-        
+
         <Button
-          onClick={() => handleSaveAdditionalPayload(item)}
+          onClick={() => item && handleSaveAdditionalPayload?.(item)}
           className="mt-4"
           size="lg"
         >
-          {t("save")}
+          {t?.("save") || "Save"}
         </Button>
       </DialogContent>
     </Dialog>
