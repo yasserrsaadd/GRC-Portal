@@ -44,6 +44,8 @@ interface BatchTableProps {
   Status: StatusMap;
 }
 
+type ReviewState = boolean | null;
+
 export default function BatchTable({
   assetTypeAll,
   getTableData,
@@ -161,17 +163,10 @@ export default function BatchTable({
     }
   };
 
-  const getStatusClass = (reviewState: boolean | null) => {
-    if (reviewState === true) return Status.Accepted;
-    if (reviewState === false) return Status.Rejected;
-    return Status.Pending;
-  };
-
   const rows = sortedData?.map((item, indx) => {
     let assetType: string | undefined;
     let asset: string | undefined;
     
-    // Find details from the first item (assuming all items in a batch are similar)
     if (item.items.length > 0) {
       const firstItem = item.items[0];
       const assets = assetTypeAll.find(
@@ -183,12 +178,37 @@ export default function BatchTable({
 
     const evidence = item?.uploadFileLinks?.template;
     const evidenceKeys = evidence ? Object.keys(evidence) : [];
-    const statusStyle = getStatusClass(item.reviewState);
+
+    const reviewStatus: Record<string, { text: string; className: string }> = {
+      null: {
+        text: "Pending",
+        className: "bg-warning-muted/30 text-warning",
+      },
+      true: {
+        text: "Accepted",
+        className: "bg-success-muted/30 text-success",
+      },
+      false: {
+        text: "Rejected",
+        className: "bg-danger-muted/30 text-danger",
+      },
+      default: {
+        text: "Not Found",
+        className: "bg-info-muted/30 text-info",
+      },
+    };
+
+  function getStatusClass(reviewState: ReviewState) {
+    const key = reviewState === null ? "null" : reviewState === true ? "true" : "false";
+    return reviewStatus[key] || reviewStatus.default;
+  }
+
+  const statusStyle = getStatusClass(item.reviewState);
 
     return (
       <TableRow
         key={`${item.id}-${indx}`}
-        className="text-sm font-bold text-muted text-center dark:bg-[var(--bg-elevated)] dark:text-[var(--text-primary)]"
+        className="text-sm font-bold text-muted-foreground text-center dark:bg-[var(--bg-elevated)] dark:text-[var(--text-primary)]"
       >
         <TableCell>
           <div className="w-20 block mx-auto">
@@ -220,18 +240,8 @@ export default function BatchTable({
         </TableCell>
         <TableCell>
           <div className="block mx-auto">
-            <p
-              className="py-2 px-10 rounded-2xl"
-              style={{
-                backgroundColor: statusStyle.bg,
-                color: statusStyle.text,
-              }}
-            >
-              {item.reviewState === null
-                ? "Pending"
-                : item.reviewState === true
-                ? "Accepted"
-                : "Rejected"}
+            <p className={`py-2 px-10 rounded-2xl ${statusStyle.className}`}>
+              {statusStyle.text}
             </p>
           </div>
         </TableCell>
@@ -294,12 +304,12 @@ export default function BatchTable({
                 <CollectMultiselectFilter
                   setValue={setValue}
                   value={value}
-                  style="text-muted font-semibold w-full flex justify-center items-center cursor-pointer py-2 text-nowrap"
+                  style="text-muted-foreground font-semibold w-full flex justify-center items-center cursor-pointer py-2 text-nowrap"
                 />
               </div>
               <div className="md:col-span-1 Export-Records-Batch justify-center items-center p-2 rounded-lg shadow-sm w-full">
-                <Button className="bg-[var(--bg-brand-light)] text-primary hover:bg-[var(--bg-brand-light)] rounded-lg w-full">
-                  {t("export")}
+                <Button className="bg-primary/10 font-bold text-ld text-primary hover:bg-[var(--bg-brand-light)] rounded-lg w-full">
+                  {t("Export")}
                   <AiOutlineExport className="ms-2" />
                 </Button>
               </div>
@@ -339,15 +349,6 @@ export default function BatchTable({
                   </Table>
                 </ScrollArea>
                 <div className="md:flex justify-between items-center mt-5 px-4">
-                  {sortedData?.length > 0 && data?.pagination && (
-                    <p className="text-sm text-black dark:text-white">
-                      {t("showingData", {
-                        start: (currentPage - 1) * rowsPerPage + 1,
-                        end: endData,
-                        total: data.pagination.total,
-                      })}
-                    </p>
-                  )}
                   {sortedData?.length > 0 && totalPages > 1 && (
                     <Pagination>
                       <PaginationContent>
@@ -358,13 +359,11 @@ export default function BatchTable({
                             className={!data?.pagination?.has_prev ? "pointer-events-none opacity-50" : undefined}
                           />
                         </PaginationItem>
-                       {/* You can map page numbers here if needed */}
                         <PaginationItem>
                           <PaginationLink isActive>
                             {currentPage}
                           </PaginationLink>
                         </PaginationItem>
-                         {/* ... */}
                         <PaginationItem>
                           <PaginationNext
                             onClick={() => changePage(currentPage + 1)}

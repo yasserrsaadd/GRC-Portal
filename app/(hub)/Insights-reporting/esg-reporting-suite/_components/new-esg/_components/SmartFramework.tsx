@@ -1,14 +1,19 @@
+'use client';
+
+import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
-import {Stars} from "@/public/assets/icons"
+import { Stars } from "@/public/assets/icons";
+import { useRouter, useSearchParams } from 'next/navigation';
 
 export interface FrameworkCard {
   id: string;
-  name: string;
-  abbreviation: string;
+  framework: string;
   description: string;
   coverage: number;
   requirements: string;
   color?: string;
+  reportId?: string;
+  frameworkName?: string;
 }
 
 export interface SmartFrameworkProps {
@@ -18,18 +23,37 @@ export interface SmartFrameworkProps {
 export const SmartFramework: React.FC<SmartFrameworkProps> = ({
   frameworks,
 }) => {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+
+
+
+  const handleContinueReport = (framework: FrameworkCard) => {
+    const params = new URLSearchParams(searchParams.toString());
+    params.delete('report');
+    // استخدم reportId لو موجود، وإلا استخدم id
+    const reportId = framework.reportId || framework.id;
+    params.set('previous-report', reportId);
+    router.push(`?${params.toString()}`, { scroll: false });
+  };
+
+  const handleStartNewReport = (framework: FrameworkCard) => {
+    const params = new URLSearchParams(searchParams.toString());
+    params.delete('previous-report');
+    // استخدم frameworkName لو موجود للـ new report، وإلا استخدم id
+    const frameworkName = framework.frameworkName || framework.id;
+    params.set('report', frameworkName);
+    router.push(`?${params.toString()}`, { scroll: false });
+  };
 
   return (
     <div
       className='rounded-3xl bg-accent border border-primary p-4 shadow-sm'
     >
       {/* Header */}
-      <div className="mb-8">
-        <div className="flex items-center gap-2">
-          <Stars />
-          <h2 className="text-2xl font-bold text-text">Smart Framework Coverage</h2>
-        </div>
-        <p className="text-lg text-muted-foreground">Your data automatically populates multiple frameworks with validated mappings</p>
+      <div className="flex items-center gap-2 mb-4">
+        <Stars />
+        <h2 className="text-2xl font-bold text-text">Choose your Framework</h2>
       </div>
 
       {/* Framework Cards Grid */}
@@ -44,7 +68,7 @@ export const SmartFramework: React.FC<SmartFrameworkProps> = ({
               {/* Header with abbreviation and percentage */}
               <div className="mb-4 flex items-start justify-between">
                 <h3 className="text-xl font-bold text-text">
-                  {framework.abbreviation}
+                  {framework.framework}
                 </h3>
                 <span
                   className='text-2xl text-primary font-bold'
@@ -67,6 +91,20 @@ export const SmartFramework: React.FC<SmartFrameworkProps> = ({
                   {framework.description}
                 </p>
                 <p className="text-xs text-muted-foreground">{framework.requirements}</p>
+              </div>
+              <div className='flex justify-between max-w-full mt-4 gap-2'>
+                <Button
+                  variant="outline"
+                  onClick={() => handleContinueReport(framework)}
+                >
+                  Continue Report
+                </Button>
+                <Button
+                  variant="outline"
+                  onClick={() => handleStartNewReport(framework)}
+                >
+                  Start New Report
+                </Button>
               </div>
             </div>
           </div>
