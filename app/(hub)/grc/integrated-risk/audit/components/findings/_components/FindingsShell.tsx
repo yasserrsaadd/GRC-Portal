@@ -1,12 +1,12 @@
 "use client";
 
-import { memo, useMemo } from "react";
 import { Card } from "@/components/ui/card";
-import { Separator } from "@/components/ui/separator";
 import { cn } from "@/lib/utils";
+import { memo, useMemo } from "react";
 import type { EngagementItem } from "../lib/schemas/findings.schema";
 import FindingsForm from "./FindingsForm";
 import SidebarEngagements from "./SidebarEngagements";
+import RecordsSection from "./sections/RecordsSection";
 
 type Props = { engagements?: EngagementItem[] };
 
@@ -32,7 +32,7 @@ const FindingsShell = memo(function FindingsShell({ engagements }: Props) {
                     <aside
                         className={cn(
 
-                            "border border-strong bg-card/50 rounded-md p-3"
+                            "shadow-xl bg-white rounded-xl p-3"
                         )}
                     >
 
@@ -46,15 +46,19 @@ const FindingsShell = memo(function FindingsShell({ engagements }: Props) {
 
                 {/* Main */}
                 <main className="min-w-0">
+                    <div className="pl-6 mb-8 flex items-center justify-between">
+                        <div>
+                            <h1 className="text-xl font-semibold tracking-tight">Findings Register</h1>
+                            <p className="text-sm text-muted-foreground">
+                                Create a finding, then review linked findings &amp; working papers.
+                            </p>
+                        </div>
 
-                    <Card className="p-4 md:p-6">
-                        <h1 className="text-xl font-semibold tracking-tight">Findings Register</h1>
-                        <p className="text-sm text-muted-foreground">
-                            Create a finding, then review linked findings &amp; working papers.
-                        </p>
-                        <Separator className="my-4" />
+                    </div>
+                    <Card className="p-4 md:p-6 pt-2 border-none bg-white shadow-xl">
                         <FindingsForm defaultEngagementId={defaultEng} />
                     </Card>
+                    <RecordsSection />
                 </main>
             </div>
         </div>
