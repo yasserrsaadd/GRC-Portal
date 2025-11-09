@@ -1,7 +1,7 @@
+import { ManualInputsTabProps } from "@/lib/types/collect.types";
 import { useTranslation } from "react-i18next";
 import ManualForm from "./ManualForm";
 import ManualTable from "./ManualTable";
-import { ManualInputsTabProps } from "@/lib/types/collect.types";
 
 
 export default function ManualInputsTab({

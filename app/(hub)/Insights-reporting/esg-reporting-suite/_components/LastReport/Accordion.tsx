@@ -18,7 +18,7 @@ import DisplayOptionsDropdown from "../MultiStepForm/DisplayOptionsDropdown";
 import { ProgressBar } from "../MultiStepForm/ProgressBar";
 import { AccordionItemComponent } from "./AccordionItemComponent";
 
-export default function AccordionDemo({ previousReportid, framework }: AccordionDemoProps) {
+export default function LastReport({ previousReportid, framework }: AccordionDemoProps) {
   const [currentSectionIndex, setCurrentSectionIndex] = useState<number>(0);
   const [allMarkedComplete, setAllMarkedComplete] = useState<boolean>(false);
   const [sections, setSections] = useState<Section[]>([]);
