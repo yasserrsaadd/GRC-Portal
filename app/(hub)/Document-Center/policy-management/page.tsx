@@ -10,6 +10,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
+import { Spinner } from '@/components/ui/spinner';
 import {
   Table,
   TableBody,
@@ -391,11 +392,13 @@ const PolicyManagement = () => {
 
           {/* Table */}
           {loading ? (
-            <p className="text-gray-600">Loading policies...</p>
+            <div className='flex-center'>
+              <Spinner className='size-8' />
+            </div>
           ) : error ? (
             <p className="text-red-600">{error}</p>
           ) : filteredPolicies.length === 0 ? (
-            <p className="text-gray-500">No policies found</p>
+            <p className="text-gray-500">No policies found for "{searchQuery}"</p>
           ) : (
             <div className="border rounded-lg overflow-hidden">
               <Table>
