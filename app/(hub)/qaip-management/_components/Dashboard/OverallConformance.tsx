@@ -45,7 +45,7 @@ function OverallConformance() {
             <span className="text-primary font-medium">Last assessed:</span>
             2025‑09‑01
           </p>
-          <p className="border border-border-muted px-2 py-1 rounded-lg flex gap-1 text-text-muted min-w-[240px]">
+          <p className="border border-border px-2 py-1 rounded-lg flex gap-1 text-text-muted min-w-[240px]">
             <span className="text-primary font-medium">Next review due:</span>
             2025‑09‑01
           </p>
