@@ -1,6 +1,7 @@
+import ClientPage from "./ClientPage";
 
-import ContentClient from './ClientContent';
-
-export default function IroAssessmentPage() {
-  return <ContentClient />;
+export default function IROPage() {
+  return (
+    <ClientPage />
+  )
 }

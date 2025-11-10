@@ -130,7 +130,6 @@ class S2 implements IS2 {
       const response = await Request.post('/s2/admin/create-custom-factors', payload);
       return { data: response.data, success: true };
     } catch (error: any) {
-      // Pass full error response so store can check for 'existing_factors'
       return { data: null, success: false, message: error.message, response: error.response };
     }
   }

@@ -1,11 +1,11 @@
 "use client";
 
-import { Edit3, Eye, Trash2 } from "lucide-react";
-import { memo } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
+import { Edit3, Eye, Trash2 } from "lucide-react";
+import { memo } from "react";
 
 const RecordsSection = memo(function RecordsSection() {
     const records = [
@@ -42,14 +42,14 @@ const RecordsSection = memo(function RecordsSection() {
     };
 
     return (
-        <section className="mt-6 space-y-4">
+        <section className="mt-6 space-y-4 bg-white shadow-xl p-6 rounded-xl">
             <div className="flex items-center justify-between">
-                <h2 className="text-sm font-medium tracking-wide text-muted-foreground">
+                <h2 className="text-xl font-semibold tracking-wide text-black">
                     Records
                 </h2>
                 <div className="flex gap-2 text-xs">
-                    <Badge variant="secondary">Findings</Badge>
-                    <Badge variant="outline">Working Papers</Badge>
+                    <Badge variant="default" className="p-1.5">Findings</Badge>
+                    <Badge variant="outline" className="p-1.5">Working Papers</Badge>
                 </div>
             </div>
 

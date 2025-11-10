@@ -17,7 +17,7 @@ const WorkingPapersSection = memo(function WorkingPapersSection({
 
   return (
     <FormProvider {...form}>
-      <Accordion type="single" collapsible className="rounded-lg border">
+      <Accordion type="single" collapsible className="rounded-lg bg-white border border-border-strong">
         <AccordionItem value="wp">
           <AccordionTrigger className="px-4">
             Linked Working Papers

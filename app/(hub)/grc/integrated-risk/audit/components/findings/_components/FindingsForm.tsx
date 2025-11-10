@@ -9,11 +9,8 @@ import { toast } from "sonner";
 
 import RCASection from "./sections/RCASection";
 import RecommendationSection from "./sections/RecommendationSection";
-import RecordsSection from "./sections/RecordsSection";
 import WorkingPapersSection from "./sections/WorkingPapersSection";
 
-import { Button } from "@/components/ui/button";
-import { Separator } from "@/components/ui/separator";
 import {
   FindingInputSchema,
   type Finding,
@@ -54,15 +51,9 @@ const FindingsForm = memo(function FindingsForm({
       <RCASection form={form} />
       <WorkingPapersSection form={form} />
       <RecommendationSection form={form} />
-      <RecordsSection />
 
-      <Separator />
-      <div className="flex items-center justify-end gap-2">
-        <Button type="reset" variant="secondary" onClick={() => form.reset()}>
-          Clear
-        </Button>
-        <Button type="submit">Save</Button>
-      </div>
+
+
     </form>
   );
 });
