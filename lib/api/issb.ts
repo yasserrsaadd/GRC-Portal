@@ -19,7 +19,7 @@ export class ISSB {
   }
 
   async updateReportStatus(reportId: string, status: string) {
-    const response = await Request.patch(`/api/v1/reports/${reportId}`, { status });
+    const response = await Request.patch(`/issb/api/v1/reports/${reportId}`, { status });
     return response.data;
   }
 
