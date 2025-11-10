@@ -69,18 +69,14 @@ export default function UploadTemplate({
 
     try {
       setLoading(true);
-      // Submit FormData to your API endpoint
       await axios.post('/api/batch/upload', formData);
-      // Inform user immediately on upload success
       toast.success("Batch input added successfully");
-      // Attempt to refresh table, but don't fail the whole flow if this errors
       try {
         await getTableData("batch");
       } catch (refreshError) {
         console.error("Failed to refresh table after upload:", refreshError);
         toast.error("Upload succeeded but failed to refresh table. Please refresh manually.");
       }
-      // Reset state after successful upload
       setFile(null);
       setEvidence([]);
       setSelectedAssetType(undefined);
@@ -114,7 +110,6 @@ export default function UploadTemplate({
 
   return (
     <>
-      {/* Step 2: Upload Template */}
       <div className="md:flex justify-between items-start mt-4">
         <p className="font-semibold Fill-Template text-[16px] leading-[24px] dark:text-white">
           <span className="text-primary capitalize me-1">
@@ -150,7 +145,7 @@ export default function UploadTemplate({
             </Select>
 
             <TooltipProvider>
-              <Tooltip open={!selectedAssetType ? true : false}>
+              <Tooltip>
                 <TooltipTrigger asChild>
                   <div
                     className={cn(
@@ -160,13 +155,13 @@ export default function UploadTemplate({
                   >
                     <Button
                       asChild
-                      variant={!selectedAssetType ? "outline" : "default"}
                       disabled={!selectedAssetType}
                       className={cn(
-                        "Upload-Completed-Template flex border-none bg-[var(--gray-800)] text-white items-center justify-center gap-4 p-5  shadow-md rounded-xl cursor-pointer",
-                        !selectedAssetType
-                          ? "opacity-50"
-                          : "bg-secondary-30"
+                        "Upload-Completed-Template flex border-none bg-muted-foreground/70 items-center justify-center gap-4 p-5  shadow-md rounded-xl cursor-pointer",
+                        selectedAssetType
+                          ? "bg-primary text-accent hover:bg-primary/80"
+                          : "text-accent opacity-50"
+
                       )}
                     >
                       <Label htmlFor="upload_File" className="cursor-pointer flex items-center gap-4">
@@ -195,7 +190,6 @@ export default function UploadTemplate({
             </TooltipProvider>
           </div>
 
-          {/* Upload Evidence */}
           <div className="mt-5 md:flex justify-end">
             <TooltipProvider>
               <Tooltip>
@@ -208,11 +202,10 @@ export default function UploadTemplate({
                   >
                     <Button
                       asChild
-                      variant={!file ? "outline" : "default"}
                       disabled={!file}
                       className={cn(
-                        "flex items-center justify-center border-none bg-[#1e293b] text-white gap-4 p-5 shadow-md rounded-xl cursor-pointer",
-                        !file ? "opacity-50" : "bg-secondary-30"
+                        "flex items-center justify-center border-none bg-muted-foreground/70 text-white gap-4 p-5 shadow-md rounded-xl cursor-pointer",
+                        !file ? "opacity-50" : "bg-success"
                       )}
                     >
                       <Label htmlFor="upload_template" className="cursor-pointer flex items-center gap-4">
@@ -248,7 +241,6 @@ export default function UploadTemplate({
         </div>
       </div>
 
-      {/* Uploaded Files Section */}
       {file && (
         <div className="md:flex justify-between items-center mt-5 md:mt-3">
           <div className="bg-[var(--bg-brand-light)] md:flex flex-col gap-5 p-5 rounded-lg md:w-1/2 dark:bg-[var(--bg-elevated)] dark:text-white">
@@ -297,7 +289,6 @@ export default function UploadTemplate({
 
       <hr className="h-[2px] bg-gray-300 mx-auto mt-3" />
 
-      {/* Step 3: Data Quality Assessment */}
       <div className="md:flex justify-between items-start mt-4">
         <p className="font-semibold text-[16px] leading-[24px] dark:text-white">
           <span className="text-primary capitalize me-1">
@@ -391,7 +382,6 @@ export default function UploadTemplate({
         </div>
       </div>
 
-      {/* Submit Button */}
       <div className="md:flex justify-end items-center mt-5 md:mt-3">
         <TooltipProvider>
           <Tooltip>
@@ -404,9 +394,9 @@ export default function UploadTemplate({
               >
                 <Button
                   className={cn(
-                    "px-[62px] flex justify-center gap-1 items-center rounded-xl shadow-md border-2 text-white",
+                    "px-6 py-5 flex justify-center gap-1 items-center rounded-xl shadow-md border-2 font-bold text-accent",
                     !isStep2Complete || !isStep3Complete
-                      ? "opacity-50 bg-slate-800 hover:bg-slate-800"
+                      ? "opacity-50 bg-muted-foreground/70 hover:bg-slate-800"
                       : "bg-primary hover:bg-primary/90"
                   )}
                   onClick={storeFilledTemplate}

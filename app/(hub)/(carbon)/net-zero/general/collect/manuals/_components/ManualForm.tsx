@@ -1070,7 +1070,7 @@ export default function ManualForm({
                                   dataByActivity?.[0]?.quantityKeys === null
                                 }
                                 size="lg"
-                                className={`relative z-10 w-full bg-[var(--bg-brand-light)] hover:bg-[var(--bg-brand-light)] text-[var(--text-primary)] font-bold text-lg ${
+                                className={`relative z-10 w-full bg-primary-muted text-muted font-bold text-lg ${
                                   form.formState.errors?.quantity
                                     ? "bg-destructive hover:bg-destructive text-[var(--text-on-accent)]"
                                     : ""
@@ -1331,7 +1331,7 @@ export default function ManualForm({
                                   dataByActivity?.[0]?.additionalPayload ===
                                     null
                                 }
-                                className={`w-full Additional-Payload bg-[var(--bg-brand-light)] hover:bg-[var(--bg-brand-light)] text-[var(--text-primary)] font-bold text-lg ${
+                                className={`w-full Additional-Payload bg-primary-muted text-muted font-bold text-lg ${
                                   form.formState.errors?.additionalPayload
                                     ? "bg-destructive hover:bg-destructive text-[var(--text-on-accent)]"
                                     : ""
@@ -1366,13 +1366,13 @@ export default function ManualForm({
                           close={() => setIsPayloadModalOpen(false)}
                           handleSaveAdditionalPayload={handleSaveAdditionalPayload}
                           t={t}
-                          handleInputChange={(key: string, value: any) =>
-                            handleInputChange(key, value, "additional_payload")
+                          onInputChange={(key: string, value: any) =>
+                            handleInputChange(key, value, "additionalPayload")
                           }
                           title="Add Additional Payload"
                           item="additional_payload"
-                          inputValues={inputValues}
                           customFactors={dataByActivity}
+                          data={dataByActivity?.[0]?.additionalPayload}
                         />
                         <DialogFooter>
                           <Button
@@ -1459,7 +1459,7 @@ export default function ManualForm({
                         <FormControl>
                           <RadioGroup
                             onValueChange={(value) => {
-                              field.onChange(value); // Update RHF
+                              field.onChange(value);
                               setSelected(
                                 value as "actual" | "estimate" | ""
                               );
@@ -1503,13 +1503,13 @@ export default function ManualForm({
                     <Button
                       type={submitLoading ? "reset" : "submit"}
                       title={submitLoading ? "Submitting..." : "Submit form"}
-                      className="w-full Click-Confirm-Button bg-primary text-[var(--text-on-accent)] font-bold text-md"
-                      disabled={submitLoading} // Disable button when loading
+                      className="w-full Click-Confirm-Button bg-primary text-accent font-bold text-md"
+                      disabled={submitLoading}
                     >
                       {submitLoading ? (
                         <Spinner />
                       ) : (
-                        <span className="flex items-center ">
+                        <span className="flex items-center">
                           <FaRegCircleCheck className="me-1" /> {t("Confirm")}
                         </span>
                       )}
