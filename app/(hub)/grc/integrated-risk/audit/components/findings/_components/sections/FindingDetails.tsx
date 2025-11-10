@@ -8,7 +8,7 @@ import Section from "./Section";
 const FindingDetails = memo(function FindingDetails({ form }: any) {
 return (
 <FormProvider {...form}>
-<Section title="Finding Details (Description)">
+<Section form={{}} title="Finding Details (Description)">
 <RHFTextarea name="criteria" label="Criteria" placeholder="Short, clear title" />
 <RHFTextarea name="condition" label="Condition (Finding Description)" placeholder="What is actually happening?" />
 </Section>
