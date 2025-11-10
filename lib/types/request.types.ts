@@ -21,7 +21,9 @@ import type Notification from "../api/notification";
 import type PCAF from "../api/pcaf";
 import type PDFExtraction from "../api/pdf-extraction";
 import type Permissions from "../api/permissions";
+import type PolicyManagement from "../api/policy-management";
 import type PredictEmission from "../api/predict-emission";
+import QaManagement from "../api/qaip-management";
 import type ReportSystem from "../api/report-system";
 import type Roles from "../api/roles";
 import type S1 from "../api/s1";
@@ -34,7 +36,6 @@ import type Sustain360 from "../api/sustain360";
 import type SustainableSupplyChain from "../api/sustainable-supply-chain";
 import type Task from "../api/task";
 import TimeTracking from "../api/time-tracking";
-import type PolicyManagement from "../api/policy-management";
 
 
 export interface IRequests {
@@ -75,4 +76,5 @@ export interface IRequests {
     Permissions: Permissions;
     Components: Components;
     Logs: Logs;
+    QaManagement: QaManagement;
 }

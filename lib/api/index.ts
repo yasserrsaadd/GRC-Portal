@@ -23,7 +23,9 @@ import Notification from './notification';
 import PCAF from './pcaf';
 import PDFExtraction from './pdf-extraction';
 import Permissions from './permissions';
+import PolicyManagement from './policy-management';
 import PredictEmission from './predict-emission';
+import QaManagement from './qaip-management';
 import ReportSystem from './report-system';
 import Roles from './roles';
 import S1 from './s1';
@@ -36,7 +38,6 @@ import Sustain360 from './sustain360';
 import SustainableSupplyChain from './sustainable-supply-chain';
 import Task from './task';
 import TimeTracking from './time-tracking';
-import PolicyManagement from './policy-management';
 
 export const Requests: IRequests = {
   Auth: new Auth(),
@@ -76,6 +77,7 @@ export const Requests: IRequests = {
   Permissions: new Permissions(),
   Components: new Components(),
   Logs: new Logs(),
+  QaManagement: new QaManagement(),
 };
 
 export default Requests;

@@ -1,5 +1,6 @@
 import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
+import { Spinner } from '@/components/ui/spinner';
 import {
   Table,
   TableBody,
@@ -9,10 +10,12 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { Textarea } from '@/components/ui/textarea';
+import { useAlert } from '@/context/alert-context';
 import { mockDomains } from '@/data/QAIP';
+import Requests from '@/lib/api';
 import type { Domain, RatingType } from '@/lib/types/qaip.types';
 import { Link2, Upload } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 const ratingColors: Record<RatingType, string> = {
   Conforms:
@@ -28,7 +31,31 @@ const ratingColors: Record<RatingType, string> = {
 };
 
 function GIASStandardsTable() {
+  const { addAlert } = useAlert();
   const [domains, setDomains] = useState<Domain[]>(mockDomains);
+  const [isLoading, setIsLoading] = useState(false);
+  const [GIASData, setGIASData] = useState(null);
+
+  const fetchGIASFramwork = async () => {
+    setIsLoading(true);
+    try {
+      const res = await Requests.QaManagement.getGIASFramework();
+      setGIASData(res);
+      console.log('data', res);
+    } catch (error) {
+      addAlert({
+        type: 'error',
+        title: 'Error fetching GIAS assessment data',
+        duration: 5000,
+      });
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchGIASFramwork();
+  }, []);
 
   const handleFileUpload = (domainIndex: number, standardIndex: number, file: File | null) => {
     const updated = [...domains];
@@ -54,6 +81,13 @@ function GIASStandardsTable() {
     setDomains(updated);
   };
 
+  if (isLoading)
+    return (
+      <div className="flex justify-center h-64 items-center text-primary">
+        <Spinner className="size-8" />
+      </div>
+    );
+
   return (
     <div className="w-full space-y-8 mt-8">
       {domains.map((domain, domainIndex) => (
@@ -67,7 +101,7 @@ function GIASStandardsTable() {
           <div className="overflow-x-auto border border-border rounded-md">
             <Table>
               <TableHeader>
-                <TableRow className="border-border-muted">
+                <TableRow className="border-border-muted bg-bg-3">
                   <TableHead className="font-medium text-text-muted w-[100px] p-4">Code</TableHead>
                   <TableHead className="font-medium text-text-muted min-w-[200px] p-4 text-center">
                     Standard
