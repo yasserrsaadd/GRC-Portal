@@ -21,8 +21,8 @@ import {
 import Requests from '@/lib/api';
 import { AlertCircle, CheckCircle, Clock, Download, Eye, FileText, Search } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { CreatePolicyModal } from './components/CreatePolicyModal';
-import { PolicyDetailsModal } from './components/PolicyDetailsModal';
+import { CreatePolicyModal } from './_components/CreatePolicyModal';
+import { PolicyDetailsModal } from './_components/PolicyDetailsModal';
 
 // API Response Types
 interface ApiPolicy {
