@@ -11,10 +11,11 @@ type Props = { form: any };
 
 const FindingDetailsUnified = memo(function FindingDetailsUnified({ form }: Props) {
   return (
-    <FormProvider {...form}>
-      <Section title="Finding Details">
+    <FormProvider {...form} >
+      <Section title="Finding Details" form={form}>
 
-        <div className="w-full max-w-none space-y-6">
+
+        <div className="w-full max-w-none space-y-6 ">
 
           <div className="w-full grid grid-cols-1 md:grid-cols-3 gap-4">
             <RHFText
