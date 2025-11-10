@@ -116,7 +116,7 @@ const TabsNavigation = ({ activeTab, onTabChange }: TabsNavigationProps) => {
                 <div className="flex items-center justify-center w-5 h-5 flex-shrink-0">
                   <IconComponent />
                 </div>
-                <span className="font-medium text-sm sm:text-base">
+                <span className="font-bold text-sm sm:text-base">
                   {tab.title}
                 </span>
               </button>

@@ -202,13 +202,23 @@ const TransportationAndDistributionForm = ({
             className={cn(
               "group relative text-secondary border-neutral-300 h-auto flex flex-col gap-2 text-left text-lg font-semibold py-4 px-6 transition-all rounded-lg border-2",
               activeMethod === method.methodType
-                ? "bg-[var(--bg-brand-light)]"
-                : "text-muted dark:text-[var(--text-primary)] hover:bg-gray-100 dark:hover:bg-gray-700"
+                ? `
+                    transition-colors duration-200
+                    border-l-6 
+                    border-r-0 
+                    border-b-0 
+                    border-primary 
+                    bg-primary-muted/20 
+                    dark:bg-[var(--brand-800)] 
+                    border-t-0 
+                    border-r-transparent
+                  `
+                  : "text-muted dark:text-[var(--text-primary)] hover:bg-gray-100 dark:hover:bg-gray-700"
             )}
             onClick={() => setActiveMethod(method.methodType)}
           >
             <div
-              className={cn("font-bold",
+              className={cn("font-bold text-muted-foreground",
                 activeMethod === method.methodType
                   ? "text-primary" : ""
               )}>{method.name}</div>
@@ -554,7 +564,7 @@ const TransportationAndDistributionForm = ({
         <Button
           disabled={tdLoading || activeMethod === "" || tdSubmitLoading}
           onClick={handleSubmit}
-          className="my-4 w-full bg-primary hover:bg-[var(--accent-hover)] text-[var(--text-on-accent)] font-bold py-3 px-6 rounded-md text-md"
+          className="my-4 w-full bg-primary hover:bg-[var(--accent-hover)] text-accent font-bold py-3 px-6 rounded-md text-md"
         >
           {tdSubmitLoading ? (
             <Spinner />

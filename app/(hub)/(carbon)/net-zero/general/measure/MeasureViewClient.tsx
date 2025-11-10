@@ -39,7 +39,7 @@ export default function MeasureViewClient({ target }: MeasureViewProps) {
       label: t("Emissions Overview"),
       icon: (
         <MeasureWindIcon
-          color={activeTab === "emissions-overview" ? "var(--primary)" : "var(--text-muted)"}
+          color={activeTab === "emissions-overview" ? "var(--color-primary)" : "var(--text-muted)"}
         />
       ),
       component: (
@@ -54,7 +54,7 @@ export default function MeasureViewClient({ target }: MeasureViewProps) {
       label: t("Emissions Breakdown"),
       icon: (
         <MeasurDocumentcloudIcon
-          color={activeTab === "emissions-breakdown" ? "var(--primary)" : "var(--text-muted)"}
+          color={activeTab === "emissions-breakdown" ? "var(--color-primary)" : "var(--text-muted)"}
         />
       ),
       component: (
@@ -76,7 +76,7 @@ export default function MeasureViewClient({ target }: MeasureViewProps) {
               value={tab.value}
               className="
                   rounded-lg font-bold bg-white flex items-center justify-center 
-                  border-0 md:w-auto text-base shadow-md text-text-muted px-4
+                  border-0 md:w-auto text-base shadow-md text-muted-foreground px-4
                   data-[state=active]:border-s-8 data-[state=active]:border-primary 
                   data-[state=active]:text-primary data-[state=active]:shadow-md 
                   data-[state=active]:bg-white dark:data-[state=active]:bg-[var(--bg-inset)] focus-visible:ring-0 

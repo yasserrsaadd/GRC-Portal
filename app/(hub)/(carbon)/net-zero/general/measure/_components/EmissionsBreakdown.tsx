@@ -41,7 +41,6 @@ export default function EmissionsBreakdownView({
   const { t } = useTranslation();
   const [activeTab, setActiveTab] = useState<string>(target || "Assets");
 
-  // Use individual selectors to prevent infinite loop
   const emissionsBreakdown = useNetZeroStore((state) => state.emissionsBreakdown);
   const isLoadingEmissionsBreakdown = useNetZeroStore((state) => state.isLoadingEmissionsBreakdown);
   const fetchEmissionsBreakdown = useNetZeroStore((state) => state.fetchEmissionsBreakdown);
@@ -52,10 +51,10 @@ export default function EmissionsBreakdownView({
     countries_emissions = [],
     sites_emissions = [],
     tier2_emissions = [],
-  } = emissionsBreakdown || {}; // Use the store state
+  } = emissionsBreakdown || {};
 
   useEffect(() => {
-    fetchEmissionsBreakdown(); // Call the correct store action
+    fetchEmissionsBreakdown(); 
   }, [fetchEmissionsBreakdown]);
 
   const tabs: TabItem[] = [
@@ -64,14 +63,14 @@ export default function EmissionsBreakdownView({
       label: t("Assets"),
       icon: (
         <BreakdownAssetIcon
-          color={activeTab === "Assets" ? "var(--primary)" : "var(--text-muted)"}
+          color={activeTab === "Assets" ? "var(--color-primary)" : "var(--text-muted)"}
         />
       ),
       component: (
         <Assets
           totalEmissionsValue={totalEmissionsValue}
           AssetData={assets_emissions}
-          loading={isLoadingEmissionsBreakdown} // Use store's loading state
+          loading={isLoadingEmissionsBreakdown} 
         />
       ),
     },
@@ -80,14 +79,14 @@ export default function EmissionsBreakdownView({
       label: t("Scopes"),
       icon: (
         <BreakdownScopesIcon
-          color={activeTab === "Scopes" ? "var(--primary)" : "var(--text-muted)"}
+          color={activeTab === "Scopes" ? "var(--color-primary)" : "var(--text-muted)"}
         />
       ),
       component: (
         <Scopes
           totalEmissionsValue={totalEmissionsValue}
           ScopesData={scopes_emissions}
-          loading={loading} // Uses parent loading prop (as per original logic)
+          loading={loading} 
         />
       ),
     },
@@ -96,7 +95,7 @@ export default function EmissionsBreakdownView({
       label: t("Countries"),
       icon: (
         <BreakdownCountriesIcon
-          color={activeTab === "Countries" ? "var(--primary)" : "var(--text-muted)"}
+          color={activeTab === "Countries" ? "var(--color-primary)" : "var(--text-muted)"}
         />
       ),
       component: (
@@ -112,7 +111,7 @@ export default function EmissionsBreakdownView({
       label: t("Sites"),
       icon: (
         <BreakdownSitesIcon
-          color={activeTab === "Sites" ? "var(--primary)" : "var(--text-muted)"}
+          color={activeTab === "Sites" ? "var(--color-primary)" : "var(--text-muted)"}
         />
       ),
       component: (
@@ -128,7 +127,7 @@ export default function EmissionsBreakdownView({
       label: t("Tier 2 Factor"),
       icon: (
         <BreakdownTier2Icon
-          color={activeTab === "Tier 2 Factor" ? "var(--primary)" : "var(--text-muted)"}
+          color={activeTab === "Tier 2 Factor" ? "var(--color-primary)" : "var(--text-muted)"}
         />
       ),
       component: (
@@ -150,8 +149,8 @@ export default function EmissionsBreakdownView({
               key={tab.value}
               value={tab.value}
               className="
-                font-bold bg-white flex items-center justify-center
-                border-0 text-base text-muted rounded-none px-2 py-3
+                font-bold bg-white flex items-center justify-center 
+                border-0 text-base text-muted-foreground rounded-none px-2 py-3
                 data-[state=active]:text-primary data-[state=active]:border-b-2 
                 data-[state=active]:border-primary data-[state=active]:bg-white
                 data-[state=active]:shadow-none
