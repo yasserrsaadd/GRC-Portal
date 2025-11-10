@@ -1,4 +1,4 @@
-// Server page wrapper - reads Next.js page props and forwards `target` to a client component
+
 import MeasureViewClient from "./MeasureViewClient";
 
 type SearchParams = {

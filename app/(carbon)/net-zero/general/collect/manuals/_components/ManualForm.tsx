@@ -1366,6 +1366,7 @@ export default function ManualForm({
                           <DialogTitle>Add Additional Payload</DialogTitle>
                         </DialogHeader>
                         <ManualInputPopUp
+                          data={dataByActivity?.[0]?.additionalPayload}
                           opened={isPayloadModalOpen}
                           close={() => setIsPayloadModalOpen(false)}
                           handleSaveAdditionalPayload={handleSaveAdditionalPayload}
