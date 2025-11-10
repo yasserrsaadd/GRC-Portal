@@ -1,9 +1,9 @@
 'use client';
-import { Download } from 'lucide-react';
-import { useCallback, useEffect, useState } from 'react';
 import { Button } from '@/components/common';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import type { AssessTabValue, ESGDueDiligenceData } from '@/lib/types/ddiligence.types';
+import { Download } from 'lucide-react';
+import { useCallback, useEffect, useState } from 'react';
 import Environment from './Environment';
 import Governance from './Governance';
 import Social from './Social';
@@ -60,6 +60,8 @@ function Assessment() {
       (cat) => cat.categoryName === 'Business_Integrity_and_Corporate_Governance',
     ) || null;
 
+  if (!dueData) return <div>Error fetching data</div>;
+
   return (
     <div className="space-y-6">
       <div className="flex justify-between items-center gap-2 bg-white dark:bg-[#161616] border border-subtle rounded-md p-4">
@@ -67,7 +69,7 @@ function Assessment() {
           <h2 className="font-bold text-xl">ESG Due Diligence</h2>
           {dueData && (
             <p className="text-sm text-muted-foreground mt-1">
-              Overall Progress: {dueData.percentage.toFixed(2)}%
+              Overall Progress: {dueData.percentage?.toFixed(2)}%
             </p>
           )}
         </div>

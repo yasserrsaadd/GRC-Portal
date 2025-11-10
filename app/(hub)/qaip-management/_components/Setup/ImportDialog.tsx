@@ -1,7 +1,7 @@
-import { CheckCircle2, Loader2 } from 'lucide-react';
-import { useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import { CheckCircle2, Loader2 } from 'lucide-react';
+import { useEffect, useState } from 'react';
 
 interface ImportDialogProps {
   onImportComplete: () => void;
@@ -86,7 +86,7 @@ export function ImportDialog({ onImportComplete }: ImportDialogProps) {
         return {
           border: 'border-l-4 border-primary',
           background: 'bg-[#359A9B]/10',
-          icon: 'text-accent',
+          icon: 'text-primary',
         };
       case 'completed':
         return {
@@ -97,7 +97,7 @@ export function ImportDialog({ onImportComplete }: ImportDialogProps) {
       default:
         return {
           border: 'border-l-4 border-gray-300 dark:border-gray-700',
-          background: 'bg-gray-50 dark:bg-gray-900',
+          background: 'bg-bg-3',
           icon: 'text-gray-400',
         };
     }
@@ -108,7 +108,7 @@ export function ImportDialog({ onImportComplete }: ImportDialogProps) {
   };
 
   return (
-    <DialogContent className="bg-white dark:bg-[#161616] border-subtle  md:max-w-xl">
+    <DialogContent className="bg-bg-light border-border md:max-w-xl">
       <DialogHeader>
         <DialogTitle>Importing Custom Framework</DialogTitle>
       </DialogHeader>
@@ -116,14 +116,12 @@ export function ImportDialog({ onImportComplete }: ImportDialogProps) {
       {!hasStarted ? (
         <div className="py-8 space-y-6">
           <div className="text-center space-y-4">
-            <div className="w-16 h-16 mx-auto rounded-full bg-[#359A9B]/10 flex items-center justify-center">
-              <CheckCircle2 className="w-8 h-8 text-accent" />
+            <div className="w-16 h-16 mx-auto rounded-full bg-primary/10 flex items-center justify-center">
+              <CheckCircle2 className="w-8 h-8 text-primary" />
             </div>
             <div className="space-y-2">
-              <h3 className="text-xl font-semibold text-gray-900 dark:text-gray-100">
-                Ready to Import
-              </h3>
-              <p className="text-sm text-gray-600 dark:text-gray-400 max-w-md mx-auto">
+              <h3 className="text-xl font-semibold text-text-muted">Ready to Import</h3>
+              <p className="text-sm text-text-muted max-w-md mx-auto">
                 Your file is ready to be processed. Click the button below to start importing your
                 custom framework.
               </p>
@@ -131,7 +129,10 @@ export function ImportDialog({ onImportComplete }: ImportDialogProps) {
           </div>
 
           <div className="flex justify-center">
-            <Button className="w-fit p-15 py-3 font-medium" onClick={handleStartImport}>
+            <Button
+              className="w-fit p-15 py-3 font-medium dark:text-white"
+              onClick={handleStartImport}
+            >
               Start Import
             </Button>
           </div>
@@ -218,7 +219,7 @@ export function ImportDialog({ onImportComplete }: ImportDialogProps) {
           </div>
 
           <div className="flex justify-center">
-            <Button className="py-3 font-medium w-fit px-10" onClick={handleStart}>
+            <Button className="py-3 font-medium w-fit px-10 dark:text-white" onClick={handleStart}>
               Start Mapping Standards
             </Button>
           </div>

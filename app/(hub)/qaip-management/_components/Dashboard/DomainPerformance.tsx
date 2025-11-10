@@ -8,18 +8,18 @@ function DomainPerformance() {
   ];
 
   return (
-    <div className="p-4 border border-border-muted rounded-md bg-[#FAFBFA] dark:bg-transparent">
+    <div className="p-4 border border-border rounded-md bg-bg-2 dark:bg-transparent">
       <h3 className="text-primary text-2xl font-bold mb-6">Priority Actions</h3>
 
       <div className="space-y-4">
         {domains.map((domain, index) => (
           <div key={index} className="space-y-2">
             <div className="flex justify-between items-center">
-              <span className="text-sm font-medium text-foreground">{domain.name}</span>
-              <span className="text-sm font-semibold text-foreground">{domain.percentage}%</span>
+              <span className="text-sm font-medium text-text-muted">{domain.name}</span>
+              <span className="text-sm font-semibold text-text-muted">{domain.percentage}%</span>
             </div>
 
-            <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2.5">
+            <div className="w-full bg-gray-200 dark:bg-gray-800 rounded-full h-2.5">
               <div
                 className="h-2.5 rounded-full transition-all duration-300"
                 style={{
