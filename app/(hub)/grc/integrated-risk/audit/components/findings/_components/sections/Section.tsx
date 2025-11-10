@@ -6,7 +6,7 @@ import { Card } from "@/components/ui/card";
 import { memo, type PropsWithChildren } from "react";
 
 
-const Section = memo(function Section({ title, children, form }: PropsWithChildren<{ title: string, form: any }>) {
+const Section = memo(function Section({ title, children, form }: PropsWithChildren<{ title: string, form?: any }>) {
     return (
         <Card className="p-4 md:p-5 border-none bg-white">
             <div className="flex items-center justify-between">
