@@ -1,10 +1,8 @@
 'use client';
 
-import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
+import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
-import { CreatePolicyModal } from './components/CreatePolicyModal';
-import { PolicyDetailsModal } from './components/PolicyDetailsModal';
 import {
   Select,
   SelectContent,
@@ -20,10 +18,37 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
-import { Card, CardContent } from '@/components/ui/card';
-import { FileText, Search, Eye, Download, CheckCircle, AlertCircle, Clock } from 'lucide-react';
-import { PolicyManagementAPI, Policy as ApiPolicy } from '@/lib/api/policy-management';
+import Requests from '@/lib/api';
+import { AlertCircle, CheckCircle, Clock, Download, Eye, FileText, Search } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { CreatePolicyModal } from './components/CreatePolicyModal';
+import { PolicyDetailsModal } from './components/PolicyDetailsModal';
 
+// API Response Types
+interface ApiPolicy {
+  id: number;
+  title: string;
+  version?: string;
+  category: string;
+  type?: string;
+  status?: string;
+  owner?: string;
+  next_review?: string;
+  last_updated?: string;
+}
+
+interface ApiRelease {
+  status: string;
+  content?: string;
+}
+
+interface ApiResponse<T> {
+  data: T;
+  success?: boolean;
+  message?: string;
+}
+
+// Internal Page Types
 interface Policy {
   id: number;
   document: string;
@@ -37,6 +62,13 @@ interface Policy {
   updatedBy: string;
   nextReview: string;
   lastUpdated: string;
+}
+
+interface StatCard {
+  label: string;
+  value: string;
+  icon: React.ComponentType<{ className?: string; style?: React.CSSProperties }>;
+  color: string;
 }
 
 const PolicyManagement = () => {
@@ -55,38 +87,45 @@ const PolicyManagement = () => {
       setLoading(true);
       setError(null);
       try {
-        const response = await PolicyManagementAPI.getPolicies();
-        if (response.data) {
-          const transformedPolicies: Policy[] = response.data.map((apiPolicy: ApiPolicy) => ({
+        const response = await Requests.PolicyManagement.getPolicies();
+
+        if (response && response.data && Array.isArray(response.data.policies)) {
+          const transformedPolicies: Policy[] = response.data.policies.map((apiPolicy: ApiPolicy) => ({
             id: apiPolicy.id,
-            document: apiPolicy.title,
+            document: apiPolicy.title || 'Untitled',
             version: apiPolicy.version || 'v1.0',
-            duration: '15 min', // Placeholder: Calculate from release content if available
-            size: 'Unknown', // Placeholder: Calculate from release content if available
-            category: apiPolicy.category,
+            duration: '15 min',
+            size: 'Unknown',
+            category: apiPolicy.category || 'Uncategorized',
             categorySubtitle: apiPolicy.type || '',
             status: (apiPolicy.status || 'Needs Review') as 'Active' | 'Under Review' | 'Needs Review',
             owner: apiPolicy.owner || 'Unknown',
-            updatedBy: 'updated N/A', // Placeholder: Update if API provides this
+            updatedBy: 'updated N/A',
             nextReview: apiPolicy.next_review || 'Unknown',
-            lastUpdated: apiPolicy.last_updated ? `Last: ${new Date(apiPolicy.last_updated).toLocaleDateString('en-US', { year: 'numeric', month: 'numeric', day: 'numeric' })}` : 'Last: Unknown',
+            lastUpdated: apiPolicy.last_updated
+              ? `Last: ${new Date(apiPolicy.last_updated).toLocaleDateString('en-US', {
+                  year: 'numeric',
+                  month: 'numeric',
+                  day: 'numeric',
+                })}`
+              : 'Last: Unknown',
           }));
           setPolicies(transformedPolicies);
         } else {
-          setError('No policies found');
+          setError('No policies found1');
         }
       } catch (err) {
+        console.error('Failed to fetch policies:', err);
         setError('Failed to fetch policies');
-        console.error(err);
       } finally {
         setLoading(false);
       }
     };
+
     fetchPolicies();
   }, []);
 
-  // Calculate stats dynamically
-  const stats = [
+  const stats: StatCard[] = [
     {
       label: 'Total Policies',
       value: policies.length.toString(),
@@ -112,43 +151,63 @@ const PolicyManagement = () => {
       color: '#f59e0b',
     },
   ];
+  const [filteredPolicies, setFilteredPolicies] = useState<Policy[]>([]);
+  useEffect(()=>{
+    const filteredPoliciesinside = policies.filter((policy) => {
+      const matchesSearch =
+        policy.document.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        policy.category.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        policy.owner.toLowerCase().includes(searchQuery.toLowerCase());
 
-  // Filter policies based on search and status
-  const filteredPolicies = policies.filter((policy) => {
-    const matchesSearch =
-      policy.document.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      policy.category.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      policy.owner.toLowerCase().includes(searchQuery.toLowerCase());
-    const matchesStatus = filterStatus === 'All Policies' || policy.status === filterStatus;
-    return matchesSearch && matchesStatus;
-  });
+      const matchesStatus = filterStatus === 'All Policies' || policy.status === filterStatus;
+      return matchesSearch && matchesStatus;
+    });
+    console.log(filteredPoliciesinside);
 
-  // Handle view policy
+    if(filteredPoliciesinside.length === 0){
+      setFilteredPolicies(policies);
+      return;
+    }
+    setFilteredPolicies(filteredPoliciesinside);
+  },[policies,searchQuery,filterStatus]);
+  // const filteredPolicies = policies.filter((policy) => {
+  //   const matchesSearch =
+  //     policy.document.toLowerCase().includes(searchQuery.toLowerCase()) ||
+  //     policy.category.toLowerCase().includes(searchQuery.toLowerCase()) ||
+  //     policy.owner.toLowerCase().includes(searchQuery.toLowerCase());
+
+  //   const matchesStatus = filterStatus === 'All Policies' || policy.status === filterStatus;
+  //   return matchesSearch && matchesStatus;
+  // });
+
   const handleViewPolicy = (policy: Policy) => {
     setSelectedPolicyId(policy.id);
     setIsPolicyDetailsOpen(true);
   };
 
-  // Handle policy details modal change
   const handlePolicyDetailsChange = (open: boolean) => {
     setIsPolicyDetailsOpen(open);
-    if (!open) {
-      setSelectedPolicyId(null);
-    }
+    if (!open) setSelectedPolicyId(null);
   };
 
-  // Handle download policy
-  const handleDownloadPolicy = async (policy: Policy) => {
+  const handleDownloadPolicy = async (policy: Policy, e: React.MouseEvent<HTMLButtonElement>) => {
+    e.stopPropagation();
+
     try {
-      const releases = await PolicyManagementAPI.getPolicyReleases(policy.id);
-      const activeRelease = releases.data?.find((release) => release.status === 'Active');
+      const response = await Requests.PolicyManagement.getPolicyReleases(policy.id);
+      const releases = response && response.data ? response.data : [];
+
+      const activeRelease = releases.find((release: ApiRelease) => release.status === 'Active');
+
       if (activeRelease?.content) {
         const blob = new Blob([activeRelease.content], { type: 'text/plain' });
         const url = URL.createObjectURL(blob);
         const link = document.createElement('a');
         link.href = url;
         link.download = `${policy.document}.txt`;
+        document.body.appendChild(link);
         link.click();
+        document.body.removeChild(link);
         URL.revokeObjectURL(url);
       } else {
         alert(`No active release found for ${policy.document}`);
@@ -159,7 +218,7 @@ const PolicyManagement = () => {
     }
   };
 
-  const getStatusBadgeClass = (status: string) => {
+  const getStatusBadgeClass = (status: string): string => {
     switch (status) {
       case 'Active':
         return 'bg-green-50 text-green-600 border-0';
@@ -240,9 +299,11 @@ const PolicyManagement = () => {
 
           {/* Table */}
           {loading ? (
-            <p>Loading policies...</p>
+            <p className="text-gray-600">Loading policies...</p>
           ) : error ? (
             <p className="text-red-600">{error}</p>
+          ) : filteredPolicies.length === 0 ? (
+            <p className="text-gray-500">No policies found</p>
           ) : (
             <div className="border rounded-lg overflow-hidden">
               <Table>
@@ -308,7 +369,10 @@ const PolicyManagement = () => {
                           <Button
                             variant="ghost"
                             size="icon"
-                            onClick={() => handleViewPolicy(policy)}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              handleViewPolicy(policy);
+                            }}
                             className="h-8 w-8 text-gray-400 hover:text-gray-600 hover:bg-gray-100"
                             title="View policy"
                           >
@@ -317,7 +381,7 @@ const PolicyManagement = () => {
                           <Button
                             variant="ghost"
                             size="icon"
-                            onClick={() => handleDownloadPolicy(policy)}
+                            onClick={(e) => handleDownloadPolicy(policy, e)}
                             className="h-8 w-8 text-gray-400 hover:text-gray-600 hover:bg-gray-100"
                             title="Download policy"
                           >
@@ -334,10 +398,8 @@ const PolicyManagement = () => {
         </CardContent>
       </Card>
 
-      {/* Create Policy Modal */}
       <CreatePolicyModal open={isCreateModalOpen} onOpenChange={setIsCreateModalOpen} />
 
-      {/* Policy Details Modal */}
       <PolicyDetailsModal
         open={isPolicyDetailsOpen}
         onOpenChange={handlePolicyDetailsChange}
