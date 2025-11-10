@@ -325,173 +325,171 @@ const PolicyManagement = () => {
     <div className="p-6 space-y-6">
       {/* Header */}
       <div className="flex justify-between items-center">
-        <h1 className="text-2xl font-bold text-teal-600">Policy Management</h1>
-      </div>
-
-      {/* Stats Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-        {stats.map((stat, index) => (
-          <Card key={index} className="shadow-sm border border-gray-200">
-            <CardContent className="p-4">
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-xs text-gray-600 font-normal mb-1">{stat.label}</p>
-                  <p className="text-2xl font-bold" style={{ color: stat.color }}>
-                    {stat.value}
-                  </p>
-                </div>
-                <div>
-                  <stat.icon className="w-6 h-6" style={{ color: stat.color }} />
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-        ))}
+        <h1 className="text-2xl font-bold text-primary">Policy Management</h1>
       </div>
 
       {/* Policy Management Section */}
-      <Card>
-        <CardContent className="p-6">
-          <div className="flex justify-between items-center mb-6">
-            <h2 className="text-xl font-semibold">Policy Management</h2>
-            <Button
-              onClick={() => setIsCreateModalOpen(true)}
-              className="bg-teal-600 hover:bg-teal-700 text-white"
-            >
-              + Create Policy
-            </Button>
+      <div className="p-6 bg-background rounded-lg border border-border-main">
+        {/* Search and Filter */}
+        <div className="flex gap-3 mb-4">
+          <div className="relative flex-1">
+            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
+            <Input
+              type="text"
+              placeholder="Search policies..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="pl-10"
+            />
           </div>
+          <Select value={filterStatus} onValueChange={setFilterStatus}>
+            <SelectTrigger className="w-[180px] bg-background">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent className="bg-background">
+              <SelectItem value="All Policies">All Policies</SelectItem>
+              <SelectItem value="Active">Active</SelectItem>
+              <SelectItem value="Under Review">Under Review</SelectItem>
+              <SelectItem value="Needs Review">Needs Review</SelectItem>
+              <SelectItem value="Approved">Approved</SelectItem>
+              <SelectItem value="Rejected">Rejected</SelectItem>
+              <SelectItem value="Archived">Archived</SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
 
-          {/* Search and Filter */}
-          <div className="flex gap-3 mb-6">
-            <div className="relative flex-1">
-              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
-              <Input
-                type="text"
-                placeholder="Search policies..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="pl-10 h-10"
-              />
-            </div>
-            <Select value={filterStatus} onValueChange={setFilterStatus}>
-              <SelectTrigger className="w-[180px] h-10 bg-white">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent className="bg-white">
-                <SelectItem value="All Policies">All Policies</SelectItem>
-                <SelectItem value="Active">Active</SelectItem>
-                <SelectItem value="Under Review">Under Review</SelectItem>
-                <SelectItem value="Needs Review">Needs Review</SelectItem>
-                <SelectItem value="Approved">Approved</SelectItem>
-                <SelectItem value="Rejected">Rejected</SelectItem>
-                <SelectItem value="Archived">Archived</SelectItem>
-              </SelectContent>
-            </Select>
+        {/* Stats Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+          {stats.map((stat, index) => (
+            <Card key={index} className="border border-border-main bg-background">
+              <CardContent className="px-4">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <p className="text-2xl text-text font-normal mb-1">{stat.label}</p>
+                    <p className="text-4xl font-bold" style={{ color: stat.color }}>
+                      {stat.value}
+                    </p>
+                  </div>
+                  <div>
+                    <stat.icon className="w-8 h-8" style={{ color: stat.color }} />
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+
+        <div className="flex justify-between items-center mb-6">
+          <h2 className="text-xl font-semibold">Policy Management</h2>
+          <Button
+            onClick={() => setIsCreateModalOpen(true)}
+            className="bg-primary hover:bg-teal-700 text-white"
+          >
+            + Create Policy
+          </Button>
+        </div>
+
+        {/* Table */}
+        {loading ? (
+          <div className='flex-center'>
+            <Spinner className='size-8' />
           </div>
-
-          {/* Table */}
-          {loading ? (
-            <div className='flex-center'>
-              <Spinner className='size-8' />
-            </div>
-          ) : error ? (
-            <p className="text-red-600">{error}</p>
-          ) : filteredPolicies.length === 0 ? (
-            <p className="text-gray-500">No policies found for "{searchQuery}"</p>
-          ) : (
-            <div className="border rounded-lg overflow-hidden">
-              <Table>
-                <TableHeader>
-                  <TableRow className="bg-gray-50 hover:bg-gray-50">
-                    <TableHead className="font-medium text-gray-700">Document</TableHead>
-                    <TableHead className="font-medium text-gray-700">Category</TableHead>
-                    <TableHead className="font-medium text-gray-700">Status</TableHead>
-                    <TableHead className="font-medium text-gray-700">Owner</TableHead>
-                    <TableHead className="font-medium text-gray-700">Next Review</TableHead>
-                    <TableHead className="font-medium text-gray-700 text-right">Actions</TableHead>
+        ) : error ? (
+          <p className="text-red-600">{error}</p>
+        ) : filteredPolicies.length === 0 ? (
+          <p className="text-gray-500">No policies found for "{searchQuery}"</p>
+        ) : (
+          <div className="border border-border-main bg-background rounded-lg overflow-hidden">
+            <Table>
+              <TableHeader>
+                <TableRow className="bg-gray-50 hover:bg-gray-50">
+                  <TableHead className="font-medium text-gray-700">Document</TableHead>
+                  <TableHead className="font-medium text-gray-700">Category</TableHead>
+                  <TableHead className="font-medium text-gray-700">Status</TableHead>
+                  <TableHead className="font-medium text-gray-700">Owner</TableHead>
+                  <TableHead className="font-medium text-gray-700">Next Review</TableHead>
+                  <TableHead className="font-medium text-gray-700 text-right">Actions</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {filteredPolicies.map((policy) => (
+                  <TableRow
+                    key={policy.id}
+                    className="hover:bg-active-overlay border-b border-border-main cursor-pointer"
+                    onClick={() => handleViewPolicy(policy)}
+                  >
+                    <TableCell className="py-4">
+                      <div className="flex items-start gap-3">
+                        <div className="w-1 h-14 bg-red-500 rounded-sm flex-shrink-0" />
+                        <div className="flex-1 min-w-0">
+                          <p className="font-medium text-sm text-text">{policy.document}</p>
+                          <p className="text-xs text-gray-500 mt-1">
+                            • {policy.version} • {policy.duration} • {policy.size}
+                          </p>
+                        </div>
+                      </div>
+                    </TableCell>
+                    <TableCell className="py-4">
+                      <div>
+                        <p className="text-sm font-medium text-text">{policy.category}</p>
+                        {policy.categorySubtitle && (
+                          <p className="text-xs text-gray-500 mt-0.5">{policy.categorySubtitle}</p>
+                        )}
+                      </div>
+                    </TableCell>
+                    <TableCell className="py-4">
+                      <div>
+                        <span
+                          className={`inline-flex items-center px-3 py-1 rounded-md text-xs font-medium ${getStatusBadgeClass(
+                            policy.status
+                          )}`}
+                        >
+                          {policy.status}
+                        </span>
+                        <p className="text-xs text-gray-400 mt-1.5">{policy.updatedBy}</p>
+                      </div>
+                    </TableCell>
+                    <TableCell className="py-4">
+                      <p className="text-sm text-text">{policy.owner}</p>
+                    </TableCell>
+                    <TableCell className="py-4">
+                      <div>
+                        <p className="text-sm text-text">{policy.nextReview}</p>
+                        <p className="text-xs text-gray-500 mt-0.5">{policy.lastUpdated}</p>
+                      </div>
+                    </TableCell>
+                    <TableCell className="text-right py-4">
+                      <div className="flex justify-end gap-1">
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            handleViewPolicy(policy);
+                          }}
+                          className="h-8 w-8 text-gray-400 hover:text-gray-600 hover:bg-gray-100"
+                          title="View policy"
+                        >
+                          <Eye className="h-4 w-4" />
+                        </Button>
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          onClick={(e) => handleDownloadPolicy(policy, e)}
+                          className="h-8 w-8 text-gray-400 hover:text-gray-600 hover:bg-gray-100"
+                          title="Download policy"
+                        >
+                          <Download className="h-4 w-4" />
+                        </Button>
+                      </div>
+                    </TableCell>
                   </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {filteredPolicies.map((policy) => (
-                    <TableRow
-                      key={policy.id}
-                      className="hover:bg-gray-50 border-b cursor-pointer"
-                      onClick={() => handleViewPolicy(policy)}
-                    >
-                      <TableCell className="py-4">
-                        <div className="flex items-start gap-3">
-                          <div className="w-1 h-14 bg-red-500 rounded-sm flex-shrink-0" />
-                          <div className="flex-1 min-w-0">
-                            <p className="font-medium text-sm text-gray-900">{policy.document}</p>
-                            <p className="text-xs text-gray-500 mt-1">
-                              • {policy.version} • {policy.duration} • {policy.size}
-                            </p>
-                          </div>
-                        </div>
-                      </TableCell>
-                      <TableCell className="py-4">
-                        <div>
-                          <p className="text-sm font-medium text-gray-900">{policy.category}</p>
-                          {policy.categorySubtitle && (
-                            <p className="text-xs text-gray-500 mt-0.5">{policy.categorySubtitle}</p>
-                          )}
-                        </div>
-                      </TableCell>
-                      <TableCell className="py-4">
-                        <div>
-                          <span
-                            className={`inline-flex items-center px-3 py-1 rounded-md text-xs font-medium ${getStatusBadgeClass(
-                              policy.status
-                            )}`}
-                          >
-                            {policy.status}
-                          </span>
-                          <p className="text-xs text-gray-400 mt-1.5">{policy.updatedBy}</p>
-                        </div>
-                      </TableCell>
-                      <TableCell className="py-4">
-                        <p className="text-sm text-gray-900">{policy.owner}</p>
-                      </TableCell>
-                      <TableCell className="py-4">
-                        <div>
-                          <p className="text-sm text-gray-900">{policy.nextReview}</p>
-                          <p className="text-xs text-gray-500 mt-0.5">{policy.lastUpdated}</p>
-                        </div>
-                      </TableCell>
-                      <TableCell className="text-right py-4">
-                        <div className="flex justify-end gap-1">
-                          <Button
-                            variant="ghost"
-                            size="icon"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              handleViewPolicy(policy);
-                            }}
-                            className="h-8 w-8 text-gray-400 hover:text-gray-600 hover:bg-gray-100"
-                            title="View policy"
-                          >
-                            <Eye className="h-4 w-4" />
-                          </Button>
-                          <Button
-                            variant="ghost"
-                            size="icon"
-                            onClick={(e) => handleDownloadPolicy(policy, e)}
-                            className="h-8 w-8 text-gray-400 hover:text-gray-600 hover:bg-gray-100"
-                            title="Download policy"
-                          >
-                            <Download className="h-4 w-4" />
-                          </Button>
-                        </div>
-                      </TableCell>
-                    </TableRow>
-                  ))}
-                </TableBody>
-              </Table>
-            </div>
-          )}
-        </CardContent>
-      </Card>
+                ))}
+              </TableBody>
+            </Table>
+          </div>
+        )}
+      </div>
 
       {/* <CreatePolicyModal open={isCreateModalOpen} onOpenChange={setIsCreateModalOpen} /> */}
     </div>
