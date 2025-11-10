@@ -86,7 +86,7 @@ export function ImportDialog({ onImportComplete }: ImportDialogProps) {
         return {
           border: 'border-l-4 border-primary',
           background: 'bg-[#359A9B]/10',
-          icon: 'text-accent',
+          icon: 'text-primary',
         };
       case 'completed':
         return {
@@ -97,7 +97,7 @@ export function ImportDialog({ onImportComplete }: ImportDialogProps) {
       default:
         return {
           border: 'border-l-4 border-gray-300 dark:border-gray-700',
-          background: 'bg-gray-50 dark:bg-gray-900',
+          background: 'bg-bg-3',
           icon: 'text-gray-400',
         };
     }

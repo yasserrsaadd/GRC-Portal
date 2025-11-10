@@ -37,7 +37,7 @@ const Page = () => {
   };
 
   return (
-    <div className="px-4 pt-4 lg:px-8 lg:pt-8 ">
+    <div className="px-4 pt-4 lg:px-4 lg:pt-8 ">
       <h1 className="text-primary text-2xl font-bold">QAIP Management</h1>
 
       <Tabs
