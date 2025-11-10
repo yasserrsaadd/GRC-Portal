@@ -1,5 +1,3 @@
-import { Link2, Upload } from 'lucide-react';
-import { useState } from 'react';
 import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
 import {
@@ -13,6 +11,8 @@ import {
 import { Textarea } from '@/components/ui/textarea';
 import { mockData } from '@/data/QAIP';
 import type { RatingType, Standard } from '@/lib/types/qaip.types';
+import { Link2, Upload } from 'lucide-react';
+import { useState } from 'react';
 
 const ratingColors: Record<RatingType, string> = {
   Conforms:
@@ -55,11 +55,11 @@ function StandardsTable() {
   };
 
   return (
-    <div className="w-full border border-border-muted rounded-lg bg-bg-light overflow-hidden mt-8">
+    <div className="w-full border border-border rounded-lg bg-bg-light overflow-hidden mt-8">
       <div className="overflow-x-auto">
         <Table>
           <TableHeader>
-            <TableRow className="bg-[#F5F4F5] dark:bg-[#111827] border-border-muted">
+            <TableRow className="bg-bg-3 border-border">
               <TableHead className="font-meduim text-text-muted w-[80px] p-4">Code</TableHead>
               <TableHead className="font-meduim text-text-muted min-w-[200px] p-4 text-center">
                 Standard
@@ -80,18 +80,15 @@ function StandardsTable() {
           </TableHeader>
           <TableBody>
             {standards.map((standard, index) => (
-              <TableRow
-                key={standard.code}
-                className="hover:bg-[#F9FAFB] dark:hover:bg-gray-900/50 border-border-muted"
-              >
+              <TableRow key={standard.code} className="hover:bg-bg-3 border-border">
                 {/* Code */}
-                <TableCell className="font-medium text-secondery py-4 px-4">
+                <TableCell className="font-medium text-text-muted py-4 px-4">
                   {standard.code}
                 </TableCell>
 
                 {/* Standard */}
                 <TableCell className="py-4 text-center min-w-[200px] max-w-[450px] whitespace-normal break-words">
-                  <div className="space-y-1">
+                  <div className="space-y-1 text-text-muted">
                     <p className="font-bold">{standard.title}</p>
                     <p className="text-sm">{standard.description}</p>
                   </div>
@@ -103,7 +100,7 @@ function StandardsTable() {
                     value={standard.yourPractice}
                     onChange={(e) => handlePracticeChange(index, e.target.value)}
                     placeholder="Describe your practice..."
-                    className="min-h-[100px] min-w-[300px] resize-none border-border-muted focus-visible:ring-1 focus-visible:ring-accent"
+                    className="min-h-[100px] min-w-[300px] resize-none border-border-muted focus-visible:ring-1 focus-visible:ring-accent text-text-muted"
                   />
                 </TableCell>
 
@@ -111,7 +108,7 @@ function StandardsTable() {
                 <TableCell className="align-top py-6 min-w-[300px]">
                   <div className="space-y-2 px-4">
                     <div className="w-full">
-                      <div className="gap-2 w-full text-[#B6B5BF]">
+                      <div className="gap-2 w-full">
                         <input
                           type="file"
                           id={`file-${index}`}
@@ -120,7 +117,7 @@ function StandardsTable() {
                         />
                         <label
                           htmlFor={`file-${index}`}
-                          className="flex items-center gap-2 px-3 py-2 text-sm border border-border-muted rounded-md cursor-pointer transition-colors hover:ring-0"
+                          className="flex items-center gap-2 px-3 py-2 text-sm border border-border-muted rounded-md cursor-pointer transition-colors hover:ring-0 text-text-subtle"
                         >
                           <Upload className="w-4 h-4" />
                           <span>Click to upload evidence</span>
@@ -134,12 +131,12 @@ function StandardsTable() {
                     </div>
 
                     <div className="relative">
-                      <Link2 className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#B6B5BF] " />
+                      <Link2 className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-subtle " />
                       <Input
                         value={standard.evidenceUrl}
                         onChange={(e) => handleUrlChange(index, e.target.value)}
                         placeholder="Enter URL"
-                        className="pl-10  focus-visible:ring-1 focus-visible:ring-primary border border-border-muted placeholder:text-[#B6B5BF]"
+                        className="pl-10  focus-visible:ring-1 focus-visible:ring-primary border border-border-muted placeholder:text-text-subtle"
                       />
                     </div>
                   </div>
