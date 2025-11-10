@@ -1,7 +1,7 @@
 'use client';
-import { Label, Pie, PieChart } from 'recharts';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { type ChartConfig, ChartContainer } from '@/components/ui/chart';
+import { Label, Pie, PieChart } from 'recharts';
 
 const conformanceData = [
   { name: 'completed', value: 82, fill: '#F4A619' },
@@ -37,15 +37,15 @@ const coverageConfig = {
 
 function OverallConformance() {
   return (
-    <Card className="flex flex-col border-border-muted rounded-md bg-[#FAFBFA] dark:bg-transparent shadow-none">
+    <Card className="flex flex-col border-border rounded-md bg-bg-2 shadow-none">
       <CardHeader className="items-center pb-0">
         <CardTitle className="text-primary text-2xl font-bold">Overall Conformance</CardTitle>
         <div className="flex flex-col gap-2 items-end">
-          <p className="border border-border-muted px-2 py-1 rounded-lg flex gap-1 text-secondery min-w-[240px]">
+          <p className="border border-border px-2 py-1 rounded-lg flex gap-1 text-text-muted min-w-[240px]">
             <span className="text-primary font-medium">Last assessed:</span>
             2025‑09‑01
           </p>
-          <p className="border border-border-muted px-2 py-1 rounded-lg flex gap-1 text-secondery min-w-[240px]">
+          <p className="border border-border-muted px-2 py-1 rounded-lg flex gap-1 text-text-muted min-w-[240px]">
             <span className="text-primary font-medium">Next review due:</span>
             2025‑09‑01
           </p>
@@ -78,7 +78,7 @@ function OverallConformance() {
                             <tspan
                               x={viewBox.cx}
                               y={viewBox.cy}
-                              className="fill-black dark:fill-white text-3xl font-bold"
+                              className="fill-black dark:fill-white/80 text-3xl font-bold"
                             >
                               82%
                             </tspan>
@@ -90,7 +90,7 @@ function OverallConformance() {
                 </Pie>
               </PieChart>
             </ChartContainer>
-            <p className="text-lg font-semibold mt-4">Conformance</p>
+            <p className="text-lg font-semibold mt-4 text-text-muted">Conformance</p>
           </div>
 
           {/* Coverage Chart */}
@@ -118,7 +118,7 @@ function OverallConformance() {
                             <tspan
                               x={viewBox.cx}
                               y={viewBox.cy}
-                              className="fill-black dark:fill-white text-3xl font-bold"
+                              className="fill-black dark:fill-white/80 text-3xl font-bold"
                             >
                               94%
                             </tspan>
@@ -130,7 +130,7 @@ function OverallConformance() {
                 </Pie>
               </PieChart>
             </ChartContainer>
-            <p className="text-lg font-semibold mt-4">Coverage</p>
+            <p className="text-lg font-semibold mt-4 text-text-muted">Coverage</p>
           </div>
         </div>
       </CardContent>
