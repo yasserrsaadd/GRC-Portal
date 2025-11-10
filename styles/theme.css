@@ -1,20 +1,4 @@
 /* ============================================================================
-   TAILWIND V4 — DESIGN TOKENS & THEME SYSTEM
-   ============================================================================
-   
-   Color Philosophy:
-   - OKLCH color space for perceptual uniformity
-   - Lightness variations between themes (same hue & chroma preserved)
-   - Semantic naming for clear intent
-   - WCAG AA/AAA compliant contrast ratios
-   
-   Theme Switching Strategy:
-   - Light → Dark: Primarily adjust LIGHTNESS
-   - Keep CHROMA consistent for brand colors
-   - Adjust HUE only for specific semantic needs
-============================================================================ */
-
-/* ============================================================================
    FONTS
 ============================================================================ */
 @font-face {

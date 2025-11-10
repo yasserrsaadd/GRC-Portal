@@ -1,8 +1,8 @@
 import { Request } from './request';
 
 export class ISSB {
-  async getReports({limit}: {limit: number}) {
-    const response = await Request.get('/issb/api/v1/reports', { limit });
+  async getReports({limit, framework}: {limit: number; framework?: string}) {
+    const response = await Request.get('/issb/api/v1/reports', { limit, framework });
     return response.data.reports;
   }
 
@@ -11,10 +11,9 @@ export class ISSB {
     return response.data.report;
   }
 
-  async createReport({framework, limit}: {framework: string; limit?: number}) {
+  async createReport({framework}: {framework: string}) {
     const response = await Request.post('/issb/api/v1/reports', 
       { framework },
-      { params: { limit: limit || 1000 } }
     );
     return response.data.report;
   }

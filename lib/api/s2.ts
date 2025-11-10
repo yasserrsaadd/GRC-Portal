@@ -35,7 +35,7 @@ class S2 implements IS2 {
     async getTableData (page: number, inputTypes: string){
       try {
         const response = await Request.get(
-          `/admin/list-company-input-records?page=${page}&perPage=10`,
+          `/s2/admin/list-company-input-records?page=${page}&perPage=10`,
           {
             headers: {
               inputType: inputTypes,
@@ -50,7 +50,7 @@ class S2 implements IS2 {
 
   async getDepartmentProjects (){
     try {
-      const response = await Request.get('/s2/organizations/current/departments');
+      const response = await Request.get('/auth/api/v1/organizations/current/departments');
       return { data: response.data, success: true };
     } catch (error: any) {
       return { data: null, success: false, message: error.message };
@@ -118,8 +118,7 @@ class S2 implements IS2 {
 
   async getEmissionResource(payload: any) {
     try {
-      const response = await Request.post('/s2/emission_resource', payload);
-      // Pass status back, as original store logic checks it
+      const response = await Request.post('/s2/carbon-factors/emission_resource', payload);
       return { data: response.data, success: true, status: (response as any).status };
     } catch (error: any) {
       return { data: null, success: false, message: error.message, response: error.response };
@@ -131,7 +130,6 @@ class S2 implements IS2 {
       const response = await Request.post('/s2/admin/create-custom-factors', payload);
       return { data: response.data, success: true };
     } catch (error: any) {
-      // Pass full error response so store can check for 'existing_factors'
       return { data: null, success: false, message: error.message, response: error.response };
     }
   }

@@ -19,7 +19,7 @@ const RHFTextarea = memo(function RHFTextarea({
   return (
     <div className={cn("space-y-1.5 md:col-span-1 w-full", className)}>
       <Label htmlFor={name}>{label}</Label>
-      <Textarea id={name} rows={4} {...register(name)} placeholder={placeholder} />
+      <Textarea id={name} rows={4} {...register(name)} placeholder={placeholder} className="resize-none"/>
       {err && <p className="text-xs text-destructive">{err}</p>}
     </div>
   );

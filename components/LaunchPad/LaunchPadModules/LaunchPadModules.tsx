@@ -262,8 +262,8 @@ const modulesData = [
     title: "DocVault",
     subtitle: "Document vault & procedures",
     icon: <DocVaultHomeIcon />,
-    category: ["Module", "Supply"],
-    fullCategoryNames: ["Module", "Supply & Resilience"],
+    category: ["Module", "GRC"],
+    fullCategoryNames: ["Module", "GRC"],
     link: MODULE_URLS.DOC_VAULT,
     own: false
   },
@@ -294,7 +294,7 @@ const modulesData = [
     icon: <MdPolicy />,
     category: ["Module", "GRC"],
     fullCategoryNames: ["Module", "GRC"],
-    link: "",
+    link: MODULE_URLS.POLICY_MANAGMENT,
     own: false
   },
 ];
@@ -314,14 +314,14 @@ const LaunchPadModules: React.FC<LaunchPadModulesProps> = ({ activeCategory, set
         <div className="flex gap-3 text-sm font-semibold">
           <button
             title="Own"
-            className={`flex items-center gap-2 px-3 py-2 rounded-full dark:border dark:border-border dark:hover:border-t-bg-lighter shadow-sm hover:shadow-md transition-all duration-200 cursor-pointer bg-gradient-to-t from-95% hover:from-50% ${filterOwn ? 'from-warning to-warning/40' : ' from-bg to-bg-light'}`}
+            className={`flex items-center gap-2 px-3 py-2 rounded-full border border-border-main shadow-sm hover:shadow-md transition-all duration-200 cursor-pointer bg-background ${filterOwn ? 'from-warning to-warning/40' : ' from-bg to-bg-light'}`}
             style={{
               fontWeight: 500
             }}
             onClick={() => setFilterOwn((value) => !value)}
           >
-            {filterOwn ? <IoMdStar className="text-xl text-white" /> : <IoMdStarOutline className="text-xl" />}
-            <span className={`font-semibold ${filterOwn ? 'text-white' : ''}`}>Own</span>
+            {filterOwn ? <IoMdStar className="text-xl text-warning" /> : <IoMdStarOutline className="text-xl" />}
+            <span className={`font-semibold ${filterOwn ? 'text-warning' : ''}`}>Own</span>
           </button>
 
           <button
