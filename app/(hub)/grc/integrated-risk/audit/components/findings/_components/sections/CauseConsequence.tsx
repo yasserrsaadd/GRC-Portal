@@ -8,7 +8,7 @@ import Section from "./Section";
 const CauseConsequence = memo(function CauseConsequence({ form }: any) {
 return (
 <FormProvider {...form}>
-<Section title="Analysis">
+<Section form={{}} title="Analysis">
 <RHFTextarea name="cause" label="Cause (Root Cause)" placeholder="Why did this occur (systemic or process cause)?" />
 <RHFTextarea name="consequence" label="Consequence (Impact)" placeholder="What could happen as a result (risk or impact)?" />
 </Section>
