@@ -1,6 +1,5 @@
 'use client';
-import { JSX, useState } from 'react';
-import ReviewBatchInputs from './review-batch-inputs';
+import { JSX } from 'react';
 import ManualInputTable from './manual-input-table';
 import { useEmissionsReviewStore } from '@/lib/stores/emissionsReviewStore';
 import DataTabs from './data-tabs';

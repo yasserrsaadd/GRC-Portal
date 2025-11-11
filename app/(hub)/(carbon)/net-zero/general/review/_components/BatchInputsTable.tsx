@@ -1,16 +1,16 @@
-import Loading from '@/components/loading';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Input } from '@/components/ui/input';
 import {
   Pagination,
   PaginationContent,
+  PaginationEllipsis,
   PaginationItem,
+  PaginationLink,
   PaginationNext,
   PaginationPrevious,
-  PaginationLink,
-  PaginationEllipsis,
 } from '@/components/ui/pagination';
+import { Spinner } from '@/components/ui/spinner';
 import {
   Table,
   TableBody,
@@ -19,16 +19,14 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
+import { ICollectedData } from '@/lib/types/carbon.types';
 import { cn } from '@/lib/utils/cn';
-import { toast } from 'sonner';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { CiSearch } from 'react-icons/ci';
 import { GoDatabase } from 'react-icons/go';
 import { RiDeleteBin6Line } from 'react-icons/ri';
-// import ReviewMultiselectFilter from '../ReviewMultiselectFilter';
-// import ReviewBatchInputPopUp from './Partials/ReviewBatchInputPopUp';
-import { ICollectedData } from '@/lib/types/carbon.types';
+import { toast } from 'sonner';
 import ReviewSelectFilter from './review-select-filter';
 
 const InputSource: Record<string, { bg: string; text: string; border: string }> = {
@@ -268,8 +266,8 @@ const BatchInputsTable = ({
       <TableRow
         key={item.id}
         className={cn(
-          'text-sm font-bold text-[#626364] text-center dark:text-gray-400',
-          selected && 'bg-[#07838F1A]',
+          'text-sm font-bold text-muted-foreground text-center',
+          selected && 'bg-muted',
         )}
       >
         <TableCell>
@@ -290,7 +288,7 @@ const BatchInputsTable = ({
               }
             }}
           >
-            {DelLoading[item?.id] ? <Loading /> : <RiDeleteBin6Line className="cursor-pointer" />}
+            {DelLoading[item?.id] ? <Spinner /> : <RiDeleteBin6Line className="cursor-pointer" />}
           </span>
         </TableCell>
         <TableCell>
@@ -311,8 +309,7 @@ const BatchInputsTable = ({
         <TableCell className="flex justify-center">
           <div className=" text-center  ">
             <Button
-              className=" bg-gray-300 hover:bg-gray-300 text-gray-700 hover:text-gray-700 
-          rounded-full"
+              className="bg-secondary hover:bg-secondary-hover text-secondary-foreground hover:text-secondary-foreground rounded-full"
               onClick={() => {
                 setOpened(true);
                 setCurrentBatchId(item.id);
@@ -390,7 +387,7 @@ const BatchInputsTable = ({
                     href={evidence[item]}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-blue-400 p-1 rounded-md hover:bg-blue-50 underline mr-2"
+                    className="text-primary p-1 rounded-md hover:bg-muted underline mr-2"
                   >
                     {item}
                   </a>
@@ -401,11 +398,11 @@ const BatchInputsTable = ({
         </TableCell>
         <TableCell>
           <Button
-            className={`bg-primary text-white  hover:text-white rounded-lg 
+            className={`bg-primary text-primary-foreground hover:text-primary-foreground rounded-lg 
               ${
                 item?.reviewState === true
-                  ? 'bg-gray-500 cursor-not-allowed bg-opacity-20'
-                  : 'bg-primary hover:bg-primary'
+                  ? 'opacity-50 cursor-not-allowed'
+                  : 'hover:bg-primary-hover'
               }`}
             disabled={item?.reviewState === true}
             onClick={() => {
@@ -421,7 +418,7 @@ const BatchInputsTable = ({
               }
             }}
           >
-            {isLoadingManual ? <Loading /> : 'Approved'}
+            {isLoadingManual ? <Spinner /> : 'Approved'}
           </Button>
         </TableCell>
       </TableRow>
@@ -434,24 +431,26 @@ const BatchInputsTable = ({
   return (
     <>
       {isLoading ? (
-        <Loading />
+        <div className="flex items-center justify-center h-[20vh]">
+          <Spinner />
+        </div>
       ) : (
-        <div className="bg-white mt-7 p-1 rounded-lg dark:bg-[#282828] dark:text-white overflow-hidden">
-          <div className="p-2 mt-1  grid items-center  xl:justify-between px-4 bg-white xl:grid-cols-3 rounded-t-lg w-full dark:bg-[#282828] dark:text-white">
+        <div className="bg-card mt-7 p-1 rounded-lg overflow-hidden">
+          <div className="p-2 mt-1  grid items-center  xl:justify-between px-4 bg-card xl:grid-cols-3 rounded-t-lg w-full">
             <div className="xl:col-span-1 w-full flex justify-center xl:justify-start"></div>
             <div className="xl:col-span-2 grid items-start  justify-center grid-cols-1 lg:grid-cols-3 xl:grid-cols-4 sm:items-center w-full lg:gap-5">
               <div className="md:col-span-1 hidden xl:flex justify-center items-center m-3  p-2 rounded-lg shadow-sm ms-auto "></div>
 
               <div className="relative w-full col-span-2">
                 <Input
-                  className="w-full dark:bg-[#2d2d2d] dark:text-white dark:border-gray-700"
+                  className="w-full"
                   placeholder="Search by Topic Area or Assessment Question"
                   value={search}
                   onChange={(e) => handleSearchChange(e.target.value)}
                 />
                 <CiSearch className="absolute right-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400" />
               </div>
-              <div className=" md:col-span-1 m-3 bg-white hover:bg-white border-2 border-[#E8E7EA] rounded-lg shadow-sm md:ms-auto mx-auto w-full">
+              <div className=" md:col-span-1 m-3 bg-card hover:bg-card border-2 border-border-subtle rounded-lg shadow-sm md:ms-auto mx-auto w-full">
                 <ReviewSelectFilter setValue={setValue} value={value} />
               </div>
             </div>
@@ -462,8 +461,8 @@ const BatchInputsTable = ({
             ) : (
               <>
                 <div className="w-full overflow-x-auto">
-                  <Table className="p-2 bg-white shadow-lg dark:bg-[#282828] dark:text-gray-400 min-w-max">
-                    <TableHeader className="border-b-2 border pb-6 bg-[#f5f4f5] dark:bg-[#282828] dark:text-gray-400 text-secondary-500 font-bold text-base text-center">
+                  <Table className="p-2 bg-card shadow-lg min-w-max">
+                    <TableHeader className="border-b-2 border border-border-subtle pb-6 bg-bg-gray dark:bg-white/5 font-bold text-base text-center">
                       <TableRow>
                         <TableHead className="w-10">
                           <div className="flex justify-center">
@@ -492,10 +491,7 @@ const BatchInputsTable = ({
 
                 {/* Pagination */}
                 <div className="md:flex justify-between mt-5">
-                  <p
-                    className="text-sm text-black dark:text-white w-full"
-                    hidden={!sortedData?.length}
-                  >
+                  <p className="text-sm text-foreground w-full" hidden={!sortedData?.length}>
                     Showing data {(currentPage - 1) * rowsPerPage + 1} to{' '}
                     {Math.min(currentPage * rowsPerPage, pagination?.total || 0)} of{' '}
                     {pagination?.total || 0} entries

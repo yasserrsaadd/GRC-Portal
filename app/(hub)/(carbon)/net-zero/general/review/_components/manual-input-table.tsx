@@ -1,16 +1,17 @@
-import { formatNumber } from '@/Utils/helpers-functions';
+import { formateTextFunction, formatNumber } from '@/Utils/helpers-functions';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Input } from '@/components/ui/input';
 import {
   Pagination,
   PaginationContent,
+  PaginationEllipsis,
   PaginationItem,
+  PaginationLink,
   PaginationNext,
   PaginationPrevious,
-  PaginationLink,
-  PaginationEllipsis,
 } from '@/components/ui/pagination';
+import { Spinner } from '@/components/ui/spinner';
 import {
   Table,
   TableBody,
@@ -19,20 +20,19 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
+import Requests from '@/lib/api';
+import { useEmissionsReviewStore } from '@/lib/stores/emissionsReviewStore';
+import { ICollectedData } from '@/lib/types/carbon.types';
 import { cn } from '@/lib/utils/cn';
-import { toast } from 'sonner';
+import Link from 'next/link';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { CiSearch } from 'react-icons/ci';
-import { FaEdit } from 'react-icons/fa';
 import { RiDeleteBin6Line } from 'react-icons/ri';
-import { formateTextFunction } from '@/Utils/helpers-functions';
-import Loading from '@/components/loading';
-import Requests from '@/lib/api';
-import ReviewSelectFilter from './review-select-filter';
-import { ICollectedData } from '@/lib/types/carbon.types';
+import { toast } from 'sonner';
+import EditAnomalyManualInput from './EditAnomalyManualInput';
 import EditReviewManualInput from './edit-review-manual-input';
-import { useEmissionsReviewStore } from '@/lib/stores/emissionsReviewStore';
+import ReviewSelectFilter from './review-select-filter';
 
 const InputSource: Record<string, { bg: string; text: string; border: string }> = {
   batch: {
@@ -127,10 +127,6 @@ const ManualInputTable = ({
   const [filteredDataCount, setFilteredDataCount] = useState<number>(0);
   const [DelLoading, setDelLoading] = useState<Record<string, boolean>>({});
   const [selection, setSelection] = useState<string[]>([]);
-  const [opened, setOpened] = useState(false);
-  const open = () => setOpened(true);
-  const close = () => setOpened(false);
-  // const [loadingTable, setLoadingTable] = useState(false);
 
   // pagination
   const [currentPage, setCurrentPage] = useState(pagination?.page || 1);
@@ -142,7 +138,6 @@ const ManualInputTable = ({
         ? filteredDataCount / rowsPerPage
         : data.length / rowsPerPage,
   );
-  //  console.log(selection);
   const DelToggleLoading = (id: string, value: boolean) => {
     setDelLoading((prevState) => ({
       ...prevState,
@@ -293,13 +288,13 @@ const ManualInputTable = ({
       <TableRow
         key={item.id}
         className={cn(
-          'text-sm font-bold text-[#626364] text-center dark:text-gray-400 hover:bg-[#07838F1A]',
-          selected && 'bg-[#07838F1A]',
+          'text-sm font-bold text-muted-foreground text-center hover:bg-muted',
+          selected && 'bg-muted',
         )}
       >
         <TableCell>
           <Checkbox
-            className="data-[state=checked]:!text-white"
+            className="data-[state=checked]:!text-primary-foreground"
             checked={selection.includes(item.id)}
             onCheckedChange={() => toggleRow(item.id)}
           />
@@ -314,31 +309,22 @@ const ManualInputTable = ({
             }}
           >
             {DelLoading[item?.id] ? (
-              <Loading />
+              <Spinner />
             ) : (
               <RiDeleteBin6Line className="cursor-pointer hover:text-red-500" />
             )}
           </span>
         </TableCell>
         <TableCell>
-          <span
-            className={`flex justify-center items-center text-xl ${
-              item.reviewState !== null ? 'opacity-50 cursor-not-allowed' : ''
-            }`}
-            onClick={() => {
-              if (item.reviewState === null) {
-                open();
-                setSelectedRow(item.id);
-                setSelectedItems(index);
-              }
-            }}
-          >
+          {slug === 'collected-data' ? (
             <EditReviewManualInput
               status={item.reviewState}
               selectedRow={item.id}
               selectedItemsId={selectedItemsId}
             />
-          </span>
+          ) : (
+            <EditAnomalyManualInput />
+          )}
         </TableCell>
         <TableCell>
           <div className="w-20 block mx-auto">
@@ -378,7 +364,6 @@ const ManualInputTable = ({
         </TableCell>
         <TableCell>
           <div className="min-w-60 ">
-            {/* <p className="">{eFactors}</p> */}
             {eFactors &&
               Object.entries(eFactors).map(([key, value], idx) => (
                 <p className="mt-3" key={idx}>
@@ -389,7 +374,6 @@ const ManualInputTable = ({
         </TableCell>
         <TableCell>
           <div className="min-w-60 ">
-            {/* <p className="">{uom}</p> */}
             {uom &&
               Object.entries(uom).map(([key, value], idx) => (
                 <p className="mt-3" key={idx}>
@@ -415,18 +399,18 @@ const ManualInputTable = ({
           </div>
         </TableCell>
         <TableCell>
-          <div className="flex flex-wrap max-w-[200px] mx-5 text-wrap">
+          <div>
             {(evidenceKey &&
               evidenceKey.map((item, idx) => (
-                <a
+                <Link
                   key={idx}
                   href={evidence[item]}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-blue-500 hover:bg-blue-100 p-1 rounded-md block"
+                  className="text-primary hover:bg-muted p-1 rounded-md  max-w-[100px]"
                 >
                   {item}
-                </a>
+                </Link>
               ))) ||
               'Not Found'}
           </div>
@@ -540,11 +524,13 @@ const ManualInputTable = ({
   return (
     <>
       {isLoading || !data.length ? (
-        <Loading />
+        <div className="flex items-center justify-center h-[20vh]">
+          <Spinner />
+        </div>
       ) : (
         <>
-          <div className="bg-white dark:bg-[#282828] dark:text-white mt-7 p-1 rounded-lg overflow-hidden">
-            <div className="p-2 mt-1 Find-the-records  grid items-center  xl:justify-between px-4 bg-white dark:bg-[#282828] dark:text-white xl:grid-cols-3 rounded-t-lg w-full">
+          <div className="bg-card mt-7 p-1 rounded-lg overflow-hidden">
+            <div className="p-2 mt-1 Find-the-records  grid items-center  xl:justify-between px-4 bg-card xl:grid-cols-3 rounded-t-lg w-full">
               <div className="xl:col-span-1 w-full flex justify-center xl:justify-start"></div>
               <div className="xl:col-span-2 grid items-start  justify-center grid-cols-1 lg:grid-cols-3 xl:grid-cols-4 sm:items-center w-full lg:gap-5">
                 <div className="md:col-span-1 hidden xl:flex justify-center items-center m-3  p-2 rounded-lg shadow-sm ms-auto "></div>
@@ -556,11 +542,11 @@ const ManualInputTable = ({
                     onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
                       handleSearchChange(e.target.value)
                     }
-                    className="dark:bg-[#2d2d2d] dark:text-white dark:border-gray-700 pr-10 focus:!ring-2 focus:ring-primary"
+                    className="pr-10 focus:!ring-2 focus:ring-primary"
                   />
                   <CiSearch className="absolute right-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
                 </div>
-                <div className="Find-the-records-via-filters md:col-span-1 m-3 bg-white hover:bg-white border-2 border-[#E8E7EA] rounded-lg shadow-sm md:ms-auto mx-auto w-full">
+                <div className="Find-the-records-via-filters md:col-span-1 m-3 bg-card hover:bg-card border-2 border-border-subtle rounded-lg shadow-sm md:ms-auto mx-auto w-full">
                   <ReviewSelectFilter setValue={setValue} value={value} />
                 </div>
               </div>
@@ -571,13 +557,13 @@ const ManualInputTable = ({
                 <h1 className="mt-5 text-center capitalize">Your Search is not Found</h1>
               ) : (
                 <>
-                  <div className="dark:bg-[#282828] dark:text-gray-400 rounded-md border w-full overflow-x-auto">
-                    <Table className="p-2 bg-white shadow-lg dark:bg-[#282828] dark:text-gray-400 min-w-max">
-                      <TableHeader className=" pb-6 bg-[#f5f4f5] dark:bg-[#282828] dark:text-gray-400 text-secondary-500 font-bold text-base text-center">
+                  <div className="rounded-md border border-border-subtle w-full overflow-x-auto">
+                    <Table className="p-2 bg-card shadow-lg min-w-max">
+                      <TableHeader className=" pb-6 bg-bg-gray dark:bg-white/5 font-bold text-base text-center">
                         <TableRow>
                           <TableHead className="w-10">
                             <Checkbox
-                              className="data-[state=checked]:!text-white"
+                              className="data-[state=checked]:!text-primary-foreground"
                               onCheckedChange={toggleAll}
                               checked={selection?.length === data?.length}
                             />
@@ -622,10 +608,7 @@ const ManualInputTable = ({
 
                   {/* Pagination */}
                   <div className="md:flex justify-between mt-5">
-                    <p
-                      className="text-sm text-black dark:text-white w-full"
-                      hidden={!sortedData?.length}
-                    >
+                    <p className="text-sm text-foreground w-full" hidden={!sortedData?.length}>
                       showing Data {(currentPage - 1) * rowsPerPage + 1} to{' '}
                       {Math.min(
                         currentPage * rowsPerPage,
@@ -704,19 +687,6 @@ const ManualInputTable = ({
               )}
             </>
           </div>
-          {/* {console.log(selectedRow)} */}
-          {selectedRow && opened && (
-            <h1>hello</h1>
-            // <UpdateReviewPopUp
-            //   opened={opened}
-            //   onClose={close}
-            //   data={selectedRow && data.find((item: any) => item.id === selectedRow)}
-            //   assetTypeAll={assetTypeAll}
-            //   setSelectedItems={setSelectedItems}
-            //   setSelectedRow={setSelectedRow}
-            //   selectedItemsId={selectedItemsId}
-            // /></>
-          )}
         </>
       )}
     </>
@@ -740,16 +710,12 @@ const ApproveButton = ({ dataset, state }: { dataset: string; state: boolean | n
 
   return (
     <Button
-      className={`bg-primary text-white hover:text-white rounded-lg 
-              ${
-                state === true
-                  ? 'bg-primary/50 cursor-not-allowed'
-                  : 'bg-primary hover:bg-primary'
-              }`}
+      className={`bg-primary text-primary-foreground hover:text-primary-foreground rounded-lg 
+              ${state === true ? 'opacity-50 cursor-not-allowed' : 'hover:bg-primary-hover'}`}
       disabled={state === true || isApproving}
       onClick={handleApprove}
     >
-      {isApproving ? <Loading /> : 'Approved'}
+      {isApproving ? <Spinner /> : 'Approved'}
     </Button>
   );
 };

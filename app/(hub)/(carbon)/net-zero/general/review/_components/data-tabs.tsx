@@ -6,12 +6,12 @@ const DataTabs = ({ tabs }: { tabs: { value: string; label: string; content: JSX
   return (
     <div>
       <Tabs defaultValue={tabs[0].value} className="my-5">
-        <TabsList className="w-full flex justify-between gap-5 ">
+        <TabsList className="w-full flex flex-col sm:flex-row justify-start sm:justify-between gap-2 sm:gap-3 lg:gap-5 bg-bg-3">
           {tabs.map((tab) => (
             <TabsTrigger
               key={tab.value}
               value={tab.value}
-              className="data-[state=active]:bg-primary bg-brand-light data-[state=active]:text-white text-xl font-semibold p-6  text-link hover:bg-primary/10 bg-primary/15 text-primary"
+              className="w-full sm:w-auto sm:flex-1 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground text-sm sm:text-base lg:text-xl font-semibold p-3 sm:p-4 lg:p-6 text-foreground hover:bg-muted bg-muted whitespace-nowrap"
             >
               {tab.label}
             </TabsTrigger>
