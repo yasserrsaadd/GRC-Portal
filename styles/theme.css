@@ -46,8 +46,8 @@
   --accent-foreground: 186 20% 10%;  /* Dark text on accent */
   --destructive: 0 84% 60%;          /* Red for destructive actions */
   --destructive-foreground: 90 5% 98%; /* Light text on destructive */
-  --border: 165 8% 85%;              /* hsl(165, 8%, 85%) #D6DCDA */
-  --input: 165 8% 85%;               /* Same as border */
+  --border: 155 24% 93%;             /* hsl(155, 24%, 93%) - muted color */
+  --input: 155 24% 93%;              /* Same as border - muted color */
   --ring: 181 48% 41%;               /* Same as primary for focus rings */
   --radius: 0.5rem;                  /* Default border radius */
 
@@ -88,11 +88,14 @@
   /* ──────────────────────────────────────────────────────────────────────
      BORDERS - Subtle separation
   ────────────────────────────────────────────────────────────────────── */
+  
   --border-main: hsla(260, 7%, 91%, 1); ;      /* Default borders - matches border */
   --border-highlight: hsl(220, 14%, 99%); /* Subtle borders */
   --border-muted: hsl(155, 24%, 93%);     /* Subtle borders */
   --border-strong: hsl(165, 8%, 70%);     /* Emphasized borders */
 
+    --input: oklch(0.90 0.003 300);                /* Input border - light gray */
+  --ring: oklch(0.55 0.15 196.03);               /* Focus ring - primary color */
   /* ──────────────────────────────────────────────────────────────────────
      BRAND COLORS - Primary identity
      Contrast on --bg-3: ~5.2:1 (WCAG AA ✓)
@@ -199,8 +202,8 @@
   --accent-foreground: 90 5% 98%;    /* Light text on accent */
   --destructive: 0 84% 60%;          /* Red for destructive actions */
   --destructive-foreground: 90 5% 98%; /* Light text on destructive */
-  --border: 0 0% 18%;                /* hsl(0, 0%, 18%) #2D2D2D - Fixed border color */
-  --input: 0 0% 18%;                 /* Same as border */
+  --border: 0 0% 25%;                /* hsl(0, 0%, 25%) - Better contrast in dark mode */
+  --input: 0 0% 25%;                 /* Same as border - Better visibility for inputs */
   --ring: 175 32% 59%;               /* Same as primary for focus rings */
 
   /* ──────────────────────────────────────────────────────────────────────
@@ -232,10 +235,10 @@
   /* ──────────────────────────────────────────────────────────────────────
      BORDERS
   ────────────────────────────────────────────────────────────────────── */
-  --border-main: hsl(0, 0%, 18%);        /* Default borders - matches border #2D2D2D */
-  --border-highlight: hsl(0, 0%, 22%);   /* Subtle borders */
-  --border-muted: hsl(0, 0%, 16%);       /* Subtle borders - #2D2D2D */
-  --border-strong: hsl(180, 8%, 40%);    /* Emphasized borders */
+  --border-main: hsl(0, 0%, 25%);        /* Default borders - Better contrast */
+  --border-highlight: hsl(0, 0%, 30%);   /* Highlighted borders */
+  --border-muted: hsl(0, 0%, 22%);       /* Subtle borders - Better visibility */
+  --border-strong: hsl(180, 8%, 45%);    /* Emphasized borders */
 
   /* ──────────────────────────────────────────────────────────────────────
      BRAND COLORS - Increased lightness for dark bg visibility
@@ -371,6 +374,11 @@
     Usage: bg-bg-gray
   ────────────────────────────────────────────────────────────────────── */
   --color-bg-gray: hsl(var(--background-gray));
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
 
   /* ──────────────────────────────────────────────────────────────────────
      CUSTOM TEXT COLORS

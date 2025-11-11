@@ -14,15 +14,15 @@ export default function VehicleGroup({ GroupName, setChanges, deleteGroup }: Veh
         <section className="p-4 border rounded-xl">
             <div className="flex justify-between items-center mb-4">
                 <h1 className="font-bold text-2xl">{GroupName}</h1>
-                    <Button
+                <Button
                     type="button"
-                        variant={"destructive"}
-                        className="text-danger hover:underline"
-                        onClick={deleteGroup}
-                    >
-                        Delete Group
-                    </Button>
-                
+                    variant={"destructive"}
+                    className=""
+                    onClick={deleteGroup}
+                >
+                    Delete Group
+                </Button>
+
             </div>
             <div className="grid grid-cols-5 gap-x-4">
                 <InputControl
@@ -183,7 +183,7 @@ export default function VehicleGroup({ GroupName, setChanges, deleteGroup }: Veh
                 </div>
             </div>
             <div>
-                <p className="text-xl mt-2 flex bg-secondary p-2 pl-4 rounded-2xl"><span className="font-bold">Group Emissions Estimate:</span> - tCO₂e</p>
+                <p className="text-xl mt-2 flex bg-secondary p-2 pl-4 rounded-xl"><span className="font-bold">Group Emissions Estimate:</span> - tCO₂e</p>
             </div>
         </section>
     );

@@ -55,7 +55,7 @@ const InputControl = ({
                     disabled={disabled}
                     required={required}
                 >
-                    <SelectTrigger id={inputId} className="w-full min-h-10">
+                    <SelectTrigger id={inputId} className="w-full min-h-10 border-border">
                         <SelectValue placeholder={inputPlaceholder || 'Select an option'} />
                     </SelectTrigger>
                     <SelectContent position="popper">
@@ -75,6 +75,7 @@ const InputControl = ({
                     required={required}
                     disabled={disabled}
                     rows={rows}
+                    className="border-border"
                 />
             ) : (
                 <Input
@@ -88,7 +89,7 @@ const InputControl = ({
                     min={min}
                     max={max}
                     step={step}
-                    className={cn(hideNumberArrows && inputType === 'number' ? '[appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none' : '', 'h-10')}
+                    className={cn(hideNumberArrows && inputType === 'number' ? '[appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none' : '', 'h-10 border-border')}
                 />
             )}
 
