@@ -5,6 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { useAlertActions } from "@/context/alert-context";
 import { ArrowLeft, CheckCircle, Upload, Users, XCircle } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -34,6 +35,7 @@ type MetricFormData = {
 };
 
 export default function UpdateMetricPage() {
+  const {addAlert} = useAlertActions();
   const searchParams = useSearchParams();
   const metricId = searchParams.get("metricId");
 
@@ -92,10 +94,11 @@ export default function UpdateMetricPage() {
       });
       // Handle form submission logic here
       // await submitMetricUpdate(data);
-      alert("Metric updated successfully!");
+      addAlert({type:"success", title: "Metric updated successfully!"});
+
     } catch (error) {
       console.error("Error submitting form:", error);
-      alert("Failed to update metric");
+      addAlert({type:"error", title: "Failed to update metric"});
     }
   };
 
