@@ -45,6 +45,11 @@ class Audit {
     const response = await Request.get(`/audit-management/${apiName}`);
     return response.data;
   }
+
+  async generalDelete(apiName  : string, id: number | string) {
+    const response = await Request.delete(`/audit-management/${apiName}/${id}`);
+    return response;
+  }
   
   async getFinings() {
     const response = await Request.get('/audit-management/findings');

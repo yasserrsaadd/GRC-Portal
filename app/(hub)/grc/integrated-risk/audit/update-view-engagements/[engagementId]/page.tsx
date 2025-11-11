@@ -43,14 +43,15 @@ const UpdateViewEngagement = () => {
   const [loading, setLoading] = useState(false);
 
   const [period, setPeriod] = useState({ start: "", end: "" });
+  console.log("🚀 ~ UpdateViewEngagement ~ period:", period)
 
   // INSERT_YOUR_CODE
   const [member_ids, setMemberIds] = useState<string[]>([]);
+  console.log("🚀 ~ UpdateViewEngagement ~ member_ids:", member_ids)
   // const [additional_member_ids, setAdditionalMemberIds] = useState<string[]>([]);
   const [owner_ids, setOwnerIds] = useState<string[]>([]);
 
 
-  const [engagementData, setEngagementData] = useState(null);
   // Updated form state to use correct API prop names for mapping
   const [form, setForm] = useState<any>({
     name: "",
@@ -81,25 +82,28 @@ const UpdateViewEngagement = () => {
     try {
       const response = await Requests.Audit.generalGet(`/engagements/${engagementId}`);
       if (response?.engagement) {
-        const mem = response.engagement.members.map((num:Owner)=> num.name);
-        const owners = response.engagement.owners.map((num:Owner)=> num.name);
-        setOwnerIds(owners);
-        setMemberIds(mem);
-
-        const startPeriod = response.engagement.period.split(' - ')[0];
-        setPeriod({ ...period, start: startPeriod });
         
-        const endPeriod = response.engagement.period.split(' - ')[1];
-        console.log("🚀 ~ UpdateViewEngagement ~ endPeriod:", endPeriod)
-        setPeriod({ ...period, end: endPeriod });
+        if(response.engagement.owners.length > 0){
+          const mem = response.engagement.members.map((num:Owner)=> num.name);
+          setMemberIds(mem);
+        }
 
         
-        console.log("🚀 ~ UpdateViewEngagement ~ startPeriod:", startPeriod)
+        if(response.engagement.members.length > 0){
+          const owners = response.engagement.owners.map((num:Owner)=> num.name);
+          setOwnerIds(owners);
+        }
+        
+        
+        const startPeriod = response.engagement.period.split(' - ')[0].trim();
+        const endPeriod = response.engagement.period.split(' - ')[1].trim();
+        setPeriod({ start: startPeriod, end: endPeriod });
 
-        setEngagementData(response.engagement);
+        
+        const {created_at, updated_at, ...rest} = response.engagement;
         setForm({
           ...form,
-          ...response.engagement,
+          ...rest,
           status: response.engagement.status.value || "",
         });
       }
@@ -203,9 +207,9 @@ const UpdateViewEngagement = () => {
       start_at: form.start_at,
       end_at: form.end_at,
       auditor_id: Number(form.auditor.id),
-      owner_ids: form.owner_ids.map(Number),
-      member_ids:form.member_ids.map(Number),
-      additional_member_ids: form.additional_member_ids.map(Number),
+      owner_ids: owner_ids,
+      member_ids:member_ids,
+      // additional_member_ids: form.additional_member_ids.map(Number),
     };
 
     const data: any = {};
@@ -224,7 +228,7 @@ const UpdateViewEngagement = () => {
     });
     try {
       setLoading(true);
-      const res = await Requests.Audit.updateEngagement(data, engagementId);
+      const res = await Requests.Audit.updateEngagement(rawData, engagementId);
       console.log("🚀 ~ handleSubmit ~ res:", res)
       if (res != null) {
         addAlert({
@@ -441,9 +445,7 @@ const UpdateViewEngagement = () => {
           <MdDateRange size={20} /> Timeline & Status
         </h3>
 
-        {/* <div className="border rounded-xl border-border-muted"> */}
         <PeriodSelector period={period} setPeriod={(val: any) => setPeriod({ ...period, start: val.start, end: val.end })} />
-        {/* </div> */}
       </div>
 
       <Separator className="my-4" />
@@ -463,7 +465,7 @@ const UpdateViewEngagement = () => {
               { itemName: "Compliance", value: "Compliance" },
               { itemName: "Strategic", value: "Strategic" },
             ]}
-            value={form.risk_category == null ? '' : form.risk_category}
+            value={form.risk_category || ''}
             onChange={(val) => setForm({ ...form, risk_category: val })}
             disabled={type !== "edit"}
           />
