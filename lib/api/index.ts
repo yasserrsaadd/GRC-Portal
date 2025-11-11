@@ -71,9 +71,7 @@ export const Requests: IRequests = {
   EmissionFactorSearch: new EmissionFactorSearch(),
   Audit: new Audit(),
   TimeTracking: new TimeTracking(),
- 
   PolicyManagement: new PolicyManagement(),
-  
   Roles: new Roles(),
   Permissions: new Permissions(),
   Components: new Components(),

@@ -1,9 +1,9 @@
 import ClientInsightsReportPage from "./ClientPage";
 
 export default function InsightsReportPage() {
-    return (
-        <div>
-            <ClientInsightsReportPage />
-        </div>
-    );
+  return (
+    <div>
+      <ClientInsightsReportPage />
+    </div>
+  );
 }

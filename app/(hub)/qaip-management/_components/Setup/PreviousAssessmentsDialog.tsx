@@ -1,6 +1,6 @@
-import { Download, Eye } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import { Download, Eye } from 'lucide-react';
 
 interface Assessment {
   id: string;
@@ -38,7 +38,7 @@ function PreviousAssessmentsDialog({
         <div className="mt-4">
           <div className="overflow-x-auto">
             <table className="w-full border-collapse">
-              <thead className='text-text-muted'>
+              <thead className="text-text-muted">
                 <tr className="border-b border-border-muted">
                   <th className="text-center py-3 px-4 font-semibold text-secondery">Date</th>
                   <th className="text-center py-3 px-4 font-semibold text-secondery">Name</th>
@@ -72,7 +72,7 @@ function PreviousAssessmentsDialog({
                       <td className="py-3 px-4 text-center">
                         <Button
                           onClick={() => handleDownloadReport(assessment.id)}
-                          className="inline-flex items-center gap-2 px-4 py-2"
+                          className="inline-flex items-center gap-2 px-4 py-2 dark:text-white"
                         >
                           <Download size={16} />
                           Download report
