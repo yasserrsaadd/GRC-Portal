@@ -1,22 +1,36 @@
 'use client'
 
+import { Button } from "@/components/ui/button";
 import InputControl from "./InputControl";
 
 interface VehicleGroupProps {
     GroupName: string;
+    setChanges?: (changes: any) => void;
+    deleteGroup?: () => void;
 }
 
-export default function VehicleGroup({ GroupName }: VehicleGroupProps) {
+export default function VehicleGroup({ GroupName, setChanges, deleteGroup }: VehicleGroupProps) {
     return (
-        <section>
-            <h2>Group {GroupName}</h2>
+        <section className="p-4 border rounded-xl">
+            <div className="flex justify-between items-center mb-4">
+                <h1 className="font-bold text-2xl">{GroupName}</h1>
+                    <Button
+                    type="button"
+                        variant={"destructive"}
+                        className="text-danger hover:underline"
+                        onClick={deleteGroup}
+                    >
+                        Delete Group
+                    </Button>
+                
+            </div>
             <div className="grid grid-cols-5 gap-x-4">
                 <InputControl
                     label="Number of Loans"
                     inputType="number"
                     inputPlaceholder="e.g., 500"
                     description="Loans in this group"
-                    onChange={(value) => console.log(value)}
+                    onChange={(value) => setChanges && setChanges((old) => ({ ...old, numberOfLoans: value }))}
                     required
                     hideNumberArrows
                     min={0}
@@ -26,7 +40,7 @@ export default function VehicleGroup({ GroupName }: VehicleGroupProps) {
                     inputType="number"
                     inputPlaceholder="e.g., 12.5"
                     description="Million USD"
-                    onChange={(value) => console.log(value)}
+                    onChange={(value) => setChanges && setChanges((old) => ({ ...old, totalOutstanding: value }))}
                     required
                     hideNumberArrows
                     min={0}
@@ -36,7 +50,7 @@ export default function VehicleGroup({ GroupName }: VehicleGroupProps) {
                     inputType="number"
                     inputPlaceholder="e.g., 35000"
                     description="At origination"
-                    onChange={(value) => console.log(value)}
+                    onChange={(value) => setChanges && setChanges((old) => ({ ...old, avgVehicleValue: value }))}
                     required
                     hideNumberArrows
                     min={0}
@@ -52,7 +66,7 @@ export default function VehicleGroup({ GroupName }: VehicleGroupProps) {
                         { value: 'other', label: 'Other' },
                     ]}
                     inputPlaceholder="Select category"
-                    onChange={(value) => console.log(value)}
+                    onChange={(value) => setChanges && setChanges((old) => ({ ...old, vehicleCategory: value }))}
                     required
                 />
                 <InputControl
@@ -66,7 +80,7 @@ export default function VehicleGroup({ GroupName }: VehicleGroupProps) {
                         { value: 'electric', label: 'Electric' },
                         { value: 'other', label: 'Other' },
                     ]}
-                    onChange={(value) => console.log(value)}
+                    onChange={(value) => setChanges && setChanges((old) => ({ ...old, fuelType: value }))}
                     required
                 />
                 <InputControl
@@ -79,7 +93,7 @@ export default function VehicleGroup({ GroupName }: VehicleGroupProps) {
                         { value: '2011-2020', label: '2011-2020' },
                         { value: '2021-present', label: '2021-Present' },
                     ]}
-                    onChange={(value) => console.log(value)}
+                    onChange={(value) => setChanges && setChanges((old) => ({ ...old, yearRange: value }))}
                     required
                 />
                 <InputControl
@@ -87,7 +101,7 @@ export default function VehicleGroup({ GroupName }: VehicleGroupProps) {
                     inputType="number"
                     inputPlaceholder="12000"
                     description="Miles/year"
-                    onChange={(value) => console.log(value)}
+                    onChange={(value) => setChanges && setChanges((old) => ({ ...old, avgAnnualMileage: value }))}
                     required
                     hideNumberArrows
                     min={0}
@@ -96,7 +110,7 @@ export default function VehicleGroup({ GroupName }: VehicleGroupProps) {
                     label="Avg Loan Term (years)"
                     inputType="number"
                     inputPlaceholder="5"
-                    onChange={(value) => console.log(value)}
+                    onChange={(value) => setChanges && setChanges((old) => ({ ...old, avgLoanTerm: value }))}
                     required
                     hideNumberArrows
                     min={0}
@@ -110,7 +124,7 @@ export default function VehicleGroup({ GroupName }: VehicleGroupProps) {
                         { value: 'third-party', label: 'Third-Party Provider' },
                         { value: 'other', label: 'Other' },
                     ]}
-                    onChange={(value) => console.log(value)}
+                    onChange={(value) => setChanges && setChanges((old) => ({ ...old, dataSource: value }))}
                     required
                 />
                 <InputControl
@@ -118,7 +132,7 @@ export default function VehicleGroup({ GroupName }: VehicleGroupProps) {
                     inputType="number"
                     inputPlaceholder="Auto-Calculated"
                     description="g CO₂/km or kWh/100km"
-                    onChange={(value) => console.log(value)}
+                    onChange={(value) => setChanges && setChanges((old) => ({ ...old, emissionFactor: value }))}
                     required
                     hideNumberArrows
                     min={0}
@@ -129,7 +143,7 @@ export default function VehicleGroup({ GroupName }: VehicleGroupProps) {
                         inputType="number"
                         inputPlaceholder="e.g., 0.85"
                         description="numeric field (0–1 range)"
-                        onChange={(value) => console.log(value)}
+                        onChange={(value) => setChanges && setChanges((old) => ({ ...old, attributionFactor: value }))}
                         required
                         hideNumberArrows
                         min={0}
@@ -139,7 +153,7 @@ export default function VehicleGroup({ GroupName }: VehicleGroupProps) {
                         inputType="number"
                         inputPlaceholder="12000"
                         description="(litres/km or litres/100km)"
-                        onChange={(value) => console.log(value)}
+                        onChange={(value) => setChanges && setChanges((old) => ({ ...old, fuelConsumption: value }))}
                         required
                         hideNumberArrows
                         min={0}
@@ -149,7 +163,7 @@ export default function VehicleGroup({ GroupName }: VehicleGroupProps) {
                         inputType="number"
                         inputPlaceholder="12000"
                         description="(litres/km or litres/100km)"
-                        onChange={(value) => console.log(value)}
+                        onChange={(value) => setChanges && setChanges((old) => ({ ...old, electricityConsumption: value }))}
                         required
                         hideNumberArrows
                         min={0}
@@ -163,13 +177,13 @@ export default function VehicleGroup({ GroupName }: VehicleGroupProps) {
                             { value: 'monthly', label: 'Monthly' },
                             { value: 'other', label: 'Other' },
                         ]}
-                        onChange={(value) => console.log(value)}
+                        onChange={(value) => setChanges && setChanges((old) => ({ ...old, consumptionPeriod: value }))}
                         required
                     />
                 </div>
             </div>
             <div>
-                <p className="text-xl mt-2 flex bg-secondary p-2 pl-4 rounded-2xl"><div className="font-bold">Group Emissions Estimate:</div> - tCO₂e</p>
+                <p className="text-xl mt-2 flex bg-secondary p-2 pl-4 rounded-2xl"><span className="font-bold">Group Emissions Estimate:</span> - tCO₂e</p>
             </div>
         </section>
     );

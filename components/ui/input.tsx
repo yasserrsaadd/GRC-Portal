@@ -1,8 +1,38 @@
-import type * as React from "react"
+import type * as React from "react";
 
-import { cn } from "@/lib/utils/index"
+import { cn } from "@/lib/utils/index";
 
-function Input({ className, type, ...props }: React.ComponentProps<"input">) {
+interface InputProps extends React.ComponentProps<"input"> {
+  className?: string;
+}
+
+function Input({ className, type, onChange, ...props }: InputProps) {
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (type === "number") {
+      // Allow: backspace, delete, tab, escape, enter, decimal point, minus sign
+      if (
+        e.key === "Backspace" ||
+        e.key === "Delete" ||
+        e.key === "Tab" ||
+        e.key === "Escape" ||
+        e.key === "Enter" ||
+        e.key === "." ||
+        e.key === "-" ||
+        e.key === "ArrowLeft" ||
+        e.key === "ArrowRight" ||
+        e.key === "Home" ||
+        e.key === "End" ||
+        (e.ctrlKey && (e.key === "a" || e.key === "c" || e.key === "v" || e.key === "x"))
+      ) {
+        return;
+      }
+      // Prevent if not a number
+      if (!/^\d$/.test(e.key)) {
+        e.preventDefault();
+      }
+    }
+  };
+
   return (
     <input
       type={type}
@@ -13,9 +43,12 @@ function Input({ className, type, ...props }: React.ComponentProps<"input">) {
         "aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive",
         className
       )}
+      onKeyDown={handleKeyDown}
+      onChange={(e) => { onChange(e); }}
       {...props}
     />
   )
 }
 
-export { Input }
+export { Input };
+

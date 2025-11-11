@@ -4,13 +4,14 @@ import InputControl from "./InputControl";
 
 interface VehicleGroupProps {
     GroupName: string;
+    setChanges?: (changes: any) => void;
 }
 
-export default function RegionalSettings({ GroupName }: VehicleGroupProps) {
+export default function RegionalSettings({ GroupName, setChanges }: VehicleGroupProps) {
     return (
-        <section className="p-4">
-            <h2>Group {GroupName}</h2>
-            <div className="grid grid-cols-5 gap-x-4">
+        <section className="p-4 border rounded-xl">
+            <h1 className="font-bold text-2xl">Regional Settings</h1>
+            <div className="grid grid-cols-3 gap-x-4">
                 <InputControl
                     label="Fuel Type"
                     inputType="select"
@@ -22,7 +23,7 @@ export default function RegionalSettings({ GroupName }: VehicleGroupProps) {
                         { value: 'electric', label: 'Electric' },
                         { value: 'other', label: 'Other' },
                     ]}
-                    onChange={(value) => console.log(value)}
+                    onChange={(value) => setChanges && setChanges((old) => ({ ...old, fuelType: value }))}
                     required
                 />
                 <InputControl
@@ -34,6 +35,7 @@ export default function RegionalSettings({ GroupName }: VehicleGroupProps) {
                     required
                     hideNumberArrows
                     min={0}
+                    onChange={(value) => setChanges && setChanges((old) => ({ ...old, avgAnnualMileage: value }))}
                 />
                 <InputControl
                     label="Year Range"
@@ -45,7 +47,7 @@ export default function RegionalSettings({ GroupName }: VehicleGroupProps) {
                         { value: '2011-2020', label: '2011-2020' },
                         { value: '2021-present', label: '2021-Present' },
                     ]}
-                    onChange={(value) => console.log(value)}
+                    onChange={(value) => setChanges && setChanges((old) => ({ ...old, yearRange: value }))}
                     required
                 />
             </div>

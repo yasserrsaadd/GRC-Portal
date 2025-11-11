@@ -82,7 +82,7 @@ const InputControl = ({
                     id={inputId}
                     placeholder={inputPlaceholder}
                     value={value}
-                    onChange={(e) => onChange(e.target.value)}
+                    onChange={(e) => { onChange(inputType == 'number' ? parseFloat(e.target.value) : e.target.value); }}
                     required={required}
                     disabled={disabled}
                     min={min}
