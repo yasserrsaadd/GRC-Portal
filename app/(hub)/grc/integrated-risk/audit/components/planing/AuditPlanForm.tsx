@@ -260,10 +260,10 @@ export function AuditPlanForm() {
               {/* Actions */}
               <div className="flex items-center justify-end gap-3 mt-4">
                 <Button onClick={
-                  isPlanNull == true ? submitPlan : updateCurrentPlan
+                  currentPlan?.id ? updateCurrentPlan : submitPlan
                 } disabled={loading == 'submit'} className={` ${loading == 'submit' ? 'bg-success-muted' : 'bg-primary'} text-white gap-2 flex items-center`}>
                   <AiOutlineSave />
-                  {isPlanNull ? 'Create Plan': 'Save'} {loading == 'submit' && <Spinner />}
+                  {currentPlan?.id !== '' ? 'Save' : 'Create Plan'} {loading == 'submit' && <Spinner />}
                 </Button>
                 <Button className="bg-bg-1 border gap-2 border-border-muted flex items-center text-primary">
                 <MdOutlineFileDownload size={20}/>

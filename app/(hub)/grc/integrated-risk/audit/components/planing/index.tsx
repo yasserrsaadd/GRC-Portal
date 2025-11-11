@@ -28,6 +28,30 @@ export default function AuditPlanningPage() {
 
   const [loading, setLoading] = useState(false);
 
+  const createNewPlan = () => {
+    setCurrentPlan(
+      {
+        "name": "",
+        "period": "",
+        "summary": "",
+        "objectives": "",
+        "ftes": 0,
+        "work_days_per_fte": 0,
+        "hours_per_day": 0,
+        "non_audit_percent": 0,
+        "training_percent": 0,
+        "admin_percent": 0,
+        "planned_hours": 0,
+        "utilization_percent": 0,
+        "utilized_hours": 0,
+        "total_available_hours": 0,
+        "buffer_hours": 0,
+        "owner": {name: '',id: ''},
+        id: '',
+      }
+    );
+  };
+
   const getPlans = async () => {
     setLoading(true);
     try {
@@ -71,8 +95,6 @@ export default function AuditPlanningPage() {
       setLoading(false);
     }
   };
-
-  // INSERT_YOUR_CODE
 
   useEffect(() => {
     getPlans();
@@ -147,6 +169,7 @@ export default function AuditPlanningPage() {
                 <AiPlanningInsight />
               </SimpleModal>
               <Button className="bg-bg-1 border-2 border-border-muted">Duplicate Plan</Button>
+              <Button onClick={createNewPlan} className="bg-bg-1 border-2 border-border-muted">New Plan</Button>
 
             </div>
           </div>
