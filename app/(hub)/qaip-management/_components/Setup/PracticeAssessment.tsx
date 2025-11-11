@@ -18,8 +18,8 @@ function PracticeAssessment({ onNewAssessment }: PracticeAssessmentProps) {
 
   return (
     <>
-      <div className="lg:w-1/3 mx-auto">
-        <div className="flex flex-col md:flex-row gap-3 mb-8 pl-1 pr-1 md:pr-4 lg:pl-2 lg:pr-5">
+      <div className="lg:w-1/2 ml-auto">
+        <div className="flex flex-col md:flex-row gap-3 mb-8 pl-1 pr-1 md:pr-4 lg:pl-3 lg:pr-4">
           <Button
             variant="outline"
             className="w-full md:w-1/2 px-2 hover:text-primary dark:hover:text-primary text-[13px] font-medium text-primary border-primary"

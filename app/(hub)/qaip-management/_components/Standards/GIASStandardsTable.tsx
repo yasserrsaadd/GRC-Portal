@@ -1,5 +1,14 @@
-import { Badge } from '@/components/ui/badge';
+'use client';
+
+import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
 import { Spinner } from '@/components/ui/spinner';
 import {
   Table,
@@ -11,37 +20,54 @@ import {
 } from '@/components/ui/table';
 import { Textarea } from '@/components/ui/textarea';
 import { useAlert } from '@/context/alert-context';
-import { mockDomains } from '@/data/QAIP';
 import Requests from '@/lib/api';
-import type { Domain, RatingType } from '@/lib/types/qaip.types';
+import { AssessmentData, RatingType } from '@/lib/types/qaip.types';
 import { Link2, Upload } from 'lucide-react';
 import { useEffect, useState } from 'react';
 
-const ratingColors: Record<RatingType, string> = {
-  Conforms:
-    'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400 border-green-300 dark:border-green-700',
-  'Not Assessed':
-    'bg-gray-100 text-gray-800 dark:bg-gray-900/30 dark:text-gray-400 border-gray-300 dark:border-gray-700',
-  Partially:
-    'bg-orange-100 text-orange-800 dark:bg-orange-900/30 dark:text-orange-400 border-orange-300 dark:border-orange-700',
-  Generally:
-    'bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-400 border-blue-300 dark:border-blue-700',
-  'Not Conform':
-    'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-400 border-red-300 dark:border-red-700',
-};
+const ratingOptions: RatingType[] = [
+  'Conforms',
+  'Generally Conforms',
+  'Partially Conforms',
+  'Does Not Conform',
+  'Not Assessed',
+];
 
-function GIASStandardsTable() {
+export default function GIASStandardsTable() {
   const { addAlert } = useAlert();
-  const [domains, setDomains] = useState<Domain[]>(mockDomains);
+  const [data, setData] = useState<AssessmentData | null>(null);
   const [isLoading, setIsLoading] = useState(false);
-  const [GIASData, setGIASData] = useState(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const fetchGIASFramwork = async () => {
+  // fetch data
+  const fetchGIASFramework = async () => {
     setIsLoading(true);
     try {
       const res = await Requests.QaManagement.getGIASFramework();
-      setGIASData(res);
-      console.log('data', res);
+
+      const initialized: AssessmentData = {
+        ...res,
+        assessment: res.assessment.map((domain: any) => ({
+          ...domain,
+          rating: domain.rating || '',
+          notes: domain.notes || '',
+          evidenceFile: null,
+          evidenceUrl: '',
+          principles: (domain.principles || []).map((principle: any) => ({
+            ...principle,
+            standards: (principle.standards || []).map((std: any) => ({
+              ...std,
+              notes: std.notes || '',
+              rating: std.rating || '',
+              evidence: std.evidence || [],
+              evidenceFile: null,
+              evidenceUrl: '',
+            })),
+          })),
+        })),
+      };
+
+      setData(initialized);
     } catch (error) {
       addAlert({
         type: 'error',
@@ -54,177 +80,451 @@ function GIASStandardsTable() {
   };
 
   useEffect(() => {
-    fetchGIASFramwork();
+    fetchGIASFramework();
   }, []);
 
-  const handleFileUpload = (domainIndex: number, standardIndex: number, file: File | null) => {
-    const updated = [...domains];
-    updated[domainIndex].standards[standardIndex].evidenceFile = file;
-    setDomains(updated);
+  // update rating
+  const updateDomainRating = (domainId: string, rating: RatingType | '') => {
+    if (!data) return;
+    const updated = { ...data };
+    const domain = updated.assessment.find((d) => d.id === domainId);
+    if (domain) domain.rating = rating;
+    setData(updated);
   };
 
-  const handleUrlChange = (domainIndex: number, standardIndex: number, url: string) => {
-    const updated = [...domains];
-    updated[domainIndex].standards[standardIndex].evidenceUrl = url;
-    setDomains(updated);
+  const updateDomainNotes = (domainId: string, notes: string) => {
+    if (!data) return;
+    const updated = { ...data };
+    const domain = updated.assessment.find((d) => d.id === domainId);
+    if (domain) domain.notes = notes;
+    setData(updated);
   };
 
-  const handlePracticeChange = (domainIndex: number, standardIndex: number, value: string) => {
-    const updated = [...domains];
-    updated[domainIndex].standards[standardIndex].yourPractice = value;
-    setDomains(updated);
+  const updateDomainFile = (domainId: string, file: File | null) => {
+    if (!data) return;
+    const updated = { ...data };
+    const domain = updated.assessment.find((d) => d.id === domainId);
+    if (domain) domain.evidenceFile = file;
+    setData(updated);
   };
 
-  const handleNotesChange = (domainIndex: number, standardIndex: number, notes: string) => {
-    const updated = [...domains];
-    updated[domainIndex].standards[standardIndex].notes = notes;
-    setDomains(updated);
+  const updateDomainUrl = (domainId: string, url: string) => {
+    if (!data) return;
+    const updated = { ...data };
+    const domain = updated.assessment.find((d) => d.id === domainId);
+    if (domain) domain.evidenceUrl = url;
+    setData(updated);
   };
 
-  if (isLoading)
+  const updateStandardRating = (
+    domainId: string,
+    principleIndex: number,
+    standardIndex: number,
+    rating: RatingType | '',
+  ) => {
+    if (!data) return;
+    const updated = { ...data };
+    const domain = updated.assessment.find((d) => d.id === domainId);
+    if (domain?.principles[principleIndex]?.standards[standardIndex]) {
+      domain.principles[principleIndex].standards[standardIndex].rating = rating;
+    }
+    setData(updated);
+  };
+
+  const updateStandardNotes = (
+    domainId: string,
+    principleIndex: number,
+    standardIndex: number,
+    notes: string,
+  ) => {
+    if (!data) return;
+    const updated = { ...data };
+    const domain = updated.assessment.find((d) => d.id === domainId);
+    if (domain?.principles[principleIndex]?.standards[standardIndex]) {
+      domain.principles[principleIndex].standards[standardIndex].notes = notes;
+    }
+    setData(updated);
+  };
+
+  const handleFileUpload = (
+    domainId: string,
+    principleIndex: number,
+    standardIndex: number,
+    file: File | null,
+  ) => {
+    if (!data) return;
+    const updated = { ...data };
+    const domain = updated.assessment.find((d) => d.id === domainId);
+    if (domain?.principles[principleIndex]?.standards[standardIndex]) {
+      domain.principles[principleIndex].standards[standardIndex].evidenceFile = file;
+    }
+    setData(updated);
+  };
+
+  const handleUrlChange = (
+    domainId: string,
+    principleIndex: number,
+    standardIndex: number,
+    url: string,
+  ) => {
+    if (!data) return;
+    const updated = { ...data };
+    const domain = updated.assessment.find((d) => d.id === domainId);
+    if (domain?.principles[principleIndex]?.standards[standardIndex]) {
+      domain.principles[principleIndex].standards[standardIndex].evidenceUrl = url;
+    }
+    setData(updated);
+  };
+
+  // submit assessmet
+  const handleSubmit = async () => {
+    if (!data) return;
+
+    setIsSubmitting(true);
+    try {
+      const payload = {
+        metadata: data.metadata,
+        assessment: data.assessment.map((domain) => {
+          const { principles, evidenceFile, evidenceUrl, ...rest } = domain;
+          return {
+            ...rest,
+            principles: principles.map((principle) => ({
+              principle: principle.principle,
+              principle_description: principle.principle_description,
+              principle_assessment: principle.principle_assessment,
+              standards: principle.standards.map((std) => ({
+                standard: std.standard,
+                standard_description: std.standard_description,
+                rating: std.rating || '',
+                notes: std.notes || '',
+                evidence: [],
+              })),
+            })),
+          };
+        }),
+      };
+
+      await Requests.QaManagement.submitAssessment(payload);
+      addAlert({
+        type: 'success',
+        title: 'Assessment submitted successfully',
+        duration: 5000,
+      });
+
+      // rest
+      setData((prev) =>
+        prev
+          ? {
+              ...prev,
+              assessment: prev.assessment.map((domain) => ({
+                ...domain,
+                rating: '',
+                notes: '',
+                evidenceFile: null,
+                evidenceUrl: '',
+                principles: domain.principles.map((principle) => ({
+                  ...principle,
+                  standards: principle.standards.map((std) => ({
+                    ...std,
+                    rating: '',
+                    notes: '',
+                    evidenceFile: null,
+                    evidenceUrl: '',
+                  })),
+                })),
+              })),
+            }
+          : null,
+      );
+    } catch (error) {
+      addAlert({
+        type: 'error',
+        title: 'Failed to submit assessment',
+        duration: 5000,
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  if (isLoading) {
     return (
       <div className="flex justify-center h-64 items-center text-primary">
         <Spinner className="size-8" />
       </div>
     );
+  }
+
+  if (!data) return null;
 
   return (
-    <div className="w-full space-y-8 mt-8">
-      {domains.map((domain, domainIndex) => (
-        <div key={domain.id} className=" overflow-hidden">
-          {/* Domain Header */}
-          <div className="mb-5 text-primary">
-            <h3 className="text-lg font-bold ">{domain.name}</h3>
-          </div>
+    <div className="w-full space-y-12 mt-8">
+      {data.assessment.map((domain) => {
+        const isDomainI = domain.id === '1';
 
-          {/* Domain Table */}
-          <div className="overflow-x-auto border border-border rounded-md">
-            <Table>
-              <TableHeader>
-                <TableRow className="border-border-muted bg-bg-3">
-                  <TableHead className="font-medium text-text-muted w-[100px] p-4">Code</TableHead>
-                  <TableHead className="font-medium text-text-muted min-w-[200px] p-4 text-center">
-                    Standard
-                  </TableHead>
-                  <TableHead className="font-medium text-text-muted min-w-[250px] p-4 text-center">
-                    Your Practice
-                  </TableHead>
-                  <TableHead className="font-medium text-text-muted min-w-[200px] p-4 text-center">
-                    Evidence
-                  </TableHead>
-                  <TableHead className="font-medium text-text-muted w-[150px] p-4 text-center">
-                    Assessor Rating
-                  </TableHead>
-                  <TableHead className="font-medium text-text-muted min-w-[200px] p-4 text-center">
-                    Notes
-                  </TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {domain.standards.map((standard, standardIndex) => (
-                  <TableRow key={`${domain.id}-${standard.code}`} className=" border-border-muted">
-                    {/* Code */}
-                    <TableCell className="font-medium py-4 px-4">
-                      <div>
-                        <div className="font-bold text-text-muted">{standard.code}</div>
-                      </div>
-                    </TableCell>
+        return (
+          <div key={domain.id} className="space-y-6">
+            {/* Domain Title */}
+            <div className="mb-5 text-primary">
+              <h3 className="text-lg font-bold">
+                {domain.domain}: {domain.domain_description}
+              </h3>
+            </div>
 
-                    {/* Standard */}
-                    <TableCell className="py-4 px-4">
-                      <div className="space-y-1 text-center min-w-[200px] max-w-[450px] whitespace-normal break-words">
-                        <p className="font-bold text-text-muted">{standard.title}</p>
-                        <p className="text-sm text-text-muted">{standard.description}</p>
-                      </div>
-                    </TableCell>
+            {/* === Domain I: Single Row */}
+            {isDomainI ? (
+              <div className="overflow-x-auto border border-border rounded-md">
+                <Table>
+                  <TableHeader>
+                    <TableRow className="border-border-muted bg-bg-3">
+                      <TableHead className="font-medium text-text-muted p-4">Principle</TableHead>
+                      <TableHead className="font-medium text-text-muted p-4">
+                        Standard No.
+                      </TableHead>
+                      <TableHead className="font-medium text-text-muted p-4">
+                        Standard Description
+                      </TableHead>
+                      <TableHead className="font-medium text-text-muted p-4">Evidence</TableHead>
+                      <TableHead className="font-medium text-text-muted p-4">
+                        Assessor Rating
+                      </TableHead>
+                      <TableHead className="font-medium text-text-muted p-4">Notes</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    <TableRow className="border-border-muted">
+                      <TableCell className="py-4 px-4">-</TableCell>
+                      <TableCell className="py-4 px-4">-</TableCell>
+                      <TableCell className="py-4 px-4">
+                        <p className="font-medium">{domain.domain_description}</p>
+                      </TableCell>
 
-                    {/* Your Practice */}
-                    <TableCell className="align-top py-4 px-4">
-                      <Textarea
-                        value={standard.yourPractice}
-                        onChange={(e) =>
-                          handlePracticeChange(domainIndex, standardIndex, e.target.value)
-                        }
-                        placeholder="Describe your practice..."
-                        className="min-h-[100px] min-w-[300px] resize-none border-border-muted focus-visible:ring-1 focus-visible:ring-accent text-text-muted"
-                      />
-                    </TableCell>
-
-                    {/* Evidence */}
-                    <TableCell className="align-top py-6 min-w-[300px]">
-                      <div className="space-y-2 px-4">
-                        <div className="w-full">
-                          <div className="gap-2 w-full text-text-subtle">
+                      {/* Evidence */}
+                      <TableCell className="py-6 px-4 min-w-[300px]">
+                        <div className="space-y-2">
+                          <div>
                             <input
                               type="file"
-                              id={`file-${domainIndex}-${standardIndex}`}
+                              id={`domain1-file`}
                               className="hidden"
                               onChange={(e) =>
-                                handleFileUpload(
-                                  domainIndex,
-                                  standardIndex,
-                                  e.target.files?.[0] || null,
-                                )
+                                updateDomainFile(domain.id, e.target.files?.[0] || null)
                               }
                             />
                             <label
-                              htmlFor={`file-${domainIndex}-${standardIndex}`}
+                              htmlFor={`domain1-file`}
                               className="flex items-center gap-2 px-3 py-2 text-sm border border-border-muted rounded-md cursor-pointer transition-colors hover:ring-1 hover:ring-accent text-text-subtle"
                             >
                               <Upload className="w-4 h-4" />
-                              <span>Click to upload evidence</span>
+                              <span>Click to upload</span>
                             </label>
-                            {standard.evidenceFile && (
-                              <span className="text-xs truncate max-w-[100px]">
-                                {standard.evidenceFile.name}
+                            {domain.evidenceFile && (
+                              <span className="text-xs block truncate max-w-[150px] mt-1">
+                                {domain.evidenceFile.name}
                               </span>
                             )}
                           </div>
+                          <div className="relative">
+                            <Link2 className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-subtle" />
+                            <Input
+                              value={domain.evidenceUrl || ''}
+                              onChange={(e) => updateDomainUrl(domain.id, e.target.value)}
+                              placeholder="Enter URL"
+                              className="pl-10 focus-visible:ring-1 focus-visible:ring-accent border border-border-muted"
+                            />
+                          </div>
                         </div>
+                      </TableCell>
 
-                        <div className="relative">
-                          <Link2 className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-subtle" />
-                          <Input
-                            value={standard.evidenceUrl}
-                            onChange={(e) =>
-                              handleUrlChange(domainIndex, standardIndex, e.target.value)
-                            }
-                            placeholder="Enter URL"
-                            className="pl-10 focus-visible:ring-1 focus-visible:ring-accent border border-border-muted placeholder:text-text-subtle"
-                          />
-                        </div>
-                      </div>
-                    </TableCell>
+                      {/* Assessor Rating */}
+                      <TableCell className="py-4 px-4">
+                        <Select
+                          value={domain.rating}
+                          onValueChange={(val) => updateDomainRating(domain.id, val as RatingType)}
+                        >
+                          <SelectTrigger className="w-[180px]">
+                            <SelectValue placeholder="Select rating" />
+                          </SelectTrigger>
+                          <SelectContent>
+                            {ratingOptions.map((opt) => (
+                              <SelectItem key={opt} value={opt}>
+                                {opt}
+                              </SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                      </TableCell>
 
-                    {/* Assessor Rating */}
-                    <TableCell className="text-center align-middle py-4">
-                      <div className="flex items-center justify-center min-w-[150px]">
-                        <Badge className={`${ratingColors[standard.rating]} border`}>
-                          {standard.rating}
-                        </Badge>
-                      </div>
-                    </TableCell>
+                      {/* Notes */}
+                      <TableCell className="py-4 px-4">
+                        <Textarea
+                          placeholder="Add notes..."
+                          value={domain.notes || ''}
+                          onChange={(e) => updateDomainNotes(domain.id, e.target.value)}
+                          className="min-h-[100px] resize-none focus-visible:ring-1 focus-visible:ring-accent border-border-muted"
+                        />
+                      </TableCell>
+                    </TableRow>
+                  </TableBody>
+                </Table>
+              </div>
+            ) : (
+              /* other domains */
+              <div className="space-y-8">
+                {domain.principles.map((principle, pIdx) => (
+                  <div
+                    key={principle.principle}
+                    className="overflow-x-auto border border-border rounded-md"
+                  >
+                    <Table>
+                      <TableHeader>
+                        <TableRow className="border-border-muted bg-bg-3">
+                          <TableHead className="font-medium text-text-muted p-4">
+                            Principle
+                          </TableHead>
+                          <TableHead className="font-medium text-text-muted p-4">
+                            Standard No.
+                          </TableHead>
+                          <TableHead className="font-medium text-text-muted p-4">
+                            Standard Description
+                          </TableHead>
+                          <TableHead className="font-medium text-text-muted p-4">
+                            Evidence
+                          </TableHead>
+                          <TableHead className="font-medium text-text-muted p-4">
+                            Assessor Rating
+                          </TableHead>
+                          <TableHead className="font-medium text-text-muted p-4">Notes</TableHead>
+                        </TableRow>
+                      </TableHeader>
+                      <TableBody>
+                        {principle.standards.map((standard, sIdx) => (
+                          <TableRow key={sIdx} className="border-border-muted">
+                            {/* Principle for each row */}
+                            <TableCell className="py-4 px-4 font-bold text-primary w-24">
+                              {principle.principle}
+                            </TableCell>
 
-                    {/* Notes */}
-                    <TableCell className="align-top py-4 px-4">
-                      <Textarea
-                        value={standard.notes}
-                        onChange={(e) =>
-                          handleNotesChange(domainIndex, standardIndex, e.target.value)
-                        }
-                        placeholder="Add notes..."
-                        className="min-h-[100px] min-w-[270px] resize-none focus-visible:ring-1 focus-visible:ring-accent border-border-muted"
-                      />
-                    </TableCell>
-                  </TableRow>
+                            {/* Standard No. */}
+                            <TableCell className="py-4 px-4 font-medium">
+                              {standard.standard}
+                            </TableCell>
+
+                            {/* Standard Description */}
+                            <TableCell className="py-4 px-4">
+                              {sIdx === 0 ? (
+                                <div className="space-y-2">
+                                  <p className="font-semibold text-primary">
+                                    {principle.principle_description}
+                                  </p>
+                                  <p className="font-medium">{standard.standard_description}</p>
+                                </div>
+                              ) : (
+                                <p className="font-medium">{standard.standard_description}</p>
+                              )}
+                            </TableCell>
+
+                            {/* Evidence */}
+                            <TableCell className="py-6 px-4 min-w-[300px]">
+                              <div className="space-y-2">
+                                <div>
+                                  <input
+                                    type="file"
+                                    id={`file-${domain.id}-${pIdx}-${sIdx}`}
+                                    className="hidden"
+                                    onChange={(e) =>
+                                      handleFileUpload(
+                                        domain.id,
+                                        pIdx,
+                                        sIdx,
+                                        e.target.files?.[0] || null,
+                                      )
+                                    }
+                                  />
+                                  <label
+                                    htmlFor={`file-${domain.id}-${pIdx}-${sIdx}`}
+                                    className="flex items-center gap-2 px-3 py-2 text-sm border border-border-muted rounded-md cursor-pointer transition-colors hover:ring-1 hover:ring-accent text-text-subtle"
+                                  >
+                                    <Upload className="w-4 h-4" />
+                                    <span>Click to upload</span>
+                                  </label>
+                                  {standard.evidenceFile && (
+                                    <span className="text-xs block truncate max-w-[150px] mt-1">
+                                      {standard.evidenceFile.name}
+                                    </span>
+                                  )}
+                                </div>
+                                <div className="relative">
+                                  <Link2 className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-subtle" />
+                                  <Input
+                                    value={standard.evidenceUrl || ''}
+                                    onChange={(e) =>
+                                      handleUrlChange(domain.id, pIdx, sIdx, e.target.value)
+                                    }
+                                    placeholder="Enter URL"
+                                    className="pl-10 focus-visible:ring-1 focus-visible:ring-accent border border-border-muted"
+                                  />
+                                </div>
+                              </div>
+                            </TableCell>
+
+                            {/* Assessor Rating */}
+                            <TableCell className="py-4 px-4">
+                              <Select
+                                value={standard.rating}
+                                onValueChange={(val) =>
+                                  updateStandardRating(domain.id, pIdx, sIdx, val as RatingType)
+                                }
+                              >
+                                <SelectTrigger className="w-[180px]">
+                                  <SelectValue placeholder="Select rating" />
+                                </SelectTrigger>
+                                <SelectContent>
+                                  {ratingOptions.map((opt) => (
+                                    <SelectItem key={opt} value={opt}>
+                                      {opt}
+                                    </SelectItem>
+                                  ))}
+                                </SelectContent>
+                              </Select>
+                            </TableCell>
+
+                            {/* Notes */}
+                            <TableCell className="py-4 px-4">
+                              <Textarea
+                                placeholder="Add notes..."
+                                value={standard.notes || ''}
+                                onChange={(e) =>
+                                  updateStandardNotes(domain.id, pIdx, sIdx, e.target.value)
+                                }
+                                className="min-h-[100px] resize-none focus-visible:ring-1 focus-visible:ring-accent border-border-muted"
+                              />
+                            </TableCell>
+                          </TableRow>
+                        ))}
+                      </TableBody>
+                    </Table>
+                  </div>
                 ))}
-              </TableBody>
-            </Table>
+              </div>
+            )}
           </div>
-        </div>
-      ))}
+        );
+      })}
+
+      {/* submit */}
+      <div className="flex justify-end mt-12">
+        <Button onClick={handleSubmit} disabled={isSubmitting} className="min-w-[160px]">
+          {isSubmitting ? (
+            <>
+              <Spinner className="mr-2 size-4" />
+              Submitting...
+            </>
+          ) : (
+            'Submit Assessment'
+          )}
+        </Button>
+      </div>
     </div>
   );
 }
-
-export default GIASStandardsTable;

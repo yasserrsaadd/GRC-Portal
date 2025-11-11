@@ -12,6 +12,11 @@ class QaManagement {
     return response.data;
   }
 
+  async submitAssessment(assessment: any) {
+    const response = await Request.post(`/decision-sight/qaip-gias/assessments/submit`, assessment);
+    return response.data;
+  }
+
   async getGIASAssessmentById(id: number) {
     const response = await Request.get(`/decision-sight/qaip-gias/assessments/${id}`);
     return response.data;
