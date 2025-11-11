@@ -44,6 +44,10 @@ const UpdateViewEngagement = () => {
 
   const [period, setPeriod] = useState({ start: "", end: "" });
 
+  // INSERT_YOUR_CODE
+  const [member_ids, setMemberIds] = useState<string[]>([]);
+  // const [additional_member_ids, setAdditionalMemberIds] = useState<string[]>([]);
+  const [owner_ids, setOwnerIds] = useState<string[]>([]);
 
 
   const [engagementData, setEngagementData] = useState(null);
@@ -77,12 +81,26 @@ const UpdateViewEngagement = () => {
     try {
       const response = await Requests.Audit.generalGet(`/engagements/${engagementId}`);
       if (response?.engagement) {
+        const mem = response.engagement.members.map((num:Owner)=> num.name);
+        const owners = response.engagement.owners.map((num:Owner)=> num.name);
+        setOwnerIds(owners);
+        setMemberIds(mem);
+
+        const startPeriod = response.engagement.period.split(' - ')[0];
+        setPeriod({ ...period, start: startPeriod });
+        
+        const endPeriod = response.engagement.period.split(' - ')[1];
+        console.log("🚀 ~ UpdateViewEngagement ~ endPeriod:", endPeriod)
+        setPeriod({ ...period, end: endPeriod });
+
+        
+        console.log("🚀 ~ UpdateViewEngagement ~ startPeriod:", startPeriod)
+
         setEngagementData(response.engagement);
         setForm({
           ...form,
           ...response.engagement,
           status: response.engagement.status.value || "",
-          owner_ids: response.engagement.owners
         });
       }
 
@@ -315,37 +333,41 @@ const UpdateViewEngagement = () => {
           <AiOutlineTeam size={20} /> Team & Resource Allocation
         </h3>
 
-        <div className="grid grid-cols-2 gap-4">
+        <div className="grid grid-cols-3 gap-4">
 
           <GlobalSelect
             label="Team Lead / Auditor"
             placeholder="Select Team Lead"
             items={owners.map(o => ({ itemName: o.name, value: o.id }))}
-            value={form.auditor.id}
+            value={form?.auditor?.id || ''}
             onChange={(val) => setForm({ ...form, auditor: {id: val} })}
+            disabled={type !== "edit"}
           />
 
           <div className="space-y-2 mt-2">
             <Label> Select Owners</Label>
             <MultiSelect
-              data={owners.map(o => ({ label: o.name, value: o.id }))}
-              value={form.owner_ids ? form.owner_ids : []}
-              onChange={(val) => setForm({ ...form, owner_ids: val })} // Single select behavior
+            disabled={type !== "edit"}
+
+              data={owners ? owners.map(o => ({ label: o.name, value: o.id })) : []}
+              value={owner_ids ? owner_ids : []}
+              onChange={(val) => setOwnerIds(val)} // Single select behavior
             />
           </div>
 
           <div className="space-y-2 mt-2">
             <Label>Select Team Members</Label>
             <MultiSelect
+            disabled={type !== "edit"}
               data={owners.map(o => ({ label: o.name, value: o.id }))}
-              value={form.member_ids ? form.member_ids : []}
-              onChange={(vals) => setForm({ ...form, member_ids: vals })}
+              value={member_ids ? member_ids : []}
+              onChange={(vals) => setMemberIds(vals)}
               placeholder="Select team members"
             />
           </div>
 
           {/* Add missing space below */}
-          <div className="space-y-2 mt-2">
+          {/* <div className="space-y-2 mt-2">
             <Label>Select Additional Resources</Label>
             <MultiSelect
               data={owners.map(o => ({ label: o.name, value: o.id }))}
@@ -353,7 +375,7 @@ const UpdateViewEngagement = () => {
               onChange={(vals) => setForm({ ...form, additional_member_ids: vals })}
               placeholder="Select additional resources"
             />
-          </div>
+          </div> */}
 
           {/* Added the missing spacing here */}
           <div className="space-y-3 mt-2">
@@ -364,6 +386,7 @@ const UpdateViewEngagement = () => {
               value={form.annual_hours_per_resource || 0}
               onChange={(e) => setForm({ ...form, annual_hours_per_resource: e.target.value })}
               min={0}
+            disabled={type !== "edit"}
             />
             <p className="text-xs text-muted-foreground mt-1">Annual expected hours for each assigned auditor</p>
           </div>
@@ -376,6 +399,7 @@ const UpdateViewEngagement = () => {
               value={form.estimated_effort_hours || ""}
               onChange={(e) => setForm({ ...form, estimated_effort_hours: e.target.value })}
               min={0}
+            disabled={type !== "edit"}
             />
             <p className="text-xs text-muted-foreground mt-1">Total estimated audit hours for this engagement</p>
           </div>
@@ -388,6 +412,7 @@ const UpdateViewEngagement = () => {
               value={form.actual_effort_hours || ""}
               onChange={(e) => setForm({ ...form, actual_effort_hours: e.target.value })}
               min={0}
+            disabled={type !== "edit"}
             />
             <p className="text-xs text-muted-foreground mt-1">Actual audit hours spent (if available)</p>
           </div>
@@ -514,8 +539,8 @@ const UpdateViewEngagement = () => {
                   size="sm"
                   variant={form.status === status ? "default" : "outline"}
                   className={
-                    (form.status === status ? "bg-primary hover:bg-primary-hover" : "") +
-                    (type !== "edit" ? " bg-muted cursor-not-allowed" : "")
+                    (form.status === status ? "bg-primary border-2 hover:bg-primary-hover" : "") +
+                    (type !== "edit" ? " bg-muted text-primary cursor-not-allowed" : "")
                   }
                   onClick={type !== "edit" ? undefined : () => setForm({ ...form, status: status })}
                   disabled={type !== "edit"}
