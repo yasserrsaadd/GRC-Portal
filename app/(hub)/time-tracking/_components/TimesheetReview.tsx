@@ -105,7 +105,7 @@ function TimesheetReview({
 
   return (
     <Dialog open={isOpen} onOpenChange={handleClose}>
-      <DialogContent className="lg:max-w-3xl max-h-[90vh] overflow-y-auto bg-bg-light">
+      <DialogContent className="lg:max-w-3xl max-h-[90vh] overflow-y-auto bg-bg-light border-border">
         <DialogHeader className="border-b-2 border-border-muted gap-0 pb-2">
           <DialogTitle className="text-xl">Review Timesheet</DialogTitle>
           <DialogDescription className="text-text-muted">
@@ -185,7 +185,7 @@ function TimesheetReview({
             <Button
               onClick={handleApplyDecision}
               disabled={isSubmitting || !decision}
-              className="bg-primary hover:bg-primary/90"
+              className="bg-primary hover:bg-primary/90 dark:text-white"
             >
               {isSubmitting ? 'Processing...' : 'Apply Decision'}
             </Button>
