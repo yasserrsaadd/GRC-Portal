@@ -15,6 +15,7 @@ interface GlobalSelectProps {
   value?: string ;
   onChange?: (val: string) => void;
   required?: boolean;
+  disabled?: boolean;
 }
 
 const GlobalSelect: React.FC<GlobalSelectProps> = ({
@@ -24,6 +25,7 @@ const GlobalSelect: React.FC<GlobalSelectProps> = ({
   value,
   onChange,
   required = false,
+  disabled = false,
 }) => {
   return (
     <div className="w-full">
@@ -31,6 +33,7 @@ const GlobalSelect: React.FC<GlobalSelectProps> = ({
       <Select
         onValueChange={onChange}
         value={value}
+        disabled={disabled}
       >
         <SelectTrigger className="w-full border- mt-2 border-border-strong">
           <SelectValue placeholder={placeholder} />

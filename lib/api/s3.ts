@@ -24,6 +24,46 @@ class S3 implements IS3 {
       return error;
     }
   }
+
+    async getRiskById(id: string) {
+    try {
+      const response = await Request.get(`/s3/risk/${id}`);
+      return response.data;
+    } catch (error) {
+      return error;
+    }
+  }
+
+async updateRisk(id: string, data: any) {
+    try {
+      const response = await Request.patch(`/s3/risk/${id}`, data);
+      return response.data;
+    } catch (error) {
+      return error;
+    }
+  }
+
+  async createRisk(formData: FormData){
+    try {
+      await Request.post("/s3/risk", formData, {
+        headers: {
+          "Content-Type": "multipart/form-data",
+        },
+      });
+    } catch (error) {
+      return error;
+    }
+  }
+
+  async deleteRisk(id: string){
+    try {
+      const response = await Request.delete(`/s3/risk/${id}`);
+      return response;
+    } catch (error) {
+      return error;
+    }
+  }
+
 async getMitigationStrategyTypes() {
     const response = await Request.get('/s3/mitigation-strategy-types');
     return response.data;
