@@ -191,7 +191,7 @@ const IroRiskTable = () => {
                   <TableCell className="text-center">
                     <div className="inline-flex items-center gap-1">
                       <span className="text-lg font-bold">
-                        {/* {risk?.likelihoodId?.value * risk?.impactSeverity?.value} */}
+                        {risk?.likelihoodId?.value * risk?.impactSeverity?.value}
                       </span>
                     </div>
                   </TableCell>
@@ -207,11 +207,11 @@ const IroRiskTable = () => {
                     })}
                   </TableCell>
                   <TableCell>
-                    {/* <Badge
+                     <Badge
                       className={`${risk.actionStatus.toLocaleLowerCase() === 'complete' ? '!bg-success/30 text-success ' : risk.actionStatus.toLocaleLowerCase() === 'pending' ? '!bg-warning/30 text-warning ' : risk.actionStatus.toLocaleLowerCase() === 'review' ? '!bg-primary/30 text-primary ' : ''}`}
                     >
                       {risk.actionStatus}
-                    </Badge> */}
+                    </Badge>
                   </TableCell>
                   <TableCell className="text-center">
                     <TableActions actions={tableActions(risk._id)} />
