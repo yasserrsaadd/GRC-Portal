@@ -1,10 +1,10 @@
 'use client';
 
-import { useSuperAdminStore } from '@/lib/stores/superAdminStore';
 import { AnimatePresence, motion } from 'framer-motion';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect } from 'react';
+import { useSuperAdminStore } from '@/lib/stores/superAdminStore';
 
 const nav = [
     { href: '/platform-administration', label: 'Platform Administration' },
@@ -25,7 +25,7 @@ export default function Sidebar() {
     return (
         <>
             {/* Fixed sidebar (lg+) */}
-            <aside className="hidden lg:flex w-60 shrink-0 bg-bg-1 border-r border-border">
+            <aside className="hidden lg:flex w-60 shrink-0 bg-bg-1 border-r border">
                 <div className="flex flex-col p-4 gap-2 w-full">
                     <div className="text-primary font-bold text-lg px-2">SustainGrc</div>
                     <nav className="mt-4 flex flex-col">

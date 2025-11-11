@@ -1,16 +1,16 @@
 'use client';
 
+import { AnimatePresence, motion } from 'framer-motion';
+import { Check, Eye, EyeOff } from 'lucide-react';
+import { useRouter } from 'next/navigation';
+import type { FormEvent } from 'react';
+import { useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Spinner as LoadingSpinner } from "@/components/ui/spinner";
 import { Requests } from '@/lib/api';
-import { AnimatePresence, motion } from 'framer-motion';
-import { Check, Eye, EyeOff } from 'lucide-react';
-import { useRouter } from 'next/navigation';
-import type { FormEvent } from 'react';
-import { useEffect, useState } from 'react';
 
 // Password Requirement Component with animated strikethrough
 function PasswordRequirement({ label, met }: { label: string; met: boolean }) {

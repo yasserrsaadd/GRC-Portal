@@ -1,5 +1,10 @@
 'use client';
 
+import { motion } from 'framer-motion';
+import { BadgeCheck, Bell, LogOut, Sparkles } from 'lucide-react';
+import { useRouter } from 'next/navigation';
+import { useState } from 'react';
+import { IoSettingsOutline } from 'react-icons/io5';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/core/avatar/avatar';
 import {
   DropdownMenu,
@@ -17,17 +22,14 @@ import {
 } from '@/components/ui/sidebar';
 import Requests from '@/lib/api';
 import { CurrentUser } from '@/lib/types/user.types';
-import { motion } from 'framer-motion';
-import { BadgeCheck, Bell, LogOut, Sparkles } from 'lucide-react';
-import { useRouter } from 'next/navigation';
-import { useState } from 'react';
+
 
 export function NavUser({
   user,
 }: {
   user: CurrentUser | null;
 }) {
-  const [isSuperAdmin, setIsSuperAdmin] = useState(user?.roles.some(role => role.name === "Platform Admin") || false);
+  const isSuperAdmin = user?.roles?.some((role) => role.name === 'Platform Admin') ?? false;
   // const [isCompanyAdmin, setIsCompanyAdmin] = useState(false);
   const router = useRouter();
   return (
@@ -39,7 +41,7 @@ export function NavUser({
               size="lg"
               className="hover:bg-transparent md:h-8 md:p-0 flex justify-center"
             >
-              <Avatar className="h-8 w-8 rounded-lg">
+              <Avatar className="h-8 w-8 rounded-full">
                 <AvatarImage src={user?.profile_image || '/avatars/shadcn.jpg'} alt={user?.name || 'User'} />
                 <AvatarFallback className="rounded-lg">MA</AvatarFallback>
               </Avatar>
@@ -74,6 +76,10 @@ export function NavUser({
                 </DropdownMenuGroup>
                 <DropdownMenuSeparator /> </>)}
               <DropdownMenuGroup>
+                <DropdownMenuItem onClick={() => router.push('/settings')}>
+                  <IoSettingsOutline />
+                  company settings
+                </DropdownMenuItem>
                 <DropdownMenuItem onClick={() => router.push('/settings/profile')}>
                   <BadgeCheck />
                   Account

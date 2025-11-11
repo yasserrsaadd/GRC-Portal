@@ -1,5 +1,4 @@
 'use client';
-import LoadingSpinner from '@/components/ui/LoadingSpinner';
 import axios from 'axios';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
@@ -8,8 +7,10 @@ import { FaRegFileAlt } from 'react-icons/fa';
 import { IoIosArrowRoundForward } from 'react-icons/io';
 import { IoEyeOutline } from 'react-icons/io5';
 import { PiSpinner } from 'react-icons/pi';
+import { Spinner } from '@/components/ui/spinner';
 import DeleteAndConfirmButton from '../../../../../../components/sustainableSupplyChain/main/confirmDeleteButton';
 import SupplyChainAssessmentEvidence from '../../../../../../components/sustainableSupplyChain/main/supplyChainAssessmentEvidence';
+
 interface AssessmentComment {
   id: string;
   type: string; // e.g., "Internal", "Supplier", "Improvement Action", etc.
@@ -208,7 +209,7 @@ const Assessment = () => {
         <h1>Assessment Questions</h1>
 
         { loading && 
-        <LoadingSpinner />}
+        <Spinner />}
   
         <div className="border-2 rounded-xl p-3">
           <div className="flex items-center w-full gap-2">

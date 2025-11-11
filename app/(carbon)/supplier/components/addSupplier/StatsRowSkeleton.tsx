@@ -1,8 +1,8 @@
 
 "use client";
+import { memo } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
-import { memo } from "react";
 
 export const StatsRowSkeleton = memo(function StatsRowSkeleton() {
   return (

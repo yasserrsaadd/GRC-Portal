@@ -1,0 +1,61 @@
+"use client";
+
+import { zodResolver } from "@hookform/resolvers/zod";
+import { memo, useCallback } from "react";
+import { useForm, type SubmitHandler } from "react-hook-form";
+import { toast } from "sonner";
+
+
+
+import RCASection from "./sections/RCASection";
+import RecommendationSection from "./sections/RecommendationSection";
+import WorkingPapersSection from "./sections/WorkingPapersSection";
+
+import {
+  FindingInputSchema,
+  type Finding,
+  type FindingFormValues,
+} from "../lib/schemas/findings.schema";
+import FindingDetailsUnified from "./sections/FindingDetailsUnified";
+
+const FindingsForm = memo(function FindingsForm({
+  defaultEngagementId,
+}: { defaultEngagementId: string }) {
+  const form = useForm<FindingFormValues>({
+    resolver: zodResolver(FindingInputSchema),
+    defaultValues: {
+      findingId: "",
+      engagementId: defaultEngagementId,
+      relatedControlId: "",
+      criteria: "",
+      condition: "",
+      cause: "",
+      consequence: "",
+      priority: "High",
+      owner: "",
+      dueDate: "",
+      rcaSummary: "",
+    },
+    mode: "onBlur",
+  });
+
+  const onSubmit: SubmitHandler<FindingFormValues> = useCallback((values) => {
+    const data: Finding = FindingInputSchema.parse(values);
+    console.log(data);
+    toast.success("Finding saved");
+  }, []);
+
+  return (
+    <form className="space-y-6 w-full" onSubmit={form.handleSubmit(onSubmit)} noValidate>
+      <FindingDetailsUnified form={form} />
+      <RCASection form={form} />
+      <WorkingPapersSection form={form} />
+      <RecommendationSection form={form} />
+
+
+
+    </form>
+  );
+});
+
+export default FindingsForm;

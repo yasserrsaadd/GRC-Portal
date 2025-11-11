@@ -1,19 +1,23 @@
 
 import {
-    Select,
-    SelectContent,
-    SelectItem,
-    SelectTrigger,
-    SelectValue,
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
 } from "@/components/ui/select";
-import React from "react";
+import type React from "react";
+import { Spinner } from "../ui/spinner";
 
 interface GlobalSelectProps {
   label: string;
-  items: Array<{ value: string; itemName: string }>;
+  items: Array<{ value: string ; itemName: React.ReactNode }>;
   placeholder?: string;
-  value?: string;
+  value?: string ;
   onChange?: (val: string) => void;
+  required?: boolean;
+  disabled?: boolean;
+  loading?: boolean;
 }
 
 const GlobalSelect: React.FC<GlobalSelectProps> = ({
@@ -22,16 +26,22 @@ const GlobalSelect: React.FC<GlobalSelectProps> = ({
   placeholder = "Select...",
   value,
   onChange,
+  required = false,
+  disabled,
+  loading = false,
 }) => {
   return (
     <div className="w-full">
-      <label className="text-sm font-medium">{label}</label>
+      <label className="text-base mb-1 block">{label} {required && <span className="text-danger">*</span>} </label>
       <Select
         onValueChange={onChange}
         value={value}
+        disabled={disabled}
       >
-        <SelectTrigger className="w-full mt-1 border-border-strong">
-          <SelectValue placeholder={placeholder} />
+        <SelectTrigger
+          className={`w-full border- mt-2 border-border-strong${disabled ? " bg-muted cursor-not-allowed" : ""}`}
+        >
+          <SelectValue placeholder={placeholder} /> {loading && <Spinner />}
         </SelectTrigger>
         <SelectContent className="border-border-strong bg-bg-1">
           {items.map((item) => (

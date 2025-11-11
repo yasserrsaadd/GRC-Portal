@@ -2,28 +2,39 @@
 
 import dynamic from "next/dynamic";
 import { usePathname, useRouter } from "next/navigation";
-import React, { useEffect, useState } from "react";
-import TabsNavigation, { tabs } from "./TabsNavigation";
+import type React from "react";
+import { useEffect, useState } from "react";
 import { Spinner } from "@/components/ui/spinner";
+import TabsNavigation, { tabs } from "./TabsNavigation";
 
 const UniverseAndGovernance = dynamic(() => import("../universe-and-governance/page"), {
-  loading: () => <Spinner className="size-8" />
+  loading: () => <div className="flex items-center justify-center h-screen">
+    <Spinner className="size-8" />
+  </div>
 });
 
 const IroAssessment = dynamic(() => import("../iro-assessment/page"), {
-  loading: () => <Spinner className="size-8" />
+  loading: () => <div className="flex items-center justify-center h-screen">
+    <Spinner className="size-8" />
+  </div>
 });
 
 const MitigationStrategies = dynamic(() => import("../mitigation-strategies/page"), {
-  loading: () => <Spinner className="size-8" />
+  loading: () => <div className="flex items-center justify-center h-screen">
+    <Spinner className="size-8" />
+  </div>
 });
 
 const Audit = dynamic(() => import("../audit/page"), {
-  loading: () => <Spinner className="size-8" />
+  loading: () => <div className="flex items-center justify-center h-screen">
+    <Spinner className="size-8" />
+  </div>
 });
 
 const Reporting = dynamic(() => import("../reporting/page"), {
-  loading: () => <Spinner className="size-8" />
+  loading: () => <div className="flex items-center justify-center h-screen">
+    <Spinner className="size-8" />
+  </div>
 });
 
 const TabsLayout: React.FC = () => {

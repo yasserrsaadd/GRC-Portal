@@ -1,9 +1,9 @@
 "use client";
-import { formatNumber } from "@/app/(hub)/Insights-reporting/materiality-assessment/_components/StaticData";
-import { Card, CardContent } from "@/components/ui/card";
 
 import * as React from "react";
 import { CiCalculator1 } from "react-icons/ci";
+import { formatNumber } from "@/app/(hub)/Insights-reporting/materiality-assessment/_components/StaticData";
+import { Card, CardContent } from "@/components/ui/card";
 
 
 export const SummaryBanner = React.memo(function SummaryBanner({ total }: { total: number }) {

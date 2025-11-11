@@ -1,16 +1,15 @@
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableFooter,
+  TableHead,
+  TableHeader,
+  TableRow
+} from "@/components/ui/table"
 import { Edit, Eye, Trash } from "lucide-react"
 import { useState } from "react"
 import TableActions from "../auditSystem/tableactions/tableactions"
-
-import {
-    Table,
-    TableBody,
-    TableCell,
-    TableFooter,
-    TableHead,
-    TableHeader,
-    TableRow
-} from "@/components/ui/table"
 
 const controls = [
   { id: "E00001", name: "Reduce Carbon Emissions", type: "Preventive", effectiveness: 4, owner: "Sarah Lee", risks: 2 },
@@ -33,6 +32,31 @@ const ControlTable = () => {
 
   return (
     <div className="border border-border-strong rounded-lg overflow-hidden shadow-sm">
+      <div className="p-4">
+        <div className="flex items-center justify-between mb-3">
+          <span className="text-sm font-medium">Cross-Cutting ESG Tags:</span>
+          <div className="flex gap-2">
+            <button className="px-3 py-1 text-xs rounded border-2 border-teal-300 bg-teal-50 text-teal-700 font-medium hover:bg-teal-100 transition-colors">
+              All Controls
+            </button>
+            <button className="px-3 py-1 text-xs rounded border border-gray-300 text-gray-600 hover:bg-gray-50 flex items-center gap-1 transition-colors">
+              <span className="w-2 h-2 rounded-full bg-green-500"></span>
+              Environmental (E)
+            </button>
+            <button className="px-3 py-1 text-xs rounded border border-gray-300 text-gray-600 hover:bg-gray-50 flex items-center gap-1 transition-colors">
+              <span className="w-2 h-2 rounded-full bg-blue-500"></span>
+              Social (S)
+            </button>
+            <button className="px-3 py-1 text-xs rounded border border-gray-300 text-gray-600 hover:bg-gray-50 flex items-center gap-1 transition-colors">
+              <span className="w-2 h-2 rounded-full bg-purple-500"></span>
+              Governance (G)
+            </button>
+          </div>
+        </div>
+        <div className="text-xs text-gray-500">
+          💡 <strong>Hybrid Approach:</strong> ESG appears as both a dedicated category (for pure sustainability controls) and as cross-cutting tags (any control can be tagged E, S, or G)
+        </div>
+      </div>
       <Table>
         <TableHeader>
           <TableRow>

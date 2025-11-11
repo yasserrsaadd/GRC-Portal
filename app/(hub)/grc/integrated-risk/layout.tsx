@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import React from "react";
+import type React from "react";
 import TabsNavigation, { tabs } from "./_components/TabsNavigation";
 
 interface IntegratedRiskLayoutProps {

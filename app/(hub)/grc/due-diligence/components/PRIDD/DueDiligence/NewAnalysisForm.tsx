@@ -1,4 +1,7 @@
 'use client';
+import type React from 'react';
+import { useState } from 'react';
+import { IoMdCheckmark } from 'react-icons/io';
 import { Button } from '@/components/common';
 import { Label } from '@/components/ui/label';
 import {
@@ -10,8 +13,6 @@ import {
 } from '@/components/ui/select';
 import { useAlert } from '@/context/alert-context';
 import { capabilities, FORM_CARDS_DATA } from '@/data/DueDiligence';
-import React, { useState } from 'react';
-import { IoMdCheckmark } from 'react-icons/io';
 import UploadEvidence from '../../common/UploadEvidence';
 import { SELECT_CONTENT_CLASS, SELECT_ITEM_CLASS, SELECT_TRIGGER_CLASS } from '../../DueDiliStyles';
 

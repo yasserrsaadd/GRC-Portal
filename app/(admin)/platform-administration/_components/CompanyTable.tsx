@@ -1,5 +1,7 @@
 'use client';
 
+import { AnimatePresence, motion } from 'framer-motion';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { PaginationContent, PaginationEllipsis, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious } from '@/components/ui/pagination';
 import { Spinner as LoadingSpinner } from "@/components/ui/spinner";
@@ -7,10 +9,8 @@ import Requests from '@/lib/api';
 // import { companies as initial } from '@/lib/data/companies';
 import { usePopupStore } from '@/lib/stores/popupStore';
 import { useSuperAdminStore } from '@/lib/stores/superAdminStore';
-import { CurrentUser, UserRole } from '@/lib/types';
+import type { CurrentUser, UserRole } from '@/lib/types';
 import { cn } from '@/lib/utils';
-import { AnimatePresence, motion } from 'framer-motion';
-import { useCallback, useEffect, useMemo, useState } from 'react';
 
 export default function CompanyTable() {
     const [query, setQuery] = useState('');

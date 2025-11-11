@@ -1,8 +1,8 @@
 'use client';
 
+import React from 'react';
 import { useAlert } from '@/context/alert-context';
 import type { Alert } from '@/lib/types/alert.types';
-import React from 'react';
 
 // Simple icon placeholders (swap with your DS)
 const Icon = ({ type }: { type: Alert['type'] }) => {

@@ -1,12 +1,12 @@
 'use client'
-import NEXT_PUBLIC_API_KEY from '@/components/sustainableSupplyChain/forms/internalForm';
-import DeleteAndConfirmBtnsWithIcon from '@/components/sustainableSupplyChain/main/confirmDeleteButton';
-import SupplyChainAssessmentEvidence from '@/components/sustainableSupplyChain/main/supplyChainAssessmentEvidence';
 import axios from 'axios';
 import { LucideFileText } from 'lucide-react';
 import { useSearchParams } from 'next/navigation';
 import { Suspense, useEffect, useState } from 'react';
 import { PiSpinner } from 'react-icons/pi';
+import NEXT_PUBLIC_API_KEY from '@/components/sustainableSupplyChain/forms/internalForm';
+import DeleteAndConfirmBtnsWithIcon from '@/components/sustainableSupplyChain/main/confirmDeleteButton';
+import SupplyChainAssessmentEvidence from '@/components/sustainableSupplyChain/main/supplyChainAssessmentEvidence';
 
 interface AssessmentComment {
   id: string;

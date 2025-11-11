@@ -1,9 +1,10 @@
 "use client";
-import type { SupplierFormValues } from "@/lib/validations/suppliers";
 import { memo, useCallback, useState } from "react";
+import type { SupplierFormValues } from "@/lib/validations/suppliers";
 import { AddSupplierForm } from "./AddSupplierForm";
 import AITransparency from "./AITransparency";
 import { SuppliersStatsSection } from "./SuppliersStatsSection";
+
 const initialStats = { totalSuppliers: 3, dataReceived: 1, estimatedCO2e: 58500 };
 
 export const AddSupplierSection = memo(function AddSupplierSection() {

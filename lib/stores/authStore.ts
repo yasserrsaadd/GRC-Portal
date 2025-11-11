@@ -1,10 +1,10 @@
 // src/lib/store/auth.ts
 'use client';
 
-import Requests from '@/lib/api'; // your API singleton with login(), setTokens(), clearTokens()
-import { CurrentUser } from '@/lib/types/user.types';
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
+import Requests from '@/lib/api'; // your API singleton with login(), setTokens(), clearTokens()
+import type { CurrentUser } from '@/lib/types/user.types';
 
 interface AuthState {
     accessToken: string | null;

@@ -1,7 +1,7 @@
 // components/SuppliersStatsSection.tsx
 "use client";
-import { Button } from "@/components/ui/button";
 import { memo } from "react";
+import { Button } from "@/components/ui/button";
 import { useSuppliersStats } from "../../hooks/useSuppliersStats";
 import { StatsRow } from "./StatsRow";
 import { StatsRowSkeleton } from "./StatsRowSkeleton";
