@@ -17,7 +17,7 @@ import {
     SelectTrigger,
     SelectValue,
 } from '@/components/ui/select';
-import { PolicyManagementAPI } from '@/lib/api/policy-management';
+import Requests from '@/lib/api';
 import { useState } from 'react';
 
 interface CreatePolicyModalProps {
@@ -66,8 +66,7 @@ export function CreatePolicyModal({ open, onOpenChange, onPolicyCreated }: Creat
 
     try {
       // Create the policy
-      const policyApi = new PolicyManagementAPI();
-      const response = await policyApi.createPolicy({
+      const response = await Requests.PolicyManagement.createPolicy({
         title: policyName,
         description: description || '',
         type,
@@ -89,7 +88,7 @@ export function CreatePolicyModal({ open, onOpenChange, onPolicyCreated }: Creat
         const releaseFormData = new FormData();
         releaseFormData.append('document', document);
         
-        const releaseResponse = await PolicyManagementAPI.addPolicyRelease(
+        const releaseResponse = await Requests.PolicyManagement.addPolicyRelease(
           createdPolicy.id,
           releaseFormData
         );
@@ -105,7 +104,7 @@ export function CreatePolicyModal({ open, onOpenChange, onPolicyCreated }: Creat
         const attachmentFormData = new FormData();
         attachmentFormData.append('document', attachment);
         
-        const attachmentResponse = await PolicyManagementAPI.addPolicyAttachment(
+        const attachmentResponse = await Requests.PolicyManagement.addPolicyAttachment(
           createdPolicy.id,
           attachmentFormData
         );
