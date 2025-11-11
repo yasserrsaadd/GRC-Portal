@@ -1,5 +1,5 @@
 "use client";
-import LoadingSpinner from "@/components/ui/LoadingSpinner";
+import { Spinner } from "@/components/ui/spinner";
 import Requests from "@/lib/api";
 import { useEffect, useState } from "react";
 import CapSummary from "./CapSummary";
@@ -81,9 +81,9 @@ export default function Overdue() {
   return (
     <div className="md:col-span-2 xl:col-span-3 space-y-4">
       <OverdueAlert remediations={remediations}/>
-      {getLoading && <LoadingSpinner />}
+      {getLoading && <Spinner />}
       <FollowUps followUps={dueMonth} />
-      {getLoading && <LoadingSpinner />}
+      {getLoading && <Spinner />}
 
       <CapSummary summary={followUpDetails} />
       <QuickActions />

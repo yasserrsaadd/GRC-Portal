@@ -19,16 +19,16 @@ function PracticeAssessment({ onNewAssessment }: PracticeAssessmentProps) {
   return (
     <>
       <div className="lg:w-1/3 mx-auto">
-        <div className="flex flex-col md:flex-row gap-5 mb-8 px-3 pr-8">
+        <div className="flex flex-col md:flex-row gap-3 mb-8 pl-1 pr-1 md:pr-4 lg:pl-2 lg:pr-5">
           <Button
             variant="outline"
-            className="w-full md:w-1/2 px-2 text-[13px] font-medium text-primary border-primary"
+            className="w-full md:w-1/2 px-2 hover:text-primary dark:hover:text-primary text-[13px] font-medium text-primary border-primary"
             onClick={() => setIsDialogOpen(true)}
           >
             Previous Assessments
           </Button>
           <Button
-            className="w-full md:w-1/2 px-2 text-[13px] font-medium"
+            className="w-full md:w-1/2 px-2 text-[13px] font-medium dark:text-white"
             onClick={handleNewAssessment}
           >
             New Assessment

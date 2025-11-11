@@ -1,13 +1,14 @@
 'use client';
 
-import React, { useState, useCallback, useEffect, useRef } from 'react';
 import dynamic from 'next/dynamic';
+import type React from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Document, Page, pdfjs } from 'react-pdf';
-import { PDFViewerProps, PDFViewerState, PDFDocumentProxy } from '@/lib/types';
 import { usePDFViewerConfig } from '@/hooks';
-import { PDFToolbar } from './PDFToolbar';
-import { PDFLoadingSpinner } from './PDFLoadingSpinner';
+import type { PDFDocumentProxy, PDFViewerProps, PDFViewerState } from '@/lib/types';
 import { PDFErrorDisplay } from './PDFErrorDisplay';
+import { PDFLoadingSpinner } from './PDFLoadingSpinner';
+import { PDFToolbar } from './PDFToolbar';
 
 // Import layer CSS so text/annotation overlays render correctly (prevents "duplicate" look)
 import 'react-pdf/dist/Page/AnnotationLayer.css';

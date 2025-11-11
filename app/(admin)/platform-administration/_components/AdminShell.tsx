@@ -1,9 +1,9 @@
 
 'use client';
 
-import { variants } from '@/lib/ui/animation';
 import { motion } from 'framer-motion';
-import { ReactNode } from 'react';
+import type { ReactNode } from 'react';
+import { variants } from '@/lib/ui/animation';
 import Topbar from './Topbar';
 
 export default function AdminShell({ children, title }: { children: ReactNode; title: string }) {

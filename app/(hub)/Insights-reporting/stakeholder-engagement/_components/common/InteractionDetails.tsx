@@ -1,6 +1,5 @@
 'use client';
 
-import * as React from 'react';
 import { Button } from '@/components/common';
 import { Label } from '@/components/ui/label';
 import {
@@ -12,17 +11,18 @@ import {
 } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
 import { useAlert } from '@/context/alert-context';
+import Requests from '@/lib/api';
 import type { Interaction } from '@/lib/types/stakeholder.types';
+import * as React from 'react';
 import {
-  INPUT_CLASS,impactStyles, priorityStyles, 
+  impactStyles,
+  INPUT_CLASS,
+  priorityStyles,
   SELECT_CONTENT_CLASS,
   SELECT_ITEM_CLASS,
-  SELECT_TRIGGER_CLASS,statusStyles 
+  SELECT_TRIGGER_CLASS,
+  statusStyles,
 } from '../../utils/styles';
-
-// API client using environment variables
-const API_URL = process.env.NEXT_PUBLIC_S3_URL;
-const AUTH_TOKEN = process.env.NEXT_PUBLIC_TOKEN;
 
 interface InteractionDetailsProps {
   data: Interaction | null;
@@ -32,7 +32,10 @@ interface InteractionDetailsProps {
 function InteractionDetails({ data, onClose }: InteractionDetailsProps) {
   const { addAlert } = useAlert();
   const [isUpdating, setisUpdating] = React.useState(false);
-  const [updateData, setUpdateData] = React.useState({
+  const [updateData, setUpdateData] = React.useState<{
+    status: string;
+    message: string;
+  }>({
     status: data?.status || '',
     message: '',
   });
@@ -52,39 +55,27 @@ function InteractionDetails({ data, onClose }: InteractionDetailsProps) {
     setisUpdating(true);
 
     try {
-      const response = await fetch(`${API_URL}/stakeholder-interactions/${data.id}`, {
-        method: 'PATCH',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${AUTH_TOKEN}`,
-        },
-        body: JSON.stringify({ status: updateData.status }),
-      });
+      const updateBody = {
+        status: updateData.status,
+      };
 
-      if (response.ok) {
-        addAlert({
-          type: 'success',
-          title: 'Success',
-          description: 'Interaction status updated successfully',
-        });
-        onClose();
-      } else {
-        let errorMessage = 'Failed to update interaction';
-        try {
-          const errorData = await response.json();
-          errorMessage = errorData.message || errorMessage;
-        } catch {}
-        addAlert({
-          type: 'error',
-          title: 'Update Error',
-          description: errorMessage,
-        });
-      }
-    } catch (error) {
+      const response = await Requests.S3.updateInteraction(data.id.toString(), updateBody);
+
+      addAlert({
+        type: 'success',
+        title: 'Success',
+        description: 'Interaction status and message updated successfully',
+        duration: 5000,
+      });
+      onClose();
+    } catch (error: any) {
+      let errorMessage = 'Failed to update interaction';
+
       addAlert({
         type: 'error',
-        title: 'Network Error',
-        description: 'An error occurred while updating the interaction. Please try again later.',
+        title: 'Update Error',
+        description: errorMessage,
+        duration: 5000,
       });
     } finally {
       setisUpdating(false);

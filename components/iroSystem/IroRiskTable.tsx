@@ -1,6 +1,3 @@
-import { Download, Edit, Eye, Plus, Search, Trash } from 'lucide-react';
-import TableActions from '../auditSystem/tableactions/tableactions';
-
 import {
   Table,
   TableBody,
@@ -10,10 +7,16 @@ import {
   TableHeader,
   TableRow
 } from "@/components/ui/table";
+import { useAlert } from '@/context/alert-context';
+import Requests from '@/lib/api';
+import { Download, Edit, Eye, Plus, Search, Trash } from 'lucide-react';
 import Link from 'next/link';
-import React, { useState } from 'react';
+import type React from 'react';
+import { useEffect, useState } from 'react';
 import { FaArrowUp } from 'react-icons/fa';
+import TableActions from '../auditSystem/tableactions/tableactions';
 import { Button } from '../common';
+import { Spinner } from "../ui/spinner";
 
 type RiskLevel = 'LOW' | 'MEDIUM' | 'HIGH' | 'CRITICAL';
 type RiskAppetite = 'within' | 'review' | 'outside';
@@ -38,46 +41,48 @@ interface LevelColor {
   border: string;
 }
 
-const risks: Risk[] = [
-    {
-      id: 'IM055',
-      event: 'Supplier Labor Rights Violation',
-      likelihood: 1,
-      impact: 5,
-      score: 5,
-      level: 'MEDIUM',
-      appetite: 'within',
-      owner: 'Jane Doe; Compliance Manager',
-      dueDate: '2025-11-15',
-      status: 'PENDING'
-    },
-    {
-      id: 'IM056',
-      event: 'Unauthorized User Access Provisioning',
-      likelihood: 3,
-      impact: 5,
-      score: 15,
-      level: 'HIGH',
-      appetite: 'review',
-      owner: 'John Smith; IT Risk Manager',
-      dueDate: '2025-11-20',
-      status: 'PENDING'
-    },
-    {
-      id: 'IM057',
-      event: 'Carbon Emission Reporting Inaccuracy',
-      likelihood: 5,
-      impact: 5,
-      score: 25,
-      level: 'CRITICAL',
-      appetite: 'outside',
-      owner: 'Sarah Lee; Sustainability Lead',
-      dueDate: '2025-12-01',
-      status: 'PENDING'
-    }
-  ];
+// const risks: Risk[] = [
+//     {
+//       id: 'IM055',
+//       event: 'Supplier Labor Rights Violation',
+//       likelihood: 1,
+//       impact: 5,
+//       score: 5,
+//       level: 'MEDIUM',
+//       appetite: 'within',
+//       owner: 'Jane Doe; Compliance Manager',
+//       dueDate: '2025-11-15',
+//       status: 'PENDING'
+//     },
+//     {
+//       id: 'IM056',
+//       event: 'Unauthorized User Access Provisioning',
+//       likelihood: 3,
+//       impact: 5,
+//       score: 15,
+//       level: 'HIGH',
+//       appetite: 'review',
+//       owner: 'John Smith; IT Risk Manager',
+//       dueDate: '2025-11-20',
+//       status: 'PENDING'
+//     },
+//     {
+//       id: 'IM057',
+//       event: 'Carbon Emission Reporting Inaccuracy',
+//       likelihood: 5,
+//       impact: 5,
+//       score: 25,
+//       level: 'CRITICAL',
+//       appetite: 'outside',
+//       owner: 'Sarah Lee; Sustainability Lead',
+//       dueDate: '2025-12-01',
+//       status: 'PENDING'
+//     }
+//   ];
 
 const IroRiskTable = () => {
+  const { addAlert } = useAlert();
+
   const [searchTerm, setSearchTerm] = useState<string>('');
 
   const getLevelColor = (level: RiskLevel): LevelColor => {
@@ -90,9 +95,41 @@ const IroRiskTable = () => {
     return colors[level] || colors['MEDIUM'];
   };
 
+
+  // Loading and risks state
+  const [loading, setLoading] = useState<boolean>(false);
+  const [risks, setRisks] = useState<any>([]);
+
+
+  const getRisks = async () => {
+
+    setLoading(true);
+    try {
+      const res = await Requests.S3.getAllRisks('');
+      console.log("🚀 ~ getRisks ~ res:", res)
+      if (res) {
+        setRisks(res);
+      }
+    } catch (er) {
+      addAlert({
+        title: "An error occurred. Please try again.",
+        type: "error",
+        duration: 5000,
+      });
+    } finally {
+      setLoading(false);
+    }
+  };
+
+
+  useEffect(() => {
+    getRisks()
+  }, []);
+
+
   return (
     <div className="border border-border-strong rounded-lg overflow-hidden shadow-sm">
-            <div className="p-4 flex items-center justify-between">
+      <div className="p-4 flex items-center justify-between">
         <Button className=" flex items-center gap-2 px-4 py-2 border border-primary text-primary hover:bg-primary/10 rounded-lg text-sm font-semibold">
           <Download className="w-4 h-4" />
           Export
@@ -116,6 +153,12 @@ const IroRiskTable = () => {
           </Link>
         </div>
       </div>
+      <div className="flex justify-center my-2">
+      {
+        loading && <Spinner />
+      }
+
+      </div>
       <Table>
         <TableHeader>
           <TableRow>
@@ -132,7 +175,7 @@ const IroRiskTable = () => {
           </TableRow>
         </TableHeader>
         <TableBody>
-          {risks.map((risk, idx) => {
+          {risks && risks?.map((risk:any, idx:number) => {
             const levelColors = getLevelColor(risk.level as RiskLevel);
             return (
               <TableRow key={risk.id || idx}>

@@ -1,3 +1,6 @@
+import { useEffect, useState } from "react";
+import { FaRegCheckCircle, FaRegTrashAlt } from "react-icons/fa";
+import { FiPlus } from "react-icons/fi";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -21,9 +24,6 @@ import Qualitative from "@/data/Qualitative";
 import Quantitative from "@/data/Quantitative";
 import Requests from "@/lib/api";
 import type { PerformanceProps } from "@/lib/types";
-import { useEffect, useState } from "react";
-import { FaRegCheckCircle, FaRegTrashAlt } from "react-icons/fa";
-import { FiPlus } from "react-icons/fi";
 
 // Type definitions for the component
 type MetricData = {

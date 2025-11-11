@@ -10,7 +10,7 @@ import {
 } from '@/components/ui/table';
 import { Textarea } from '@/components/ui/textarea';
 import { mockDomains } from '@/data/QAIP';
-import { Domain, RatingType } from '@/lib/types/qaip.types';
+import type { Domain, RatingType } from '@/lib/types/qaip.types';
 import { Link2, Upload } from 'lucide-react';
 import { useState } from 'react';
 
@@ -59,12 +59,12 @@ function GIASStandardsTable() {
       {domains.map((domain, domainIndex) => (
         <div key={domain.id} className=" overflow-hidden">
           {/* Domain Header */}
-          <div className="bg-accent/10 dark:bg-accent/20 mb-5 border-subtle">
-            <h3 className="text-lg font-bold text-accent">{domain.name}</h3>
+          <div className="mb-5 text-primary">
+            <h3 className="text-lg font-bold ">{domain.name}</h3>
           </div>
 
           {/* Domain Table */}
-          <div className="overflow-x-auto border border-border-muted rounded-md">
+          <div className="overflow-x-auto border border-border rounded-md">
             <Table>
               <TableHeader>
                 <TableRow className="border-border-muted">
@@ -92,15 +92,15 @@ function GIASStandardsTable() {
                     {/* Code */}
                     <TableCell className="font-medium py-4 px-4">
                       <div>
-                        <div className="font-bold">{standard.code}</div>
+                        <div className="font-bold text-text-muted">{standard.code}</div>
                       </div>
                     </TableCell>
 
                     {/* Standard */}
                     <TableCell className="py-4 px-4">
                       <div className="space-y-1 text-center min-w-[200px] max-w-[450px] whitespace-normal break-words">
-                        <p className="font-bold">{standard.title}</p>
-                        <p className="text-sm text-muted">{standard.description}</p>
+                        <p className="font-bold text-text-muted">{standard.title}</p>
+                        <p className="text-sm text-text-muted">{standard.description}</p>
                       </div>
                     </TableCell>
 
@@ -112,7 +112,7 @@ function GIASStandardsTable() {
                           handlePracticeChange(domainIndex, standardIndex, e.target.value)
                         }
                         placeholder="Describe your practice..."
-                        className="min-h-[100px] min-w-[300px] resize-none border-border-muted focus-visible:ring-1 focus-visible:ring-accent"
+                        className="min-h-[100px] min-w-[300px] resize-none border-border-muted focus-visible:ring-1 focus-visible:ring-accent text-text-muted"
                       />
                     </TableCell>
 
@@ -120,7 +120,7 @@ function GIASStandardsTable() {
                     <TableCell className="align-top py-6 min-w-[300px]">
                       <div className="space-y-2 px-4">
                         <div className="w-full">
-                          <div className="gap-2 w-full text-[#B6B5BF]">
+                          <div className="gap-2 w-full text-text-subtle">
                             <input
                               type="file"
                               id={`file-${domainIndex}-${standardIndex}`}
@@ -135,7 +135,7 @@ function GIASStandardsTable() {
                             />
                             <label
                               htmlFor={`file-${domainIndex}-${standardIndex}`}
-                              className="flex items-center gap-2 px-3 py-2 text-sm border border-border-muted rounded-md cursor-pointer transition-colors hover:ring-1 hover:ring-accent"
+                              className="flex items-center gap-2 px-3 py-2 text-sm border border-border-muted rounded-md cursor-pointer transition-colors hover:ring-1 hover:ring-accent text-text-subtle"
                             >
                               <Upload className="w-4 h-4" />
                               <span>Click to upload evidence</span>
@@ -149,14 +149,14 @@ function GIASStandardsTable() {
                         </div>
 
                         <div className="relative">
-                          <Link2 className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#B6B5BF]" />
+                          <Link2 className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-subtle" />
                           <Input
                             value={standard.evidenceUrl}
                             onChange={(e) =>
                               handleUrlChange(domainIndex, standardIndex, e.target.value)
                             }
                             placeholder="Enter URL"
-                            className="pl-10 focus-visible:ring-1 focus-visible:ring-accent border border-border-muted placeholder:text-[#B6B5BF]"
+                            className="pl-10 focus-visible:ring-1 focus-visible:ring-accent border border-border-muted placeholder:text-text-subtle"
                           />
                         </div>
                       </div>

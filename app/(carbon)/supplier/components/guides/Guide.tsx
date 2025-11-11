@@ -1,5 +1,8 @@
 "use client";
 
+import type * as React from "react";
+import { memo } from "react";
+import { HiOutlineQuestionMarkCircle } from "react-icons/hi";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -12,10 +15,7 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
-import * as React from "react";
-import { memo } from "react";
-import { HiOutlineQuestionMarkCircle } from "react-icons/hi";
-import { TabValue } from "../TabsBar";
+import type { TabValue } from "../TabsBar";
 
 
 type Variant = "dialog" | "popover";

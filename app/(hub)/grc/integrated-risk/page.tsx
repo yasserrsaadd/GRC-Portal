@@ -5,8 +5,7 @@ import {
   ESGDangerIcon,
   ESGReportingNoteSolidIcon,
   ESGShieldIcon,
-  ESGStatusUpIcon,
-  ESGTaskIcon,
+  ESGTaskIcon
 } from "@/public/assets/icons";
 import SwitcherCard from "./_components/SwitcherCard";
 

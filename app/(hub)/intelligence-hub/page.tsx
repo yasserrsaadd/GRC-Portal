@@ -1,12 +1,11 @@
 'use client';
 
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
-import Analytics from "./_components/Analytics/Analytics";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import DigitalTwinView from "./_components/DigitalTwinView/DigitalTwinView";
-import ESGIntelligence from "./_components/ESGIntelligence/ESGIntelligence";
 import ExecutiveCommandCenter from "./_components/ExecutiveCommandCenter/ExecutiveCommandCenter";
+import InsightsReportPage from "../grc/scope3-insights/page";
 
 export default function IntelligenceHubView() {
   const searchParams = useSearchParams();
@@ -18,11 +17,9 @@ export default function IntelligenceHubView() {
     if (tabQuery === "1") {
       setActiveTab("executive-command-center");
     } else if (tabQuery === "2") {
-      setActiveTab("esg-intelligence");
-    } else if (tabQuery === "3") {
       setActiveTab("digital-twin");
-    } else if (tabQuery === "4") {
-      setActiveTab("Analytics");
+    } else if (tabQuery === "3") {
+      setActiveTab("scope3insights");
     } else {
       setActiveTab("executive-command-center");
     }
@@ -40,13 +37,6 @@ export default function IntelligenceHubView() {
           </TabsTrigger>
 
           <TabsTrigger
-            value="esg-intelligence"
-            className="text-base font-medium py-3 px-6 rounded-md border-l-4 data-[state=active]:border-l-[#3BA896] data-[state=active]:text-[#3BA896] data-[state=active]:bg-[#F0F9F7] data-[state=active]:dark:bg-[#2A3F3C] data-[state=inactive]:border-l-transparent data-[state=inactive]:text-[#5A5A5A] data-[state=inactive]:dark:text-[#FFFFFF] data-[state=inactive]:bg-white data-[state=inactive]:dark:bg-[#1E1E1E] justify-start"
-          >
-            ESG Intelligence
-          </TabsTrigger>
-
-          <TabsTrigger
             value="digital-twin"
             className="text-base font-medium py-3 px-6 rounded-md border-l-4 data-[state=active]:border-l-[#3BA896] data-[state=active]:text-[#3BA896] data-[state=active]:bg-[#F0F9F7] data-[state=active]:dark:bg-[#2A3F3C] data-[state=inactive]:border-l-transparent data-[state=inactive]:text-[#5A5A5A] data-[state=inactive]:dark:text-[#FFFFFF] data-[state=inactive]:bg-white data-[state=inactive]:dark:bg-[#1E1E1E] justify-start"
           >
@@ -54,10 +44,10 @@ export default function IntelligenceHubView() {
           </TabsTrigger>
 
           <TabsTrigger
-            value="Analytics"
+            value="scope3insights"
             className="text-base font-medium py-3 px-6 rounded-md border-l-4 data-[state=active]:border-l-[#3BA896] data-[state=active]:text-[#3BA896] data-[state=active]:bg-[#F0F9F7] data-[state=active]:dark:bg-[#2A3F3C] data-[state=inactive]:border-l-transparent data-[state=inactive]:text-[#5A5A5A] data-[state=inactive]:dark:text-[#FFFFFF] data-[state=inactive]:bg-white data-[state=inactive]:dark:bg-[#1E1E1E] justify-start"
           >
-            Analytics
+            Scope 3 Insights
           </TabsTrigger>
         </TabsList>
 
@@ -65,16 +55,12 @@ export default function IntelligenceHubView() {
           <ExecutiveCommandCenter />
         </TabsContent>
 
-        <TabsContent value="esg-intelligence" className="mt-6">
-          <ESGIntelligence />
-        </TabsContent>
-
         <TabsContent value="digital-twin" className="mt-6">
           <DigitalTwinView />
         </TabsContent>
 
-        <TabsContent value="Analytics" className="mt-6">
-          <Analytics />
+        <TabsContent value="scope3insights" className="mt-6">
+          <InsightsReportPage />
         </TabsContent>
       </Tabs>
     </div>

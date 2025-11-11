@@ -1,8 +1,8 @@
+import { X } from 'lucide-react';
+import { useState } from 'react';
 import { Button } from '@/components/common';
 import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
-import { X } from 'lucide-react';
-import { useState } from 'react';
 
 type KeywordInputProps = {
   selectedKeywords: string[];

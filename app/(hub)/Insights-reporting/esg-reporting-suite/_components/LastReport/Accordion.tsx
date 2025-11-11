@@ -1,5 +1,8 @@
 "use client"
 
+import { useEffect, useState } from "react";
+import { CiEdit } from "react-icons/ci";
+import { IoIosArrowDown } from "react-icons/io";
 import { Accordion } from "@/components/ui/accordion";
 import {
   DropdownMenu,
@@ -7,18 +10,15 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { Spinner } from "@/components/ui/spinner";
 import { useAlertActions } from '@/context/alert-context';
 import Requests from "@/lib/api";
 import type { AccordionDemoProps, Question, Section, Topic } from "@/lib/types/index";
-import { useEffect, useState } from "react";
-import { CiEdit } from "react-icons/ci";
-import { IoIosArrowDown } from "react-icons/io";
 import DisplayOptionsDropdown from "../MultiStepForm/DisplayOptionsDropdown";
 import { ProgressBar } from "../MultiStepForm/ProgressBar";
 import { AccordionItemComponent } from "./AccordionItemComponent";
-import { Spinner } from "@/components/ui/spinner";
 
-export default function AccordionDemo({ previousReportid, framework }: AccordionDemoProps) {
+export default function LastReport({ previousReportid, framework }: AccordionDemoProps) {
   const [currentSectionIndex, setCurrentSectionIndex] = useState<number>(0);
   const [allMarkedComplete, setAllMarkedComplete] = useState<boolean>(false);
   const [sections, setSections] = useState<Section[]>([]);

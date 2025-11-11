@@ -10,7 +10,7 @@ import {
 } from '@/components/ui/table';
 import { Textarea } from '@/components/ui/textarea';
 import { mockOutcomes } from '@/data/QAIP';
-import { Outcome, RatingType } from '@/lib/types/qaip.types';
+import type { Outcome, RatingType } from '@/lib/types/qaip.types';
 import { Link2, Upload } from 'lucide-react';
 import { useState } from 'react';
 
@@ -59,45 +59,49 @@ function UKCodeStandardsTable() {
       {outcomes.map((outcome, outcomeIndex) => (
         <div key={outcome.id} className=" overflow-hidden">
           {/* Outcome Header */}
-          <div className="bg-accent/10 dark:bg-accent/20 mb-5 border-border-muted">
-            <h3 className="text-lg font-bold text-accent">{outcome.name}</h3>
+          <div className=" mb-5">
+            <h3 className="text-lg font-bold text-primary">{outcome.name}</h3>
           </div>
 
           {/* Outcome Table */}
-          <div className="overflow-x-auto border border-border-muted rounded-md">
+          <div className="overflow-x-auto border border-border rounded-md">
             <Table>
-              <TableHeader>
-                <TableRow className="border-border-muted">
-                  <TableHead className="font-medium w-[80px] p-4">Code</TableHead>
-                  <TableHead className="font-medium min-w-[200px] p-4 text-center">
+              <TableHeader className="bg-bg-3 text-text-muted">
+                <TableRow className="border-border text-text-muted">
+                  <TableHead className="font-medium text-text-muted w-[80px] p-4">Code</TableHead>
+                  <TableHead className="font-medium text-text-muted min-w-[200px] p-4 text-center">
                     Standard
                   </TableHead>
-                  <TableHead className="font-medium min-w-[250px] p-4 text-center">
+                  <TableHead className="font-medium text-text-muted min-w-[250px] p-4 text-center">
                     Your Practice
                   </TableHead>
-                  <TableHead className="font-medium min-w-[200px] p-4 text-center">
+                  <TableHead className="font-medium text-text-muted min-w-[200px] p-4 text-center">
                     Evidence
                   </TableHead>
-                  <TableHead className="font-medium w-[150px] p-4 text-center">
+                  <TableHead className="font-medium text-text-muted w-[150px] p-4 text-center">
                     Assessor Rating
                   </TableHead>
-                  <TableHead className="font-medium min-w-[200px] p-4 text-center">Notes</TableHead>
+                  <TableHead className="font-medium text-text-muted min-w-[200px] p-4 text-center">
+                    Notes
+                  </TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
                 {outcome.standards.map((standard, standardIndex) => (
                   <TableRow
                     key={`${outcome.id}-${standard.code}`}
-                    className="hover:bg-[#F9FAFB] dark:hover:bg-gray-900/50 border-border-muted"
+                    className="hover:bg-bg-3 border-border"
                   >
                     {/* Code */}
-                    <TableCell className="font-medium py-4 px-4">{standard.code}</TableCell>
+                    <TableCell className="font-medium py-4 px-4 text-text-muted">
+                      {standard.code}
+                    </TableCell>
 
                     {/* Standard */}
                     <TableCell className="py-4 px-4">
-                      <div className="space-y-1 min-w-[200px] max-w-[450px] whitespace-normal break-words text-center">
+                      <div className="space-y-1 min-w-[200px] max-w-[450px] whitespace-normal break-words text-center text-text-muted">
                         <p className="font-bold">{standard.title}</p>
-                        <p className="text-sm text-muted">{standard.description}</p>
+                        <p className="text-sm">{standard.description}</p>
                       </div>
                     </TableCell>
 
@@ -109,7 +113,7 @@ function UKCodeStandardsTable() {
                           handlePracticeChange(outcomeIndex, standardIndex, e.target.value)
                         }
                         placeholder="Describe your practice..."
-                        className="min-h-[100px] min-w-[300px] resize-none border-border-muted focus-visible:ring-1 focus-visible:ring-accent"
+                        className="min-h-[100px] min-w-[300px] resize-none border-border focus-visible:ring-1 focus-visible:ring-accent text-text-muted"
                       />
                     </TableCell>
 
@@ -117,7 +121,7 @@ function UKCodeStandardsTable() {
                     <TableCell className="align-top py-6 min-w-[300px]">
                       <div className="space-y-2 px-4">
                         <div className="w-full">
-                          <div className="gap-2 w-full text-[#B6B5BF]">
+                          <div className="gap-2 w-full text-text-subtle">
                             <input
                               type="file"
                               id={`file-${outcomeIndex}-${standardIndex}`}
@@ -132,7 +136,7 @@ function UKCodeStandardsTable() {
                             />
                             <label
                               htmlFor={`file-${outcomeIndex}-${standardIndex}`}
-                              className="flex items-center gap-2 px-3 py-2 text-sm border border-border-muted rounded-md cursor-pointer transition-colors hover:ring-1 hover:ring-accent"
+                              className="flex items-center gap-2 px-3 py-2 text-sm border border-border-subtle rounded-md cursor-pointer transition-colors hover:ring-1 hover:ring-accent text-text-subtle"
                             >
                               <Upload className="w-4 h-4" />
                               <span>Click to upload evidence</span>
@@ -146,14 +150,14 @@ function UKCodeStandardsTable() {
                         </div>
 
                         <div className="relative">
-                          <Link2 className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#B6B5BF]" />
+                          <Link2 className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-subtle" />
                           <Input
                             value={standard.evidenceUrl}
                             onChange={(e) =>
                               handleUrlChange(outcomeIndex, standardIndex, e.target.value)
                             }
                             placeholder="Enter URL"
-                            className="pl-10 focus-visible:ring-1 focus-visible:ring-accent border border-border-muted placeholder:text-[#B6B5BF]"
+                            className="pl-10 focus-visible:ring-1 focus-visible:ring-accent border border-border-subtle placeholder:text-text-subtle"
                           />
                         </div>
                       </div>

@@ -1,5 +1,5 @@
-import { AppSidebar } from '@/components/app-sidebar';
 import type React from 'react';
+import { AppSidebar } from '@/components/app-sidebar';
 import { ProtectedRoute } from '@/components/layout/auth';
 import NavBar from '@/components/NavBar/NavBar';
 import { SidebarInset, SidebarProvider } from '@/components/ui/sidebar';

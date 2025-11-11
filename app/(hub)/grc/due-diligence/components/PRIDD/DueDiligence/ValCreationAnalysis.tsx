@@ -1,4 +1,6 @@
 'use client';
+import { useState } from 'react';
+import { FaPlus } from 'react-icons/fa';
 import { Button } from '@/components/common';
 import {
   Dialog,
@@ -8,8 +10,6 @@ import {
   DialogTrigger,
 } from '@/components/ui/dialog';
 import { ANALYSIS_CARDS } from '@/data/DueDiligence';
-import { useState } from 'react';
-import { FaPlus } from 'react-icons/fa';
 import AnalysisCard from './AnalysisCard';
 import NewAnalysisForm from './NewAnalysisForm';
 

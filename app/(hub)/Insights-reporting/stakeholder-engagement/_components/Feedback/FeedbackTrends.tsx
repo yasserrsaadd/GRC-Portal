@@ -1,30 +1,34 @@
+import type { FeedbackStatics } from '@/lib/types/stakeholder.types';
 import { AiOutlineLineChart } from 'react-icons/ai';
 import { PiTarget } from 'react-icons/pi';
 import { SlEnergy } from 'react-icons/sl';
-import type { FeedbackStatics } from '@/lib/types/stakeholder.types';
 import FeedbackTrendCard from './FeedbackTrendCard';
 
 interface TrendsProps {
-  trendsData: FeedbackStatics;
+  trendsData: FeedbackStatics | null;
 }
 
 function FeedbackTrends({ trendsData }: TrendsProps) {
+  if (!trendsData) {
+    return null;
+  }
+
   const trends = [
     {
       icon: AiOutlineLineChart,
-      value: trendsData?.positiveFeedbackVsLastMonth?.percentChange,
+      value: trendsData.positiveFeedbackVsLastMonth?.percentChange,
       label: '%',
       title: 'Positive feedback vs last month',
     },
     {
       icon: SlEnergy,
-      value: trendsData?.responseTimeVsLastQuarter?.percentImprovement,
+      value: trendsData.responseTimeVsLastQuarter?.percentImprovement,
       label: 'days',
       title: 'Faster response time vs last quarter',
     },
     {
       icon: PiTarget,
-      value: trendsData?.followUpCompletionRate,
+      value: trendsData.followUpCompletionRate,
       label: '%',
       title: 'Follow-up completion rate',
     },

@@ -1,6 +1,7 @@
-import { CheckCircle, FileText, Trash2, Upload } from 'lucide-react';
+import { CheckCircle, FileText } from 'lucide-react';
 import { useState } from 'react';
 import { Button } from '../common';
+import FileDropzone from '../dragDrop/drag-drop-component';
 import ControlDesignAndEffectiveness from './ControlDesignAndEffectiveness';
 import CreateControl from './CreateControl';
 import ImplementationProgress from './ImplementationProgress';
@@ -48,8 +49,10 @@ const ControlEffectivenessAssessment = () => {
             <span className="text-xs">(Optional)</span>
           </div>
         </div>
-
-          <div className="p-5">
+        <div className="p-5">
+          <FileDropzone />
+          
+          {/* <div className="p-5">
             <div className="border-2 border-dashed rounded-lg p-6 text-center mb-4 transition-colors cursor-pointer">
               <Upload className="w-12 h-12 mx-auto mb-2" />
               <p className="text-sm mb-2">Click to upload or drag and drop</p>
@@ -74,7 +77,8 @@ const ControlEffectivenessAssessment = () => {
                 </button>
               </div>
             </div>
-          </div>
+          </div> */}
+      </div>
       </div>
 
       {/* Action Buttons */}

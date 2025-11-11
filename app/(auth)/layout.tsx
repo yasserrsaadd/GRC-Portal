@@ -1,6 +1,6 @@
+import type React from 'react';
 import { ThemeToggle } from '@/components/theme-toggle';
 import { AuthProvider } from '@/context';
-import type React from 'react';
 
 type Props = {
   children: React.ReactNode;

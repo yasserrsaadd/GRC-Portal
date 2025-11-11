@@ -2,9 +2,10 @@
 
 import dynamic from "next/dynamic";
 import { usePathname, useRouter } from "next/navigation";
-import React, { useEffect, useState } from "react";
-import TabsNavigation, { tabs } from "./TabsNavigation";
+import type React from "react";
+import { useEffect, useState } from "react";
 import { Spinner } from "@/components/ui/spinner";
+import TabsNavigation, { tabs } from "./TabsNavigation";
 
 const UniverseAndGovernance = dynamic(() => import("../universe-and-governance/page"), {
   loading: () => <div className="flex items-center justify-center h-screen">

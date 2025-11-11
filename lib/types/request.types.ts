@@ -3,6 +3,7 @@ import type Auth from "../api/auth";
 import type BoardGovernance from "../api/board-governance";
 import type ChainSight from "../api/chain-sight";
 import type Chatbot from "../api/chatbot";
+import type Components from "../api/components";
 import type Connectors from "../api/connectors";
 import type CSRD from "../api/csrd";
 import type DataQuality from "../api/data-quality";
@@ -15,11 +16,14 @@ import type FinanceGuard from "../api/finance-guard";
 import type GenAI from "../api/genai";
 import type ISSB from "../api/issb";
 import type LLMDeployment from "../api/llm-deployment";
+import type Logs from "../api/logs";
 import type Notification from "../api/notification";
 import type PCAF from "../api/pcaf";
 import type PDFExtraction from "../api/pdf-extraction";
+import type Permissions from "../api/permissions";
 import type PredictEmission from "../api/predict-emission";
 import type ReportSystem from "../api/report-system";
+import type Roles from "../api/roles";
 import type S1 from "../api/s1";
 import type S2 from "../api/s2";
 import type S2Debug from "../api/s2-debug";
@@ -30,6 +34,8 @@ import type Sustain360 from "../api/sustain360";
 import type SustainableSupplyChain from "../api/sustainable-supply-chain";
 import type Task from "../api/task";
 import TimeTracking from "../api/time-tracking";
+import type PolicyManagement from "../api/policy-management";
+
 
 export interface IRequests {
     Auth: Auth;
@@ -64,4 +70,9 @@ export interface IRequests {
     EmissionFactorSearch: EmissionFactorSearch;
     Audit: Audit;
     TimeTracking: TimeTracking;
+    PolicyManagement: PolicyManagement;
+    Roles: Roles;
+    Permissions: Permissions;
+    Components: Components;
+    Logs: Logs;
 }

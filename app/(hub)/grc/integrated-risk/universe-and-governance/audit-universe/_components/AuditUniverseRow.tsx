@@ -1,3 +1,4 @@
+import { AlertTriangle, Calendar, CheckCircle2, Eye, MoreHorizontal, Pencil, Trash2 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -7,8 +8,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { TableCell, TableRow } from "@/components/ui/table";
-import { AlertTriangle, Calendar, CheckCircle2, Eye, MoreHorizontal, Pencil, Trash2 } from "lucide-react";
-import { AuditEntity } from "./types";
+import type { AuditEntity } from "./types";
 import { getCoverageStatusConfig, getRiskLevelStyles } from "./utils";
 
 interface AuditUniverseRowProps {

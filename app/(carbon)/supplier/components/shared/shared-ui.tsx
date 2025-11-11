@@ -1,6 +1,7 @@
 // shared-ui.tsx (clean & complete)
+
+import type * as React from "react";
 import { FormDescription, FormMessage } from "@/components/ui/form";
-import * as React from "react";
 
 export const inputBorder = (hasError?: boolean) =>
   `border-2 ${hasError ? "border-destructive" : "border-input"}`;

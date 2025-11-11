@@ -1,0 +1,399 @@
+'use client';
+
+import { FileUpload } from '@/components/settings/FileUpload';
+import { Button } from '@/components/ui/button';
+import {
+    Dialog,
+    DialogContent,
+    DialogHeader,
+    DialogTitle,
+} from '@/components/ui/dialog';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import {
+    Select,
+    SelectContent,
+    SelectItem,
+    SelectTrigger,
+    SelectValue,
+} from '@/components/ui/select';
+import Requests from '@/lib/api';
+import { useState } from 'react';
+
+interface CreatePolicyModalProps {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  onPolicyCreated?: () => void;
+}
+
+export function CreatePolicyModal({ open, onOpenChange, onPolicyCreated }: CreatePolicyModalProps) {
+  const [isLoading, setIsLoading] = useState(false);
+  
+  // Form state
+  const [policyName, setPolicyName] = useState('');
+  const [description, setDescription] = useState('');
+  const [viewers, setViewers] = useState('');
+  const [reviewers, setReviewers] = useState('');
+  const [authors, setAuthors] = useState('');
+  const [type, setType] = useState('');
+  const [category, setCategory] = useState('');
+  const [department, setDepartment] = useState('');
+  const [compliance, setCompliance] = useState('');
+  const [confidentiality, setConfidentiality] = useState<'Public' | 'Private' | 'Confidential' | ''>('');
+  const [priority, setPriority] = useState<'High' | 'Medium' | 'Low' | ''>('');
+  const [document, setDocument] = useState<File | null>(null);
+  const [attachment, setAttachment] = useState<File | null>(null);
+
+  const showToast = (title: string, description: string, variant: 'default' | 'destructive' = 'default') => {
+    // You can implement your own toast notification here
+    console.log(`${variant === 'destructive' ? 'ERROR' : 'SUCCESS'}: ${title} - ${description}`);
+    alert(`${title}\n${description}`);
+  };
+
+  const handleSubmit = async () => {
+    // Validate required fields
+    if (!policyName.trim()) {
+      showToast('Validation Error', 'Policy name is required', 'destructive');
+      return;
+    }
+
+    if (!type || !category || !department || !compliance || !confidentiality || !priority) {
+      showToast('Validation Error', 'Please fill in all required fields', 'destructive');
+      return;
+    }
+
+    setIsLoading(true);
+
+    try {
+      // Create the policy
+      const response = await Requests.PolicyManagement.createPolicy({
+        title: policyName,
+        description: description || '',
+        type,
+        category,
+        department,
+        compliance,
+        confidentiality: confidentiality as 'Public' | 'Private' | 'Confidential',
+        priority: priority as 'High' | 'Medium' | 'Low',
+      });
+
+      if (!response.success || !response.data) {
+        throw new Error('Failed to create policy');
+      }
+
+      const createdPolicy = response.data;
+
+      // Upload document as a release if provided
+      if (document) {
+        const releaseFormData = new FormData();
+        releaseFormData.append('document', document);
+        
+        const releaseResponse = await Requests.PolicyManagement.addPolicyRelease(
+          createdPolicy.id,
+          releaseFormData
+        );
+
+        if (!releaseResponse.success) {
+          console.error('Failed to upload document');
+          showToast('Warning', 'Policy created but document upload failed', 'destructive');
+        }
+      }
+
+      // Upload attachment if provided
+      if (attachment) {
+        const attachmentFormData = new FormData();
+        attachmentFormData.append('document', attachment);
+        
+        const attachmentResponse = await Requests.PolicyManagement.addPolicyAttachment(
+          createdPolicy.id,
+          attachmentFormData
+        );
+
+        if (!attachmentResponse.success) {
+          console.error('Failed to upload attachment');
+          showToast('Warning', 'Policy created but attachment upload failed', 'destructive');
+        }
+      }
+
+      showToast('Success', 'Policy created successfully');
+
+      // Call callback if provided
+      onPolicyCreated?.();
+
+      // Reset form and close modal
+      handleCancel();
+    } catch (error) {
+      console.error('Error creating policy:', error);
+      showToast(
+        'Error',
+        error instanceof Error ? error.message : 'Failed to create policy',
+        'destructive'
+      );
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const handleCancel = () => {
+    setPolicyName('');
+    setDescription('');
+    setViewers('');
+    setReviewers('');
+    setAuthors('');
+    setType('');
+    setCategory('');
+    setDepartment('');
+    setCompliance('');
+    setConfidentiality('');
+    setPriority('');
+    setDocument(null);
+    setAttachment(null);
+    onOpenChange(false);
+  };
+
+  return (
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogContent className="max-w-2xl bg-white p-8 max-h-[90vh] overflow-y-auto">
+        <DialogHeader className="pb-4 border-b">
+          <DialogTitle className="text-xl font-bold">Create Policy</DialogTitle>
+        </DialogHeader>
+
+        <div className="space-y-3 py-4">
+          {/* Policy Name */}
+          <div className="space-y-1.5">
+            <Label htmlFor="policyName" className="text-xs font-medium text-gray-700">
+              Policy Name <span className="text-red-500">*</span>
+            </Label>
+            <Input
+              id="policyName"
+              placeholder="e.g. Data Protection and Privacy Policy"
+              value={policyName}
+              onChange={(e) => setPolicyName(e.target.value)}
+              className="w-full h-9 text-sm"
+              disabled={isLoading}
+            />
+          </div>
+
+          {/* Description */}
+          <div className="space-y-1.5">
+            <Label htmlFor="description" className="text-xs font-medium text-gray-700">
+              Description
+            </Label>
+            <Input
+              id="description"
+              placeholder="Brief description of the policy"
+              value={description}
+              onChange={(e) => setDescription(e.target.value)}
+              className="w-full h-9 text-sm"
+              disabled={isLoading}
+            />
+          </div>
+
+          {/* Viewers */}
+          <div className="space-y-1.5">
+            <Label htmlFor="viewers" className="text-xs font-medium text-gray-700">
+              Viewers
+            </Label>
+            <Select value={viewers} onValueChange={setViewers} disabled={isLoading}>
+              <SelectTrigger className="w-full h-9 text-sm bg-white">
+                <SelectValue placeholder="Select Viewers" />
+              </SelectTrigger>
+              <SelectContent className="bg-white">
+                <SelectItem value="all">All Users</SelectItem>
+                <SelectItem value="department">Department Only</SelectItem>
+                <SelectItem value="specific">Specific Users</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+
+          {/* Reviewers */}
+          <div className="space-y-1.5">
+            <Label htmlFor="reviewers" className="text-xs font-medium text-gray-700">
+              Reviewers
+            </Label>
+            <Select value={reviewers} onValueChange={setReviewers} disabled={isLoading}>
+              <SelectTrigger className="w-full h-9 text-sm bg-white">
+                <SelectValue placeholder="Select Reviewers" />
+              </SelectTrigger>
+              <SelectContent className="bg-white">
+                <SelectItem value="manager">Manager</SelectItem>
+                <SelectItem value="compliance">Compliance Team</SelectItem>
+                <SelectItem value="legal">Legal Team</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+
+          {/* Authors */}
+          <div className="space-y-1.5">
+            <Label htmlFor="authors" className="text-xs font-medium text-gray-700">
+              Authors
+            </Label>
+            <Select value={authors} onValueChange={setAuthors} disabled={isLoading}>
+              <SelectTrigger className="w-full h-9 text-sm bg-white">
+                <SelectValue placeholder="Select Authors" />
+              </SelectTrigger>
+              <SelectContent className="bg-white">
+                <SelectItem value="hr">HR Department</SelectItem>
+                <SelectItem value="it">IT Department</SelectItem>
+                <SelectItem value="finance">Finance Department</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+
+          {/* Type and Category */}
+          <div className="grid grid-cols-2 gap-3">
+            <div className="space-y-1.5">
+              <Label htmlFor="type" className="text-xs font-medium text-gray-700">
+                Type <span className="text-red-500">*</span>
+              </Label>
+              <Select value={type} onValueChange={setType} disabled={isLoading}>
+                <SelectTrigger className="w-full h-9 text-sm bg-white">
+                  <SelectValue placeholder="Select Type" />
+                </SelectTrigger>
+                <SelectContent className="bg-white">
+                  <SelectItem value="policy">Policy</SelectItem>
+                  <SelectItem value="procedure">Procedure</SelectItem>
+                  <SelectItem value="guideline">Guideline</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+
+            <div className="space-y-1.5">
+              <Label htmlFor="category" className="text-xs font-medium text-gray-700">
+                Category <span className="text-red-500">*</span>
+              </Label>
+              <Select value={category} onValueChange={setCategory} disabled={isLoading}>
+                <SelectTrigger className="w-full h-9 text-sm bg-white">
+                  <SelectValue placeholder="Select Category" />
+                </SelectTrigger>
+                <SelectContent className="bg-white">
+                  <SelectItem value="it">IT Security</SelectItem>
+                  <SelectItem value="hr">HR</SelectItem>
+                  <SelectItem value="finance">Finance</SelectItem>
+                  <SelectItem value="compliance">Compliance</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+          </div>
+
+          {/* Department and Compliance */}
+          <div className="grid grid-cols-2 gap-3">
+            <div className="space-y-1.5">
+              <Label htmlFor="department" className="text-xs font-medium text-gray-700">
+                Department <span className="text-red-500">*</span>
+              </Label>
+              <Select value={department} onValueChange={setDepartment} disabled={isLoading}>
+                <SelectTrigger className="w-full h-9 text-sm bg-white">
+                  <SelectValue placeholder="Select Department" />
+                </SelectTrigger>
+                <SelectContent className="bg-white">
+                  <SelectItem value="hr">HR Department</SelectItem>
+                  <SelectItem value="it">IT Department</SelectItem>
+                  <SelectItem value="finance">Finance Department</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+
+            <div className="space-y-1.5">
+              <Label htmlFor="compliance" className="text-xs font-medium text-gray-700">
+                Compliance <span className="text-red-500">*</span>
+              </Label>
+              <Select value={compliance} onValueChange={setCompliance} disabled={isLoading}>
+                <SelectTrigger className="w-full h-9 text-sm bg-white">
+                  <SelectValue placeholder="Select Compliance" />
+                </SelectTrigger>
+                <SelectContent className="bg-white">
+                  <SelectItem value="gdpr">GDPR</SelectItem>
+                  <SelectItem value="iso">ISO 27001</SelectItem>
+                  <SelectItem value="sox">SOX</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+          </div>
+
+          {/* Confidentiality and Priority */}
+          <div className="grid grid-cols-2 gap-3">
+            <div className="space-y-1.5">
+              <Label htmlFor="confidentiality" className="text-xs font-medium text-gray-700">
+                Confidentiality <span className="text-red-500">*</span>
+              </Label>
+              <Select value={confidentiality} onValueChange={(val) => setConfidentiality(val as 'Public' | 'Private' | 'Confidential')} disabled={isLoading}>
+                <SelectTrigger className="w-full h-9 text-sm bg-white">
+                  <SelectValue placeholder="Select Confidentiality" />
+                </SelectTrigger>
+                <SelectContent className="bg-white">
+                  <SelectItem value="Public">Public</SelectItem>
+                  <SelectItem value="Private">Internal</SelectItem>
+                  <SelectItem value="Confidential">Confidential</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+
+            <div className="space-y-1.5">
+              <Label htmlFor="priority" className="text-xs font-medium text-gray-700">
+                Priority <span className="text-red-500">*</span>
+              </Label>
+              <Select value={priority} onValueChange={(val) => setPriority(val as 'High' | 'Medium' | 'Low')} disabled={isLoading}>
+                <SelectTrigger className="w-full h-9 text-sm bg-white">
+                  <SelectValue placeholder="Select Priority" />
+                </SelectTrigger>
+                <SelectContent className="bg-white">
+                  <SelectItem value="Low">Low</SelectItem>
+                  <SelectItem value="Medium">Medium</SelectItem>
+                  <SelectItem value="High">High</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+          </div>
+
+          {/* Upload Document */}
+          <div className="space-y-1.5">
+            <Label htmlFor="document" className="text-xs font-medium text-gray-700">
+              Upload Document
+            </Label>
+            <FileUpload
+              onFileSelected={(file) => setDocument(file)}
+              accept=".pdf,.doc,.docx,.txt"
+              placeholder="Upload documents, logs, or screenshots"
+              fileName={document?.name}
+              className="p-3"
+            />
+          </div>
+
+          {/* Upload Attachments */}
+          <div className="space-y-1.5">
+            <Label htmlFor="attachments" className="text-xs font-medium text-gray-700">
+              Upload Attachments
+            </Label>
+            <FileUpload
+              onFileSelected={(file) => setAttachment(file)}
+              accept="*"
+              placeholder="Upload Attachment"
+              fileName={attachment?.name}
+              className="p-3"
+            />
+          </div>
+        </div>
+
+        {/* Footer Actions */}
+        <div className="flex justify-end gap-2 pt-4 border-t mt-4">
+          <Button
+            variant="outline"
+            onClick={handleCancel}
+            className="px-4 h-9 text-sm"
+            disabled={isLoading}
+          >
+            Cancel
+          </Button>
+          <Button
+            onClick={handleSubmit}
+            className="px-4 h-9 text-sm bg-teal-600 hover:bg-teal-700 text-white"
+            disabled={isLoading}
+          >
+            {isLoading ? 'Creating...' : 'Save'}
+          </Button>
+        </div>
+      </DialogContent>
+    </Dialog>
+  );
+}

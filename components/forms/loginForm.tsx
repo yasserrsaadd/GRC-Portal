@@ -1,6 +1,5 @@
 'use client';
 
-import { useAuthStore } from '@/lib/stores/authStore';
 import { AnimatePresence, motion, type Variants } from 'framer-motion';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -8,6 +7,7 @@ import { useRouter } from 'next/navigation';
 import type React from 'react';
 import { useEffect, useState } from 'react';
 import { FaRegEye, FaRegEyeSlash } from 'react-icons/fa';
+import { useAuthStore } from '@/lib/stores/authStore';
 import { Button } from '../ui/button';
 
 export default function LoginForm() {

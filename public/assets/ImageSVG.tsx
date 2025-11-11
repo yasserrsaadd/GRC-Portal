@@ -2104,3 +2104,27 @@ export const ArrowCircleIcon = ({ className= '', color =  '', size = '1em'}: { c
     </svg>
   );
 };
+import aiIcon from './images/ai-new-icon.png';
+export const NewAiIcon = ()=> {
+
+  return <img src={aiIcon.src} alt="aiIcon" width={30} height={20} />
+}
+
+export const AiSendIcon = ({color = '#BFBFBF'})=>(
+  <svg width="20" height="20" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path
+      d="M2.89344 7.88926L4.81854 3.28455C5.68214 1.21889 7.14813 1.19544 8.07734 3.23243L10.1487 7.77323C11.5425 10.8287 10.4608 12.1017 7.75162 10.6061L6.93649 10.1543C6.72919 10.0401 6.38837 10.0455 6.18482 10.1663L5.37989 10.6441C2.71995 12.2255 1.59796 10.9824 2.89344 7.88926Z"
+      stroke={color}
+      strokeWidth="1.24"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+    <path
+      d="M6.55469 10.0059L6.50855 7.12118"
+      stroke={color}
+      strokeWidth="1.24"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  </svg>
+)

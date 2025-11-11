@@ -1,4 +1,4 @@
-import { AuditEntity } from "./types";
+import type { AuditEntity } from "./types";
 
 // Mock data - will be replaced with API data later
 export const mockAuditData: AuditEntity[] = [

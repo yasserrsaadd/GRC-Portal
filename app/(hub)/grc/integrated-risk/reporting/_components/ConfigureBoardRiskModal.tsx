@@ -1,5 +1,7 @@
 'use client';
 
+import { Download, Eye, FileStack, FileText, Presentation, X } from 'lucide-react';
+import React, { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
 import {
@@ -10,8 +12,6 @@ import {
 } from '@/components/ui/dialog';
 import { Label } from '@/components/ui/label';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
-import { Download, Eye, FileStack, FileText, Presentation, X } from 'lucide-react';
-import React, { useState } from 'react';
 
 interface ConfigureBoardRiskModalProps {
   open: boolean;

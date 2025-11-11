@@ -1,5 +1,5 @@
 import * as XLSX from 'xlsx';
-import { AuditEntity } from './types';
+import type { AuditEntity } from './types';
 
 export function exportToExcel(data: AuditEntity[], filename: string = 'Audit_Universe_Export') {
   // Transform data for Excel

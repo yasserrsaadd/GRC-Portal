@@ -1,5 +1,5 @@
-import { supplierFormSchema } from "@/lib/validations/suppliers";
 import { describe, expect, test } from "@jest/globals";
+import { supplierFormSchema } from "@/lib/validations/suppliers";
 
 describe("supplierFormSchema validation", () => {
   test("accepts valid data", () => {

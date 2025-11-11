@@ -1,3 +1,4 @@
+import { MODULE_URLS } from '@/lib/constants/moduleUrls';
 import {
   AntiGreenwashingHomeIcon,
   BoardGovernanceHomeIcon,
@@ -20,16 +21,16 @@ import {
   SupplyChainHomeIcon
 } from '@/public/assets/launchPadIcons';
 import type React from 'react';
+import { useState } from 'react';
+import { BiSolidTimeFive } from 'react-icons/bi';
+import { BsClipboardDataFill } from 'react-icons/bs';
 import { FaClipboardCheck } from 'react-icons/fa';
 import { FiGlobe } from "react-icons/fi";
 import { IoMdStar, IoMdStarOutline } from 'react-icons/io';
 import { LuShieldCheck } from "react-icons/lu";
+import { MdPolicy } from 'react-icons/md';
 import { SlLayers } from "react-icons/sl";
 import ModulCard from '../ModulCard/ModulCard';
-import { useState } from 'react';
-import { BsClipboardDataFill } from 'react-icons/bs';
-import { BiSolidTimeFive } from 'react-icons/bi';
-import { MdPolicy } from 'react-icons/md';
 
 
 interface LaunchPadModulesProps {
@@ -72,7 +73,7 @@ const modulesData = [
     icon: <IntegratedRiskHomeIcon />,
     category: ["Module", "GRC"],
     fullCategoryNames: ["Module", "GRC"],
-    link: "/grc/integrated-risk",
+    link: MODULE_URLS.INTEGRATED_RISK,
     own: true
   },
   {
@@ -92,7 +93,7 @@ const modulesData = [
     icon: <BoardGovernanceHomeIcon />,
     category: ["Module", "GRC"],
     fullCategoryNames: ["Module", "GRC"],
-    link: "",
+    link: "grc/board-governance",
     own: true
   },
   {
@@ -103,7 +104,7 @@ const modulesData = [
     // icon: <CSRDReadinessHomeIcon />,
     category: ["Module", "GRC"],
     fullCategoryNames: ["Module", "GRC"],
-    link: "",
+    link: MODULE_URLS.REGULATORY_READINESS,
     own: false
   },
   {
@@ -113,7 +114,7 @@ const modulesData = [
     icon: <AntiGreenwashingHomeIcon />,
     category: ["Module", "GRC"],
     fullCategoryNames: ["Module", "GRC"],
-    link: "",
+    link: MODULE_URLS.ANTI_GREENWASHING,
     own: true
   },
   {
@@ -123,7 +124,7 @@ const modulesData = [
     icon: <ESGDueDiligenceHomeIcon />,
     category: ["Module", "GRC"],
     fullCategoryNames: ["Module", "GRC"],
-    link: "",
+    link: MODULE_URLS.DUE_DILIGENCE,
     own: false
   },
   {
@@ -133,7 +134,7 @@ const modulesData = [
     icon: <EmissionsCalculationHomeIcon />,
     category: ["Module", "Sustainability"],
     fullCategoryNames: ["Module", "Sustainability"],
-    link: "",
+    link: MODULE_URLS.EMISSIONS_CALCULATION,
     own: true
   },
   {
@@ -143,7 +144,7 @@ const modulesData = [
     icon: <ConnectorsHomeIcon />,
     category: ["Module", "Sustainability"],
     fullCategoryNames: ["Module", "Sustainability"],
-    link: "",
+    link: MODULE_URLS.SCOPE3_CONNECT,
     own: false
   },
   {
@@ -153,7 +154,7 @@ const modulesData = [
     icon: <DecarbonisationHomeIcon />,
     category: ["Module", "Sustainability"],
     fullCategoryNames: ["Module", "Sustainability"],
-    link: "",
+    link: MODULE_URLS.DECARBONISATION,
     own: true
   },
   {
@@ -163,7 +164,7 @@ const modulesData = [
     icon: <FinancedEmissionsHomeIcon />,
     category: ["Module", "Sustainability"],
     fullCategoryNames: ["Module", "Sustainability"],
-    link: "",
+    link: MODULE_URLS.FINANCED_EMISSIONS,
     own: false
   },
   {
@@ -173,7 +174,7 @@ const modulesData = [
     icon: <GreenSightHomeIcon />,
     category: ["Module", "Sustainability"],
     fullCategoryNames: ["Module", "Sustainability"],
-    link: "",
+    link: MODULE_URLS.SUSTAIN_360,
     own: true
   },
   {
@@ -183,7 +184,7 @@ const modulesData = [
     icon: <StakeholderEngagementHomeIcon />,
     category: ["Module", "Sustainability"],
     fullCategoryNames: ["Module", "Sustainability"],
-    link: "/Insights-reporting/materiality-assessment",
+    link: MODULE_URLS.STAKEHOLDER_ENGAGEMENT,
     own: false
   },
   {
@@ -193,7 +194,7 @@ const modulesData = [
     icon: <DoubleMaterialityHomeIcon />,
     category: ["Module", "Sustainability"],
     fullCategoryNames: ["Module", "Sustainability"],
-    link: "",
+    link: MODULE_URLS.MATERIALITY_ASSESSMENT,
     own: true
   },
   {
@@ -203,7 +204,7 @@ const modulesData = [
     icon: <NewIssbReportingSuiteIcon />,
     category: ["Module", "Sustainability"],
     fullCategoryNames: ["Module", "Sustainability"],
-    link: "",
+    link: MODULE_URLS.ESG_REPORTING_SUITE,
     own: false
   },
   {
@@ -213,7 +214,7 @@ const modulesData = [
     icon: <SDGAlignmentHomeIcon />,
     category: ["Module", "Sustainability"],
     fullCategoryNames: ["Module", "Sustainability"],
-    link: "",
+    link: MODULE_URLS.SDG_IMPACT,
     own: true
   },
   {
@@ -223,7 +224,7 @@ const modulesData = [
     icon: <FinanceGuardIcon />,
     category: ["Module", "Sustainability"],
     fullCategoryNames: ["Module", "Sustainability"],
-    link: "",
+    link: MODULE_URLS.FINANCE_GUARD,
     own: false
   },
   {
@@ -243,7 +244,7 @@ const modulesData = [
     icon: <SupplyChainHomeIcon />,
     category: ["Module", "Supply"],
     fullCategoryNames: ["Module", "Supply & Resilience"],
-    link: "/grc/sustainable-supply-chain",
+    link: MODULE_URLS.SUSTAINABLE_SUPPLY_CHAIN,
     own: false
   },
   {
@@ -253,7 +254,7 @@ const modulesData = [
     icon: <ChainSightIcon />,
     category: ["Module", "Supply"],
     fullCategoryNames: ["Module", "Supply & Resilience"],
-    link: "",
+    link: MODULE_URLS.CHAIN_SIGHT,
     own: true
   },
   {
@@ -261,9 +262,9 @@ const modulesData = [
     title: "DocVault",
     subtitle: "Document vault & procedures",
     icon: <DocVaultHomeIcon />,
-    category: ["Module", "Supply"],
-    fullCategoryNames: ["Module", "Supply & Resilience"],
-    link: "",
+    category: ["Module", "GRC"],
+    fullCategoryNames: ["Module", "GRC"],
+    link: MODULE_URLS.DOC_VAULT,
     own: false
   },
   {
@@ -273,7 +274,7 @@ const modulesData = [
     icon: <BsClipboardDataFill />,
     category: ["Module", "GRC"],
     fullCategoryNames: ["Module", "GRC"],
-    link: "/qaip-management",
+    link: MODULE_URLS.QAIP_MANAGEMENT,
     own: true
   },
   {
@@ -283,7 +284,7 @@ const modulesData = [
     icon: <BiSolidTimeFive />,
     category: ["Module", "GRC"],
     fullCategoryNames: ["Module", "GRC"],
-    link: "time-tracking",
+    link: MODULE_URLS.TIME_TRACKING,
     own: false
   },
   {
@@ -293,7 +294,7 @@ const modulesData = [
     icon: <MdPolicy />,
     category: ["Module", "GRC"],
     fullCategoryNames: ["Module", "GRC"],
-    link: "",
+    link: MODULE_URLS.POLICY_MANAGMENT,
     own: false
   },
 ];
@@ -313,14 +314,14 @@ const LaunchPadModules: React.FC<LaunchPadModulesProps> = ({ activeCategory, set
         <div className="flex gap-3 text-sm font-semibold">
           <button
             title="Own"
-            className={`flex items-center gap-2 px-3 py-2 rounded-full dark:border dark:border-border dark:hover:border-t-bg-lighter shadow-sm hover:shadow-md transition-all duration-200 cursor-pointer bg-gradient-to-t from-95% hover:from-50% ${filterOwn ? 'from-warning to-warning/40' : ' from-bg to-bg-light'}`}
+            className={`flex items-center gap-2 px-3 py-2 rounded-full border border-border-main shadow-sm hover:shadow-md transition-all duration-200 cursor-pointer bg-background ${filterOwn ? 'from-warning to-warning/40' : ' from-bg to-bg-light'}`}
             style={{
               fontWeight: 500
             }}
             onClick={() => setFilterOwn((value) => !value)}
           >
-            {filterOwn ? <IoMdStar className="text-xl text-white" /> : <IoMdStarOutline className="text-xl" />}
-            <span className={`font-semibold ${filterOwn ? 'text-white' : ''}`}>Own</span>
+            {filterOwn ? <IoMdStar className="text-xl text-warning" /> : <IoMdStarOutline className="text-xl" />}
+            <span className={`font-semibold ${filterOwn ? 'text-warning' : ''}`}>Own</span>
           </button>
 
           <button

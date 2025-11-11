@@ -1,5 +1,8 @@
 "use client"
 
+import { useEffect, useState } from "react";
+import { CiEdit } from "react-icons/ci";
+import { IoIosArrowDown } from "react-icons/io";
 import { Accordion } from "@/components/ui/accordion";
 import {
   DropdownMenu,
@@ -7,16 +10,13 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { Spinner } from "@/components/ui/spinner";
 import { useAlertActions } from '@/context/alert-context';
 import Requests from "@/lib/api";
 import type { AccordionDemoProps, Question, Section, Topic } from "@/lib/types/index";
-import { useEffect, useState } from "react";
-import { CiEdit } from "react-icons/ci";
-import { IoIosArrowDown } from "react-icons/io";
 import DisplayOptionsDropdown from "../MultiStepForm/DisplayOptionsDropdown";
 import { AccordionItemComponent } from "./AccordionItemComponent";
 import { ProgressBar } from "./ProgressBar";
-import { Spinner } from "@/components/ui/spinner";
 
 export default function AccordionDemo({ framework }: AccordionDemoProps) {
   const System = framework;
@@ -39,7 +39,7 @@ export default function AccordionDemo({ framework }: AccordionDemoProps) {
 
   const fetchData = async () => {
     try {
-      const report = await Requests.ISSB.createReport({ framework: System, limit: 1000 });
+      const report = await Requests.ISSB.createReport({ framework: System });
       const { sections, id } = report;
       setSections(sections);
       setReportId(id);
@@ -144,7 +144,7 @@ export default function AccordionDemo({ framework }: AccordionDemoProps) {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center h-screen">
+      <div className="flex items-center justify-center">
         <Spinner className="size-8" />
       </div>
     );
