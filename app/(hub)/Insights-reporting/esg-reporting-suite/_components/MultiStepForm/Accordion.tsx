@@ -39,7 +39,7 @@ export default function AccordionDemo({ framework }: AccordionDemoProps) {
 
   const fetchData = async () => {
     try {
-      const report = await Requests.ISSB.createReport({ framework: System, limit: 1000 });
+      const report = await Requests.ISSB.createReport({ framework: System });
       const { sections, id } = report;
       setSections(sections);
       setReportId(id);
@@ -144,7 +144,7 @@ export default function AccordionDemo({ framework }: AccordionDemoProps) {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center h-screen">
+      <div className="flex items-center justify-center">
         <Spinner className="size-8" />
       </div>
     );

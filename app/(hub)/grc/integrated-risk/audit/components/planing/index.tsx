@@ -3,10 +3,10 @@ import GlobalAccordion from "@/components/globalAccordion/GlobalAccordion";
 import { SimpleModal } from "@/components/SimpleModal";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Spinner } from "@/components/ui/spinner";
-import { useAlert } from "@/context/alert-context";
 import Requests from "@/lib/api";
 import type { Plan } from "@/lib/types/auditplanning.types";
 import usePlanningStore from "@/store/audit/planningStore";
+import useToggleStore from "@/store/sharedStore";
 import { Search } from "lucide-react";
 import { useEffect, useState } from "react";
 import { BsStars } from "react-icons/bs";
@@ -19,39 +19,87 @@ import EngagementsTable from "./engagements/EngagementsTable";
 
 
 export default function AuditPlanningPage() {
-  const { addAlert } = useAlert();
-  const { currentPlan, setCurrentPlan } = usePlanningStore()
+  const { currentPlan, setCurrentPlan, setIsPlanNull } = usePlanningStore()
+  const { isToggled } = useToggleStore()
 
-  const planId = 1
 
 
   const [plans, setPlans] = useState<Array<Plan>>([]);
 
   const [loading, setLoading] = useState(false);
 
-  const getUsers = async () => {
+  const createNewPlan = () => {
+    setCurrentPlan(
+      {
+        "name": "",
+        "period": "",
+        "summary": "",
+        "objectives": "",
+        "ftes": 0,
+        "work_days_per_fte": 0,
+        "hours_per_day": 0,
+        "non_audit_percent": 0,
+        "training_percent": 0,
+        "admin_percent": 0,
+        "planned_hours": 0,
+        "utilization_percent": 0,
+        "utilized_hours": 0,
+        "total_available_hours": 0,
+        "buffer_hours": 0,
+        "owner": {name: '',id: ''},
+        id: '',
+      }
+    );
+  };
+
+  const getPlans = async () => {
     setLoading(true);
     try {
       const res = await Requests.Audit.generalGet('plans');
-      setPlans(res.plans);
-      setCurrentPlan(res.plans[0]);
+      console.log("🚀 ~ getPlans ~ res:", res)
+      if(res.plans.length > 0){
+        setPlans(res.plans);
+        setCurrentPlan(res.plans[0]);
+
+      }else {
+        setIsPlanNull();
+        setCurrentPlan(
+          {
+            "name": "",
+            "period": "",
+            "summary": "",
+            "objectives": "",
+            "ftes": 0,
+            "work_days_per_fte": 0,
+            "hours_per_day": 0,
+            "non_audit_percent": 0,
+            "training_percent": 0,
+            "admin_percent": 0,
+            "planned_hours": 0,
+            "utilization_percent": 0,
+            "utilized_hours": 0,
+            "total_available_hours": 0,
+            "buffer_hours": 0,
+            "owner": {name: '',id: ''},
+            id: '',
+        }
+        );
+      }
     } catch (er) {
-      addAlert({
-        title: "An error occurred. Please try again." + er,
-        type: "error",
-        duration: 5000,
-      })
+      // addAlert({
+      //   title: "An error occurred. Please try again." + er,
+      //   type: "error",
+      //   duration: 5000,
+      // })
     } finally {
       setLoading(false);
     }
   };
 
-  // INSERT_YOUR_CODE
-
   useEffect(() => {
-    getUsers();
+    getPlans();
     // eslint-disable-next-line
-  }, []);
+  }, [isToggled]);
 
 
 
@@ -118,9 +166,10 @@ export default function AuditPlanningPage() {
 
             <div className="flex items-center gap-2">
               <SimpleModal leftIcon={<BsStars size={20} />} aiDesign buttonName={"AI Insights"}>
-                <AiPlanningInsight planId={planId} refetchData={() => { }} />
+                <AiPlanningInsight />
               </SimpleModal>
               <Button className="bg-bg-1 border-2 border-border-muted">Duplicate Plan</Button>
+              <Button onClick={createNewPlan} className="bg-bg-1 border-2 border-border-muted">New Plan</Button>
 
             </div>
           </div>
@@ -133,7 +182,7 @@ export default function AuditPlanningPage() {
             <CapacityPlanning />
 
 
-            <EngagementsTable planId={planId} />
+            <EngagementsTable />
 
 
             <GlobalAccordion leftIcon={<FaRegCheckSquare size={20} />} withBorder="border-2 border-border-strong rounded-xl p-2 " title="Quality Control Checklist">

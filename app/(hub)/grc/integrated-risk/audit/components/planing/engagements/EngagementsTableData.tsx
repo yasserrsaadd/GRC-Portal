@@ -11,7 +11,6 @@ import { useEffect, useState } from "react";
 
 
 import useToggleStore from "@/store/sharedStore";
-import EngagementDetails from "./EngagementDetails";
 
 const EngagementsTableData = () => {
     const { isToggled } = useToggleStore();
@@ -20,7 +19,6 @@ const EngagementsTableData = () => {
 
     const [data, setData] = useState<any[]>([]);
     const [loading, setLoading] = useState(false);
-    const [error, setError] = useState<string | null>(null);
 
 
     const PAGE_SIZE = 7;
@@ -30,10 +28,12 @@ const EngagementsTableData = () => {
     const [currentCursor, setCurrentCursor] = useState<string | null>(null);
     const [nextCursor, setNextCursor] = useState<string | null>(null);
     const [previousCursors, setPreviousCursors] = useState<string[]>([]);
-    const [showNewDialog, setShowNewDialog] = useState(false);
+
+    
     const [dialogType, setDialogType] = useState(''); // 'view' | 'edit' | 'duplicate' | 'delete'
+    const [showNewDialog, setShowNewDialog] = useState(false);
 
-
+    
     const [engagementData, setEngagementData] = useState<any>(null);
 
 
@@ -42,7 +42,6 @@ const EngagementsTableData = () => {
 
     const fetchData = async (cursor: string | null = null) => {
         try {
-            setError(null);
             setLoading(true);
             const res = await Requests.Audit.generalGet(
                 `engagements?plan_id=${plandId}&limit=${PAGE_SIZE}${cursor ? `&cursor=${cursor}` : ""}`
@@ -52,12 +51,11 @@ const EngagementsTableData = () => {
             setNextCursor(res.pagination?.next_cursor || null);
 
         } catch (err: any) {
-            setError(err.response?.data?.message || "Failed to fetch data");
-            addAlert?.({
-                type: 'error',
-                title: 'Error',
-                description: 'An error occurred while fetching engagements. Please try again.',
-            });
+            // addAlert?.({
+            //     type: 'error',
+            //     title: 'Error',
+            //     description: 'An error occurred while fetching engagements. Please try again.',
+            // });
         } finally {
             setLoading(false);
         }
@@ -105,12 +103,10 @@ const EngagementsTableData = () => {
                             {dialogType === 'delete' && 'Delete Engagement'}
                         </DialogTitle>
                         <DialogDescription>
-                            {dialogType === 'view' && <EngagementDetails engagement={engagementData} />}
                             {
                                 dialogType === 'duplicate' &&
                                 <>Are you sure you want to duplicate the engagement <b>{engagementData?.name}</b>?</>
                             }
-                            {dialogType === 'edit' && 'Edit Engagement'}
                         </DialogDescription>
                     </DialogHeader>
                     <DialogFooter>
@@ -144,8 +140,7 @@ const EngagementsTableData = () => {
             <Table>
                 <TableHeader className="sticky top-0 ">
                     <TableRow className="bg-bg-4">
-                        <TableHead>Year</TableHead>
-                        <TableHead>Quarter</TableHead>
+                        <TableHead>Period</TableHead>
                         <TableHead>Engagement</TableHead>
                         <TableHead>Risk</TableHead>
                         <TableHead>Owner</TableHead>
@@ -159,9 +154,8 @@ const EngagementsTableData = () => {
                 <TableBody>
                     {data && data?.map(eng => (
                         <TableRow key={eng.id}>
-                            <TableCell>{eng.year}</TableCell>
-                            <TableCell>{eng.quarter}</TableCell>
-                            <TableCell>{eng.title}</TableCell>
+                            <TableCell>{eng.period}</TableCell>
+                            <TableCell>{eng.name}</TableCell>
                             <TableCell>
                                 <Badge className={
                                     eng.priority === 'Critical' ? 'bg-danger text-white' :
@@ -180,8 +174,18 @@ const EngagementsTableData = () => {
                             <TableCell >
                                 <TableActions
                                     actions={[
-                                        { label: <><Eye /> View Details</>, onClick: () => handleOpenDialog('view', eng) },
-                                        { label: <><Edit className="text-primary" /> Edit</>, onClick: () => handleOpenDialog('edit', eng) },
+                                        {
+                                            label: <><Eye /> View Details</>,
+                                            onClick: () => {
+                                                window.location.href = `/grc/integrated-risk/audit/update-view-engagements/${eng.id}?type=view`;
+                                            }
+                                        },
+                                        {
+                                            label: <><Edit className="text-primary" /> Edit</>,
+                                            onClick: () => {
+                                                window.location.href = `/grc/integrated-risk/audit/update-view-engagements/${eng.id}?type=edit`;
+                                            }
+                                        },
                                         {
                                             label: <><Copy className="text-text-muted" /> Duplicate</>,
                                             onClick: () => handleOpenDialog('duplicate', eng)
@@ -195,6 +199,13 @@ const EngagementsTableData = () => {
                             </TableCell>
                         </TableRow>
                     ))}
+                    {data.length === 0 && (
+                        <TableRow>
+                            <TableCell colSpan={12} className="py-10 text-center text-sm">
+                                No engagements found.
+                             </TableCell>
+                        </TableRow>
+                    )}
                 </TableBody>
             </Table>
 

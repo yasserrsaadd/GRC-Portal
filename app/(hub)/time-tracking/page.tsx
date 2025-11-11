@@ -2,44 +2,56 @@
 import { useState } from 'react';
 import ManagerView from './_components/ManagerView';
 import MyView from './_components/MyView';
+import SuperAdminView from './_components/SuperAdminView';
+
+type ViewType = 'my' | 'manager' | 'superadmin';
 
 const Page = () => {
-  const [isManagerView, setIsManagerView] = useState(false);
+  const [activeView, setActiveView] = useState<ViewType>('my');
 
   return (
     <div className="p-6">
-      {/* Header with title and toggle */}
-      <div className="flex items-center justify-between">
+      <div className="flex items-center justify-between mb-6">
         <h1 className="text-xl md:text-3xl font-bold text-primary">Time Tracking</h1>
 
-        <div className="flex items-center gap-3">
-          <span
-            className={`text-sm whitespace-nowrap font-medium transition-colors ${!isManagerView ? 'text-primary' : 'text-gray-500'}`}
-          >
-            My View
-          </span>
+        <div className="flex items-center gap-2 p-1">
           <button
-            onClick={() => setIsManagerView(!isManagerView)}
-            className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 ${
-              isManagerView ? 'bg-primary' : 'bg-gray-300'
+            onClick={() => setActiveView('my')}
+            className={`px-4 py-2 text-sm font-medium rounded-md transition-all border border-border ${
+              activeView === 'my'
+                ? 'bg-primary text-white shadow-sm'
+                : 'bg-bg-light text-text-muted'
             }`}
           >
-            <span
-              className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${
-                isManagerView ? 'translate-x-6' : 'translate-x-1'
-              }`}
-            />
+            My View
           </button>
-          <span
-            className={`whitespace-nowrap text-sm font-medium transition-colors ${isManagerView ? 'text-primary' : 'text-gray-500'}`}
+          <button
+            onClick={() => setActiveView('manager')}
+            className={`px-4 py-2 text-sm font-medium rounded-md transition-all border border-border ${
+              activeView === 'manager'
+                ? 'bg-primary text-white shadow-sm'
+                : 'bg-bg-light text-text-muted'
+            }`}
           >
             Manager View
-          </span>
+          </button>
+          <button
+            onClick={() => setActiveView('superadmin')}
+            className={`px-4 py-2 text-sm font-medium rounded-md transition-all border border-border ${
+              activeView === 'superadmin'
+                ? 'bg-primary text-white shadow-sm'
+                : 'bg-bg-light text-text-muted'
+            }`}
+          >
+            Super Admin
+          </button>
         </div>
       </div>
 
-      {/* Conditional rendering of views */}
-      {isManagerView ? <ManagerView /> : <MyView />}
+      {/* Tabs */}
+      {activeView === 'my' && <MyView />}
+      {activeView === 'manager' && <ManagerView />}
+      {activeView === 'superadmin' && <SuperAdminView />}
     </div>
   );
 };

@@ -1,6 +1,7 @@
 import { AlertContainer } from '@/components/layout/alerts';
 import { PopupProvider } from '@/components/popup/PopupProvider';
 import { ThemeProvider } from '@/components/theme-provider';
+import { Toaster } from '@/components/ui/sonner';
 import { AuthProvider } from '@/context';
 import { AlertProvider } from '@/context/alert-context';
 import '@/styles/globals.css';
@@ -57,28 +58,13 @@ export const metadata: Metadata = {
 
 export default function layout({ children }: Props) {
   return (
-    <html lang="en" suppressHydrationWarning={true} data-lt-installed="true">
+    <html lang="en" suppressHydrationWarning>
       <head>
         <link rel="icon" href="/favicon.ico" sizes="16x16" />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         <link rel="apple-touch-icon" href="/favicon-96x96.png" />
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              (function() {
-                try {
-                  const theme = localStorage.getItem('portal-ui-theme') || 'light';
-                  document.documentElement.setAttribute('data-theme', theme);
-                  document.documentElement.style.colorScheme = theme;
-                } catch (e) {}
-              })();
-            `,
-          }}
-        />
       </head>
       <body
-        data-new-gr-c-s-check-loaded="8.931.0"
-        data-gr-ext-installed=""
         className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen bg-bg font-sans`}
       >
         <NextTopLoader
@@ -106,6 +92,7 @@ export default function layout({ children }: Props) {
           </AuthProvider>
           <AlertContainer />
         </AlertProvider>
+        <Toaster />
       </body>
     </html >
   );
