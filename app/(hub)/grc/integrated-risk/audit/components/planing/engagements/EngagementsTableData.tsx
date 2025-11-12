@@ -5,7 +5,7 @@ import { Spinner } from "@/components/ui/spinner";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { useAlert } from "@/context/alert-context";
 import Requests from "@/lib/api";
-import { ArrowLeft, ArrowRight, Copy, Edit, Eye, Trash } from "lucide-react";
+import { ArrowLeft, ArrowRight, Edit, Eye, Trash } from "lucide-react";
 import { useEffect, useState } from "react";
 
 
@@ -232,10 +232,10 @@ const EngagementsTableData = () => {
                                                 window.location.href = `/grc/integrated-risk/audit/update-view-engagements/${eng.id}?type=edit`;
                                             }
                                         },
-                                        {
-                                            label: <><Copy className="text-text-muted" /> Duplicate</>,
-                                            onClick: () => handleOpenDialog('duplicate', eng)
-                                        },
+                                        // {
+                                        //     label: <><Copy className="text-text-muted" /> Duplicate</>,
+                                        //     onClick: () => handleOpenDialog('duplicate', eng)
+                                        // },
                                         {
                                             label: <><Trash className="text-danger" /> Delete</>,
                                             onClick: () => handleOpenDialog('delete', eng)

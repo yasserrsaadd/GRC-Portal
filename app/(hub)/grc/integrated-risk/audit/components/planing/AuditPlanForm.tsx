@@ -3,7 +3,6 @@
 
 import { AiOutlineSave } from "react-icons/ai";
 import { BiFile } from "react-icons/bi";
-import { MdOutlineFileDownload } from "react-icons/md";
 
 import GlobalSelect from "@/components/globalSelect/GlobalSelect";
 import {
@@ -284,10 +283,10 @@ export function AuditPlanForm() {
                   <AiOutlineSave />
                   {currentPlan?.id !== '' ? 'Save' : 'Create Plan'} {loading == 'submit' && <Spinner />}
                 </Button>
-                <Button className="bg-bg-1 border gap-2 border-border-muted flex items-center text-primary">
+                {/* <Button className="bg-bg-1 border gap-2 border-border-muted flex items-center text-primary">
                 <MdOutlineFileDownload size={20}/>
                   Export
-                  </Button>
+                  </Button> */}
               </div>
             </>
           </div>
