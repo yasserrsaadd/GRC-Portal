@@ -21,6 +21,7 @@ import {
 } from '@/components/ui/table';
 import Requests from '@/lib/api';
 import { AlertCircle, CheckCircle, Clock, Download, Eye, FileText, Search } from 'lucide-react';
+import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 // import { CreatePolicyModal } from './_components/CreatePolicyModal';
 
@@ -98,11 +99,10 @@ interface StatCard {
 }
 
 const PolicyManagement = () => {
+  const router = useRouter();
   const [searchQuery, setSearchQuery] = useState('');
   const [filterStatus, setFilterStatus] = useState('All Policies');
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
-  const [selectedPolicyId, setSelectedPolicyId] = useState<number | null>(null);
-  const [isPolicyDetailsOpen, setIsPolicyDetailsOpen] = useState(false);
   const [policies, setPolicies] = useState<Policy[]>([]);
   const [overview, setOverview] = useState<Overview>({
     total_policies: 0,
@@ -262,13 +262,8 @@ const PolicyManagement = () => {
   });
 
   const handleViewPolicy = (policy: Policy) => {
-    setSelectedPolicyId(policy.id);
-    setIsPolicyDetailsOpen(true);
-  };
-
-  const handlePolicyDetailsChange = (open: boolean) => {
-    setIsPolicyDetailsOpen(open);
-    if (!open) setSelectedPolicyId(null);
+    // Navigate to policy details page with policy ID in search params
+    router.push(`/Document-Center/policy-management/details?id=${policy.id}`);
   };
 
   const handleDownloadPolicy = async (policy: Policy, e: React.MouseEvent<HTMLButtonElement>) => {
