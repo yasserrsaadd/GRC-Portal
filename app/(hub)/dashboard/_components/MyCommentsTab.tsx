@@ -18,7 +18,7 @@ export default function MyCommentsTab() {
     {
       id: '1',
       title: 'On: Renewable Energy Consumption Report',
-      description: 'Deployed Workcation (2d89f0c8 in master) to production',
+      description: 'Deployed Workcation (2d89f0c8 in master) to productio',
       date: 'Jan 2025',
       status: 'Needs Response',
     },
@@ -33,21 +33,21 @@ export default function MyCommentsTab() {
       id: '3',
       title: 'On: ESG Compliance Review',
       description: 'Please review the attached documentation',
-      date: 'Dec 2024',
+      date: 'Jan 2025',
       status: 'In Progress',
     },
     {
       id: '4',
       title: 'On: Sustainability Report',
       description: 'Critical issue requires immediate attention',
-      date: 'Dec 2024',
+      date: 'Jan 2025',
       status: 'In Progress',
     },
     {
       id: '5',
       title: 'On: Data Engine Update',
       description: 'Urgent: System update required',
-      date: 'Nov 2024',
+      date: 'Jan 2025',
       status: 'Urgent',
     },
   ];
@@ -55,15 +55,15 @@ export default function MyCommentsTab() {
   const getStatusColor = (status: Comment['status']) => {
     switch (status) {
       case 'Needs Response':
-        return 'bg-orange-500/20 text-orange-700 dark:text-orange-400';
+        return 'bg-warning text-foreground';
       case 'Resolved':
-        return 'bg-blue-500/20 text-blue-700 dark:text-blue-400';
+        return 'bg-success text-foreground';
       case 'In Progress':
-        return 'bg-blue-500/20 text-blue-700 dark:text-blue-400';
+        return 'bg-info text-foreground';
       case 'Urgent':
-        return 'bg-red-500/20 text-red-700 dark:text-red-400';
+        return 'bg-danger text-foreground';
       default:
-        return 'bg-gray-500/20 text-gray-700 dark:text-gray-400';
+        return 'bg-muted text-muted-foreground';
     }
   };
 
@@ -96,7 +96,7 @@ export default function MyCommentsTab() {
           .map((comment) => (
           <div
             key={comment.id}
-            className="flex items-start justify-between gap-4 p-4 rounded-md border-l-4 border-primary hover:bg-bg-3 transition-colors"
+            className="flex items-start justify-between gap-4 p-4 rounded-md border-l-4 border-primary hover:bg-bg-3 transition-colors bg-card"
           >
             <div className="flex-1 min-w-0">
               <h4 className="text-sm font-medium text-text mb-1">{comment.title}</h4>
@@ -104,7 +104,7 @@ export default function MyCommentsTab() {
               <p className="text-xs text-text-muted">{comment.date}</p>
             </div>
             <span
-              className={`px-3 py-1 text-xs font-medium rounded-full whitespace-nowrap ${getStatusColor(comment.status)}`}
+              className={`px-3 py-1 text-xs font-medium rounded-md whitespace-nowrap ${getStatusColor(comment.status)}`}
             >
               {comment.status}
             </span>
@@ -114,4 +114,3 @@ export default function MyCommentsTab() {
     </div>
   );
 }
-

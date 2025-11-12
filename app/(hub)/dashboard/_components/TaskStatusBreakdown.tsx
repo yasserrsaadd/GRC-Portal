@@ -8,10 +8,10 @@ interface TaskStatus {
 
 export default function TaskStatusBreakdown() {
   const statuses: TaskStatus[] = [
-    { label: 'Past Due', count: 11, color: '#F04438' },
-    { label: 'Incomplete', count: 15, color: '#D0D5DD' },
-    { label: 'Upcoming', count: 5, color: '#2489FF' },
-    { label: 'Finished', count: 9, color: '#11C28C' },
+    { label: 'Past Due', count: 11, color: 'var(--danger)' },
+    { label: 'Incomplete', count: 15, color: 'var(--text-subtle)' },
+    { label: 'Upcoming', count: 5, color: 'var(--info)' },
+    { label: 'Finished', count: 9, color: 'var(--success)' },
   ];
 
   const totalTasks = statuses.reduce((sum, status) => sum + status.count, 0);
@@ -56,7 +56,7 @@ export default function TaskStatusBreakdown() {
   };
 
   return (
-    <div className="rounded-xl border border-border bg-white p-6 shadow-sm">
+    <div className="rounded-xl border border-border bg-card p-6 shadow-sm">
       <h3 className="text-lg font-semibold text-text mb-6">Task Status Breakdown</h3>
 
       <div className="flex flex-col items-center justify-center">
@@ -68,7 +68,7 @@ export default function TaskStatusBreakdown() {
                 <path
                   key={index}
                   d={createArcPath(segment.startAngle, segment.endAngle, innerRadius, radius)}
-                  fill={segment.color}
+                  style={{ fill: segment.color }}
                 />
               );
             })}

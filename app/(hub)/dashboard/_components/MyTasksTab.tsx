@@ -81,7 +81,7 @@ export default function MyTasksTab() {
           .map((task) => (
           <div
             key={task.id}
-            className="flex items-start gap-3 p-3 rounded-md border-l-[3px] border-primary hover:bg-bg-3 transition-colors bg-white"
+            className="flex items-start gap-3 p-3 rounded-md border-l-[3px] border-primary hover:bg-bg-3 transition-colors bg-card"
           >
             <div className="flex-1 min-w-0">
               <div className="flex items-center gap-2 mb-1.5">
@@ -94,7 +94,7 @@ export default function MyTasksTab() {
               <div className="flex items-center gap-3">
                 <div className="flex-1 h-2 bg-bg-3 rounded-full overflow-hidden">
                   <div
-                    className="h-full bg-teal-500 rounded-full transition-all"
+                    className="h-full bg-primary rounded-full transition-all"
                     style={{ width: `${task.progress}%` }}
                   />
                 </div>

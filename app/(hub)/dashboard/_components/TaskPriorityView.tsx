@@ -129,15 +129,15 @@ export default function TaskPriorityView({ filterType = 'tasks' }: TaskPriorityV
   const getStatusColor = (status: Comment['status']) => {
     switch (status) {
       case 'Needs Response':
-        return 'bg-orange-500 text-white';
+        return 'bg-warning text-white rounded-md px-3 py-1.5 font-medium';
       case 'Resolved':
-        return 'bg-teal-200 text-teal-700';
+        return 'bg-success text-white rounded-md px-3 py-1.5 font-medium';
       case 'In Progress':
-        return 'bg-blue-500 text-white';
+        return 'bg-info text-white rounded-md px-3 py-1.5 font-medium';
       case 'Urgent':
-        return 'bg-red-500 text-white';
+        return 'bg-danger text-white rounded-md px-3 py-1.5 font-medium';
       default:
-        return 'bg-gray-500 text-white';
+        return 'bg-muted text-muted-foreground rounded-md px-3 py-1.5 font-medium';
     }
   };
 
@@ -181,7 +181,7 @@ export default function TaskPriorityView({ filterType = 'tasks' }: TaskPriorityV
             .map((comment) => (
             <div
               key={comment.id}
-              className="flex items-start justify-between gap-4 p-3 rounded-md border-l-[3px] border-primary hover:bg-bg-3 transition-colors bg-white"
+              className="flex items-start justify-between gap-4 p-3 rounded-md border-l-[3px] border-primary hover:bg-bg-3 transition-colors bg-card"
             >
               <div className="flex-1 min-w-0">
                 <h4 className="text-sm font-medium text-text mb-1">{comment.title}</h4>
@@ -212,11 +212,11 @@ export default function TaskPriorityView({ filterType = 'tasks' }: TaskPriorityV
           const getBorderColor = () => {
             switch (task.priority) {
               case 'past-due':
-                return 'border-red-500';
+                return 'border-danger';
               case 'upcoming':
-                return 'border-orange-500';
+                return 'border-warning';
               case 'future':
-                return 'border-blue-500';
+                return 'border-info';
               default:
                 return 'border-primary';
             }
@@ -224,7 +224,7 @@ export default function TaskPriorityView({ filterType = 'tasks' }: TaskPriorityV
 
           const getDueDateColor = () => {
             if (task.priority === 'past-due') {
-              return 'text-red-500';
+              return 'text-danger';
             }
             return 'text-text-muted';
           };
@@ -232,12 +232,12 @@ export default function TaskPriorityView({ filterType = 'tasks' }: TaskPriorityV
           return (
             <div
               key={task.id}
-              className={`flex items-center justify-between gap-4 p-3 rounded-md border-l-[3px] ${getBorderColor()} hover:bg-bg-3 transition-colors bg-white`}
+              className={`flex items-center justify-between gap-4 p-3 rounded-md border-l-[3px] ${getBorderColor()} hover:bg-bg-3 transition-colors bg-card`}
             >
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-2 mb-1.5">
                   <h4 className="text-sm font-medium text-text">{task.title}</h4>
-                  <span className="px-2 py-0.5 text-xs font-medium rounded-full bg-green-100 text-green-700 whitespace-nowrap">
+                  <span className="px-2 py-0.5 text-xs font-medium rounded-full bg-success-muted text-success whitespace-nowrap">
                     {task.category}
                   </span>
                 </div>
@@ -246,7 +246,7 @@ export default function TaskPriorityView({ filterType = 'tasks' }: TaskPriorityV
               <div className="flex flex-col items-end gap-1 min-w-[120px]">
                 <div className="w-full h-2 bg-bg-3 rounded-full overflow-hidden">
                   <div
-                    className="h-full bg-teal-500 rounded-full transition-all"
+                    className="h-full bg-primary rounded-full transition-all"
                     style={{ width: `${task.progress}%` }}
                   />
                 </div>
