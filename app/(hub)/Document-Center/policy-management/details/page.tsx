@@ -113,7 +113,7 @@ function PolicyDetailsContent() {
 
       {/* Tabs */}
       <Tabs value={currentTab} onValueChange={handleTabChange} className="w-full">
-        <TabsList className="grid w-full grid-cols-6 bg-background h-full border border-border-main p-1">
+        <TabsList className="grid w-full grid-cols-6 h-full border border-border-main p-1 gap-2">
           <TabsTrigger value="overview" className='data-[state=active]:bg-active-tabs dark:data-[state=active]:bg-active-tabs'>Overview</TabsTrigger>
           <TabsTrigger value="content" className='data-[state=active]:bg-active-tabs dark:data-[state=active]:bg-active-tabs'>Content & Sections</TabsTrigger>
           <TabsTrigger value="approval" className='data-[state=active]:bg-active-tabs dark:data-[state=active]:bg-active-tabs'>Approval History</TabsTrigger>
