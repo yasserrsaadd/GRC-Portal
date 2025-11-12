@@ -317,11 +317,13 @@ function LogTimeEntry() {
               </DialogHeader>
               <div className="">
                 <div className="space-y-2">
-                  <p className="font-medium mb-5 text-[13px]">
+                  <p className="font-medium mb-5 text-[13px] text-text-muted">
                     Create a one-off or reusable activity (e.g., "Client Workshop", "Dev
                     Debugging").
                   </p>
-                  <Label htmlFor="custom_activity">Activity Type Name</Label>
+                  <Label htmlFor="custom_activity" className="text-text-muted">
+                    Activity Type Name
+                  </Label>
                   <Input
                     id="custom_activity"
                     value={customActivityName}
@@ -343,7 +345,7 @@ function LogTimeEntry() {
                 </Button>
                 <Button
                   type="button"
-                  className="px-8 duration-300 transition-all hover:translate-y-0.5"
+                  className="px-8 duration-300 transition-all hover:translate-y-0.5 dark:text-white"
                   onClick={handleAddCustomActivity}
                 >
                   Add

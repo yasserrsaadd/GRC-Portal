@@ -1,387 +1,163 @@
-import Request from './request';
-import type { ApiResponse } from './request';
+import { Request } from './request';
 
-// API endpoint: https://apigetaway-staging.sustaingrc.com/policy-management
-const POLICY_API_BASE = '/policy-management';
-
-// Types for Policy Management
-export interface Policy {
-  id: number;
-  title: string;
-  description: string;
-  type: string;
-  category: string;
-  department: string;
-  compliance: string;
-  priority: 'High' | 'Medium' | 'Low';
-  confidentiality: 'Public' | 'Private' | 'Confidential';
-  review_period?: number;
-  status?: string;
-  owner?: string;
-  next_review?: string;
-  last_updated?: string;
-  version?: string;
-  authors?: User[];
-  reviewers?: User[];
-  viewers?: User[];
-  attachments?: Attachment[];
-  related_policies?: Policy[];
-  active_release?: Release;
-}
-
-export interface Release {
-  id: string;
-  policy_id: number;
-  version: string;
-  document_url?: string;
-  content?: string;
-  status: 'Draft' | 'Under Review' | 'Approved' | 'Active' | 'Rejected';
-  created_at: string;
-  updated_at: string;
-  submitted_at?: string;
-  approved_at?: string;
-  activated_at?: string;
-  rejected_at?: string;
-  comments?: Comment[];
-}
-
-export interface Comment {
-  id: string;
-  release_id: string;
-  line: number;
-  type: 'Issue' | 'Suggestion' | 'Question';
-  priority: 'High' | 'Medium' | 'Low';
-  content: string;
-  author: User;
-  created_at: string;
-}
-
-export interface User {
-  id: number;
-  name: string;
-  email: string;
-  role?: string;
-  department?: string;
-}
-
-export interface Attachment {
-  id: string;
-  name: string;
-  document_url: string;
-  size: number;
-  uploaded_at: string;
-}
-
-export interface CompareResult {
-  outgoing_release: Release;
-  incoming_release: Release;
-  differences: {
-    added: string[];
-    removed: string[];
-    modified: string[];
-  };
-}
-
-// Policy Management API Service
-export class PolicyManagementAPI {
+export class PolicyManagement {
   // ============= POLICIES =============
-  
-  /**
-   * Get all policies
-   * GET /policies
-   */
-  static async getPolicies(): Promise<ApiResponse<Policy[]>> {
-    return Request.get<Policy[]>(`${POLICY_API_BASE}/policies`);
+  async getPolicies() {
+    const response = await Request.get('/policy-management/policies');
+    return response;
   }
 
-  /**
-   * Get a specific policy by ID
-   * GET /policies/:id
-   */
-  static async getPolicy(policyId: number): Promise<ApiResponse<Policy>> {
-    return Request.get<Policy>(`${POLICY_API_BASE}/policies/${policyId}`);
+  async getPolicy(policyId: number) {
+    const response = await Request.get(`/policy-management/policies/${policyId}`);
+    return response.data?.policy || null;
   }
 
-  /**
-   * Create a new policy
-   * POST /policies
-   */
-   async createPolicy(data: {
+  async createPolicy({title, description, type, category, department, compliance, priority, confidentiality}: {
     title: string;
     description: string;
     type: string;
     category: string;
     department: string;
     compliance: string;
-    priority: 'High' | 'Medium' | 'Low';
-    confidentiality: 'Public' | 'Private' | 'Confidential';
-  }): Promise<ApiResponse<Policy>> {
-    return Request.post<Policy>(`${POLICY_API_BASE}/policies`, data);
+    priority: string;
+    confidentiality: string;
+  }) {
+  const response = await Request.post('/policy-management/policies', {
+    title,
+    description,
+    type,
+    category,
+    department,
+    compliance,
+    priority,
+    confidentiality,
+  });
+    return response;
   }
 
-  /**
-   * Update a policy
-   * PATCH /policies/:id
-   */
-  static async updatePolicy(
-    policyId: number,
-    data: Partial<Policy>
-  ): Promise<ApiResponse<Policy>> {
-    return Request.patch<Policy>(`${POLICY_API_BASE}/policies/${policyId}`, data);
+  async updatePolicy(policyId: number, data: Record<string, any>) {
+    const response = await Request.patch(`/policy-management/policies/${policyId}`, data);
+    return response;
   }
 
   // ============= RELEASES =============
-
-  /**
-   * Get all releases for a policy
-   * GET /policies/:id/releases
-   */
-  static async getPolicyReleases(policyId: number): Promise<ApiResponse<Release[]>> {
-    return Request.get<Release[]>(`${POLICY_API_BASE}/policies/${policyId}/releases`);
+  async getPolicyReleases(policyId: number) {
+    const response = await Request.get(`/policy-management/policies/${policyId}/releases`);
+    return response;
   }
 
-  /**
-   * Add a new release to a policy
-   * POST /policies/:id/releases (FormData with document file)
-   */
-  static async addPolicyRelease(
-    policyId: number,
-    data: FormData
-  ): Promise<ApiResponse<Release>> {
-    return Request.post<Release>(
-      `${POLICY_API_BASE}/policies/${policyId}/releases`,
-      data,
-      {
-        headers: {
-          'Content-Type': 'multipart/form-data',
-        },
-      }
-    );
+  async addPolicyRelease(policyId: number, formData: FormData) {
+    const response = await Request.post(`/policy-management/policies/${policyId}/releases`, formData,
+      {headers: { 'Content-Type': 'multipart/form-data' },});
+    return response;
   }
 
-  /**
-   * Get a specific release
-   * GET /releases/:id
-   */
-  static async getRelease(releaseId: string): Promise<ApiResponse<Release>> {
-    return Request.get<Release>(`${POLICY_API_BASE}/releases/${releaseId}`);
+  async getRelease(releaseId: string) {
+    const response = await Request.get(`/policy-management/releases/${releaseId}`);
+    return response.data.release;
   }
 
-  /**
-   * Submit a release for review
-   * POST /releases/:id/submit
-   */
-  static async submitRelease(releaseId: string): Promise<ApiResponse<Release>> {
-    return Request.post<Release>(`${POLICY_API_BASE}/releases/${releaseId}/submit`);
+  async submitRelease(releaseId: string) {
+    const response = await Request.post(`/policy-management/releases/${releaseId}/submit`);
+    return response;
   }
 
-  /**
-   * Approve a release
-   * POST /releases/:id/approve
-   */
-  static async approveRelease(releaseId: string): Promise<ApiResponse<Release>> {
-    return Request.post<Release>(`${POLICY_API_BASE}/releases/${releaseId}/approve`);
+  async approveRelease(releaseId: string) {
+    const response = await Request.post(`/policy-management/releases/${releaseId}/approve`);
+    return response;
   }
 
-  /**
-   * Reject a release
-   * POST /releases/:id/reject
-   */
-  static async rejectRelease(releaseId: string): Promise<ApiResponse<Release>> {
-    return Request.post<Release>(`${POLICY_API_BASE}/releases/${releaseId}/reject`);
+  async rejectRelease(releaseId: string) {
+    const response = await Request.post(`/policy-management/releases/${releaseId}/reject`);
+    return response;
   }
 
-  /**
-   * Activate a release
-   * POST /releases/:id/activate
-   */
-  static async activateRelease(releaseId: string): Promise<ApiResponse<Release>> {
-    return Request.post<Release>(`${POLICY_API_BASE}/releases/${releaseId}/activate`);
+  async activateRelease(releaseId: string) {
+    const response = await Request.post(`/policy-management/releases/${releaseId}/activate`);
+    return response;
   }
 
-  /**
-   * Compare two releases
-   * POST /releases/compare
-   */
-  static async compareReleases(
-    outgoingReleaseId: string,
-    incomingReleaseId: string
-  ): Promise<ApiResponse<CompareResult>> {
-    return Request.post<CompareResult>(`${POLICY_API_BASE}/releases/compare`, {
+  async compareReleases(outgoingReleaseId: string, incomingReleaseId: string) {
+    const response = await Request.post(`/policy-management/releases/compare`, {
       outgoing_release_id: outgoingReleaseId,
       incoming_release_id: incomingReleaseId,
     });
+    return response;
   }
 
   // ============= COMMENTS =============
-
-  /**
-   * Get comments for a release
-   * GET /releases/:id/comments
-   */
-  static async getReleaseComments(releaseId: string): Promise<ApiResponse<Comment[]>> {
-    return Request.get<Comment[]>(`${POLICY_API_BASE}/releases/${releaseId}/comments`);
+  async getReleaseComments(releaseId: string) {
+    const response = await Request.get(`/policy-management/releases/${releaseId}/comments`);
+    return response;
   }
 
-  /**
-   * Add a comment to a release
-   * POST /releases/:id/comments
-   */
-  static async addReleaseComment(
-    releaseId: string,
-    data: {
-      line: number;
-      type: 'Issue' | 'Suggestion' | 'Question';
-      priority: 'High' | 'Medium' | 'Low';
-      content: string;
-    }
-  ): Promise<ApiResponse<Comment>> {
-    return Request.post<Comment>(
-      `${POLICY_API_BASE}/releases/${releaseId}/comments`,
-      data
-    );
+  async addReleaseComment( releaseId: string, { line, type, priority, content,}:
+    { line: number; type: string; priority: string; content: string }) {
+    const response = await Request.post(`/policy-management/releases/${releaseId}/comments`, {
+      line,
+      type,
+      priority,
+      content,
+    });
+    return response
   }
 
   // ============= AUTHORS =============
-
-  /**
-   * Add an author to a policy
-   * POST /policies/:id/authors
-   */
-  static async addPolicyAuthor(
-    policyId: number,
-    authorId: number
-  ): Promise<ApiResponse<void>> {
-    return Request.post(`${POLICY_API_BASE}/policies/${policyId}/authors`, {
-      author_id: authorId,
-    });
+  async addPolicyAuthor(policyId: number, authorId: number) {
+    const response = await Request.post(`/policy-management/policies/${policyId}/authors`, { author_id: authorId });
+    return response;
   }
 
-  /**
-   * Remove an author from a policy
-   * DELETE /policies/:id/authors/:authorId
-   */
-  static async removePolicyAuthor(
-    policyId: number,
-    authorId: number
-  ): Promise<ApiResponse<void>> {
-    return Request.delete(
-      `${POLICY_API_BASE}/policies/${policyId}/authors/${authorId}`
-    );
+  async removePolicyAuthor(policyId: number, authorId: number) {
+    const response = await Request.delete(`/policy-management/policies/${policyId}/authors/${authorId}`);
+    return response;
   }
 
   // ============= REVIEWERS =============
-
-  /**
-   * Add a reviewer to a policy
-   * POST /policies/:id/reviewers
-   */
-  static async addPolicyReviewer(
-    policyId: number,
-    reviewerId: number
-  ): Promise<ApiResponse<void>> {
-    return Request.post(`${POLICY_API_BASE}/policies/${policyId}/reviewers`, {
-      reviewer_id: reviewerId,
-    });
+  async addPolicyReviewer(policyId: number, reviewerId: number) {
+    const response = await Request.post(`/policy-management/policies/${policyId}/reviewers`, { reviewer_id: reviewerId });
+    return response;
   }
 
-  /**
-   * Remove a reviewer from a policy
-   * DELETE /policies/:id/reviewers/:reviewerId
-   */
-  static async removePolicyReviewer(
-    policyId: number,
-    reviewerId: number
-  ): Promise<ApiResponse<void>> {
-    return Request.delete(
-      `${POLICY_API_BASE}/policies/${policyId}/reviewers/${reviewerId}`
-    );
+  async removePolicyReviewer(policyId: number, reviewerId: number) {
+    const response = await Request.delete(`/policy-management/policies/${policyId}/reviewers/${reviewerId}`);
+    return response;
   }
 
   // ============= VIEWERS =============
 
-  /**
-   * Add a viewer to a policy
-   * POST /policies/:id/viewers
-   */
-  static async addPolicyViewer(
-    policyId: number,
-    viewerId: number
-  ): Promise<ApiResponse<void>> {
-    return Request.post(`${POLICY_API_BASE}/policies/${policyId}/viewers`, {
-      viewer_id: viewerId,
-    });
+  async addPolicyViewer(policyId: number, viewerId: number) {
+    const response = await Request.post(`/policy-management/policies/${policyId}/viewers`, { viewer_id: viewerId });
+    return response;
   }
 
-  /**
-   * Remove a viewer from a policy
-   * DELETE /policies/:id/viewers/:viewerId
-   */
-  static async removePolicyViewer(
-    policyId: number,
-    viewerId: number
-  ): Promise<ApiResponse<void>> {
-    return Request.delete(
-      `${POLICY_API_BASE}/policies/${policyId}/viewers/${viewerId}`
-    );
+  async removePolicyViewer(policyId: number, viewerId: number) {
+    const response = await Request.delete(`/policy-management/policies/${policyId}/viewers/${viewerId}`);
+    return response;
   }
 
   // ============= ATTACHMENTS =============
-
-  /**
-   * Add an attachment to a policy
-   * POST /policies/:id/attachments (FormData with document file)
-   */
-  static async addPolicyAttachment(
-    policyId: number,
-    data: FormData
-  ): Promise<ApiResponse<Attachment>> {
-    return Request.post<Attachment>(
-      `${POLICY_API_BASE}/policies/${policyId}/attachments`,
-      data,
-      {
-        headers: {
-          'Content-Type': 'multipart/form-data',
-        },
-      }
-    );
+  async addPolicyAttachment(policyId: number, formData: FormData) {
+    const response = await Request.post(`/policy-management/policies/${policyId}/attachments`, formData);
+    return response;
   }
 
-  /**
-   * Remove an attachment
-   * DELETE /attachments/:id
-   */
-  static async removeAttachment(attachmentId: string): Promise<ApiResponse<void>> {
-    return Request.delete(`${POLICY_API_BASE}/attachments/${attachmentId}`);
+  async removeAttachment(attachmentId: string) {
+    const response = await Request.delete(`/policy-management/attachments/${attachmentId}`);
+    return response;
   }
 
   // ============= RELATIONS =============
-
-  /**
-   * Add a related policy
-   * POST /policies/:id/relations
-   */
-  static async addRelatedPolicy(
-    policyId: number,
-    relatedPolicyId: number
-  ): Promise<ApiResponse<void>> {
-    return Request.post(`${POLICY_API_BASE}/policies/${policyId}/relations`, {
+  async addRelatedPolicy(policyId: number, relatedPolicyId: number) {
+    const response = await Request.post(`/policy-management/policies/${policyId}/relations`, {
       related_policy_id: relatedPolicyId,
     });
+    return response;
   }
 
-  /**
-   * Remove a related policy
-   * DELETE /policies/:id/relations/:relatedId
-   */
-  static async removeRelatedPolicy(
-    policyId: number,
-    relatedPolicyId: number
-  ): Promise<ApiResponse<void>> {
-    return Request.delete(
-      `${POLICY_API_BASE}/policies/${policyId}/relations/${relatedPolicyId}`
-    );
+  async removeRelatedPolicy(policyId: number, relatedPolicyId: number) {
+    const response = await Request.delete(`/policy-management/policies/${policyId}/relations/${relatedPolicyId}`);
+    return response;
   }
 }
-
-export default PolicyManagementAPI;
+export default PolicyManagement;

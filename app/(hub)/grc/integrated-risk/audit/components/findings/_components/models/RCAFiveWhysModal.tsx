@@ -204,7 +204,7 @@ const WhyCard = memo(function WhyCard({
 const RCAFiveWhysModal = memo(function RCAFiveWhysModal({ open, onOpenChange }: ModalProps) {
   const [successState, setSuccessState] = useState<RCAFormState>(initialState);
   const [issueState, setIssueState] = useState<RCAFormState>(initialState);
-  const [mode, setMode] = useState<ViewMode>("success"); // افتراضيًا Success
+  const [mode, setMode] = useState<ViewMode>("success");
 
   const createEmptyWhy = useCallback(
     (): WhyItem => ({ id: uid(), answer: "", category: "Process", evidenceRefs: [], notes: "" }),
@@ -241,33 +241,60 @@ const RCAFiveWhysModal = memo(function RCAFiveWhysModal({ open, onOpenChange }: 
     setCurrent((s) => ({ ...s, whys: [...s.whys, createEmptyWhy()] }));
   }, [canAddWhy, setCurrent, createEmptyWhy]);
 
-  const toggleWhy = useCallback((id: string) => {
-    setCurrent((s) => ({ ...s, whys: s.whys.map((w) => (w.id === id ? { ...w, collapsed: !w.collapsed } : w)) }));
-  }, [setCurrent]);
+  const toggleWhy = useCallback(
+    (id: string) => {
+      setCurrent((s) => ({ ...s, whys: s.whys.map((w) => (w.id === id ? { ...w, collapsed: !w.collapsed } : w)) }));
+    },
+    [setCurrent]
+  );
 
-  const updateWhy = useCallback((id: string, patch: Partial<WhyItem>) => {
-    setCurrent((s) => ({ ...s, whys: s.whys.map((w) => (w.id === id ? { ...w, ...patch } : w)) }));
-  }, [setCurrent]);
+  const updateWhy = useCallback(
+    (id: string, patch: Partial<WhyItem>) => {
+      setCurrent((s) => ({ ...s, whys: s.whys.map((w) => (w.id === id ? { ...w, ...patch } : w)) }));
+    },
+    [setCurrent]
+  );
 
-  const removeWhy = useCallback((id: string) => {
-    setCurrent((s) => {
-      if (s.whys.length <= 1) return s;
-      return { ...s, whys: s.whys.filter((w) => w.id !== id) };
-    });
-  }, [setCurrent]);
+  const removeWhy = useCallback(
+    (id: string) => {
+      setCurrent((s) => {
+        if (s.whys.length <= 1) return s;
+        return { ...s, whys: s.whys.filter((w) => w.id !== id) };
+      });
+    },
+    [setCurrent]
+  );
 
-  // Button variants
-  const issueBtnVariant = useMemo<"default" | "secondary" | "ghost">(
-    () => (isIssue ? "secondary" : "ghost"),
+  // ====== Button styles (matching Figma exactly) ======
+  const pillBaseClasses =
+    "rounded-full px-4 h-9 text-sm font-semibold shadow-none border-none";
+
+  const issueActiveClasses = "bg-[#50A7A8] text-white hover:bg-[#4C9D9E]";
+  const issueInactiveClasses = "bg-[#B9D7DB] text-[#4C6570] hover:bg-[#AECFD4]";
+
+  const successActiveClasses = "bg-[#50A7A8] text-white hover:bg-[#4C9D9E]";
+  const successInactiveClasses = "bg-[#B9D7DB] text-[#4C6570] hover:bg-[#AECFD4]";
+
+  const issueButtonClasses = useMemo(
+    () =>
+      cn(
+        pillBaseClasses,
+        isIssue ? issueActiveClasses : issueInactiveClasses
+      ),
     [isIssue]
   );
-  const successBtnVariant = useMemo<"default" | "secondary" | "ghost">(
-    () => (isSuccess ? "secondary" : "ghost"),
+
+  const successButtonClasses = useMemo(
+    () =>
+      cn(
+        pillBaseClasses,
+        isSuccess ? successActiveClasses : successInactiveClasses
+      ),
     [isSuccess]
   );
 
   const onClickIssue = useCallback(() => setMode("issue"), []);
-  const onClickSuccess = useCallback(() => setMode("success"), []); 
+  const onClickSuccess = useCallback(() => setMode("success"), []);
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -276,13 +303,35 @@ const RCAFiveWhysModal = memo(function RCAFiveWhysModal({ open, onOpenChange }: 
           {/* HEADER */}
           <DialogHeader className="px-5 pb-3 pt-12">
             <DialogTitle className="flex items-center justify-between text-xl font-semibold">
-              <span>Root Cause Analysis</span>
+              <span>{isIssue ? "Root Cause Analysis" : "Success Cause Analysis (5 Whys)"}</span>
               <div className="flex items-center gap-2">
-                <Button size="sm" variant="default">AI Suggest</Button>
-                <Button size="sm" variant={issueBtnVariant} onClick={onClickIssue}>
+                {/* AI Suggest – gradient teal/blue pill */}
+                <Button
+                  size="sm"
+                  variant="default"
+                  className="rounded-full px-4 h-9 text-sm font-semibold shadow-none border-none text-white"
+                  style={{
+                    background: "linear-gradient(90deg, #3E83A1 0%, #70BCC3 100%)",
+                  }}
+                >
+                  ✦ AI Suggest
+                </Button>
+
+                {/* Issue / Success buttons with teal & grey states */}
+                <Button
+                  size="sm"
+                  variant="ghost"
+                  className={issueButtonClasses}
+                  onClick={onClickIssue}
+                >
                   Issue
                 </Button>
-                <Button size="sm" variant={successBtnVariant} onClick={onClickSuccess}>
+                <Button
+                  size="sm"
+                  variant="ghost"
+                  className={successButtonClasses}
+                  onClick={onClickSuccess}
+                >
                   Success
                 </Button>
               </div>
@@ -305,19 +354,27 @@ const RCAFiveWhysModal = memo(function RCAFiveWhysModal({ open, onOpenChange }: 
                   />
                 </div>
                 <div className="space-y-1.5">
-                  <Label>Condition (what exists)</Label>
+                  <Label>{isIssue ? "Condition (what exists)" : "Outcome (what succeeded)"}</Label>
                   <Textarea
                     rows={4}
-                    placeholder="e.g., 5 of 25 leaver accounts remained active beyond 10 days"
+                    placeholder={
+                      isIssue
+                        ? "e.g., 5 of 25 leaver accounts remained active beyond 10 days after termination"
+                        : "e.g., 95% of leavers deprovisioned within 24h for last 3 months"
+                    }
                     value={current.condition}
                     onChange={(e) => setCurrent((s) => ({ ...s, condition: e.target.value }))}
                   />
                 </div>
                 <div className="space-y-1.5">
-                  <Label>Impact / Effect</Label>
+                  <Label>{isIssue ? "Impact / Effect" : "Benefit / Positive Effect"}</Label>
                   <Textarea
                     rows={4}
-                    placeholder="e.g., Unauthorized access risk; potential data exposure."
+                    placeholder={
+                      isIssue
+                        ? "e.g., Unauthorized access risk; potential data exposure or non-compliance."
+                        : "e.g., Reduced security risk, audit readiness improved, avoided fines."
+                    }
                     value={current.impact}
                     onChange={(e) => setCurrent((s) => ({ ...s, impact: e.target.value }))}
                   />
@@ -371,7 +428,11 @@ const RCAFiveWhysModal = memo(function RCAFiveWhysModal({ open, onOpenChange }: 
               <div className="space-y-1.5">
                 <Label>{isIssue ? "Issue Cause Statement *" : "Success Cause Statement *"}</Label>
                 <Input
-                  placeholder="Because [mechanism], [control/process] failed under [conditions]"
+                  placeholder={
+                    isIssue
+                      ? "Because [mechanism], [control/process] failed under [conditions]"
+                      : "Because [enabler/mechanism], [control/process] performed under [conditions]"
+                  }
                   value={current.successStatement}
                   onChange={(e) => setCurrent((s) => ({ ...s, successStatement: e.target.value }))}
                 />

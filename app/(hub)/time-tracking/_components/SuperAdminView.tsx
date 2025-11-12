@@ -173,7 +173,7 @@ const SuperAdminView = () => {
 
   const getGapColor = (gap: number): string => {
     if (gap < 0) return 'text-red-600';
-    if (gap === 0) return 'text-gray-700';
+    if (gap === 0) return 'text-text-muted';
     return 'text-green-600';
   };
 
