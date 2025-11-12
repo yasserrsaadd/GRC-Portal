@@ -17,6 +17,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
+import { useAlertActions } from '@/context/alert-context';
 import Requests from '@/lib/api';
 import { useEffect, useState } from 'react';
 import { fetchOrganizationUsers, getDropdownData } from './policyData';
@@ -29,7 +30,7 @@ interface CreatePolicyModalProps {
 
 export function CreatePolicyModal({ open, onOpenChange, onPolicyCreated }: CreatePolicyModalProps) {
   const [isLoading, setIsLoading] = useState(false);
-
+  const { addAlert } = useAlertActions();
   // Dynamic data from policyData
   const [organizationUsers, setOrganizationUsers] = useState<Array<{ value: string; label: string }>>([]);
 
@@ -51,27 +52,40 @@ export function CreatePolicyModal({ open, onOpenChange, onPolicyCreated }: Creat
   // Fetch organization users on mount
   useEffect(() => {
     const loadUsers = async () => {
-      const users = await fetchOrganizationUsers();
-      setOrganizationUsers(users);
+      try {
+        const users = await fetchOrganizationUsers();
+        setOrganizationUsers(users);
+      } catch (error) {
+        addAlert({
+          type: 'error',
+          title: 'Data Fetch Error',
+          description: `Failed to fetch company users: ${error}`,
+          duration: 3000
+        });
+      }
     };
     loadUsers();
-  }, []);
-
-  const showToast = (title: string, description: string, variant: 'default' | 'destructive' = 'default') => {
-    // You can implement your own toast notification here
-    console.log(`${variant === 'destructive' ? 'ERROR' : 'SUCCESS'}: ${title} - ${description}`);
-    alert(`${title}\n${description}`);
-  };
+  }, [addAlert]);
 
   const handleSubmit = async () => {
     // Validate required fields
     if (!policyName.trim()) {
-      showToast('Validation Error', 'Policy name is required', 'destructive');
+      addAlert({
+        type: 'error',
+        title: 'Validation Error',
+        description: 'Policy name is required',
+        duration: 3000
+      });
       return;
     }
 
     if (!type || !category || !department || !compliance || !confidentiality || !priority) {
-      showToast('Validation Error', 'Please fill in all required fields', 'destructive');
+      addAlert({
+        type: 'error',
+        title: 'Validation Error',
+        description: 'Please fill in all required fields',
+        duration: 3000
+      });
       return;
     }
 
@@ -108,7 +122,12 @@ export function CreatePolicyModal({ open, onOpenChange, onPolicyCreated }: Creat
 
         if (!releaseResponse.success) {
           console.error('Failed to upload document');
-          showToast('Warning', 'Policy created but document upload failed', 'destructive');
+          addAlert({
+            type: 'warning',
+            title: 'Warning',
+            description: 'Policy created but document upload failed',
+            duration: 3000
+          });
         }
       }
 
@@ -124,11 +143,21 @@ export function CreatePolicyModal({ open, onOpenChange, onPolicyCreated }: Creat
 
         if (!attachmentResponse.success) {
           console.error('Failed to upload attachment');
-          showToast('Warning', 'Policy created but attachment upload failed', 'destructive');
+          addAlert({
+            type: 'warning',
+            title: 'Warning',
+            description: 'Policy created but attachment upload failed',
+            duration: 3000
+          });
         }
       }
 
-      showToast('Success', 'Policy created successfully');
+      addAlert({
+        type: 'success',
+        title: 'Success',
+        description: 'Policy created successfully',
+        duration: 3000
+      });
 
       // Call callback if provided
       onPolicyCreated?.();
@@ -137,11 +166,12 @@ export function CreatePolicyModal({ open, onOpenChange, onPolicyCreated }: Creat
       handleCancel();
     } catch (error) {
       console.error('Error creating policy:', error);
-      showToast(
-        'Error',
-        error instanceof Error ? error.message : 'Failed to create policy',
-        'destructive'
-      );
+      addAlert({
+        type: 'error',
+        title: 'Error',
+        description: error instanceof Error ? error.message : 'Failed to create policy',
+        duration: 3000
+      });
     } finally {
       setIsLoading(false);
     }
@@ -166,7 +196,7 @@ export function CreatePolicyModal({ open, onOpenChange, onPolicyCreated }: Creat
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-2xl bg-background p-8 max-h-[90vh] overflow-y-auto">
+      <DialogContent className="max-w-2xl bg-background p-8 max-h-[85vh] overflow-y-auto">
         <DialogHeader className="pb-4 border-b border-border-main">
           <DialogTitle className="text-xl font-bold">Create Policy</DialogTitle>
         </DialogHeader>
@@ -406,7 +436,7 @@ export function CreatePolicyModal({ open, onOpenChange, onPolicyCreated }: Creat
         </div>
 
         {/* Footer Actions */}
-        <div className="flex justify-end gap-2 pt-4 border-t mt-4">
+        <div className="flex justify-end gap-2 pt-4 border-t border-border-main mt-4">
           <Button
             variant="outline"
             onClick={handleCancel}
