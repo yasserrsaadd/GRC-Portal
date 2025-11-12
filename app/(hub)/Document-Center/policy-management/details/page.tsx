@@ -109,7 +109,7 @@ function PolicyDetailsContent() {
           <ArrowLeft className="mr-2 h-4 w-4" />
           Back to Policies
         </Button>
-        <div className="text-center text-red-600">
+        <div className="text-center text-danger">
           <p>{error || 'Policy not found'}</p>
         </div>
       </div>

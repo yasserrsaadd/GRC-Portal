@@ -3,22 +3,23 @@
 import { FileUpload } from '@/components/settings/FileUpload';
 import { Button } from '@/components/ui/button';
 import {
-    Dialog,
-    DialogContent,
-    DialogHeader,
-    DialogTitle,
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
 } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import {
-    Select,
-    SelectContent,
-    SelectItem,
-    SelectTrigger,
-    SelectValue,
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
 } from '@/components/ui/select';
 import Requests from '@/lib/api';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { fetchOrganizationUsers, getDropdownData } from './policyData';
 
 interface CreatePolicyModalProps {
   open: boolean;
@@ -28,7 +29,10 @@ interface CreatePolicyModalProps {
 
 export function CreatePolicyModal({ open, onOpenChange, onPolicyCreated }: CreatePolicyModalProps) {
   const [isLoading, setIsLoading] = useState(false);
-  
+
+  // Dynamic data from policyData
+  const [organizationUsers, setOrganizationUsers] = useState<Array<{ value: string; label: string }>>([]);
+
   // Form state
   const [policyName, setPolicyName] = useState('');
   const [description, setDescription] = useState('');
@@ -43,6 +47,15 @@ export function CreatePolicyModal({ open, onOpenChange, onPolicyCreated }: Creat
   const [priority, setPriority] = useState<'High' | 'Medium' | 'Low' | ''>('');
   const [document, setDocument] = useState<File | null>(null);
   const [attachment, setAttachment] = useState<File | null>(null);
+
+  // Fetch organization users on mount
+  useEffect(() => {
+    const loadUsers = async () => {
+      const users = await fetchOrganizationUsers();
+      setOrganizationUsers(users);
+    };
+    loadUsers();
+  }, []);
 
   const showToast = (title: string, description: string, variant: 'default' | 'destructive' = 'default') => {
     // You can implement your own toast notification here
@@ -87,7 +100,7 @@ export function CreatePolicyModal({ open, onOpenChange, onPolicyCreated }: Creat
       if (document) {
         const releaseFormData = new FormData();
         releaseFormData.append('document', document);
-        
+
         const releaseResponse = await Requests.PolicyManagement.addPolicyRelease(
           createdPolicy.id,
           releaseFormData
@@ -103,7 +116,7 @@ export function CreatePolicyModal({ open, onOpenChange, onPolicyCreated }: Creat
       if (attachment) {
         const attachmentFormData = new FormData();
         attachmentFormData.append('document', attachment);
-        
+
         const attachmentResponse = await Requests.PolicyManagement.addPolicyAttachment(
           createdPolicy.id,
           attachmentFormData
@@ -199,9 +212,11 @@ export function CreatePolicyModal({ open, onOpenChange, onPolicyCreated }: Creat
                 <SelectValue placeholder="Select Viewers" />
               </SelectTrigger>
               <SelectContent className="bg-background">
-                <SelectItem value="all">All Users</SelectItem>
-                <SelectItem value="department">Department Only</SelectItem>
-                <SelectItem value="specific">Specific Users</SelectItem>
+                {organizationUsers.map((user) => (
+                  <SelectItem key={user.value} value={user.value}>
+                    {user.label}
+                  </SelectItem>
+                ))}
               </SelectContent>
             </Select>
           </div>
@@ -216,9 +231,11 @@ export function CreatePolicyModal({ open, onOpenChange, onPolicyCreated }: Creat
                 <SelectValue placeholder="Select Reviewers" />
               </SelectTrigger>
               <SelectContent className="bg-background">
-                <SelectItem value="manager">Manager</SelectItem>
-                <SelectItem value="compliance">Compliance Team</SelectItem>
-                <SelectItem value="legal">Legal Team</SelectItem>
+                {organizationUsers.map((user) => (
+                  <SelectItem key={user.value} value={user.value}>
+                    {user.label}
+                  </SelectItem>
+                ))}
               </SelectContent>
             </Select>
           </div>
@@ -233,9 +250,11 @@ export function CreatePolicyModal({ open, onOpenChange, onPolicyCreated }: Creat
                 <SelectValue placeholder="Select Authors" />
               </SelectTrigger>
               <SelectContent className="bg-background">
-                <SelectItem value="hr">HR Department</SelectItem>
-                <SelectItem value="it">IT Department</SelectItem>
-                <SelectItem value="finance">Finance Department</SelectItem>
+                {organizationUsers.map((user) => (
+                  <SelectItem key={user.value} value={user.value}>
+                    {user.label}
+                  </SelectItem>
+                ))}
               </SelectContent>
             </Select>
           </div>
@@ -251,9 +270,11 @@ export function CreatePolicyModal({ open, onOpenChange, onPolicyCreated }: Creat
                   <SelectValue placeholder="Select Type" />
                 </SelectTrigger>
                 <SelectContent className="bg-background">
-                  <SelectItem value="policy">Policy</SelectItem>
-                  <SelectItem value="procedure">Procedure</SelectItem>
-                  <SelectItem value="guideline">Guideline</SelectItem>
+                  {getDropdownData('types').map((item) => (
+                    <SelectItem key={item.value} value={item.value}>
+                      {item.label}
+                    </SelectItem>
+                  ))}
                 </SelectContent>
               </Select>
             </div>
@@ -267,10 +288,11 @@ export function CreatePolicyModal({ open, onOpenChange, onPolicyCreated }: Creat
                   <SelectValue placeholder="Select Category" />
                 </SelectTrigger>
                 <SelectContent className="bg-background">
-                  <SelectItem value="it">IT Security</SelectItem>
-                  <SelectItem value="hr">HR</SelectItem>
-                  <SelectItem value="finance">Finance</SelectItem>
-                  <SelectItem value="compliance">Compliance</SelectItem>
+                  {getDropdownData('categories').map((item) => (
+                    <SelectItem key={item.value} value={item.value}>
+                      {item.label}
+                    </SelectItem>
+                  ))}
                 </SelectContent>
               </Select>
             </div>
@@ -287,9 +309,11 @@ export function CreatePolicyModal({ open, onOpenChange, onPolicyCreated }: Creat
                   <SelectValue placeholder="Select Department" />
                 </SelectTrigger>
                 <SelectContent className="bg-background">
-                  <SelectItem value="hr">HR Department</SelectItem>
-                  <SelectItem value="it">IT Department</SelectItem>
-                  <SelectItem value="finance">Finance Department</SelectItem>
+                  {getDropdownData('departments').map((item) => (
+                    <SelectItem key={item.value} value={item.value}>
+                      {item.label}
+                    </SelectItem>
+                  ))}
                 </SelectContent>
               </Select>
             </div>
@@ -303,9 +327,11 @@ export function CreatePolicyModal({ open, onOpenChange, onPolicyCreated }: Creat
                   <SelectValue placeholder="Select Compliance" />
                 </SelectTrigger>
                 <SelectContent className="bg-background">
-                  <SelectItem value="gdpr">GDPR</SelectItem>
-                  <SelectItem value="iso">ISO 27001</SelectItem>
-                  <SelectItem value="sox">SOX</SelectItem>
+                  {getDropdownData('compliance').map((item) => (
+                    <SelectItem key={item.value} value={item.value}>
+                      {item.label}
+                    </SelectItem>
+                  ))}
                 </SelectContent>
               </Select>
             </div>
@@ -322,9 +348,11 @@ export function CreatePolicyModal({ open, onOpenChange, onPolicyCreated }: Creat
                   <SelectValue placeholder="Select Confidentiality" />
                 </SelectTrigger>
                 <SelectContent className="bg-background">
-                  <SelectItem value="Public">Public</SelectItem>
-                  <SelectItem value="Private">Internal</SelectItem>
-                  <SelectItem value="Confidential">Confidential</SelectItem>
+                  {getDropdownData('confidentiality').map((item) => (
+                    <SelectItem key={item.value} value={item.value}>
+                      {item.label}
+                    </SelectItem>
+                  ))}
                 </SelectContent>
               </Select>
             </div>
@@ -338,9 +366,11 @@ export function CreatePolicyModal({ open, onOpenChange, onPolicyCreated }: Creat
                   <SelectValue placeholder="Select Priority" />
                 </SelectTrigger>
                 <SelectContent className="bg-background">
-                  <SelectItem value="Low">Low</SelectItem>
-                  <SelectItem value="Medium">Medium</SelectItem>
-                  <SelectItem value="High">High</SelectItem>
+                  {getDropdownData('priority').map((item) => (
+                    <SelectItem key={item.value} value={item.value}>
+                      {item.label}
+                    </SelectItem>
+                  ))}
                 </SelectContent>
               </Select>
             </div>
