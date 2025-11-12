@@ -4,6 +4,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useRouter, useSearchParams } from "next/navigation";
 import DataCollection from "./_components/new-esg/_components/DataCollection";
 import Header from "./_components/new-esg/_components/Header";
+import MetricLibrary from "./_components/new-esg/_components/MetricLibrary";
 
 export default function NewReporting() {
   const router = useRouter();
@@ -25,7 +26,7 @@ export default function NewReporting() {
         <TabsContent value="Framework">
           <DataCollection />
         </TabsContent>
-        <TabsContent value="Metric">Manage your metrics here.</TabsContent>
+        <TabsContent value="Metric"><MetricLibrary /></TabsContent>
       </Tabs>
     </div>
   )

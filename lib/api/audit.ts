@@ -45,6 +45,11 @@ class Audit {
     const response = await Request.get(`/audit-management/${apiName}`);
     return response.data;
   }
+
+  async generalDelete(apiName  : string, id: number | string) {
+    const response = await Request.delete(`/audit-management/${apiName}/${id}`);
+    return response;
+  }
   
   async getFinings() {
     const response = await Request.get('/audit-management/findings');
@@ -172,7 +177,7 @@ class Audit {
   async createEvaluation(data: any) {
     try {
       const response = 
-      await Request.post(`/audit-management/evaluation`,data);
+      await Request.post(`/audit-management/evaluations`,data);
       return response.data;
     } catch (error) {
       return error;
@@ -193,6 +198,16 @@ class Audit {
     try {
       const response = await Request.post(`/audit-management/plans`, data);
       return response.data;
+    } catch (error) {
+      return error;
+    }
+  }
+  
+  
+  async duplicatePlan(data: any,id: number | string) {
+    try {
+      const response = await Request.post(`/audit-management/plans/${id}/duplicate`);
+      return response;
     } catch (error) {
       return error;
     }
