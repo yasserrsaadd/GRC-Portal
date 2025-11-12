@@ -137,7 +137,9 @@ function PolicyDetailsContent() {
         <TabsContent value="activity">
           <Activity policyDetails={policyDetails} />
         </TabsContent>
-
+        <TabsContent value="reviews">
+          <Review />
+        </TabsContent>
       </Tabs>
     </div>
   );
