@@ -78,7 +78,7 @@ export default function Content({ policyDetails, loading }: TasksProgressProps) 
 
   if (error) {
     return (
-      <div className="max-w-7xl mx-auto p-4 bg-background rounded-xl border border-border-main">
+      <div className="p-4 bg-background rounded-xl border border-border-main">
         <div className="text-center py-8">
           <p className="text-destructive">{error}</p>
           <Button onClick={() => window.location.reload()} className="mt-4" variant="outline">
@@ -90,7 +90,7 @@ export default function Content({ policyDetails, loading }: TasksProgressProps) 
   }
 
   return (
-    <div className="max-w-7xl mx-auto p-4 bg-background rounded-xl border border-border-main">
+    <div className="p-4 bg-background rounded-xl border border-border-main">
       {/* Header */}
       <div className="flex justify-between items-start mb-6">
         <h2 className="text-xl font-bold text-foreground">Policy Sections</h2>

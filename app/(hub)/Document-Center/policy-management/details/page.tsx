@@ -20,10 +20,28 @@ function PolicyDetailsContent() {
   const searchParams = useSearchParams();
   const policyId = searchParams.get('id');
   const currentTab = searchParams.get('tab') || 'overview';
-
   const [policyDetails, setPolicyDetails] = useState<PolicyDetails | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const activeTabClass = `
+    data-[state=active]:bg-active-tabs
+    dark:data-[state=active]:bg-active-tabs
+    data-[state=active]:border
+    data-[state=active]:border-l-6
+    data-[state=active]:border-t-0
+    data-[state=active]:border-r-0
+    data-[state=active]:border-b-0
+    data-[state=active]:border-primary
+    dark:data-[state=active]:border-primary
+  `;
+  const tabs = [
+    { value: 'overview', label: 'Overview' },
+    { value: 'content', label: 'Content & Sections' },
+    { value: 'approval', label: 'Approval History' },
+    { value: 'attachments', label: 'Attachments' },
+    { value: 'activity', label: 'Activity' },
+    { value: 'reviews', label: 'Reviews' },
+  ];
 
   useEffect(() => {
     if (!policyId) {
@@ -113,13 +131,12 @@ function PolicyDetailsContent() {
 
       {/* Tabs */}
       <Tabs value={currentTab} onValueChange={handleTabChange} className="w-full">
-        <TabsList className="grid w-full grid-cols-6 h-full border border-border-main p-1 gap-2">
-          <TabsTrigger value="overview" className='data-[state=active]:bg-active-tabs dark:data-[state=active]:bg-active-tabs'>Overview</TabsTrigger>
-          <TabsTrigger value="content" className='data-[state=active]:bg-active-tabs dark:data-[state=active]:bg-active-tabs'>Content & Sections</TabsTrigger>
-          <TabsTrigger value="approval" className='data-[state=active]:bg-active-tabs dark:data-[state=active]:bg-active-tabs'>Approval History</TabsTrigger>
-          <TabsTrigger value="attachments" className='data-[state=active]:bg-active-tabs dark:data-[state=active]:bg-active-tabs'>Attachments</TabsTrigger>
-          <TabsTrigger value="activity" className='data-[state=active]:bg-active-tabs dark:data-[state=active]:bg-active-tabs'>Activity</TabsTrigger>
-          <TabsTrigger value="reviews" className='data-[state=active]:bg-active-tabs dark:data-[state=active]:bg-active-tabs'>Reviews</TabsTrigger>
+        <TabsList className="grid w-full grid-cols-6 bg-background h-16 border border-border-main p-2 gap-2">
+          {tabs.map(tab => (
+            <TabsTrigger key={tab.value} value={tab.value} className={activeTabClass}>
+              {tab.label}
+            </TabsTrigger>
+          ))}
         </TabsList>
 
         <TabsContent value="overview">
