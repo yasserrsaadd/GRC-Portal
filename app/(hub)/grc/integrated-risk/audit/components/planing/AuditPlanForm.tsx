@@ -63,6 +63,19 @@ export function AuditPlanForm() {
   }, []);
 
   const submitPlan = useCallback(async () => {
+
+    // Validate currentPlan period
+    if (!currentPlan?.period || !/^\d{4}(-\d{4})?$/.test(currentPlan.period.trim())) {
+      addAlert({
+        type: 'error',
+        title: 'Invalid Period',
+        description: 'Please enter a valid period in the format "YYYY" or "YYYY-YYYY" (e.g., "2024" or "2024-2025").',
+        duration:5000
+      });
+      return;
+    }
+
+
     setLoading('submit');
     try {
       if (!currentPlan) {
@@ -70,6 +83,7 @@ export function AuditPlanForm() {
           type: 'error',
           title: 'Plan Creation Failed',
           description: 'No current plan data to submit.',
+          duration:5000
         });
         setLoading('');
         return;
@@ -96,12 +110,14 @@ export function AuditPlanForm() {
           type: 'error',
           title: 'Plan Creation Failed',
           description: 'Failed to create audit plan. Please try again.',
+          duration:5000
         });
       } else {
         addAlert({
           type: 'success',
           title: 'Plan Created',
           description: 'Audit plan created successfully.',
+          duration:5000
         });
         toggle();
       }
@@ -133,18 +149,21 @@ export function AuditPlanForm() {
       }
 
       const res = await Requests.Audit.updatePlan(planUpdatePayload, currentPlan.id as string | number);
+      console.log("🚀 ~ updateCurrentPlan ~ res:", res)
 
       if (res == null) {
         addAlert({
           type: 'error',
           title: 'Plan Update Failed',
           description: 'Failed to update audit plan. Please try again.',
+          duration:5000
         });
       } else {
         addAlert({
           type: 'success',
           title: 'Plan Updated',
           description: 'Audit plan updated successfully.',
+          duration:5000
         });
         toggle();
       }

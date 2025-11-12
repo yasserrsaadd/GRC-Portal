@@ -207,11 +207,11 @@ const EngagementsTableData = () => {
                                 </Badge>
                             </TableCell>
                             <TableCell className="grid grid-cols-1 gap-2 py-4">
-                                {eng?.owners?.map((o:Owner)=> <span key={o.id} className="rounded-xl text-center w-full inline-block p-1 bg-bg-3 shadow-md">{o.name} </span>) || '-'}</TableCell>
+                                {eng?.owners?.map((o:Owner)=> <span key={o.id} className="rounded-xl text-center w-full inline-block p-1 bg-bg-3 shadow-sm">{o.name} </span>) || '-'}</TableCell>
                             <TableCell>{eng.actual_hours}</TableCell>
                             <TableCell>{eng.priority}</TableCell>
                             <TableCell>
-                                <span className="bg-bg-3 shadow-md p-1 px-2 w-full block text-center rounded-xl">
+                                <span className="bg-bg-3 shadow-sm p-1 px-2 w-full block text-center rounded-xl">
 
                                 {eng?.auditor?.name || '-'}
                                 </span>
