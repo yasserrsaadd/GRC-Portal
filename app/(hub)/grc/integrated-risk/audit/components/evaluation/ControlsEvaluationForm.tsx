@@ -554,7 +554,6 @@ export default function ControlsEvaluationForm() {
         </FormField>
       </div>
 
-
       <FileDropzone
         onFilesSelected={(files) => { setValue("evidences", files); }}
         accept=".pdf,.docx,.txt"
@@ -562,27 +561,6 @@ export default function ControlsEvaluationForm() {
         disabled={false}
         className="w-full"
       />
-
-      <div className="border border-primary/10 bg-info/20 rounded p-2 flex items-start mb-4">
-        <input
-          type="checkbox"
-          id="independence-confirm"
-          className="mt-1 mr-2"
-        />
-        <div className="flex-1">
-          <label htmlFor="independence-confirm" className="text-xs">
-            I confirm independence from control owner and no conflicts of interest
-          </label>
-          <div className="flex justify-between text-xs text-muted-foreground mt-1">
-            <span>
-              Auditor: John Smith (auto-populated)
-            </span>
-            <span>
-              Date: 2023-12-21 (auto-insertion)
-            </span>
-          </div>
-        </div>
-      </div>
 
       <FormActions isSubmitting={isSubmitting} onClear={handleClear} />
     </form></FormProvider>
