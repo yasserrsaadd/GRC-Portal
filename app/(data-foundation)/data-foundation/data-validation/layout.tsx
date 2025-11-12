@@ -17,7 +17,7 @@ const DataValidationLayout: React.FC<DataValidationLayoutProps> = ({ children })
   return (
     <div className="min-h-screen">
         <div>
-        <h2 className="text-primary text-2xl font-bold mb-4">Data Validation</h2>
+        <h2 className="text-primary text-2xl font-bold my-8">Data Validation</h2>
       </div>
       <div className="container mx-auto">
         <DataValidationTabsNavigation activeTab={activeTab} />
