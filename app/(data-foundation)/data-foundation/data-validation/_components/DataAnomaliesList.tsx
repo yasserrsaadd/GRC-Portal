@@ -1,7 +1,9 @@
 "use client";
 
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useState } from "react";
+import { FaExclamation } from "react-icons/fa";
 import { FaArrowRightLong } from "react-icons/fa6";
 import { IoMdTrendingUp } from "react-icons/io";
 import { LiaUserSolid } from "react-icons/lia";
@@ -32,6 +34,22 @@ const DataAnomaliesList = () => {
       statusBg: "bg-red-100 dark:bg-red-900/40",
       statusText: "text-red-600 dark:text-red-400",
       barColor: "bg-red-500"
+    },
+    {
+      id: 2,
+      type: "Energy Consumption",
+      description: "Value 'Yes' is ambiguous for energy consumption metric - expected numeric value with units",
+      source: "PDF Scraper",
+      user: "Mike Rodriguez",
+      date: "2024-03-14",
+      status: "Pending",
+      severity: "medium",
+      icon: FaExclamation,
+      iconColor: "#F59E0B",
+      bgColor: "bg-yellow-50 dark:bg-yellow-900/20",
+      statusBg: "bg-yellow-100 dark:bg-yellow-900/40",
+      statusText: "text-yellow-600 dark:text-yellow-400",
+      barColor: "bg-yellow-500"
     },
     {
       id: 3,
@@ -67,7 +85,7 @@ const DataAnomaliesList = () => {
   };
 
   return (
-    <div className="w-full py-6 min-h-screen">
+    <div className="w-full p-6 bg-gray-50 dark:bg-[#1a1a1a] min-h-screen">
       <Dialog open={opened} onOpenChange={setOpened}>
         <DialogContent className="sm:max-w-[600px] bg-white dark:bg-[#232323]">
           <DialogHeader>
@@ -140,26 +158,28 @@ const DataAnomaliesList = () => {
             <span className="text-sm font-medium">Filters:</span>
           </div>
           
-          <select
-            value={statusFilter}
-            onChange={(e) => setStatusFilter(e.target.value)}
-            className="px-4 py-2.5 border border-gray-200 dark:border-gray-700 rounded-lg bg-white dark:bg-[#232323] text-gray-700 dark:text-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer"
-          >
-            <option value="all">All Status</option>
-            <option value="pending">Pending</option>
-            <option value="resolved">Resolved</option>
-          </select>
+          <Select value={statusFilter} onValueChange={setStatusFilter}>
+            <SelectTrigger className="w-[140px] bg-white dark:bg-[#232323]">
+              <SelectValue placeholder="All Status" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">All Status</SelectItem>
+              <SelectItem value="pending">Pending</SelectItem>
+              <SelectItem value="resolved">Resolved</SelectItem>
+            </SelectContent>
+          </Select>
 
-          <select
-            value={typeFilter}
-            onChange={(e) => setTypeFilter(e.target.value)}
-            className="px-4 py-2.5 border border-gray-200 dark:border-gray-700 rounded-lg bg-white dark:bg-[#232323] text-gray-700 dark:text-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer"
-          >
-            <option value="all">All Types</option>
-            <option value="scope">Scope</option>
-            <option value="energy">Energy</option>
-            <option value="water">Water</option>
-          </select>
+          <Select value={typeFilter} onValueChange={setTypeFilter}>
+            <SelectTrigger className="w-[140px] bg-white dark:bg-[#232323]">
+              <SelectValue placeholder="All Types" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">All Types</SelectItem>
+              <SelectItem value="scope">Scope</SelectItem>
+              <SelectItem value="energy">Energy</SelectItem>
+              <SelectItem value="water">Water</SelectItem>
+            </SelectContent>
+          </Select>
         </div>
       </div>
 
