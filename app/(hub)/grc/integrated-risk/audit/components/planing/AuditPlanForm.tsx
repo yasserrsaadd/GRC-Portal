@@ -3,7 +3,6 @@
 
 import { AiOutlineSave } from "react-icons/ai";
 import { BiFile } from "react-icons/bi";
-import { MdOutlineFileDownload } from "react-icons/md";
 
 import GlobalSelect from "@/components/globalSelect/GlobalSelect";
 import {
@@ -63,6 +62,19 @@ export function AuditPlanForm() {
   }, []);
 
   const submitPlan = useCallback(async () => {
+
+    // Validate currentPlan period
+    if (!currentPlan?.period || !/^\d{4}(-\d{4})?$/.test(currentPlan.period.trim())) {
+      addAlert({
+        type: 'error',
+        title: 'Invalid Period',
+        description: 'Please enter a valid period in the format "YYYY" or "YYYY-YYYY" (e.g., "2024" or "2024-2025").',
+        duration:5000
+      });
+      return;
+    }
+
+
     setLoading('submit');
     try {
       if (!currentPlan) {
@@ -70,6 +82,7 @@ export function AuditPlanForm() {
           type: 'error',
           title: 'Plan Creation Failed',
           description: 'No current plan data to submit.',
+          duration:5000
         });
         setLoading('');
         return;
@@ -96,12 +109,14 @@ export function AuditPlanForm() {
           type: 'error',
           title: 'Plan Creation Failed',
           description: 'Failed to create audit plan. Please try again.',
+          duration:5000
         });
       } else {
         addAlert({
           type: 'success',
           title: 'Plan Created',
           description: 'Audit plan created successfully.',
+          duration:5000
         });
         toggle();
       }
@@ -133,18 +148,21 @@ export function AuditPlanForm() {
       }
 
       const res = await Requests.Audit.updatePlan(planUpdatePayload, currentPlan.id as string | number);
+      console.log("🚀 ~ updateCurrentPlan ~ res:", res)
 
       if (res == null) {
         addAlert({
           type: 'error',
           title: 'Plan Update Failed',
           description: 'Failed to update audit plan. Please try again.',
+          duration:5000
         });
       } else {
         addAlert({
           type: 'success',
           title: 'Plan Updated',
           description: 'Audit plan updated successfully.',
+          duration:5000
         });
         toggle();
       }
@@ -260,15 +278,15 @@ export function AuditPlanForm() {
               {/* Actions */}
               <div className="flex items-center justify-end gap-3 mt-4">
                 <Button onClick={
-                  isPlanNull == true ? submitPlan : updateCurrentPlan
+                  currentPlan?.id ? updateCurrentPlan : submitPlan
                 } disabled={loading == 'submit'} className={` ${loading == 'submit' ? 'bg-success-muted' : 'bg-primary'} text-white gap-2 flex items-center`}>
                   <AiOutlineSave />
-                  {isPlanNull ? 'Create Plan': 'Save'} {loading == 'submit' && <Spinner />}
+                  {currentPlan?.id !== '' ? 'Save' : 'Create Plan'} {loading == 'submit' && <Spinner />}
                 </Button>
-                <Button className="bg-bg-1 border gap-2 border-border-muted flex items-center text-primary">
+                {/* <Button className="bg-bg-1 border gap-2 border-border-muted flex items-center text-primary">
                 <MdOutlineFileDownload size={20}/>
                   Export
-                  </Button>
+                  </Button> */}
               </div>
             </>
           </div>
