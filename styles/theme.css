@@ -33,24 +33,24 @@
   --background-gray: 260, 7%, 91%, 1; /*hsla(260, 7%, 91%, 1)*/
   --foreground: 186 20% 10%;         /* hsl(186, 20%, 10%) #141E1F */
   --card: 220 14% 97%;               /* hsl(220, 14%, 97%) #F6F7F8 */
-  --card-foreground: 186 20% 10%;    /* Same as foreground */
-  --popover: 220 14% 97%;            /* Same as card */
-  --popover-foreground: 186 20% 10%; /* Same as foreground */
+  --card-foreground: 186 20% 10%;    /* hsl(186, 20%, 10%) Same as foreground */
+  --popover: 220 14% 97%;            /* hsl(220, 14%, 97%) Same as card */
+  --popover-foreground: 186 20% 10%; /* hsl(186, 20%, 10%) Same as foreground */
   --primary: 181 48% 41%;            /* hsl(181, 48%, 41%) #36999B */
-  --primary-foreground: 90 5% 98%;   /* Light text on primary */
+  --primary-foreground: 90 5% 98%;   /* hsl(90, 5%, 98%) Light text on primary */
   --secondary: 165 8% 73%;           /* hsl(165, 8%, 73%) #B5C0BD */
-  --secondary-foreground: 186 20% 10%; /* Dark text on secondary */
+  --secondary-foreground: 186 20% 10%; /* hsl(186, 20%, 10%) Dark text on secondary */
   --muted: 155 24% 93%;              /* hsl(155, 24%, 93%) #E9F1EE */
-  --muted-foreground: 186 15% 35%;   /* Muted text color */
-  --accent: 155 24% 93%;             /* Same as muted for consistency */
-  --accent-foreground: 186 20% 10%;  /* Dark text on accent */
-  --destructive: 0 84% 60%;          /* Red for destructive actions */
-  --destructive-foreground: 90 5% 98%; /* Light text on destructive */
+  --muted-foreground: 186 15% 35%;   /* hsl(186, 15%, 35%) Muted text color */
+  --accent: 155 24% 93%;             /* hsl(155, 24%, 93%) Same as muted for consistency */
+  --accent-foreground: 186 20% 10%;  /* hsl(186, 20%, 10%) Dark text on accent */
+  --destructive: 0 84% 60%;          /* hsl(0, 84%, 60%) Red for destructive actions */
+  --destructive-foreground: 90 5% 98%; /* hsl(90, 5%, 98%) Light text on destructive */
   --border: 165 8% 85%;              /* hsl(165, 8%, 85%) #D6DCDA */
-  --input: 165 8% 85%;               /* Same as border */
-  --ring: 181 48% 41%;               /* Same as primary for focus rings */
+  --input: 165 8% 85%;               /* hsl(165, 8%, 85%) Same as border */
+  --ring: 181 48% 41%;               /* hsl(181, 48%, 41%) Same as primary for focus rings */
   --radius: 0.5rem;                  /* Default border radius */
-
+  --active-tabs: 185, 91%, 29%, 0.1;    /* hsl(185, 91%, 29%, 0.1) Active Tabs indicator */
    /* ──────────────────────────────────────────────────────────────────────
      CUSTOM BACKGROUNDS - Neutral surfaces with subtle brand tint
      L: 98 → 90 (lightest to darkest) | C: 0.02 → 0.08 (very subtle)
@@ -205,6 +205,7 @@
   --border: 0 0% 18%;                /* hsl(0, 0%, 18%) #2D2D2D - Fixed border color */
   --input: 0 0% 18%;                 /* Same as border */
   --ring: 175 32% 59%;               /* Same as primary for focus rings */
+  --active-tabs: 186, 36%, 15%;      /* hsl(186, 36%, 15%) Active Tabs indicator */
 
   /* ──────────────────────────────────────────────────────────────────────
      CUSTOM BACKGROUNDS - Dark surfaces (inverted lightness from light mode)
@@ -266,7 +267,7 @@
   --warning-muted: hsl(38, 70%, 50%);
   
   --success: hsl(142, 71%, 50%);       /* Bright green */
-  --success-hover: hsl(142, 71%, 55%);
+  --success-hover: hsl(142, 71%, 45%);
   --success-active: hsl(142, 71%, 60%);
   --success-muted: hsl(142, 50%, 40%);
   
@@ -367,6 +368,7 @@
   --color-border: hsl(var(--border));
   --color-input: hsl(var(--input));
   --color-ring: hsl(var(--ring));
+  --color-active-tabs: hsl(var(--active-tabs));
 
   /* ──────────────────────────────────────────────────────────────────────
      CUSTOM BACKGROUND COLORS
