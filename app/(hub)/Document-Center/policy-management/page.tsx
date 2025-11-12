@@ -23,7 +23,7 @@ import Requests from '@/lib/api';
 import { AlertCircle, CheckCircle, Clock, Download, Eye, FileText, Search } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
-// import { CreatePolicyModal } from './_components/CreatePolicyModal';
+import { CreatePolicyModal } from './_components/CreatePolicyModal';
 
 // API Response Types
 interface LastRelease {
@@ -328,7 +328,7 @@ const PolicyManagement = () => {
         {/* Search and Filter */}
         <div className="flex gap-3 mb-4">
           <div className="relative flex-1">
-            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
+            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground w-4 h-4" />
             <Input
               type="text"
               placeholder="Search policies..."
@@ -378,7 +378,7 @@ const PolicyManagement = () => {
           <h2 className="text-xl font-semibold">Policy Management</h2>
           <Button
             onClick={() => setIsCreateModalOpen(true)}
-            className="bg-primary hover:bg-teal-700 text-white"
+            className="bg-primary hover:bg-primary-hover text-white"
           >
             + Create Policy
           </Button>
@@ -390,35 +390,35 @@ const PolicyManagement = () => {
             <Spinner className='size-8' />
           </div>
         ) : error ? (
-          <p className="text-red-600">{error}</p>
+          <p className="text-danger">{error}</p>
         ) : filteredPolicies.length === 0 ? (
-          <p className="text-gray-500">No policies found for "{searchQuery}"</p>
+          <p className="text-muted-foreground">No policies found for "{searchQuery}"</p>
         ) : (
           <div className="border border-border-main bg-background rounded-lg overflow-hidden">
             <Table>
               <TableHeader>
-                <TableRow className="bg-gray-50 hover:bg-gray-50">
-                  <TableHead className="font-medium text-gray-700">Document</TableHead>
-                  <TableHead className="font-medium text-gray-700">Category</TableHead>
-                  <TableHead className="font-medium text-gray-700">Status</TableHead>
-                  <TableHead className="font-medium text-gray-700">Owner</TableHead>
-                  <TableHead className="font-medium text-gray-700">Next Review</TableHead>
-                  <TableHead className="font-medium text-gray-700 text-right">Actions</TableHead>
+                <TableRow className="bg-background hover:bg-active-overlay px-2 border-border-main">
+                  <TableHead className="font-medium text-muted-foreground">Document</TableHead>
+                  <TableHead className="font-medium text-muted-foreground">Category</TableHead>
+                  <TableHead className="font-medium text-muted-foreground">Status</TableHead>
+                  <TableHead className="font-medium text-muted-foreground">Owner</TableHead>
+                  <TableHead className="font-medium text-muted-foreground">Next Review</TableHead>
+                  <TableHead className="font-medium text-muted-foreground ">Actions</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
                 {filteredPolicies.map((policy) => (
                   <TableRow
                     key={policy.id}
-                    className="hover:bg-active-overlay border-b border-border-main cursor-pointer"
+                    className="hover:bg-active-overlay group border-b border-border-main cursor-pointer"
                     onClick={() => handleViewPolicy(policy)}
                   >
                     <TableCell className="py-4">
-                      <div className="flex items-start gap-3">
-                        <div className="w-1 h-14 bg-red-500 rounded-sm flex-shrink-0" />
+                      <div className="flex items-center gap-3">
+                        <div className="w-1 h-14 bg-transparent group-hover:bg-danger rounded-sm flex-shrink-0" />
                         <div className="flex-1 min-w-0">
                           <p className="font-medium text-sm text-text">{policy.document}</p>
-                          <p className="text-xs text-gray-500 mt-1">
+                          <p className="text-xs text-muted-foreground mt-1">
                             • {policy.version} • {policy.duration} • {policy.size}
                           </p>
                         </div>
@@ -428,7 +428,7 @@ const PolicyManagement = () => {
                       <div>
                         <p className="text-sm font-medium text-text">{policy.category}</p>
                         {policy.categorySubtitle && (
-                          <p className="text-xs text-gray-500 mt-0.5">{policy.categorySubtitle}</p>
+                          <p className="text-xs text-muted-foreground mt-0.5">{policy.categorySubtitle}</p>
                         )}
                       </div>
                     </TableCell>
@@ -441,7 +441,7 @@ const PolicyManagement = () => {
                         >
                           {policy.status}
                         </span>
-                        <p className="text-xs text-gray-400 mt-1.5">{policy.updatedBy}</p>
+                        <p className="text-xs text-muted-foreground mt-1.5">{policy.updatedBy}</p>
                       </div>
                     </TableCell>
                     <TableCell className="py-4">
@@ -450,11 +450,11 @@ const PolicyManagement = () => {
                     <TableCell className="py-4">
                       <div>
                         <p className="text-sm text-text">{policy.nextReview}</p>
-                        <p className="text-xs text-gray-500 mt-0.5">{policy.lastUpdated}</p>
+                        <p className="text-xs text-muted-foreground mt-0.5">{policy.lastUpdated}</p>
                       </div>
                     </TableCell>
-                    <TableCell className="text-right py-4">
-                      <div className="flex justify-end gap-1">
+                    <TableCell className=" py-4">
+                      <div className="flex justify-start gap-1">
                         <Button
                           variant="ghost"
                           size="icon"
@@ -462,7 +462,7 @@ const PolicyManagement = () => {
                             e.stopPropagation();
                             handleViewPolicy(policy);
                           }}
-                          className="h-8 w-8 text-gray-400 hover:text-gray-600 hover:bg-gray-100"
+                          className="h-8 w-8 text-muted-foreground hover:text-text hover:bg-bg-4"
                           title="View policy"
                         >
                           <Eye className="h-4 w-4" />
@@ -486,7 +486,7 @@ const PolicyManagement = () => {
         )}
       </div>
 
-      {/* <CreatePolicyModal open={isCreateModalOpen} onOpenChange={setIsCreateModalOpen} /> */}
+      <CreatePolicyModal open={isCreateModalOpen} onOpenChange={setIsCreateModalOpen} />
     </div>
   );
 };
