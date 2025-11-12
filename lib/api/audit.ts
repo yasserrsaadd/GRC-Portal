@@ -172,7 +172,7 @@ class Audit {
   async createEvaluation(data: any) {
     try {
       const response = 
-      await Request.post(`/audit-management/evaluation`,data);
+      await Request.post(`/audit-management/evaluations`,data);
       return response.data;
     } catch (error) {
       return error;

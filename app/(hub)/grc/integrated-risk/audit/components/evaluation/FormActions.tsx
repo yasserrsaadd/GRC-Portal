@@ -17,17 +17,17 @@ export default function FormActions({ isSubmitting, onClear }: FormActionsProps)
         Clear
       </Button>
       <div className="flex gap-2">
-        <Button
+        {/* <Button
           type="button"
           variant="outline"
           className="border border-primary/30 text-primary px-4 py-2 rounded min-w-[104px] shadow-none"
           disabled={isSubmitting}
         >
           Save as Draft
-        </Button>
+        </Button> */}
         <Button
           type="submit"
-          className="bg-secondary text-white px-4 py-2 rounded min-w-[132px] shadow-none border-none hover:bg-secondary/90"
+          className="bg-primary text-page px-4 py-2 rounded min-w-[132px] shadow-none border-none hover:bg-secondary/90"
           disabled={isSubmitting}
         >
           Submit for Review
