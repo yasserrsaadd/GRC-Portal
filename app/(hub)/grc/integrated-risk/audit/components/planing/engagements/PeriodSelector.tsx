@@ -11,9 +11,10 @@ interface Period {
 interface PeriodSelectorProps {
     period: Period;
     setPeriod: (period: Period) => void;
+    type?: string;
 }
 
-const PeriodSelector: React.FC<PeriodSelectorProps> = ({ period, setPeriod }) => {
+const PeriodSelector: React.FC<PeriodSelectorProps> = ({ period, setPeriod,type }) => {
 
     const quarters = ['Q1', 'Q2', 'Q3', 'Q4'];
 

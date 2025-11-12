@@ -47,3 +47,8 @@ export interface EngagementForm {
   additionalNotes: string;
   // plan_id?: number | string | undefined | null;
 }
+
+export interface Owner {
+  id: string;
+  name: string;
+};

@@ -155,6 +155,18 @@
   --selection-bg: hsl(181, 48%, 41%, 0.2);    /* Text selection */
   --hover-overlay: hsl(186, 20%, 10%, 0.05);  /* Hover tint */
   --active-overlay: hsl(186, 20%, 10%, 0.1);  /* Active/pressed tint */
+
+   /* ──────────────────────────────────────────────────────────────────────
+   Color variables from Figma
+   ────────────────────────────────────────────────────────────────────── */
+   --main: #359A9B;
+   --second: #00C0A9;
+   --green: #2FBA52;
+   --blue: #055091;
+   --alert:#E69F00;
+   --text: #010D0E;
+   --page: #FAFBFA;
+   --red:#BF1313;     
 }
 
 /* ============================================================================
@@ -215,7 +227,7 @@
      TEXT - Light text on dark bg
      --text on --bg-3 = 14.5:1 contrast (WCAG AAA ✓)
   ────────────────────────────────────────────────────────────────────── */
-  --text: hsl(90, 5%, 98%);          /* Primary text - matches foreground */
+  /* --text: hsl(90, 5%, 98%);          Primary text - matches foreground */
   --text-muted: hsl(165, 8%, 73%);   /* Secondary text */
   --text-subtle: hsl(180, 6%, 50%);  /* Tertiary text */
 
@@ -296,6 +308,22 @@
   --selection-bg: hsl(175, 32%, 59%, 0.25);   /* Text selection */
   --hover-overlay: hsl(90, 5%, 98%, 0.08);    /* Light hover tint */
   --active-overlay: hsl(90, 5%, 98%, 0.12);   /* Light active tint */
+
+  /* ──────────────────────────────────────────────────────────────────────
+   Color variables from Figma
+   ────────────────────────────────────────────────────────────────────── */
+   --main: #359A9B;
+   --second: #00C0A9;
+   --green: #2FBA52;
+   --blue: #055091;
+   --alert:#E69F00;
+   --text: #FFFFFF;
+   --page: #151515;
+   --red: #BF1313;
+   --border: #292929;
+   --box: #282828;
+   --navbar: #1E1E1E;
+   --opacity: #3B3B3B;     
 }
 
 /* ============================================================================
@@ -367,7 +395,7 @@
      CUSTOM TEXT COLORS
      Usage: text-text, text-text-muted, etc.
   ────────────────────────────────────────────────────────────────────── */
-  --color-text: var(--text);
+  /* --color-text: var(--text); */
   --color-text-muted: var(--text-muted);
   --color-text-subtle: var(--text-subtle);
 
@@ -464,6 +492,23 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
+
+   /* ──────────────────────────────────────────────────────────────────────
+   Color variables from Figma
+   ────────────────────────────────────────────────────────────────────── */
+
+   --color-main: var(--main);
+   --color-second: var(--second);
+   --color-green: var(--green);
+   --color-blue: var(--blue);
+   --color-alert: var(--alert);
+   --color-text: var(--text);
+   --color-page: var(--page);
+   --color-red: var(--red);
+   --color-border: var(--border);
+   --color-box: var(--box);
+   --color-navbar: var(--navbar);
+   --color-opacity: var(--opacity);
 }
 
 /* ============================================================================
