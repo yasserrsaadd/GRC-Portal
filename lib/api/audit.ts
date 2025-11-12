@@ -1,4 +1,3 @@
-import { EngagementForm } from "../types/auditplanning.types";
 import Request from "./request";
 
 export interface QuickCapAssignmentForm {
@@ -34,14 +33,22 @@ interface FindingFormData {
 
 
 
-
-
+interface EngagementResponse {
+  data: any; // Specify the correct type here
+  message: string;
+  success: boolean;
+}
 class Audit {
   // Add your API methods here
   // Example:
   async generalGet(apiName  : string) {
     const response = await Request.get(`/audit-management/${apiName}`);
     return response.data;
+  }
+
+  async generalDelete(apiName  : string, id: number | string) {
+    const response = await Request.delete(`/audit-management/${apiName}/${id}`);
+    return response;
   }
   
   async getFinings() {
@@ -121,16 +128,100 @@ class Audit {
     return response.data;
   }
 
-  async createEngagement(data: EngagementForm) {
+  async createEngagement(data: any): Promise<EngagementResponse> {
+    const response = await Request.post(`/audit-management/engagements`, data);
+    return response as EngagementResponse;
+  }
+
+  async getEngagement(params: any) {
     try {
-      const response = await Request.post(`/audit-management/engagements`, data);
+      const response = 
+      await Request.get(`/audit-management/${params}`);
       return response.data;
     } catch (error) {
       return error;
     }
   }
 
+  async getAiInsights() {
+    try {
+      const response = 
+      await Request.get(`/audit-management/suggestions/engagements`);
+      return response.data;
+    } catch (error) {
+      return error;
+    }
+  }
+
+  async createEngagementWithAISuggestion(data: any) {
+    try {
+      const response = 
+      await Request.post(`/audit-management/engagements/suggestions`,data);
+      return response.data;
+    } catch (error) {
+      return error;
+    }
+  }
+
+  async updateEngagement(data: any,id: number | string) {
+    try {
+      const response = 
+      await Request.patch(`/audit-management/engagements/${id}`,data);
+      return response.data;
+    } catch (error) {
+      return error;
+    }
+  }
+
+
+  async createEvaluation(data: any) {
+    try {
+      const response = 
+      await Request.post(`/audit-management/evaluations`,data);
+      return response.data;
+    } catch (error) {
+      return error;
+    }
+  }
+
+  async getMitigationStrategyTypes() {
+    try {
+      const response = await Request.get(`/audit-management/mitigation-strategy-types`);
+      return response.data;
+    } catch (error) {
+      return error;
+    }
+  }
+
+  // *********************** Plans ********************************* \\
+  async createPlan(data: any) {
+    try {
+      const response = await Request.post(`/audit-management/plans`, data);
+      return response.data;
+    } catch (error) {
+      return error;
+    }
+  }
   
+  
+  async duplicatePlan(data: any,id: number | string) {
+    try {
+      const response = await Request.post(`/audit-management/plans/${id}/duplicate`);
+      return response;
+    } catch (error) {
+      return error;
+    }
+  }
+
+
+  async updatePlan(data: any, id: number | string) {
+    try {
+      const response = await Request.patch(`/audit-management/plans/${id}`, data);
+      return response.data;
+    } catch (error) {
+      return error;
+    }
+  }
 }
 
 export default Audit;

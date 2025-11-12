@@ -1,13 +1,12 @@
 'use client';
 
+import { Button } from '@/components/common';
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/core/tooltip/tooltip';
+import { cn } from '@/lib/utils';
 import { Slot } from '@radix-ui/react-slot';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { PanelLeftIcon } from 'lucide-react';
 import * as React from 'react';
-import { Button } from '@/components/common';
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/core/tooltip/tooltip';
-import { ButtonProps } from '@/lib/types';
-import { cn } from '@/lib/utils';
 
 
 const SIDEBAR_COOKIE_NAME = 'sidebar_state';
@@ -209,12 +208,12 @@ function SidebarTrigger() {
       data-slot="sidebar-trigger"
       variant="ghost"
       size="icon"
-      className={'size-7 flex items-center justify-center p-0'}
+      className={'size-10 flex items-center justify-center p-2 hover:bg-foreground/10'}
       onClick={() => {
         toggleSidebar();
       }}
     >
-      <PanelLeftIcon />
+      <PanelLeftIcon className='fill-none stroke-primary-active' />
       <span className="sr-only">Toggle Sidebar</span>
     </Button>
   );
@@ -399,5 +398,6 @@ export {
   SidebarMenuItem,
   SidebarProvider,
   SidebarTrigger,
-  useSidebar,
+  useSidebar
 };
+

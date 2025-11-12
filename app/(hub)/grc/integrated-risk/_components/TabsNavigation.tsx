@@ -45,7 +45,7 @@ export const tabs: Tab[] = [
   },
   {
     id: "reporting",
-    title: "Reporting",
+    title: "Reporting & Analytics",
     icon: ESGReportingNoteSolidIcon,
     path: "/grc/integrated-risk/reporting"
   }
@@ -72,7 +72,7 @@ const TabsNavigation: React.FC<TabsNavigationProps> = ({ activeTab, onTabChange 
   return (
     <div className="w-full">
       <div
-        className="flex overflow-x-auto  gap-4 justify-center items-center"
+        className="flex flex-wrap gap-4 justify-center items-center"
         role="tablist"
         aria-label="Integrated Risk Management Tabs"
       >

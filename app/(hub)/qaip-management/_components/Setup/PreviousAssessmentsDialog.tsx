@@ -1,4 +1,4 @@
-import { Button } from '@/components/common';
+import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Download, Eye } from 'lucide-react';
 
@@ -29,7 +29,7 @@ function PreviousAssessmentsDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-[90%] lg:max-w-4xl max-h-[80vh] overflow-auto bg-white dark:bg-[#161616] border-subtle ">
+      <DialogContent className="max-w-[90%] lg:max-w-4xl max-h-[80vh] overflow-auto bg-bg-light border-border-muted ">
         <DialogHeader>
           <DialogTitle className="text-2xl text-start font-semibold">
             Previous Assessments
@@ -38,8 +38,8 @@ function PreviousAssessmentsDialog({
         <div className="mt-4">
           <div className="overflow-x-auto">
             <table className="w-full border-collapse">
-              <thead>
-                <tr className="border-b border-subtle">
+              <thead className="text-text-muted">
+                <tr className="border-b border-border-muted">
                   <th className="text-center py-3 px-4 font-semibold text-secondery">Date</th>
                   <th className="text-center py-3 px-4 font-semibold text-secondery">Name</th>
                   <th className="text-center py-3 px-4 font-semibold text-secondery">
@@ -53,14 +53,17 @@ function PreviousAssessmentsDialog({
               <tbody>
                 {assessments.length > 0 ? (
                   assessments.map((assessment) => (
-                    <tr key={assessment.id} className="border-b border-subtle  transition-colors">
+                    <tr
+                      key={assessment.id}
+                      className="border-b border-border-subtle transition-colors"
+                    >
                       <td className="py-3 px-4 text-secondery">{assessment.date}</td>
                       <td className="py-3 px-4 text-secondery">{assessment.name}</td>
                       <td className="py-3 px-4 text-center">
                         <Button
-                          variant="OUTLINED"
+                          variant="outline"
                           onClick={() => handleViewReport(assessment.id)}
-                          className="inline-flex items-center gap-2 px-4 py-2"
+                          className="inline-flex items-center gap-2 px-4 py-2 border-primary text-primary hover:text-primary"
                         >
                           <Eye size={16} />
                           View report
@@ -68,9 +71,8 @@ function PreviousAssessmentsDialog({
                       </td>
                       <td className="py-3 px-4 text-center">
                         <Button
-                          variant="PRIMARY"
                           onClick={() => handleDownloadReport(assessment.id)}
-                          className="inline-flex items-center gap-2 px-4 py-2"
+                          className="inline-flex items-center gap-2 px-4 py-2 dark:text-white"
                         >
                           <Download size={16} />
                           Download report

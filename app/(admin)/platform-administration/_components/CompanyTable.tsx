@@ -1,16 +1,16 @@
 'use client';
 
+import { AnimatePresence, motion } from 'framer-motion';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Button } from '@/components/ui/button';
-import LoadingSpinner from '@/components/ui/LoadingSpinner';
 import { PaginationContent, PaginationEllipsis, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious } from '@/components/ui/pagination';
+import { Spinner as LoadingSpinner } from "@/components/ui/spinner";
 import Requests from '@/lib/api';
 // import { companies as initial } from '@/lib/data/companies';
 import { usePopupStore } from '@/lib/stores/popupStore';
 import { useSuperAdminStore } from '@/lib/stores/superAdminStore';
-import { CurrentUser, UserRole } from '@/lib/types';
+import type { CurrentUser, UserRole } from '@/lib/types';
 import { cn } from '@/lib/utils';
-import { AnimatePresence, motion } from 'framer-motion';
-import { useCallback, useEffect, useMemo, useState } from 'react';
 
 export default function CompanyTable() {
     const [query, setQuery] = useState('');
@@ -851,8 +851,8 @@ const openCompanyUsersModal = (companyId: string, openPopup: any, closePopup: an
                                                 </td>
                                                 <td className="px-4 py-3">
                                                     <span className={`px-2 py-1 rounded text-xs ${user.status === 'active'
-                                                            ? 'bg-emerald-50 text-emerald-700'
-                                                            : 'bg-gray-100 text-gray-600'
+                                                        ? 'bg-emerald-50 text-emerald-700'
+                                                        : 'bg-gray-100 text-gray-600'
                                                         }`}>
                                                         {user.status || 'Active'}
                                                     </span>

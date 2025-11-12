@@ -47,15 +47,15 @@
   export default function CapReviewModal({ close,data,openEdit }: CapReviewModalProps) {
     return (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-overlay"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-active-overlay"
           onClick={close}
         >
           <div
-            className="bg-page rounded-lg shadow-lg max-w-2xl w-full max-h-[90vh] overflow-y-auto border border-strong p-6 relative"
+            className="bg-bg-1 rounded-lg shadow-lg max-w-2xl w-full max-h-[90vh] overflow-y-auto border border-border-muted p-6 relative"
             onClick={e => e.stopPropagation()}
           >
             <button
-              className="absolute top-3 right-3 text-gray-500 hover:text-gray-700 text-xl"
+              className="absolute top-3 right-3"
               onClick={close}
               aria-label="Close"
               type="button"
@@ -64,7 +64,7 @@
             </button>
             <div className="flex flex-col gap-y-2">
               {/* CAP Details */}
-              <div className="p-4 border border-strong rounded-md">
+              <div className="p-4 border border-border-muted rounded-md">
                 <h5 className="text-sm font-medium mb-2">
                   CAP Details
                 </h5>
@@ -111,7 +111,7 @@
                   Related Finding
                 </h5>
                 <div
-                  className="p-4 border border-strong rounded-md"
+                  className="p-4 border border-border-muted rounded-md"
                   style={{
                     backgroundColor: "var(--info-muted)",
                     borderLeft: "8px solid var(--info)",
@@ -134,11 +134,7 @@
                   Corrective Action
                 </h5>
                 <div
-                  className="p-4 border border-strong rounded-md"
-                  style={{
-                    backgroundColor: "var(--bg-4)",
-                    borderLeft: "8px solid var(--border-strong)",
-                  }}
+                  className="p-4 border border-border-muted rounded-md bg-bg-1"
                 >
                   <div>
                     <ol
@@ -146,7 +142,6 @@
                         listStyleType: "decimal",
                         paddingLeft: "1rem",
                         margin: 0,
-                        color: "var(--text)",
                       }}
                     >
                       <li>
@@ -160,7 +155,7 @@
                   </div>
                 </div>
                 {/* Auditor Notes Box */}
-                <div className="p-4 border border-strong rounded-md">
+                <div className="p-4 border border-border-muted rounded-md">
                   <div className="text-sm font-medium mb-2">
                     Auditor Notes
                   </div>
@@ -169,7 +164,6 @@
                       fontSize: "0.85rem",
                       marginTop: "0.5rem",
                       paddingLeft: "1rem",
-                      color: "var(--text)",
                       listStyleType: "disc",
                     }}
                   >
@@ -185,7 +179,7 @@
                 <h5 className="text-sm font-medium mb-2">
                   Success Criteria
                 </h5>
-                <div className="p-4 border border-strong rounded-md">
+                <div className="p-4 border border-border-muted rounded-md">
                   <ul className="text-sm">
                     <li>Automated review system operational for all critical apps</li>
                     <li>Quarterly certification process documented</li>
@@ -202,7 +196,7 @@
                 </h5>
                 <div className="flex flex-col gap-y-2">
                   {updates.map((item, index) => (
-                    <div className="p-4 border border-strong rounded-md" key={index}>
+                    <div className="p-4 border border-border-muted rounded-md" key={index}>
                       <div className="text-sm font-medium mb-2">
                         {item.date}
                       </div>
@@ -232,7 +226,7 @@
                 </div>
               </div>
               {/* Follow-up Strategy */}
-              <div className="p-4 border border-strong rounded-md">
+              <div className="p-4 border border-border-muted rounded-md">
                 <h5 className="text-sm font-medium mb-2">
                   Follow-up Strategy
                 </h5>
@@ -245,16 +239,16 @@
               <div className="flex items-center justify-between mt-4">
                 <button
                   onClick={close}
-                  className="px-4 py-2 rounded-md border border-gray-300 bg-gray-100 hover:bg-gray-200"
+                  className="px-4 py-2 rounded-md border border-border-muted bg-bg-3"
                 >
                   Close
                 </button>
                 <div className="flex items-center gap-x-2">
-                  <button className="px-4 py-2 rounded-md border border-blue-300 bg-blue-100 hover:bg-blue-200">
+                  {/* <button className="px-4 py-2 rounded-md border">
                     Send Reminder
-                  </button>
+                  </button> */}
                   <button
-                    className="px-4 py-2 rounded-md border border-green-300 bg-green-100 hover:bg-green-200"
+                    className="px-4 py-2 rounded-md border border-border-muted bg-success"
                     onClick={openEdit}
                   >
                     Edit CAP

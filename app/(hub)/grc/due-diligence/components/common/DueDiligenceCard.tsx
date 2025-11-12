@@ -1,7 +1,7 @@
-import { DDCardProps } from '@/lib/types/ddiligence.types';
 import Link from 'next/link';
 import { FaCheckCircle } from 'react-icons/fa';
 import { FaArrowRightLong } from 'react-icons/fa6';
+import type { DDCardProps } from '@/lib/types/ddiligence.types';
 
 function DueDiligenceCard({ link, title, description, items, btnText, icon: Icon }: DDCardProps) {
   return (

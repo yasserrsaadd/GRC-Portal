@@ -1,7 +1,7 @@
 "use client"
 
 import { useParams, useSearchParams } from 'next/navigation';
-import AccordionDemo from "../../_components/LastReport/Accordion";
+import LastReport from "../../_components/LastReport/Accordion";
 
 const PreviousReport = () => {
   const searchParams = useSearchParams();
@@ -23,7 +23,7 @@ const PreviousReport = () => {
 
   return (
     <div className="min-h-screen">
-      <AccordionDemo
+      <LastReport
         previousReportid={previousReportid}
         framework={framework}
       />

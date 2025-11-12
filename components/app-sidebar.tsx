@@ -1,11 +1,13 @@
 'use client';
 
-import { NavUser } from '@/components/nav-user';
-import { ThemeToggle } from '@/components/theme-toggle';
+import Image from 'next/image';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import type * as React from 'react';
+import { useState } from 'react';
 import {
   Sidebar,
   SidebarContent,
-  SidebarFooter,
   SidebarGroup,
   SidebarGroupContent,
   SidebarHeader,
@@ -15,14 +17,8 @@ import {
   SidebarTrigger,
   useSidebar,
 } from '@/components/ui/sidebar';
-import Image from 'next/image';
-import Link from 'next/link';
-import { useRouter } from 'next/navigation';
-import * as React from 'react';
-
 import { GetStart } from '@/lib/constants/SideBarComponents';
 import { useAuthStore } from '@/lib/stores/authStore';
-import { useState } from 'react';
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   // Note: I'm using state to show active item.
@@ -41,7 +37,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
       {/* This is the first sidebar */}
       {/* We disable collapsible and adjust width to icon. */}
       {/* This will make the sidebar appear as icons. */}
-      <Sidebar collapsible="none" className="w-[calc(var(--sidebar-width-icon)+25px)]! border-r border-border">
+      <Sidebar collapsible="none" className="w-[calc(var(--sidebar-width-icon)+25px)]! border-r border">
         <SidebarHeader>
           <SidebarMenu>
             <SidebarMenuItem>
@@ -66,7 +62,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
         <SidebarContent>
           <SidebarGroup>
             <SidebarGroupContent className="px-1.5 md:px-0">
-              <SidebarMenu>
+              <SidebarMenu className='gap-5'>
                 {GetStart.map((item) => (
                   <SidebarMenuItem key={item.menuTitle} className="my-2">
                     <SidebarMenuButton
@@ -80,9 +76,9 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                         setOpen(true);
                       }}
                       isActive={activeItem?.menuTitle === item.menuTitle}
-                      className="px-2.5 md:px-2 justify-center [&>svg]:!size-6"
+                      className="p-5 px-2.5 md:px-2.5 justify-center [&>svg]:!size-7"
                     >
-                      <item.systemIcon className="text-primary" />
+                      <item.systemIcon className="text-primary bg-gradient-to-br from-bg-primary/20 to-bg-primary/10" />
                     </SidebarMenuButton>
                   </SidebarMenuItem>
                 ))}
@@ -90,21 +86,13 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
             </SidebarGroupContent>
           </SidebarGroup>
         </SidebarContent>
-        <SidebarFooter>
-          <SidebarMenu>
-            <SidebarMenuItem>
-              <ThemeToggle />
-            </SidebarMenuItem>
-          </SidebarMenu>
-          <NavUser user={user} />
-        </SidebarFooter>
       </Sidebar>
 
       {/* This is the second sidebar */}
       {/* We disable collapsible and let it fill remaining space */}
       <Sidebar collapsible="none" className="hidden flex-1 md:flex">
-        <SidebarHeader className="gap-3.5 border-b p-2 h-[50px]">
-          <div className="flex w-full items-center justify-between">
+        <SidebarHeader className="gap-3.5 border-b p-2 h-[64px]">
+          <div className="flex w-full h-full items-center justify-between">
             <div className="text-foreground text-base font-bold text-nowrap">
               {activeItem?.menuTitle}
             </div>

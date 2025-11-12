@@ -1,20 +1,4 @@
 /* ============================================================================
-   TAILWIND V4 — DESIGN TOKENS & THEME SYSTEM
-   ============================================================================
-   
-   Color Philosophy:
-   - OKLCH color space for perceptual uniformity
-   - Lightness variations between themes (same hue & chroma preserved)
-   - Semantic naming for clear intent
-   - WCAG AA/AAA compliant contrast ratios
-   
-   Theme Switching Strategy:
-   - Light → Dark: Primarily adjust LIGHTNESS
-   - Keep CHROMA consistent for brand colors
-   - Adjust HUE only for specific semantic needs
-============================================================================ */
-
-/* ============================================================================
    FONTS
 ============================================================================ */
 @font-face {
@@ -41,15 +25,41 @@
 }
 
 :root {
+  /* ──────────────────────────────────────────────────────────────────────
+     SHADCN/UI CORE COLORS - Required for components to work
+  ────────────────────────────────────────────────────────────────────── */
+  --background: 0, 0%, 100%, 1; /* hsla(0, 0%, 100%, 1) #FFFFFF */
+  --background-page: 90 5% 98%;           /* hsl(90, 5%, 98%) #FAFAFA */
+  --background-gray: 260, 7%, 91%, 1; /*hsla(260, 7%, 91%, 1)*/
+  --foreground: 186 20% 10%;         /* hsl(186, 20%, 10%) #141E1F */
+  --card: 220 14% 97%;               /* hsl(220, 14%, 97%) #F6F7F8 */
+  --card-foreground: 186 20% 10%;    /* hsl(186, 20%, 10%) Same as foreground */
+  --popover: 220 14% 97%;            /* hsl(220, 14%, 97%) Same as card */
+  --popover-foreground: 186 20% 10%; /* hsl(186, 20%, 10%) Same as foreground */
+  --primary: 181 48% 41%;            /* hsl(181, 48%, 41%) #36999B */
+  --primary-foreground: 90 5% 98%;   /* hsl(90, 5%, 98%) Light text on primary */
+  --secondary: 165 8% 73%;           /* hsl(165, 8%, 73%) #B5C0BD */
+  --secondary-foreground: 186 20% 10%; /* hsl(186, 20%, 10%) Dark text on secondary */
+  --muted: 155 24% 93%;              /* hsl(155, 24%, 93%) #E9F1EE */
+  --muted-foreground: 186 15% 35%;   /* hsl(186, 15%, 35%) Muted text color */
+  --accent: 155 24% 93%;             /* hsl(155, 24%, 93%) Same as muted for consistency */
+  --accent-foreground: 186 20% 10%;  /* hsl(186, 20%, 10%) Dark text on accent */
+  --destructive: 0 84% 60%;          /* hsl(0, 84%, 60%) Red for destructive actions */
+  --destructive-foreground: 90 5% 98%; /* hsl(90, 5%, 98%) Light text on destructive */
+  --border: 165 8% 85%;              /* hsl(165, 8%, 85%) #D6DCDA */
+  --input: 165 8% 85%;               /* hsl(165, 8%, 85%) Same as border */
+  --ring: 181 48% 41%;               /* hsl(181, 48%, 41%) Same as primary for focus rings */
+  --radius: 0.5rem;                  /* Default border radius */
+  --active-tabs: 185, 91%, 29%, 0.1;    /* hsl(185, 91%, 29%, 0.1) Active Tabs indicator */
    /* ──────────────────────────────────────────────────────────────────────
-     BACKGROUNDS - Neutral surfaces with subtle brand tint
+     CUSTOM BACKGROUNDS - Neutral surfaces with subtle brand tint
      L: 98 → 90 (lightest to darkest) | C: 0.02 → 0.08 (very subtle)
   ────────────────────────────────────────────────────────────────────── */
-  --bg-1: oklch(1 0 0);         /* Lightest - overlays, cards */
-  --bg-2: oklch(0.98705 0.00162 148.792);      /* Page background */
-  --bg-3: oklch(0.96 0 0);      /* Default surface */
-  --bg-4: oklch(0.93 0 0);      /* Hover states */
-  --bg-5: oklch(0.90 0 0);      /* Active/pressed states */
+  --bg-1: hsla(0, 0%, 100%, 1);        /* Lightest - overlays, cards */
+  --bg-2: hsl(90, 5%, 98%);          /* Page background - matches background */
+  --bg-3: hsl(220, 14%, 97%);        /* Default surface - matches card */
+  --bg-4: hsl(155, 24%, 93%);        /* Hover states - matches muted */
+  --bg-5: hsl(165, 8%, 88%);         /* Active/pressed states */
 
   /* Legacy aliases for backwards compatibility */
   --bg-dark: var(--bg-3);
@@ -61,89 +71,102 @@
      --text on --bg-3 = 15.2:1 contrast (WCAG AAA ✓)
      --text-muted on --bg-3 = 4.8:1 contrast (WCAG AA ✓)
   ────────────────────────────────────────────────────────────────────── */
-  --text: oklch(0.15 0 0);           /* Primary text - very dark */
-  --text-muted: oklch(0.35 0 0);     /* Secondary text */
-  --text-subtle: oklch(0.60 0 0);    /* Tertiary text */
+  --text: hsla(185, 87%, 3%, 1);        /* Primary text - matches foreground */
+  --text-muted: hsl(186, 15%, 35%);  /* Secondary text */
+  --text-subtle: hsl(165, 8%, 60%);  /* Tertiary text */
+  
 
   /* ──────────────────────────────────────────────────────────────────────
      BORDERS - Subtle separation
   ────────────────────────────────────────────────────────────────────── */
-  --border: oklch(0.65 0 0);         /* Default borders */
-  --border-highlight: oklch(0.99 0 0);   /* Subtle borders */
-  --border-muted: oklch(0.95 0 0);   /* Subtle borders */
-  --border-strong: oklch(0.55 0 0);  /* Emphasized borders */
+  --border-main: hsla(260, 7%, 91%, 1); ;      /* Default borders - matches border */
+  --border-highlight: hsl(220, 14%, 99%); /* Subtle borders */
+  --border-muted: hsl(155, 24%, 93%);     /* Subtle borders */
+  --border-strong: hsl(165, 8%, 70%);     /* Emphasized borders */
 
   /* ──────────────────────────────────────────────────────────────────────
      BRAND COLORS - Primary identity
      Contrast on --bg-3: ~5.2:1 (WCAG AA ✓)
   ────────────────────────────────────────────────────────────────────── */
-  --primary: oklch(0.55 0.15 196.03);        /* Main brand color */
-  --primary-hover: oklch(0.50 0.16 196.03);  /* Hover state - darker */
-  --primary-active: oklch(0.45 0.17 196.03); /* Active state - darkest */
-  --primary-muted: oklch(0.70 0.12 196.03);  /* Disabled/muted */
+  --primary-main: hsl(181, 48%, 41%);        /* Main brand color - matches primary */
+  --primary-hover: hsl(181, 48%, 35%);       /* Hover state - darker */
+  --primary-active: hsl(181, 48%, 30%);      /* Active state - darkest */
+  --primary-muted: hsl(181, 30%, 65%);       /* Disabled/muted */
   
-  --secondary: oklch(0.55 0.15 179.99);      /* Secondary accent */
-  --secondary-hover: oklch(0.50 0.16 179.99);
-  --secondary-active: oklch(0.45 0.17 179.99);
+  --secondary-main: hsl(165, 8%, 73%);       /* Secondary accent - matches secondary */
+  --secondary-hover: hsl(165, 8%, 65%);
+  --secondary-active: hsl(165, 8%, 55%);
 
   /* ──────────────────────────────────────────────────────────────────────
      STATUS COLORS - Semantic feedback
      Optimized lightness & chroma for clear distinction
   ────────────────────────────────────────────────────────────────────── */
-  --danger: oklch(0.55 0.18 29.61);          /* Errors, destructive (red) */
-  --danger-hover: oklch(0.50 0.19 29.61);
-  --danger-active: oklch(0.45 0.20 29.61);
-  --danger-muted: oklch(0.70 0.14 29.61);
+  --danger: hsl(0, 84%, 60%);          /* Errors, destructive (red) */
+  --danger-hover: hsl(0, 84%, 55%);
+  --danger-active: hsl(0, 84%, 50%);
+  --danger-muted: hsl(0, 60%, 75%);
   
-  --warning: oklch(0.75 0.15 90.31);         /* Warnings (yellow/orange) */
-  --warning-hover: oklch(0.70 0.16 90.31);
-  --warning-active: oklch(0.65 0.17 90.31);
-  --warning-muted: oklch(0.85 0.12 90.31);
+  --warning: hsl(38, 92%, 50%);        /* Warnings (yellow/orange) */
+  --warning-hover: hsl(38, 92%, 45%);
+  --warning-active: hsl(38, 92%, 40%);
+  --warning-muted: hsl(38, 70%, 70%);
   
-  --success: oklch(0.65 0.15 134.94);        /* Success states (green) */
-  --success-hover: oklch(0.60 0.16 134.94);
-  --success-active: oklch(0.55 0.17 134.94);
-  --success-muted: oklch(0.75 0.12 134.94);
+  --success: hsl(142, 71%, 45%);       /* Success states (green) */
+  --success-hover: hsl(142, 71%, 40%);
+  --success-active: hsl(142, 71%, 35%);
+  --success-muted: hsl(142, 50%, 65%);
   
-  --info: oklch(0.60 0.14 216.11);           /* Informational (blue) */
-  --info-hover: oklch(0.55 0.15 216.11);
-  --info-active: oklch(0.50 0.16 216.11);
-  --info-muted: oklch(0.70 0.11 216.11);
+  --info: hsl(199, 89%, 48%);          /* Informational (blue) */
+  --info-hover: hsl(199, 89%, 43%);
+  --info-active: hsl(199, 89%, 38%);
+  --info-muted: hsl(199, 65%, 65%);
 
   /* ──────────────────────────────────────────────────────────────────────
      CHART COLORS - For data visualization
      Distinct hues for chart series/categories
   ────────────────────────────────────────────────────────────────────── */
-  --chart-1: oklch(0.65 0.15 134.94);        /* Green (Environmental) */
-  --chart-2: oklch(0.60 0.14 216.11);        /* Blue (Social, Info) */
-  --chart-3: oklch(0.75 0.15 90.31);         /* Orange (Governance, Warning) */
-  --chart-4: oklch(0.55 0.18 29.61);         /* Red (Critical) */
-  --chart-5: oklch(0.55 0.15 309.17);        /* Purple */
-  --chart-6: oklch(0.55 0.15 179.99);        /* Teal/Cyan */
-  --chart-7: oklch(0.65 0.12 252.58);        /* Indigo */
-  --chart-8: oklch(0.50 0.08 256.11);        /* Gray-blue */
-  --chart-9: oklch(0.70 0.18 341.27);        /* Pink */
-  --chart-10: oklch(0.80 0.15 100.76);       /* Yellow */
+  --chart-1: hsl(142, 71%, 45%);       /* Green (Environmental) */
+  --chart-2: hsl(199, 89%, 48%);       /* Blue (Social, Info) */
+  --chart-3: hsl(38, 92%, 50%);        /* Orange (Governance, Warning) */
+  --chart-4: hsl(0, 84%, 60%);         /* Red (Critical) */
+  --chart-5: hsl(291, 64%, 42%);       /* Purple */
+  --chart-6: hsl(181, 48%, 41%);       /* Teal/Cyan */
+  --chart-7: hsl(231, 48%, 48%);       /* Indigo */
+  --chart-8: hsl(210, 14%, 53%);       /* Gray-blue */
+  --chart-9: hsl(330, 81%, 60%);       /* Pink */
+  --chart-10: hsl(48, 96%, 53%);       /* Yellow */
 
   /* ──────────────────────────────────────────────────────────────────────
      ALPHA VARIANTS - Semi-transparent overlays
      Usage: Modals, tooltips, shadows, focus rings
   ────────────────────────────────────────────────────────────────────── */
-  --bg-overlay: oklch(0.18 0.02 196.03 / 0.75);     /* Modal backdrop */
-  --bg-glass: rgb(230, 242, 244);       /* Glassmorphism */
-  --border-subtle: oklch(0.85 0.02 196.03 / 0.5);   /* Faint borders */
+  --bg-overlay: hsl(186, 20%, 10%, 0.75);     /* Modal backdrop */
+  --bg-glass: hsl(155, 24%, 93%, 0.85);       /* Glassmorphism */
+  --border-subtle: hsl(165, 8%, 85%, 0.5);    /* Faint borders */
   
-  --shadow-sm: oklch(0.18 0.02 196.03 / 0.08);      /* Small shadows */
-  --shadow-md: oklch(0.18 0.02 196.03 / 0.12);      /* Medium shadows */
-  --shadow-lg: oklch(0.18 0.02 196.03 / 0.16);      /* Large shadows */
+  --shadow-sm: hsl(186, 20%, 10%, 0.08);      /* Small shadows */
+  --shadow-md: hsl(186, 20%, 10%, 0.12);      /* Medium shadows */
+  --shadow-lg: hsl(186, 20%, 10%, 0.16);      /* Large shadows */
   
   /* ──────────────────────────────────────────────────────────────────────
      INTERACTIVE STATES - User feedback
   ────────────────────────────────────────────────────────────────────── */
-  --focus-ring: oklch(0.55 0.15 196.03 / 0.4);      /* Focus indicator */
-  --selection-bg: oklch(0.55 0.15 196.03 / 0.2);    /* Text selection */
-  --hover-overlay: oklch(0.18 0.02 196.03 / 0.05);  /* Hover tint */
-  --active-overlay: oklch(0.18 0.02 196.03 / 0.1);  /* Active/pressed tint */
+  --focus-ring: hsl(181, 48%, 41%, 0.4);      /* Focus indicator */
+  --selection-bg: hsl(181, 48%, 41%, 0.2);    /* Text selection */
+  --hover-overlay: hsl(186, 20%, 10%, 0.05);  /* Hover tint */
+  --active-overlay: hsl(186, 20%, 10%, 0.1);  /* Active/pressed tint */
+
+   /* ──────────────────────────────────────────────────────────────────────
+   Color variables from Figma
+   ────────────────────────────────────────────────────────────────────── */
+   /* --main: #359A9B;
+   --second: #00C0A9;
+   --green: #2FBA52;
+   --blue: #055091;
+   --alert:#E69F00;
+   --text: #010D0E;
+   --page: #FAFBFA;
+   --red:#BF1313;      */
 }
 
 /* ============================================================================
@@ -159,14 +182,40 @@
 ============================================================================ */
 :root[data-theme="dark"] {
   /* ──────────────────────────────────────────────────────────────────────
-     BACKGROUNDS - Dark surfaces (inverted lightness from light mode)
-     L: 15 → 35 (darkest to lightest) | C: 0.01 → 0.06 (reduced for comfort)
+     SHADCN/UI CORE COLORS - Dark mode
   ────────────────────────────────────────────────────────────────────── */
-  --bg-1: oklch(0.15 0.01 196.03);      /* Darkest - page background */
-  --bg-2: oklch(0.18 0.02 196.03);      /* Base surface */
-  --bg-3: oklch(0.22 0.03 196.03);      /* Default cards/panels */
-  --bg-4: oklch(0.27 0.04 196.03);      /* Hover states */
-  --bg-5: oklch(0.32 0.05 196.03);      /* Active/pressed states */
+  --background: 0, 0%, 12%, 1; /* hsla(0, 0%, 12%, 1) */
+  --background-page: 0 0% 8%;             /* hsl(0, 0%, 8%) Dark background */
+  --background-gray: 260, 7%, 91%, 1; /*hsla(260, 7%, 91%, 1)*/
+  --foreground: 90 5% 98%;           /* hsl(90, 5%, 98%) #FAFAFA */
+  --card: 0 0% 16%;                  /* hsl(0, 0%, 16%) #2D2D2D */
+  --card-foreground: 90 5% 98%;      /* Same as foreground */
+  --popover: 0 0% 16%;               /* hsl(0, 0%, 16%) #2D2D2D */
+  --popover-foreground: 90 5% 98%;   /* Same as foreground */
+  --primary: 175 32% 59%;            /* hsl(175, 32%, 59%) #75B8B2 */
+  --primary-foreground: 186 20% 10%; /* Dark text on primary */
+  --secondary: 180 6% 29%;           /* hsl(180, 6%, 29%) #464E4E */
+  --secondary-foreground: 90 5% 98%; /* Light text on secondary */
+  --muted: 180 2% 16%;               /* hsl(180, 2%, 16%) #282A2A */
+  --muted-foreground: 165 8% 73%;    /* Muted text color */
+  --accent: 180 6% 29%;              /* Same as secondary for consistency */
+  --accent-foreground: 90 5% 98%;    /* Light text on accent */
+  --destructive: 0 84% 60%;          /* Red for destructive actions */
+  --destructive-foreground: 90 5% 98%; /* Light text on destructive */
+  --border: 0 0% 18%;                /* hsl(0, 0%, 18%) #2D2D2D - Fixed border color */
+  --input: 0 0% 18%;                 /* Same as border */
+  --ring: 175 32% 59%;               /* Same as primary for focus rings */
+  --active-tabs: 186, 36%, 15%;      /* hsl(186, 36%, 15%) Active Tabs indicator */
+
+  /* ──────────────────────────────────────────────────────────────────────
+     CUSTOM BACKGROUNDS - Dark surfaces (inverted lightness from light mode)
+     L: 15 → 35 (darkest to lightest)
+  ────────────────────────────────────────────────────────────────────── */
+  --bg-1: hsl(0, 0%, 8%);            /* Darkest - page background - matches background */
+  --bg-2: hsl(0, 0%, 12%);           /* Base surface */
+  --bg-3: hsl(0, 0%, 16%);           /* Default cards/panels - matches card #2D2D2D */
+  --bg-4: hsl(0, 0%, 12%);           /* Hover states */
+  --bg-5: hsl(180, 6%, 29%);         /* Active/pressed states - matches secondary */
   
   /* Legacy aliases */
   --bg-dark: var(--bg-1);
@@ -178,87 +227,103 @@
      TEXT - Light text on dark bg
      --text on --bg-3 = 14.5:1 contrast (WCAG AAA ✓)
   ────────────────────────────────────────────────────────────────────── */
-  --text: oklch(0.96 0.02 196.03);           /* Primary text - very light */
-  --text-muted: oklch(0.70 0.02 196.03);     /* Secondary text */
-  --text-subtle: oklch(0.55 0.02 196.03);    /* Tertiary text */
+  /* --text: hsl(90, 5%, 98%);          Primary text - matches foreground */
+  --text-muted: hsl(165, 8%, 73%);   /* Secondary text */
+  --text-subtle: hsl(180, 6%, 50%);  /* Tertiary text */
 
   /* ──────────────────────────────────────────────────────────────────────
      BORDERS
   ────────────────────────────────────────────────────────────────────── */
-  --border: oklch(0.40 0.03 196.03);         /* Default borders */
-  --border-highlight: oklch(0.05 0.04 196.03);   /* Subtle borders */
-  --border-muted: oklch(0.30 0.02 196.03);   /* Subtle borders */
-  --border-strong: oklch(0.50 0.05 196.03);  /* Emphasized borders */
+  --border-main: hsl(0, 0%, 18%);        /* Default borders - matches border #2D2D2D */
+  --border-highlight: hsl(0, 0%, 22%);   /* Subtle borders */
+  --border-muted: hsl(0, 0%, 16%);       /* Subtle borders - #2D2D2D */
+  --border-strong: hsl(180, 8%, 40%);    /* Emphasized borders */
 
   /* ──────────────────────────────────────────────────────────────────────
      BRAND COLORS - Increased lightness for dark bg visibility
      Keep chroma consistent for brand recognition
   ────────────────────────────────────────────────────────────────────── */
-  --primary: oklch(0.65 0.15 196.03);        /* Lighter than light mode */
-  --primary-hover: oklch(0.70 0.16 196.03);  /* Hover - lighter */
-  --primary-active: oklch(0.75 0.17 196.03); /* Active - lightest */
-  --primary-muted: oklch(0.50 0.12 196.03);  /* Disabled/muted */
+  --primary-main: hsl(175, 32%, 59%);    /* Lighter than light mode - matches primary */
+  --primary-hover: hsl(175, 32%, 65%);   /* Hover - lighter */
+  --primary-active: hsl(175, 32%, 70%);  /* Active - lightest */
+  --primary-muted: hsl(175, 20%, 45%);   /* Disabled/muted */
   
-  --secondary: oklch(0.65 0.15 179.99);
-  --secondary-hover: oklch(0.70 0.16 179.99);
-  --secondary-active: oklch(0.75 0.17 179.99);
+  --secondary-main: hsl(180, 6%, 29%);   /* Secondary accent - matches secondary */
+  --secondary-hover: hsl(180, 6%, 35%);
+  --secondary-active: hsl(180, 6%, 40%);
 
   /* ──────────────────────────────────────────────────────────────────────
      STATUS COLORS - Adjusted for dark mode
      Increased lightness, slightly higher chroma for visibility
   ────────────────────────────────────────────────────────────────────── */
-  --danger: oklch(0.65 0.19 29.61);          /* Lighter red */
-  --danger-hover: oklch(0.70 0.20 29.61);
-  --danger-active: oklch(0.75 0.21 29.61);
-  --danger-muted: oklch(0.50 0.15 29.61);
+  --danger: hsl(0, 84%, 65%);          /* Lighter red */
+  --danger-hover: hsl(0, 84%, 70%);
+  --danger-active: hsl(0, 84%, 75%);
+  --danger-muted: hsl(0, 60%, 50%);
   
-  --warning: oklch(0.80 0.16 90.31);         /* Bright yellow */
-  --warning-hover: oklch(0.85 0.17 90.31);
-  --warning-active: oklch(0.88 0.18 90.31);
-  --warning-muted: oklch(0.65 0.13 90.31);
+  --warning: hsl(38, 92%, 60%);        /* Bright yellow */
+  --warning-hover: hsl(38, 92%, 65%);
+  --warning-active: hsl(38, 92%, 70%);
+  --warning-muted: hsl(38, 70%, 50%);
   
-  --success: oklch(0.70 0.16 134.94);        /* Bright green */
-  --success-hover: oklch(0.75 0.17 134.94);
-  --success-active: oklch(0.80 0.18 134.94);
-  --success-muted: oklch(0.55 0.13 134.94);
+  --success: hsl(142, 71%, 50%);       /* Bright green */
+  --success-hover: hsl(142, 71%, 45%);
+  --success-active: hsl(142, 71%, 60%);
+  --success-muted: hsl(142, 50%, 40%);
   
-  --info: oklch(0.68 0.15 216.11);           /* Bright blue */
-  --info-hover: oklch(0.73 0.16 216.11);
-  --info-active: oklch(0.78 0.17 216.11);
-  --info-muted: oklch(0.53 0.12 216.11);
+  --info: hsl(199, 89%, 53%);          /* Bright blue */
+  --info-hover: hsl(199, 89%, 58%);
+  --info-active: hsl(199, 89%, 63%);
+  --info-muted: hsl(199, 65%, 45%);
 
   /* ──────────────────────────────────────────────────────────────────────
      CHART COLORS - Lighter for dark mode visibility
   ────────────────────────────────────────────────────────────────────── */
-  --chart-1: oklch(0.70 0.16 134.94);        /* Bright green */
-  --chart-2: oklch(0.68 0.15 216.11);        /* Bright blue */
-  --chart-3: oklch(0.80 0.16 90.31);         /* Bright orange */
-  --chart-4: oklch(0.65 0.19 29.61);         /* Bright red */
-  --chart-5: oklch(0.65 0.16 309.17);        /* Bright purple */
-  --chart-6: oklch(0.65 0.15 179.99);        /* Bright teal */
-  --chart-7: oklch(0.70 0.13 252.58);        /* Bright indigo */
-  --chart-8: oklch(0.60 0.09 256.11);        /* Light gray-blue */
-  --chart-9: oklch(0.75 0.19 341.27);        /* Bright pink */
-  --chart-10: oklch(0.85 0.16 100.76);       /* Bright yellow */
+  --chart-1: hsl(142, 71%, 50%);       /* Bright green */
+  --chart-2: hsl(199, 89%, 53%);       /* Bright blue */
+  --chart-3: hsl(38, 92%, 60%);        /* Bright orange */
+  --chart-4: hsl(0, 84%, 65%);         /* Bright red */
+  --chart-5: hsl(291, 64%, 52%);       /* Bright purple */
+  --chart-6: hsl(175, 32%, 59%);       /* Bright teal */
+  --chart-7: hsl(231, 48%, 58%);       /* Bright indigo */
+  --chart-8: hsl(210, 14%, 63%);       /* Light gray-blue */
+  --chart-9: hsl(330, 81%, 70%);       /* Bright pink */
+  --chart-10: hsl(48, 96%, 63%);       /* Bright yellow */
 
   /* ──────────────────────────────────────────────────────────────────────
      ALPHA VARIANTS - Dark mode overlays
   ────────────────────────────────────────────────────────────────────── */
-  --bg-overlay: oklch(0.10 0.01 196.03 / 0.85);     /* Darker modal backdrop */
-  --bg-glass: oklch(0.22 0.03 196.03 / 0.85);       /* Glassmorphism */
-  --border-subtle: oklch(0.40 0.03 196.03 / 0.5);   /* Faint borders */
+  --bg-overlay: hsl(186, 20%, 10%, 0.85);     /* Darker modal backdrop */
+  --bg-glass: hsl(180, 2%, 16%, 0.85);        /* Glassmorphism */
+  --border-subtle: hsl(180, 6%, 29%, 0.5);    /* Faint borders */
   
-  --shadow-sm: oklch(0.08 0.01 196.03 / 0.3);       /* Stronger shadows */
-  --shadow-md: oklch(0.08 0.01 196.03 / 0.4);
-  --shadow-lg: oklch(0.08 0.01 196.03 / 0.5);
+  --shadow-sm: hsl(0, 0%, 0%, 0.3);           /* Stronger shadows */
+  --shadow-md: hsl(0, 0%, 0%, 0.4);
+  --shadow-lg: hsl(0, 0%, 0%, 0.5);
   
   /* ──────────────────────────────────────────────────────────────────────
      INTERACTIVE STATES
   ────────────────────────────────────────────────────────────────────── */
-  --focus-ring: oklch(0.65 0.15 196.03 / 0.5);      /* Brighter focus ring */
-  --selection-bg: oklch(0.65 0.15 196.03 / 0.25);   /* Text selection */
-  --hover-overlay: oklch(0.96 0.02 196.03 / 0.08);  /* Light hover tint */
-  --active-overlay: oklch(0.96 0.02 196.03 / 0.12); /* Light active tint */
+  --focus-ring: hsl(175, 32%, 59%, 0.5);      /* Brighter focus ring */
+  --selection-bg: hsl(175, 32%, 59%, 0.25);   /* Text selection */
+  --hover-overlay: hsl(90, 5%, 98%, 0.08);    /* Light hover tint */
+  --active-overlay: hsl(90, 5%, 98%, 0.12);   /* Light active tint */
+
+  /* ──────────────────────────────────────────────────────────────────────
+   Color variables from Figma
+   ────────────────────────────────────────────────────────────────────── */
+   /* --main: #359A9B;
+   --second: #00C0A9;
+   --green: #2FBA52;
+   --blue: #055091;
+   --alert:#E69F00;
+   --text: #FFFFFF;
+   --page: #151515;
+   --red: #BF1313;
+   --border: #292929;
+   --box: #282828;
+   --navbar: #1E1E1E;
+   --opacity: #3B3B3B;      */
 }
 
 /* ============================================================================
@@ -268,9 +333,11 @@
    Usage: bg-bg-1, text-primary, border-border, etc.
 ============================================================================ */
 /* biome-ignore lint/css/noUnknownAtRules: Tailwind v4 @theme directive */
+@import 'tailwindcss/theme' layer(theme);
+
 @theme {
   /* ──────────────────────────────────────────────────────────────────────
-     FONT FAMILIES
+     FONT FAMILIES - Override Tailwind's default fonts
   ────────────────────────────────────────────────────────────────────── */
   --font-ar-heading: 'Amiri', serif;
   --font-ar-body: 'Cairo', sans-serif;
@@ -279,7 +346,32 @@
   --font-sans: 'Font', system-ui, -apple-system, sans-serif;
 
   /* ──────────────────────────────────────────────────────────────────────
-     BACKGROUND COLORS
+     SHADCN/UI COLORS - Map to Tailwind utilities
+     Usage: bg-background, text-foreground, bg-card, etc.
+  ────────────────────────────────────────────────────────────────────── */
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --color-active-tabs: hsl(var(--active-tabs));
+
+  /* ──────────────────────────────────────────────────────────────────────
+     CUSTOM BACKGROUND COLORS
      Usage: bg-bg-1, bg-bg-2, etc.
   ────────────────────────────────────────────────────────────────────── */
   --color-bg-1: var(--bg-1);
@@ -293,35 +385,40 @@
   --color-bg: var(--bg);
   --color-bg-light: var(--bg-light);
   --color-bg-lighter: var(--bg-lighter);
+  /* ──────────────────────────────────────────────────────────────────────
+    CUSTOM BACKGROUND GRAY
+    Usage: bg-bg-gray
+  ────────────────────────────────────────────────────────────────────── */
+  --color-bg-gray: hsl(var(--background-gray));
 
   /* ──────────────────────────────────────────────────────────────────────
-     TEXT COLORS
+     CUSTOM TEXT COLORS
      Usage: text-text, text-text-muted, etc.
   ────────────────────────────────────────────────────────────────────── */
-  --color-text: var(--text);
+  /* --color-text: var(--text); */
   --color-text-muted: var(--text-muted);
   --color-text-subtle: var(--text-subtle);
 
   /* ──────────────────────────────────────────────────────────────────────
-     BORDER COLORS
-     Usage: border-border, border-border-muted, etc.
+     CUSTOM BORDER COLORS
+     Usage: border-border-main, border-border-muted, etc.
   ────────────────────────────────────────────────────────────────────── */
-  --color-border: var(--border);
+  --color-border-main: var(--border-main);
   --color-border-highlight: var(--border-highlight);
   --color-border-muted: var(--border-muted);
   --color-border-strong: var(--border-strong);
   --color-border-subtle: var(--border-subtle);
 
   /* ──────────────────────────────────────────────────────────────────────
-     BRAND COLORS
-     Usage: bg-primary, text-primary, hover:bg-primary-hover, etc.
+     CUSTOM BRAND COLORS
+     Usage: bg-primary-main, text-primary-main, hover:bg-primary-hover, etc.
   ────────────────────────────────────────────────────────────────────── */
-  --color-primary: var(--primary);
+  --color-primary-main: var(--primary-main);
   --color-primary-hover: var(--primary-hover);
   --color-primary-active: var(--primary-active);
   --color-primary-muted: var(--primary-muted);
   
-  --color-secondary: var(--secondary);
+  --color-secondary-main: var(--secondary-main);
   --color-secondary-hover: var(--secondary-hover);
   --color-secondary-active: var(--secondary-active);
 
@@ -366,7 +463,7 @@
 
   /* ──────────────────────────────────────────────────────────────────────
      ALPHA VARIANTS
-     Usage: bg-bg-overlay, bg-bg-glass, shadow-shadow-md, etc.
+     Usage: bg-bg-overlay, bg-bg-glass, etc.
   ────────────────────────────────────────────────────────────────────── */
   --color-bg-overlay: var(--bg-overlay);
   --color-bg-glass: var(--bg-glass);
@@ -379,7 +476,7 @@
   --shadow-md: 0 4px 6px -1px var(--shadow-md), 0 2px 4px -2px var(--shadow-md);
   --shadow-lg: 0 10px 15px -3px var(--shadow-lg), 0 4px 6px -4px var(--shadow-lg);
 
-  /* ──────────────────────────────────────────────────────────────────────
+  /* ───────────────────────────────────────────────────────────────────
      INTERACTIVE STATES
      Usage: ring-focus-ring, bg-selection-bg, etc.
   ────────────────────────────────────────────────────────────────────── */
@@ -387,6 +484,31 @@
   --color-selection-bg: var(--selection-bg);
   --color-hover-overlay: var(--hover-overlay);
   --color-active-overlay: var(--active-overlay);
+
+  /* ──────────────────────────────────────────────────────────────────────
+     BORDER RADIUS
+  ────────────────────────────────────────────────────────────────────── */
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+   /* ──────────────────────────────────────────────────────────────────────
+   Color variables from Figma 
+   ────────────────────────────────────────────────────────────────────── */
+   /* this make a conflict with the default color please change the names and test it */
+   /* --color-main: var(--main);
+   --color-second: var(--second);
+   --color-green: var(--green);
+   --color-blue: var(--blue);
+   --color-alert: var(--alert);
+   --color-text: var(--text);
+   --color-page: var(--page);
+   --color-red: var(--red);
+   --color-border: var(--border);
+   --color-box: var(--box);
+   --color-navbar: var(--navbar);
+   --color-opacity: var(--opacity); */
 }
 
 /* ============================================================================
@@ -405,9 +527,10 @@
   outline-offset: 2px;
 }
   
-/* Smooth transitions for theme switching */
-* {
-  transition-property: background-color, border-color, color, fill, stroke;
+/* Smooth transitions for theme switching - only apply to specific properties */
+:root,
+:root * {
+  transition-property: background-color, border-color, color;
   transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
   transition-duration: 200ms;
 }

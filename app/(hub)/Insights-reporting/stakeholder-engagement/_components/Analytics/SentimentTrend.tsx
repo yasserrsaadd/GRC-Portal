@@ -1,5 +1,6 @@
 'use client';
 
+import { CartesianGrid, Line, LineChart, XAxis } from 'recharts';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import {
     type ChartConfig,
@@ -7,7 +8,6 @@ import {
     ChartTooltip,
     ChartTooltipContent,
 } from '@/components/ui/chart';
-import { CartesianGrid, Line, LineChart, XAxis } from 'recharts';
 
 const chartData = [
   { month: 'January', sentiment: 0.6 },

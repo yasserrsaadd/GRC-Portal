@@ -1,10 +1,10 @@
 'use client';
 
+import { usePathname, useRouter } from 'next/navigation';
+import { type ReactNode, useEffect } from 'react';
 import routePermissions from '@/config/route-permissions.json';
 import { useAuth } from '@/context';
 import { normalizePath } from '@/lib/utils';
-import { usePathname, useRouter } from 'next/navigation';
-import { type ReactNode, useEffect } from 'react';
 
 function findMatchingPath(path: string): string | undefined {
   const paths = Object.keys(routePermissions);

@@ -1,11 +1,11 @@
-import React from 'react';
-import { TabValue } from '@/lib/types/ddiligence.types';
-import DDPageTitle from '../components/common/DDPageTitle';
-import PreInvestment from '../components/PRIDD/PreInvestment/PreInvestment';
-import DueDiligence from '../components/PRIDD/DueDiligence/DueDiligence';
-import AiInsights from '../components/PRIDD/AiInsights/AiInsights';
-import PRIExport from '../components/PRIDD/PRIExport/PRIExport';
+import type React from 'react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import type { TabValue } from '@/lib/types/ddiligence.types';
+import DDPageTitle from '../components/common/DDPageTitle';
+import AiInsights from '../components/PRIDD/AiInsights/AiInsights';
+import DueDiligence from '../components/PRIDD/DueDiligence/DueDiligence';
+import PRIExport from '../components/PRIDD/PRIExport/PRIExport';
+import PreInvestment from '../components/PRIDD/PreInvestment/PreInvestment';
 
 const tabs: { value: TabValue; label: string }[] = [
   { value: 'preInvestment', label: 'Pre-Investment' },

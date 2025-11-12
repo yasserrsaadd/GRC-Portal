@@ -1,7 +1,7 @@
 "use client"
 
+import * as React from "react"
 import * as TabsPrimitive from "@radix-ui/react-tabs"
-import type * as React from "react"
 
 import { cn } from "@/lib/utils/index"
 
@@ -57,11 +57,10 @@ function TabsContent({
   return (
     <TabsPrimitive.Content
       data-slot="tabs-content"
-      className={cn("flex-1 outline-none ", className)}
+      className={cn("flex-1 outline-none", className)}
       {...props}
     />
   )
 }
 
-export { Tabs, TabsContent, TabsList, TabsTrigger }
-
+export { Tabs, TabsList, TabsTrigger, TabsContent }

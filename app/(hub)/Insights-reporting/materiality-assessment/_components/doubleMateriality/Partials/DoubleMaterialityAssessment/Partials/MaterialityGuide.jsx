@@ -1,6 +1,6 @@
 "use client";
 
-import { AssessmentGuidIcon } from "@/public/assets/ImageSVG";
+import { Button } from "@/components/ui/button";
 import {
   Dialog,
   DialogContent,
@@ -9,7 +9,7 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { Button } from "@/components/ui/button";
+import { AssessmentGuidIcon } from "@/public/assets/ImageSVG";
 
 const MaterialityGuide = () => {
   const priorityLevels = [

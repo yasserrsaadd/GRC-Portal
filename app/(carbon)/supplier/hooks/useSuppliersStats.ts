@@ -2,7 +2,7 @@ import axios from "axios";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { api } from "../lib/api";
 import { useSupplierEvents } from "../lib/supplier-events";
-import { ApiSuppliersResponse } from "../lib/types";
+import type { ApiSuppliersResponse } from "../lib/types";
 
 export type SuppliersStats = {
   totalSuppliers: number;
