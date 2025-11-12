@@ -16,6 +16,7 @@ import { Spinner } from "@/components/ui/spinner";
 import { Textarea } from "@/components/ui/textarea";
 import { useAlert } from "@/context/alert-context";
 import Requests from "@/lib/api";
+import Link from "next/link";
 import { useParams, useSearchParams } from "next/navigation";
 import PeriodSelector from "../../components/planing/engagements/PeriodSelector";
 
@@ -76,6 +77,32 @@ const UpdateViewEngagement = () => {
     owner_ids: [],
     period: `${period.start} - ${period.end}`,
   });
+  console.log("🚀 ~ UpdateViewEngagement ~ form:", form)
+
+  const handleOwnersChange = (selectedOwners: string[]) => {
+    setOwnerIds(selectedOwners);
+    const ids = owners.map((owner) => {
+      if (selectedOwners.includes(owner.id)) {
+        return owner.id;
+      }
+      return null;
+    }).filter((id) => id !== null) as string[];
+    console.log("🚀 ~ handleOwnersChange ~ ids:", ids)
+    setForm({ ...form, owner_ids: ids });
+  }
+
+  // INSERT_YOUR_CODE
+  const handleMembersChange = (selectedMembers: string[]) => {
+    setMemberIds(selectedMembers);
+    const ids = owners.map((owner) => {
+      if (selectedMembers.includes(owner.id)) {
+        return owner.id;
+      }
+      return null;
+    }).filter((id) => id !== null) as string[];
+    console.log("🚀 ~ handleMembersChange ~ ids:", ids);
+    setForm({ ...form, member_ids: ids });
+  }
 
 
   const getEngagementWithId = useCallback(async () => {
@@ -83,14 +110,20 @@ const UpdateViewEngagement = () => {
       const response = await Requests.Audit.generalGet(`/engagements/${engagementId}`);
       if (response?.engagement) {
         
+
         if(response.engagement.owners.length > 0){
           const mem = response.engagement.members.map((num:Owner)=> num.name);
+          const memberids = response.engagement.members.map((num:Owner)=> num.id);
+          console.log("🚀 ~ UpdateViewEngagement ~ memberids:", memberids)
+          setForm({ ...form, member_ids: memberids }); 
           setMemberIds(mem);
         }
 
         
         if(response.engagement.members.length > 0){
           const owners = response.engagement.owners.map((num:Owner)=> num.name);
+          const ownerids = response.engagement.owners.map((num:Owner)=> num.id);
+          setForm({ ...form, owner_ids: ownerids });
           setOwnerIds(owners);
         }
         
@@ -100,12 +133,16 @@ const UpdateViewEngagement = () => {
         setPeriod({ start: startPeriod, end: endPeriod });
 
         
-        const {created_at, updated_at, ...rest} = response.engagement;
+        const {created_at, updated_at,owners,members, ...rest} = response.engagement;
         setForm({
           ...form,
           ...rest,
           status: response.engagement.status.value || "",
+          member_ids: response.engagement.members.map((member: Owner) => member.id),
+          owner_ids: response.engagement.owners.map((owner: Owner) => owner.id),
         });
+
+
       }
 
     } catch (error) {
@@ -207,8 +244,8 @@ const UpdateViewEngagement = () => {
       start_at: form.start_at,
       end_at: form.end_at,
       auditor_id: Number(form.auditor.id),
-      owner_ids: owner_ids,
-      member_ids:member_ids,
+      owner_ids: form.owner_ids,
+      member_ids:form.member_ids,
       // additional_member_ids: form.additional_member_ids.map(Number),
     };
 
@@ -355,7 +392,7 @@ const UpdateViewEngagement = () => {
 
               data={owners ? owners.map(o => ({ label: o.name, value: o.id })) : []}
               value={owner_ids ? owner_ids : []}
-              onChange={(val) => setOwnerIds(val)} // Single select behavior
+              onChange={(val) => handleOwnersChange(val)} // Single select behavior
             />
           </div>
 
@@ -365,7 +402,7 @@ const UpdateViewEngagement = () => {
             disabled={type !== "edit"}
               data={owners.map(o => ({ label: o.name, value: o.id }))}
               value={member_ids ? member_ids : []}
-              onChange={(vals) => setMemberIds(vals)}
+              onChange={(vals) => handleMembersChange(vals)}
               placeholder="Select team members"
             />
           </div>
@@ -620,10 +657,10 @@ const UpdateViewEngagement = () => {
       {/* Actions */}
       <div className="flex justify-end items-center pt-4">
         <div className="flex gap-2">
-          {/* <Button variant="outline" className="bg-success hover:bg-success/90 text-white" disabled={loading}>
-              <BiSave className="mr-2" size={20} />
-              Save Draft
-            </Button> */}
+          <Link className="bg-bg-4 rounded-lg border border-muted p-1 px-2" href={'/grc/integrated-risk/audit'}
+          >
+            Back
+          </Link>
           <Button
             className="bg-primary hover:bg-primary/90"
             onClick={handleSubmit}
