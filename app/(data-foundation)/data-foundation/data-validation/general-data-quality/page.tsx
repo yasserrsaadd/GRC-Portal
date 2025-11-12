@@ -2,6 +2,8 @@
 
 import { Button } from '@/components/common/button';
 import FileDropzone from '@/components/dragDrop/drag-drop-component';
+import DataQualityTable from "../_components/DataQualityTable";
+
 
 export default function GenerralDataQuality() {
 
@@ -31,6 +33,11 @@ export default function GenerralDataQuality() {
       </Button>
     </div>
       </div>
+
+      <div className="my-16 bg-background border-[#E8E7EA] dark:border-gray-500 p-2 border-2 rounded-2xl">
+                    <DataQualityTable />
+ 
+    </div>
     </div>
   )
 }
