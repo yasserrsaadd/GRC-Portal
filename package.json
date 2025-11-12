@@ -97,6 +97,7 @@
     "react-hook-form": "^7.64.0",
     "react-i18next": "^15.x.x",
     "react-icons": "^5.5.0",
+    "react-markdown": "^10.1.0",
     "react-pdf": "^10.1.0",
     "recharts": "2.15.4",
     "rimraf": "^6.0.1",

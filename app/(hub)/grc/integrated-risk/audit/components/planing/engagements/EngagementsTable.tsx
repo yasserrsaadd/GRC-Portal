@@ -6,7 +6,6 @@ import { useState } from 'react';
 
 import { Button } from "@/components/common";
 import usePlanningStore from "@/store/audit/planningStore";
-import { Filter } from 'lucide-react';
 import Link from "next/link";
 import { BiTable } from "react-icons/bi";
 import EngagementsTableData from "./EngagementsTableData";
@@ -65,7 +64,7 @@ export default function EngagementsTable() {
                     >
                       Timeline
                     </Button>
-                    <Button className="flex items-center bg-primary text-white gap-1"><Filter className="h-4 w-4" />Filter</Button>
+                    {/* <Button className="flex items-center bg-primary text-white gap-1"><Filter className="h-4 w-4" />Filter</Button> */}
                     <Link target="_self" href={`/grc/integrated-risk/create-engagement?planId=${currentPlan?.id}`} className="flex items-center gap-1 bg-primary p-2 rounded-lg text-white">+ Add Engagement</Link>
                   </div>
                 </div>

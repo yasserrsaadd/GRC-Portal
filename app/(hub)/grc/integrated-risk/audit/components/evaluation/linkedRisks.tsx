@@ -282,9 +282,11 @@
 // export default LinkedRisksComponent;
 
 'use client';
-import React, { useState } from 'react';
+import { EvaluationFormValues } from '@/schemas/audit-system/evaluationSchema';
+import { Edit2, Plus, Search, Trash2, X } from 'lucide-react';
+import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { Plus, Edit2, Trash2, X, Search } from 'lucide-react';
+import { useFormContext } from 'react-hook-form';
 
 // أضف الـ types دي في أول الملف
 interface Risk {
@@ -295,6 +297,7 @@ interface Risk {
 }
 
 const LinkedRisksComponent = () => {
+  const { setValue } = useFormContext<EvaluationFormValues>();
   const [linkedRisks, setLinkedRisks] = useState<Risk[]>([
     {
       id: 'IM057',
@@ -371,7 +374,6 @@ const LinkedRisksComponent = () => {
     if (!exists) {
       setLinkedRisks([...linkedRisks, risk]);
     }
-    setIsModalOpen(false);
     setSearchQuery('');
   };
 
@@ -387,6 +389,11 @@ const LinkedRisksComponent = () => {
       risk.title.toLowerCase().includes(query)
     );
   });
+
+  useEffect(() => {
+    // تحديث الحقول في النموذج عند تغيير linkedRisks
+    setValue('risk_ids', linkedRisks.map(risk => risk.id));
+  }, [linkedRisks, setValue]);
 
   // Modal Component
   const Modal = () => {
@@ -485,16 +492,17 @@ const LinkedRisksComponent = () => {
           </div>
 
           {/* Footer */}
-          <div className="p-6 border-t border-gray-200 bg-gray-50">
+          <div className="p-6 border-t border-gray-200 bg-gray-50 flex justify-end">
             <button
               type="button"
               onClick={() => {
                 setIsModalOpen(false);
                 setSearchQuery('');
+                
               }}
-              className="px-6 py-2.5 bg-white border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors font-medium"
+              className="px-6 py-2.5 bg-second border border-gray-300 text-gray-700 rounded-lg hover:bg-primary/100 transition-colors font-medium"
             >
-              Cancel
+              Submit
             </button>
           </div>
         </div>

@@ -1,5 +1,3 @@
-import CapacitySenarioes from '@/components/auditSystem/tableactions/planning/CapacitySenarioes';
-import { SimpleModal } from '@/components/SimpleModal';
 import {
     Accordion,
     AccordionContent,
@@ -147,7 +145,7 @@ const CapacityPlanning = () => {
                                     />
                                 </div>
                             </div>
-                            <div className="flex items-center justify-end">
+                            {/* <div className="flex items-center justify-end">
                                 <SimpleModal leftIcon={<AiOutlineBarChart size={20} />}
                                     className='bg-bg-1 hover:bg-primary/10 border-2 text-primary border-primary flex items-center gap-2'
                                     buttonName='View Scenarios'
@@ -155,7 +153,7 @@ const CapacityPlanning = () => {
                                     <CapacitySenarioes />
 
                                 </SimpleModal>
-                            </div>
+                            </div> */}
                         </div>
 
                     </AccordionContent>
