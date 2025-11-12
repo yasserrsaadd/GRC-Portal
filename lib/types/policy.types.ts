@@ -32,6 +32,7 @@ export interface PolicyDetails {
   last_release?: LastRelease | null;
   attachments?: any[];
   related_policies?: RelatedPolicy[];
+  activities?: ActivityType[];
 }
 
 export interface OverviewProps {
@@ -58,4 +59,17 @@ export interface Release {
 
 export interface ApprovalProps {
   policyDetails: PolicyDetails | null;
+}
+export interface ActivityProps {
+  policyDetails: PolicyDetails | null;
+}
+
+export interface ActivityType {
+  id: string | number;
+  user: {
+    id: string | number;
+    name: string;
+  };
+  action: string;
+  created_at: string;
 }

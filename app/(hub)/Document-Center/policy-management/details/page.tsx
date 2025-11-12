@@ -134,6 +134,9 @@ function PolicyDetailsContent() {
         <TabsContent value="attachments">
           <Documents policyDetails={policyDetails} onAttachmentsUpdate={handleAttachmentsUpdate} />
         </TabsContent>
+        <TabsContent value="activity">
+          <Activity policyDetails={policyDetails} />
+        </TabsContent>
 
       </Tabs>
     </div>
