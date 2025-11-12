@@ -202,6 +202,16 @@ class Audit {
       return error;
     }
   }
+  
+  
+  async duplicatePlan(data: any,id: number | string) {
+    try {
+      const response = await Request.post(`/audit-management/plans/${id}/duplicate`);
+      return response;
+    } catch (error) {
+      return error;
+    }
+  }
 
 
   async updatePlan(data: any, id: number | string) {
