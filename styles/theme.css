@@ -255,7 +255,7 @@
   --warning-muted: hsl(38, 70%, 50%);
   
   --success: hsl(142, 71%, 50%);       /* Bright green */
-  --success-hover: hsl(142, 71%, 55%);
+  --success-hover: hsl(142, 71%, 45%);
   --success-active: hsl(142, 71%, 60%);
   --success-muted: hsl(142, 50%, 40%);
   

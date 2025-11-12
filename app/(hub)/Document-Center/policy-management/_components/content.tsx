@@ -60,7 +60,7 @@ export default function Content({ policyDetails, loading }: TasksProgressProps) 
 
   if (loading || fetchLoading) {
     return (
-      <div className="flex items-center justify-center h-64">
+      <div className="flex items-center justify-center">
         <Spinner className="size-8" />
       </div>
     );
@@ -101,11 +101,7 @@ export default function Content({ policyDetails, loading }: TasksProgressProps) 
 
       {/* Sections */}
       <div className="space-y-4">
-        {!data ? (
-          <div className="text-center py-8">
-            <p className="text-muted-foreground">Loading sections...</p>
-          </div>
-        ) : !data.sections || data.sections.length === 0 ? (
+        {!data || data.sections.length === 0 ? (
           <div className="text-center py-8">
             <p className="text-muted-foreground">No sections available for this policy</p>
           </div>

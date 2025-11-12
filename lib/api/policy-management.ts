@@ -138,8 +138,7 @@ export class PolicyManagement {
 
   // ============= ATTACHMENTS =============
   async addPolicyAttachment(policyId: number, formData: FormData) {
-    const response = await Request.post(`/policy-management/policies/${policyId}/attachments`, formData,
-      { headers: { 'Content-Type': 'multipart/form-data' } });
+    const response = await Request.post(`/policy-management/policies/${policyId}/attachments`, formData);
     return response;
   }
 
