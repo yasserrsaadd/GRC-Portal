@@ -11,7 +11,7 @@ import Activity from '../_components/activity';
 import Documents from '../_components/documents';
 import Overview from '../_components/overview';
 import Review from '../_components/Review';
-import Milestones from '../_components/aproval';
+import Approval from '../_components/aproval';
 import Content from '../_components/content';
 import { PolicyDetails } from "@/lib/types";
 
@@ -127,6 +127,9 @@ function PolicyDetailsContent() {
         </TabsContent>
         <TabsContent value="content">
           <Content policyDetails={policyDetails} loading={loading} />
+        </TabsContent>
+        <TabsContent value="approval">
+          <Approval policyDetails={policyDetails} />
         </TabsContent>
 
       </Tabs>

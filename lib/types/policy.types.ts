@@ -43,3 +43,19 @@ export interface TasksProgressProps {
   policyDetails: any;
   loading: boolean;
 }
+
+export type ReleaseStatus = 'active' | 'archived' | 'draft' | string;
+
+export interface Release {
+  id: string | number;
+  version: string;
+  status: ReleaseStatus;
+  created_at: string;
+  updated_at: string;
+  size: number;
+  reading_time: number;
+}
+
+export interface ApprovalProps {
+  policyDetails: PolicyDetails | null;
+}
