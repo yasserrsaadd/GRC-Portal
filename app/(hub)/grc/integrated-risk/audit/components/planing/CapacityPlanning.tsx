@@ -40,8 +40,8 @@ const CapacityPlanning = () => {
 
                         <div className="w-full rounded-lg">
                             <div className="grid grid-cols-1 lg:grid-cols-6 gap-4 mb-4">
-                                <div className="flex flex-col gap-1">
-                                    <Label className="text-sm text-color-primary">FTEs</Label>
+                                <div className="flex flex-col">
+                                    <Label className="text-sm mb-1 text-color-primary">FTEs</Label>
                                     <Input
                                         type="number"
                                         value={currentPlan?.ftes}
@@ -51,8 +51,8 @@ const CapacityPlanning = () => {
                                         }}
                                     />
                                 </div>
-                                <div className="flex flex-col gap-1">
-                                    <Label className="text-sm text-color-primary">Workdays / FTE</Label>
+                                <div className="flex flex-col">
+                                    <Label className="text-sm mb-1 text-color-primary">Workdays / FTE</Label>
                                     <Input
                                         type="number"
                                         value={currentPlan?.work_days_per_fte }
@@ -62,8 +62,8 @@ const CapacityPlanning = () => {
                                         }}
                                     />
                                 </div>
-                                <div className="flex flex-col gap-1">
-                                    <Label className="text-sm text-color-primary">Hours / Day</Label>
+                                <div className="flex flex-col">
+                                    <Label className="text-sm mb-1 text-color-primary">Hours / Day</Label>
                                     <Input
                                         type="number"
                                         value={currentPlan?.hours_per_day}
@@ -73,8 +73,8 @@ const CapacityPlanning = () => {
                                         }}
                                     />
                                 </div>
-                                <div className="flex flex-col gap-1">
-                                    <Label className="text-sm text-color-primary">Non-Audit %</Label>
+                                <div className="flex flex-col">
+                                    <Label className="text-sm mb-1 text-color-primary">Non-Audit %</Label>
                                     <Input
                                         type="number"
                                         value={currentPlan?.non_audit_percent}
@@ -84,8 +84,8 @@ const CapacityPlanning = () => {
                                         }}
                                     />
                                 </div>
-                                <div className="flex flex-col gap-1">
-                                    <Label className="text-sm text-color-primary">Training %</Label>
+                                <div className="flex flex-col">
+                                    <Label className="text-sm mb-1 text-color-primary">Training %</Label>
                                     <Input
                                         type="number"
                                         value={currentPlan?.training_percent}
@@ -95,8 +95,8 @@ const CapacityPlanning = () => {
                                         }}
                                     />
                                 </div>
-                                <div className="flex flex-col gap-1">
-                                    <Label className="text-sm text-color-primary">Admin %</Label>
+                                <div className="flex flex-col">
+                                    <Label className="text-sm mb-1 text-color-primary">Admin %</Label>
                                     <Input
                                         type="number"
                                         value={currentPlan?.admin_percent}
@@ -108,8 +108,8 @@ const CapacityPlanning = () => {
                                 </div>
                             </div>
                             <div className="grid grid-cols-1 lg:grid-cols-4 gap-4 mb-4">
-                                <div className="flex flex-col gap-1">
-                                    <Label className="text-sm text-color-primary">Total Available Hours</Label>
+                                <div className="flex flex-col">
+                                    <Label className="text-sm mb-1 text-color-primary">Total Available Hours</Label>
                                     <Input
                                     onChange={() =>  {}}
                                         value={currentPlan?.total_available_hours}
@@ -117,8 +117,8 @@ const CapacityPlanning = () => {
                                         className="border-border-strong focus:border-none border outline-none focus:outline-none bg-color-page"
                                     />
                                 </div>
-                                <div className="flex flex-col gap-1">
-                                    <Label className="text-sm text-color-primary">Planned Hours</Label>
+                                <div className="flex flex-col">
+                                    <Label className="text-sm mb-1 text-color-primary">Planned Hours</Label>
                                     <Input
                                     onChange={() =>  {}}
                                         value={currentPlan?.planned_hours}
@@ -126,8 +126,8 @@ const CapacityPlanning = () => {
                                         className="border-border-strong focus:border-none border outline-none focus:outline-none bg-color-page"
                                     />
                                 </div>
-                                <div className="flex flex-col gap-1">
-                                    <Label className="text-sm text-color-primary">Utilization</Label>
+                                <div className="flex flex-col">
+                                    <Label className="text-sm mb-1 text-color-primary">Utilization</Label>
                                     <Input
                                     onChange={() =>  {}}
                                         value={currentPlan?.utilization_percent}
@@ -135,8 +135,8 @@ const CapacityPlanning = () => {
                                         className="border-border-strong focus:border-none border outline-none focus:outline-none bg-color-page text-orange-500 font-semibold"
                                     />
                                 </div>
-                                <div className="flex flex-col gap-1">
-                                    <Label className="text-sm text-color-primary">Buffer Hours</Label>
+                                <div className="flex flex-col">
+                                    <Label className="text-sm mb-1 text-color-primary">Buffer Hours</Label>
                                     <Input
                                     onChange={() =>  {}}
                                         value={currentPlan?.buffer_hours}

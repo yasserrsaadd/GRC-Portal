@@ -148,7 +148,6 @@ export function AuditPlanForm() {
       }
 
       const res = await Requests.Audit.updatePlan(planUpdatePayload, currentPlan.id as string | number);
-      console.log("🚀 ~ updateCurrentPlan ~ res:", res)
 
       if (res == null) {
         addAlert({
@@ -200,8 +199,8 @@ export function AuditPlanForm() {
               {/* Inputs */}
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
 
-                <div className="flex flex-col gap-1">
-                  <Label className="text-sm mb-2">Plan Name</Label>
+                <div className="flex flex-col">
+                  <Label className="text-sm mb-1">Plan Name</Label>
                   <Input
                     placeholder="Plan Name"
                     className="border-border-strong focus:border-none border outline-none focus:outline-none"
@@ -225,7 +224,7 @@ export function AuditPlanForm() {
 
 
                 <div className="flex flex-col gap-1">
-                  <Label className="text-sm mb-2">Period <span className="text-xs text-accent-foreground">(YYYY-YYYY ex: 2024 or 2024-2025)</span></Label>
+                  <Label className="text-sm mb-1">Period <span className="text-xs text-accent-foreground">(YYYY-YYYY ex: 2024 or 2024-2025)</span></Label>
                   <Input
                     onChange={(e) => handleChange("period", e.target.value)}
                     className="border-border-strong"
@@ -238,7 +237,7 @@ export function AuditPlanForm() {
 
 
                 <div className="flex flex-col gap-1">
-                  <Label className="text-sm mb-2">Last Updated</Label>
+                  <Label className="text-sm mb-1">Last Updated</Label>
                   <Input
                     disabled
                     className="border-border-strong bg-bg-5"
@@ -251,7 +250,7 @@ export function AuditPlanForm() {
 
               <div className="grid grid-cols-1 gap-4 mt-4">
                 <div className="flex flex-col gap-1">
-                  <Label className="text-sm font-semibold mb-2">
+                  <Label className="text-sm mb-1">
                     Plan Objectives
                   </Label>
                   <Textarea
@@ -262,7 +261,7 @@ export function AuditPlanForm() {
                   />
                 </div>
                 <div className="flex flex-col gap-1">
-                  <Label className="text-sm font-semibold mb-2">
+                  <Label className="text-sm mb-1">
                     Methodology Summary
                   </Label>
                   <Textarea
