@@ -159,14 +159,14 @@
    /* ──────────────────────────────────────────────────────────────────────
    Color variables from Figma
    ────────────────────────────────────────────────────────────────────── */
-   --main: #359A9B;
+   /* --main: #359A9B;
    --second: #00C0A9;
    --green: #2FBA52;
    --blue: #055091;
    --alert:#E69F00;
    --text: #010D0E;
    --page: #FAFBFA;
-   --red:#BF1313;     
+   --red:#BF1313;      */
 }
 
 /* ============================================================================
@@ -312,7 +312,7 @@
   /* ──────────────────────────────────────────────────────────────────────
    Color variables from Figma
    ────────────────────────────────────────────────────────────────────── */
-   --main: #359A9B;
+   /* --main: #359A9B;
    --second: #00C0A9;
    --green: #2FBA52;
    --blue: #055091;
@@ -323,7 +323,7 @@
    --border: #292929;
    --box: #282828;
    --navbar: #1E1E1E;
-   --opacity: #3B3B3B;     
+   --opacity: #3B3B3B;      */
 }
 
 /* ============================================================================
@@ -494,10 +494,10 @@
   --radius-xl: calc(var(--radius) + 4px);
 
    /* ──────────────────────────────────────────────────────────────────────
-   Color variables from Figma
+   Color variables from Figma 
    ────────────────────────────────────────────────────────────────────── */
-
-   --color-main: var(--main);
+   /* this make a conflict with the default color please change the names and test it */
+   /* --color-main: var(--main);
    --color-second: var(--second);
    --color-green: var(--green);
    --color-blue: var(--blue);
@@ -508,7 +508,7 @@
    --color-border: var(--border);
    --color-box: var(--box);
    --color-navbar: var(--navbar);
-   --color-opacity: var(--opacity);
+   --color-opacity: var(--opacity); */
 }
 
 /* ============================================================================
