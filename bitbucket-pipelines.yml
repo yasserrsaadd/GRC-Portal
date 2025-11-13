@@ -57,6 +57,10 @@ pipelines:
               --build-arg NEXT_PUBLIC_TOKEN="$NEXT_PUBLIC_TOKEN" \
               --build-arg NEXT_PUBLIC_API_TOKEN="$NEXT_PUBLIC_API_TOKEN" \
               --build-arg NEXT_ENV="$NEXT_ENV" \
+              --build-arg E2E_EMAIL="$E2E_EMAIL" \
+              --build-arg E2E_PASSWORD="$E2E_PASSWORD" \
+              --build-arg STAGING_URL="$STAGING_URL" \
+              --build-arg LOCAL_URL="$LOCAL_URL" \
                  .
             - docker save -o portal-ui.tar $IMAGE_NAME
             - docker tag $IMAGE_NAME $ACR_USERNAME.azurecr.io/portal-ui:staging
@@ -86,7 +90,7 @@ pipelines:
             - npx wait-on http://localhost:3000 --timeout 60000 --verbose
             - npm install
             - npx cypress install
-            - npx cypress run --browser chrome --env E2E_EMAIL=$E2E_EMAIL,E2E_PASSWORD=$E2E_PASSWORD,STAGING_URL=$STAGING_URL,LOCAL_URL=$LOCAL_URL
+            - npx cypress run 
           artifacts:
             - cypress/videos/**
             - cypress/screenshots/**
@@ -149,6 +153,10 @@ pipelines:
               --build-arg NEXT_PUBLIC_TOKEN="$NEXT_PUBLIC_TOKEN" \
               --build-arg NEXT_PUBLIC_API_TOKEN="$NEXT_PUBLIC_API_TOKEN" \
               --build-arg NEXT_ENV="$NEXT_ENV" \
+              --build-arg E2E_EMAIL="$E2E_EMAIL" \
+              --build-arg E2E_PASSWORD="$E2E_PASSWORD" \
+              --build-arg STAGING_URL="$STAGING_URL" \
+              --build-arg LOCAL_URL="$LOCAL_URL" \
                 .
 
             - docker tag $IMAGE_NAME $ACR_USERNAME.azurecr.io/portal-ui:production
