@@ -12,7 +12,7 @@ import Requests from '@/lib/api';
 import { useGIASAssessmentStore } from '@/store/qaip/GIASAssessmentStore';
 
 import { format } from 'date-fns';
-import { Download, Eye, MoreVertical } from 'lucide-react';
+import { Download, Eye, MoreVertical, SquarePen } from 'lucide-react';
 import { useEffect, useState } from 'react';
 
 interface GIASAssessment {
@@ -116,8 +116,8 @@ function GIASPreviousAssessmentsDialog({
         </DialogHeader>
 
         {isLoading ? (
-          <div className="flex justify-center py-12">
-            <Spinner />
+          <div className="flex justify-center text-primary py-12">
+            <Spinner className="size-8" />
           </div>
         ) : assessmentsData.length > 0 ? (
           <div className="mt-4">
@@ -145,8 +145,8 @@ function GIASPreviousAssessmentsDialog({
                         key={assessment.id}
                         className="border-b border-border-subtle hover:bg-muted/50 transition-colors"
                       >
-                        <td className="py-3 px-4 text-secondery">{date}</td>
-                        <td className="py-3 px-4 text-secondery font-medium">{name}</td>
+                        <td className="py-3 px-4 text-text-muted">{date}</td>
+                        <td className="py-3 px-4 text-text-muted font-medium">{name}</td>
                         <td className="py-3 px-4 text-center">
                           <Button
                             variant="outline"
@@ -155,14 +155,14 @@ function GIASPreviousAssessmentsDialog({
                             className="inline-flex items-center gap-1.5 border-primary text-primary hover:bg-primary hover:text-white"
                           >
                             <Eye size={16} />
-                            View
+                            View Report
                           </Button>
                         </td>
                         <td className="py-3 px-4 text-center">
                           <Button
                             size="sm"
                             onClick={() => handleDownloadReport(assessment.id)}
-                            className="inline-flex items-center gap-1.5"
+                            className="inline-flex items-center gap-1.5 dark:text-white"
                           >
                             <Download size={16} />
                             Download
@@ -176,11 +176,15 @@ function GIASPreviousAssessmentsDialog({
                                 <span className="sr-only">Actions</span>
                               </Button>
                             </DropdownMenuTrigger>
-                            <DropdownMenuContent align="end">
+                            <DropdownMenuContent
+                              align="end"
+                              className="bg-background border-border"
+                            >
                               <DropdownMenuItem
                                 onClick={() => handleEdit(assessment.id)}
-                                className="cursor-pointer"
+                                className="hover:bg-accent text-text-muted cursor-pointer"
                               >
+                                <SquarePen className="mr-2 h-4 w-4 text-text-muted" />
                                 Edit
                               </DropdownMenuItem>
                             </DropdownMenuContent>

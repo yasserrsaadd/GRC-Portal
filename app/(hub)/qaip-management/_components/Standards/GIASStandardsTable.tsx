@@ -2,6 +2,7 @@
 
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { Progress } from '@/components/ui/progress';
 import {
   Select,
   SelectContent,
@@ -175,6 +176,14 @@ export default function GIASStandardsTable() {
     }
   };
 
+  // Get conformance
+  const getConformanceForDomain = (domainId: string): number => {
+    const { performance } = useGIASAssessmentStore.getState();
+    if (!performance) return 0;
+    const perf = performance.find((p) => p.id === domainId);
+    return perf ? Math.round(perf.conformance) : 0;
+  };
+
   if (isLoading) {
     return (
       <div className="flex justify-center h-64 items-center text-primary">
@@ -186,7 +195,10 @@ export default function GIASStandardsTable() {
   if (!data) {
     return (
       <div className="flex justify-center h-64 items-center text-muted-foreground">
-        <p>No assessment loaded. Please start a new assessment or select one to edit.</p>
+        <p>
+          No assessment loaded. Please go to setup to start a new assessment or select previous one
+          to edit.
+        </p>
       </div>
     );
   }
@@ -207,43 +219,61 @@ export default function GIASStandardsTable() {
 
         return (
           <div key={domain.id} className="space-y-6">
-            {/* Domain Title */}
-            <div className="mb-5 text-primary">
-              <h3 className="text-lg font-bold">
+            <div className="mb-5 flex items-center justify-between">
+              <h3 className="text-lg font-bold text-primary">
                 {domain.domain}: {domain.domain_description}
               </h3>
+
+              {/* progress */}
+              {domain.id !== '1' && (
+                <div className=" min-w-[200px]">
+                  <Progress value={getConformanceForDomain(domain.id)} className="h-3" />
+                  <div className="flex gap-5 justify-between text-sm font-medium mt-1">
+                    <p className="text-text-muted">Conformance</p>
+                    <p className="text-primary">{getConformanceForDomain(domain.id)}%</p>
+                  </div>
+                </div>
+              )}
             </div>
 
-            {/* === Domain I */}
+            {/* Domain I */}
             {isDomainI ? (
               <div className="overflow-x-auto border border-border rounded-md">
                 <Table>
                   <TableHeader>
                     <TableRow className="border-border-muted bg-bg-3">
-                      <TableHead className="font-medium text-text-muted p-4">Principle</TableHead>
-                      <TableHead className="font-medium text-text-muted p-4">
+                      <TableHead className="font-medium text-text-muted p-4 text-center">
+                        Principle
+                      </TableHead>
+                      <TableHead className="font-medium text-text-muted p-4 text-center">
                         Standard No.
                       </TableHead>
-                      <TableHead className="font-medium text-text-muted p-4">
+                      <TableHead className="font-medium text-text-muted p-4 text-center">
                         Standard Description
                       </TableHead>
-                      <TableHead className="font-medium text-text-muted p-4">Evidence</TableHead>
-                      <TableHead className="font-medium text-text-muted p-4">
-                        Assessor Rating
+                      <TableHead className="font-medium text-text-muted p-4 text-center">
+                        Artifacts
                       </TableHead>
-                      <TableHead className="font-medium text-text-muted p-4">Notes</TableHead>
+                      <TableHead className="font-medium text-text-muted p-4 text-center">
+                        Conformance Rating
+                      </TableHead>
+                      <TableHead className="font-medium text-text-muted p-4 text-center">
+                        Notes
+                      </TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
-                    <TableRow className="border-border-muted">
+                    <TableRow className="border-border-muted text-center">
                       <TableCell className="py-4 px-4">-</TableCell>
                       <TableCell className="py-4 px-4">-</TableCell>
-                      <TableCell className="py-4 px-4">
-                        <p className="font-medium">{domain.domain_description}</p>
+                      <TableCell className="py-4 px-4 max-w-[300px]">
+                        <p className="font-medium text-text-muted break-words whitespace-normal">
+                          {domain.domain_description}
+                        </p>
                       </TableCell>
 
                       {/* Evidence */}
-                      <TableCell className="py-6 px-4 min-w-[300px]">
+                      <TableCell className="py-6 px-4 min-w-[250px]">
                         <div className="space-y-2">
                           <div>
                             <input
@@ -273,7 +303,7 @@ export default function GIASStandardsTable() {
                               value={domain.evidenceUrl || ''}
                               onChange={(e) => updateDomainUrl(domain.id, e.target.value)}
                               placeholder="Enter URL"
-                              className="pl-10 focus-visible:ring-1 focus-visible:ring-accent border border-border-muted"
+                              className="pl-10 focus-visible:ring-1 focus-visible:ring-accent border border-border-muted placeholder:text-text-subtle"
                             />
                           </div>
                         </div>
@@ -285,7 +315,7 @@ export default function GIASStandardsTable() {
                           value={domain.rating}
                           onValueChange={(val) => updateDomainRating(domain.id, val as RatingType)}
                         >
-                          <SelectTrigger className="w-[180px]">
+                          <SelectTrigger className="w-[180px] mx-auto">
                             <SelectValue placeholder="Select rating" />
                           </SelectTrigger>
                           <SelectContent>
@@ -299,7 +329,7 @@ export default function GIASStandardsTable() {
                       </TableCell>
 
                       {/* Notes */}
-                      <TableCell className="py-4 px-4">
+                      <TableCell className="py-4 px-4 w-[300px]">
                         <Textarea
                           placeholder="Add notes..."
                           value={domain.notes || ''}
@@ -322,53 +352,57 @@ export default function GIASStandardsTable() {
                     <Table>
                       <TableHeader>
                         <TableRow className="border-border-muted bg-bg-3">
-                          <TableHead className="font-medium text-text-muted p-4">
+                          <TableHead className="font-medium text-text-muted p-4 text-center">
                             Principle
                           </TableHead>
-                          <TableHead className="font-medium text-text-muted p-4">
+                          <TableHead className="font-medium text-text-muted p-4 text-center">
                             Standard No.
                           </TableHead>
-                          <TableHead className="font-medium text-text-muted p-4">
+                          <TableHead className="font-medium text-text-muted p-4 text-center">
                             Standard Description
                           </TableHead>
-                          <TableHead className="font-medium text-text-muted p-4">
+                          <TableHead className="font-medium text-text-muted p-4 text-center">
                             Evidence
                           </TableHead>
-                          <TableHead className="font-medium text-text-muted p-4">
+                          <TableHead className="font-medium text-text-muted p-4 text-center">
                             Assessor Rating
                           </TableHead>
-                          <TableHead className="font-medium text-text-muted p-4">Notes</TableHead>
+                          <TableHead className="font-medium text-text-muted p-4 text-center">
+                            Notes
+                          </TableHead>
                         </TableRow>
                       </TableHeader>
                       <TableBody>
                         {principle.standards.map((standard, sIdx) => (
-                          <TableRow key={sIdx} className="border-border-muted">
+                          <TableRow key={sIdx} className="border-border-muted text-center">
                             {/* Principle for each row */}
-                            <TableCell className="py-4 px-4 font-bold text-primary w-24">
+                            <TableCell className="py-4 px-4 font-bold w-24 text-text-muted">
                               {principle.principle}
                             </TableCell>
 
                             {/* Standard No. */}
-                            <TableCell className="py-4 px-4 font-medium">
+                            <TableCell className="py-4 px-4 font-medium text-text-muted">
                               {standard.standard}
                             </TableCell>
 
                             {/* Standard Description */}
                             <TableCell className="py-4 px-4">
                               {sIdx === 0 ? (
-                                <div className="space-y-2">
-                                  <p className="font-semibold text-primary">
+                                <div className="space-y-2 max-w-[300px]">
+                                  <p className="font-semibold text-text-muted">
                                     {principle.principle_description}
                                   </p>
-                                  <p className="font-medium">{standard.standard_description}</p>
+                                  <p className="text-text-muted break-words whitespace-normal">
+                                    {standard.standard_description}
+                                  </p>
                                 </div>
                               ) : (
-                                <p className="font-medium">{standard.standard_description}</p>
+                                <p className="text-text-muted">{standard.standard_description}</p>
                               )}
                             </TableCell>
 
                             {/* Evidence */}
-                            <TableCell className="py-6 px-4 min-w-[300px]">
+                            <TableCell className="py-6 px-4 min-w-[250px]">
                               <div className="space-y-2">
                                 <div>
                                   <input
@@ -405,7 +439,7 @@ export default function GIASStandardsTable() {
                                       handleUrlChange(domain.id, pIdx, sIdx, e.target.value)
                                     }
                                     placeholder="Enter URL"
-                                    className="pl-10 focus-visible:ring-1 focus-visible:ring-accent border border-border-muted"
+                                    className="pl-10 focus-visible:ring-1 focus-visible:ring-accent border border-border-muted placeholder:text-text-subtle"
                                   />
                                 </div>
                               </div>
@@ -419,7 +453,7 @@ export default function GIASStandardsTable() {
                                   updateStandardRating(domain.id, pIdx, sIdx, val as RatingType)
                                 }
                               >
-                                <SelectTrigger className="w-[180px]">
+                                <SelectTrigger className="w-[180px] mx-auto">
                                   <SelectValue placeholder="Select rating" />
                                 </SelectTrigger>
                                 <SelectContent>
@@ -433,7 +467,7 @@ export default function GIASStandardsTable() {
                             </TableCell>
 
                             {/* Notes */}
-                            <TableCell className="py-4 px-4">
+                            <TableCell className="py-4 px-4 w-[300px]">
                               <Textarea
                                 placeholder="Add notes..."
                                 value={standard.notes || ''}
@@ -456,8 +490,12 @@ export default function GIASStandardsTable() {
       })}
 
       {/* submit */}
-      <div className="flex justify-end mt-12">
-        <Button onClick={handleSubmit} disabled={isSubmitting} className="min-w-[160px]">
+      <div className="flex justify-end">
+        <Button
+          onClick={handleSubmit}
+          disabled={isSubmitting}
+          className="min-w-[160px] dark:text-white"
+        >
           {isSubmitting ? (
             <>
               <Spinner className="mr-2 size-4" />

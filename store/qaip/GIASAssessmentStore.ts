@@ -7,6 +7,7 @@ interface GIASAssessmentStore {
   currentAssessment: AssessmentData | null;
   assessmentMode: 'new' | 'edit' | null;
   editingAssessmentId: number | null;
+  performance: Array<{ id: string; conformance: number }> | null;
   isLoading: boolean;
 
   // Actions
@@ -24,6 +25,7 @@ export const useGIASAssessmentStore = create<GIASAssessmentStore>((set, get) => 
   currentAssessment: null,
   assessmentMode: null,
   editingAssessmentId: null,
+  performance: null,
   isLoading: false,
 
   // Start a new assessment - fetch the framework template
@@ -71,6 +73,8 @@ export const useGIASAssessmentStore = create<GIASAssessmentStore>((set, get) => 
     set({ isLoading: true });
     try {
       const res = await Requests.QaManagement.getGIASAssessmentById(assessmentId);
+      
+     const performanceData = res.performance;
 
       const initialized: AssessmentData = {
         ...res,
@@ -98,6 +102,7 @@ export const useGIASAssessmentStore = create<GIASAssessmentStore>((set, get) => 
         currentAssessment: initialized,
         assessmentMode: 'edit',
         editingAssessmentId: assessmentId,
+        performance: performanceData,
         isLoading: false,
       });
     } catch (error) {
