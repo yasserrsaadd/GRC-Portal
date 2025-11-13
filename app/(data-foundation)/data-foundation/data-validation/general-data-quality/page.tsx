@@ -11,7 +11,7 @@ export default function GenerralDataQuality() {
 
   return (
     <div className="py-5 ">
-        <div className="bg-background border-[#E8E7EA] dark:border-gray-500 p-2 border-2 rounded-2xl">
+        <div className="bg-background border-[#E8E7EA] dark:border-background p-2 border-2 rounded-2xl">
         <div
           className="w-full flex items-center justify-between p-2 transition-colors cursor-pointer"
         >
@@ -34,7 +34,7 @@ export default function GenerralDataQuality() {
     </div>
       </div>
 
-      <div className="my-16 bg-background border-[#E8E7EA] dark:border-gray-500 p-2 border-2 rounded-2xl">
+      <div className="my-16 bg-background border-[#E8E7EA] dark:border-background p-2 border-2 rounded-2xl">
                     <DataQualityTable />
  
     </div>

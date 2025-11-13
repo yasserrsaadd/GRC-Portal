@@ -88,6 +88,110 @@ const DEFAULT_ROWS: DataRow[] = [
     formatValidityScore: 8,
     formatValidityWeight: 2,
   },
+  {
+    id: "5",
+    label: "High Quality",
+    overallScore: 1,
+    businessRuleComplianceScore: 5,
+    businessRuleComplianceWeight: 5,
+    completenessScore: 6,
+    completenessWeight: 7,
+    crossSystemConsistencyScore: 1,
+    crossSystemConsistencyWeight: 5,
+    formatValidityScore: 5,
+    formatValidityWeight: 8,
+  },
+  {
+    id: "6",
+    label: "High Quality",
+    overallScore: 2,
+    businessRuleComplianceScore: 5,
+    businessRuleComplianceWeight: 15,
+    completenessScore: 8,
+    completenessWeight: 4,
+    crossSystemConsistencyScore: 5,
+    crossSystemConsistencyWeight: 8,
+    formatValidityScore: 8,
+    formatValidityWeight: 3,
+  },
+  {
+    id: "7",
+    label: "High Quality",
+    overallScore: 3,
+    businessRuleComplianceScore: 5,
+    businessRuleComplianceWeight: 25,
+    completenessScore: 2,
+    completenessWeight: 9,
+    crossSystemConsistencyScore: 3,
+    crossSystemConsistencyWeight: 5,
+    formatValidityScore: 4,
+    formatValidityWeight: 8,
+  },
+  {
+    id: "8",
+    label: "High Quality",
+    overallScore: 4,
+    businessRuleComplianceScore: 4,
+    businessRuleComplianceWeight: 4,
+    completenessScore: 3,
+    completenessWeight: 0,
+    crossSystemConsistencyScore: 3,
+    crossSystemConsistencyWeight: 3,
+    formatValidityScore: 8,
+    formatValidityWeight: 2,
+  },
+  {
+    id: "9",
+    label: "High Quality",
+    overallScore: 1,
+    businessRuleComplianceScore: 5,
+    businessRuleComplianceWeight: 5,
+    completenessScore: 6,
+    completenessWeight: 7,
+    crossSystemConsistencyScore: 1,
+    crossSystemConsistencyWeight: 5,
+    formatValidityScore: 5,
+    formatValidityWeight: 8,
+  },
+  {
+    id: "10",
+    label: "High Quality",
+    overallScore: 2,
+    businessRuleComplianceScore: 5,
+    businessRuleComplianceWeight: 15,
+    completenessScore: 8,
+    completenessWeight: 4,
+    crossSystemConsistencyScore: 5,
+    crossSystemConsistencyWeight: 8,
+    formatValidityScore: 8,
+    formatValidityWeight: 3,
+  },
+  {
+    id: "11",
+    label: "High Quality",
+    overallScore: 3,
+    businessRuleComplianceScore: 5,
+    businessRuleComplianceWeight: 25,
+    completenessScore: 2,
+    completenessWeight: 9,
+    crossSystemConsistencyScore: 3,
+    crossSystemConsistencyWeight: 5,
+    formatValidityScore: 4,
+    formatValidityWeight: 8,
+  },
+  {
+    id: "12",
+    label: "High Quality",
+    overallScore: 4,
+    businessRuleComplianceScore: 4,
+    businessRuleComplianceWeight: 4,
+    completenessScore: 3,
+    completenessWeight: 0,
+    crossSystemConsistencyScore: 3,
+    crossSystemConsistencyWeight: 3,
+    formatValidityScore: 8,
+    formatValidityWeight: 2,
+  },
 ];
 
 
@@ -120,9 +224,9 @@ const DataQualityTable = memo(function RiskTable({ rows }: DataTableProps) {
 
   return (
     <div className="bg-background px-2 py-12">
-
+    <h2 className="text-lg font-semibold mb-4">Previous Data Quality Report</h2>
       {/* Table */}
-      <div className="overflow-x-auto rounded-lg border border-border/60">
+      <div className="overflow-x-auto rounded-lg border border-border/60 dark:border-background">
         <Table>
           <TableHeader className="bg-muted/40">
             <TableRow>
@@ -171,11 +275,11 @@ const DataQualityTable = memo(function RiskTable({ rows }: DataTableProps) {
                   {row.businessRuleComplianceWeight}
                 </TableCell>
                 <TableCell className="text-center">{row.completenessScore}</TableCell>
-                <TableCell>{row.completenessWeight}</TableCell>
-                <TableCell>{row.crossSystemConsistencyScore}</TableCell>
-                <TableCell>{row.crossSystemConsistencyWeight}</TableCell>
-                <TableCell>{row.formatValidityScore}</TableCell>
-                <TableCell>{row.formatValidityWeight}</TableCell>
+                <TableCell className="text-center">{row.completenessWeight}</TableCell>
+                <TableCell className="text-center">{row.crossSystemConsistencyScore}</TableCell>
+                <TableCell className="text-center">{row.crossSystemConsistencyWeight}</TableCell>
+                <TableCell className="text-center">{row.formatValidityScore}</TableCell>
+                <TableCell className="text-center">{row.formatValidityWeight}</TableCell>
                 
                 <TableCell className="text-right">
                   <DropdownMenu>

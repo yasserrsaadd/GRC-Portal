@@ -5,6 +5,7 @@ import FileDropzone from '@/components/dragDrop/drag-drop-component';
 import { NewAiIcon } from '@/public/assets/ImageSVG';
 import { ChartNoAxesCombined, CheckCircle2, Clock5, FileText } from 'lucide-react';
 import { useState } from 'react';
+import AnomalyCards from '../_components/AnomalyCards';
 import DataAnomaliesList from '../_components/DataAnomaliesList';
 
 
@@ -53,7 +54,7 @@ export default function GeneralAnomaliesPage() {
 
   return (
     <div className='py-5'>
-       <div className="bg-background border-[#E8E7EA] dark:border-gray-500 p-2 border-2 rounded-2xl">
+       <div className="bg-background border-[#E8E7EA] dark:border-background p-2 border-2 rounded-2xl">
         <div
           className="w-full flex items-center justify-between p-2 transition-colors cursor-pointer"
         >
@@ -93,24 +94,9 @@ export default function GeneralAnomaliesPage() {
           
          
           {/*  Cards section */}
-            <div className="bg-background border border-border-muted rounded-lg grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-0 sm:divide-x divide-solid divide-border-muted">
-              {overView.map((item, index) => (
-              <div key={index} className="flex-1 p-3 sm:p-4 flex items-center justify-between">
-              <div className="flex flex-col">
-              <span className="text-sm sm:text-base text-text">{item.description}</span>
-              <span className="text-2xl sm:text-3xl text-text font-semibold">{item.value}</span>
-              </div>
-              <span
-              className={`text-3xl sm:text-4xl ${
-                item.description === 'Pending' ? 'text-red-500' : 'text-success'
-              }`}
-              style={{ marginLeft: '8px' }}
-              >
-              {item.icon}
-              </span>
-              </div>
-              ))}
-            </div>
+            <AnomalyCards />
+
+            {/* Anomalies List Table */}
             <div className="mt-6">
             <DataAnomaliesList />
 

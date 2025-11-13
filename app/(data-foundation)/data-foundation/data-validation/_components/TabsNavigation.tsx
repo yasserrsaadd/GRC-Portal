@@ -46,7 +46,7 @@ const DataValidationTabsNavigation: React.FC<TabsNavigationProps> = ({ activeTab
   return (
     <div className="w-full">
       <div
-        className="flex w-full bg-background justify-around border-[#E8E7EA] dark:border-gray-500 p-2 border-2 rounded-2xl items-center h-auto gap-2"
+        className="flex w-full bg-background justify-around border-[#E8E7EA] dark:border-background p-2 border-2 rounded-2xl items-center h-auto gap-2"
         role="tablist"
         aria-label="Data Validation Tabs"
       >
