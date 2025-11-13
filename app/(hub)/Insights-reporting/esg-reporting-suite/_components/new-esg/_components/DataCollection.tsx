@@ -12,6 +12,13 @@ export default function DataCollection() {
 
   const [frameworksData, setFrameworksData] = useState<FrameworkCard[]>([
     {
+      id: 'GCC',
+      framework: 'GCC',
+      description: 'European Standards',
+      coverage: 0,
+      requirements: '0/0 requirements',
+    },
+    {
       id: 'ISSB',
       framework: 'ISSB',
       description: 'General Requirements',
