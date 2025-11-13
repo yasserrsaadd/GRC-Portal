@@ -18,6 +18,9 @@ pipelines:
           services:
             - docker
           script:
+            - echo "E2E_EMAIL=$E2E_EMAIL"
+            - echo "STAGING_URL=$STAGING_URL"
+            - echo "LOCAL_URL=$LOCAL_URL"
             - docker system prune -a -f
             - export IMAGE_NAME=portal-ui
             - |
