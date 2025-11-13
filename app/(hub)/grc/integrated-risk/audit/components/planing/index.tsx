@@ -20,6 +20,26 @@ import AiPlanningInsight from "./engagements/aiPlanningInsight/AiPlanningInsight
 import EngagementsTable from "./engagements/EngagementsTable";
 
 
+const DefaultPlan: Plan = {
+  "name": "",
+  "period": "",
+  "summary": "",
+  "objectives": "",
+  "ftes": 0,
+  "work_days_per_fte": 0,
+  "hours_per_day": 0,
+  "non_audit_percent": 0,
+  "training_percent": 0,
+  "admin_percent": 0,
+  "planned_hours": 0,
+  "utilization_percent": 0,
+  "utilized_hours": 0,
+  "total_available_hours": 0,
+  "buffer_hours": 0,
+  "owner": { name: '', id: '' },
+  id: '',
+};
+
 export default function AuditPlanningPage() {
   const { currentPlan, setCurrentPlan, setIsPlanNull } = usePlanningStore()
   const { isToggled, toggle } = useToggleStore()
@@ -63,53 +83,13 @@ export default function AuditPlanningPage() {
           if(currentPlan?.id) {
           setCurrentPlan(currentPlan);
           }else {
-            setCurrentPlan(
-              {
-                "name": "",
-                "period": "",
-                "summary": "",
-                "objectives": "",
-                "ftes": 0,
-                "work_days_per_fte": 0,
-                "hours_per_day": 0,
-                "non_audit_percent": 0,
-                "training_percent": 0,
-                "admin_percent": 0,
-                "planned_hours": 0,
-                "utilization_percent": 0,
-                "utilized_hours": 0,
-                "total_available_hours": 0,
-                "buffer_hours": 0,
-                "owner": { name: '', id: '' },
-                id: '',
-              }
-            );
+            setCurrentPlan(DefaultPlan);
           }
         }
 
       } else {
         setIsPlanNull();
-        setCurrentPlan(
-          {
-            "name": "",
-            "period": "",
-            "summary": "",
-            "objectives": "",
-            "ftes": 0,
-            "work_days_per_fte": 0,
-            "hours_per_day": 0,
-            "non_audit_percent": 0,
-            "training_percent": 0,
-            "admin_percent": 0,
-            "planned_hours": 0,
-            "utilization_percent": 0,
-            "utilized_hours": 0,
-            "total_available_hours": 0,
-            "buffer_hours": 0,
-            "owner": { name: '', id: '' },
-            id: '',
-          }
-        );
+            setCurrentPlan(DefaultPlan);
       }
     } catch (er) {
       // addAlert({
@@ -131,27 +111,7 @@ export default function AuditPlanningPage() {
         setAnnualPlans(res.plans);
       } else {
         setIsPlanNull();
-        setCurrentPlan(
-          {
-            "name": "",
-            "period": "",
-            "summary": "",
-            "objectives": "",
-            "ftes": 0,
-            "work_days_per_fte": 0,
-            "hours_per_day": 0,
-            "non_audit_percent": 0,
-            "training_percent": 0,
-            "admin_percent": 0,
-            "planned_hours": 0,
-            "utilization_percent": 0,
-            "utilized_hours": 0,
-            "total_available_hours": 0,
-            "buffer_hours": 0,
-            "owner": { name: '', id: '' },
-            id: '',
-          }
-        );
+            setCurrentPlan(DefaultPlan);
       }
     } catch (er) {
       // addAlert({
@@ -166,27 +126,7 @@ export default function AuditPlanningPage() {
 
 
   const createNewPlan = () => {
-    setCurrentPlan(
-      {
-        "name": "",
-        "period": "",
-        "summary": "",
-        "objectives": "",
-        "ftes": 0,
-        "work_days_per_fte": 0,
-        "hours_per_day": 0,
-        "non_audit_percent": 0,
-        "training_percent": 0,
-        "admin_percent": 0,
-        "planned_hours": 0,
-        "utilization_percent": 0,
-        "utilized_hours": 0,
-        "total_available_hours": 0,
-        "buffer_hours": 0,
-        "owner": { name: '', id: '' },
-        id: '',
-      }
-    );
+    setCurrentPlan(DefaultPlan);
   };
 
 
@@ -202,8 +142,21 @@ export default function AuditPlanningPage() {
     };
     setLoading(true);
     try {
-      const res = await Requests.Audit.duplicatePlan(currentPlan, currentPlan?.id || '');
-      toggle()
+      const res = await Requests.Audit.duplicatePlan(currentPlan?.id || '');
+      if(res.success){
+        addAlert({
+          title: "Plan duplicated successfully",
+          type: "success",
+          duration: 5000,
+        })
+        toggle()
+      }else {
+        addAlert({
+          title: "An error occurred. Please try again." ,
+          type: "error",
+          duration: 5000,
+        })
+      }
     } catch (er) {
     } finally {
       setLoading(false);
