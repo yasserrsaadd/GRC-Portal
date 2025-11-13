@@ -185,7 +185,7 @@ export function AuditPlanForm() {
     <Accordion
       type="single"
       collapsible
-      className="w-full border-2 border-border-strong rounded-lg p-2"
+      className="w-full border-2 border-border-muted rounded-lg p-2"
       defaultValue="item-1"
     >
       <AccordionItem value="item-1">
