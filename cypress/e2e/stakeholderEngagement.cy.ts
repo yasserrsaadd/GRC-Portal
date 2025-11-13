@@ -1,5 +1,11 @@
 describe('Stakeholder Engagement', () => {
   beforeEach(() => {
+    // Mock all API calls that might be made on this page
+    cy.intercept('GET', '**/api/**', {
+      statusCode: 200,
+      body: { success: true, data: [] }
+    }).as('apiCalls');
+
     // Login before each test - cy.login already uses cy.session internally
     cy.login();
     cy.visit('/Insights-reporting/stakeholder-engagement');

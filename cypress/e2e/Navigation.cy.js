@@ -1,5 +1,11 @@
 describe('Sidebar Navigation', () => {
   beforeEach(() => {
+    // Mock all API calls that might be made when navigating
+    cy.intercept('GET', '**/api/**', {
+      statusCode: 200,
+      body: { success: true, data: [] }
+    }).as('apiCalls');
+
     // Login before each test - cy.login already uses cy.session internally
     cy.login();
     // Visit the home page to ensure we're on the right page
