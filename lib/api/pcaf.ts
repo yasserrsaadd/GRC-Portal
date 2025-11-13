@@ -22,6 +22,16 @@ class PCAF {
     return response;
   }
 
+  async sovereignBonds(data: any) {
+    const response = await Request.post('/pcaf/sovereign-bonds', data);
+    return response;
+  }
+
+  async getSovereignBondsCountries() {
+    const response = await Request.get('/pcaf/sovereign-bonds/countries');
+    return response;
+  }
+
 
 }
 

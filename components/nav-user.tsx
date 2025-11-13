@@ -21,14 +21,15 @@ import {
   SidebarMenuItem,
 } from '@/components/ui/sidebar';
 import Requests from '@/lib/api';
-import type { CurrentUser } from '@/lib/types/user.types';
+import { CurrentUser } from '@/lib/types/user.types';
+
 
 export function NavUser({
   user,
 }: {
   user: CurrentUser | null;
 }) {
-  const [isSuperAdmin, setIsSuperAdmin] = useState(user?.roles.some(role => role.name === "Platform Admin") || false);
+  const isSuperAdmin = user?.roles?.some((role) => role.name === 'Platform Admin') ?? false;
   // const [isCompanyAdmin, setIsCompanyAdmin] = useState(false);
   const router = useRouter();
   return (

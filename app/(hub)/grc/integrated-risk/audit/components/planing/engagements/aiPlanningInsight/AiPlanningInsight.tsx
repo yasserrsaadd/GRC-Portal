@@ -1,12 +1,13 @@
 'use client'
-import { memo, useCallback, useEffect, useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Spinner } from "@/components/ui/spinner";
 import { useAlert } from "@/context/alert-context";
 import Requests from "@/lib/api";
+import usePlanningStore from "@/store/audit/planningStore";
 import useToggleStore from "@/store/sharedStore";
+import { memo, useCallback, useEffect, useMemo, useState } from "react";
 
 // Type definitions
 interface Engagement {
@@ -98,12 +99,9 @@ const EngagementCard = memo<EngagementCardProps>(function EngagementCard({
   );
 });
 
-export default function AiPlanningInsight({ 
-  // opened, 
-  // close, 
-  planId, 
-  refetchData 
-}: PopupAiProps) {
+export default function AiPlanningInsight() {
+  const { currentPlan,isPlanNull} = usePlanningStore()
+  console.log("🚀 ~ AiPlanningInsight ~ currentPlan:", currentPlan)
   
   
   const { toggle } = useToggleStore();
@@ -162,7 +160,7 @@ export default function AiPlanningInsight({
       const selectedEngagements = selected;
       const res = await Requests.Audit.createEngagementWithAISuggestion({
         suggestions: selectedEngagements,
-        plan_id: 12,
+        plan_id: currentPlan?.id,
       });
       console.log("🚀 ~ handleCreateEngagements ~ res:", res)
       if(res){
@@ -254,6 +252,7 @@ export default function AiPlanningInsight({
 
             {/* Actions */}
             <div className="flex justify-end pt-4 border-t">
+              {isPlanNull && <p className="text-xl text-danger mr-auto self-center">Please create or select a plan to add engagements.</p>}
               <Button
                 disabled={selected.length === 0 || isSubmitting}
                 onClick={handleCreateEngagements}

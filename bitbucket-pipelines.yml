@@ -3,16 +3,16 @@ image: mcr.microsoft.com/azure-cli
 definitions:
   services:
     docker:
-      memory: 4066
-  caches:
-    node: ~/.npm
-    cypress: ~/.cache/Cypress
+      memory: 7128  
+  #caches:
+    #node: ~/.npm
+    #cypress: ~/.cache/Cypress
 pipelines:
   branches:
     main:
       - step:
           name: 'Build and Push Docker Image'
-          size: 2x # Increase memory
+          size: 4x # Increase memory
           deployment: staging
           image: google/cloud-sdk:slim
           services:
@@ -22,6 +22,8 @@ pipelines:
             - export IMAGE_NAME=portal-ui
             - |
               docker build -t $IMAGE_NAME \
+              --memory="7g" \
+              --memory-swap="7g" \
               --build-arg NEXT_PUBLIC_AUTH_URL="$NEXT_PUBLIC_AUTH_URL" \
               --build-arg NEXT_PUBLIC_AI_URL="$NEXT_PUBLIC_AI_URL" \
               --build-arg NEXT_PUBLIC_GREEN_HUB_URL="$NEXT_PUBLIC_GREEN_HUB_URL" \
@@ -51,7 +53,7 @@ pipelines:
               --build-arg NEXT_PUBLIC_API_TOKEN="$NEXT_PUBLIC_API_TOKEN" \
               --build-arg NEXT_ENV="$NEXT_ENV" \
                  .
-            - docker save -o portal-ui.tar $IMAGE_NAME
+            #- docker save -o portal-ui.tar $IMAGE_NAME
             - docker tag $IMAGE_NAME $ACR_USERNAME.azurecr.io/portal-ui:staging
             - docker login $ACR_USERNAME.azurecr.io --username "$ACR_USERNAME" -p "$ACR_PASSWORD"
             - docker push $ACR_USERNAME.azurecr.io/portal-ui:staging
@@ -62,8 +64,8 @@ pipelines:
             - docker tag $IMAGE_NAME europe-west2-docker.pkg.dev/mythic-origin-469721-d7/sustaingrcregistry/portal-ui:staging
             - docker push europe-west2-docker.pkg.dev/mythic-origin-469721-d7/sustaingrcregistry/portal-ui:staging
             #- docker save -o portal-ui.tar $IMAGE_NAME
-          artifacts:
-            - portal-ui.tar
+          #artifacts:
+            #- portal-ui.tar
       # - step:
       #     name: 'Run Cypress Tests'
       #     size: 2x
@@ -102,7 +104,7 @@ pipelines:
     Deployed:
       - step:
           name: 'Build and Push Docker Image'
-          size: 2x # Increase memory
+          size: 4x # Increase memory
           deployment: Production
           image: google/cloud-sdk:slim
           services:
@@ -112,6 +114,8 @@ pipelines:
             - export IMAGE_NAME=portal-ui
             - |
               docker build -t $IMAGE_NAME \
+              --memory="7g" \
+              --memory-swap="7g" \
               --build-arg NEXT_PUBLIC_AUTH_URL="$NEXT_PUBLIC_AUTH_URL" \
               --build-arg NEXT_PUBLIC_AI_URL="$NEXT_PUBLIC_AI_URL" \
               --build-arg NEXT_PUBLIC_GREEN_HUB_URL="$NEXT_PUBLIC_GREEN_HUB_URL" \

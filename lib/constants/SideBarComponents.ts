@@ -191,6 +191,11 @@ export const GetStart: MenuSection[] = [
         title: 'DocVault',
         url: MODULE_URLS.DOC_VAULT,
       },
+      {
+        Icon: TbFileCertificate,
+        title: 'Policy Management',
+        url: '/Document-Center/policy-management',
+      },
     ],
   },
 

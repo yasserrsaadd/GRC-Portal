@@ -46,6 +46,11 @@ class TimeTracking {
     const response = await Request.get('/time-tracking/export');
     return response.data;
   }
+
+  async getUtilization(params?: { from?: string; to?: string }) {
+    const response = await Request.get('/decision-sight/time-tracking/utilization', params);
+    return response.data;
+  }
 }
 
 export default TimeTracking;

@@ -44,7 +44,7 @@ const RCASection = memo(function RCASection({ form }: Props) {
 
   return (
     <FormProvider {...form}>
-      <Accordion type="single" collapsible className="rounded-lg border">
+      <Accordion type="single" collapsible className="rounded-lg border border-border-strong bg-white">
         <AccordionItem value="rca">
           <AccordionTrigger className="px-4">
             Root Cause Analysis (RCA) / SCA

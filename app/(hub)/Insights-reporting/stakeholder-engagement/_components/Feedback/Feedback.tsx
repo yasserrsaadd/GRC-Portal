@@ -3,7 +3,7 @@
 import Requests from '@/lib/api';
 import { FeedbackStatics } from '@/lib/types/stakeholder.types';
 import { useEffect, useState } from 'react';
-import Loading from '../common/loading';
+import { Spinner } from "@/components/ui/spinner";
 import FeedbackTable from './FeedbackTable';
 import FeedbackTrends from './FeedbackTrends';
 import StaticsSection from './StaticsSection';
@@ -37,7 +37,7 @@ function Feedback() {
     fetchData();
   }, []);
 
-  if (loading) return <Loading />;
+  if (loading) return <Spinner />;
   if (error) return <div className="p-4 text-red-500">Error: {error}</div>;
 
   return (

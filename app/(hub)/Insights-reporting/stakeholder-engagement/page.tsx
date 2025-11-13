@@ -1,9 +1,9 @@
 'use client';
 
-import NextDynamic from 'next/dynamic';
-import React from 'react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import type { TabValue } from '@/lib/types/stakeholder.types';
+import NextDynamic from 'next/dynamic';
+import React from 'react';
 import { triggerClass } from './utils/styles';
 
 // Dynamically load panels; choose which ones need SSR
@@ -14,7 +14,7 @@ const Interactions = NextDynamic(() => import('./_components/Interactions/Intera
   ssr: false, // client-only to avoid build-time execution
 });
 const Incidents = NextDynamic(() => import('./_components/Incidents/Incidents'), {
-  // loading: () => <Loading />,
+  // loading: () => <Spinner />,
   ssr: false,
 });
 const Feedback = NextDynamic(() => import('./_components/Feedback/Feedback'), {
@@ -51,13 +51,13 @@ const Page = () => {
           <TabsList className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 w-full h-full gap-2 border border-subtle p-2 bg-white dark:bg-bg-2 text-muted">
             {tabs.map((tab) => (
               <TabsTrigger
-                  key={tab.value}
-                  value={tab.value}
-                  className={`${triggerClass} tab-${tab.value}`}
-                  data-cy={`tab-${tab.value}`} 
-                >
-                  {tab.label}
-             </TabsTrigger>
+                key={tab.value}
+                value={tab.value}
+                className={`${triggerClass} tab-${tab.value}`}
+                data-cy={`tab-${tab.value}`}
+              >
+                {tab.label}
+              </TabsTrigger>
             ))}
           </TabsList>
 

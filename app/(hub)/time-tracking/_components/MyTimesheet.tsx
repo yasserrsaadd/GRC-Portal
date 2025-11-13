@@ -1,11 +1,11 @@
-import { useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import LoadingSpinner from '@/components/ui/LoadingSpinner';
+import { Spinner } from '@/components/ui/spinner';
 import { useAlert } from '@/context/alert-context';
 import { useTimeTracking } from '@/context/TimeTrackingContext';
 import Requests from '@/lib/api';
 import type { TimesheetEntry, TimesheetResponse } from '@/lib/types/timetracking.types';
+import { useEffect, useState } from 'react';
 
 function MyTimesheet() {
   const { addAlert } = useAlert();
@@ -184,21 +184,21 @@ function MyTimesheet() {
 
   if (isLoading) {
     return (
-      <div className="p-4 mt-5 rounded-md flex items-center justify-center bg-bg-light">
-        <LoadingSpinner />
+      <div className="p-4 mt-5 rounded-md text-primary flex items-center justify-center bg-bg-light h-64 border border-border">
+        <Spinner className="size-8" />
       </div>
     );
   }
 
   return (
-    <div className="mt-5 bg-bg-light p-5 rounded-md border border-border-muted">
+    <div className="mt-5 bg-bg-light p-5 rounded-md border border-border">
       <div className="mb-6">
         <h3 className="text-primary text-xl font-bold">
           My Timesheet – Week of {currentWeek || 'Loading...'}
         </h3>
       </div>
 
-      <div className="overflow-x-auto rounded-md border border-border-muted">
+      <div className="overflow-x-auto rounded-md border border-border">
         <table className="w-full border-collapse">
           <thead className="bg-primary/10">
             <tr>
@@ -318,7 +318,7 @@ function MyTimesheet() {
         <Button
           onClick={handleSubmitWeek}
           disabled={isSubmitting || timesheetData.length === 0}
-          className="bg-primary hover:bg-primary/90 duration-300 transition-all hover:translate-y-0.5 disabled:opacity-50 disabled:cursor-not-allowed"
+          className="bg-primary hover:bg-primary/90 duration-300 transition-all hover:translate-y-0.5 disabled:opacity-50 disabled:cursor-not-allowed dark:text-white"
         >
           {isSubmitting ? 'Submitting...' : 'Submit Week'}
         </Button>

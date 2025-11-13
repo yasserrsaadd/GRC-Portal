@@ -133,7 +133,7 @@ export function CommitteeForm({ isOpen, onClose, committee, onSubmit }: Committe
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="lg:max-w-2xl max-h-[90%] overflow-y-auto bg-bg-light border-border-muted">
+      <DialogContent className="lg:max-w-2xl max-h-[90%] overflow-y-auto bg-bg-light border-border">
         <DialogHeader>
           <DialogTitle>{isEdit ? 'Edit Committee' : 'Add New Committee'}</DialogTitle>
         </DialogHeader>

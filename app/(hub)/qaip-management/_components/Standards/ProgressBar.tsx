@@ -23,14 +23,14 @@ function ProgressBar({ completed, total }: ProgressBarProps) {
       <div className="space-y-2">
         {/* Progress Text */}
         <div className="text-center">
-          <h3 className="text-lg font-semibold text-secondery">
+          <h3 className="text-lg font-semibold text-text-muted">
             Progress: {completed} of {total} standards completed
           </h3>
         </div>
 
         {/* Progress Bar */}
         <div className="relative">
-          <div className="h-3 bg-[#E5E7EB] dark:bg-[#1F2937] rounded-full overflow-hidden">
+          <div className="h-3 bg-bg-3 rounded-full overflow-hidden">
             <div
               className="h-full bg-gradient-to-r from-[#359A9B] to-[#2d7e7f] transition-all duration-1000 ease-out relative overflow-hidden rounded-full"
               style={{ width: `${animatedWidth}%` }}
@@ -42,13 +42,13 @@ function ProgressBar({ completed, total }: ProgressBarProps) {
 
           {/* Percentage Label */}
           <div className="mt-2 text-right">
-            <span className="text-xs font-medium text-secondery">{percentage.toFixed(1)}%</span>
+            <span className="text-xs font-medium text-text-muted">{percentage.toFixed(1)}%</span>
           </div>
         </div>
 
         {/* Status Message */}
         {percentage < 100 ? (
-          <p className="text-sm text-muted text-center">
+          <p className="text-sm text-text-muted text-center">
             Keep going! {total - completed} standards remaining
           </p>
         ) : (
