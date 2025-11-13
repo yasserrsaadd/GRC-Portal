@@ -22,6 +22,7 @@ import {
 import { Textarea } from '@/components/ui/textarea';
 import { useAlert } from '@/context/alert-context';
 import { RatingType } from '@/lib/types/qaip.types';
+import { cn } from '@/lib/utils';
 import { useGIASAssessmentStore } from '@/store/qaip/GIASAssessmentStore';
 import { Link2, Upload } from 'lucide-react';
 import { useState } from 'react';
@@ -184,6 +185,20 @@ export default function GIASStandardsTable() {
     return perf ? Math.round(perf.conformance) : 0;
   };
 
+  const getRatingClasses = (rating: RatingType | '') => {
+    if (!rating) return '';
+
+    const classes: Record<RatingType, string> = {
+      Conforms: 'bg-green-50 text-green-500 border-green-500 ring-green-500',
+      'Generally Conforms': 'bg-blue-50 text-blue-500 border-blue-500 ring-emerald-500',
+      'Partially Conforms': 'bg-[#FDEDC6]/80 text-[#9F651D] border-[#9F651D] ring-amber-500',
+      'Does Not Conform': 'bg-red-50 text-red-600 border-red-600 ring-red-500',
+      'Not Assessed': 'bg-[#F2F2F7] text-[#565E5E] border-[#565E5E] ring-gray-500',
+    };
+
+    return classes[rating];
+  };
+
   if (isLoading) {
     return (
       <div className="flex justify-center h-64 items-center text-primary">
@@ -204,7 +219,7 @@ export default function GIASStandardsTable() {
   }
 
   return (
-    <div className="w-full space-y-12 mt-8">
+    <div className="w-full space-y-12 mt-8 ">
       {/* Show assessment mode indicator */}
       {assessmentMode && (
         <div className="bg-primary/10 border border-primary rounded-md p-4 mb-6">
@@ -266,10 +281,8 @@ export default function GIASStandardsTable() {
                     <TableRow className="border-border-muted text-center">
                       <TableCell className="py-4 px-4">-</TableCell>
                       <TableCell className="py-4 px-4">-</TableCell>
-                      <TableCell className="py-4 px-4 max-w-[300px]">
-                        <p className="font-medium text-text-muted break-words whitespace-normal">
-                          {domain.domain_description}
-                        </p>
+                      <TableCell className="py-4 px-4 ">
+                        <p className="font-medium text-text-muted">{domain.domain_description}</p>
                       </TableCell>
 
                       {/* Evidence */}
@@ -311,25 +324,36 @@ export default function GIASStandardsTable() {
 
                       {/* Assessor Rating */}
                       <TableCell className="py-4 px-4">
-                        <Select
-                          value={domain.rating}
-                          onValueChange={(val) => updateDomainRating(domain.id, val as RatingType)}
-                        >
-                          <SelectTrigger className="w-[180px] mx-auto">
-                            <SelectValue placeholder="Select rating" />
-                          </SelectTrigger>
-                          <SelectContent>
-                            {ratingOptions.map((opt) => (
-                              <SelectItem key={opt} value={opt}>
-                                {opt}
-                              </SelectItem>
-                            ))}
-                          </SelectContent>
-                        </Select>
+                        <TableCell className="py-4 px-4">
+                          <Select
+                            value={domain.rating}
+                            onValueChange={(val) =>
+                              updateDomainRating(domain.id, val as RatingType)
+                            }
+                          >
+                            <SelectTrigger
+                              className={cn(
+                                'w-[180px] mx-auto shadow-none rounded-2xl font-medium border transition-all',
+                                'focus-visible:ring-2 focus-visible:ring-offset-2',
+                                !domain.rating && 'border-border text-text-muted',
+                                domain.rating && getRatingClasses(domain.rating),
+                              )}
+                            >
+                              <SelectValue placeholder="Select rating" />
+                            </SelectTrigger>
+                            <SelectContent className="border-border bg-background">
+                              {ratingOptions.map((opt) => (
+                                <SelectItem key={opt} value={opt}>
+                                  <span className="cursor-pointer">{opt}</span>
+                                </SelectItem>
+                              ))}
+                            </SelectContent>
+                          </Select>
+                        </TableCell>
                       </TableCell>
 
                       {/* Notes */}
-                      <TableCell className="py-4 px-4 w-[300px]">
+                      <TableCell className="py-4 px-4 min-w-[250px]">
                         <Textarea
                           placeholder="Add notes..."
                           value={domain.notes || ''}
@@ -447,27 +471,36 @@ export default function GIASStandardsTable() {
 
                             {/* Assessor Rating */}
                             <TableCell className="py-4 px-4">
-                              <Select
-                                value={standard.rating}
-                                onValueChange={(val) =>
-                                  updateStandardRating(domain.id, pIdx, sIdx, val as RatingType)
-                                }
-                              >
-                                <SelectTrigger className="w-[180px] mx-auto">
-                                  <SelectValue placeholder="Select rating" />
-                                </SelectTrigger>
-                                <SelectContent>
-                                  {ratingOptions.map((opt) => (
-                                    <SelectItem key={opt} value={opt}>
-                                      {opt}
-                                    </SelectItem>
-                                  ))}
-                                </SelectContent>
-                              </Select>
+                              <TableCell className="py-4 px-4">
+                                <Select
+                                  value={standard.rating}
+                                  onValueChange={(val) =>
+                                    updateStandardRating(domain.id, pIdx, sIdx, val as RatingType)
+                                  }
+                                >
+                                  <SelectTrigger
+                                    className={cn(
+                                      'w-[180px] mx-auto shadow-none rounded-2xl border font-medium transition-all',
+                                      'focus-visible:ring-2 focus-visible:ring-offset-2',
+                                      !standard.rating && 'border-border text-text-muted',
+                                      standard.rating && getRatingClasses(standard.rating),
+                                    )}
+                                  >
+                                    <SelectValue placeholder="Select rating" />
+                                  </SelectTrigger>
+                                  <SelectContent className="border-border bg-background">
+                                    {ratingOptions.map((opt) => (
+                                      <SelectItem key={opt} value={opt} className="cursor-pointer">
+                                        <span>{opt}</span>
+                                      </SelectItem>
+                                    ))}
+                                  </SelectContent>
+                                </Select>
+                              </TableCell>
                             </TableCell>
 
                             {/* Notes */}
-                            <TableCell className="py-4 px-4 w-[300px]">
+                            <TableCell className="py-4 px-4 min-w-[250px]">
                               <Textarea
                                 placeholder="Add notes..."
                                 value={standard.notes || ''}
