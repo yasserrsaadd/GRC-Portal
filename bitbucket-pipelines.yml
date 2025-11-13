@@ -22,6 +22,7 @@ pipelines:
             - echo "LOCAL_URL   = $LOCAL_URL"
             - echo "E2E_EMAIL   = $E2E_EMAIL"
             - echo "E2E_PASSWORD = $E2E_PASSWORD"
+            - echo "SONAR_HOST_URL = $SONAR_HOST_URL"
             - docker system prune -a -f
             - export IMAGE_NAME=portal-ui
             - |
