@@ -1,8 +1,8 @@
 'use client';
 
-import { useRouter, useSearchParams, usePathname } from 'next/navigation';
-import { useEffect, useState } from 'react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
+import { useEffect, useState } from 'react';
 import RecentActivities from './_components/RecentActivities';
 import TaskPriorityView from './_components/TaskPriorityView';
 import TaskStatusBreakdown from './_components/TaskStatusBreakdown';
@@ -33,22 +33,29 @@ export default function DashboardPage() {
     router.push(`${pathname}?${params.toString()}`, { scroll: false });
   };
 
+  const tabTriggerClass =
+    'px-4 py-2 rounded-md transition-colors data-[state=active]:bg-primary/10 data-[state=active]:text-primary ' +
+    'data-[state=inactive]:text-text-muted data-[state=inactive]:bg-transparent ' +
+    'dark:data-[state=active]:bg-[hsl(var(--active-tabs))] dark:data-[state=active]:text-foreground ' +
+    'dark:data-[state=inactive]:text-muted-foreground dark:data-[state=inactive]:bg-transparent ' +
+    'dark:data-[state=active]:border-transparent';
+
   return (
     <div className="space-y-6">
       <WelcomeSection />
       
       <Tabs value={activeTab} onValueChange={handleTabChange} className="w-full">
         <div className="rounded-lg border border-border bg-card p-2 shadow-sm mb-4">
-          <TabsList className="bg-transparent p-0 gap-0 h-auto">
-            <TabsTrigger 
-              value="tasks" 
-              className="px-4 py-2 rounded-md data-[state=active]:bg-primary/10 data-[state=active]:text-primary data-[state=inactive]:text-text-muted data-[state=inactive]:bg-transparent"
+          <TabsList className="bg-transparent p-0 gap-1 h-auto">
+            <TabsTrigger
+              value="tasks"
+              className={tabTriggerClass}
             >
               My Tasks <span className="ml-1">4</span>
             </TabsTrigger>
-            <TabsTrigger 
-              value="comments" 
-              className="px-4 py-2 rounded-md data-[state=active]:bg-primary/10 data-[state=active]:text-primary data-[state=inactive]:text-text-muted data-[state=inactive]:bg-transparent"
+            <TabsTrigger
+              value="comments"
+              className={tabTriggerClass}
             >
               My Comments <span className="ml-1">4</span>
             </TabsTrigger>
