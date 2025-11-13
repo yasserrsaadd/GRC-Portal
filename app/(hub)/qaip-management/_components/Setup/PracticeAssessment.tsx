@@ -2,7 +2,7 @@ import { Button } from '@/components/ui/button';
 import { practiceData, UKCodeAssessments } from '@/data/QAIP';
 import { useState } from 'react';
 import InfoCard from './InfoCard';
-import PreviousAssessmentsDialog from './PreviousAssessmentsDialog';
+import UKPreviousAssessmentsDialog from './UKPreviousAssessmentsDialog';
 
 interface PracticeAssessmentProps {
   onNewAssessment?: (assessmentType: 'uk-code') => void;
@@ -37,7 +37,7 @@ function PracticeAssessment({ onNewAssessment }: PracticeAssessmentProps) {
       </div>
       <InfoCard data={practiceData} />
 
-      <PreviousAssessmentsDialog
+      <UKPreviousAssessmentsDialog
         open={isDialogOpen}
         onOpenChange={setIsDialogOpen}
         assessments={UKCodeAssessments}

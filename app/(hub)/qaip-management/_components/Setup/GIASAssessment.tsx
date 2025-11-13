@@ -1,8 +1,8 @@
 import { Button } from '@/components/ui/button';
-import { GIASAssessments, GIASData } from '@/data/QAIP';
+import { GIASData } from '@/data/QAIP';
 import { useState } from 'react';
+import GIASPreviousAssessmentsDialog from './GIASPreviousAssessmentsDialog';
 import InfoCard from './InfoCard';
-import PreviousAssessmentsDialog from './PreviousAssessmentsDialog';
 
 interface GIASAssessmentProps {
   onNewAssessment?: (assessmentType: 'gias') => void;
@@ -37,11 +37,7 @@ function GIASAssessment({ onNewAssessment }: GIASAssessmentProps) {
       </div>
       <InfoCard data={GIASData} />
 
-      <PreviousAssessmentsDialog
-        open={isDialogOpen}
-        onOpenChange={setIsDialogOpen}
-        assessments={GIASAssessments}
-      />
+      <GIASPreviousAssessmentsDialog open={isDialogOpen} onOpenChange={setIsDialogOpen} />
     </>
   );
 }
