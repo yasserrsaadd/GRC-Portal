@@ -112,15 +112,15 @@ const EngagementTimeLine = () => {
   const getRiskColor = (priority: string) => {
     switch (priority) {
       case 'Critical':
-        return 'bg-rose-600';
+        return 'bg-danger text-white';       // Updated to use design system red
       case 'High':
-        return 'bg-red-500';
+        return 'bg-warning text-black';      // Updated to bright yellow with black text
       case 'Medium':
-        return 'bg-amber-500 text-black';
+        return 'bg-info text-white';         // Blue info color
       case 'Low':
-        return 'bg-green-500';
+        return 'bg-success text-white';      // Updated to use design system green
       default:
-        return 'bg-blue-500';
+        return 'bg-bg-4 text-black';         // Neutral background
     }
   };
 
@@ -235,7 +235,7 @@ const EngagementTimeLine = () => {
                       {eng.code}
                     </div>
                     <div className="text-xs text-text-muted mt-1">
-                      Auditor: {eng.auditor.name}
+                      Auditor: {eng?.auditor?.name}
                     </div>
                     {/* <div className="text-xs text-text-muted">
                       {eng.owners.length > 0 && `Owner: ${eng.owners[0].name}`}
@@ -273,10 +273,10 @@ const EngagementTimeLine = () => {
 
       {/* Legend */}
       <div className="flex items-center gap-3 mt-4 text-xs">
-        <span className="inline-block h-3 w-3 rounded bg-rose-600"></span> Critical
-        <span className="inline-block h-3 w-3 rounded bg-red-500"></span> High
-        <span className="inline-block h-3 w-3 rounded bg-amber-500"></span> Medium
-        <span className="inline-block h-3 w-3 rounded bg-green-500"></span> Low
+        <span className="inline-block h-3 w-3 rounded bg-danger"></span> Critical
+        <span className="inline-block h-3 w-3 rounded bg-danger"></span> High
+        <span className="inline-block h-3 w-3 rounded bg-warning"></span> Medium
+        <span className="inline-block h-3 w-3 rounded bg-success"></span> Low
       </div>
 
       {/* Pagination */}
