@@ -66,7 +66,7 @@ export const SmartFramework: React.FC<SmartFrameworkProps> = ({
         {frameworks.map((framework) => (
           <div
             key={framework.id}
-            className="group relative overflow-hidden rounded-2xl border border-primary bg-background p-6 shadow-sm transition-all duration-300 hover:shadow-md"
+            className={`group relative overflow-hidden rounded-2xl border border-primary ${isCurrentFramework(framework) ? 'bg-primary/10' : 'bg-background'} p-6 shadow-sm transition-all duration-300 hover:shadow-md`}
           >
             {/* Card Content */}
             <div className="relative z-10">

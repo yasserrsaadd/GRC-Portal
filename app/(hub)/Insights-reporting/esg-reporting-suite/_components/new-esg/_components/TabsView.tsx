@@ -15,9 +15,10 @@ import History from "./History";
 interface TabsViewProps {
   reportId?: string;
   newReportFramework?: string;
+  onLoadingChange?: (isLoading: boolean) => void;
 }
 
-export default function TabsView({ reportId, newReportFramework }: TabsViewProps) {
+export default function TabsView({ reportId, newReportFramework, onLoadingChange }: TabsViewProps) {
   const [reportData, setReportData] = useState<any>(null);
   const [loading, setLoading] = useState(true);
   const [currentReportId, setCurrentReportId] = useState<string | undefined>(reportId);
@@ -37,6 +38,7 @@ export default function TabsView({ reportId, newReportFramework }: TabsViewProps
 
     try {
       setLoading(true);
+      onLoadingChange?.(true);
 
       if (reportId) {
         if (reportId === currentReportId && reportData) {
@@ -78,8 +80,9 @@ export default function TabsView({ reportId, newReportFramework }: TabsViewProps
       state.isCreating = false;
     } finally {
       setLoading(false);
+      onLoadingChange?.(false);
     }
-  }, [reportId, newReportFramework, currentReportId, reportData]);
+  }, [reportId, newReportFramework, currentReportId, reportData, onLoadingChange]);
 
   useEffect(() => {
     fetchOrCreateReport();

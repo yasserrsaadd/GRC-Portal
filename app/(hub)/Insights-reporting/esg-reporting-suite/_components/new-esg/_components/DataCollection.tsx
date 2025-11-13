@@ -1,14 +1,16 @@
 'use client';
 
+import { Spinner } from "@/components/ui/spinner";
 import Requests from "@/lib/api";
 import { useRouter, useSearchParams } from 'next/navigation';
-import { useEffect, useState, useCallback } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { SmartFramework, type FrameworkCard } from './SmartFramework';
 import TabsView from "./TabsView";
 
 export default function DataCollection() {
   const router = useRouter();
   const searchParams = useSearchParams();
+  const [isLoading, setIsLoading] = useState(true);
 
   const [frameworksData, setFrameworksData] = useState<FrameworkCard[]>([
     {
@@ -49,6 +51,7 @@ export default function DataCollection() {
   ]);
 
   const fetchFrameworkReports = useCallback(async () => {
+    setIsLoading(true);
     try {
       const fetchPromises = frameworksData.map(async (framework) => {
         try {
@@ -90,6 +93,8 @@ export default function DataCollection() {
       }
     } catch (error) {
       console.error('Error fetching framework reports:', error);
+    } finally {
+      setIsLoading(false);
     }
   }, [frameworksData, searchParams, router]);
 
@@ -100,6 +105,17 @@ export default function DataCollection() {
   // Get the report ID from URL
   const previousReportId = searchParams.get('previous-report');
   const newReportFramework = searchParams.get('report');
+
+  if (isLoading) {
+    return (
+      <div className="flex h-[50vh] items-center justify-center">
+        <div className="flex flex-col items-center gap-4">
+          <Spinner className="size-8" />
+          <p className="text-sm text-muted-foreground">Loading frameworks data...</p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-4">
