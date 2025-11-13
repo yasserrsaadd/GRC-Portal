@@ -44,18 +44,18 @@ export default function WelcomeSection() {
           </p>
         </div>
 
-        <div className="border border-border rounded-md overflow-hidden">
+        <div className="border border-border rounded-md overflow-hidden bg-bg-light dark:bg-transparent">
           <table className="w-full">
             <tbody>
               <tr>
                 {stats.map((stat, index) => (
                   <td 
                     key={stat.title} 
-                    className={`py-5 px-6 ${index !== stats.length - 1 ? 'border-r border-border' : ''}`}
+                    className={`py-5 px-6 transition-colors bg-bg-light dark:bg-[hsla(0,0%,100%,0.04)] ${index !== stats.length - 1 ? 'border-r border-border' : ''}`}
                   >
                     <p className="text-sm text-text-muted mb-2">{stat.title}</p>
                     <p className="text-2xl font-bold text-text mb-1">{stat.value}</p>
-                    <p className={`text-sm font-medium ${stat.trendClass}`}>{stat.trend}</p>
+                    <p className={`text-sm  font-medium ${stat.trendClass}`}>{stat.trend}</p>
                   </td>
                 ))}
               </tr>

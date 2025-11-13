@@ -237,7 +237,7 @@ export default function TaskPriorityView({ filterType = 'tasks' }: TaskPriorityV
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-2 mb-1.5">
                   <h4 className="text-sm font-medium text-text">{task.title}</h4>
-                  <span className="px-2 py-0.5 text-xs font-medium rounded-full bg-success-muted text-success whitespace-nowrap">
+                  <span className="px-2 py-0.5 text-xs font-medium rounded-full bg-accent text-primary whitespace-nowrap">
                     {task.category}
                   </span>
                 </div>
