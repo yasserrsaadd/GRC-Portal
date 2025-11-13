@@ -22,6 +22,14 @@ class QaManagement {
     return response.data;
   }
 
+  async updateGIASAssessment(updatedAssessment: any, id: number) {
+    const response = await Request.put(
+      `/decision-sight/qaip-gias/assessments/${id}`,
+      updatedAssessment,
+    );
+    return response.data;
+  }
+
   //CPA
   async getGPAFramework() {
     const response = await Request.get('/decision-sight/qaip-cpa/framework');

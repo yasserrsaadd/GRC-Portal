@@ -20,10 +20,10 @@ import {
 } from '@/components/ui/table';
 import { Textarea } from '@/components/ui/textarea';
 import { useAlert } from '@/context/alert-context';
-import Requests from '@/lib/api';
-import { AssessmentData, RatingType } from '@/lib/types/qaip.types';
+import { RatingType } from '@/lib/types/qaip.types';
+import { useGIASAssessmentStore } from '@/store/qaip/GIASAssessmentStore';
 import { Link2, Upload } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 
 const ratingOptions: RatingType[] = [
   'Conforms',
@@ -35,53 +35,17 @@ const ratingOptions: RatingType[] = [
 
 export default function GIASStandardsTable() {
   const { addAlert } = useAlert();
-  const [data, setData] = useState<AssessmentData | null>(null);
-  const [isLoading, setIsLoading] = useState(false);
+  const {
+    currentAssessment: data,
+    assessmentMode,
+    isLoading,
+    updateAssessment: setData,
+    submitAssessment,
+    updateExistingAssessment,
+    resetAssessment,
+  } = useGIASAssessmentStore();
+
   const [isSubmitting, setIsSubmitting] = useState(false);
-
-  // fetch data
-  const fetchGIASFramework = async () => {
-    setIsLoading(true);
-    try {
-      const res = await Requests.QaManagement.getGIASFramework();
-
-      const initialized: AssessmentData = {
-        ...res,
-        assessment: res.assessment.map((domain: any) => ({
-          ...domain,
-          rating: domain.rating || '',
-          notes: domain.notes || '',
-          evidenceFile: null,
-          evidenceUrl: '',
-          principles: (domain.principles || []).map((principle: any) => ({
-            ...principle,
-            standards: (principle.standards || []).map((std: any) => ({
-              ...std,
-              notes: std.notes || '',
-              rating: std.rating || '',
-              evidence: std.evidence || [],
-              evidenceFile: null,
-              evidenceUrl: '',
-            })),
-          })),
-        })),
-      };
-
-      setData(initialized);
-    } catch (error) {
-      addAlert({
-        type: 'error',
-        title: 'Error fetching GIAS assessment data',
-        duration: 5000,
-      });
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
-  useEffect(() => {
-    fetchGIASFramework();
-  }, []);
 
   // update rating
   const updateDomainRating = (domainId: string, rating: RatingType | '') => {
@@ -176,70 +140,34 @@ export default function GIASStandardsTable() {
     setData(updated);
   };
 
-  // submit assessmet
+  // submit or update assessment
   const handleSubmit = async () => {
     if (!data) return;
 
     setIsSubmitting(true);
     try {
-      const payload = {
-        metadata: data.metadata,
-        assessment: data.assessment.map((domain) => {
-          const { principles, evidenceFile, evidenceUrl, ...rest } = domain;
-          return {
-            ...rest,
-            principles: principles.map((principle) => ({
-              principle: principle.principle,
-              principle_description: principle.principle_description,
-              principle_assessment: principle.principle_assessment,
-              standards: principle.standards.map((std) => ({
-                standard: std.standard,
-                standard_description: std.standard_description,
-                rating: std.rating || '',
-                notes: std.notes || '',
-                evidence: [],
-              })),
-            })),
-          };
-        }),
-      };
+      if (assessmentMode === 'edit') {
+        await updateExistingAssessment();
+        addAlert({
+          type: 'success',
+          title: 'Assessment updated successfully',
+          duration: 5000,
+        });
+      } else {
+        await submitAssessment();
+        addAlert({
+          type: 'success',
+          title: 'Assessment submitted successfully',
+          duration: 5000,
+        });
+      }
 
-      await Requests.QaManagement.submitAssessment(payload);
-      addAlert({
-        type: 'success',
-        title: 'Assessment submitted successfully',
-        duration: 5000,
-      });
-
-      // rest
-      setData((prev) =>
-        prev
-          ? {
-              ...prev,
-              assessment: prev.assessment.map((domain) => ({
-                ...domain,
-                rating: '',
-                notes: '',
-                evidenceFile: null,
-                evidenceUrl: '',
-                principles: domain.principles.map((principle) => ({
-                  ...principle,
-                  standards: principle.standards.map((std) => ({
-                    ...std,
-                    rating: '',
-                    notes: '',
-                    evidenceFile: null,
-                    evidenceUrl: '',
-                  })),
-                })),
-              })),
-            }
-          : null,
-      );
+      // Reset the store
+      resetAssessment();
     } catch (error) {
       addAlert({
         type: 'error',
-        title: 'Failed to submit assessment',
+        title: `Failed to ${assessmentMode === 'edit' ? 'update' : 'submit'} assessment`,
         duration: 5000,
       });
     } finally {
@@ -255,10 +183,25 @@ export default function GIASStandardsTable() {
     );
   }
 
-  if (!data) return null;
+  if (!data) {
+    return (
+      <div className="flex justify-center h-64 items-center text-muted-foreground">
+        <p>No assessment loaded. Please start a new assessment or select one to edit.</p>
+      </div>
+    );
+  }
 
   return (
     <div className="w-full space-y-12 mt-8">
+      {/* Show assessment mode indicator */}
+      {assessmentMode && (
+        <div className="bg-primary/10 border border-primary rounded-md p-4 mb-6">
+          <p className="text-primary font-medium">
+            {assessmentMode === 'edit' ? 'Editing Existing Assessment' : 'New Assessment'}
+          </p>
+        </div>
+      )}
+
       {data.assessment.map((domain) => {
         const isDomainI = domain.id === '1';
 
@@ -271,7 +214,7 @@ export default function GIASStandardsTable() {
               </h3>
             </div>
 
-            {/* === Domain I: Single Row */}
+            {/* === Domain I */}
             {isDomainI ? (
               <div className="overflow-x-auto border border-border rounded-md">
                 <Table>
@@ -518,10 +461,10 @@ export default function GIASStandardsTable() {
           {isSubmitting ? (
             <>
               <Spinner className="mr-2 size-4" />
-              Submitting...
+              {assessmentMode === 'edit' ? 'Updating...' : 'Submitting...'}
             </>
           ) : (
-            'Submit Assessment'
+            <>{assessmentMode === 'edit' ? 'Update Assessment' : 'Submit Assessment'}</>
           )}
         </Button>
       </div>

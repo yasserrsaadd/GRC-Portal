@@ -9,6 +9,8 @@ import {
 import { Spinner } from '@/components/ui/spinner';
 import { useAlert } from '@/context/alert-context';
 import Requests from '@/lib/api';
+import { useGIASAssessmentStore } from '@/store/qaip/GIASAssessmentStore';
+
 import { format } from 'date-fns';
 import { Download, Eye, MoreVertical } from 'lucide-react';
 import { useEffect, useState } from 'react';
@@ -19,16 +21,21 @@ interface GIASAssessment {
   status: string;
 }
 
+interface GIASPreviousAssessmentsDialogProps {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  onEditAssessment?: (assessmentType: 'gias') => void;
+}
+
 function GIASPreviousAssessmentsDialog({
   open,
   onOpenChange,
-}: {
-  open: boolean;
-  onOpenChange: (open: boolean) => void;
-}) {
+  onEditAssessment,
+}: GIASPreviousAssessmentsDialogProps) {
   const { addAlert } = useAlert();
   const [isLoading, setIsLoading] = useState(false);
   const [assessmentsData, setAssessmentsData] = useState<GIASAssessment[]>([]);
+  const { startEditAssessment } = useGIASAssessmentStore();
 
   const handleViewReport = (assessmentId: number) => {
     console.log('View report:', assessmentId);
@@ -38,15 +45,35 @@ function GIASPreviousAssessmentsDialog({
     console.log('Download report:', assessmentId);
   };
 
-  const handleEdit = (assessmentId: number) => {
-    console.log('Edit assessment:', assessmentId);
+  const handleEdit = async (assessmentId: number) => {
+    try {
+      // Load the assessment
+      await startEditAssessment(assessmentId);
+
+      onOpenChange(false);
+
+      // Switch to the standards tab
+      onEditAssessment?.('gias');
+
+      addAlert({
+        type: 'success',
+        title: 'Assessment loaded for editing',
+        duration: 3000,
+      });
+    } catch (error) {
+      addAlert({
+        type: 'error',
+        title: 'Error loading assessment',
+        description: `${error}`,
+        duration: 5000,
+      });
+    }
   };
 
   const fetchGIASAssessments = async () => {
     setIsLoading(true);
     try {
       const res = await Requests.QaManagement.getGIASAssessments();
-
       setAssessmentsData(res);
     } catch (error) {
       addAlert({
@@ -66,7 +93,7 @@ function GIASPreviousAssessmentsDialog({
     }
   }, [open]);
 
-  //date
+  // Format assessment row
   const formatAssessmentRow = (assessment: GIASAssessment) => {
     const date = new Date(assessment.created_at);
     const year = date.getFullYear();
@@ -81,7 +108,7 @@ function GIASPreviousAssessmentsDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-[90%] lg:max-w-5xl max-h-[80vh] overflow-auto bg-bg-light border-border-muted">
+      <DialogContent className="max-w-[90%] md:max-w-3xl lg:max-w-5xl max-h-[80vh] overflow-auto bg-bg-light border-border-muted">
         <DialogHeader>
           <DialogTitle className="text-2xl text-start font-semibold">
             Previous Assessments

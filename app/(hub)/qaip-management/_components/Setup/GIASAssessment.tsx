@@ -1,6 +1,9 @@
 import { Button } from '@/components/ui/button';
+import { useAlert } from '@/context/alert-context';
 import { GIASData } from '@/data/QAIP';
 import { useState } from 'react';
+
+import { useGIASAssessmentStore } from '@/store/qaip/GIASAssessmentStore';
 import GIASPreviousAssessmentsDialog from './GIASPreviousAssessmentsDialog';
 import InfoCard from './InfoCard';
 
@@ -9,11 +12,24 @@ interface GIASAssessmentProps {
 }
 
 function GIASAssessment({ onNewAssessment }: GIASAssessmentProps) {
+  const { addAlert } = useAlert();
   const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const { startNewAssessment } = useGIASAssessmentStore();
 
-  const handleNewAssessment = () => {
-    // Call the parent callback to switch to standards tab with GIAS
-    onNewAssessment?.('gias');
+  const handleNewAssessment = async () => {
+    try {
+      // Load the new assessment
+      await startNewAssessment();
+
+      //  switch to standards tab with GIAS
+      onNewAssessment?.('gias');
+    } catch (error) {
+      addAlert({
+        type: 'error',
+        title: 'Error loading assessment template',
+        duration: 5000,
+      });
+    }
   };
 
   return (
@@ -37,7 +53,11 @@ function GIASAssessment({ onNewAssessment }: GIASAssessmentProps) {
       </div>
       <InfoCard data={GIASData} />
 
-      <GIASPreviousAssessmentsDialog open={isDialogOpen} onOpenChange={setIsDialogOpen} />
+      <GIASPreviousAssessmentsDialog
+        open={isDialogOpen}
+        onOpenChange={setIsDialogOpen}
+        onEditAssessment={onNewAssessment}
+      />
     </>
   );
 }
