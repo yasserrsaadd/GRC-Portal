@@ -12,10 +12,6 @@ WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 
-              --build-arg E2E_EMAIL="$E2E_EMAIL" \
-              --build-arg E2E_PASSWORD="$E2E_PASSWORD" \
-              --build-arg STAGING_URL="$STAGING_URL" \
-              --build-arg LOCAL_URL="$LOCAL_URL" \
 # ---- Build Arguments ----
 ARG NEXT_PUBLIC_AUTH_URL
 ARG NEXT_PUBLIC_AI_URL
