@@ -21,7 +21,7 @@ export default function EngagementsTable() {
 
     <>
 {/* <Timeline /> */}
-      <div className="flex rounded-xl">
+      <div className="flex rounded-xl max-w-[1100px] overflow-x-scroll">
 
         {/* Right Panel */}
         <>
