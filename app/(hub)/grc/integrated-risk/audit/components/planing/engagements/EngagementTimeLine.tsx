@@ -128,7 +128,7 @@ const EngagementTimeLine = () => {
     try {
       setLoading(true);
       const res: TimelineResponse = await Requests.Audit.generalGet(
-        `engagements/timeline${cursor ? `?cursor=${cursor}&limit=${PAGE_SIZE}` : ""}`
+        `engagements/timeline?limit=${PAGE_SIZE}${cursor ? `&cursor=${cursor}` : ""}`
       );
 
       if (res.timeline) {
