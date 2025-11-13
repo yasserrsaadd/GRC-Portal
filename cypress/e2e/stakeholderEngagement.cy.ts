@@ -1,9 +1,10 @@
 describe('Stakeholder Engagement', () => {
   beforeEach(() => {
-    cy.session('default-login', () => {
-      cy.login(); 
-    });
-    cy.visit('/Insights-reporting/stakeholder-engagement'); // fresh page
+    // Login before each test - cy.login already uses cy.session internally
+    cy.login();
+    cy.visit('/Insights-reporting/stakeholder-engagement');
+    // Wait for page to be ready
+    cy.get('[data-cy="nav-icon-dashboard"]', { timeout: 10000 }).should('exist');
   });
 
   it('The Dashboard tab Content Exist', () => {
