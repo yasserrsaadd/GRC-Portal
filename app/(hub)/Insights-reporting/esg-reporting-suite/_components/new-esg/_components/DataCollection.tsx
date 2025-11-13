@@ -41,7 +41,6 @@ export default function DataCollection() {
     },
   ]);
 
-  // دالة لجلب التقارير
   const fetchFrameworkReports = useCallback(async () => {
     try {
       const fetchPromises = frameworksData.map(async (framework) => {
@@ -89,7 +88,7 @@ export default function DataCollection() {
 
   useEffect(() => {
     fetchFrameworkReports();
-  }, []); // إزالة dependencies غير ضرورية
+  }, []);
 
   // Get the report ID from URL
   const previousReportId = searchParams.get('previous-report');
@@ -102,7 +101,7 @@ export default function DataCollection() {
         <TabsView
           reportId={previousReportId || undefined}
           newReportFramework={newReportFramework || undefined}
-          key={`${previousReportId}-${newReportFramework}`} // إضافة key فريد
+          key={`${previousReportId}-${newReportFramework}`}
         />
       )}
     </div>

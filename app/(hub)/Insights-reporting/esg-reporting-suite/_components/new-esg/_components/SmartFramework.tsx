@@ -26,12 +26,18 @@ export const SmartFramework: React.FC<SmartFrameworkProps> = ({
   const router = useRouter();
   const searchParams = useSearchParams();
 
+  const currentPreviousReport = searchParams.get('previous-report');
 
+  const isCurrentFramework = (framework: FrameworkCard) => {
+    if (!currentPreviousReport) return false;
+    const reportId = framework.reportId || framework.id;
+    return currentPreviousReport.includes(reportId.toLowerCase()) ||
+      currentPreviousReport.toLowerCase().includes(framework.framework.toLowerCase());
+  };
 
   const handleContinueReport = (framework: FrameworkCard) => {
     const params = new URLSearchParams(searchParams.toString());
     params.delete('report');
-    // استخدم reportId لو موجود، وإلا استخدم id
     const reportId = framework.reportId || framework.id;
     params.set('previous-report', reportId);
     router.push(`?${params.toString()}`, { scroll: false });
@@ -40,7 +46,6 @@ export const SmartFramework: React.FC<SmartFrameworkProps> = ({
   const handleStartNewReport = (framework: FrameworkCard) => {
     const params = new URLSearchParams(searchParams.toString());
     params.delete('previous-report');
-    // استخدم frameworkName لو موجود للـ new report، وإلا استخدم id
     const frameworkName = framework.frameworkName || framework.id;
     params.set('report', frameworkName);
     router.push(`?${params.toString()}`, { scroll: false });
@@ -48,7 +53,7 @@ export const SmartFramework: React.FC<SmartFrameworkProps> = ({
 
   return (
     <div
-      className='rounded-3xl bg-accent border border-primary p-4 shadow-sm'
+      className='rounded-3xl bg-primary-light border border-primary p-4 shadow-sm'
     >
       {/* Header */}
       <div className="flex items-center gap-2 mb-4">
@@ -93,18 +98,27 @@ export const SmartFramework: React.FC<SmartFrameworkProps> = ({
                 <p className="text-xs text-muted-foreground">{framework.requirements}</p>
               </div>
               <div className='flex justify-between max-w-full mt-4 gap-2'>
-                <Button
-                  variant="outline"
-                  onClick={() => handleContinueReport(framework)}
-                >
-                  Continue Report
-                </Button>
-                <Button
-                  variant="outline"
-                  onClick={() => handleStartNewReport(framework)}
-                >
-                  Start New Report
-                </Button>
+                {isCurrentFramework(framework) ? (
+                  <>
+                    <Button
+                      variant="outline"
+                      onClick={() => handleStartNewReport(framework)}
+                      className="flex-1 bg-primary hover:bg-primary-hover text-white"
+                    >
+                      + Start New Report
+                    </Button>
+                  </>
+                ) : (
+                  <>
+                    <Button
+                      variant="outline"
+                      onClick={() => handleContinueReport(framework)}
+                      className="flex-1 bg-primary/80 text-white hover:bg-primary-hover"
+                    >
+                      ▶ Continue Report
+                    </Button>
+                  </>
+                )}
               </div>
             </div>
           </div>
