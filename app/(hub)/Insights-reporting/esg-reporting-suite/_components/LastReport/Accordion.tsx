@@ -159,7 +159,7 @@ export default function LastReport({ previousReportid, framework }: AccordionDem
 
   return (
     <div className="w-full flex flex-col gap-4 mx-auto">
-      <div className="p-6 bg-[#FFFFFF] rounded-lg border-2 border-[#E8E7EA] dark:bg-bg-3 dark:text-white dark:border-[#374151]">
+      <div className="p-6 bg-background border-border-main rounded-lg border-2">
         <div className="flex max-md:flex-col gap-4 items-center justify-between mb-4">
           <div>
             <div className="flex gap-2 items-center">
@@ -207,9 +207,9 @@ export default function LastReport({ previousReportid, framework }: AccordionDem
         />
       </div>
 
-      <div className="bg-[#FFFFFF] p-6 rounded-lg max-md:text-start border-2 border-[#E8E7EA] dark:bg-bg-3 dark:text-white dark:border-[#374151]">
+      <div className="bg-background p-6 rounded-lg max-md:text-start border-2 border-border-main">
         <div className="mb-4">
-          <h1 className="text-2xl md:text-center font-bold flex items-center gap-2 justify-center dark:text-white">
+          <h1 className="text-2xl md:text-center font-bold flex items-center gap-2 justify-center">
             {currentSection.title}
           </h1>
         </div>

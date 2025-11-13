@@ -3,7 +3,7 @@
 import { Spinner } from "@/components/ui/spinner";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import Requests from "@/lib/api";
-import { useEffect, useRef, useState, useCallback } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { AiFillSetting, AiOutlineClockCircle } from "react-icons/ai";
 import { BsDatabase } from "react-icons/bs";
 import { GrDocumentDownload } from "react-icons/gr";
@@ -22,7 +22,7 @@ export default function TabsView({ reportId, newReportFramework, onLoadingChange
   const [reportData, setReportData] = useState<any>(null);
   const [loading, setLoading] = useState(true);
   const [currentReportId, setCurrentReportId] = useState<string | undefined>(reportId);
-  
+
   const creationStateRef = useRef({
     isCreating: false,
     createdReportId: null as string | null,
@@ -49,7 +49,7 @@ export default function TabsView({ reportId, newReportFramework, onLoadingChange
         const data = await Requests.ISSB.getReportById(reportId);
         setReportData(data);
         setCurrentReportId(reportId);
-        
+
         state.isCreating = false;
         state.createdReportId = null;
         state.lastFramework = null;
@@ -66,7 +66,7 @@ export default function TabsView({ reportId, newReportFramework, onLoadingChange
         const newReport = await Requests.ISSB.createReport({ framework: newReportFramework });
         setReportData(newReport);
         setCurrentReportId(newReport.id);
-        
+
         state.createdReportId = newReport.id;
         state.isCreating = false;
 
