@@ -21,13 +21,13 @@ export default function EngagementsTable() {
 
     <>
 {/* <Timeline /> */}
-      <div className="flex rounded-xl">
+      <div className="flex rounded-xl max-w-[1100px] overflow-x-scroll">
 
         {/* Right Panel */}
         <>
 
           {/* MAIN ACCORDION */}
-          <Accordion type="multiple" defaultValue={["overview", "capacity", "engagements"]} className="space-y-4 border-2 border-border-strong w-full p-2 rounded-xl">
+          <Accordion type="multiple" defaultValue={["overview", "capacity", "engagements"]} className="space-y-4 border-2 border-border-muted w-full p-2 rounded-xl">
 
             {/* Engagements Section */}
             <AccordionItem value="engagements">
