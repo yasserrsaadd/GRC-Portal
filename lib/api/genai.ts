@@ -23,8 +23,6 @@ export interface RCAGenerationPayload {
 
 
 export class GenAI {
-  // Add your GenAI API methods here
-  // Example:
   async generateFindingsText(data: GapIdentifiedAIPayload) {
     const response = await Request.post(`/genai/process_request`,data);
     return response.data;

@@ -1,19 +1,20 @@
 import TableActions from "@/components/auditSystem/tableactions/tableactions";
-import { Button } from "@/components/common";
 import { Badge } from "@/components/ui/badge";
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Spinner } from "@/components/ui/spinner";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { useAlert } from "@/context/alert-context";
 import Requests from "@/lib/api";
-import { ArrowLeft, ArrowRight, Copy, Edit, Eye, Trash } from "lucide-react";
+import { ArrowLeft, ArrowRight, Edit, Eye, Trash } from "lucide-react";
 import { useEffect, useState } from "react";
 
 
+import { Button } from "@/components/ui/button";
+import { Owner } from "@/lib/types/auditplanning.types";
 import useToggleStore from "@/store/sharedStore";
 
 const EngagementsTableData = () => {
-    const { isToggled } = useToggleStore();
+    const { isToggled,toggle } = useToggleStore();
     const { addAlert } = useAlert()
 
 
@@ -91,6 +92,43 @@ const EngagementsTableData = () => {
     const hasPrevious = previousCursors.length > 0;
     const hasNext = nextCursor !== null;
 
+
+    const deleteEngagement = async ()=> {
+        try {
+            setLoading(true);
+            const res = await Requests.Audit.generalDelete(
+                `engagements/`,engagementData.id
+            );
+            toggle()
+            if(res){
+                addAlert?.({
+                    type: 'success',
+                    title: 'Success',
+                    description: 'Engagement deleted successfully.',
+                    duration: 5000,
+                });
+                setShowNewDialog(false);
+            }else{
+
+                addAlert?.({
+                    type: 'error',
+                    title: 'Error',
+                    description: 'Failed to delete engagement. Please try again.',
+                    duration: 5000,
+                });
+            }
+
+        } catch (err: any) {
+            // addAlert?.({
+            //     type: 'error',
+            //     title: 'Error',
+            //     description: 'An error occurred while fetching engagements. Please try again.',
+            // });
+        } finally {
+            setLoading(false);
+        }
+    }
+
     return (
         <>
             <Dialog open={showNewDialog} onOpenChange={setShowNewDialog}>
@@ -112,7 +150,7 @@ const EngagementsTableData = () => {
                     <DialogFooter>
                         {dialogType === 'duplicate' &&
                             <>
-                                <Button className="bg-success-muted hover:bg-success text-white">
+                                <Button  className="bg-success-muted hover:bg-success text-white">
                                     Duplicate Engagement
                                 </Button>
                             </>
@@ -120,8 +158,11 @@ const EngagementsTableData = () => {
 
                         {dialogType === 'delete' && (
                             <>
-                                <Button className="bg-danger hover:bg-danger-hover text-white">
-                                    Delete Engagement
+                                <Button 
+                                onClick={deleteEngagement}
+                                disabled={loading} 
+                                className={`${!loading ? 'bg-danger hover:bg-danger-hover':'bg-danger-muted'}  text-white`}>
+                                     {loading ? <Spinner /> : 'Delete Engagement'}
                                 </Button>
                             </>
                         )}
@@ -143,7 +184,7 @@ const EngagementsTableData = () => {
                         <TableHead>Period</TableHead>
                         <TableHead>Engagement</TableHead>
                         <TableHead>Risk</TableHead>
-                        <TableHead>Owner</TableHead>
+                        <TableHead>Owners</TableHead>
                         <TableHead>Hours</TableHead>
                         <TableHead>Priority</TableHead>
                         <TableHead>Lead</TableHead>
@@ -166,29 +207,27 @@ const EngagementsTableData = () => {
                                     {eng.priority}
                                 </Badge>
                             </TableCell>
-                            <TableCell>{eng?.owner?.name}</TableCell>
-                            <TableCell>{eng.hours}</TableCell>
+                            <TableCell className="grid grid-cols-1 gap-2 py-4">
+                                {eng?.owners?.map((o:Owner)=> <span key={o.id} className="rounded-xl text-center w-full inline-block p-1 bg-bg-3 shadow-sm">{o.name} </span>) || '-'}</TableCell>
+                            <TableCell>{eng.actual_hours}</TableCell>
                             <TableCell>{eng.priority}</TableCell>
-                            <TableCell>{eng.lead}</TableCell>
+                            <TableCell>
+                                <span className="bg-bg-3 shadow-sm p-1 px-2 w-full block text-center rounded-xl">
+
+                                {eng?.auditor?.name || '-'}
+                                </span>
+                                </TableCell>
                             <TableCell>{eng.status}</TableCell>
                             <TableCell >
                                 <TableActions
                                     actions={[
                                         {
-                                            label: <><Eye /> View Details</>,
-                                            onClick: () => {
-                                                window.location.href = `/grc/integrated-risk/audit/update-view-engagements/${eng.id}?type=view`;
-                                            }
+                                            label: <><Eye className="text-muted-foreground"/> View Details</>,
+                                            link: `/grc/integrated-risk/audit/update-view-engagements/${eng.id}?type=view`
                                         },
                                         {
                                             label: <><Edit className="text-primary" /> Edit</>,
-                                            onClick: () => {
-                                                window.location.href = `/grc/integrated-risk/audit/update-view-engagements/${eng.id}?type=edit`;
-                                            }
-                                        },
-                                        {
-                                            label: <><Copy className="text-text-muted" /> Duplicate</>,
-                                            onClick: () => handleOpenDialog('duplicate', eng)
+                                            link: `/grc/integrated-risk/audit/update-view-engagements/${eng.id}?type=edit`
                                         },
                                         {
                                             label: <><Trash className="text-danger" /> Delete</>,

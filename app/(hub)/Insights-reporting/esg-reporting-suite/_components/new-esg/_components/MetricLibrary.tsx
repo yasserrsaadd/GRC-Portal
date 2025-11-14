@@ -2,6 +2,7 @@
 
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import { BiWorld } from "react-icons/bi";
 import { BsStarFill } from "react-icons/bs";
@@ -18,6 +19,7 @@ type Metric = {
 };
 
 export default function MetricLibrary() {
+  const router = useRouter();
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
   const [selectedFrameworks, setSelectedFrameworks] = useState<string[]>([]);
@@ -68,7 +70,7 @@ export default function MetricLibrary() {
       </div>
 
       {/* Metrics Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 w-full">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 w-full text-text">
         {filteredMetrics.length === 0 ? (
           <div className="col-span-full text-center py-12">
             <p className="text-muted-foreground text-lg">No metrics found matching your criteria.</p>
@@ -76,19 +78,19 @@ export default function MetricLibrary() {
           </div>
         ) : (
           filteredMetrics.map((metric: Metric) => (
-          <div key={metric.id} className="mb-0 p-4 bg-white rounded-lg shadow-sm flex flex-col h-full border-bordered border-border-highlight border-2 space-y-2 justify-between">
+          <div key={metric.id} className="mb-0 p-4 bg-background rounded-lg shadow-sm flex flex-col h-full border-primary-foreground border-2 space-y-2 justify-between">
             <div>
             <div className=" px-0 mb-2 flex items-center gap-2">
               <span className="bg-primary-muted/30 p-1 rounded-full"><BiWorld className="text-primary-main"/></span>
-              <h3 className="text-lg font-bold mb-1">{metric.title}</h3>
+              <h3 className="text-lg font-bold mb-1 text-text">{metric.title}</h3>
             </div>
             <p className="text-sm text-muted-foreground mb-2">{metric.id}</p>
-            <h4 className="font-semibold text-[#556262]">Category: <span className="font-normal text-black bg-green-50 p-1">{metric.category}</span></h4>
-            <h4 className="font-semibold text-[#556262]">Unit: <span className="font-normal">{metric.unit}</span></h4>
-            <h4 className="font-semibold text-[#556262]">Type: <span className="font-normal">{metric.type}</span></h4>
+            <h4 className="font-semibold  text-text-muted">Category: <span className="font-normal text-black bg-green-50 rounded-lg px-1">{metric.category}</span></h4>
+            <h4 className="font-semibold  text-text-muted">Unit: <span className="font-normal">{metric.unit}</span></h4>
+            <h4 className="font-semibold  text-text-muted">Type: <span className="font-normal">{metric.type}</span></h4>
             {metric.framework && (
               <div className="my-2">
-                <h3 className="w-full font-semibold mb-2">Frameworks Mappings:</h3>
+                <h3 className="w-full font-semibold mb-2 text-text-muted">Frameworks Mappings:</h3>
                 <ul className="flex flex-wrap gap-3">
                   {metric.framework.map((framework) => (
                     <li className={cn("flex flex-nowrap items-center gap-2 py-1 px-2 rounded-2xl whitespace-nowrap", getFrameworkClass(framework))} key={framework}>{framework} <BsStarFill className="text-yellow-400 " /></li>
@@ -96,7 +98,11 @@ export default function MetricLibrary() {
                 </ul>
               </div>
             )}</div>
-            <Button >Update Metric</Button>
+            <Button 
+              onClick={() => router.push(`/Insights-reporting/esg-reporting-suite/update-metric?metricId=${metric.id}`)}
+            >
+              Update Metric
+            </Button>
           </div>
           ))
         )}
