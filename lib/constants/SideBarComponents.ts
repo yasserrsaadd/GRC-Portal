@@ -105,16 +105,16 @@ export const GetStart: MenuSection[] = [
         title: 'Regulatory Readiness',
         url: MODULE_URLS.REGULATORY_READINESS,
       },
-      {
-        Icon: TbEyeSearch,
-        title: 'ChainSight',
-        url: MODULE_URLS.CHAIN_SIGHT,
-      },
-      {
-        Icon: TbGavel,
-        title: 'Anti-greenwashing Rule',
-        url: MODULE_URLS.ANTI_GREENWASHING,
-      },
+      // {
+      //   Icon: TbEyeSearch,
+      //   title: 'ChainSight',
+      //   url: MODULE_URLS.CHAIN_SIGHT,
+      // },
+      // {
+      //   Icon: TbGavel,
+      //   title: 'Anti-greenwashing Rule',
+      //   url: MODULE_URLS.ANTI_GREENWASHING,
+      // },
       {
         Icon: TbRecycle,
         title: 'Sustainable Supply Chain',
@@ -154,11 +154,11 @@ export const GetStart: MenuSection[] = [
         title: 'FinanceGuard',
         url: MODULE_URLS.FINANCE_GUARD,
       },
-      {
-        Icon: TbTargetArrow,
-        title: 'SDG & Impact',
-        url: MODULE_URLS.SDG_IMPACT,
-      },
+      // {
+      //   Icon: TbTargetArrow,
+      //   title: 'SDG & Impact',
+      //   url: MODULE_URLS.SDG_IMPACT,
+      // },
     ],
   },
   // Data Foundation
