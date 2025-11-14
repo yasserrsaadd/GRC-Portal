@@ -5,7 +5,8 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { CheckCircle, Upload, Users } from "lucide-react";
+import { useAlertActions } from "@/context/alert-context";
+import { ArrowLeft, CheckCircle, Upload, Users, XCircle } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
@@ -34,6 +35,7 @@ type MetricFormData = {
 };
 
 export default function UpdateMetricPage() {
+  const {addAlert} = useAlertActions();
   const searchParams = useSearchParams();
   const metricId = searchParams.get("metricId");
 
@@ -92,11 +94,17 @@ export default function UpdateMetricPage() {
       });
       // Handle form submission logic here
       // await submitMetricUpdate(data);
-      alert("Metric updated successfully!");
+      addAlert({type:"success", title: "Metric updated successfully!"});
+
     } catch (error) {
       console.error("Error submitting form:", error);
-      alert("Failed to update metric");
+      addAlert({type:"error", title: "Failed to update metric"});
     }
+  };
+
+  const handleCancel = () => {
+    // Logic to handle cancellation, e.g., navigate back or reset form
+    window.history.back();
   };
 
   if (!metric) {
@@ -113,12 +121,16 @@ export default function UpdateMetricPage() {
 
   return (
     <div className="container mx-auto px-4 py-8">
-      <Card className="border-2 border-border-main  bg-background">
+      <Card className="border-2 border-border-main bg-background">
         <CardHeader className="pb-4">
-          <div className="flex flex-col items-start border-border-strong border-b-2">
+          <div className="flex items-center gap-4 border-border-strong border-b-2">
+          <Button variant='outline' size="lg" className="mb-4" onClick={handleCancel }>
+            <ArrowLeft className="h-4 w-4" />
+          </Button>
+          <div className="flex-1">
               <CardTitle className="text-2xl font-bold mb-1">{metric.title}</CardTitle>
               <p className="text-sm text-muted-foreground mb-3">Canonical ID: {metric.id}</p>
-          </div>
+          </div></div>
         </CardHeader>
 
         <CardContent>
@@ -318,7 +330,11 @@ export default function UpdateMetricPage() {
             </div>
 
             {/* Submit Button */}
-            <div className="flex justify-end pt-4">
+            <div className="flex justify-end pt-4 gap-4">
+              <Button variant='outline' type="button" size="lg" className="gap-2" onClick={handleCancel}>
+                <XCircle className="h-4 w-4" />
+                Cancel
+              </Button>
               <Button type="submit" size="lg" className="gap-2" disabled={isSubmitting}>
                 <CheckCircle className="h-4 w-4" />
                 {isSubmitting ? "Updating..." : "Update Metric"}

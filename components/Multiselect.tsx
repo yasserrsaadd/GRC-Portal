@@ -22,7 +22,7 @@ interface MultiSelectProps {
   disabled?: boolean;
 }
 
-export function MultiSelect({ data, value, onChange, placeholder,disabled }: MultiSelectProps) {
+export function MultiSelect({ data, value, onChange, placeholder, disabled }: MultiSelectProps) {
   const [open, setOpen] = React.useState(false);
 
   const isSelected = (val: string) => value.includes(val);
@@ -89,7 +89,8 @@ export function MultiSelect({ data, value, onChange, placeholder,disabled }: Mul
             {data.map((opt) => (
               <CommandItem
                 key={opt.value}
-                value={opt.value}
+                value={opt.label}
+                keywords={[opt.label, opt.value]}
                 onSelect={() => {
                   if (!disabled) toggleValue(opt.value);
                 }}
