@@ -296,7 +296,7 @@ const Evidence = ({ topicId, evidences: initialEvidences }: EvidenceProps) => {
   return (
     <div className="mt-4">
       <h2 className="font-medium mb-2">Upload Evidence</h2>
-      <div className="bg-[#F8F8F8] dark:bg-bg-3 w-full border rounded p-4">
+      <div className="bg-background w-full border border-border-main rounded p-4">
         <div className="flex justify-between flex-col">
           <div className="flex max-md:flex-col gap-4 justify-between items-center pb-4  ">
             <div className="flex flex-col gap-4 w-full md:w-[48%]">
@@ -326,7 +326,7 @@ const Evidence = ({ topicId, evidences: initialEvidences }: EvidenceProps) => {
             </div>
             <div className="md:w-[48%] w-full h-full">
               <Label htmlFor="file-upload" className="pb-4">Browse evidence</Label>
-              <div className="border-2 border-[#E8E7EA] dark:border-[#4B5563] rounded-lg p-6 cursor-pointer bg-white dark:bg-[#1f1f1f]">
+              <div className="border-2 border-border-main rounded-lg p-6 cursor-pointer bg-background">
                 <input
                   id="file-upload"
                   type="file"
@@ -352,7 +352,7 @@ const Evidence = ({ topicId, evidences: initialEvidences }: EvidenceProps) => {
                     {files.map((file) => (
                       <li
                         key={file.id || file.tempId}
-                        className="flex items-center justify-between bg-[#FFFFFF] dark:bg-[#1f1f1f] border border-[#D5D5D8] dark:border-[#4B5563] p-4 mt-2 rounded-lg gap-2"
+                        className="flex items-center justify-between bg-background border border-border-main p-4 mt-2 rounded-lg gap-2"
                       >
                         <div className="flex flex-col gap-2">
                           <div className="flex items-center gap-2">
@@ -369,7 +369,7 @@ const Evidence = ({ topicId, evidences: initialEvidences }: EvidenceProps) => {
                             </span>
                           </div>
                           {file.success && (
-                            <span className="text-[#7F7F7F]">
+                            <span className="text-muted-foreground">
                               The file has been uploaded successfully.
                             </span>
                           )}
@@ -399,7 +399,7 @@ const Evidence = ({ topicId, evidences: initialEvidences }: EvidenceProps) => {
                 (url.trim() !== "" && inputName.trim() !== "")
                 ? "#07838F"
                 : "#A2A9AE"
-                }] w-full border`}
+                }] w-full border border-border-main disabled:text-muted-foreground`}
             >
               Submit Evidence
             </Button>
@@ -411,7 +411,7 @@ const Evidence = ({ topicId, evidences: initialEvidences }: EvidenceProps) => {
                 {evidences.map((evidence) => (
                   <li
                     key={evidence.id}
-                    className="flex items-center justify-between bg-[#FFFFFF] dark:bg-[#1f1f1f] border border-[#D5D5D8] dark:border-[#4B5563] p-4 mt-2 rounded-lg gap-2"
+                    className="flex items-center justify-between bg-background border border-border-main p-4 mt-2 rounded-lg gap-2"
                   >
                     <div className="flex flex-col gap-2">
                       <div className="flex items-center gap-2">

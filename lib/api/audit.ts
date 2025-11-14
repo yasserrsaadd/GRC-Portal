@@ -204,10 +204,10 @@ class Audit {
   }
   
   
-  async duplicatePlan(data: any,id: number | string) {
+  async duplicatePlan(id: number | string) {
     try {
       const response = await Request.post(`/audit-management/plans/${id}/duplicate`);
-      return response;
+      return response.data;
     } catch (error) {
       return error;
     }
