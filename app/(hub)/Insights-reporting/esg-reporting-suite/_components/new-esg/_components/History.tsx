@@ -92,12 +92,12 @@ const History = () => {
 
 
   return (
-        <div className="bg-white transition-all dark:bg-bg-3">
+        <div className="bg-background transition-all">
           <div className="flex flex-col lg:flex-row justify-between w-full gap-4 items-stretch lg:items-center my-8">
             <Input
               type="text"
               placeholder="Search"
-              className="rounded w-full lg:w-1/3 border-[#E8E7EA]"
+              className="rounded w-full lg:w-1/3 border-border-main"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
             />
@@ -113,10 +113,10 @@ const History = () => {
                   value={statusFilter || "all"}
                   onValueChange={(value) => setStatusFilter(value === "all" ? "" : value)}
                 >
-                  <SelectTrigger className="w-full border-[#E8E7EA]">
+                  <SelectTrigger className="w-full border-border-main">
                     <SelectValue placeholder="Status" />
                   </SelectTrigger>
-                  <SelectContent className="bg-white dark:bg-bg-3">
+                  <SelectContent className="bg-background">
                     <SelectItem value="all">All Status</SelectItem>
                     <SelectItem value="Completed">Completed</SelectItem>
                     <SelectItem value="In Progress">In Progress</SelectItem>
@@ -127,10 +127,10 @@ const History = () => {
                   value={frameworkFilter || "all"}
                   onValueChange={(value) => setFrameworkFilter(value === "all" ? "" : value)}
                 >
-                  <SelectTrigger className="w-full border-[#E8E7EA]">
+                  <SelectTrigger className="w-full border-border-main">
                     <SelectValue placeholder="Framework" />
                   </SelectTrigger>
-                  <SelectContent className="bg-white dark:bg-bg-3">
+                  <SelectContent className="bg-background">
                     <SelectItem value="all">All Frameworks</SelectItem>
                     <SelectItem value="ISSB">ISSB</SelectItem>
                     <SelectItem value="GRI">GRI</SelectItem>
@@ -141,10 +141,10 @@ const History = () => {
                   value={yearFilter || "all"}
                   onValueChange={(value) => setYearFilter(value === "all" ? "" : value)}
                 >
-                  <SelectTrigger className="w-full border-[#E8E7EA]">
+                  <SelectTrigger className="w-full border-border-main">
                     <SelectValue placeholder="Year" />
                   </SelectTrigger>
-                  <SelectContent className="bg-white dark:bg-bg-3">
+                  <SelectContent className="bg-background">
                     <SelectItem value="all">All Years</SelectItem>
                     {availableYears.map((year) => (
                       <SelectItem key={year} value={year}>

@@ -99,13 +99,13 @@ const EngagementsTableData = () => {
             const res = await Requests.Audit.generalDelete(
                 `engagements/`,engagementData.id
             );
-            console.log("🚀 ~ deleteEngagement ~ res:", res)
             toggle()
             if(res){
                 addAlert?.({
                     type: 'success',
                     title: 'Success',
                     description: 'Engagement deleted successfully.',
+                    duration: 5000,
                 });
                 setShowNewDialog(false);
             }else{
@@ -114,6 +114,7 @@ const EngagementsTableData = () => {
                     type: 'error',
                     title: 'Error',
                     description: 'Failed to delete engagement. Please try again.',
+                    duration: 5000,
                 });
             }
 
@@ -222,20 +223,12 @@ const EngagementsTableData = () => {
                                     actions={[
                                         {
                                             label: <><Eye className="text-muted-foreground"/> View Details</>,
-                                            onClick: () => {
-                                                window.location.href = `/grc/integrated-risk/audit/update-view-engagements/${eng.id}?type=view`;
-                                            }
+                                            link: `/grc/integrated-risk/audit/update-view-engagements/${eng.id}?type=view`
                                         },
                                         {
                                             label: <><Edit className="text-primary" /> Edit</>,
-                                            onClick: () => {
-                                                window.location.href = `/grc/integrated-risk/audit/update-view-engagements/${eng.id}?type=edit`;
-                                            }
+                                            link: `/grc/integrated-risk/audit/update-view-engagements/${eng.id}?type=edit`
                                         },
-                                        // {
-                                        //     label: <><Copy className="text-text-muted" /> Duplicate</>,
-                                        //     onClick: () => handleOpenDialog('duplicate', eng)
-                                        // },
                                         {
                                             label: <><Trash className="text-danger" /> Delete</>,
                                             onClick: () => handleOpenDialog('delete', eng)

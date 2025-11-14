@@ -36,7 +36,7 @@ export default function DisplayOptionsDropdown({
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
-        className={triggerClassName || "bg-[#07838F] hover:bg-[#07838fce] text-white px-2 py-2 rounded-md flex items-center gap-2"}
+        className={triggerClassName || "bg-primary hover:bg-primary/80 text-white px-2 py-2 rounded-md flex items-center gap-2"}
       >
         <IoSettingsOutline className="text-xl text-white" />
       </DropdownMenuTrigger>
