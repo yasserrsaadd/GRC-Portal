@@ -1,15 +1,15 @@
-import Cookies from 'js-cookie';
-import { useEffect, useMemo, useRef } from "react";
-import {
-  IoIosCheckmarkCircle,
-  IoIosCheckmarkCircleOutline,
-} from "react-icons/io";
-import io from "socket.io-client";
 import {
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import Cookies from 'js-cookie';
+import { useEffect, useRef } from "react";
+import {
+  IoIosCheckmarkCircle,
+  IoIosCheckmarkCircleOutline,
+} from "react-icons/io";
+import io from "socket.io-client";
 import Comments from "../MultiStepForm/Comments";
 import Details from "../MultiStepForm/Details";
 import Evidence from "../MultiStepForm/Evidence";
@@ -49,10 +49,9 @@ export function AccordionItemComponent({
   previousReportid,
   evidences,
 }) {
-  const isComplete = useMemo(() => {
-    return questions.every((disclosure) => disclosure.disclosure_text?.trim());
-  }, [questions]);
+  const isComplete = questions.every((disclosure) => disclosure.disclosure_text?.trim());
   const socketRef = useRef(null);
+  const socketReadyRef = useRef(false);
 
 
   // Set up Socket.IO
@@ -78,25 +77,26 @@ export function AccordionItemComponent({
       );
 
       socketRef.current.on("connect", () => {
-        // socketRef.current.emit("join_disclosure", { disclosure_id: id });
+        socketReadyRef.current = true;
+        console.log('[Socket.IO] Connected and ready');
       });
 
       socketRef.current.on("connect_error", (error) => {
         console.error("[Socket.IO] Connection error:", error.message);
+        socketReadyRef.current = false;
       });
 
       socketRef.current.on("disconnect", (reason) => {
         console.log("[Socket.IO] Disconnected from server:", reason);
+        socketReadyRef.current = false;
       });
     };
 
     initialize();
 
+    // Don't disconnect socket on unmount - keep it alive
     return () => {
-      if (socketRef.current) {
-        socketRef.current.disconnect();
-        socketRef.current = null;
-      }
+      // Socket persists across accordion open/close
     };
   }, []);
 
@@ -118,6 +118,7 @@ export function AccordionItemComponent({
           {questions.map((question) => (
             <TextAreaGroup
               socketRef={socketRef}
+              socketReadyRef={socketReadyRef}
               key={question.id}
               id={question.id}
               label={question.requirement_text}

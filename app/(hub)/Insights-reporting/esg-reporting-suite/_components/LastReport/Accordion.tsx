@@ -1,8 +1,5 @@
 "use client"
 
-import { useEffect, useState } from "react";
-import { CiEdit } from "react-icons/ci";
-import { IoIosArrowDown } from "react-icons/io";
 import { Accordion } from "@/components/ui/accordion";
 import {
   DropdownMenu,
@@ -14,6 +11,9 @@ import { Spinner } from "@/components/ui/spinner";
 import { useAlertActions } from '@/context/alert-context';
 import Requests from "@/lib/api";
 import type { AccordionDemoProps, Question, Section, Topic } from "@/lib/types/index";
+import { useEffect, useState } from "react";
+import { CiEdit } from "react-icons/ci";
+import { IoIosArrowDown } from "react-icons/io";
 import DisplayOptionsDropdown from "../MultiStepForm/DisplayOptionsDropdown";
 import { ProgressBar } from "../MultiStepForm/ProgressBar";
 import { AccordionItemComponent } from "./AccordionItemComponent";
@@ -163,10 +163,10 @@ export default function LastReport({ previousReportid, framework }: AccordionDem
         <div className="flex max-md:flex-col gap-4 items-center justify-between mb-4">
           <div>
             <div className="flex gap-2 items-center">
-              <h2 className="font-semibold text-[#272727] dark:text-white ">{framework} Report</h2>
+              <h2 className="font-semibold">{framework} Report</h2>
               <CiEdit className="text-primary" />
             </div>
-            <div className="text-[#939393] font-semibold dark:text-white ">
+            <div className="text-muted-foreground font-semibold">
               Section {currentSectionIndex + 1} of {sections.length}
             </div>
           </div>
@@ -175,12 +175,12 @@ export default function LastReport({ previousReportid, framework }: AccordionDem
               <DropdownMenuTrigger
                 disabled={!reportId}
                 className={`${reportId
-                  ? "bg-[#07838F] hover:bg-[#07838fce]"
+                  ? "bg-primary"
                   : "bg-[#616161] cursor-not-allowed"
                   } text-white px-4 py-2 rounded-md flex items-center gap-2`}>
                 Generate Report <IoIosArrowDown className="ml-2" />
               </DropdownMenuTrigger>
-              <DropdownMenuContent>
+              <DropdownMenuContent className="bg-background border-border-main border">
                 <DropdownMenuItem
                   onClick={() => generateAndDownloadFile("pdf")}
                   className="text-[#616161] hover:bg-gray-100 font-semibold"
@@ -198,6 +198,7 @@ export default function LastReport({ previousReportid, framework }: AccordionDem
             <DisplayOptionsDropdown
               visibility={visibility}
               onVisibilityChange={handleVisibilityChange}
+              className="bg-background border-border-main border"
             />
           </div>
         </div>
@@ -217,7 +218,7 @@ export default function LastReport({ previousReportid, framework }: AccordionDem
         <Accordion type="single" collapsible className="w-full">
           {currentSection.topics.map((topic) => (
             <AccordionItemComponent
-              key={topic.index}
+              key={topic.id || topic.index}
               value={topic.index}
               title={topic.title}
               subtitle={topic.description}
