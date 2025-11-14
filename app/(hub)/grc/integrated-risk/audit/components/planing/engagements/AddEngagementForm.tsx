@@ -281,7 +281,7 @@ export default function AddEngagementForm() {
             onChange={(val) => setForm({ ...form, auditor_id: val})}
           />
 
-          <div className="space-y-2 mt-2">
+          <div className="space-y-2">
           <Label> Select Owners</Label>
           <MultiSelect
             data={owners.map(o => ({ label: o.name, value: o.id }))}
@@ -290,7 +290,7 @@ export default function AddEngagementForm() {
           />
           </div>
 
-          <div className="space-y-2 mt-2">
+          <div className="space-y-2">
             <Label>Select Team Members</Label>
             <MultiSelect
               data={owners.map(o => ({ label: o.name, value: o.id }))}
@@ -301,7 +301,7 @@ export default function AddEngagementForm() {
           </div>
 
           {/* Add missing space below */}
-          <div className="space-y-2 mt-2">
+          <div className="space-y-2">
             <Label>Select Additional Resources</Label>
             <MultiSelect
               data={owners.map(o => ({ label: o.name, value: o.id }))}
@@ -312,7 +312,7 @@ export default function AddEngagementForm() {
           </div>
 
           {/* Added the missing spacing here */}
-          <div className="space-y-3 mt-2">
+          <div className="space-y-3">
             <Label>Annual Hours per Resource</Label>
             <Input
               type="number"
@@ -324,7 +324,7 @@ export default function AddEngagementForm() {
             <p className="text-xs text-muted-foreground mt-1">Annual expected hours for each assigned auditor</p>
           </div>
 
-          <div className="space-y-3 mt-2">
+          <div className="space-y-3">
             <Label>Estimated Effort Hours</Label>
             <Input
               type="number"
@@ -336,7 +336,7 @@ export default function AddEngagementForm() {
             <p className="text-xs text-muted-foreground mt-1">Total estimated audit hours for this engagement</p>
           </div>
 
-          <div className="space-y-3 mt-2">
+          <div className="space-y-3">
             <Label>Actual Effort Hours</Label>
             <Input
               type="number"
@@ -351,7 +351,7 @@ export default function AddEngagementForm() {
 
         {/* Resource Allocation Preview */}
         <div className="mt-6">
-          <h4 className="font-semibold  mb-3">Resource Allocation Preview</h4>
+          <h4 className="font-semibold mb-3">Resource Allocation Preview</h4>
           <div className="grid grid-cols-4 gap-4">
             {stats.map((stat, index) => (
               <div

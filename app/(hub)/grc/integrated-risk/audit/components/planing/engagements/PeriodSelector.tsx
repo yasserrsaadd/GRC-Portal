@@ -1,6 +1,5 @@
 import YearPicker from '@/components/datesPicker/YearPicker';
 import GlobalSelect from '@/components/globalSelect/GlobalSelect';
-import { Label } from '@/components/ui/label';
 import React from 'react';
 
 interface Period {
@@ -67,12 +66,10 @@ const PeriodSelector: React.FC<PeriodSelectorProps> = ({ period, setPeriod,type 
                                 onChange={(val) => handleStartChange('quarter', val)}
                             />
                         </div>
-                        <div className="flex-1 space-y-2 mt-2">
-                            <Label>
-                                Select Year
-                            </Label>
+                        <div className="flex-1">
+                            
                             <YearPicker
-                            label=''
+                            label='Select Year'
                             selectedYear={startParsed.year}
                              setSelectedYear={(val) => handleStartChange('year', String(val))}
                              start={2000}
@@ -83,7 +80,7 @@ const PeriodSelector: React.FC<PeriodSelectorProps> = ({ period, setPeriod,type 
                 </div>
 
                 {/* End Period */}
-                <div className="space-y-3">
+                <div className="space-y-">
                     <div className="flex gap-4">
                         <div className="flex-1">
                             <GlobalSelect
@@ -94,12 +91,9 @@ const PeriodSelector: React.FC<PeriodSelectorProps> = ({ period, setPeriod,type 
                                 onChange={(val) => handleEndChange('quarter', val)}
                             />
                         </div>
-                        <div className="flex-1 space-y-3 mt-1">
-                            <Label>
-                                Select Year
-                            </Label>
+                        <div className="flex-1">
                             <YearPicker
-                                label=''
+                                label='Select Year'
                                 selectedYear={endParsed.year}
                                 setSelectedYear={(val) => handleEndChange('year', String(val))}
                                 start={2000}
