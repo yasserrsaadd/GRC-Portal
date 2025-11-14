@@ -28,38 +28,39 @@
   /* ──────────────────────────────────────────────────────────────────────
      SHADCN/UI CORE COLORS - Required for components to work
   ────────────────────────────────────────────────────────────────────── */
-  --background: 0, 0%, 100%, 1; /* hsla(0, 0%, 100%, 1) #FFFFFF */
+  --background: 0 0% 100% / 1; /* hsla(0, 0%, 100% / 1) #FFFFFF */
   --background-page: 90 5% 98%;           /* hsl(90, 5%, 98%) #FAFAFA */
-  --background-gray: 260, 7%, 91%, 1; /*hsla(260, 7%, 91%, 1)*/
+  --background-gray: 260 7% 91% / 1; /*hsla(260, 7%, 91% / 1)*/
   --foreground: 186 20% 10%;         /* hsl(186, 20%, 10%) #141E1F */
   --card: 220 14% 97%;               /* hsl(220, 14%, 97%) #F6F7F8 */
-  --card-foreground: 186 20% 10%;    /* Same as foreground */
-  --popover: 220 14% 97%;            /* Same as card */
-  --popover-foreground: 186 20% 10%; /* Same as foreground */
+  --card-foreground: 186 20% 10%;    /* hsl(186, 20%, 10%) Same as foreground */
+  --popover: 220 14% 97%;            /* hsl(220, 14%, 97%) Same as card */
+  --popover-foreground: 186 20% 10%; /* hsl(186, 20%, 10%) Same as foreground */
   --primary: 181 48% 41%;            /* hsl(181, 48%, 41%) #36999B */
-  --primary-foreground: 90 5% 98%;   /* Light text on primary */
+  --primary-foreground: 90 5% 98%;   /* hsl(90, 5%, 98%) Light text on primary */
   --secondary: 165 8% 73%;           /* hsl(165, 8%, 73%) #B5C0BD */
-  --secondary-foreground: 186 20% 10%; /* Dark text on secondary */
+  --secondary-foreground: 186 20% 10%; /* hsl(186, 20%, 10%) Dark text on secondary */
   --muted: 155 24% 93%;              /* hsl(155, 24%, 93%) #E9F1EE */
-  --muted-foreground: 186 15% 35%;   /* Muted text color */
-  --accent: 155 24% 93%;             /* Same as muted for consistency */
-  --accent-foreground: 186 20% 10%;  /* Dark text on accent */
-  --destructive: 0 84% 60%;          /* Red for destructive actions */
-  --destructive-foreground: 90 5% 98%; /* Light text on destructive */
+  --muted-foreground: 186 15% 35%;   /* hsl(186, 15%, 35%) Muted text color */
+  --accent: 155 24% 93%;             /* hsl(155, 24%, 93%) Same as muted for consistency */
+  --accent-foreground: 186 20% 10%;  /* hsl(186, 20%, 10%) Dark text on accent */
+  --destructive: 0 84% 60%;          /* hsl(0, 84%, 60%) Red for destructive actions */
+  --destructive-foreground: 90 5% 98%; /* hsl(90, 5%, 98%) Light text on destructive */
   --border: 165 8% 85%;              /* hsl(165, 8%, 85%) #D6DCDA */
-  --input: 165 8% 85%;               /* Same as border */
-  --ring: 181 48% 41%;               /* Same as primary for focus rings */
+  --input: 165 8% 85%;               /* hsl(165, 8%, 85%) Same as border */
+  --ring: 181 48% 41%;               /* hsl(181, 48%, 41%) Same as primary for focus rings */
   --radius: 0.5rem;                  /* Default border radius */
-
+  --active-tabs: 185 91% 29% / 0.1;    /* hsl(185 91% 29% / 0.1) Active Tabs indicator */
+  --primary-light: 185 91% 29% / 0.05; /* hsl(185 91% 29% / 0.05) lighter primary*/
    /* ──────────────────────────────────────────────────────────────────────
      CUSTOM BACKGROUNDS - Neutral surfaces with subtle brand tint
      L: 98 → 90 (lightest to darkest) | C: 0.02 → 0.08 (very subtle)
   ────────────────────────────────────────────────────────────────────── */
-  --bg-1: hsla(0, 0%, 100%, 1);        /* Lightest - overlays, cards */
-  --bg-2: hsl(90, 5%, 98%);          /* Page background - matches background */
-  --bg-3: hsl(220, 14%, 97%);        /* Default surface - matches card */
-  --bg-4: hsl(155, 24%, 93%);        /* Hover states - matches muted */
-  --bg-5: hsl(165, 8%, 88%);         /* Active/pressed states */
+  --bg-1: hsla(0 0% 100% / 1);        /* Lightest - overlays, cards */
+  --bg-2: hsl(90 5% 98%);          /* Page background - matches background */
+  --bg-3: hsl(220 14% 97%);        /* Default surface - matches card */
+  --bg-4: hsl(155 24% 93%);        /* Hover states - matches muted */
+  --bg-5: hsl(165 8% 88%);         /* Active/pressed states */
 
   /* Legacy aliases for backwards compatibility */
   --bg-dark: var(--bg-3);
@@ -71,18 +72,18 @@
      --text on --bg-3 = 15.2:1 contrast (WCAG AAA ✓)
      --text-muted on --bg-3 = 4.8:1 contrast (WCAG AA ✓)
   ────────────────────────────────────────────────────────────────────── */
-  --text: hsla(185, 87%, 3%, 1);        /* Primary text - matches foreground */
-  --text-muted: hsl(186, 15%, 35%);  /* Secondary text */
-  --text-subtle: hsl(165, 8%, 60%);  /* Tertiary text */
+  --text: hsla(185 87% 3% / 1);        /* Primary text - matches foreground */
+  --text-muted: hsl(186 15% 35%);  /* Secondary text */
+  --text-subtle: hsl(165 8% 60%);  /* Tertiary text */
   
 
   /* ──────────────────────────────────────────────────────────────────────
      BORDERS - Subtle separation
   ────────────────────────────────────────────────────────────────────── */
-  --border-main: hsla(260, 7%, 91%, 1); ;      /* Default borders - matches border */
-  --border-highlight: hsl(220, 14%, 99%); /* Subtle borders */
-  --border-muted: hsl(155, 24%, 93%);     /* Subtle borders */
-  --border-strong: hsl(165, 8%, 70%);     /* Emphasized borders */
+  --border-main: hsla(260 7% 91% / 1); ;      /* Default borders - matches border */
+  --border-highlight: hsl(220 14% 99%); /* Subtle borders */
+  --border-muted: hsl(155 24% 93%);     /* Subtle borders */
+  --border-strong: hsl(165 8% 70%);     /* Emphasized borders */
 
   /* ──────────────────────────────────────────────────────────────────────
      BRAND COLORS - Primary identity
@@ -155,6 +156,18 @@
   --selection-bg: hsl(181, 48%, 41%, 0.2);    /* Text selection */
   --hover-overlay: hsl(186, 20%, 10%, 0.05);  /* Hover tint */
   --active-overlay: hsl(186, 20%, 10%, 0.1);  /* Active/pressed tint */
+
+   /* ──────────────────────────────────────────────────────────────────────
+   Color variables from Figma
+   ────────────────────────────────────────────────────────────────────── */
+   /* --main: #359A9B;
+   --second: #00C0A9;
+   --green: #2FBA52;
+   --blue: #055091;
+   --alert:#E69F00;
+   --text: #010D0E;
+   --page: #FAFBFA;
+   --red:#BF1313;      */
 }
 
 /* ============================================================================
@@ -172,37 +185,38 @@
   /* ──────────────────────────────────────────────────────────────────────
      SHADCN/UI CORE COLORS - Dark mode
   ────────────────────────────────────────────────────────────────────── */
-  --background: 0, 0%, 12%, 1; /* hsla(0, 0%, 12%, 1) */
-  --background-page: 0 0% 8%;             /* hsl(0, 0%, 8%) Dark background */
-  --background-gray: 260, 7%, 91%, 1; /*hsla(260, 7%, 91%, 1)*/
-  --foreground: 90 5% 98%;           /* hsl(90, 5%, 98%) #FAFAFA */
-  --card: 0 0% 16%;                  /* hsl(0, 0%, 16%) #2D2D2D */
+  --background: 0 0% 12% / 1; /* hsla(0 0% 12% / 1) */
+  --background-page: 0 0% 8%;             /* hsl(0 0% 8%) Dark background */
+  --background-gray: 260 7% 91% / 1; /*hsla(260 7% 91% / 1)*/
+  --foreground: 90 5% 98%;           /* hsl(90 5% 98%) #FAFAFA */
+  --card: 0 0% 16%;                  /* hsl(0 0% 16%) #2D2D2D */
   --card-foreground: 90 5% 98%;      /* Same as foreground */
-  --popover: 0 0% 16%;               /* hsl(0, 0%, 16%) #2D2D2D */
+  --popover: 0 0% 16%;               /* hsl(0 0% 16%) #2D2D2D */
   --popover-foreground: 90 5% 98%;   /* Same as foreground */
-  --primary: 175 32% 59%;            /* hsl(175, 32%, 59%) #75B8B2 */
+  --primary: 175 32% 59%;            /* hsl(175 32% 59%) #75B8B2 */
   --primary-foreground: 186 20% 10%; /* Dark text on primary */
-  --secondary: 180 6% 29%;           /* hsl(180, 6%, 29%) #464E4E */
+  --secondary: 180 6% 29%;           /* hsl(180 6% 29%) #464E4E */
   --secondary-foreground: 90 5% 98%; /* Light text on secondary */
-  --muted: 180 2% 16%;               /* hsl(180, 2%, 16%) #282A2A */
+  --muted: 180 2% 16%;               /* hsl(180 2% 16%) #282A2A */
   --muted-foreground: 165 8% 73%;    /* Muted text color */
   --accent: 180 6% 29%;              /* Same as secondary for consistency */
   --accent-foreground: 90 5% 98%;    /* Light text on accent */
   --destructive: 0 84% 60%;          /* Red for destructive actions */
   --destructive-foreground: 90 5% 98%; /* Light text on destructive */
-  --border: 0 0% 18%;                /* hsl(0, 0%, 18%) #2D2D2D - Fixed border color */
+  --border: 0 0% 18%;                /* hsl(0 0% 18%) #2D2D2D - Fixed border color */
   --input: 0 0% 18%;                 /* Same as border */
   --ring: 175 32% 59%;               /* Same as primary for focus rings */
-
+  --active-tabs: 186 36% 15% / 0.5;      /* hsl(186 36% 15% / 0.5) Active Tabs indicator */
+  --primary-light: 185 91% 29% / 0.05; /* hsl(185 91% 29% / 0.05) lighter primary*/
   /* ──────────────────────────────────────────────────────────────────────
      CUSTOM BACKGROUNDS - Dark surfaces (inverted lightness from light mode)
      L: 15 → 35 (darkest to lightest)
   ────────────────────────────────────────────────────────────────────── */
   --bg-1: hsl(0, 0%, 8%);            /* Darkest - page background - matches background */
-  --bg-2: hsl(0, 0%, 12%);           /* Base surface */
-  --bg-3: hsl(0, 0%, 16%);           /* Default cards/panels - matches card #2D2D2D */
-  --bg-4: hsl(0, 0%, 12%);           /* Hover states */
-  --bg-5: hsl(180, 6%, 29%);         /* Active/pressed states - matches secondary */
+  --bg-2: hsl(0 0% 12%);           /* Base surface */
+  --bg-3: hsl(0 0% 16%);           /* Default cards/panels - matches card #2D2D2D */
+  --bg-4: hsl(0 0% 12%);           /* Hover states */
+  --bg-5: hsl(180 6% 29%);         /* Active/pressed states - matches secondary */
   
   /* Legacy aliases */
   --bg-dark: var(--bg-1);
@@ -214,7 +228,7 @@
      TEXT - Light text on dark bg
      --text on --bg-3 = 14.5:1 contrast (WCAG AAA ✓)
   ────────────────────────────────────────────────────────────────────── */
-  --text: hsl(90, 5%, 98%);          /* Primary text - matches foreground */
+  /* --text: hsl(90, 5%, 98%);          Primary text - matches foreground */
   --text-muted: hsl(165, 8%, 73%);   /* Secondary text */
   --text-subtle: hsl(180, 6%, 50%);  /* Tertiary text */
 
@@ -254,7 +268,7 @@
   --warning-muted: hsl(38, 70%, 50%);
   
   --success: hsl(142, 71%, 50%);       /* Bright green */
-  --success-hover: hsl(142, 71%, 55%);
+  --success-hover: hsl(142, 71%, 45%);
   --success-active: hsl(142, 71%, 60%);
   --success-muted: hsl(142, 50%, 40%);
   
@@ -295,6 +309,22 @@
   --selection-bg: hsl(175, 32%, 59%, 0.25);   /* Text selection */
   --hover-overlay: hsl(90, 5%, 98%, 0.08);    /* Light hover tint */
   --active-overlay: hsl(90, 5%, 98%, 0.12);   /* Light active tint */
+
+  /* ──────────────────────────────────────────────────────────────────────
+   Color variables from Figma
+   ────────────────────────────────────────────────────────────────────── */
+   /* --main: #359A9B;
+   --second: #00C0A9;
+   --green: #2FBA52;
+   --blue: #055091;
+   --alert:#E69F00;
+   --text: #FFFFFF;
+   --page: #151515;
+   --red: #BF1313;
+   --border: #292929;
+   --box: #282828;
+   --navbar: #1E1E1E;
+   --opacity: #3B3B3B;      */
 }
 
 /* ============================================================================
@@ -339,6 +369,8 @@
   --color-border: hsl(var(--border));
   --color-input: hsl(var(--input));
   --color-ring: hsl(var(--ring));
+  --color-active-tabs: hsl(var(--active-tabs));
+  --color-primary-light: hsl(var(--primary-light)); /* hsl(185 91% 29% / 0.05) lighter primary*/
 
   /* ──────────────────────────────────────────────────────────────────────
      CUSTOM BACKGROUND COLORS
@@ -365,7 +397,7 @@
      CUSTOM TEXT COLORS
      Usage: text-text, text-text-muted, etc.
   ────────────────────────────────────────────────────────────────────── */
-  --color-text: var(--text);
+  /* --color-text: var(--text); */
   --color-text-muted: var(--text-muted);
   --color-text-subtle: var(--text-subtle);
 
@@ -462,6 +494,23 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
+
+   /* ──────────────────────────────────────────────────────────────────────
+   Color variables from Figma 
+   ────────────────────────────────────────────────────────────────────── */
+   /* this make a conflict with the default color please change the names and test it */
+   /* --color-main: var(--main);
+   --color-second: var(--second);
+   --color-green: var(--green);
+   --color-blue: var(--blue);
+   --color-alert: var(--alert);
+   --color-text: var(--text);
+   --color-page: var(--page);
+   --color-red: var(--red);
+   --color-border: var(--border);
+   --color-box: var(--box);
+   --color-navbar: var(--navbar);
+   --color-opacity: var(--opacity); */
 }
 
 /* ============================================================================

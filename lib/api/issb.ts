@@ -2,8 +2,13 @@ import { Request } from './request';
 
 export class ISSB {
   async getReports({limit, framework}: {limit: number; framework?: string}) {
-    const response = await Request.get('/issb/api/v1/reports', { limit, framework });
-    return response.data.reports;
+    try {
+      const response = await Request.get('/issb/api/v1/reports', { limit, framework });
+      return response?.data?.reports || [];
+    } catch (error) {
+      console.error('[ISSB] Error fetching reports:', error);
+      return [];
+    }
   }
 
   async getReportById(reportId: string) {
@@ -19,7 +24,7 @@ export class ISSB {
   }
 
   async updateReportStatus(reportId: string, status: string) {
-    const response = await Request.patch(`/api/v1/reports/${reportId}`, { status });
+    const response = await Request.patch(`/issb/api/v1/reports/${reportId}`, { status });
     return response.data;
   }
 
@@ -51,6 +56,11 @@ export class ISSB {
   async updateDoubleMaterialityUID(topicId: string, newUID: string) {
     const response = await Request.patch(`/issb/api/v1/topics/${topicId}`, { double_materiality_uid: newUID });
     return response;
+  }
+
+  async updateDisclosure(disclosureId: string, disclosureText: string) {
+    const response = await Request.patch(`/issb/api/v1/disclosures/${disclosureId}`, { disclosure_text: disclosureText });
+    return response.data;
   }
 
   async createEvidence(topicId: string, evidenceName: string, evidenceUrl: string, taggedUserIds: number[]) {

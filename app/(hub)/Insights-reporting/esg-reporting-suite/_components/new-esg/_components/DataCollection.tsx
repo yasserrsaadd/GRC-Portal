@@ -1,16 +1,25 @@
 'use client';
 
+import { Spinner } from "@/components/ui/spinner";
 import Requests from "@/lib/api";
 import { useRouter, useSearchParams } from 'next/navigation';
-import { useEffect, useState, useCallback } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { SmartFramework, type FrameworkCard } from './SmartFramework';
 import TabsView from "./TabsView";
 
 export default function DataCollection() {
   const router = useRouter();
   const searchParams = useSearchParams();
+  const [isLoading, setIsLoading] = useState(true);
 
   const [frameworksData, setFrameworksData] = useState<FrameworkCard[]>([
+    {
+      id: 'GCC',
+      framework: 'GCC',
+      description: 'European Standards',
+      coverage: 0,
+      requirements: '0/0 requirements',
+    },
     {
       id: 'ISSB',
       framework: 'ISSB',
@@ -41,8 +50,8 @@ export default function DataCollection() {
     },
   ]);
 
-  // دالة لجلب التقارير
   const fetchFrameworkReports = useCallback(async () => {
+    setIsLoading(true);
     try {
       const fetchPromises = frameworksData.map(async (framework) => {
         try {
@@ -84,16 +93,29 @@ export default function DataCollection() {
       }
     } catch (error) {
       console.error('Error fetching framework reports:', error);
+    } finally {
+      setIsLoading(false);
     }
   }, [frameworksData, searchParams, router]);
 
   useEffect(() => {
     fetchFrameworkReports();
-  }, []); // إزالة dependencies غير ضرورية
+  }, []);
 
   // Get the report ID from URL
   const previousReportId = searchParams.get('previous-report');
   const newReportFramework = searchParams.get('report');
+
+  if (isLoading) {
+    return (
+      <div className="flex h-[50vh] items-center justify-center">
+        <div className="flex flex-col items-center gap-4">
+          <Spinner className="size-8" />
+          <p className="text-sm text-muted-foreground">Loading frameworks data...</p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-4">
@@ -102,7 +124,7 @@ export default function DataCollection() {
         <TabsView
           reportId={previousReportId || undefined}
           newReportFramework={newReportFramework || undefined}
-          key={`${previousReportId}-${newReportFramework}`} // إضافة key فريد
+          key={`${previousReportId}-${newReportFramework}`}
         />
       )}
     </div>
