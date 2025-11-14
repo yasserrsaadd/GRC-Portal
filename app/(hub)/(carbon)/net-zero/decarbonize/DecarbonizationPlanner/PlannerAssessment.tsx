@@ -34,7 +34,6 @@ interface PlannerAssessmentProps {
   activeStep: number;
   setActiveStep: (step: number) => void;
   setFinishedSteps: React.Dispatch<React.SetStateAction<number[]>>;
-  generateStrategies: () => Promise<void>;
 }
 
 const PlannerAssessment: React.FC<PlannerAssessmentProps> = ({
@@ -42,7 +41,6 @@ const PlannerAssessment: React.FC<PlannerAssessmentProps> = ({
   activeStep,
   setActiveStep,
   setFinishedSteps,
-  generateStrategies,
 }) => {
   const { t } = useTranslation();
   const [result, setResult] = useState<AssessmentResult | null>(null);
@@ -57,7 +55,7 @@ const PlannerAssessment: React.FC<PlannerAssessmentProps> = ({
   const getData = async (): Promise<void> => {
     setLoading(true);
     try {
-      const res = await Requests.S2.getAssessment();
+      const res = await Requests.Decarbonization.getAssessment();
       setResult(res.data.ai_response);
     } catch (er) {
       console.log("Error:", er);

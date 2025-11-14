@@ -29,7 +29,7 @@ const DeleteAndConfirm: React.FC<DeleteAndConfirmProps> = ({
   const handleDeleteStrategy = async (strategyId: (string | number)[]) => {
     setIsDeleteLoad(true);
     try {
-      await Requests.S2.strategiesBulkDelete({strategy_ids: strategyId});
+      await Requests.Decarbonization.strategiesBulkDelete({strategy_ids: strategyId});
       getOldStrategies();
     } catch (error) {
     } finally {

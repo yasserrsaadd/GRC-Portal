@@ -115,7 +115,7 @@ const ActionPlan: React.FC<ActionPlanProps> = ({
     setIsLoading(true);
 
     try {
-      const res = await Requests.S2.getStrategies();
+      const res = await Requests.Decarbonization.getStrategies();
       const inProgressStrategies = res.data.strategies.filter(
         (strategy: Strategy) => strategy.status === "IN_PROGRESS"
       );

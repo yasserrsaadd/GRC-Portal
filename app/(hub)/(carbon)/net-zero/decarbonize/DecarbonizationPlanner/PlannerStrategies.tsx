@@ -107,7 +107,7 @@ const PlannerStrategies: React.FC<PlannerStrategiesProps> = ({
   async function getOldStrategies() {
     setLoading(true);
     try {
-      const res = await Requests.S2.getStrategies();
+      const res = await Requests.Decarbonization.getStrategies();
       setallStrategies(res.data.strategies);
     } catch (error: any) {
       if (error.response?.data?.message === "No strategies found") {
@@ -146,7 +146,7 @@ const PlannerStrategies: React.FC<PlannerStrategiesProps> = ({
     const selectedIds = selectedStrategies.map((s) => s.id);
     setIsSubmiting(true);
     try {
-      const res = await Requests.S2.strategiesBulkUpdateStatus({
+      const res = await Requests.Decarbonization.strategiesBulkUpdateStatus({
         strategy_ids: selectedIds,
         status: "IN_PROGRESS"
       });
@@ -168,7 +168,7 @@ const PlannerStrategies: React.FC<PlannerStrategiesProps> = ({
   const handleDeleteStrategy = async (strategyId: any) => {
     setIsDeleteLoad(true);
     try {
-      await Requests.S2.strategiesBulkDelete({ strategy_ids: [strategyId] });
+      await Requests.Decarbonization.strategiesBulkDelete({ strategy_ids: [strategyId] });
       getOldStrategies();
     } catch (error) {
       alert("An error occurred while deleting the strategy");

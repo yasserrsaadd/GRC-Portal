@@ -45,7 +45,7 @@ const SingleStrategy: React.FC<SingleStrategyProps> = ({
     setIsLoading(true);
 
     try {
-      const res = await Requests.S2.getSingleStrategy({ 
+      const res = await Requests.Decarbonization.getSingleStrategy({ 
         strategy_id: clickedStrategy.id 
       });
       

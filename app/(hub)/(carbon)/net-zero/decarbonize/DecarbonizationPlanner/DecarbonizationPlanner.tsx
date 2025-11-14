@@ -40,20 +40,6 @@ const DecarbonizationPlanner: React.FC = () => {
   const [loading, setLoading] = useState<boolean>(false);
   const [clickedStrategy, setClickedStrategy] = useState<Strategy | null>(null);
 
-  async function generateStrategies(): Promise<void> {
-    setLoading(true);
-    try {
-      const res = await Requests.S2.post(
-        "/decarbonize/strategy-planner/strategies/generate"
-      );
-      setActiveStep(2);
-      setFinishedSteps((prev) => [...prev, 2]);
-    } catch (error) {
-      alert("Error generating strategies. Please try again.");
-    }
-    setLoading(false);
-  }
-
   const showClickedStrategy = (params: Strategy | null): void => {
     setClickedStrategy(params);
   };
@@ -155,7 +141,6 @@ const DecarbonizationPlanner: React.FC = () => {
 
       <PlannerAssessment
         aiLoading={loading}
-        generateStrategies={generateStrategies}
         activeStep={activeStep}
         setActiveStep={setActiveStep}
         setFinishedSteps={setFinishedSteps}

@@ -129,7 +129,7 @@ const UpdateStrategyForm: React.FC<UpdateStrategyFormProps> = ({
     };
 
     try {
-    const res = await Requests.S2.updateStrategy({
+    const res = await Requests.Decarbonization.updateStrategy({
       strategy_id: strategie.id,
       formData
     });

@@ -128,7 +128,7 @@ const UpdateStrategyTask: React.FC<UpdateStrategyTaskProps> = ({
   const updateTaks = async (taskId: string | number) => {
     setIsLoading(true);
     try {
-      const res = await Requests.S2.updateTask({
+      const res = await Requests.Decarbonization.updateTask({
         strategy_id: strageyId,
         task_id: taskId,
         assignees: taskData.assignees,

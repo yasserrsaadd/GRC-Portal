@@ -149,7 +149,7 @@ const SingleStrategyTask: React.FC<SingleStrategyTaskProps> = ({
   const updateTaskToCompleted = async () => {
     setIsUpdateStatusLoad(true);
     try {
-      const res = await Requests.S2.updateTaskToCompleted({
+      const res = await Requests.Decarbonization.updateTaskToCompleted({
         strategy_id: strategyId,
         task_id: task.id,
       });
@@ -170,7 +170,7 @@ const SingleStrategyTask: React.FC<SingleStrategyTaskProps> = ({
   const handleDelete = async () => {
     setIsDeleteLoad(true);
     try {
-      const res = await Requests.S2.deleteTask({
+      const res = await Requests.Decarbonization.deleteTask({
         strategy_id: strategyId,
         task_id: task.id,
       });
