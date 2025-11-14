@@ -15,18 +15,17 @@ export default function YearPicker({ label, start = 2000, yearsCount = 20, selec
   const years = Array.from({ length: yearsCount }, (_, i) => start + i);
 
   return (
-    <div>
-      <Label className="text-sm mb-1 text-color-primary">
+    <div className="flex flex-row justify-between gap-2">
+      <Label className="text-primary font-bold">
         {label}
       </Label>
 
       <Popover open={isOpen} onOpenChange={setIsOpen}>
         <PopoverTrigger asChild>
           <Button
-            className="w-full justify-between text-left font-normal"
+            className="bg-background text-primary hover:bg-background justify-between text-left font-normal"
           >
-            <Calendar className="mr-2 h-4 w-4" />
-            {selectedYear ? selectedYear : <IoIosArrowDown/>}
+            {selectedYear ? selectedYear : <IoIosArrowDown className='text-primary'/>}
           </Button>
         </PopoverTrigger>
         <PopoverContent className="w-64 p-1 border border-border-strong  bg-bg-1" align="start">

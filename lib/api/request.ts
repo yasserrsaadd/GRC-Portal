@@ -124,6 +124,7 @@ export class Request {
     Request.axiosInstance = axios.create({
       baseURL: config.baseURL,
       timeout: config.timeout || 30000,
+      // withCredentials: true,
     });
     Request.setupInterceptors();
   }
