@@ -3,6 +3,7 @@
 import GlobalSelect from "@/components/globalSelect/GlobalSelect"
 import { Controller, useFormContext } from "react-hook-form"
 import { IROAssessmentFormData } from "@/app/(hub)/grc/integrated-risk/iro-assessment/_components/riskFormSchema"
+import { ControlEffectiveness, RiskImpact, RiskLikelihood, RiskVelocity } from "@/lib/types/integrated-risk-iro.types"
 
 const RiskAssessmentForm = ({ disabled = false }: { disabled?: boolean }) => {
   const { control, formState: { errors } } = useFormContext<IROAssessmentFormData>();
@@ -17,16 +18,16 @@ const RiskAssessmentForm = ({ disabled = false }: { disabled?: boolean }) => {
           render={({ field }) => (
             <div>
               <GlobalSelect
-                required
-                label="Likelihood"
+                label="Likelihood*"
                 placeholder="Select likelihood"
                 items={[
-                  { itemName: '1 - Rare (0-10%)', value: '1' },
-                  { itemName: '2 - Unlikely (11-30%)', value: '2' },
-                  { itemName: '3 - Possible (30-60%)', value: '3' },
-                  { itemName: '4 - Likely (61-90%)', value: '4' },
-                  { itemName: '5 - Almost Certain (91-100%)', value: '5' }
+                  { itemName: 'Rare occurrence', value: RiskLikelihood.RARE },
+                  { itemName: 'Unlikely to occur', value: RiskLikelihood.UNLIKELY },
+                  { itemName: 'Possible occurrence', value: RiskLikelihood.POSSIBLE },
+                  { itemName: 'Likely to occur', value: RiskLikelihood.LIKELY },
+                  { itemName: 'Almost certain to occur', value: RiskLikelihood.ALMOST_CERTAIN },
                 ]}
+                required
                 disabled={disabled}
                 {...field}
               />
@@ -44,16 +45,16 @@ const RiskAssessmentForm = ({ disabled = false }: { disabled?: boolean }) => {
           render={({ field }) => (
             <div>
               <GlobalSelect
-                required
-                label="Impact Severity"
-                placeholder="Select severity"
+                label="Impact Severity*"
+                placeholder="Select impact severity"
                 items={[
-                  { itemName: '1 - Minor (<$100K)', value: '1' },
-                  { itemName: '2 - Moderate ($100K-$1M)', value: '2' },
-                  { itemName: '3 - Major ($1M-$10M)', value: '3' },
-                  { itemName: '4 - Severe ($10M-$50M)', value: '4' },
-                  { itemName: '5 - Catastrophic (>$50M)', value: '5' }
+                  { itemName: 'Insignificant impact', value: RiskImpact.INSIGNIFICANT },
+                  { itemName: 'Minor impact', value: RiskImpact.MINOR },
+                  { itemName: 'Moderate impact', value: RiskImpact.MODERATE },
+                  { itemName: 'Major impact', value: RiskImpact.MAJOR },
+                  { itemName: 'Catastrophic impact', value: RiskImpact.CATASTROPHIC },
                 ]}
+                required
                 disabled={disabled}
                 {...field}
               />
@@ -69,17 +70,22 @@ const RiskAssessmentForm = ({ disabled = false }: { disabled?: boolean }) => {
           name="assessment.controlEffectiveness"
           control={control}
           render={({ field }) => (
-            <GlobalSelect
-              label="Current Control Effectiveness"
-              placeholder="Select control effectiveness"
-              items={[
-                { itemName: '1 - Not Effective', value: '1' },
-                { itemName: '2 - Partially Effective', value: '2' },
-                { itemName: '3 - Fully Effective', value: '3' }
-              ]}
-              disabled={disabled}
-              {...field}
-            />
+            <div>
+              <GlobalSelect
+                label="Current Control Effectiveness"
+                placeholder="Select control effectiveness"
+                items={[
+                  { itemName: '1 - Not Effective', value: ControlEffectiveness.NOT_EFFECTIVE },
+                  { itemName: '2 - Partially Effective', value: ControlEffectiveness.MINIMALLY_EFFECTIVE },
+                  { itemName: '3 - Fully Effective', value: ControlEffectiveness.LARGELY_EFFECTIVE }
+                ]}
+                disabled={disabled}
+                {...field}
+              />
+              {errors.assessment?.controlEffectiveness && (
+                <p className="text-xs text-danger mt-1">{errors.assessment.controlEffectiveness.message}</p>
+              )}
+            </div>
           )}
         />
 
@@ -88,17 +94,22 @@ const RiskAssessmentForm = ({ disabled = false }: { disabled?: boolean }) => {
           name="assessment.riskVelocity"
           control={control}
           render={({ field }) => (
-            <GlobalSelect
-              label="Risk Velocity"
-              placeholder="Slow (Months to materialize)"
-              items={[
-                { itemName: 'Slow (Months to materialize)', value: 'slow' },
-                { itemName: 'Medium (Weeks)', value: 'medium' },
-                { itemName: 'Fast (Hours/Days)', value: 'fast' }
-              ]}
-              disabled={disabled}
-              {...field}
-            />
+            <div>
+              <GlobalSelect
+                label="Risk Velocity"
+                placeholder="Slow (Months to materialize)"
+                items={[
+                  { itemName: 'Slow (Months to materialize)', value: RiskVelocity.SLOW },
+                  { itemName: 'Medium (Weeks)', value: RiskVelocity.MODERATE },
+                  { itemName: 'Fast (Hours/Days)', value: RiskVelocity.FAST }
+                ]}
+                disabled={disabled}
+                {...field}
+              />
+              {errors.assessment?.riskVelocity && (
+                <p className="text-xs text-danger mt-1">{errors.assessment.riskVelocity.message}</p>
+              )}
+            </div>
           )}
         />
 

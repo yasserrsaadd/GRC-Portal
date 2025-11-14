@@ -4,6 +4,7 @@ import GlobalSelect from "@/components/globalSelect/GlobalSelect"
 import { Textarea } from "@/components/ui/textarea"
 import { Controller, useFormContext } from "react-hook-form"
 import { IROAssessmentFormData } from "@/app/(hub)/grc/integrated-risk/iro-assessment/_components/riskFormSchema"
+import { EsgDimension } from "@/lib/types/integrated-risk-iro.types"
 
 const RiskEsgSustainabilityIndicatorsForm = ({ disabled = false }: { disabled?: boolean }) => {
     const { control } = useFormContext<IROAssessmentFormData>();
@@ -23,47 +24,9 @@ const RiskEsgSustainabilityIndicatorsForm = ({ disabled = false }: { disabled?: 
                         label="ESG Dimension"
                         placeholder="Select dimension"
                         items={[
-                            { itemName: "Environmental", value: "Environmental" },
-                            { itemName: "Social", value: "Social" },
-                            { itemName: "Governance", value: "Governance" },
-                        ]}
-                        disabled={disabled}
-                        {...field}
-                    />
-                )}
-            />
-
-            <Controller
-                name="esgSustainability.esgSubCategory"
-                control={control}
-                render={({ field }) => (
-                    <GlobalSelect
-                        label="ESG Sub-category"
-                        placeholder="Select sub-category"
-                        items={[
-                            { itemName: "Climate Change", value: "Climate Change" },
-                            { itemName: "Resource Use", value: "Resource Use" },
-                            { itemName: "Labor Practices", value: "Labor Practices" },
-                            { itemName: "Business Ethics", value: "Business Ethics" },
-                        ]}
-                        disabled={disabled}
-                        {...field}
-                    />
-                )}
-            />
-
-            <Controller
-                name="esgSustainability.valueChainPosition"
-                control={control}
-                render={({ field }) => (
-                    <GlobalSelect
-                        label="Value Chain Position"
-                        placeholder="Select position"
-                        items={[
-                            { itemName: "Upstream", value: "Upstream" },
-                            { itemName: "Midstream", value: "Midstream" },
-                            { itemName: "Downstream", value: "Downstream" },
-                            { itemName: "Corporate", value: "Corporate" },
+                            { itemName: "Environmental factors", value: EsgDimension.ENVIRONMENTAL },
+                            { itemName: "Social factors", value: EsgDimension.SOCIAL },
+                            { itemName: "Governance factors", value: EsgDimension.GOVERNANCE },
                         ]}
                         disabled={disabled}
                         {...field}

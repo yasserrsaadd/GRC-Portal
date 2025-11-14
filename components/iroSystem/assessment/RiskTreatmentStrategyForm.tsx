@@ -4,6 +4,7 @@ import GlobalSelect from "@/components/globalSelect/GlobalSelect"
 import { Textarea } from "@/components/ui/textarea"
 import { Controller, useFormContext } from "react-hook-form"
 import { IROAssessmentFormData } from "@/app/(hub)/grc/integrated-risk/iro-assessment/_components/riskFormSchema"
+import { RiskTreatmentStrategy } from "@/lib/types/integrated-risk-iro.types"
 
 const RiskTreatmentStrategyForm = ({ disabled = false }: { disabled?: boolean }) => {
     const { control, formState: { errors } } = useFormContext<IROAssessmentFormData>();
@@ -17,14 +18,14 @@ const RiskTreatmentStrategyForm = ({ disabled = false }: { disabled?: boolean })
                 render={({ field }) => (
                     <div>
                         <GlobalSelect
-                            label="Risk Response Strategy"
+                            label="Risk Response Strategy *"
                             required
                             placeholder="Select treatment strategy"
                             items={[
-                                { value: "accept", itemName: "Accept" },
-                                { value: "avoid", itemName: "Avoid" },
-                                { value: "reduce", itemName: "Reduce" },
-                                { value: "transfer", itemName: "Transfer" },
+                                { value: RiskTreatmentStrategy.ACCEPT, itemName: "Accept" },
+                                { value: RiskTreatmentStrategy.AVOID, itemName: "Avoid" },
+                                { value: RiskTreatmentStrategy.MITIGATE, itemName: "Mitigate" },
+                                { value: RiskTreatmentStrategy.TRANSFER, itemName: "Transfer" },
                             ]}
                             disabled={disabled}
                             {...field}

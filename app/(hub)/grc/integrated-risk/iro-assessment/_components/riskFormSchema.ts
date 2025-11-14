@@ -1,71 +1,116 @@
+import {
+  ControlEffectiveness,
+  EsgDimension,
+  RiskCategory,
+  RiskImpact,
+  RiskLikelihood,
+  RiskStatus,
+  RiskTreatmentStrategy,
+  RiskVelocity,
+  RootCauseCategory,
+} from '@/lib/types/integrated-risk-iro.types';
 import { z } from 'zod';
 
-// Risk Identification Schema
+// Risk Identification Schema - Updated to match new backend API
 export const riskIdentificationSchema = z.object({
   riskId: z.string().optional(),
-  riskEvent: z.string().min(1, 'Risk event is required'),
-  riskDescription: z.string().min(1, 'Risk description is required'),
-  riskCategory: z.string().min(1, 'Risk category is required'),
-  riskOwner: z.string().min(1, 'Risk owner is required'),
-  division: z.string().optional(),
-  dateIdentified: z.string().optional(),
+  riskEvent: z
+    .string()
+    .min(1, 'Risk title is required')
+    .max(250, 'Risk title must be at most 250 characters'), // Maps to IRisk.riskTitle (REQUIRED)
+  riskDescription: z
+    .string()
+    .min(1, 'Risk description is required')
+    .max(2000, 'Risk description must be at most 2000 characters'), // Maps to IRisk.riskDescription (REQUIRED)
+  riskCategory: z.nativeEnum(RiskCategory, {
+    errorMap: () => ({ message: 'Risk category is required' }),
+  }), // REQUIRED
+  riskOwner: z.string().min(1, 'Risk owner is required'), // Maps to IRisk.riskOwner (REQUIRED)
+  division: z.string().max(250, 'Division must be at most 250 characters').optional(), // Maps to IRisk.riskDivision
+  dateIdentified: z.string().optional(), // Maps to IRisk.identifiedAt
 });
 
-// Risk Assessment Schema
+// Risk Assessment Schema - Updated to match new backend API
 export const riskAssessmentSchema = z.object({
-  likelihood: z.string().min(1, 'Likelihood is required'),
-  impactSeverity: z.string().min(1, 'Impact severity is required'),
-  controlEffectiveness: z.string().optional(),
-  riskVelocity: z.string().optional(),
+  likelihood: z.nativeEnum(RiskLikelihood, {
+    errorMap: () => ({ message: 'Likelihood is required' }),
+  }), // Maps to IRisk.riskLikelihood (REQUIRED)
+  impactSeverity: z.nativeEnum(RiskImpact, {
+    errorMap: () => ({ message: 'Impact is required' }),
+  }), // Maps to IRisk.riskImpact (REQUIRED)
+  riskVelocity: z.nativeEnum(RiskVelocity).optional(), // Maps to IRisk.riskVelocity (optional)
+  controlEffectiveness: z.nativeEnum(ControlEffectiveness).optional(), // Maps to IRisk.controlEffectiveness (optional)
 });
 
-// Risk Treatment Strategy Schema
+// Risk Treatment Strategy Schema - Updated to match new backend API
 export const riskTreatmentSchema = z.object({
-  responseStrategy: z.string().min(1, 'Response strategy is required'),
-  targetResidualRisk: z.string().optional(),
-  treatmentJustification: z.string().optional(),
-  nextReviewDate: z.string().optional(),
+  responseStrategy: z.nativeEnum(RiskTreatmentStrategy, {
+    errorMap: () => ({ message: 'Risk response strategy is required' }),
+  }), // Maps to IRisk.riskTreatmentSrategy (REQUIRED, typo in API)
+  targetResidualRisk: z.string().optional(), // Maps to IRisk.riskTeatmentScore (typo in API)
+  treatmentJustification: z
+    .string()
+    .max(2000, 'Treatment justification must be at most 2000 characters')
+    .optional(), // Maps to IRisk.riskTreatmentJustification
+  nextReviewDate: z.string().optional(), // Maps to IRisk.riskTreatmentNextReviewDate
 });
 
-// Impact Context Schema
+// Impact Context Schema - Updated to match new backend API
 export const impactContextSchema = z.object({
-  financialImpact: z.string().optional(),
-  strategicObjective: z.string().optional(),
-  operationalImpact: z.string().optional(),
-  stakeholderImpact: z.string().optional(),
+  financialImpact: z
+    .string()
+    .max(2000, 'Financial impact must be at most 2000 characters')
+    .optional(),
+  strategicObjective: z
+    .string()
+    .max(2000, 'Strategic impact must be at most 2000 characters')
+    .optional(), // Maps to IRisk.strategicImpact
+  operationalImpact: z
+    .string()
+    .max(2000, 'Operational impact must be at most 2000 characters')
+    .optional(),
+  stakeholderImpact: z
+    .string()
+    .max(2000, 'Stakeholder impact must be at most 2000 characters')
+    .optional(),
 });
 
-// ESG Sustainability Indicators Schema
+// ESG Sustainability Indicators Schema - Updated to match new backend API
 export const esgSustainabilitySchema = z.object({
-  esgDimension: z.string().optional(),
-  esgSubCategory: z.string().optional(),
-  valueChainPosition: z.string().optional(),
-  sustainabilityImpactNotes: z.string().optional(),
+  esgDimension: z.nativeEnum(EsgDimension).optional(), // Maps to IRisk.esgDimension
+  sustainabilityImpactNotes: z
+    .string()
+    .max(2000, 'ESG impact notes must be at most 2000 characters')
+    .optional(), // Maps to IRisk.esgImpact
 });
 
-// Root Cause Schema
+// Root Cause Schema - Updated to match new backend API
 export const rootCauseSchema = z.object({
-  rootCauseCategory: z.string().optional(),
-  rootCauseDescription: z.string().optional(),
-  supportingEvidence: z.string().optional(),
+  rootCauseCategory: z.nativeEnum(RootCauseCategory).optional(), // Maps to IRisk.rootCauseCategory
+  rootCauseDescription: z
+    .string()
+    .max(2000, 'Root cause description must be at most 2000 characters')
+    .optional(), // Maps to IRisk.rootCause
+  supportingEvidence: z
+    .string()
+    .max(2000, 'Supporting evidence must be at most 2000 characters')
+    .optional(), // Maps to IRisk.rootCauseEvidence
 });
 
-// KRI Schema
+// KRI Schema - Updated to match new backend API
 export const kriSchema = z.object({
-  kriDescription: z.string().optional(),
-  currentValue: z.string().optional(),
-  threshold: z.string().optional(),
-  alertLevel: z.string().optional(),
+  kriDescription: z.string().max(500, 'KRI description must be at most 500 characters').optional(), // Maps to IRisk.kri
+  currentValue: z.string().optional(), // Maps to IRisk.currentKriValue
+  threshold: z.string().optional(), // Maps to IRisk.targetKriValue
 });
 
-// Governance & Approval Schema
+// Governance & Approval Schema - Updated to match new backend API
 export const governanceApprovalSchema = z.object({
-  status: z.string().optional(),
-  versionNumber: z.string().optional(),
-  preparedBy: z.string().optional(),
-  preparationDate: z.string().optional(),
-  reviewer: z.string().optional(),
-  reviewDate: z.string().optional(),
+  status: z.nativeEnum(RiskStatus).optional(), // Maps to IRisk.riskStatus
+  preparedBy: z.string().optional(), // Maps to IRisk.preparedBy
+  preparationDate: z.string().optional(), // Maps to IRisk.preparedAt
+  reviewer: z.string().optional(), // Maps to IRisk.reviewedBy
+  reviewDate: z.string().optional(), // Maps to IRisk.reviewedAt
 });
 
 // Complete IRO Assessment Form Schema

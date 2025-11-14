@@ -12,7 +12,7 @@ const page = async ({
   const { type } = await searchParams;
 
   const mode: 'view' | 'edit' | 'add' | null =
-    type === 'view' ? 'view' : type === 'edit' ? 'edit' : riskId === 'add-risk-form' ? 'add' : null;
+    type === 'view' ? 'view' : type === 'edit' ? 'edit' :  null;
 
   if (!mode) {
     notFound();

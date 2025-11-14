@@ -3,6 +3,7 @@ import GlobalSelect from "@/components/globalSelect/GlobalSelect"
 import { Textarea } from "@/components/ui/textarea"
 import { Controller, useFormContext } from "react-hook-form"
 import { IROAssessmentFormData } from "@/app/(hub)/grc/integrated-risk/iro-assessment/_components/riskFormSchema"
+import { RootCauseCategory } from "@/lib/types/integrated-risk-iro.types"
 
 const RiskRootCauseForm = ({ disabled = false }: { disabled?: boolean }) => {
     const { control } = useFormContext<IROAssessmentFormData>();
@@ -17,12 +18,11 @@ const RiskRootCauseForm = ({ disabled = false }: { disabled?: boolean }) => {
                         label="Root Cause Category"
                         placeholder="Select category"
                         items={[
-                            { itemName: 'Process / System Failure', value: 'Process / System Failure' },
-                            { itemName: 'People / Skills', value: 'People / Skills' },
-                            { itemName: 'External Events', value: 'External Events' },
-                            { itemName: 'Technology Failure', value: 'Technology Failure' },
-                            { itemName: 'Governance / Compliance', value: 'Governance / Compliance' },
-                            { itemName: 'Other', value: 'Other' },
+                            { itemName: 'Process-related', value: RootCauseCategory.PROCESS },
+                            { itemName: 'People-related', value: RootCauseCategory.PEOPLE },
+                            { itemName: 'Technology-related', value: RootCauseCategory.TECHNOLOGY },
+                            { itemName: 'External factors', value: RootCauseCategory.EXTERNAL },
+                            { itemName: 'Governance-related', value: RootCauseCategory.GOVERNANCE },
                         ]}
                         disabled={disabled}
                         {...field}

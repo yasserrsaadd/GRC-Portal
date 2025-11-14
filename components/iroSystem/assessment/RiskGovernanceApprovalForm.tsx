@@ -3,9 +3,10 @@ import { Input } from "@/components/common"
 import GlobalSelect from "@/components/globalSelect/GlobalSelect"
 import { Controller, useFormContext } from "react-hook-form"
 import { IROAssessmentFormData } from "@/app/(hub)/grc/integrated-risk/iro-assessment/_components/riskFormSchema"
+import { RiskStatus } from "@/lib/types/integrated-risk-iro.types"
 
 const RiskGovernanceApprovalForm = ({ disabled = false }: { disabled?: boolean }) => {
-  const { control } = useFormContext<IROAssessmentFormData>();
+  const { control, formState: { errors } } = useFormContext<IROAssessmentFormData>();
   
   return (
     <div className="space-y-5 p-2">
@@ -14,35 +15,27 @@ const RiskGovernanceApprovalForm = ({ disabled = false }: { disabled?: boolean }
         name="governance.status"
         control={control}
         render={({ field }) => (
-          <GlobalSelect
-            label="Status"
-            items={[
-              { itemName: "Draft", value: "Draft" },
-              { itemName: "Under Review", value: "Under Review" },
-              { itemName: "Approved", value: "Approved" },
-              { itemName: "Rejected", value: "Rejected" }
-            ]}
-            disabled={disabled}
-            {...field}
-          />
+          <div>
+            <GlobalSelect
+              label="Status"
+              items={[
+                { itemName: "Draft state", value: RiskStatus.DRAFT },
+                { itemName: "Submitted for review", value: RiskStatus.SUBMITTED },
+                { itemName: "Currently under review", value: RiskStatus.UNDER_REVIEW },
+                { itemName: "Approved", value: RiskStatus.APPROVED },
+                { itemName: "Rejected", value: RiskStatus.REJECTED },
+                { itemName: "Archived", value: RiskStatus.ARCHIVED }
+              ]}
+              disabled={disabled}
+              {...field}
+            />
+            {errors.governance?.status && (
+              <p className="text-xs text-danger mt-1">{errors.governance.status.message}</p>
+            )}
+          </div>
         )}
       />
 
-      {/* Version Number - read-only */}
-      <Controller
-        name="governance.versionNumber"
-        control={control}
-        render={({ field }) => (
-          <Input
-            label="Version Number"
-            type="text"
-            readOnly
-            disabled={disabled}
-            placeholder="Auto-generated"
-            {...field}
-          />
-        )}
-      />
 
       {/* Prepared By - read-only, auto-filled */}
       <Controller

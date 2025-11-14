@@ -1,14 +1,9 @@
-"use client";
+'use client';
 
-import { Card, CardContent } from "@/components/ui/card";
-import type { ComponentType, SVGProps } from "react";
-import { memo } from "react";
-import {
-    FiAlertCircle,
-    FiClock,
-    FiTrendingUp,
-    FiX,
-} from "react-icons/fi";
+import { Card, CardContent } from '@/components/ui/card';
+import type { ComponentType, SVGProps } from 'react';
+import { memo } from 'react';
+import { FiAlertCircle, FiClock, FiTrendingUp, FiX } from 'react-icons/fi';
 
 interface RiskSummaryCardsProps {
   totalRisks: number;
@@ -17,15 +12,15 @@ interface RiskSummaryCardsProps {
   overdueReviews: number;
 }
 
-type SummaryItemId = "total" | "critical" | "outside" | "overdue";
+type SummaryItemId = 'total' | 'critical' | 'outside' | 'overdue';
 
 interface SummaryItem {
   id: SummaryItemId;
   value: number;
   label: string;
   icon: ComponentType<SVGProps<SVGSVGElement>>;
-  bg: string;  
-  text: string; 
+  bg: string;
+  text: string;
 }
 
 const RiskSummaryCards = memo(function RiskSummaryCards({
@@ -36,36 +31,36 @@ const RiskSummaryCards = memo(function RiskSummaryCards({
 }: RiskSummaryCardsProps) {
   const items: SummaryItem[] = [
     {
-      id: "total",
+      id: 'total',
       value: totalRisks,
-      label: "Total Risks",
+      label: 'Total Risks',
       icon: FiTrendingUp,
-      bg: "#07838F1A",
-      text: "#359A9B",
+      bg: '#07838F1A',
+      text: '#359A9B',
     },
     {
-      id: "critical",
+      id: 'critical',
       value: criticalRisks,
-      label: "Critical Risks",
+      label: 'Critical Risks',
       icon: FiAlertCircle,
-      bg: "#FFE9E9",
-      text: "#BF1313",
+      bg: '#FFE9E9',
+      text: '#BF1313',
     },
     {
-      id: "outside",
+      id: 'outside',
       value: outsideAppetite,
-      label: "Outside Appetite",
+      label: 'Outside Appetite',
       icon: FiX,
-      bg: "#FFF8E7",
-      text: "#E69F00",
+      bg: '#FFF8E7',
+      text: '#E69F00',
     },
     {
-      id: "overdue",
+      id: 'overdue',
       value: overdueReviews,
-      label: "Overdue Reviews",
+      label: 'Overdue Reviews',
       icon: FiClock,
-      bg: "#E6F7EA",
-      text: "#1CB042",
+      bg: '#E6F7EA',
+      text: '#1CB042',
     },
   ];
 
@@ -74,36 +69,22 @@ const RiskSummaryCards = memo(function RiskSummaryCards({
       {items.map((item) => (
         <Card
           key={item.id}
-          className="h-20 rounded-xl border shadow-sm"
+          className="h-20 rounded-md border shadow-sm"
           style={{
             backgroundColor: item.bg,
-            borderColor: item.bg,
+            borderColor: item.text,
           }}
         >
-          <CardContent className="flex h-full items-center justify-between px-4 py-3">
+          <CardContent className="flex h-full items-center justify-between px-4 py-3 relative">
             <div className="space-y-1">
-              <p
-                className="text-xl font-semibold leading-none"
-                style={{ color: item.text }}
-              >
+              <p className="text-xl font-semibold leading-none" style={{ color: item.text }}>
                 {item.value}
               </p>
-              <p
-                className="text-xs font-medium"
-                style={{ color: item.text }}
-              >
+              <p className="text-xs font-medium" style={{ color: item.text }}>
                 {item.label}
               </p>
             </div>
-            <div
-              className="flex h-8 w-8 items-center justify-center rounded-full bg-white/0 border"
-              style={{ borderColor: item.text }}
-            >
-              <item.icon
-                className="text-lg"
-                style={{ color: item.text }}
-              />
-            </div>
+            <item.icon className="text-lg absolute right-4 top-[-5px]" style={{ color: item.text }} />
           </CardContent>
         </Card>
       ))}

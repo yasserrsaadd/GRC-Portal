@@ -57,48 +57,6 @@ const RiskIndicatorKriForm = ({ disabled = false }: { disabled?: boolean }) => {
                     />
                 )}
             />
-
-            <Controller
-                name="kri.alertLevel"
-                control={control}
-                render={({ field }) => (
-                    <GlobalSelect
-                        label="Alert Level"
-                        placeholder="Select alert level"
-                        items={[
-                            {
-                                itemName: (
-                                    <div className="flex items-center gap-2">
-                                        <span className="w-3 h-3 rounded-full bg-green-500 inline-block" />
-                                        <span className="text-xs text-muted-foreground">Green - Within target</span>
-                                    </div>
-                                ),
-                                value: "green"
-                            },
-                            {
-                                itemName: (
-                                    <div className="flex items-center gap-2">
-                                        <span className="w-3 h-3 rounded-full bg-yellow-400 inline-block" />
-                                        <span className="text-xs text-muted-foreground">Yellow - At risk</span>
-                                    </div>
-                                ),
-                                value: "yellow"
-                            },
-                            {
-                                itemName: (
-                                    <div className="flex items-center gap-2">
-                                        <span className="w-3 h-3 rounded-full bg-red-500 inline-block" />
-                                        <span className="text-xs text-muted-foreground">Red - Outside threshold</span>
-                                    </div>
-                                ),
-                                value: "red"
-                            },
-                        ]}
-                        disabled={disabled}
-                        {...field}
-                    />
-                )}
-            />
         </div>
     )
 }
