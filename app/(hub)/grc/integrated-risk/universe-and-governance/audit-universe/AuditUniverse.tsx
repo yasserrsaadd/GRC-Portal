@@ -375,9 +375,9 @@ export default function AuditUniverse() {
             onItemsPerPageChange={handleItemsPerPageChange}
           />
 
-          <div className="bg-[#07838F1A] p-2 rounded-lg flex items-center gap-2">
-            <span><BsLightbulbFill className="text-[#E69F00]" /></span>
-            <div className="text-[#055091] text-sm">
+          <div className="bg-active-tabs p-2 rounded-lg flex items-center gap-2">
+            <span><BsLightbulbFill className="text-warning" /></span>
+            <div className="text-info-active text-sm">
               <span className="font-semibold">Tip:</span> Click &quot;Configure Fields&quot; to customize classification fields to match your organization&apos;s structure. Fields can be renamed to suit your needs (e.g., &quot;Process&quot; → &quot;Function&quot;, &quot;Business Unit&quot; → &quot;Division&quot;).
             </div>
           </div>
