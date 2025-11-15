@@ -173,7 +173,6 @@ class Audit {
     try {
       const response = 
       await Request.post(`/audit-management/evaluations`,data);
-      console.log("📨 Data sent to createEvaluation:", data);
       return response.data;
     } catch (error) {
       return error;

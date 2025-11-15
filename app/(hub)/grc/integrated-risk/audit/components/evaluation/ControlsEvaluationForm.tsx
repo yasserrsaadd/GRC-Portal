@@ -11,7 +11,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { useAlert } from "@/context/alert-context";
 import { ControlledSelect } from "@/hooks/useFormAdapters";
 import Requests from "@/lib/api";
-import { ControlFrequency, EffectivenessEnum, type EvaluationFormValues, evaluationSchema, IMPLEMENTATION_STATUS_OPTIONS, TestingApproach } from "@/schemas/audit-system/evaluationSchema";
+import { ControlFrequency, ControlType, EffectivenessEnum, type EvaluationFormValues, evaluationSchema, IMPLEMENTATION_STATUS_OPTIONS, TestingApproach } from "@/schemas/audit-system/evaluationSchema";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useEffect, useState } from "react";
 import { Controller, FormProvider, useForm } from "react-hook-form";
@@ -62,7 +62,7 @@ export default function ControlsEvaluationForm() {
   const [formKey, setFormKey] = useState(0);
 
   const methods = useForm<EvaluationFormValues>({
-    resolver: zodResolver(evaluationSchema),
+    resolver: zodResolver(evaluationSchema)
   });
 
   const {
@@ -76,11 +76,6 @@ export default function ControlsEvaluationForm() {
 
   const onSubmit = async (data: EvaluationFormValues) => {
     try {
-      console.log("📤 Submitting evaluation data:", {
-        ...data,
-        // control_owner: controlOwner,
-        // control_operator: controlOperator || controlOwner,
-      });
 
       const formData = new FormData();
       
@@ -125,7 +120,6 @@ export default function ControlsEvaluationForm() {
       }
 
       const res = await Requests.Audit.createEvaluation(formData);
-      console.log("✅ Response from createEvaluation:", res);
 
       if (res != null) {
         addAlert?.({
@@ -144,8 +138,6 @@ export default function ControlsEvaluationForm() {
           description: "There was an error submitting the evaluation.",
         });
       }
-      
-      console.log("✅ Sent:", res);
     } catch (err) {
       console.error("❌ Error submitting:", err);
       addAlert?.({
@@ -199,7 +191,6 @@ export default function ControlsEvaluationForm() {
     async function getUsers() {
       try {
         const response = await Requests.Audit.getUsers() as { id: string; name: string }[];
-        console.log("✅ Fetched users:", response);
         if (isMounted) {
           setUsersOptions(
             response.map((user) => ({
@@ -237,7 +228,7 @@ export default function ControlsEvaluationForm() {
             <Input placeholder="Auto" value="auto" disabled />
         </FormField>
 
-        <FormField label="Mitigation Strateg" error={errors.mitigation_strategy_id?.message}>
+        <FormField label="Mitigation Strategy" error={errors.mitigation_strategy_id?.message}>
           <Controller
             name="mitigation_strategy_id"
             control={control}
@@ -258,7 +249,6 @@ export default function ControlsEvaluationForm() {
             control={control}
             render={({ field }) => (
                 <ControlledSelect
-                  label=""
                   placeholder="Select status"
                   field={field}
                   options={Object.values(IMPLEMENTATION_STATUS_OPTIONS).map(value => ({ value, label: value }))}
@@ -267,25 +257,21 @@ export default function ControlsEvaluationForm() {
           />
         </FormField>
 
-        <FormField label="">
-          <Label className="block text-sm font-medium mb-1" htmlFor="control-owner">
-            Control Owner
-          </Label>
+        <FormField label="Control Owner">
           <Controller
             name="controlOwner"
             control={control}
             render={({ field }) => (
             <ControlledSelect
-              label=""
               field={field}
               placeholder="Select control owner"
-              options={usersOptions.map(opt => ({ label: opt.label, value: opt.value }))}
+              options={usersOptions}
             />)}
           />
         </FormField>
 
         <FormField label="">
-          <Label className="block text-sm font-medium mb-1" htmlFor="control-operator">
+          <Label className="block text-sm font-medium" htmlFor="control-operator">
             Control Operator <span className="text-xs text-muted-foreground">(if different)</span>
           </Label>
           <Controller
@@ -296,7 +282,7 @@ export default function ControlsEvaluationForm() {
               label=""
               field={field}
               placeholder="Same as owner"
-              options={usersOptions.map(opt => ({ label: opt.label, value: opt.value }))}
+              options={usersOptions}
             />)}
           />
         </FormField>
@@ -308,15 +294,11 @@ export default function ControlsEvaluationForm() {
 
 
       {/* Control Objective - Full Width */}
-      <FormField label="">
+      <FormField label="Control Objective" error={errors.control_objectives?.message}>
         <Controller
           name="control_objectives"
           control={control}
           render={({ field }) => (
-            <>
-              <Label className="block text-sm font-medium mb-1" htmlFor="control-objective">
-                Control Objective
-              </Label>
               <Textarea
                 {...field}
                 id="control-objective"
@@ -324,32 +306,22 @@ export default function ControlsEvaluationForm() {
                 placeholder="What risk is being mitigated? What should this control achieve?"
                 rows={2}
               />
-              {errors.control_objectives && (
-                <p className="text-xs text-red-500 mt-1">{errors.control_objectives.message}</p>
-              )}
-            </>
           )}
         />
       </FormField>
 
       {/* Control Frequency - Full Width */}
-      <FormField label="">
+      <FormField label="Control Frequency" error={errors.control_frequency?.message}>
         <Controller
           name="control_frequency"
           control={control}
           render={({ field }) => (
-            <>
               <GlobalSelect
-                label="Control Frequency"
                 placeholder="Select frequency"
                 items={FREQUENCY_OPTIONS.map(opt => ({ itemName: opt.label, value: opt.value }))}
-                value={field.value}
+                value={field.value || ""}
                 onChange={field.onChange}
               />
-              {errors.control_frequency && (
-                <p className="text-xs text-red-500 mt-1">{errors.control_frequency.message}</p>
-              )}
-            </>
           )}
         />
       </FormField>
@@ -361,12 +333,12 @@ export default function ControlsEvaluationForm() {
           <h2 className="text-lg font-semibold mb-4">Control Type</h2>
           <div className="grid grid-cols-2 gap-4">
             {[
-              { id: "preventive", value: "Preventive", label: "Preventive" },
-              { id: "detective", value: "Detective", label: "Detective" },
-              { id: "corrective", value: "Corrective", label: "Corrective" },
-              { id: "manual", value: "Manual", label: "Manual" },
-              { id: "automated", value: "Automated", label: "Automated" },
-              { id: "itDependent", value: "IT-Dependent", label: "IT-Dependent" },
+              { id: "preventive", value: ControlType.PREVENTIVE, label: "Preventive" },
+              { id: "detective", value: ControlType.DETECTIVE, label: "Detective" },
+              { id: "corrective", value: ControlType.CORRECTIVE, label: "Corrective" },
+              { id: "manual", value: ControlType.MANUAL, label: "Manual" },
+              { id: "automated", value: ControlType.AUTOMATED, label: "Automated" },
+              { id: "itDependent", value: ControlType.IT_DEPENDENT, label: "IT-Dependent" },
             ].map((opt) => (
               <div key={opt.value} className="flex items-center space-x-3">
                 <Checkbox

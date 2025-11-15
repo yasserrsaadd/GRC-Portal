@@ -39,7 +39,7 @@ const GlobalSelect: React.FC<GlobalSelectProps> = ({
         disabled={disabled}
       >
         <SelectTrigger
-          className={`w-full border- mt-2 border-border-strong${disabled ? " bg-muted cursor-not-allowed" : ""}`}
+          className={`w-full border-border-strong${disabled ? " bg-muted cursor-not-allowed" : ""}`}
         >
           <SelectValue placeholder={placeholder} /> {loading && <Spinner />}
         </SelectTrigger>
