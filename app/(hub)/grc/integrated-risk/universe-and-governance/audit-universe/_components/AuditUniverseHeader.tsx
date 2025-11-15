@@ -22,7 +22,7 @@ export function AuditUniverseHeader({ onConfigurationSaved }: AuditUniverseHeade
 
       <button
         onClick={handleConfigureClick}
-        className="flex items-center gap-2 px-6 py-3 bg-[#E6E6E6] text-[#556262] rounded-xl hover:shadow-md transition font-semibold"
+        className="flex items-center gap-2 px-6 py-3 bg-[#E6E6E6] text-[#556262] rounded-md hover:shadow-md transition font-semibold"
       >
         <Settings className="h-4 w-4 mr-2" />
         Configure Fields
