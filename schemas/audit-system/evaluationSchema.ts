@@ -2,9 +2,9 @@
 import { z } from "zod";
 
 export enum IMPLEMENTATION_STATUS_OPTIONS {
-  Implemented = "Implemented",
-  PartiallyImplemented = "Partially Implemented",
-  NotImplemented = "Not Implemented",
+  IMPLEMENTED = "Implemented",
+  PARTIALLY_IMPLEMENTED = "Partially Implemented",
+  NOT_IMPLEMENTED = "Not Implemented",
 }
 
 export enum EffectivenessEnum {
@@ -30,10 +30,20 @@ export enum TestingApproach {
   DATA_ANALYTICS = "Data Analytics/CAATs",
 }
 
+export enum ControlFrequency {
+  DAILY = "Daily",
+  WEEKLY = "Weekly",
+  MONTHLY = "Monthly",
+  QUARTERLY = "Quarterly",
+  ANNUAL = "Annual",
+}
+
 export const evaluationSchema = z.object({
   control_types: z.array(z.string()),
   control_objectives: z.string(),
-  control_frequency: z.string(),
+  controlOwner: z.string(),
+  controlOperator: z.string(),
+  control_frequency: z.nativeEnum(ControlFrequency),
   test_approaches: z.array(z.nativeEnum(TestingApproach)),
   test_at: z
     .string()

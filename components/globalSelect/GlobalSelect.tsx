@@ -10,7 +10,7 @@ import type React from "react";
 import { Spinner } from "../ui/spinner";
 
 interface GlobalSelectProps {
-  label: string;
+  label?: string;
   items: Array<{ value: string ; itemName: React.ReactNode }>;
   placeholder?: string;
   value?: string ;
@@ -32,7 +32,7 @@ const GlobalSelect: React.FC<GlobalSelectProps> = ({
 }) => {
   return (
     <div className="w-full">
-      <label className="text-base mb-1 block">{label} {required && <span className="text-danger">*</span>} </label>
+      {label && <label className="text-base mb-1 block">{label} {required && <span className="text-danger">*</span>} </label>}
       <Select
         onValueChange={onChange}
         value={value}

@@ -1,7 +1,7 @@
 
 /* eslint-disable no-unused-vars */
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import FormField from "./FormField";
+import FormField from "../../../../../../../components/ui/form-field";
 
 type Option = {
   value: string;
@@ -63,7 +63,7 @@ export default function SelectField({
   }
 
   return (
-    <FormField label={label ?? ""} className={className}>
+    <FormField label={label ?? ""} classNames={{container: className}}>
       {selectContent}
     </FormField>
   );
