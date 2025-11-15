@@ -1,10 +1,5 @@
 "use client";
 
-import { CircleQuestionMark, Loader2 } from "lucide-react";
-import { useRouter } from "next/navigation";
-import { useState } from "react";
-import { AiFillSetting } from "react-icons/ai";
-import { FaCircleCheck } from "react-icons/fa6";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -12,11 +7,24 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import Requests from "@/lib/api";
+import { CircleQuestionMark, Loader2 } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+import { AiFillSetting } from "react-icons/ai";
+import { FaCircleCheck } from "react-icons/fa6";
 
 interface ClassificationField {
-  id: number;
+  id: string;
+  organizationId: number;
   name: string;
   enabled: boolean;
+  options: string[];
+  createdAt: string;
+  updatedAt: string;
+}
+
+interface FieldDisplay extends ClassificationField {
   values: string;
   examples: string;
 }
@@ -24,38 +32,36 @@ interface ClassificationField {
 export default function ConfigureFieldsPage() {
   const router = useRouter();
   const [isSaving, setIsSaving] = useState(false);
-  const [fields, setFields] = useState<ClassificationField[]>([
-    {
-      id: 1,
-      name: "Process",
-      enabled: true,
-      values: "Procurement\nFinance\nHR\nIT Security\nESG Reporting\nOperations",
-      examples: "Examples: Process, Function, Activity Type",
-    },
-    {
-      id: 2,
-      name: "Business Unit",
-      enabled: true,
-      values: "Supply Chain\nCorporate\nTechnology\nFinance\nOperations",
-      examples: "Examples: Business Unit, Division, Segment",
-    },
-    {
-      id: 3,
-      name: "Location",
-      enabled: true,
-      values: "Global\nHQ - London\nAll Locations\nNorth America\nEMEA\nAPAC",
-      examples: "Examples: Location, Region, Country",
-    },
-    {
-      id: 4,
-      name: "Department",
-      enabled: true,
-      values: "Procurement\nSustainability\nFinance\nLegal\nIT",
-      examples: "Examples: Department, Team, Product Line",
-    },
-  ]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [fields, setFields] = useState<FieldDisplay[]>([]);
 
-  const handleFieldNameChange = (fieldId: number, newName: string) => {
+  // Fetch configuration fields from API
+  useEffect(() => {
+    const fetchConfigs = async () => {
+      try {
+        setIsLoading(true);
+        const response = await Requests.S3.getAllConfigs();
+
+        // Transform API data to match display format
+        const transformedFields: FieldDisplay[] = response.data.map((field: ClassificationField, index: number) => ({
+          ...field,
+          values: field.options.join('\n'),
+          examples: `Examples: ${field.name}, Related ${field.name}s`,
+        }));
+
+        setFields(transformedFields);
+      } catch (error) {
+        console.error('Error fetching configuration fields:', error);
+        // Keep empty array on error
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    fetchConfigs();
+  }, []);
+
+  const handleFieldNameChange = (fieldId: string, newName: string) => {
     setFields(
       fields.map((field) =>
         field.id === fieldId ? { ...field, name: newName } : field
@@ -63,7 +69,7 @@ export default function ConfigureFieldsPage() {
     );
   };
 
-  const handleValuesChange = (fieldId: number, newValues: string) => {
+  const handleValuesChange = (fieldId: string, newValues: string) => {
     setFields(
       fields.map((field) =>
         field.id === fieldId ? { ...field, values: newValues } : field
@@ -71,7 +77,7 @@ export default function ConfigureFieldsPage() {
     );
   };
 
-  const handleToggleField = (fieldId: number) => {
+  const handleToggleField = (fieldId: string) => {
     setFields(
       fields.map((field) =>
         field.id === fieldId ? { ...field, enabled: !field.enabled } : field
@@ -83,18 +89,24 @@ export default function ConfigureFieldsPage() {
     setIsSaving(true);
 
     try {
-      console.log("Saving fields:", fields);
+      // Update each field via API
+      const updatePromises = fields.map((field) => {
+        const updateData = {
+          name: field.name,
+          options: field.values.split('\n').map(v => v.trim()).filter(v => v.length > 0),
+          enabled: field.enabled,
+        };
+        return Requests.S3.updateConfigField(field.id, updateData);
+      });
 
-      // TODO: Add your API call here to save the configuration
-      // await saveConfiguration(fields);
-
-      // Simulate API call delay
-      await new Promise(resolve => setTimeout(resolve, 1000));
+      await Promise.all(updatePromises);
 
       // Navigate back to the parent page
       router.back();
     } catch (error) {
       console.error("Error saving configuration:", error);
+      alert('Failed to save configuration. Please try again.');
+    } finally {
       setIsSaving(false);
     }
   };
@@ -160,105 +172,117 @@ export default function ConfigureFieldsPage() {
 
         {/* Main Content */}
         <div className="space-y-4">
-          {/* Fields Configuration */}
-          {fields.map((field) => (
-            <Card
-              key={field.id}
-              className="p-6 bg-background border-primary"
-            >
-              {/* Header with Number Icon and Enable Checkbox */}
-              <div className="flex items-start justify-between mb-6">
-                <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 bg-primary text-white rounded-full flex items-center justify-center font-bold text-lg">
-                    {field.id}
-                  </div>
-                  <div className="flex-1">
-                    <h3 className="text-xl font-bold text-text mb-1">
-                      Classification Field {field.id}
-                    </h3>
-                    <p className="text-sm text-muted-foreground">
-                      {field.examples}
-                    </p>
-                  </div>
-                </div>
-                <div className="flex items-center gap-2">
-                  <Label className="text-sm font-medium text-gray-700 dark:text-gray-300">
-                    Enable
-                  </Label>
-                  <Checkbox
-                    checked={field.enabled}
-                    onCheckedChange={() => handleToggleField(field.id)}
-                    className="w-5 h-5"
-                  />
-                </div>
-              </div>
-
-              {field.enabled && (
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                  {/* Left Column - Field Name and Available Values */}
-                  <div className="space-y-4">
-                    {/* Field Name */}
-                    <div>
-                      <Label className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2 block">
-                        Field Name <span className="text-red-500">*</span>
-                      </Label>
-                      <Input
-                        value={field.name}
-                        onChange={(e) =>
-                          handleFieldNameChange(field.id, e.target.value)
-                        }
-                        placeholder="e.g., Process, Function, Activity Type"
-                        className="w-full"
-                      />
-                      <p>This name appears as column header and form label</p>
+          {/* Loading State */}
+          {isLoading ? (
+            <div className="flex items-center justify-center py-12">
+              <Loader2 className="h-8 w-8 animate-spin text-primary" />
+              <span className="ml-2 text-muted-foreground">Loading configuration...</span>
+            </div>
+          ) : fields.length === 0 ? (
+            <div className="text-center py-12 text-muted-foreground">
+              No configuration fields found.
+            </div>
+          ) : (
+            /* Fields Configuration */
+            fields.map((field, index) => (
+              <Card
+                key={field.id}
+                className="p-6 bg-background border-primary"
+              >
+                {/* Header with Number Icon and Enable Checkbox */}
+                <div className="flex items-start justify-between mb-6">
+                  <div className="flex items-start gap-4">
+                    <div className="w-12 h-12 bg-primary text-white rounded-full flex items-center justify-center font-bold text-lg">
+                      {index + 1}
                     </div>
-
-                    {/* Available Values */}
-                    <div>
-                      <Label className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2 block">
-                        Available Values <span className="text-red-500">*</span>
-                      </Label>
-                      <Textarea
-                        value={field.values}
-                        onChange={(e) =>
-                          handleValuesChange(field.id, e.target.value)
-                        }
-                        placeholder="Enter one value per line&#10;Procurement&#10;Finance&#10;HR&#10;IT Security"
-                        className="w-full min-h-[180px] overflow-y-auto font-mono text-sm"
-                        rows={5}
-                      />
-                      <p>One value per line - these become dropdown options</p>
+                    <div className="flex-1">
+                      <h3 className="text-xl font-bold text-text mb-1">
+                        Classification Field {index + 1}
+                      </h3>
+                      <p className="text-sm text-muted-foreground">
+                        {field.examples}
+                      </p>
                     </div>
                   </div>
-
-                  {/* Right Column - Preview */}
-                  <div>
-                    <Label className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2 block">
-                      Preview: Dropdown Options
+                  <div className="flex items-center gap-2">
+                    <Label className="text-sm font-medium text-gray-700 dark:text-gray-300">
+                      Enable
                     </Label>
-                    <Card className="p-4  min-h-72 border-2 border-primary rounded-lg">
-                      <div className="flex flex-wrap gap-2">
-                        {getDropdownOptions(field.values).length === 0 ? (
-                          <p className="text-sm text-gray-500 dark:text-gray-400 italic">
-                            No values to preview yet
-                          </p>
-                        ) : (
-                          getDropdownOptions(field.values).map((option, idx) => (
-                            <Badge
-                              key={idx}
-                              className="px-3 py-1.5 bg-teal-50 text-teal-800 text-xs font-medium rounded-full border border-teal-200"
-                            >
-                              {option}
-                            </Badge>
-                          ))
-                        )}
-                      </div>
-                    </Card>
+                    <Checkbox
+                      checked={field.enabled}
+                      onCheckedChange={() => handleToggleField(field.id)}
+                      className="w-5 h-5"
+                    />
                   </div>
                 </div>
-              )}
-            </Card>
-          ))}
+
+                {field.enabled && (
+                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    {/* Left Column - Field Name and Available Values */}
+                    <div className="space-y-4">
+                      {/* Field Name */}
+                      <div>
+                        <Label className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2 block">
+                          Field Name <span className="text-red-500">*</span>
+                        </Label>
+                        <Input
+                          value={field.name}
+                          onChange={(e) =>
+                            handleFieldNameChange(field.id, e.target.value)
+                          }
+                          placeholder="e.g., Process, Function, Activity Type"
+                          className="w-full"
+                        />
+                        <p>This name appears as column header and form label</p>
+                      </div>
+
+                      {/* Available Values */}
+                      <div>
+                        <Label className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2 block">
+                          Available Values <span className="text-red-500">*</span>
+                        </Label>
+                        <Textarea
+                          value={field.values}
+                          onChange={(e) =>
+                            handleValuesChange(field.id, e.target.value)
+                          }
+                          placeholder="Enter one value per line&#10;Procurement&#10;Finance&#10;HR&#10;IT Security"
+                          className="w-full min-h-[180px] overflow-y-auto font-mono text-sm"
+                          rows={5}
+                        />
+                        <p>One value per line - these become dropdown options</p>
+                      </div>
+                    </div>
+
+                    {/* Right Column - Preview */}
+                    <div>
+                      <Label className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2 block">
+                        Preview: Dropdown Options
+                      </Label>
+                      <Card className="p-4  min-h-72 border-2 border-primary rounded-lg">
+                        <div className="flex flex-wrap gap-2">
+                          {getDropdownOptions(field.values).length === 0 ? (
+                            <p className="text-sm text-gray-500 dark:text-gray-400 italic">
+                              No values to preview yet
+                            </p>
+                          ) : (
+                            getDropdownOptions(field.values).map((option, idx) => (
+                              <Badge
+                                key={idx}
+                                className="px-3 py-1.5 bg-teal-50 text-teal-800 text-xs font-medium rounded-full border border-teal-200"
+                              >
+                                {option}
+                              </Badge>
+                            ))
+                          )}
+                        </div>
+                      </Card>
+                    </div>
+                  </div>
+                )}
+              </Card>
+            ))
+          )}
         </div>
 
         {/* Configuration Impact */}
