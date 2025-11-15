@@ -107,16 +107,16 @@ const modulesData = [
     link: MODULE_URLS.REGULATORY_READINESS,
     own: false
   },
-  {
-    id: 5,
-    title: "Anti-greenwashing Rule",
-    subtitle: "Assurance & claims",
-    icon: <AntiGreenwashingHomeIcon />,
-    category: ["Module", "GRC"],
-    fullCategoryNames: ["Module", "GRC"],
-    link: MODULE_URLS.ANTI_GREENWASHING,
-    own: true
-  },
+  // {
+  //   id: 5,
+  //   title: "Anti-greenwashing Rule",
+  //   subtitle: "Assurance & claims",
+  //   icon: <AntiGreenwashingHomeIcon />,
+  //   category: ["Module", "GRC"],
+  //   fullCategoryNames: ["Module", "GRC"],
+  //   link: MODULE_URLS.ANTI_GREENWASHING,
+  //   own: true
+  // },
   {
     id: 6,
     title: "Due Diligence",
@@ -207,16 +207,16 @@ const modulesData = [
     link: MODULE_URLS.ESG_REPORTING_SUITE,
     own: false
   },
-  {
-    id: 15,
-    title: "SDG & Impact",
-    subtitle: "Align & contribute to UN SDGs",
-    icon: <SDGAlignmentHomeIcon />,
-    category: ["Module", "Sustainability"],
-    fullCategoryNames: ["Module", "Sustainability"],
-    link: MODULE_URLS.SDG_IMPACT,
-    own: true
-  },
+  // {
+  //   id: 15,
+  //   title: "SDG & Impact",
+  //   subtitle: "Align & contribute to UN SDGs",
+  //   icon: <SDGAlignmentHomeIcon />,
+  //   category: ["Module", "Sustainability"],
+  //   fullCategoryNames: ["Module", "Sustainability"],
+  //   link: MODULE_URLS.SDG_IMPACT,
+  //   own: true
+  // },
   {
     id: 16,
     title: "FinanceGuard",
@@ -247,16 +247,16 @@ const modulesData = [
     link: MODULE_URLS.SUSTAINABLE_SUPPLY_CHAIN,
     own: false
   },
-  {
-    id: 19,
-    title: "ChainSight",
-    subtitle: "GRC & ESG supply chain",
-    icon: <ChainSightIcon />,
-    category: ["Module", "Supply"],
-    fullCategoryNames: ["Module", "Supply & Resilience"],
-    link: MODULE_URLS.CHAIN_SIGHT,
-    own: true
-  },
+  // {
+  //   id: 19,
+  //   title: "ChainSight",
+  //   subtitle: "GRC & ESG supply chain",
+  //   icon: <ChainSightIcon />,
+  //   category: ["Module", "Supply"],
+  //   fullCategoryNames: ["Module", "Supply & Resilience"],
+  //   link: MODULE_URLS.CHAIN_SIGHT,
+  //   own: true
+  // },
   {
     id: 20,
     title: "DocVault",

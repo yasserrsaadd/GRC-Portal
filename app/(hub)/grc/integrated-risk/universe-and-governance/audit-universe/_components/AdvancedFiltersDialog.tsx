@@ -53,8 +53,8 @@ export function AdvancedFiltersDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-2xl bg-white dark:bg-[#262626]">
-        <DialogHeader className="bg-[#359A9B] text-white p-4 -m-6 mb-6 rounded-t-lg">
+      <DialogContent className="max-w-2xl bg-background border-none">
+        <DialogHeader className="bg-primary text-white p-4 -m-6 mb-6 rounded-t-lg">
           <div className="flex items-center justify-between">
             <div>
               <DialogTitle className="text-xl font-semibold text-white">
@@ -84,10 +84,10 @@ export function AdvancedFiltersDialog({
                   Process
                 </label>
                 <Select value={processFilter} onValueChange={onProcessChange}>
-                  <SelectTrigger className="w-full border-[#E8E7EA] dark:border-gray-600">
+                  <SelectTrigger className="w-full border-border-main">
                     <SelectValue placeholder="All Process" />
                   </SelectTrigger>
-                  <SelectContent className="bg-white dark:bg-[#262626] border-[#E8E7EA]">
+                  <SelectContent className="bg-background border-border-main">
                     <SelectItem value="all">All Process</SelectItem>
                     <SelectItem value="Procurement">Procurement</SelectItem>
                     <SelectItem value="Finance">Finance</SelectItem>
@@ -104,10 +104,10 @@ export function AdvancedFiltersDialog({
                   Business Unit
                 </label>
                 <Select value={businessUnitFilter} onValueChange={onBusinessUnitChange}>
-                  <SelectTrigger className="w-full border-[#E8E7EA] dark:border-gray-600">
+                  <SelectTrigger className="w-full border-border-main">
                     <SelectValue placeholder="All Business Units" />
                   </SelectTrigger>
-                  <SelectContent className="bg-white dark:bg-[#262626] border-[#E8E7EA]">
+                  <SelectContent className="bg-background border-border-main">
                     <SelectItem value="all">All Business Units</SelectItem>
                     <SelectItem value="Supply Chain">Supply Chain</SelectItem>
                     <SelectItem value="Corporate">Corporate</SelectItem>
@@ -124,10 +124,10 @@ export function AdvancedFiltersDialog({
                   Location
                 </label>
                 <Select value={locationFilter} onValueChange={onLocationChange}>
-                  <SelectTrigger className="w-full border-[#E8E7EA] dark:border-gray-600">
+                  <SelectTrigger className="w-full border-border-main">
                     <SelectValue placeholder="All Locations" />
                   </SelectTrigger>
-                  <SelectContent className="bg-white dark:bg-[#262626] border-[#E8E7EA]">
+                  <SelectContent className="bg-background border-border-main">
                     <SelectItem value="all">All Locations</SelectItem>
                     <SelectItem value="Global">Global</SelectItem>
                     <SelectItem value="HQ - London">HQ - London</SelectItem>
@@ -145,10 +145,10 @@ export function AdvancedFiltersDialog({
                   Department
                 </label>
                 <Select value={departmentFilter} onValueChange={onDepartmentChange}>
-                  <SelectTrigger className="w-full border-[#E8E7EA] dark:border-gray-600">
+                  <SelectTrigger className="w-full border-border-main">
                     <SelectValue placeholder="All Departments" />
                   </SelectTrigger>
-                  <SelectContent className="bg-white dark:bg-[#262626] border-[#E8E7EA]">
+                  <SelectContent className="bg-background border-border-main">
                     <SelectItem value="all">All Departments</SelectItem>
                     <SelectItem value="Procurement">Procurement</SelectItem>
                     <SelectItem value="Sustainability">Sustainability</SelectItem>
@@ -161,9 +161,9 @@ export function AdvancedFiltersDialog({
           </div>
 
           {/* Filter Summary */}
-            <div className="bg-teal-50 dark:bg-teal-900/20 border border-teal-200 dark:border-teal-800 rounded-lg p-4">
+            <div className="bg-teal-50 dark:bg-teal-900/20 border border-active-tabs rounded-lg p-4">
               <div className="flex items-start gap-2">
-                <Filter className="h-4 w-4 text-teal-600 dark:text-teal-400 mt-0.5 flex-shrink-0" />
+                <Filter className="h-4 w-4 text-primary mt-0.5 flex-shrink-0" />
                 <div>
                   <h4 className="font-semibold text-teal-900 dark:text-teal-100 text-sm mb-1">
                     Filter Summary
@@ -177,7 +177,7 @@ export function AdvancedFiltersDialog({
         </div>
 
         {/* Footer Actions */}
-        <div className="flex items-center justify-between gap-3 pt-4 border-t border-gray-200 dark:border-gray-700 mt-6">
+        <div className="flex items-center justify-between gap-3 pt-4 border-t border-border-main mt-6">
           <Button
             variant="ghost"
             onClick={onClearFilters}
@@ -189,7 +189,7 @@ export function AdvancedFiltersDialog({
             <Button
               variant="outline"
               onClick={() => onOpenChange(false)}
-              className="border-[#E8E7EA] dark:border-gray-600"
+              className="border-border-main"
             >
               Cancel
             </Button>
@@ -198,7 +198,7 @@ export function AdvancedFiltersDialog({
                 onApplyFilters();
                 onOpenChange(false);
               }}
-              className="bg-[#359A9B] hover:bg-[#2d8384] text-white"
+              className="bg-primary hover:bg-primary/90 text-white"
             >
               Apply Filters
             </Button>
