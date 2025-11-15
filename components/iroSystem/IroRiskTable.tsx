@@ -9,6 +9,7 @@ import {
 } from '@/components/ui/table';
 import { useAlert } from '@/context/alert-context';
 import Requests from '@/lib/api';
+import { IRiskResponse } from '@/lib/types/integrated-risk-iro.types';
 import { Check, Download, Edit, Eye, Plus, Search, Trash, X } from 'lucide-react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -107,7 +108,7 @@ const IroRiskTable = () => {
 
   // Loading and risks state
   const [loading, setLoading] = useState<boolean>(false);
-  const [risks, setRisks] = useState<IRisk[]>([]);
+  const [risks, setRisks] = useState<IRiskResponse[]>([]);
 
   const getRisks = async () => {
     setLoading(true);
@@ -179,42 +180,42 @@ const IroRiskTable = () => {
         </TableHeader>
         <TableBody>
           {risks &&
-            risks?.map((risk: IRisk, idx: number) => {
+            risks?.map((risk: IRiskResponse, idx: number) => {
               return (
-                <TableRow key={risk.riskId || idx}>
-                  <TableCell className="font-medium">{risk?.riskId}</TableCell>
+                <TableRow key={risk.code || risk.id || idx}>
+                  <TableCell className="font-medium">{risk?.code}</TableCell>
                   <TableCell className="max-w-[200px] whitespace-normal break-words text-center">
-                    {risk?.event}
+                    {risk?.riskTitle}
                   </TableCell>
-                  <TableCell className="text-center">{risk?.likelihoodId?.name}</TableCell>
-                  <TableCell className="text-center">{risk?.impactSeverity?.name}</TableCell>
+                  <TableCell className="text-center">{risk?.riskLikelihood}</TableCell>
+                  <TableCell className="text-center">{risk?.riskImpact}</TableCell>
                   <TableCell className="text-center">
                     <div className="inline-flex items-center gap-1">
                       <span className="text-lg font-bold">
-                        {risk?.likelihoodId?.value * risk?.impactSeverity?.value}
+                        {risk?.riskScore || '-'}
                       </span>
                     </div>
                   </TableCell>
                   <TableCell>
-                    <RiskScoreBadge level={risk.thresholdLevel} index={idx} />
+                    <RiskScoreBadge level={risk.riskLevel || 'low'} index={idx} />
                   </TableCell>
                   <TableCell>{risk.riskOwner}</TableCell>
                   <TableCell>
-                    {new Date(risk.createdAt).toLocaleDateString('en-GB', {
+                    {risk.createdAt ? new Date(risk.createdAt).toLocaleDateString('en-GB', {
                       day: '2-digit',
                       month: 'short',
                       year: '2-digit',
-                    })}
+                    }) : '-'}
                   </TableCell>
                   <TableCell>
-                     <Badge
-                      className={`${risk.actionStatus.toLocaleLowerCase() === 'complete' ? '!bg-success/30 text-success ' : risk.actionStatus.toLocaleLowerCase() === 'pending' ? '!bg-warning/30 text-warning ' : risk.actionStatus.toLocaleLowerCase() === 'review' ? '!bg-primary/30 text-primary ' : ''}`}
+                    <Badge
+                      className={`${risk.riskStatus?.toLowerCase() === 'active' ? '!bg-success/30 text-success ' : risk.riskStatus?.toLowerCase() === 'pending' ? '!bg-warning/30 text-warning ' : risk.riskStatus?.toLowerCase() === 'closed' ? '!bg-primary/30 text-primary ' : ''}`}
                     >
-                      {risk.actionStatus}
+                      {risk.riskStatus || '-'}
                     </Badge>
                   </TableCell>
                   <TableCell className="text-center">
-                    <TableActions actions={tableActions(risk._id)} />
+                    <TableActions actions={tableActions(risk.id || '')} />
                   </TableCell>
                 </TableRow>
               );
@@ -238,8 +239,8 @@ const IroRiskTable = () => {
 
 export default IroRiskTable;
 
-const RiskScoreBadge = ({ level, index }: { level: RiskLevel; index: number }) => {
-  const color = badgeColors.filter((color) => color.level === level)[0];
+const RiskScoreBadge = ({ level, index }: { level: string; index: number }) => {
+  const color = badgeColors.filter((color) => color.level === level.toLowerCase())[0] || badgeColors[0];
   return (
     <div className="flex items-center gap-2 justify-between">
       <Badge
