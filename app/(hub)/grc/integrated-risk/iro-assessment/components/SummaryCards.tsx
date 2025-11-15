@@ -1,18 +1,22 @@
 'use client';
 
 import { Card, CardContent } from '@/components/ui/card';
+import { Spinner } from '@/components/ui/spinner';
+import Requests from '@/lib/api';
 import type { ComponentType, SVGProps } from 'react';
-import { memo } from 'react';
-import { FiAlertCircle, FiClock, FiTrendingUp, FiX } from 'react-icons/fi';
+import { memo, useEffect, useState } from 'react';
+import { FiAlertCircle, FiClock, FiTrendingDown, FiTrendingUp, FiX } from 'react-icons/fi';
+import { LuTrendingUpDown } from 'react-icons/lu';
 
 interface RiskSummaryCardsProps {
   totalRisks: number;
-  criticalRisks: number;
-  outsideAppetite: number;
-  overdueReviews: number;
+  totalCriticalRisks: number;
+  totalHighRisks: number;
+  totalMediumRisks: number;
+  totalLowRisks: number;
 }
 
-type SummaryItemId = 'total' | 'critical' | 'outside' | 'overdue';
+type SummaryItemId = 'total' | 'critical' | 'medium' | 'high' | 'low';
 
 interface SummaryItem {
   id: SummaryItemId;
@@ -23,49 +27,69 @@ interface SummaryItem {
   text: string;
 }
 
-const RiskSummaryCards = memo(function RiskSummaryCards({
-  totalRisks,
-  criticalRisks,
-  outsideAppetite,
-  overdueReviews,
-}: RiskSummaryCardsProps) {
+const RiskSummaryCards = memo(function RiskSummaryCards() {
+  const [riskDashboard, setRiskDashboard] = useState<RiskSummaryCardsProps>();
+  const [loading, setLoading] = useState<boolean>(true);
+
+  const getDashboardData = async () => {
+    setLoading(true);
+    try {
+      const res = await Requests.S3.getRiskDashboard();
+      setRiskDashboard(res.data);
+    } catch (error) {
+      console.log(error);
+    } finally {
+      setLoading(false);
+    }
+  };
+  useEffect(() => {
+    getDashboardData();
+  }, []);
   const items: SummaryItem[] = [
     {
       id: 'total',
-      value: totalRisks,
+      value: riskDashboard?.totalRisks || 0,
       label: 'Total Risks',
-      icon: FiTrendingUp,
+      icon: LuTrendingUpDown,
       bg: '#07838F1A',
       text: '#359A9B',
     },
     {
       id: 'critical',
-      value: criticalRisks,
+      value: riskDashboard?.totalCriticalRisks || 0,
       label: 'Critical Risks',
-      icon: FiAlertCircle,
+      icon: FiX,
       bg: '#FFE9E9',
       text: '#BF1313',
     },
     {
-      id: 'outside',
-      value: outsideAppetite,
-      label: 'Outside Appetite',
-      icon: FiX,
+      id: 'medium',
+      value: riskDashboard?.totalMediumRisks || 0,
+      label: 'Medium Risks',
+      icon: FiAlertCircle,
       bg: '#FFF8E7',
       text: '#E69F00',
     },
     {
-      id: 'overdue',
-      value: overdueReviews,
-      label: 'Overdue Reviews',
-      icon: FiClock,
+      id: 'high',
+      value: riskDashboard?.totalHighRisks || 0,
+      label: 'High Risks',
+      icon: FiTrendingUp,
+      bg: '#007AFF26',
+      text: '#007AFF',
+    },
+    {
+      id: 'low',
+      value: riskDashboard?.totalLowRisks || 0,
+      label: 'Low Risks',
+      icon: FiTrendingDown,
       bg: '#E6F7EA',
       text: '#1CB042',
     },
   ];
 
   return (
-    <div className="grid gap-3 md:grid-cols-4">
+    <div className="grid gap-3 md:grid-cols-5">
       {items.map((item) => (
         <Card
           key={item.id}
@@ -77,14 +101,17 @@ const RiskSummaryCards = memo(function RiskSummaryCards({
         >
           <CardContent className="flex h-full items-center justify-between px-4 py-3 relative">
             <div className="space-y-1">
-              <p className="text-xl font-semibold leading-none" style={{ color: item.text }}>
-                {item.value}
+              <p className="text-2xl font-semibold leading-none" style={{ color: item.text }}>
+                {loading ? <Spinner /> : item.value}
               </p>
               <p className="text-xs font-medium" style={{ color: item.text }}>
                 {item.label}
               </p>
             </div>
-            <item.icon className="text-lg absolute right-4 top-[-5px]" style={{ color: item.text }} />
+            <item.icon
+              className="text-lg absolute right-4 top-[-5px]"
+              style={{ color: item.text }}
+            />
           </CardContent>
         </Card>
       ))}

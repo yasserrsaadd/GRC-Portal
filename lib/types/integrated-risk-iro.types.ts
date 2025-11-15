@@ -188,36 +188,3 @@ export type CreateRiskRequest = Omit<IRisk, 'id' | 'createdAt' | 'updatedAt'> & 
 export type UpdateRiskRequest = Partial<Omit<IRisk, 'id' | 'createdAt' | 'updatedAt'>> & {
   id: string;
 };
-
-// Helper functions to get numeric values for enums
-export const getRiskLikelihoodValue = (likelihood: RiskLikelihood): number => {
-  const values = {
-    [RiskLikelihood.RARE]: 1,
-    [RiskLikelihood.UNLIKELY]: 2,
-    [RiskLikelihood.POSSIBLE]: 3,
-    [RiskLikelihood.LIKELY]: 4,
-    [RiskLikelihood.ALMOST_CERTAIN]: 5
-  };
-  return values[likelihood];
-};
-
-export const getRiskImpactValue = (impact: RiskImpact): number => {
-  const values = {
-    [RiskImpact.INSIGNIFICANT]: 1,
-    [RiskImpact.MINOR]: 2,
-    [RiskImpact.MODERATE]: 3,
-    [RiskImpact.MAJOR]: 4,
-    [RiskImpact.CATASTROPHIC]: 5
-  };
-  return values[impact];
-};
-
-export const getControlEffectivenessReduction = (effectiveness: ControlEffectiveness): number => {
-  const reductions = {
-    [ControlEffectiveness.NOT_EFFECTIVE]: 0,
-    [ControlEffectiveness.MINIMALLY_EFFECTIVE]: 0.25,
-    [ControlEffectiveness.LARGELY_EFFECTIVE]: 0.5,
-    [ControlEffectiveness.EFFECTIVE]: 0.75
-  };
-  return reductions[effectiveness];
-};

@@ -18,7 +18,7 @@ const RiskTreatmentStrategyForm = ({ disabled = false }: { disabled?: boolean })
                 render={({ field }) => (
                     <div>
                         <GlobalSelect
-                            label="Risk Response Strategy *"
+                            label="Risk Response Strategy"
                             required
                             placeholder="Select treatment strategy"
                             items={[

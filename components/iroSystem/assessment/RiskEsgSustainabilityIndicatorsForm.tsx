@@ -11,11 +11,6 @@ const RiskEsgSustainabilityIndicatorsForm = ({ disabled = false }: { disabled?: 
     
     return (
         <div className="space-y-5 p-2">
-            <div className="bg-success/20 rounded-xl flex items-center gap-2 p-2">
-                <IoIosInformationCircleOutline className="text-success" size={29} />
-                Basic ESG flags for risk managers. Detailed CSRD/ESRS analysis happens in Double Materiality Assessment.
-            </div>
-
             <Controller
                 name="esgSustainability.esgDimension"
                 control={control}

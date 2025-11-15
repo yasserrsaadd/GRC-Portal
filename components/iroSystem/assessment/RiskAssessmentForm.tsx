@@ -18,7 +18,7 @@ const RiskAssessmentForm = ({ disabled = false }: { disabled?: boolean }) => {
           render={({ field }) => (
             <div>
               <GlobalSelect
-                label="Likelihood*"
+                label="Likelihood"
                 placeholder="Select likelihood"
                 items={[
                   { itemName: 'Rare occurrence', value: RiskLikelihood.RARE },
@@ -45,7 +45,7 @@ const RiskAssessmentForm = ({ disabled = false }: { disabled?: boolean }) => {
           render={({ field }) => (
             <div>
               <GlobalSelect
-                label="Impact Severity*"
+                label="Impact Severity"
                 placeholder="Select impact severity"
                 items={[
                   { itemName: 'Insignificant impact', value: RiskImpact.INSIGNIFICANT },

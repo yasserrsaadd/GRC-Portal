@@ -112,6 +112,11 @@ export const ALERT_MESSAGES = {
     type: 'success' as const,
     duration: 3000,
   },
+  DELETE_SUCCESS: {
+    title: 'Risk deleted successfully',
+    type: 'success' as const,
+    duration: 3000,
+  },
 };
 
 /**

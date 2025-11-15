@@ -27,7 +27,7 @@ class S3 implements IS3 {
 
   async getRiskById(id: string) {
     try {
-      const response = await Request.get(`/s3/risk/${id}`);
+      const response = await Request.get(`/s3/risks/${id}`);
       return response.data;
     } catch (error) {
       return error;
@@ -36,8 +36,8 @@ class S3 implements IS3 {
 
   async updateRisk(id: string, data: any) {
     try {
-      const response = await Request.patch(`/s3/risk/${id}`, data);
-      return response.data;
+      const response = await Request.patch(`/s3/risks/${id}`, data);
+      return response;
     } catch (error) {
       return error;
     }
@@ -54,13 +54,21 @@ class S3 implements IS3 {
 
   async deleteRisk(id: string) {
     try {
-      const response = await Request.delete(`/s3/risk/${id}`);
+      const response = await Request.delete(`/s3/risks/${id}`);
       return response;
     } catch (error) {
       return error;
     }
   }
 
+  async getRiskDashboard() {
+    try {
+      const response = await Request.get('/s3/risks/analytics/dashboard');
+      return response.data;
+    } catch (error) {
+      return error;
+    }
+  }
   async getMitigationStrategyTypes() {
     const response = await Request.get('/s3/mitigation-strategy-types');
     return response.data;

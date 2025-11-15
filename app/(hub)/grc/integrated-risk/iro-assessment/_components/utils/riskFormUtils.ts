@@ -5,10 +5,10 @@ import { IROAssessmentFormData } from '../riskFormSchema';
  * Helper function to get cell color based on risk score
  */
 export const getCellColor = (score: number): string => {
-  if (score <= 3) return 'bg-emerald-50';
-  if (score <= 6) return 'bg-amber-50';
-  if (score <= 12) return 'bg-sky-50';
-  return 'bg-rose-50';
+  if (score <= 3) return 'bg-warning/20 border-warning/30';
+  if (score <= 6) return 'bg-warning/40 border-warning/50';
+  if (score <= 12) return 'bg-info/20 border-info/50';
+  return 'bg-danger/20 border-danger/50';
 };
 
 /**
@@ -48,7 +48,7 @@ export const convertRiskToFormData = (risk: IRiskResponse): any => {
       riskId: risk?.id || '',
       riskEvent: risk?.riskTitle || '',
       riskDescription: risk?.riskDescription || '',
-      riskCategory: risk?.riskCategory as any,
+      riskCategory: risk?.riskCategory,
       riskOwner: risk?.riskOwner?.toString() || '', // Maps to IRisk.riskOwner
       division: risk?.riskDivision || '',
       dateIdentified: risk?.identifiedAt
@@ -76,11 +76,11 @@ export const convertRiskToFormData = (risk: IRiskResponse): any => {
       stakeholderImpact: risk?.stakeholderImpact || '',
     },
     esgSustainability: {
-      esgDimension: risk?.esgDimension || undefined,
+      esgDimension: risk?.esgDimension,
       sustainabilityImpactNotes: risk?.esgImpact || '',
     },
     rootCause: {
-      rootCauseCategory: risk?.rootCauseCategory || undefined,
+      rootCauseCategory: risk?.rootCauseCategory,
       rootCauseDescription: risk?.rootCause || '',
       supportingEvidence: risk?.rootCauseEvidence || '',
     },
@@ -90,7 +90,7 @@ export const convertRiskToFormData = (risk: IRiskResponse): any => {
       threshold: risk?.targetKriValue?.toString() || '',
     },
     governance: {
-      status: risk?.riskStatus || undefined, // Updated field name
+      status: risk?.riskStatus, // Updated field name
       preparedBy: risk?.preparedBy?.toString() || '',
       preparationDate: risk?.preparedAt
         ? new Date(risk.preparedAt).toISOString().split('T')[0]
@@ -136,8 +136,6 @@ export const convertFormDataToRisk = (
   mode?: string,
 ): Partial<IRisk> => {
   const riskData = {
-    // Core identification - updated to match new backend API
-    ...(mode !== 'add' && riskId ? { id: riskId } : {}), // Only include ID for edit mode
     riskTitle: data.identification.riskEvent,
     riskDescription: data.identification.riskDescription,
     riskCategory: data.identification.riskCategory,
@@ -195,4 +193,39 @@ export const convertFormDataToRisk = (
 
   // Remove empty values before returning
   return removeEmptyValues(riskData);
+};
+
+
+
+// Helper functions to get numeric values for enums
+export const getRiskLikelihoodValue = (likelihood: RiskLikelihood): number => {
+  const values = {
+    [RiskLikelihood.RARE]: 1,
+    [RiskLikelihood.UNLIKELY]: 2,
+    [RiskLikelihood.POSSIBLE]: 3,
+    [RiskLikelihood.LIKELY]: 4,
+    [RiskLikelihood.ALMOST_CERTAIN]: 5
+  };
+  return values[likelihood];
+};
+
+export const getRiskImpactValue = (impact: RiskImpact): number => {
+  const values = {
+    [RiskImpact.INSIGNIFICANT]: 1,
+    [RiskImpact.MINOR]: 2,
+    [RiskImpact.MODERATE]: 3,
+    [RiskImpact.MAJOR]: 4,
+    [RiskImpact.CATASTROPHIC]: 5
+  };
+  return values[impact];
+};
+
+export const getControlEffectivenessReduction = (effectiveness: ControlEffectiveness): number => {
+  const reductions = {
+    [ControlEffectiveness.NOT_EFFECTIVE]: 0,
+    [ControlEffectiveness.MINIMALLY_EFFECTIVE]: 0.25,
+    [ControlEffectiveness.LARGELY_EFFECTIVE]: 0.5,
+    [ControlEffectiveness.EFFECTIVE]: 0.75
+  };
+  return reductions[effectiveness];
 };

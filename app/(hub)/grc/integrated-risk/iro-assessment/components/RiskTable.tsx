@@ -16,12 +16,14 @@ import {
 import { IRiskResponse } from '@/lib/types/integrated-risk-iro.types';
 import { Edit, Eye, Trash, X } from 'lucide-react';
 import Link from 'next/link';
-import { ChangeEvent, memo, useMemo, useState } from 'react';
+import { ChangeEvent, memo, useMemo, useState, useEffect, useCallback } from 'react';
 import { FaCheck } from 'react-icons/fa';
 import { FiCheck, FiDownload, FiPlus, FiSearch, FiX } from 'react-icons/fi';
 import { PiWarningOctagon } from 'react-icons/pi';
 import { getRiskImpactNumber, getRiskLikelihoodNumber } from '../_components/utils/riskFormUtils';
 import { useRiskStore } from '../store';
+import { useAlert } from '@/context/alert-context';
+import { ALERT_MESSAGES } from '../_components/constants/riskFormConstants';
 
 /* =========================
    Types
@@ -41,57 +43,6 @@ export interface RiskRow {
   dueDate: string;
   status: RiskStatus;
 }
-
-/* =========================
-   Mock data (exactly as design)
-   ========================= */
-
-const DEFAULT_ROWS: RiskRow[] = [
-  {
-    id: 'IM055',
-    event: 'Supplier Labor Rights Violation',
-    likelihood: 1,
-    impact: 5,
-    score: 5,
-    level: 'Medium',
-    owner: 'Jane Doe; Compliance Manager',
-    dueDate: '15 Nov 25',
-    status: 'Pending',
-  },
-  {
-    id: 'IM056',
-    event: 'Unauthorized User Access Provisioning',
-    likelihood: 2,
-    impact: 5,
-    score: 15,
-    level: 'Critical',
-    owner: 'John Smith; IT Risk Manager',
-    dueDate: '15 Nov 25',
-    status: 'Pending',
-  },
-  {
-    id: 'IM057',
-    event: 'Carbon Emission Reporting Inaccuracy',
-    likelihood: 3,
-    impact: 5,
-    score: 25,
-    level: 'High',
-    owner: 'Sarah Lee; Sustainability Lead',
-    dueDate: '15 Nov 25',
-    status: 'Pending',
-  },
-  {
-    id: 'IM058',
-    event: 'Carbon Emission Reporting Inaccuracy',
-    likelihood: 4,
-    impact: 4,
-    score: 4,
-    level: 'Medium',
-    owner: 'Sarah Lee; Sustainability Lead',
-    dueDate: '15 Nov 25',
-    status: 'Pending',
-  },
-];
 
 /* =========================
    Helpers
@@ -127,37 +78,48 @@ const formatRiskStatus = (status: string | undefined): string => {
     .join(' ');
 };
 
-interface RiskTableProps {
-  rows?: RiskRow[]; // لو ما بعتش rows هيستخدم DEFAULT_ROWS
-}
-
-const handleDelete = (id: string) => {
-  console.log('Deleting:', id);
-};
-
 /* =========================
    Component
    ========================= */
 
 const RiskTable = memo(function RiskTable() {
   const [query, setQuery] = useState<string>('');
-  const { loading, error, page, totalPages, risks } = useRiskStore();
+  const [debouncedQuery, setDebouncedQuery] = useState<string>('');
+  const { loading, error, page, totalPages, risks, deleteLoading, deleteRisk, goToPage, getAllRisks, setPage } = useRiskStore();
+  const { addAlert } = useAlert();
 
-  const filtered = useMemo<IRiskResponse[]>(() => {
-    const q = query.trim().toLowerCase();
-    if (!q) return risks;
+  // Debounce search query
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedQuery(query);
+    }, 500); // 500ms debounce
 
-    return risks.filter((risk) => {
-      return (
-        risk.id?.toLowerCase().includes(q) ||
-        risk.riskTitle?.toLowerCase().includes(q) ||
-        risk.riskLevel?.toLowerCase().includes(q)
-      );
-    });
-  }, [risks, query]);
+    return () => clearTimeout(timer);
+  }, [query]);
+
+  // Fetch data when debounced query changes
+  useEffect(() => {
+    const fetchData = async () => {
+      // Reset to page 1 when searching
+      setPage(1);
+      const searchParam = debouncedQuery.trim() ? `&search=${encodeURIComponent(debouncedQuery.trim())}` : '';
+      await getAllRisks(`page=1&limit=10${searchParam}`);
+    };
+
+    fetchData();
+  }, [debouncedQuery]);
 
   const handleSearchChange = (event: ChangeEvent<HTMLInputElement>) => {
     setQuery(event.target.value);
+  };
+
+  const handleDelete = (id: string) => {
+    // Pass refresh parameters to revalidate after deletion
+    const searchParam = debouncedQuery.trim() ? `&search=${encodeURIComponent(debouncedQuery.trim())}` : '';
+    deleteRisk(id, `page=${page}&limit=10${searchParam}`);
+    if (!error) {
+      addAlert(ALERT_MESSAGES.DELETE_SUCCESS);
+    }
   };
 
   return (
@@ -210,21 +172,25 @@ const RiskTable = memo(function RiskTable() {
               <TableHead className="w-[40px] text-center text-[11px] uppercase">L</TableHead>
               <TableHead className="w-[40px] text-center text-[11px] uppercase">I</TableHead>
               <TableHead className="w-[60px] text-center text-[11px] uppercase">Score</TableHead>
-              <TableHead className="w-[120px] text-[11px] uppercase">Risk Level</TableHead>
+              <TableHead className="w-[120px] text-[11px] uppercase text-center">Risk Level</TableHead>
               <TableHead className="text-[11px] uppercase">Risk Owner</TableHead>
-              <TableHead className="w-[110px] text-[11px] uppercase">Due Date</TableHead>
-              <TableHead className="w-[110px] text-[11px] uppercase">Risk Level</TableHead>
+              <TableHead className="w-[110px] text-[11px] uppercase">Created At</TableHead>
+              <TableHead className="w-[110px] text-[11px] uppercase">Status</TableHead>
               <TableHead className="w-[40px]" />
             </TableRow>
           </TableHeader>
 
           <TableBody>
             {loading ? (
-              <div className="flex items-center justify-center h-[20vh]">
-                <Spinner />
-              </div>
+              <TableRow>
+                <TableCell colSpan={10} className="h-[20vh]">
+                  <div className="flex items-center justify-center">
+                    <Spinner />
+                  </div>
+                </TableCell>
+              </TableRow>
             ) : (
-              filtered.map((row) => (
+              risks.map((row) => (
                 <TableRow key={row.id} className="text-xs">
                   <TableCell className="font-semibold">{row.code}</TableCell>
                   <TableCell>{row.riskTitle}</TableCell>
@@ -236,9 +202,9 @@ const RiskTable = memo(function RiskTable() {
                   </TableCell>
                   <TableCell className="text-center font-semibold">{row.riskScore}</TableCell>
                   <TableCell>
-                    <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-2 justify-between">
                       <Badge
-                        className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium ${
+                        className={` inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium ${
                           levelClasses[row.riskLevel || 'medium']
                         }`}
                       >
@@ -254,7 +220,15 @@ const RiskTable = memo(function RiskTable() {
                     </div>
                   </TableCell>
                   <TableCell>{row.riskOwner}</TableCell>
-                  <TableCell>{'15 Nov 25'}</TableCell>
+                  <TableCell>
+                    {row.createdAt
+                      ? new Date(row.createdAt).toLocaleDateString('en-GB', {
+                          day: '2-digit',
+                          month: 'short',
+                          year: '2-digit',
+                        })
+                      : '-'}
+                  </TableCell>
                   <TableCell>
                     <Badge
                       className={[
@@ -272,10 +246,10 @@ const RiskTable = memo(function RiskTable() {
                         {
                           label: (
                             <>
-                              <Eye className="text-muted-foreground" /> View Details
+                              <Eye className="text-success" /> View Details
                             </>
                           ),
-                          link: `/grc/integrated-risk/iro-assessment${row.id}?type=view`,
+                          link: `/grc/integrated-risk/iro-assessment/${row.id}?type=view`,
                         },
                         {
                           label: (
@@ -283,7 +257,7 @@ const RiskTable = memo(function RiskTable() {
                               <Edit className="text-primary" /> Edit
                             </>
                           ),
-                          link: `/grc/integrated-risk/iro-assessment${row.id}?type=edit`,
+                          link: `/grc/integrated-risk/iro-assessment/${row.id}?type=edit`,
                         },
                         {
                           label: (
@@ -300,10 +274,10 @@ const RiskTable = memo(function RiskTable() {
               ))
             )}
 
-            {filtered.length === 0 && (
+            {risks.length === 0 && !loading && (
               <TableRow>
                 <TableCell colSpan={10} className="py-8 text-center text-xs text-muted-foreground">
-                  No risks match the current search.
+                  {debouncedQuery.trim() ? 'No risks match the current search.' : 'No risks found.'}
                 </TableCell>
               </TableRow>
             )}
@@ -311,8 +285,72 @@ const RiskTable = memo(function RiskTable() {
         </Table>
       </div>
 
+      {/* Pagination */}
+      {totalPages > 1 && (
+        <div className="flex items-center justify-between px-2 py-4 max-sm:flex-col gap-3">
+          <div className="flex items-center gap-2 text-sm text-muted-foreground">
+            <span>
+              Page {page} of {totalPages}
+            </span>
+          </div>
+          
+          <div className="flex items-center gap-2">
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => goToPage(page - 1, debouncedQuery.trim() || undefined)}
+              disabled={page <= 1 || loading}
+              className="h-8 w-8 p-0"
+            >
+              <span className="sr-only">Go to previous page</span>
+              ←
+            </Button>
+            
+            {/* Page numbers */}
+            <div className="flex items-center gap-1">
+              {Array.from({ length: Math.min(5, totalPages) }, (_, i) => {
+                let pageNum;
+                if (totalPages <= 5) {
+                  pageNum = i + 1;
+                } else if (page <= 3) {
+                  pageNum = i + 1;
+                } else if (page >= totalPages - 2) {
+                  pageNum = totalPages - 4 + i;
+                } else {
+                  pageNum = page - 2 + i;
+                }
+                
+                return (
+                  <Button
+                    key={pageNum}
+                    variant={page === pageNum ? "default" : "outline"}
+                    size="sm"
+                    onClick={() => goToPage(pageNum, debouncedQuery.trim() || undefined)}
+                    disabled={loading}
+                    className="h-8 w-8 p-0"
+                  >
+                    {pageNum}
+                  </Button>
+                );
+              })}
+            </div>
+            
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => goToPage(page + 1, debouncedQuery.trim() || undefined)}
+              disabled={page >= totalPages || loading}
+              className="h-8 w-8 p-0"
+            >
+              <span className="sr-only">Go to next page</span>
+              →
+            </Button>
+          </div>
+        </div>
+      )}
+
       {/* Legend */}
-      <div className="mt-2 flex flex-wrap items-center gap-3 border-t pt-3 text-[11px] text-muted-foreground">
+      <div className="mt-2 bg-primary/10 p-3 my-5 rounded-md flex flex-wrap items-center gap-3 border-t pt-3 text-[11px] text-muted-foreground">
         <span className="font-medium">Legend:</span>
 
         <span>L = Likelihood (1–5)</span>
@@ -327,10 +365,10 @@ const RiskTable = memo(function RiskTable() {
         </span>
 
         <span className="inline-flex items-center gap-1">
-          <span className="h-2 w-2 rounded-full bg-amber-400" />
+          <PiWarningOctagon className="w-4 h-4 text-amber-500" />
           <span className="text-amber-600">Review Required</span>
         </span>
-
+        
         <span className="inline-flex items-center gap-1">
           <FiX className="text-rose-500" />
           <span className="text-rose-600">Outside Appetite</span>

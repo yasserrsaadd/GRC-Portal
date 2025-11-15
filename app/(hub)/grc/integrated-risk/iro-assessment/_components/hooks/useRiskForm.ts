@@ -17,8 +17,7 @@ interface UseRiskFormProps {
 /**
  * Custom hook for managing risk form state and operations
  */
-export const useRiskForm = ({ mode, riskId }: UseRiskFormProps) => {
-  const [risks, setRisks] = useState<IRisk[]>([]);
+export const useRiskFormHook = ({ mode, riskId }: UseRiskFormProps) => {
   const [loading, setLoading] = useState<boolean>(false);
   const { addAlert } = useAlert();
   const router = useRouter();
@@ -33,33 +32,24 @@ export const useRiskForm = ({ mode, riskId }: UseRiskFormProps) => {
   const isViewMode = mode === 'view';
 
   /**
-   * Get all risks
-   */
-  const getRisks = async () => {
-    setLoading(true);
-    try {
-      const res = await Requests.S3.getAllRisks('');
-      console.log('🚀 ~ getRisks ~ res:', res);
-      if (res) {
-        setRisks(res);
-      }
-    } catch (er) {
-      addAlert(ALERT_MESSAGES.LOAD_ERROR);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  /**
    * Load existing risk data if in edit or view mode
    */
   const loadRiskData = async (id: string) => {
     setLoading(true);
     try {
-      const risk: IRisk = await Requests.S3.getRiskById(id);
-      console.log('🚀 ~ loadRiskData ~ risk:', risk);
+      const response = await Requests.S3.getRiskById(id);
 
-      // Check if the API returned an error or null/undefined
+      // Check if the response is an error object (axios error)
+      if (response && typeof response === 'object' && 'response' in response) {
+        addAlert(ALERT_MESSAGES.LOAD_FAILED);
+        router.push(ROUTES.RISK_ASSESSMENT);
+        return;
+      }
+
+      // Extract the actual risk data from the response
+      const risk = response?.data || response;
+
+      // Check if the API returned valid risk data
       if (!risk || !risk.id) {
         addAlert(ALERT_MESSAGES.RISK_NOT_FOUND);
         router.push(ROUTES.RISK_ASSESSMENT);
@@ -68,7 +58,11 @@ export const useRiskForm = ({ mode, riskId }: UseRiskFormProps) => {
 
       // Convert risk data to form format and reset form
       const formData = convertRiskToFormData(risk);
+      console.log('🚀 ~ loadRiskData ~ formData:', formData);
+
+      // Reset form with the converted data
       methods.reset(formData);
+      console.log('🚀 ~ Form reset completed');
     } catch (error) {
       console.error('Error loading risk:', error);
       addAlert(ALERT_MESSAGES.LOAD_FAILED);
@@ -78,20 +72,27 @@ export const useRiskForm = ({ mode, riskId }: UseRiskFormProps) => {
   };
 
   /**
+   * Handle validation errors
+   */
+  const handleValidationError = (errors: any) => {
+    addAlert({
+      type: 'error',
+      title: 'Please check all required fields and correct any errors before submitting.',
+      duration: 5000,
+    });
+  };
+
+  /**
    * Submit form data
    */
   const onSubmit = async (data: IROAssessmentFormData) => {
-    console.log('Form submitted:', data);
-    console.log('submited ================');
-
     // Prepare data according to new IRisk interface with proper enum types
     const riskData = convertFormDataToRisk(data, riskId, mode);
 
     setLoading(true);
     try {
       if (mode === 'edit' && riskId) {
-        // await Requests.S3.updateRisk(riskId, riskData);
-        console.log('Updating risk:', riskData);
+        await Requests.S3.updateRisk(riskId, riskData);
       } else {
         await Requests.S3.createRisk(riskData as IRisk);
       }
@@ -106,21 +107,6 @@ export const useRiskForm = ({ mode, riskId }: UseRiskFormProps) => {
     }
   };
 
-  /**
-   * Save draft
-   */
-  // const onSaveDraft = async () => {
-  //   const data = methods.getValues();
-  //   console.log('Saving draft:', data);
-  //   // TODO: Implement draft save logic
-  //   addAlert(ALERT_MESSAGES.DRAFT_SAVED);
-  // };
-
-  // Load risks on component mount
-  useEffect(() => {
-    console.log('Component mounted');
-  }, []);
-
   // Load existing risk data if in edit or view mode
   useEffect(() => {
     if (riskId && riskId !== 'add-risk-form' && mode !== 'add') {
@@ -130,10 +116,9 @@ export const useRiskForm = ({ mode, riskId }: UseRiskFormProps) => {
 
   return {
     methods,
-    risks,
     loading,
     isViewMode,
     onSubmit,
-    // onSaveDraft,
+    handleValidationError,
   };
 };
