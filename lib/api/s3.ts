@@ -1,3 +1,4 @@
+import { IRisk } from '../types/integrated-risk-iro.types';
 import { CreateSurvey, SendEmailPayload } from '../types/questionnaire.types';
 import {
   CreateFeedback,
@@ -15,16 +16,60 @@ interface IS3 {
   getFindingsChart(): Promise<any>;
 }
 class S3 implements IS3 {
-
   async getAllRisks(params?: any) {
     try {
-      const response = await Request.get(`/s3/risk${params}`);
+      const response = await Request.get(`/s3/risks?${params}`);
       return response.data;
     } catch (error) {
       return error;
     }
   }
-async getMitigationStrategyTypes() {
+
+  async getRiskById(id: string) {
+    try {
+      const response = await Request.get(`/s3/risks/${id}`);
+      return response.data;
+    } catch (error) {
+      return error;
+    }
+  }
+
+  async updateRisk(id: string, data: any) {
+    try {
+      const response = await Request.patch(`/s3/risks/${id}`, data);
+      return response;
+    } catch (error) {
+      return error;
+    }
+  }
+
+  async createRisk(data: IRisk) {
+    try {
+      const res = await Request.post('/s3/risks', data);
+      return res.data;
+    } catch (error) {
+      return error;
+    }
+  }
+
+  async deleteRisk(id: string) {
+    try {
+      const response = await Request.delete(`/s3/risks/${id}`);
+      return response;
+    } catch (error) {
+      return error;
+    }
+  }
+
+  async getRiskDashboard() {
+    try {
+      const response = await Request.get('/s3/risks/analytics/dashboard');
+      return response.data;
+    } catch (error) {
+      return error;
+    }
+  }
+  async getMitigationStrategyTypes() {
     const response = await Request.get('/s3/mitigation-strategy-types');
     return response.data;
   }
