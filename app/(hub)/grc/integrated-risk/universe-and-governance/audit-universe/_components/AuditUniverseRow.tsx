@@ -1,4 +1,3 @@
-import { AlertTriangle, Calendar, CheckCircle2, Eye, MoreHorizontal, Pencil, Trash2 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -8,6 +7,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { TableCell, TableRow } from "@/components/ui/table";
+import { AlertTriangle, Calendar, CheckCircle2, Eye, MoreHorizontal, Pencil, Trash2 } from "lucide-react";
 import type { AuditEntity } from "./types";
 import { getCoverageStatusConfig, getRiskLevelStyles } from "./utils";
 
@@ -36,12 +36,12 @@ export function AuditUniverseRow({ item, index, onView, onEdit, onDelete }: Audi
   };
 
   return (
-    <TableRow key={`${item.id}-${index}`} className="hover:bg-[#ffffff] dark:hover:bg-[#55545479] border-[#E8E7EA]">
-      <TableCell className="font-medium text-[#272727] dark:text-gray-100">{item.id}</TableCell>
-      <TableCell className="font-medium text-[#433F59] dark:text-gray-100">{item.entity}</TableCell>
-      <TableCell className="text-[#433F59] dark:text-gray-400">{item.process}</TableCell>
-      <TableCell className="text-[#433F59] dark:text-gray-400">{item.businessUnit}</TableCell>
-      <TableCell className="text-[#433F59] dark:text-gray-400">{item.location}</TableCell>
+    <TableRow key={`${item.id}-${index}`} className="hover:bg-active-overlay group border-b border-border-main">
+      <TableCell className="font-medium">{item.entityId}</TableCell>
+      <TableCell className="font-medium">{item.entity}</TableCell>
+      <TableCell className="text-text-muted">{item.process}</TableCell>
+      <TableCell className="text-text-muted">{item.businessUnit}</TableCell>
+      <TableCell className="text-text-muted">{item.location}</TableCell>
       <TableCell>
         <div className="flex flex-wrap gap-1.5">
           {item.linkedRisks.map((risk, idx) => (
@@ -77,31 +77,31 @@ export function AuditUniverseRow({ item, index, onView, onEdit, onDelete }: Audi
             <Button
               variant="ghost"
               size="icon"
-              className="h-8 w-8 text-gray-600 dark:text-gray-400 hover:text-gray-700 hover:bg-gray-100"
+              className="h-8 w-8 text-muted-foreground hover:text-foreground hover:bg-accent"
             >
               <MoreHorizontal className="h-4 w-4" />
             </Button>
           </DropdownMenuTrigger>
-          <DropdownMenuContent align="end" className="w-35 bg-white dark:bg-[#3d3d3d]">
+          <DropdownMenuContent align="end" className="w-40">
             <DropdownMenuItem
-              className="cursor-pointer hover:bg-gray-100"
+              className="cursor-pointer text-foreground hover:bg-accent focus:bg-accent"
               onClick={() => onView?.(item)}
             >
-              <Eye className="h-4 w-4 mr-2 text-gray-500" />
+              <Eye className="h-4 w-4 mr-2" />
               <span>View Details</span>
             </DropdownMenuItem>
             <DropdownMenuItem
-              className="cursor-pointer hover:bg-gray-100"
+              className="cursor-pointer text-foreground hover:bg-accent focus:bg-accent"
               onClick={() => onEdit?.(item)}
             >
-              <Pencil className="h-4 w-4 mr-2 text-gray-500" />
-              <span>Edit Control</span>
+              <Pencil className="h-4 w-4 mr-2" />
+              <span>Edit Entity</span>
             </DropdownMenuItem>
             <DropdownMenuItem
-              className="cursor-pointer hover:bg-gray-100 text-red-600"
+              className="cursor-pointer text-danger hover:bg-danger focus:bg-danger/10"
               onClick={() => onDelete?.(item)}
             >
-              <Trash2 className="h-4 w-4 mr-2" />
+              <Trash2 className="h-4 w-4 mr-2 text-danger" />
               <span>Delete</span>
             </DropdownMenuItem>
           </DropdownMenuContent>

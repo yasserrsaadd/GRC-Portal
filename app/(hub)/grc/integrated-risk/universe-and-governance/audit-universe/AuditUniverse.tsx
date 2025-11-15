@@ -1,6 +1,7 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import Requests from "@/lib/api";
+import { useEffect, useMemo, useState } from "react";
 import { BsLightbulbFill } from "react-icons/bs";
 import { AddEntityDialog } from "./_components/AddEntityDialog";
 import { AdvancedFiltersDialog } from "./_components/AdvancedFiltersDialog";
@@ -11,12 +12,16 @@ import { AuditUniverseStats } from "./_components/AuditUniverseStats";
 import { AuditUniverseTable } from "./_components/AuditUniverseTable";
 import { EntityDetailsDialog } from "./_components/EntityDetailsDialog";
 import { exportToExcel } from "./_components/exportUtils";
-import { mockAuditData } from "./_components/mockData";
 import type { AuditEntity } from "./_components/types";
 
 export default function AuditUniverse() {
   // Data state - now mutable
-  const [auditData, setAuditData] = useState<AuditEntity[]>(mockAuditData);
+  const [auditData, setAuditData] = useState<AuditEntity[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [isTableLoading, setIsTableLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [totalPages, setTotalPages] = useState(1);
+  const [totalItems, setTotalItems] = useState(0);
 
   // Filter states
   const [searchQuery, setSearchQuery] = useState("");
@@ -38,7 +43,46 @@ export default function AuditUniverse() {
 
   // Pagination state
   const [currentPage, setCurrentPage] = useState(1);
-  const itemsPerPage = 10; // Fixed at 10 items per page
+  const [itemsPerPage, setItemsPerPage] = useState(10);
+
+  // Fetch audit universe data
+  const fetchAuditUniverse = async () => {
+    try {
+      setIsLoading(true);
+      setError(null);
+      const response = await Requests.S3.getAllAuditUniverse(currentPage, itemsPerPage);
+
+      // Transform API response to match AuditEntity interface
+      const transformedData: AuditEntity[] = response.data.map((item: any) => ({
+        id: item.id, // UUID for API operations
+        entityId: item.entityId, // Display ID like ENT-001
+        entity: item.entityName,
+        process: item.configuredFields?.process || '-',
+        businessUnit: item.configuredFields?.businessUnit || '-',
+        location: item.configuredFields?.location || '-',
+        department: item.configuredFields?.department || undefined,
+        linkedRisks: item.linkedRisks || [],
+        riskLevel: item.riskLevel || 'MEDIUM',
+        lastAudit: item.lastAudit || '-',
+        nextDue: item.nextDue || '-',
+        coverageStatus: item.coverageStatus || 'never-audited',
+      }));
+
+      setAuditData(transformedData);
+      setTotalPages(response.totalPages || 1);
+      setTotalItems(response.totalItems || transformedData.length);
+    } catch (err) {
+      console.error('Error fetching audit universe data:', err);
+      setError('Failed to load audit universe data. Please try again.');
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  // Fetch audit universe data on mount
+  useEffect(() => {
+    fetchAuditUniverse();
+  }, [currentPage, itemsPerPage]);
 
   // Filter data based on search and filters
   const filteredData = useMemo(() => {
@@ -68,12 +112,9 @@ export default function AuditUniverse() {
     });
   }, [auditData, searchQuery, riskLevelFilter, coverageStatusFilter, processFilter, businessUnitFilter, locationFilter, departmentFilter]);
 
-  // Calculate pagination based on filtered data
-  const totalItems = filteredData.length;
-  const totalPages = Math.ceil(totalItems / itemsPerPage);
+  // Calculate display indices
   const startIndex = (currentPage - 1) * itemsPerPage;
   const endIndex = startIndex + itemsPerPage;
-  const currentData = filteredData.slice(startIndex, endIndex);
 
   // Handle page change
   const handlePageChange = (page: number) => {
@@ -98,9 +139,14 @@ export default function AuditUniverse() {
     setCurrentPage(1);
   };
 
+  const handleItemsPerPageChange = (value: number) => {
+    setItemsPerPage(value);
+    setCurrentPage(1);
+  };
+
   const handleExport = () => {
     // Export filtered data to Excel
-    exportToExcel(filteredData, 'Audit_Universe_Export');
+    exportToExcel(auditData, 'Audit_Universe_Export');
   };
 
   const handleAddEntity = () => {
@@ -121,9 +167,14 @@ export default function AuditUniverse() {
     setIsAddDialogOpen(true);
   };
 
-  const handleDeleteEntity = (entity: AuditEntity) => {
-    if (confirm(`Are you sure you want to delete "${entity.entity}"?`)) {
-      setAuditData(prev => prev.filter(item => item.id !== entity.id));
+  const handleDeleteEntity = async (entity: AuditEntity) => {
+    try {
+      await Requests.S3.deleteOneAuditUniverse(entity.id);
+      // Refetch data after successful deletion
+      await fetchAuditUniverse();
+    } catch (err) {
+      console.error('Error deleting audit universe:', err);
+      alert('Failed to delete audit universe. Please try again.');
     }
   };
 
@@ -154,6 +205,7 @@ export default function AuditUniverse() {
     // Create new audit entity
     const newEntity: AuditEntity = {
       id: newId,
+      entityId: newId, // Same as id for now, will be set by backend
       entity: entity.entityName,
       process: entity.process,
       businessUnit: entity.businessUnit,
@@ -210,94 +262,127 @@ export default function AuditUniverse() {
       {/* Header */}
       <AuditUniverseHeader onConfigurationSaved={handleConfigurationSaved} />
 
-      {/* Filters Bar */}
-      <AuditUniverseFilters
-        searchQuery={searchQuery}
-        onSearchChange={handleSearchChange}
-        riskLevelFilter={riskLevelFilter}
-        onRiskLevelChange={handleRiskLevelChange}
-        coverageStatusFilter={coverageStatusFilter}
-        onCoverageStatusChange={handleCoverageStatusChange}
-        onExport={handleExport}
-        onAddEntity={handleAddEntity}
-        onMoreFilters={() => setIsAdvancedFiltersOpen(true)}
-      />
-
-      {/* Advanced Filters Dialog */}
-      <AdvancedFiltersDialog
-        open={isAdvancedFiltersOpen}
-        onOpenChange={setIsAdvancedFiltersOpen}
-        processFilter={processFilter}
-        onProcessChange={setProcessFilter}
-        businessUnitFilter={businessUnitFilter}
-        onBusinessUnitChange={setBusinessUnitFilter}
-        locationFilter={locationFilter}
-        onLocationChange={setLocationFilter}
-        departmentFilter={departmentFilter}
-        onDepartmentChange={setDepartmentFilter}
-        onClearFilters={() => {
-          setProcessFilter("all");
-          setBusinessUnitFilter("all");
-          setLocationFilter("all");
-          setDepartmentFilter("all");
-        }}
-        onApplyFilters={() => {
-          setCurrentPage(1);
-        }}
-      />
-
-      {/* Add/Edit Entity Dialog */}
-      <AddEntityDialog
-        open={isAddDialogOpen}
-        onOpenChange={setIsAddDialogOpen}
-        onAddEntity={handleSaveEntity}
-        onUpdateEntity={handleUpdateEntity}
-        editMode={isEditMode}
-        entityToEdit={selectedEntity}
-      />
-
-      {/* Entity Details Dialog */}
-      <EntityDetailsDialog
-        open={isDetailsDialogOpen}
-        onOpenChange={setIsDetailsDialogOpen}
-        entity={selectedEntity}
-        onEdit={() => {
-          if (selectedEntity) {
-            handleEditEntity(selectedEntity);
-          }
-        }}
-        onCreateAudit={() => {
-          console.log("Create audit for:", selectedEntity);
-          // Add your create audit logic here
-        }}
-      />
-
-      {/* Statistics Cards */}
-      <AuditUniverseStats data={filteredData} />
-
-      {/* Table */}
-      <AuditUniverseTable
-        data={currentData}
-        onView={handleViewEntity}
-        onEdit={handleEditEntity}
-        onDelete={handleDeleteEntity}
-      />
-
-      <AuditUniversePagination
-        currentPage={currentPage}
-        totalPages={totalPages}
-        startIndex={startIndex}
-        endIndex={endIndex}
-        totalItems={totalItems}
-        onPageChange={handlePageChange}
-      />
-
-      <div className="bg-[#07838F1A] p-2 rounded-lg flex items-center gap-2">
-        <span><BsLightbulbFill className="text-[#E69F00]" /></span>
-        <div className="text-[#055091] text-sm">
-          <span className="font-semibold">Tip:</span> Click &quot;Configure Fields&quot; to customize classification fields to match your organization&apos;s structure. Fields can be renamed to suit your needs (e.g., &quot;Process&quot; → &quot;Function&quot;, &quot;Business Unit&quot; → &quot;Division&quot;).
+      {/* Loading State */}
+      {isLoading && (
+        <div className="flex items-center justify-center py-12">
+          <div className="text-center">
+            <div className="inline-block h-8 w-8 animate-spin rounded-full border-4 border-solid border-[#07838F] border-r-transparent align-[-0.125em] motion-reduce:animate-[spin_1.5s_linear_infinite]"></div>
+            <p className="mt-4 text-sm text-gray-600 dark:text-gray-400">Loading audit universe data...</p>
+          </div>
         </div>
-      </div>
+      )}
+
+      {/* Error State */}
+      {error && (
+        <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg p-4">
+          <p className="text-red-800 dark:text-red-200">{error}</p>
+        </div>
+      )}
+
+      {/* Main Content */}
+      {!isLoading && !error && (
+        <>
+          {/* Filters Bar */}
+          <AuditUniverseFilters
+            searchQuery={searchQuery}
+            onSearchChange={handleSearchChange}
+            riskLevelFilter={riskLevelFilter}
+            onRiskLevelChange={handleRiskLevelChange}
+            coverageStatusFilter={coverageStatusFilter}
+            onCoverageStatusChange={handleCoverageStatusChange}
+            onExport={handleExport}
+            onAddEntity={handleAddEntity}
+            onMoreFilters={() => setIsAdvancedFiltersOpen(true)}
+          />
+
+          {/* Advanced Filters Dialog */}
+          <AdvancedFiltersDialog
+            open={isAdvancedFiltersOpen}
+            onOpenChange={setIsAdvancedFiltersOpen}
+            processFilter={processFilter}
+            onProcessChange={setProcessFilter}
+            businessUnitFilter={businessUnitFilter}
+            onBusinessUnitChange={setBusinessUnitFilter}
+            locationFilter={locationFilter}
+            onLocationChange={setLocationFilter}
+            departmentFilter={departmentFilter}
+            onDepartmentChange={setDepartmentFilter}
+            onClearFilters={() => {
+              setProcessFilter("all");
+              setBusinessUnitFilter("all");
+              setLocationFilter("all");
+              setDepartmentFilter("all");
+            }}
+            onApplyFilters={() => {
+              setCurrentPage(1);
+            }}
+          />
+
+          {/* Add/Edit Entity Dialog */}
+          <AddEntityDialog
+            open={isAddDialogOpen}
+            onOpenChange={setIsAddDialogOpen}
+            onAddEntity={handleSaveEntity}
+            onUpdateEntity={handleUpdateEntity}
+            editMode={isEditMode}
+            entityToEdit={selectedEntity}
+          />
+
+          {/* Entity Details Dialog */}
+          <EntityDetailsDialog
+            open={isDetailsDialogOpen}
+            onOpenChange={setIsDetailsDialogOpen}
+            entity={selectedEntity}
+            onEdit={() => {
+              if (selectedEntity) {
+                handleEditEntity(selectedEntity);
+              }
+            }}
+            onCreateAudit={() => {
+              console.log("Create audit for:", selectedEntity);
+              // Add your create audit logic here
+            }}
+          />
+
+          {/* Statistics Cards */}
+          <AuditUniverseStats data={auditData} />
+
+          {/* Table */}
+          {isTableLoading ? (
+            <div className="flex items-center justify-center py-12">
+              <div className="text-center">
+                <div className="inline-block h-8 w-8 animate-spin rounded-full border-4 border-solid border-[#07838F] border-r-transparent align-[-0.125em] motion-reduce:animate-[spin_1.5s_linear_infinite]"></div>
+                <p className="mt-4 text-sm text-gray-600 dark:text-gray-400">Loading...</p>
+              </div>
+            </div>
+          ) : (
+            <AuditUniverseTable
+              data={auditData}
+              onView={handleViewEntity}
+              onEdit={handleEditEntity}
+              onDelete={handleDeleteEntity}
+            />
+          )}
+
+          <AuditUniversePagination
+            currentPage={currentPage}
+            totalPages={totalPages}
+            startIndex={startIndex}
+            endIndex={endIndex}
+            totalItems={totalItems}
+            itemsPerPage={itemsPerPage}
+            onPageChange={handlePageChange}
+            onItemsPerPageChange={handleItemsPerPageChange}
+          />
+
+          <div className="bg-[#07838F1A] p-2 rounded-lg flex items-center gap-2">
+            <span><BsLightbulbFill className="text-[#E69F00]" /></span>
+            <div className="text-[#055091] text-sm">
+              <span className="font-semibold">Tip:</span> Click &quot;Configure Fields&quot; to customize classification fields to match your organization&apos;s structure. Fields can be renamed to suit your needs (e.g., &quot;Process&quot; → &quot;Function&quot;, &quot;Business Unit&quot; → &quot;Division&quot;).
+            </div>
+          </div>
+        </>
+      )}
     </div>
   );
 }
