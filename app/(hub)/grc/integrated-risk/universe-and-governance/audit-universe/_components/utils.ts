@@ -1,7 +1,7 @@
 export const getRiskLevelStyles = (level: string): string => {
   switch (level) {
     case "CRITICAL":
-      return "px-3 py-1.5 bg-[#FFE9E9] text-[#EA0B0B]";
+      return "px-3 py-1.5 bg-[#FFE9E9] text-danger";
     case "HIGH":
       return "px-3 py-1.5 bg-[#FFEDD5] text-[#B45309]";
     case "MEDIUM":
@@ -27,19 +27,19 @@ export const getCoverageStatusConfig = (status: string) => {
         text: "Scheduled",
         className: "inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-full border bg-blue-100 text-blue-800 border-blue-200"
       };
-    case "on-track":
+    case "on track":
       return {
         icon: "CheckCircle2",
         text: "On Track",
         className: "inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-full border bg-green-100 text-green-800 border-green-200"
       };
-    case "due-soon":
+    case "due soon":
       return {
         icon: "CheckCircle2",
         text: "Due Soon",
         className: "inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-full border bg-amber-100 text-amber-800 border-amber-200"
       };
-    case "never-audited":
+    case "Never audited":
       return {
         icon: "CheckCircle2",
         text: "Never Audited",

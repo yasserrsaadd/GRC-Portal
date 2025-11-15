@@ -182,6 +182,22 @@ class S3 implements IS3 {
     const response = await Request.post('/s3/support/send', payload);
     return response.data;
   }
+
+  async getAllAuditUniverse(page: number = 1, limit: number = 10) {
+    const response = await Request.get(`/s3/audit-universe?page=${page}&limit=${limit}`);
+    return response.data;
+  }
+
+  async getOneAuditUniverse(auditUniverseId: string) {
+    const response = await Request.get(`/s3/audit-universe/${auditUniverseId}`);
+    return response.data;
+  }
+
+  async deleteOneAuditUniverse(auditUniverseId: string) {
+    const response = await Request.delete(`/s3/audit-universe/${auditUniverseId}`);
+    return response.data;
+  }
+
 }
 
 export default S3;
