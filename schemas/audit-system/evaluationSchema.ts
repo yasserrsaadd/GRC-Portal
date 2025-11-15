@@ -1,27 +1,46 @@
 
 import { z } from "zod";
 
+export enum IMPLEMENTATION_STATUS_OPTIONS {
+  Implemented = "Implemented",
+  PartiallyImplemented = "Partially Implemented",
+  NotImplemented = "Not Implemented",
+}
+
+export enum EffectivenessEnum {
+  INEFFECTIVE = "Ineffective",
+  PARTIALLY_EFFECTIVE = "Partially Effective",
+  EFFECTIVE = "Effective",
+}
+
+export enum ControlType {
+  PREVENTIVE = "Preventive",
+  DETECTIVE = "Detective",
+  CORRECTIVE = "Corrective",
+  MANUAL = "Manual",
+  AUTOMATED = "Automated",
+  IT_DEPENDENT = "IT-Dependent",
+}
+
+export enum TestingApproach {
+  INQUIRY = "Inquiry",
+  OBSERVATION = "Observation",
+  INSPECTION = "Inspection of Documentation",
+  RE_PERFORMANCE = "Re-performance",
+  DATA_ANALYTICS = "Data Analytics/CAATs",
+}
+
 export const evaluationSchema = z.object({
   control_types: z.array(z.string()),
   control_objectives: z.string(),
   control_frequency: z.string(),
-  test_approaches: z.array(z.string()),
+  test_approaches: z.array(z.nativeEnum(TestingApproach)),
   test_at: z
     .string()
     .refine((s) => !Number.isNaN(Date.parse(s)), { message: "Invalid date string" }),
-  implementaion_status: z.enum([
-    "Implemented",
-    "Pending",
-    "Not Implemented",
-  ]),
-  design_effectiveness: z.enum([
-    "Effective",
-    "Ineffective",
-  ]),
-  operating_effectiveness: z.enum([
-    "Effective",
-    "Ineffective"
-  ]),
+  implementaion_status: z.nativeEnum(IMPLEMENTATION_STATUS_OPTIONS),
+  design_effectiveness: z.nativeEnum(EffectivenessEnum),
+  operating_effectiveness: z.nativeEnum(EffectivenessEnum),
   evaluation: z.string(),
   evidences: z.array(z.instanceof(File)),
   mitigation_strategy_id: z.string(),
