@@ -132,9 +132,9 @@ export function AddEntityDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-3xl max-h-[90vh] overflow-y-auto p-0 bg-[#FFFFFF] dark:bg-[#1e1e1e] border-[#E8E7EA]">
+      <DialogContent className="max-w-3xl max-h-[90vh] overflow-y-auto p-0 bg-background border-border-main">
         {/* Header */}
-        <DialogHeader className="px-6 pt-6 pb-4 border-b border-[#E8E7EA]">
+        <DialogHeader className="px-6 pt-6 pb-4 border-b border-border-main">
           <div className="flex items-center justify-between">
             <DialogTitle className="text-2xl font-bold">
               {editMode ? "Edit Auditable Entity" : "Add Auditable Entity"}
@@ -154,7 +154,7 @@ export function AddEntityDialog({
               placeholder="e.g., Supplier Compliance Process"
               value={entityName}
               onChange={(e) => setEntityName(e.target.value)}
-              className="bg-gray-50 dark:bg-[#1e1e1e] border-[#E8E7EA]"
+              className="bg-background border-border-main"
             />
           </div>
 
@@ -165,10 +165,10 @@ export function AddEntityDialog({
                 Process <span className="text-red-500">*</span>
               </Label>
               <Select value={process} onValueChange={setProcess}>
-                <SelectTrigger id="process" className="bg-gray-50 dark:bg-[#1e1e1e] w-full border-[#E8E7EA]">
+                <SelectTrigger id="process" className="bg-background w-full border-border-main">
                   <SelectValue placeholder="Select..." />
                 </SelectTrigger>
-                <SelectContent className="bg-[#FFFFFF] dark:bg-[#1e1e1e] border-[#E8E7EA]">
+                <SelectContent className="bg-background border-border-main">
                   <SelectItem value="procurement">Procurement</SelectItem>
                   <SelectItem value="finance">Finance</SelectItem>
                   <SelectItem value="hr">Human Resources</SelectItem>
@@ -183,10 +183,10 @@ export function AddEntityDialog({
                 Business Unit <span className="text-red-500">*</span>
               </Label>
               <Select value={businessUnit} onValueChange={setBusinessUnit}>
-                <SelectTrigger id="business-unit" className="bg-gray-50 dark:bg-[#1e1e1e] w-full border-[#E8E7EA]">
+                <SelectTrigger id="business-unit" className="bg-background w-full border-border-main">
                   <SelectValue placeholder="Select..." />
                 </SelectTrigger>
-                <SelectContent  className="bg-[#FFFFFF] dark:bg-[#1e1e1e] border-[#E8E7EA]">
+                <SelectContent  className="bg-background border-border-main">
                   <SelectItem value="operations">Operations</SelectItem>
                   <SelectItem value="finance">Finance</SelectItem>
                   <SelectItem value="supply-chain">Supply Chain</SelectItem>
@@ -204,10 +204,10 @@ export function AddEntityDialog({
                 Location <span className="text-red-500">*</span>
               </Label>
               <Select value={location} onValueChange={setLocation}>
-                <SelectTrigger id="location" className="bg-gray-50 dark:bg-[#1e1e1e] w-full border-[#E8E7EA]">
+                <SelectTrigger id="location" className="bg-background w-full border-border-main">
                   <SelectValue placeholder="Select..." />
                 </SelectTrigger>
-                <SelectContent className="bg-[#FFFFFF] dark:bg-[#1e1e1e] border-[#E8E7EA]">
+                <SelectContent className="bg-background border-border-main">
                   <SelectItem value="Global">Global</SelectItem>
                   <SelectItem value="North America">North America</SelectItem>
                   <SelectItem value="Europe">Europe</SelectItem>
@@ -223,10 +223,10 @@ export function AddEntityDialog({
                 Department <span className="text-red-500">*</span>
               </Label>
               <Select value={department} onValueChange={setDepartment}>
-                <SelectTrigger id="department" className="bg-gray-50 dark:bg-[#1e1e1e] w-full border-[#E8E7EA]">
+                <SelectTrigger id="department" className="bg-background w-full border-border-main">
                   <SelectValue placeholder="Select..." />
                 </SelectTrigger>
-                <SelectContent className="bg-[#FFFFFF] dark:bg-[#1e1e1e] border-[#E8E7EA]">
+                <SelectContent className="bg-background border-border-main">
                   <SelectItem value="Procurement">Procurement</SelectItem>
                   <SelectItem value="Finance">Finance</SelectItem>
                   <SelectItem value="Operations">Operations</SelectItem>
@@ -249,7 +249,7 @@ export function AddEntityDialog({
                 placeholder="e.g., Jane Doe"
                 value={owner}
                 onChange={(e) => setOwner(e.target.value)}
-                className="bg-gray-50 dark:bg-[#1e1e1e] border-[#E8E7EA]"
+                className="bg-background border-border-main"
               />
             </div>
 
@@ -258,10 +258,10 @@ export function AddEntityDialog({
                 Audit Frequency <span className="text-red-500">*</span>
               </Label>
               <Select value={auditFrequency} onValueChange={setAuditFrequency}>
-                <SelectTrigger id="audit-frequency" className="bg-gray-50 dark:bg-[#1e1e1e] w-full border-[#E8E7EA]">
+                <SelectTrigger id="audit-frequency" className="bg-background w-full border-border-main">
                   <SelectValue placeholder="Select..." />
                 </SelectTrigger>
-                <SelectContent className="bg-[#FFFFFF] dark:bg-[#1e1e1e] border-[#E8E7EA]">
+                <SelectContent className="bg-background border-border-main">
                   <SelectItem value="monthly">Monthly</SelectItem>
                   <SelectItem value="quarterly">Quarterly</SelectItem>
                   <SelectItem value="semi-annual">Semi-Annual</SelectItem>
@@ -275,7 +275,7 @@ export function AddEntityDialog({
           {/* Linked Risks */}
           <div className="space-y-3">
             <Label className="text-sm font-medium">
-              Linked Risks <span className="text-red-500">*</span>
+              Linked Risks
             </Label>
             <div className="space-y-2">
               {MOCK_RISKS.map((risk) => {
@@ -287,8 +287,8 @@ export function AddEntityDialog({
                     className={`
                       flex items-center justify-between p-4 rounded-lg border-2 cursor-pointer transition-all
                       ${isSelected
-                        ? "border-teal-500 bg-teal-50"
-                        : "border-gray-200 bg-white hover:border-gray-300"
+                        ? "border-primary bg-active-tabs"
+                        : "border-border-main bg-background hover:border-muted-foreground"
                       }
                     `}
                   >
@@ -297,14 +297,14 @@ export function AddEntityDialog({
                         className={`
                           w-5 h-5 rounded border-2 flex items-center justify-center transition-all
                           ${isSelected
-                            ? "bg-teal-500 border-teal-500"
-                            : "border-gray-300 bg-white"
+                            ? "bg-primary border-primary"
+                            : "border-border-main bg-background"
                           }
                         `}
                       >
                         {isSelected && (
                           <svg
-                            className="w-3 h-3 text-white"
+                            className="w-3 h-3 text-text"
                             fill="none"
                             strokeLinecap="round"
                             strokeLinejoin="round"
@@ -317,10 +317,10 @@ export function AddEntityDialog({
                         )}
                       </div>
                       <div>
-                        <div className="font-semibold text-gray-900">
+                        <div className="font-semibold text-muted-foreground">
                           {risk.id}
                         </div>
-                        <div className="text-sm text-gray-600">{risk.name}</div>
+                        <div className="text-sm text-muted-foreground">{risk.name}</div>
                       </div>
                     </div>
                     <span
@@ -344,11 +344,11 @@ export function AddEntityDialog({
         </div>
 
         {/* Footer */}
-        <div className="px-6 py-4 border-t border-[#E8E7EA] bg-gray-50 dark:bg-[#1e1e1e] flex items-center justify-end gap-3">
+        <div className="px-6 py-4 border-t border-border-main bg-background flex items-center justify-end gap-3">
           <Button
             variant="outline"
             onClick={handleClose}
-            className="px-6 border-[#E8E7EA]"
+            className="px-6 border-border-main"
           >
             Cancel
           </Button>

@@ -250,15 +250,11 @@ export default function AuditUniverse() {
   };
 
   const handleConfigurationSaved = () => {
-    // Reload data from backend or refresh the table
-    console.log('Configuration saved, refreshing audit universe data...');
-    // You can add logic here to refetch data from your API
-    // For now, we'll just force a re-render
     setAuditData([...auditData]);
   };
 
   return (
-    <div className="space-y-6 bg-background rounded-2xl p-5">
+    <div className="space-y-6 bg-background border border-border-main rounded-xl p-5">
       {/* Header */}
       <AuditUniverseHeader onConfigurationSaved={handleConfigurationSaved} />
 
@@ -266,7 +262,7 @@ export default function AuditUniverse() {
       {isLoading && (
         <div className="flex items-center justify-center py-12">
           <div className="text-center">
-            <div className="inline-block h-8 w-8 animate-spin rounded-full border-4 border-solid border-[#07838F] border-r-transparent align-[-0.125em] motion-reduce:animate-[spin_1.5s_linear_infinite]"></div>
+            <div className="inline-block h-8 w-8 animate-spin rounded-full border-4 border-solid border-primary border-r-transparent align-[-0.125em] motion-reduce:animate-[spin_1.5s_linear_infinite]"></div>
             <p className="mt-4 text-sm text-gray-600 dark:text-gray-400">Loading audit universe data...</p>
           </div>
         </div>
