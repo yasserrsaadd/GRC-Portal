@@ -47,7 +47,7 @@ export function AuditUniverseRow({ item, index, onView, onEdit, onDelete }: Audi
           {item.linkedRisks.map((risk, idx) => (
             <Badge
               key={idx}
-              className="px-3 py-1 bg-[#07838F1A] text-[#055091] text-xs font-semibold rounded-md"
+              className="px-3 py-1 bg-accent text-info-active text-xs font-semibold rounded-md"
             >
               {risk}
             </Badge>
@@ -61,8 +61,8 @@ export function AuditUniverseRow({ item, index, onView, onEdit, onDelete }: Audi
           {item.riskLevel}
         </Badge>
       </TableCell>
-      <TableCell className="px-6 py-4 text-sm text-gray-700 font-medium">{item.lastAudit}</TableCell>
-      <TableCell className="px-6 py-4 text-sm text-gray-700 font-medium">{item.nextDue}</TableCell>
+      <TableCell className="px-6 py-4 text-sm text-muted font-medium">{item.lastAudit}</TableCell>
+      <TableCell className="px-6 py-4 text-sm text-muted font-medium">{item.nextDue}</TableCell>
       <TableCell>
         <Badge
           className={`${coverageStatusConfig.className}`}
