@@ -5,115 +5,123 @@ import {
   TableFooter,
   TableHead,
   TableHeader,
-  TableRow
-} from "@/components/ui/table";
+  TableRow,
+} from '@/components/ui/table';
 import { useAlert } from '@/context/alert-context';
 import Requests from '@/lib/api';
-import { Download, Edit, Eye, Plus, Search, Trash } from 'lucide-react';
+import { IRiskResponse } from '@/lib/types/integrated-risk-iro.types';
+import { Check, Download, Edit, Eye, Plus, Search, Trash, X } from 'lucide-react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import type React from 'react';
 import { useEffect, useState } from 'react';
-import { FaArrowUp } from 'react-icons/fa';
+import { PiWarningOctagonLight } from 'react-icons/pi';
 import TableActions from '../auditSystem/tableactions/tableactions';
 import { Button } from '../common';
-import { Spinner } from "../ui/spinner";
+import { Badge } from '../ui/badge';
+import { Spinner } from '../ui/spinner';
 
-type RiskLevel = 'LOW' | 'MEDIUM' | 'HIGH' | 'CRITICAL';
-type RiskAppetite = 'within' | 'review' | 'outside';
-type RiskStatus = 'PENDING' | 'COMPLETE' | 'REVIEW';
-
-interface Risk {
-  id: string;
-  event: string;
-  likelihood: number;
-  impact: number;
-  score: number;
-  level: RiskLevel;
-  appetite: RiskAppetite;
-  owner: string;
-  dueDate: string;
-  status: RiskStatus | string; // fallback for future types
-}
-
-interface LevelColor {
-  bg: string;
-  text: string;
-  border: string;
-}
-
-// const risks: Risk[] = [
-//     {
-//       id: 'IM055',
-//       event: 'Supplier Labor Rights Violation',
-//       likelihood: 1,
-//       impact: 5,
-//       score: 5,
-//       level: 'MEDIUM',
-//       appetite: 'within',
-//       owner: 'Jane Doe; Compliance Manager',
-//       dueDate: '2025-11-15',
-//       status: 'PENDING'
-//     },
-//     {
-//       id: 'IM056',
-//       event: 'Unauthorized User Access Provisioning',
-//       likelihood: 3,
-//       impact: 5,
-//       score: 15,
-//       level: 'HIGH',
-//       appetite: 'review',
-//       owner: 'John Smith; IT Risk Manager',
-//       dueDate: '2025-11-20',
-//       status: 'PENDING'
-//     },
-//     {
-//       id: 'IM057',
-//       event: 'Carbon Emission Reporting Inaccuracy',
-//       likelihood: 5,
-//       impact: 5,
-//       score: 25,
-//       level: 'CRITICAL',
-//       appetite: 'outside',
-//       owner: 'Sarah Lee; Sustainability Lead',
-//       dueDate: '2025-12-01',
-//       status: 'PENDING'
-//     }
-//   ];
-
+const badgeColors = [
+  {
+    level: 'low',
+    bg: 'bg-success-muted/40',
+    text: 'text-success',
+    dot: 'bg-success',
+    icon: <Check className="text-success" />,
+  },
+  {
+    level: 'medium',
+    bg: 'bg-warning-muted/40',
+    text: 'text-warning-muted',
+    dot: 'bg-warning-muted',
+    icon: <Check className="text-success" />,
+  },
+  {
+    level: 'high',
+    bg: 'bg-warning-hover/30',
+    text: 'text-warning',
+    dot: 'bg-warning',
+    icon: <PiWarningOctagonLight className="text-warning text-2xl" />,
+  },
+  {
+    level: 'critical',
+    bg: 'bg-danger-muted/50',
+    text: 'text-danger',
+    dot: 'bg-danger',
+    icon: <X className="text-danger" />,
+  },
+];
 const IroRiskTable = () => {
   const { addAlert } = useAlert();
-
   const [searchTerm, setSearchTerm] = useState<string>('');
+  const router = useRouter();
 
-  const getLevelColor = (level: RiskLevel): LevelColor => {
-    const colors: Record<RiskLevel, LevelColor> = {
-      'LOW': { bg: 'bg-color-danger', text: '', border: '' },
-      'MEDIUM': { bg: 'bg-bg-danger', text: '', border: '' },
-      'HIGH': { bg: 'bg-bg-1', text: '', border: '' },
-      'CRITICAL': { bg: 'bg-bg-1', text: '', border: '' }
-    };
-    return colors[level] || colors['MEDIUM'];
+  const tableActions = (riskId: string) => [
+    {
+      label: (
+        <>
+          <Eye className="text-success" /> View
+        </>
+      ),
+      onClick: () => router.push(`/grc/integrated-risk/iro-assessment/${riskId}?type=view`),
+    },
+    {
+      label: (
+        <>
+          <Edit className="text-primary" /> Edit
+        </>
+      ),
+      onClick: () => router.push(`/grc/integrated-risk/iro-assessment/${riskId}?type=edit`),
+    },
+    {
+      label: (
+        <>
+          <Trash className="text-danger" /> Delete
+        </>
+      ),
+      onClick: () => handleDelete(riskId),
+    },
+  ];
+
+  const handleDelete = async (riskId: string) => {
+    try {
+      // const res: any = await Requests.S3.deleteRisk(riskId);
+
+      // if (res.status === 200) {
+      //   addAlert({
+      //     title: 'Risk deleted successfully',
+      //     type: 'success',
+      //     duration: 5000,
+      //   });
+      // }
+
+      console.log('deleted')
+      getRisks();
+    } catch (error) {
+      addAlert({
+        title: 'Failed to delete risk',
+        type: 'error',
+        duration: 5000,
+      });
+    }
   };
-
 
   // Loading and risks state
   const [loading, setLoading] = useState<boolean>(false);
-  const [risks, setRisks] = useState<any>([]);
-
+  const [risks, setRisks] = useState<IRiskResponse[]>([]);
 
   const getRisks = async () => {
-
     setLoading(true);
     try {
       const res = await Requests.S3.getAllRisks('');
-      console.log("🚀 ~ getRisks ~ res:", res)
+      console.log('🚀 ~ getRisks ~ res:', res);
       if (res) {
         setRisks(res);
       }
     } catch (er) {
       addAlert({
-        title: "An error occurred. Please try again.",
-        type: "error",
+        title: 'An error occurred. Please try again.',
+        type: 'error',
         duration: 5000,
       });
     } finally {
@@ -121,11 +129,9 @@ const IroRiskTable = () => {
     }
   };
 
-
   useEffect(() => {
-    getRisks()
+    getRisks();
   }, []);
-
 
   return (
     <div className="border border-border-strong rounded-lg overflow-hidden shadow-sm">
@@ -147,87 +153,73 @@ const IroRiskTable = () => {
             />
           </div>
 
-          <Link target='_blank' href={`/grc/integrated-risk/iro-assessment/add-risk-form`} className="flex items-center gap-2 px-4 py-2 bg-primary rounded-lg hover:bg-primary/80 text-sm font-medium text-white">
+          <Link
+            href={`/grc/integrated-risk/iro-assessment/add-risk-form`}
+            className="flex items-center gap-2 px-4 py-2 bg-primary rounded-lg hover:bg-primary/80 text-sm font-medium text-white"
+          >
             <Plus className="w-4 h-4" />
             Add Risk
           </Link>
         </div>
       </div>
-      <div className="flex justify-center my-2">
-      {
-        loading && <Spinner />
-      }
-
-      </div>
+      <div className="flex justify-center my-2">{loading && <Spinner />}</div>
       <Table>
         <TableHeader>
           <TableRow>
             <TableHead className="w-[110px]">Risk ID</TableHead>
-            <TableHead>Event</TableHead>
+            <TableHead className="text-center">Event</TableHead>
             <TableHead className="text-center">L</TableHead>
             <TableHead className="text-center">I</TableHead>
             <TableHead className="text-center">Score</TableHead>
-            <TableHead>Risk Level</TableHead>
-            <TableHead>Risk Owner</TableHead>
+            <TableHead className="text-center">Risk Level</TableHead>
+            <TableHead className="text-center">Risk Owner</TableHead>
             <TableHead>Due Date</TableHead>
             <TableHead>Status</TableHead>
             <TableHead className="text-center">Actions</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
-          {risks && risks?.map((risk:any, idx:number) => {
-            const levelColors = getLevelColor(risk.level as RiskLevel);
-            return (
-              <TableRow key={risk.id || idx}>
-                <TableCell className="font-medium">{risk.id}</TableCell>
-                <TableCell>{risk.event}</TableCell>
-                <TableCell className="text-center">{risk.likelihood}</TableCell>
-                <TableCell className="text-center">{risk.impact}</TableCell>
-                <TableCell className="text-center">
-                  <div className="inline-flex items-center gap-1">
-                    <span className="text-lg font-bold">{risk.score}</span>
-                  </div>
-                </TableCell>
-                <TableCell>
-                  <div className="flex items-center gap-2">
-                    <span className={`inline-flex items-center px-2 py-1 rounded text-xs font-medium ${levelColors.bg} ${levelColors.text} border ${levelColors.border}`}>
-                      {risk.level}
-                    </span>
-                    {risk.level === 'LOW' && (
-                      <span className="text-succes text-lg" title="Low risk">&#10003;</span>
-                    )}
-                    {risk.level === 'MEDIUM' && (
-                      <span className="text-warning text-lg" title="Medium risk">&#10003;</span>
-                    )}
-                    {risk.level === 'HIGH' && (
-                      <FaArrowUp className="text-danger" title="High risk" />
-                    )}
-                    {risk.level === 'CRITICAL' && (
-                      <span className="text-danger" title="Critical risk">&#10005;</span>
-                    )}
-                  </div>
-                </TableCell>
-                <TableCell>{risk.owner}</TableCell>
-                <TableCell>
-                  {new Date(risk.dueDate).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: '2-digit' })}
-                </TableCell>
-                <TableCell>
-                  <span className="inline-flex px-2 py-1 rounded text-xs font-medium items-center gap-1">
-                    {risk.level}
-                  </span>
-                </TableCell>
-                <TableCell className="text-center">
-                  <TableActions
-                    actions={[
-                      { label: <><Eye /> View</>, onClick: () => console.log("View", risk.id) },
-                      { label: <><Edit /> Edit</>, onClick: () => console.log("Edit", risk.id) },
-                      { label: <><Trash className="text-danger" /> Delete</>, onClick: () => console.log("Delete", risk.id) }
-                    ]}
-                  />
-                </TableCell>
-              </TableRow>
-            )
-          })}
+          {risks &&
+            risks?.map((risk: IRiskResponse, idx: number) => {
+              return (
+                <TableRow key={risk.code || risk.id || idx}>
+                  <TableCell className="font-medium">{risk?.code}</TableCell>
+                  <TableCell className="max-w-[200px] whitespace-normal break-words text-center">
+                    {risk?.riskTitle}
+                  </TableCell>
+                  <TableCell className="text-center">{risk?.riskLikelihood}</TableCell>
+                  <TableCell className="text-center">{risk?.riskImpact}</TableCell>
+                  <TableCell className="text-center">
+                    <div className="inline-flex items-center gap-1">
+                      <span className="text-lg font-bold">
+                        {risk?.riskScore || '-'}
+                      </span>
+                    </div>
+                  </TableCell>
+                  <TableCell>
+                    <RiskScoreBadge level={risk.riskLevel || 'low'} index={idx} />
+                  </TableCell>
+                  <TableCell>{risk.riskOwner}</TableCell>
+                  <TableCell>
+                    {risk.createdAt ? new Date(risk.createdAt).toLocaleDateString('en-GB', {
+                      day: '2-digit',
+                      month: 'short',
+                      year: '2-digit',
+                    }) : '-'}
+                  </TableCell>
+                  <TableCell>
+                    <Badge
+                      className={`${risk.riskStatus?.toLowerCase() === 'active' ? '!bg-success/30 text-success ' : risk.riskStatus?.toLowerCase() === 'pending' ? '!bg-warning/30 text-warning ' : risk.riskStatus?.toLowerCase() === 'closed' ? '!bg-primary/30 text-primary ' : ''}`}
+                    >
+                      {risk.riskStatus || '-'}
+                    </Badge>
+                  </TableCell>
+                  <TableCell className="text-center">
+                    <TableActions actions={tableActions(risk.id || '')} />
+                  </TableCell>
+                </TableRow>
+              );
+            })}
         </TableBody>
         {risks.length === 0 && (
           <TableFooter>
@@ -242,7 +234,23 @@ const IroRiskTable = () => {
         )}
       </Table>
     </div>
-  )
-}
+  );
+};
 
-export default IroRiskTable
+export default IroRiskTable;
+
+const RiskScoreBadge = ({ level, index }: { level: string; index: number }) => {
+  const color = badgeColors.filter((color) => color.level === level.toLowerCase())[0] || badgeColors[0];
+  return (
+    <div className="flex items-center gap-2 justify-between">
+      <Badge
+        className={`flex items-center gap-2 px-4 py-1.5 rounded-full border-0 text-xs font-semibold uppercase ${color.bg} ${color.text}`}
+        key={index}
+      >
+        <div className={`w-2 h-2 rounded-full ${color.dot}`} />
+        {level}
+      </Badge>
+      <span>{color.icon}</span>
+    </div>
+  );
+};

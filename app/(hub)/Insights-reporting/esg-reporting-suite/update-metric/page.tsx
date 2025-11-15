@@ -124,8 +124,8 @@ export default function UpdateMetricPage() {
       <Card className="border-2 border-border-main bg-background">
         <CardHeader className="pb-4">
           <div className="flex items-center gap-4 border-border-strong border-b-2">
-          <Button variant='outline' size="sm" className="mb-4" onClick={handleCancel }>
-            <ArrowLeft className="h-4 w-4 mr-2" />
+          <Button variant='outline' size="lg" className="mb-4" onClick={handleCancel }>
+            <ArrowLeft className="h-4 w-4" />
           </Button>
           <div className="flex-1">
               <CardTitle className="text-2xl font-bold mb-1">{metric.title}</CardTitle>
@@ -331,13 +331,13 @@ export default function UpdateMetricPage() {
 
             {/* Submit Button */}
             <div className="flex justify-end pt-4 gap-4">
-              <Button type="submit" size="lg" className="gap-2" disabled={isSubmitting}>
-                <CheckCircle className="h-4 w-4" />
-                {isSubmitting ? "Updating..." : "Update Metric"}
-              </Button>
               <Button variant='outline' type="button" size="lg" className="gap-2" onClick={handleCancel}>
                 <XCircle className="h-4 w-4" />
                 Cancel
+              </Button>
+              <Button type="submit" size="lg" className="gap-2" disabled={isSubmitting}>
+                <CheckCircle className="h-4 w-4" />
+                {isSubmitting ? "Updating..." : "Update Metric"}
               </Button>
             </div>
           </form>

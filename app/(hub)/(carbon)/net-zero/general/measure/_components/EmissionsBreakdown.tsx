@@ -149,7 +149,7 @@ export default function EmissionsBreakdownView({
               key={tab.value}
               value={tab.value}
               className="
-                font-bold bg-white flex items-center justify-center 
+                font-bold bg-white flex items-center justify-center
                 border-0 text-base text-muted-foreground rounded-none px-2 py-3
                 data-[state=active]:text-primary data-[state=active]:border-b-2 
                 data-[state=active]:border-primary data-[state=active]:bg-white

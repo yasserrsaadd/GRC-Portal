@@ -1,6 +1,3 @@
-import { format, parseISO } from "date-fns";
-import { CalendarIcon } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
 import { MultiSelect } from "@/components/Multiselect";
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
@@ -24,6 +21,9 @@ import {
 } from "@/components/ui/table";
 import { useAlertActions } from '@/context/alert-context';
 import Requests from "@/lib/api";
+import { format, parseISO } from "date-fns";
+import { CalendarIcon } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
 
 const Details = ({
   topicId,
@@ -87,10 +87,7 @@ const Details = ({
   // Add reviewer to topic
   const addReviewer = async (userId, userName) => {
     try {
-      const response = await Requests.ISSB.addReviewer(topicId, userId);
-      if (response.status !== 200) {
-        throw new Error(`Failed to add reviewer: ${response.statusText}`);
-      }
+      await Requests.ISSB.addReviewer(topicId, userId);
       setSelectedReviewers((prev) => [
         ...prev,
         { value: userId.toString(), label: userName },
@@ -106,10 +103,7 @@ const Details = ({
   // Remove reviewer from topic
   const removeReviewer = async (userId) => {
     try {
-      const response = await Requests.ISSB.removeReviewer(topicId, userId);
-      if (response.status !== 204) {
-        throw new Error(`Failed to remove reviewer: ${response.statusText}`);
-      }
+      await Requests.ISSB.removeReviewer(topicId, userId);
       setSelectedReviewers((prev) =>
         prev.filter((reviewer) => reviewer.value !== userId.toString())
       );
@@ -125,12 +119,7 @@ const Details = ({
   const updateDueDate = async (newDate) => {
     try {
       const formattedDate = format(newDate, "yyyy-MM-dd");
-      const response = await Requests.ISSB.updateDueDate(topicId, formattedDate);
-
-      if (response.status !== 200) {
-        throw new Error(`Failed to update due date: ${response.statusText}`);
-      }
-
+      await Requests.ISSB.updateDueDate(topicId, formattedDate);
       return true;
     } catch (error) {
       console.error("Error updating due date:", error);
@@ -142,12 +131,7 @@ const Details = ({
   // Update double_materiality_uid via API
   const updateDoubleMaterialityUID = async (newUID) => {
     try {
-      const response = await Requests.ISSB.updateDoubleMaterialityUID(topicId, newUID);
-
-      if (response.status !== 200) {
-        throw new Error(`Failed to update UID: ${response.statusText}`);
-      }
-
+      await Requests.ISSB.updateDoubleMaterialityUID(topicId, newUID);
       return true;
     } catch (error) {
       console.error("Error updating UID:", error);
@@ -324,7 +308,7 @@ const Details = ({
   return (
     <div>
       <h2 className="font-medium mb-2">Details</h2>
-      <div className="bg-[#F8F8F8] dark:bg-bg-3 w-full border rounded p-4 overflow-x-auto">
+      <div className="bg-background w-full border border-border-main rounded p-4 overflow-x-auto">
         <Table className="min-w-[1300px] w-full border border-border">
           <TableBody>
             <TableRow className="border-b border-border">
@@ -337,7 +321,7 @@ const Details = ({
                   <SelectTrigger className="w-full">
                     <SelectValue placeholder="Choose a UID" />
                   </SelectTrigger>
-                  <SelectContent className="z-[1000] bg-white dark:bg-bg-3">
+                  <SelectContent className="z-[1000] bg-background">
                     {uidOptions.map((uid) => (
                       <SelectItem key={uid.value} value={uid.value}>
                         {uid.label}
@@ -356,7 +340,7 @@ const Details = ({
                     xbrl_tags.map((tag) => (
                       <span
                         key={tag}
-                        className="bg-[#d8d8d8] text-black dark:text-white text-[10px] px-4 py-1 rounded-full mr-2"
+                        className="bg-[#d8d8d8] text-[10px] px-4 py-1 rounded-full mr-2"
                       >
                         {tag}
                       </span>
@@ -422,7 +406,7 @@ const Details = ({
                         {date ? format(date, "dd/MM/yyyy") : "Select a date"}
                       </Button>
                     </PopoverTrigger>
-                    <PopoverContent className="w-auto p-0 bg-white dark:bg-bg-3" align="start">
+                    <PopoverContent className="w-auto p-0 bg-background" align="start">
                       <Calendar
                         mode="single"
                         selected={date}

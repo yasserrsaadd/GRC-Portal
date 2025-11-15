@@ -32,11 +32,11 @@ export function AuditUniverseTable({ data, onView, onEdit, onDelete }: AuditUniv
   ]
 
   return (
-    <div className="border border-[#E8E7EA] rounded-lg overflow-hidden">
+    <div className="border border-border-main rounded-lg overflow-hidden">
       <Table>
         <TableHeader>
-          <TableRow className="bg-[#f5f4f5] border-[#E8E7EA]">
-            {headerData.map((item, index) => (<TableHead className="font-semibold text-[#433F59]" key={index} >{item}</TableHead>))}
+          <TableRow className="bg-active-overlay px-2 border-border-main">
+            {headerData.map((item, index) => (<TableHead className="font-medium text-muted-foreground" key={index} >{item}</TableHead>))}
           </TableRow>
         </TableHeader>
         <TableBody>

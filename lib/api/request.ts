@@ -92,7 +92,6 @@ function getInstance(
   const originalMethod = descriptor.value;
   
   descriptor.value = async function(...args: any[]) {
-    console.log(envConfig.GATEWAY_URL);
     const config = {
       baseURL: envConfig.GATEWAY_URL || '',
       cacheEnabled: true,

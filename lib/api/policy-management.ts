@@ -9,7 +9,7 @@ export class PolicyManagement {
 
   async getPolicy(policyId: number) {
     const response = await Request.get(`/policy-management/policies/${policyId}`);
-    return response;
+    return response.data?.policy || null;
   }
 
   async createPolicy({title, description, type, category, department, compliance, priority, confidentiality}: {
@@ -54,7 +54,7 @@ export class PolicyManagement {
 
   async getRelease(releaseId: string) {
     const response = await Request.get(`/policy-management/releases/${releaseId}`);
-    return response;
+    return response.data.release;
   }
 
   async submitRelease(releaseId: string) {
@@ -138,8 +138,7 @@ export class PolicyManagement {
 
   // ============= ATTACHMENTS =============
   async addPolicyAttachment(policyId: number, formData: FormData) {
-    const response = await Request.post(`/policy-management/policies/${policyId}/attachments`, formData,
-      { headers: { 'Content-Type': 'multipart/form-data' } });
+    const response = await Request.post(`/policy-management/policies/${policyId}/attachments`, formData);
     return response;
   }
 

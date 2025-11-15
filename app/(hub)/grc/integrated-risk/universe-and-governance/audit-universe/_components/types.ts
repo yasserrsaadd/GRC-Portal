@@ -1,5 +1,6 @@
 export interface AuditEntity {
-  id: string;
+  id: string; // UUID for API operations
+  entityId: string; // Display ID like ENT-001
   entity: string;
   process: string;
   businessUnit: string;
