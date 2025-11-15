@@ -112,7 +112,7 @@ export default function ConfigureFieldsPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-[#1e1e1e] p-8">
+    <div className="bg-background p-8 mt-5 rounded-xl">
       <div className="max-w-5xl mx-auto">
         {/* Header */}
         <div className="flex items-start justify-between mb-6">
