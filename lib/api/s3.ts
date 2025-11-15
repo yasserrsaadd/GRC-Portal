@@ -198,6 +198,15 @@ class S3 implements IS3 {
     return response.data;
   }
 
+  async getAllConfigs(page: number = 1, limit: number = 100) {
+    const response = await Request.get(`/s3/audit-universe/configure-fields?page=${page}&limit=${limit}`);
+    return response.data;
+  }
+
+  async updateConfigField(configFieldId: string, data: { name: string; options: string[]; enabled: boolean }) {
+    const response = await Request.patch(`/s3/audit-universe/configure-fields/${configFieldId}`, data);
+    return response.data;
+  }
 }
 
 export default S3;
