@@ -85,12 +85,13 @@ pipelines:
             - node
             - cypress
           script:
-            - docker load -i portal-ui.tar
-            - docker run -d -p 3000:3000 --name test-app portal-ui
-            - npx wait-on http://localhost:3000 --timeout 60000 --verbose
+            #- docker load -i portal-ui.tar
+            #- docker run -d -p 3000:3000 --name test-app portal-ui
+            #- npx wait-on http://localhost:3000 --timeout 60000 --verbose
+            - echo "Testing STAGING_URL = $STAGING_URL"
             - npm install
             - npx cypress install
-            - npx cypress run 
+            - npx cypress run --browser chrome --env E2E_EMAIL=$E2E_EMAIL,E2E_PASSWORD=$E2E_PASSWORD,STAGING_URL=$STAGING_URL 
           artifacts:
             - cypress/videos/**
             - cypress/screenshots/**

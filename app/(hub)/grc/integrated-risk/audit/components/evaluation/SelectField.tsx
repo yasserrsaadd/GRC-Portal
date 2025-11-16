@@ -1,7 +1,7 @@
 
 /* eslint-disable no-unused-vars */
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import FormField from "./FormField";
+import FormField from "../../../../../../../components/ui/form-field";
 
 type Option = {
   value: string;
@@ -14,7 +14,7 @@ export type SelectFieldProps = {
   options: Option[];
   defaultValue?: string;
   className?: string;
-  onChange?: (value: string) => void;
+  onChange: (value: string) => void;
   value?: string;
   showLabel?: boolean;
 };
@@ -29,15 +29,11 @@ export default function SelectField({
   showLabel = true,
 }: SelectFieldProps) {
   const hasLabels = Array.isArray(options) && options.every((opt) => opt.label && opt.value);
-  
-  // ✅ FIX 1: تحويل "Auto" و strings الفاضية لـ undefined عشان الـ placeholder يظهر
-  const shouldShowPlaceholder = !value || value.trim() === "" || value === "Auto";
-  const displayValue = shouldShowPlaceholder ? undefined : value;
 
   const selectContent = (
     <Select 
-      value={displayValue} 
-      onValueChange={(val) => onChange?.(val || "")}
+      value={value || ""} 
+      onValueChange={(val) => onChange(val)}
     >
       <SelectTrigger className="w-full">
         <SelectValue placeholder={placeholder} />
@@ -45,7 +41,7 @@ export default function SelectField({
       {hasLabels ? (
         <SelectContent className="bg-bg-2">
           {options.map((opt) => (
-            <SelectItem key={opt.value} value={opt.value}>
+            <SelectItem key={opt.value} value={opt.value} textValue={opt.label}>
               {opt.label}
             </SelectItem>
           ))}
@@ -63,7 +59,7 @@ export default function SelectField({
   }
 
   return (
-    <FormField label={label ?? ""} className={className}>
+    <FormField label={label ?? ""} classNames={{container: className}}>
       {selectContent}
     </FormField>
   );

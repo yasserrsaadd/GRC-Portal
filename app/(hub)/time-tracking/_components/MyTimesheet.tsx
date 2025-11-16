@@ -5,7 +5,9 @@ import { useAlert } from '@/context/alert-context';
 import { useTimeTracking } from '@/context/TimeTrackingContext';
 import Requests from '@/lib/api';
 import type { TimesheetEntry, TimesheetResponse } from '@/lib/types/timetracking.types';
+import { Settings } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import ManageLogsDialog from './ManageLogsDialog';
 
 function MyTimesheet() {
   const { addAlert } = useAlert();
@@ -15,6 +17,7 @@ function MyTimesheet() {
   const [timesheetData, setTimesheetData] = useState<TimesheetEntry[]>([]);
   const [currentWeek, setCurrentWeek] = useState('');
   const [weekDates, setWeekDates] = useState<string[]>([]);
+  const [isManageLogsOpen, setIsManageLogsOpen] = useState(false);
 
   useEffect(() => {
     fetchTimesheetData();
@@ -314,7 +317,15 @@ function MyTimesheet() {
         </div>
       )}
 
-      <div className="flex justify-end mt-6">
+      <div className="flex justify-between mt-6">
+        <Button
+          onClick={() => setIsManageLogsOpen(true)}
+          className="bg-primary hover:bg-primary/90 duration-300 transition-all hover:translate-y-0.5 disabled:opacity-50 disabled:cursor-not-allowed dark:text-white"
+        >
+          <Settings />
+          Manage Entries
+        </Button>
+
         <Button
           onClick={handleSubmitWeek}
           disabled={isSubmitting || timesheetData.length === 0}
@@ -323,6 +334,17 @@ function MyTimesheet() {
           {isSubmitting ? 'Submitting...' : 'Submit Week'}
         </Button>
       </div>
+
+      <ManageLogsDialog
+        open={isManageLogsOpen}
+        onOpenChange={setIsManageLogsOpen}
+        weekDates={weekDates}
+        timesheetData={timesheetData}
+        onRefresh={() => {
+          triggerRefresh();
+          fetchTimesheetData();
+        }}
+      />
     </div>
   );
 }

@@ -109,7 +109,7 @@ function LogTimeEntry() {
     setIsSubmitting(true);
 
     const submissionData: EntryData = {
-      date: formData.date.toISOString(),
+      date: format(formData.date, 'yyyy-MM-dd'),
       activity_type: activityTypes.find((act) => act.id === formData.activity_type)?.name || '',
       engagement: formData.engagement,
       hours_worked: parseFloat(formData.hours_worked) || 0.0,
