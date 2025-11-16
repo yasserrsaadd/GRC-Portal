@@ -1,8 +1,8 @@
 import {
-    Accordion,
-    AccordionContent,
-    AccordionItem,
-    AccordionTrigger,
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
 } from "@/components/ui/accordion";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -21,22 +21,22 @@ const CapacityPlanning = () => {
       [field]: value,
     });
   };
-    return (
-        <div>
-            <Accordion
-                type="single"
-                collapsible
-                className="w-full border-2 border-border-muted rounded-lg px-2"
-                defaultValue="item-1"
-            >
-                <AccordionItem value="item-1">
-                    <AccordionTrigger className='mb-3'>
-                        <div className='flex items-center gap-2'>
-                        <AiOutlineBarChart size={20} />
-                        Capacity Planning
-                        </div>
-                        </AccordionTrigger>
-                    <AccordionContent className="flex flex-col gap-4 text-balance p-2">
+  return (
+    <div>
+      <Accordion
+        type="single"
+        collapsible
+        className="w-full border-2 border-border-muted rounded-lg px-2"
+        defaultValue="item-1"
+      >
+        <AccordionItem value="item-1">
+          <AccordionTrigger className='mb-3'>
+            <div className='flex items-center gap-2'>
+              <AiOutlineBarChart size={20} />
+              Capacity Planning
+            </div>
+          </AccordionTrigger>
+          <AccordionContent className="flex flex-col gap-4 text-balance p-2">
 
                         <div className="w-full rounded-lg">
                             <div className="grid grid-cols-1 lg:grid-cols-6 gap-4 mb-4">
@@ -154,14 +154,14 @@ const CapacityPlanning = () => {
 
                                 </SimpleModal>
                             </div> */}
-                        </div>
+            </div>
 
-                    </AccordionContent>
-                </AccordionItem>
+          </AccordionContent>
+        </AccordionItem>
 
-            </Accordion>
-        </div>
-    )
+      </Accordion>
+    </div>
+  )
 }
 
 export default CapacityPlanning

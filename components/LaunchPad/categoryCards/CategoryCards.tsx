@@ -8,7 +8,7 @@ const cards = [
       icon: <LuShieldCheck />,
       title: "GRC",
       subtitle: "Governance, Risk & Compliance",
-      modules: "6 modules",
+      modules: "9 modules",
       bgColor: "bg-primary/5 hover:bg-primary/10",
       borderColor: "border-primary",
       textColor: "text-primary"
@@ -17,7 +17,7 @@ const cards = [
       icon: <FiGlobe />,
       title: "Sustainability",
       subtitle: "ESG reporting & performance",
-      modules: "10 modules",
+      modules: "9 modules",
       bgColor: "bg-success/5 hover:bg-success/10",
       borderColor: "border-success",
       textColor: "text-success"
@@ -26,7 +26,7 @@ const cards = [
       icon: <SlLayers />,
       title: "Supply & Resilience",
       subtitle: "Continuity & supply chain",
-      modules: "4 modules",
+      modules: "2 modules",
       bgColor: "bg-warning/5 hover:bg-warning/10",
       borderColor: "border-warning",
       textColor: "text-warning"

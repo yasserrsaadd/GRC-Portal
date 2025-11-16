@@ -1,9 +1,9 @@
-import ClientPage from "./ClientPage";
+import RiskForm from '../_components/riskForm';
 
 export default function AddFormsIROAssessmentPage() {
   return (
     <>
-     <ClientPage />
+      <RiskForm mode="add" riskId="add-risk-form" />
     </>
-  )
+  );
 }
