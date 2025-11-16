@@ -170,12 +170,12 @@ export function EntityDetailsDialog({
             >
               ✏️ Edit
             </Button>
-            <Button
+            {/* <Button
               onClick={onCreateAudit}
               className="px-6 bg-primary hover:bg-primary-hover text-primary-foreground"
             >
               📋 Create Audit
-            </Button>
+            </Button> */}
           </div>
         </div>
       </DialogContent>
