@@ -70,11 +70,11 @@
   /* ──────────────────────────────────────────────────────────────────────
      CARD & SURFACE COLORS
   ────────────────────────────────────────────────────────────────────── */
-  --card: oklch(1 0 0);                          /* Card background */
-  --card-foreground: oklch(0.15 0 0);            /* Card text */
+  --card: oklch(1 0 0);                          
+  --card-foreground: oklch(0.15 0 0);            
   
-  --popover: oklch(1 0 0);                       /* Popover/dropdown background */
-  --popover-foreground: oklch(0.15 0 0);         /* Popover text */
+  --popover: oklch(1 0 0);                       
+  --popover-foreground: oklch(0.15 0 0);         
 
   /* ──────────────────────────────────────────────────────────────────────
      TEXT - High contrast for readability
@@ -94,8 +94,8 @@
   --border-muted: hsl(155 24% 93%);     /* Subtle borders */
   --border-strong: hsl(165 8% 70%);     /* Emphasized borders */
 
-    --input: oklch(0.90 0.003 300);                /* Input border - light gray */
-  --ring: oklch(0.55 0.15 196.03);               /* Focus ring - primary color */
+  --input: oklch(0.90 0.003 300);             
+  --ring: oklch(0.55 0.15 196.03);              
   /* ──────────────────────────────────────────────────────────────────────
      BRAND COLORS - Primary identity
      Contrast on --bg-3: ~5.2:1 (WCAG AA ✓)
@@ -234,8 +234,6 @@
   --bg: var(--bg-3);
   --bg-light: var(--bg-4);
   --bg-lighter: var(--bg-5);
-
-  --popover: oklch(0.22 0.03 196.03);       /* Popover/dropdown background */
 
   /* ──────────────────────────────────────────────────────────────────────
      TEXT - Light text on dark bg
@@ -405,18 +403,17 @@
     Usage: bg-bg-gray
   ────────────────────────────────────────────────────────────────────── */
   --color-bg-gray: hsl(var(--background-gray));
-  --color-card: var(--card);
+  /* --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
   
   --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
+  --color-popover-foreground: var(--popover-foreground); */
 
   /* ──────────────────────────────────────────────────────────────────────
      CUSTOM TEXT COLORS
      Usage: text-text, text-text-muted, etc.
   ────────────────────────────────────────────────────────────────────── */
   --color-foreground: var(--foreground);
-  --color-text: var(--text);
   --color-text-muted: var(--text-muted);
   --color-text-subtle: var(--text-subtle);
   
@@ -434,7 +431,7 @@
   --color-border-subtle: var(--border-subtle);
   
   /* Set default border color for Tailwind's border utilities */
-  --border-color: var(--border);
+  /* --border-color: var(--border); */
 
   /* ──────────────────────────────────────────────────────────────────────
      INPUT FIELD COLORS
