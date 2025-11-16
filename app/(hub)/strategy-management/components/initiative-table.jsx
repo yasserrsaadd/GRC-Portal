@@ -170,7 +170,7 @@ export default function InitiativeTable() {
           <Button
             variant="ghost"
             size="icon"
-            onClick={() => router.push(`/hub/strategy-management/details?id=${encodeURIComponent(row.id || row.name)}`)}
+            onClick={() => router.push(`/strategy-management/details?id=${encodeURIComponent(row.id || row.name)}`)}
           >
             <GrView size={20} />
           </Button>
