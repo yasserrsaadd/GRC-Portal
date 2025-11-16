@@ -136,19 +136,6 @@ export default function CollectView() {
               )}
             </p>
           </TabsTrigger>
-
-          <TabsTrigger
-            value="Transportation-and-distribution"
-            className={`text-lg mx-auto
-              ${activeTab == "Transportation-and-distribution"
-                ? "text-primary font-bold rounded-none border-b-primary"
-                : " border-none"
-              } 
-              py-3 font-semibold hover:bg-transparent hover:opacity-100 mx-4
-              data-[state=active]:shadow-none data-[state=active]:bg-transparent`} 
-          >
-            {t("Transportation and Distribution")}{" "}
-          </TabsTrigger>
         </TabsList>
 
         <TabsContent value="manual-input">
@@ -184,9 +171,6 @@ export default function CollectView() {
 
         <TabsContent value="AIDataDriven">
           <AIDataDrivenTab activeTab={activeTab || ""} />
-        </TabsContent>
-        <TabsContent value="Transportation-and-distribution">
-          <TransportationAndDestribution />
         </TabsContent>
       </Tabs>
     </div>

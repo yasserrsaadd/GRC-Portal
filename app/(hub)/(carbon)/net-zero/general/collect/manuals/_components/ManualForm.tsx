@@ -161,6 +161,7 @@ export default function ManualForm({
 
   const [isPayloadModalOpen, setIsPayloadModalOpen] = useState(false);
   const [isQuantityModalOpen, setIsQuantityModalOpen] = useState(false);
+  const [selectedEmissionFactorId, setSelectedEmissionFactorId] = useState<string | null>("");
 
   const getAssetsData = () => {
     return companyAssets;
@@ -258,7 +259,7 @@ export default function ManualForm({
     }
   };
 
-  const getEmissionSources = async (companyId: number) => {
+  const getEmissionSources = async (companyId: number | string) => {
     setSelectedEmissions("");
     setCompanyAssetsLoad(true);
     setInputValues({});
@@ -383,6 +384,13 @@ export default function ManualForm({
         );
         return entries.length > 1 ? `${entries.join(" || ")}` : `${entries[0]}`;
       });
+
+      if (dataByUOM.length > 0) {
+        setSelectedEmissionFactorId(dataByUOM[0].id); // Store the ID
+      } else {
+        setSelectedEmissionFactorId(null);
+      }
+
     }
   };
 
@@ -391,6 +399,10 @@ export default function ManualForm({
       processDepartmentProjects();
     }
   }, [companyAssets, departments]); 
+
+  useEffect(() => {
+    setSelectedEmissionFactorId(null);
+  }, [selectedEmissions, selectedActivity, selectedEFactors]);
 
   useEffect(() => {
     if (emissionSourceData) {
@@ -459,6 +471,13 @@ export default function ManualForm({
   });
 
   const handledFormSubmit = async (value: FormValues) => {
+    
+    if (!selectedEmissionFactorId) {
+      toast.error("Could not determine Emission Factor ID. Please re-select UOM.");
+      setSubmitLoading(false);
+      return;
+    }
+
     try {
       setSubmitLoading(true);
 
@@ -487,11 +506,12 @@ export default function ManualForm({
             : Number(value.reportingYear),
         additionalPayload: additionalPayloadData || {},
         file: value.file || [],
-        evidenceFiles: value.file || [], // <-- Add this line
+        evidenceFiles: value.file || [],
         source_physical: value.source_physical,
         source_service: value.source_service,
         location_specificity: value.location_specificity,
         actual_data: value.actual_data,
+        emission_factor_id: selectedEmissionFactorId,
       };
 
       const result = await submitManualForm(formValues);
@@ -528,6 +548,7 @@ export default function ManualForm({
     setEndDateValue(undefined);
     setSelected("");
     SetQuantity(null);
+    setSelectedEmissionFactorId(null);
   };
 
   const handleInputChange = (key: string, value: any, section: string) => {
@@ -1220,8 +1241,8 @@ export default function ManualForm({
                               ?.filter((item: any) => item.location)
                               .map((item: any) => (
                                 <SelectItem
-                                  key={item.location}
-                                  value={item.location}
+                                  key={item.id}
+                                  value={item.id}
                                 >
                                   {item.location}
                                 </SelectItem>
@@ -1261,8 +1282,8 @@ export default function ManualForm({
                               ?.filter((item: any) => item.source)
                               .map((item: any) => (
                                 <SelectItem
-                                  key={item.source}
-                                  value={item.source}
+                                  key={item.id}
+                                  value={item.id}
                                 >
                                   {item.source}
                                 </SelectItem>
@@ -1302,8 +1323,8 @@ export default function ManualForm({
                               ?.filter((item: any) => item.source)
                               .map((item: any) => (
                                 <SelectItem
-                                  key={item.source}
-                                  value={item.source}
+                                  key={item.id}
+                                  value={item.id}
                                 >
                                   {item.source}
                                 </SelectItem>
