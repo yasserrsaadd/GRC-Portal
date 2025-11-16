@@ -1,3 +1,5 @@
+'use client';
+
 import { governance } from '@/data/DueDiligence';
 import Criterion from './Criterion';
 import PRIAlignment from './PRIAlignment';
@@ -11,7 +13,7 @@ function Governance() {
       </div>
 
       <div className="mt-5">
-        {governance.topics.map((item,i) => (
+        {governance.topics.map((item, i) => (
           <div key={i}>
             <div className="mt-5 text-start">
               <h3 className="font-bold text-lg">{item.title}</h3>
@@ -21,7 +23,7 @@ function Governance() {
             </div>
 
             <div className="border border-subtle rounded-md p-4 mt-4">
-              {item.criteria.map((cer,i) => (
+              {item.criteria.map((cer, i) => (
                 <div key={i} className='rounded-md overflow-x-auto border border-subtle mb-5'>
                   <table className="w-[1700px] text-start">
                     <thead className="bg-bg-4 dark:bg-bg-2 border-b border-subtle">

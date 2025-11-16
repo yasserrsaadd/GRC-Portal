@@ -1,3 +1,5 @@
+'use client';
+
 import { Button } from '@/components/common';
 import InsightsProgress from './InsightsProgress';
 
@@ -40,14 +42,12 @@ function AiInsights() {
         {BOARD.map((card, i) => (
           <div
             key={i}
-            className={`p-4 text-center flex flex-col gap-2 ${
-              i !== 0 ? 'border-l border-subtle' : ''
-            } ${i === 0 || i === 1 || i === 2 ? 'border-b border-subtle md:border-b-0' : ''}`}
+            className={`p-4 text-center flex flex-col gap-2 ${i !== 0 ? 'border-l border-subtle' : ''
+              } ${i === 0 || i === 1 || i === 2 ? 'border-b border-subtle md:border-b-0' : ''}`}
           >
             <p className="font-semibold text-[18px]">{card.label}</p>
             <span
-              className={`font-medium text-3xl ${
-                card.label === 'Total Analyses'
+              className={`font-medium text-3xl ${card.label === 'Total Analyses'
                   ? 'text-info'
                   : card.label === 'Total Value Identified'
                     ? 'text-[#34C759]'
@@ -56,7 +56,7 @@ function AiInsights() {
                       : card.label === 'Completed'
                         ? 'text-danger'
                         : ''
-              }`}
+                }`}
             >
               {card.value}
             </span>
