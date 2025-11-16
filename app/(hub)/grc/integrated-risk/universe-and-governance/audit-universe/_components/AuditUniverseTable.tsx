@@ -8,28 +8,34 @@ import {
 import { AuditUniverseRow } from "./AuditUniverseRow";
 import type { AuditEntity } from "./types";
 
+interface ConfigField {
+  id: string;
+  name: string;
+  enabled: boolean;
+}
+
 interface AuditUniverseTableProps {
   data: AuditEntity[];
+  configFields: ConfigField[];
   onView?: (entity: AuditEntity) => void;
   onEdit?: (entity: AuditEntity) => void;
   onDelete?: (entity: AuditEntity) => void;
 }
 
-export function AuditUniverseTable({ data, onView, onEdit, onDelete }: AuditUniverseTableProps) {
+export function AuditUniverseTable({ data, configFields, onView, onEdit, onDelete }: AuditUniverseTableProps) {
 
+  // Build header data dynamically
   const headerData = [
     "ENTITY ID",
     "AUDITABLE ENTITY",
-    "PROCESS",
-    "BUSINESS UNIT",
-    "LOCATION",
+    ...configFields.map(field => field.name.toUpperCase()),
     "LINKED RISKS",
     "RISK LEVEL",
     "LAST AUDIT",
     "NEXT DUE",
     "COVERAGE STATUS",
     "ACTIONS",
-  ]
+  ];
 
   return (
     <div className="border border-border-main rounded-lg overflow-hidden">
@@ -45,6 +51,7 @@ export function AuditUniverseTable({ data, onView, onEdit, onDelete }: AuditUniv
               key={`${item.id}-${index}`}
               item={item}
               index={index}
+              configFields={configFields}
               onView={onView}
               onEdit={onEdit}
               onDelete={onDelete}

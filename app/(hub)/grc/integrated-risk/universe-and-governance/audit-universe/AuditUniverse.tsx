@@ -35,11 +35,8 @@ export default function AuditUniverse() {
   const [riskLevelFilter, setRiskLevelFilter] = useState("all");
   const [coverageStatusFilter, setCoverageStatusFilter] = useState("all");
 
-  // Advanced filters
-  const [processFilter, setProcessFilter] = useState("all");
-  const [businessUnitFilter, setBusinessUnitFilter] = useState("all");
-  const [locationFilter, setLocationFilter] = useState("all");
-  const [departmentFilter, setDepartmentFilter] = useState("all");
+  // Advanced filters - dynamic based on config fields
+  const [advancedFilters, setAdvancedFilters] = useState<Record<string, string>>({});
 
   // Dialog states
   const [isAddDialogOpen, setIsAddDialogOpen] = useState(false);
@@ -51,6 +48,20 @@ export default function AuditUniverse() {
   // Pagination state
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(10);
+
+  // Config fields state
+  const [configFields, setConfigFields] = useState<Array<{ id: string; name: string; enabled: boolean; options: string[] }>>([]);
+
+  // Fetch configuration fields
+  const fetchConfigFields = async () => {
+    try {
+      const response = await Requests.S3.getAllConfigs();
+      const enabledFields = response.data.filter((field: any) => field.enabled);
+      setConfigFields(enabledFields);
+    } catch (error) {
+      console.error('Error fetching config fields:', error);
+    }
+  };
 
   // Fetch audit universe data
   const fetchAuditUniverse = async () => {
@@ -64,10 +75,12 @@ export default function AuditUniverse() {
         id: item.id, // UUID for API operations
         entityId: item.entityId, // Display ID like ENT-001
         entity: item.entityName,
-        process: item.configuredFields?.process || '-',
-        businessUnit: item.configuredFields?.businessUnit || '-',
-        location: item.configuredFields?.location || '-',
-        department: item.configuredFields?.department || undefined,
+        configuredFields: item.configuredFields || {}, // Store all configured fields
+        // Keep backward compatibility
+        process: item.configuredFields?.Process || '-',
+        businessUnit: item.configuredFields?.['Business Unit'] || '-',
+        location: item.configuredFields?.Location || '-',
+        department: item.configuredFields?.Department || undefined,
         linkedRisks: item.linkedRisks || [],
         riskLevel: item.riskLevel || 'MEDIUM',
         lastAudit: item.lastAudit || '-',
@@ -95,6 +108,7 @@ export default function AuditUniverse() {
 
   // Fetch audit universe data on mount
   useEffect(() => {
+    fetchConfigFields();
     fetchAuditUniverse();
   }, [currentPage, itemsPerPage]);
 
@@ -115,24 +129,25 @@ export default function AuditUniverse() {
       // Coverage status filter
       const matchesCoverageStatus = coverageStatusFilter === "all" || item.coverageStatus === coverageStatusFilter;
 
-      // Advanced filters
-      const matchesProcess = processFilter === "all" || item.process === processFilter;
-      const matchesBusinessUnit = businessUnitFilter === "all" || item.businessUnit === businessUnitFilter;
-      const matchesLocation = locationFilter === "all" || item.location === locationFilter;
-      const matchesDepartment = departmentFilter === "all" || item.department === departmentFilter;
+      // Advanced filters - check configuredFields dynamically
+      const matchesAdvancedFilters = Object.entries(advancedFilters).every(([fieldName, filterValue]) => {
+        if (filterValue === "all") return true;
+        return item.configuredFields?.[fieldName] === filterValue;
+      });
 
-      return matchesSearch && matchesRiskLevel && matchesCoverageStatus &&
-        matchesProcess && matchesBusinessUnit && matchesLocation && matchesDepartment;
+      return matchesSearch && matchesRiskLevel && matchesCoverageStatus && matchesAdvancedFilters;
     });
-  }, [auditData, searchQuery, riskLevelFilter, coverageStatusFilter, processFilter, businessUnitFilter, locationFilter, departmentFilter]);
+  }, [auditData, searchQuery, riskLevelFilter, coverageStatusFilter, advancedFilters]);
 
-  // Calculate display indices
+  // Calculate display indices and paginated data
   const startIndex = (currentPage - 1) * itemsPerPage;
   const endIndex = startIndex + itemsPerPage;
+  const paginatedData = filteredData.slice(startIndex, endIndex);
+  const totalFilteredPages = Math.ceil(filteredData.length / itemsPerPage);
 
   // Handle page change
   const handlePageChange = (page: number) => {
-    if (page >= 1 && page <= totalPages) {
+    if (page >= 1 && page <= totalFilteredPages) {
       setCurrentPage(page);
     }
   };
@@ -159,8 +174,8 @@ export default function AuditUniverse() {
   };
 
   const handleExport = () => {
-    // Export filtered data to Excel
-    exportToExcel(auditData, 'Audit_Universe_Export');
+    // Export filtered data to Excel with dynamic config fields
+    exportToExcel(auditData, configFields, 'Audit_Universe_Export');
   };
 
   const handleAddEntity = () => {
@@ -192,79 +207,39 @@ export default function AuditUniverse() {
     }
   };
 
-  const handleSaveEntity = (entity: any) => {
-    // Generate a new ID
-    const newId = `AE${String(auditData.length + 1).padStart(3, '0')}`;
-
-    // Determine risk level based on selected risks (you can customize this logic)
-    const riskLevel: AuditEntity['riskLevel'] = entity.linkedRisks.includes('IM055') || entity.linkedRisks.includes('IM056')
-      ? 'CRITICAL'
-      : entity.linkedRisks.includes('IM058') || entity.linkedRisks.includes('IM059')
-        ? 'HIGH'
-        : 'MEDIUM';
-
-    // Calculate next due date based on audit frequency
-    const getNextDueDate = (frequency: string) => {
-      const today = new Date();
-      switch (frequency) {
-        case 'monthly': return new Date(today.setMonth(today.getMonth() + 1)).toISOString().split('T')[0];
-        case 'quarterly': return new Date(today.setMonth(today.getMonth() + 3)).toISOString().split('T')[0];
-        case 'semi-annual': return new Date(today.setMonth(today.getMonth() + 6)).toISOString().split('T')[0];
-        case 'annual': return new Date(today.setFullYear(today.getFullYear() + 1)).toISOString().split('T')[0];
-        case 'biennial': return new Date(today.setFullYear(today.getFullYear() + 2)).toISOString().split('T')[0];
-        default: return new Date(today.setMonth(today.getMonth() + 3)).toISOString().split('T')[0];
-      }
-    };
-
-    // Create new audit entity
-    const newEntity: AuditEntity = {
-      id: newId,
-      entityId: newId, // Same as id for now, will be set by backend
-      entity: entity.entityName,
-      process: entity.process,
-      businessUnit: entity.businessUnit,
-      location: entity.location,
-      linkedRisks: entity.linkedRisks,
-      riskLevel: riskLevel,
-      lastAudit: '-',
-      nextDue: getNextDueDate(entity.auditFrequency),
-      coverageStatus: 'never-audited'
-    };
-
-    // Add to end of data
-    setAuditData(prev => [...prev, newEntity]);
-
-    // Go to last page to see the new entity
-    const newTotalPages = Math.ceil((auditData.length + 1) / itemsPerPage);
-    setCurrentPage(newTotalPages);
+  const handleSaveEntity = async (entity: any) => {
+    // Refresh data from API to get the newly created entity
+    await fetchAuditUniverse();
   };
 
-  const handleUpdateEntity = (entity: any) => {
-    // Determine risk level based on selected risks
-    const riskLevel: AuditEntity['riskLevel'] = entity.linkedRisks.includes('IM055') || entity.linkedRisks.includes('IM056')
-      ? 'CRITICAL'
-      : entity.linkedRisks.includes('IM058') || entity.linkedRisks.includes('IM059')
-        ? 'HIGH'
-        : 'MEDIUM';
-
+  const handleUpdateEntity = (updatedData: any) => {
     // Update the entity in the data
     setAuditData(prev => prev.map(item =>
-      item.id === entity.id
+      item.id === updatedData.id
         ? {
           ...item,
-          entity: entity.entityName,
-          process: entity.process,
-          businessUnit: entity.businessUnit,
-          location: entity.location,
-          linkedRisks: entity.linkedRisks,
-          riskLevel: riskLevel,
+          // Update only changed fields
+          ...(updatedData.entityName && { entity: updatedData.entityName }),
+          ...(updatedData.configuredFields && {
+            configuredFields: updatedData.configuredFields,
+            // Also update individual fields for backward compatibility
+            process: updatedData.configuredFields['Process'] || item.process,
+            businessUnit: updatedData.configuredFields['Business Unit'] || item.businessUnit,
+            location: updatedData.configuredFields['Location'] || item.location,
+            department: updatedData.configuredFields['Department'] || item.department,
+          }),
+          ...(updatedData.linkedRisks && { linkedRisks: updatedData.linkedRisks }),
         }
         : item
     ));
+
+    // Refresh data from API to get updated values
+    fetchAuditUniverse();
   };
 
   const handleConfigurationSaved = () => {
-    setAuditData([...auditData]);
+    fetchConfigFields();
+    fetchAuditUniverse();
   };
 
   return (
@@ -309,19 +284,13 @@ export default function AuditUniverse() {
           <AdvancedFiltersDialog
             open={isAdvancedFiltersOpen}
             onOpenChange={setIsAdvancedFiltersOpen}
-            processFilter={processFilter}
-            onProcessChange={setProcessFilter}
-            businessUnitFilter={businessUnitFilter}
-            onBusinessUnitChange={setBusinessUnitFilter}
-            locationFilter={locationFilter}
-            onLocationChange={setLocationFilter}
-            departmentFilter={departmentFilter}
-            onDepartmentChange={setDepartmentFilter}
+            configFields={configFields}
+            filters={advancedFilters}
+            onFilterChange={(fieldName, value) => {
+              setAdvancedFilters(prev => ({ ...prev, [fieldName]: value }));
+            }}
             onClearFilters={() => {
-              setProcessFilter("all");
-              setBusinessUnitFilter("all");
-              setLocationFilter("all");
-              setDepartmentFilter("all");
+              setAdvancedFilters({});
             }}
             onApplyFilters={() => {
               setCurrentPage(1);
@@ -336,6 +305,7 @@ export default function AuditUniverse() {
             onUpdateEntity={handleUpdateEntity}
             editMode={isEditMode}
             entityToEdit={selectedEntity}
+            totalEntities={totalItems}
           />
 
           {/* Entity Details Dialog */}
@@ -370,7 +340,8 @@ export default function AuditUniverse() {
             </div>
           ) : (
             <AuditUniverseTable
-              data={auditData}
+              data={paginatedData}
+              configFields={configFields}
               onView={handleViewEntity}
               onEdit={handleEditEntity}
               onDelete={handleDeleteEntity}
@@ -379,10 +350,10 @@ export default function AuditUniverse() {
 
           <AuditUniversePagination
             currentPage={currentPage}
-            totalPages={totalPages}
+            totalPages={totalFilteredPages}
             startIndex={startIndex}
-            endIndex={endIndex}
-            totalItems={totalItems}
+            endIndex={Math.min(endIndex, filteredData.length)}
+            totalItems={filteredData.length}
             itemsPerPage={itemsPerPage}
             onPageChange={handlePageChange}
             onItemsPerPageChange={handleItemsPerPageChange}

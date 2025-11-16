@@ -67,31 +67,46 @@ export function EntityDetailsDialog({
               Classification
             </h3>
             <div className="space-y-3">
-              <div className="flex justify-between items-center">
-                <span className="text-sm font-medium text-muted-foreground">Process</span>
-                <span className="text-sm text-muted-foreground">
-                  {entity.process}
-                </span>
-              </div>
-              <div className="flex justify-between items-center">
-                <span className="text-sm font-medium text-muted-foreground">Business Unit</span>
-                <span className="text-sm  text-muted-foreground">
-                  {entity.businessUnit}
-                </span>
-              </div>
-              <div className="flex justify-between items-center">
-                <span className="text-sm font-medium text-muted-foreground">Location</span>
-                <span className="text-sm text-muted-foreground">
-                  {entity.location}
-                </span>
-              </div>
-              {entity.department && (
-                <div className="flex justify-between items-center">
-                  <span className="text-sm font-medium text-muted-foreground">Department</span>
-                  <span className="text-sm text-muted-foreground">
-                    {entity.department}
-                  </span>
-                </div>
+              {/* Display dynamic configured fields if available */}
+              {entity.configuredFields && Object.keys(entity.configuredFields).length > 0 ? (
+                Object.entries(entity.configuredFields).map(([fieldName, fieldValue]) => (
+                  <div key={fieldName} className="flex justify-between items-center">
+                    <span className="text-sm font-medium text-muted-foreground">{fieldName}</span>
+                    <span className="text-sm text-muted-foreground">
+                      {fieldValue || 'N/A'}
+                    </span>
+                  </div>
+                ))
+              ) : (
+                // Fallback to static fields if configuredFields not available
+                <>
+                  <div className="flex justify-between items-center">
+                    <span className="text-sm font-medium text-muted-foreground">Process</span>
+                    <span className="text-sm text-muted-foreground">
+                      {entity.process}
+                    </span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-sm font-medium text-muted-foreground">Business Unit</span>
+                    <span className="text-sm  text-muted-foreground">
+                      {entity.businessUnit}
+                    </span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-sm font-medium text-muted-foreground">Location</span>
+                    <span className="text-sm text-muted-foreground">
+                      {entity.location}
+                    </span>
+                  </div>
+                  {entity.department && (
+                    <div className="flex justify-between items-center">
+                      <span className="text-sm font-medium text-muted-foreground">Department</span>
+                      <span className="text-sm text-muted-foreground">
+                        {entity.department}
+                      </span>
+                    </div>
+                  )}
+                </>
               )}
             </div>
           </div>

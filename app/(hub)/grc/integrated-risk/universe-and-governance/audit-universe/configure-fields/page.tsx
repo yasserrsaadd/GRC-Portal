@@ -34,6 +34,7 @@ export default function ConfigureFieldsPage() {
   const [isSaving, setIsSaving] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const [fields, setFields] = useState<FieldDisplay[]>([]);
+  const [hasUnsavedChanges, setHasUnsavedChanges] = useState(false);
 
   // Fetch configuration fields from API
   useEffect(() => {
@@ -67,6 +68,7 @@ export default function ConfigureFieldsPage() {
         field.id === fieldId ? { ...field, name: newName } : field
       )
     );
+    setHasUnsavedChanges(true);
   };
 
   const handleValuesChange = (fieldId: string, newValues: string) => {
@@ -75,22 +77,101 @@ export default function ConfigureFieldsPage() {
         field.id === fieldId ? { ...field, values: newValues } : field
       )
     );
+    setHasUnsavedChanges(true);
   };
 
-  const handleToggleField = (fieldId: string) => {
-    setFields(
-      fields.map((field) =>
-        field.id === fieldId ? { ...field, enabled: !field.enabled } : field
-      )
-    );
+  const handleToggleField = async (fieldId: string) => {
+    // Don't toggle new unsaved fields via API
+    if (fieldId.startsWith('temp-')) {
+      setFields(
+        fields.map((field) =>
+          field.id === fieldId ? { ...field, enabled: !field.enabled } : field
+        )
+      );
+      return;
+    }
+
+    // Find the field to get current enabled state
+    const field = fields.find(f => f.id === fieldId);
+    if (!field) return;
+
+    try {
+      // Update via API immediately
+      await Requests.S3.updateConfigField(fieldId, {
+        name: field.name,
+        options: field.values.split('\n').map(v => v.trim()).filter(v => v.length > 0),
+        enabled: !field.enabled,
+      });
+
+      // Update local state
+      setFields(
+        fields.map((field) =>
+          field.id === fieldId ? { ...field, enabled: !field.enabled } : field
+        )
+      );
+    } catch (error) {
+      console.error('Error toggling field:', error);
+      alert('Failed to update field status. Please try again.');
+    }
+  };
+
+  const handleAddField = () => {
+    const newField: FieldDisplay = {
+      id: `temp-${Date.now()}`, // Temporary ID for new field
+      organizationId: 1,
+      name: '',
+      enabled: true,
+      options: [],
+      values: '',
+      examples: 'Examples: New Field, Related Items',
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString(),
+    };
+    setFields([...fields, newField]);
+    setHasUnsavedChanges(true);
+  };
+
+  const handleRemoveField = async (fieldId: string) => {
+    if (fieldId.startsWith('temp-')) {
+      // New field not yet saved, just remove from state
+      setFields(fields.filter(field => field.id !== fieldId));
+      // Check if there are other temp fields or changes
+      const remainingTempFields = fields.filter(f => f.id.startsWith('temp-') && f.id !== fieldId);
+      if (remainingTempFields.length === 0) {
+        setHasUnsavedChanges(false);
+      }
+      return;
+    }
+
+    try {
+      await Requests.S3.deleteConfigField(fieldId);
+      setFields(fields.filter(field => field.id !== fieldId));
+    } catch (error) {
+      console.error('Error deleting field:', error);
+      alert('Failed to delete field. Please try again.');
+    }
   };
 
   const handleSave = async () => {
     setIsSaving(true);
 
     try {
-      // Update each field via API
-      const updatePromises = fields.map((field) => {
+      // Separate new fields from existing ones
+      const newFields = fields.filter(f => f.id.startsWith('temp-'));
+      const existingFields = fields.filter(f => !f.id.startsWith('temp-'));
+
+      // Create new fields
+      const createPromises = newFields.map((field) => {
+        const createData = {
+          name: field.name,
+          options: field.values.split('\n').map(v => v.trim()).filter(v => v.length > 0),
+          enabled: field.enabled,
+        };
+        return Requests.S3.createConfigField(createData);
+      });
+
+      // Update existing fields
+      const updatePromises = existingFields.map((field) => {
         const updateData = {
           name: field.name,
           options: field.values.split('\n').map(v => v.trim()).filter(v => v.length > 0),
@@ -99,8 +180,9 @@ export default function ConfigureFieldsPage() {
         return Requests.S3.updateConfigField(field.id, updateData);
       });
 
-      await Promise.all(updatePromises);
+      await Promise.all([...createPromises, ...updatePromises]);
 
+      setHasUnsavedChanges(false);
       // Navigate back to the parent page
       router.back();
     } catch (error) {
@@ -136,6 +218,12 @@ export default function ConfigureFieldsPage() {
               Customize fields to match your organization&apos;s structure
             </p>
           </div>
+          <Button
+            onClick={handleAddField}
+            className="bg-teal-600 hover:bg-teal-700 text-white"
+          >
+            + Add Field
+          </Button>
         </div>
 
         {/* Info Box */}
@@ -150,7 +238,7 @@ export default function ConfigureFieldsPage() {
                 <ul className="space-y-1.5 text-[#010D0E] font-medium dark:text-primary">
                   <li className="flex items-start gap-2">
                     <span className="text-primary mt-0.5"><FaCircleCheck /></span>
-                    <span>Define up to 4 classification fields that match your organization</span>
+                    <span>Define classification fields that match your organization</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <span className="text-primary mt-0.5"><FaCircleCheck /></span>
@@ -204,15 +292,25 @@ export default function ConfigureFieldsPage() {
                       </p>
                     </div>
                   </div>
-                  <div className="flex items-center gap-2">
-                    <Label className="text-sm font-medium text-gray-700 dark:text-gray-300">
-                      Enable
-                    </Label>
-                    <Checkbox
-                      checked={field.enabled}
-                      onCheckedChange={() => handleToggleField(field.id)}
-                      className="w-5 h-5"
-                    />
+                  <div className="flex items-center gap-4">
+                    <div className="flex items-center gap-2">
+                      <Label className="text-sm font-medium text-gray-700 dark:text-gray-300">
+                        Enable
+                      </Label>
+                      <Checkbox
+                        checked={field.enabled}
+                        onCheckedChange={() => handleToggleField(field.id)}
+                        className="w-5 h-5"
+                      />
+                    </div>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => handleRemoveField(field.id)}
+                      className="text-red-600 hover:text-red-700 hover:bg-red-50 border-red-200"
+                    >
+                      Remove
+                    </Button>
                   </div>
                 </div>
 
@@ -328,8 +426,8 @@ export default function ConfigureFieldsPage() {
           </Button>
           <Button
             onClick={handleSave}
-            disabled={isSaving}
-            className="bg-teal-600 hover:bg-teal-700 text-white px-6"
+            disabled={isSaving || !hasUnsavedChanges}
+            className="bg-teal-600 hover:bg-teal-700 text-white px-6 disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {isSaving ? (
               <>
