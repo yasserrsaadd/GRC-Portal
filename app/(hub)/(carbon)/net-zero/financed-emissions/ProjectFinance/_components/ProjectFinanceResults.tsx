@@ -76,12 +76,11 @@ const ProjectFinanceResults: React.FC<ProjectFinanceResultsProps> = ({ projectDa
   });
 
   return (
-    <div className="flex flex-col gap-4 rounded-[10px] bg-primary/10 p-4 border border-border-muted">
+    <div className="flex flex-col gap-4 rounded-[10px] bg-bg-2 p-4 border border-border-subtle">
       <h2 className="text-2xl text-text font-bold">
         Project Finance Emissions Results
       </h2>
 
-      {/* Summary Section */}
       <div className="flex justify-between divide-x divide-border gap-4 rounded-lg bg-bg-2 border border-border-muted">
         <div className="flex-1 p-4 flex flex-col">
           <h3 className="text-text text-lg font-bold">

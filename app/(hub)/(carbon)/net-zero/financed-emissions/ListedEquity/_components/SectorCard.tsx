@@ -46,7 +46,7 @@ const SectorCard = ({
             value={sectorData.sector}
             onValueChange={(value) => onSectorDataChange("sector", value)}
           >
-            <SelectTrigger className="w-[200px] border-border" id={`sector-${sectorIndex}`}>
+            <SelectTrigger className="w-[275px] border-border" id={`sector-${sectorIndex}`}>
               <SelectValue placeholder="Select a sector" />
             </SelectTrigger>
             <SelectContent className="bg-bg-2 border-border">
@@ -154,7 +154,7 @@ const SectorCard = ({
             value={sectorData.bondEquityMix}
             onValueChange={(value) => onSectorDataChange("bondEquityMix", value)}
           >
-            <SelectTrigger className="w-[200px] border-border" id={`bond-equity-${sectorIndex}`}>
+            <SelectTrigger className="w-full border-border" id={`bond-equity-${sectorIndex}`}>
               <SelectValue placeholder="Select mix" />
             </SelectTrigger>
             <SelectContent className="bg-bg-2 border-border">

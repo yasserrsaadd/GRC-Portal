@@ -13,12 +13,12 @@ import {
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 // import AutoLoansView from "@/app/(carbon)/net-zero/financed-emissions/AutoLoans/page";
-import BusinessLoansView from "@/app/(carbon)/net-zero/financed-emissions/BusinessLoans/page";
-import ListedEquityView from "@/app/(carbon)/net-zero/financed-emissions/ListedEquity/page";
-// import ProfileAnalysisView from "@/app/(carbon)/net-zero/financed-emissions/ProfileAnalysis/page";
-import ProjectFinanceView from "@/app/(carbon)/net-zero/financed-emissions/ProjectFinance/page";
-import RealEstateView from "@/app/(carbon)/net-zero/financed-emissions/RealEstate/page";
-import SovereignBondsView from "@/app/(carbon)/net-zero/financed-emissions/SovereignBonds/page";
+import BusinessLoansView from "@/app/(hub)/(carbon)/net-zero/financed-emissions/BusinessLoans/page";
+import ListedEquityView from "@/app/(hub)/(carbon)/net-zero/financed-emissions/ListedEquity/page";
+// import ProfileAnalysisView from "@/app/(hub)/(carbon)/net-zero/financed-emissions/ProfileAnalysis/page";
+import ProjectFinanceView from "@/app/(hub)/(carbon)/net-zero/financed-emissions/ProjectFinance/page";
+import RealEstateView from "@/app/(hub)/(carbon)/net-zero/financed-emissions/RealEstate/page";
+import SovereignBondsView from "@/app/(hub)/(carbon)/net-zero/financed-emissions/SovereignBonds/page";
 
 const FinancedEmissionsView = () => {
   const { t } = useTranslation();
