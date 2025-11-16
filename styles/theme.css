@@ -28,9 +28,9 @@
   /* ──────────────────────────────────────────────────────────────────────
      SHADCN/UI CORE COLORS - Required for components to work
   ────────────────────────────────────────────────────────────────────── */
-  --background: 0 0% 100% / 1; /* hsla(0, 0%, 100% / 1) #FFFFFF */
+  --background: 0, 0%, 100%, 1; /* hsla(0, 0%, 100%, 1) #FFFFFF */
   --background-page: 90 5% 98%;           /* hsl(90, 5%, 98%) #FAFAFA */
-  --background-gray: 260 7% 91% / 1; /*hsla(260, 7%, 91% / 1)*/
+  --background-gray: 260, 7%, 91%, 1; /*hsla(260, 7%, 91%, 1)*/
   --foreground: 186 20% 10%;         /* hsl(186, 20%, 10%) #141E1F */
   --card: 220 14% 97%;               /* hsl(220, 14%, 97%) #F6F7F8 */
   --card-foreground: 186 20% 10%;    /* hsl(186, 20%, 10%) Same as foreground */
@@ -50,17 +50,16 @@
   --input: 165 8% 85%;               /* hsl(165, 8%, 85%) Same as border */
   --ring: 181 48% 41%;               /* hsl(181, 48%, 41%) Same as primary for focus rings */
   --radius: 0.5rem;                  /* Default border radius */
-  --active-tabs: 185 91% 29% / 0.1;    /* hsl(185 91% 29% / 0.1) Active Tabs indicator */
-  --primary-light: 185 91% 29% / 0.05; /* hsl(185 91% 29% / 0.05) lighter primary*/
+  --active-tabs: 185, 91%, 29%, 0.1;    /* hsl(185, 91%, 29%, 0.1) Active Tabs indicator */
    /* ──────────────────────────────────────────────────────────────────────
      CUSTOM BACKGROUNDS - Neutral surfaces with subtle brand tint
      L: 98 → 90 (lightest to darkest) | C: 0.02 → 0.08 (very subtle)
   ────────────────────────────────────────────────────────────────────── */
-  --bg-1: hsla(0 0% 100% / 1);        /* Lightest - overlays, cards */
-  --bg-2: hsl(90 5% 98%);          /* Page background - matches background */
-  --bg-3: hsl(220 14% 97%);        /* Default surface - matches card */
-  --bg-4: hsl(155 24% 93%);        /* Hover states - matches muted */
-  --bg-5: hsl(165 8% 88%);         /* Active/pressed states */
+  --bg-1: hsla(0, 0%, 100%, 1);        /* Lightest - overlays, cards */
+  --bg-2: hsl(90, 5%, 98%);          /* Page background - matches background */
+  --bg-3: hsl(220, 14%, 97%);        /* Default surface - matches card */
+  --bg-4: hsl(155, 24%, 93%);        /* Hover states - matches muted */
+  --bg-5: hsl(165, 8%, 88%);         /* Active/pressed states */
 
   /* Legacy aliases for backwards compatibility */
   --bg-dark: var(--bg-3);
@@ -68,34 +67,23 @@
   --bg-light: var(--bg-1);
 
   /* ──────────────────────────────────────────────────────────────────────
-     CARD & SURFACE COLORS
-  ────────────────────────────────────────────────────────────────────── */
-  --card: oklch(1 0 0);                          
-  --card-foreground: oklch(0.15 0 0);            
-  
-  --popover: oklch(1 0 0);                       
-  --popover-foreground: oklch(0.15 0 0);         
-
-  /* ──────────────────────────────────────────────────────────────────────
      TEXT - High contrast for readability
      --text on --bg-3 = 15.2:1 contrast (WCAG AAA ✓)
      --text-muted on --bg-3 = 4.8:1 contrast (WCAG AA ✓)
   ────────────────────────────────────────────────────────────────────── */
-  --text: hsla(185 87% 3% / 1);        /* Primary text - matches foreground */
-  --text-muted: hsl(186 15% 35%);  /* Secondary text */
-  --text-subtle: hsl(165 8% 60%);  /* Tertiary text */
+  --text: hsla(185, 87%, 3%, 1);        /* Primary text - matches foreground */
+  --text-muted: hsl(186, 15%, 35%);  /* Secondary text */
+  --text-subtle: hsl(165, 8%, 60%);  /* Tertiary text */
   
 
   /* ──────────────────────────────────────────────────────────────────────
      BORDERS - Subtle separation
   ────────────────────────────────────────────────────────────────────── */
-  --border-main: hsla(260 7% 91% / 1); ;      /* Default borders - matches border */
-  --border-highlight: hsl(220 14% 99%); /* Subtle borders */
-  --border-muted: hsl(155 24% 93%);     /* Subtle borders */
-  --border-strong: hsl(165 8% 70%);     /* Emphasized borders */
+  --border-main: hsla(260, 7%, 91%, 1); ;      /* Default borders - matches border */
+  --border-highlight: hsl(220, 14%, 99%); /* Subtle borders */
+  --border-muted: hsl(155, 24%, 93%);     /* Subtle borders */
+  --border-strong: hsl(165, 8%, 70%);     /* Emphasized borders */
 
-  --input: oklch(0.90 0.003 300);             
-  --ring: oklch(0.55 0.15 196.03);              
   /* ──────────────────────────────────────────────────────────────────────
      BRAND COLORS - Primary identity
      Contrast on --bg-3: ~5.2:1 (WCAG AA ✓)
@@ -196,38 +184,38 @@
   /* ──────────────────────────────────────────────────────────────────────
      SHADCN/UI CORE COLORS - Dark mode
   ────────────────────────────────────────────────────────────────────── */
-  --background: 0 0% 12% / 1; /* hsla(0 0% 12% / 1) */
-  --background-page: 0 0% 8%;             /* hsl(0 0% 8%) Dark background */
-  --background-gray: 260 7% 91% / 1; /*hsla(260 7% 91% / 1)*/
-  --foreground: 90 5% 98%;           /* hsl(90 5% 98%) #FAFAFA */
-  --card: 0 0% 16%;                  /* hsl(0 0% 16%) #2D2D2D */
+  --background: 0, 0%, 12%, 1; /* hsla(0, 0%, 12%, 1) */
+  --background-page: 0 0% 8%;             /* hsl(0, 0%, 8%) Dark background */
+  --background-gray: 260, 7%, 91%, 1; /*hsla(260, 7%, 91%, 1)*/
+  --foreground: 90 5% 98%;           /* hsl(90, 5%, 98%) #FAFAFA */
+  --card: 0 0% 16%;                  /* hsl(0, 0%, 16%) #2D2D2D */
   --card-foreground: 90 5% 98%;      /* Same as foreground */
-  --popover: 0 0% 16%;               /* hsl(0 0% 16%) #2D2D2D */
+  --popover: 0 0% 16%;               /* hsl(0, 0%, 16%) #2D2D2D */
   --popover-foreground: 90 5% 98%;   /* Same as foreground */
-  --primary: 175 32% 59%;            /* hsl(175 32% 59%) #75B8B2 */
+  --primary: 175 32% 59%;            /* hsl(175, 32%, 59%) #75B8B2 */
   --primary-foreground: 186 20% 10%; /* Dark text on primary */
-  --secondary: 180 6% 29%;           /* hsl(180 6% 29%) #464E4E */
+  --secondary: 180 6% 29%;           /* hsl(180, 6%, 29%) #464E4E */
   --secondary-foreground: 90 5% 98%; /* Light text on secondary */
-  --muted: 180 2% 16%;               /* hsl(180 2% 16%) #282A2A */
+  --muted: 180 2% 16%;               /* hsl(180, 2%, 16%) #282A2A */
   --muted-foreground: 165 8% 73%;    /* Muted text color */
   --accent: 180 6% 29%;              /* Same as secondary for consistency */
   --accent-foreground: 90 5% 98%;    /* Light text on accent */
   --destructive: 0 84% 60%;          /* Red for destructive actions */
   --destructive-foreground: 90 5% 98%; /* Light text on destructive */
-  --border: 0 0% 18%;                /* hsl(0 0% 18%) #2D2D2D - Fixed border color */
+  --border: 0 0% 18%;                /* hsl(0, 0%, 18%) #2D2D2D - Fixed border color */
   --input: 0 0% 18%;                 /* Same as border */
   --ring: 175 32% 59%;               /* Same as primary for focus rings */
-  --active-tabs: 186 36% 15% / 0.5;      /* hsl(186 36% 15% / 0.5) Active Tabs indicator */
-  --primary-light: 185 91% 29% / 0.05; /* hsl(185 91% 29% / 0.05) lighter primary*/
+  --active-tabs: 186, 36%, 15%;      /* hsl(186, 36%, 15%) Active Tabs indicator */
+
   /* ──────────────────────────────────────────────────────────────────────
      CUSTOM BACKGROUNDS - Dark surfaces (inverted lightness from light mode)
      L: 15 → 35 (darkest to lightest)
   ────────────────────────────────────────────────────────────────────── */
   --bg-1: hsl(0, 0%, 8%);            /* Darkest - page background - matches background */
-  --bg-2: hsl(0 0% 12%);           /* Base surface */
-  --bg-3: hsl(0 0% 16%);           /* Default cards/panels - matches card #2D2D2D */
-  --bg-4: hsl(0 0% 12%);           /* Hover states */
-  --bg-5: hsl(180 6% 29%);         /* Active/pressed states - matches secondary */
+  --bg-2: hsl(0, 0%, 12%);           /* Base surface */
+  --bg-3: hsl(0, 0%, 16%);           /* Default cards/panels - matches card #2D2D2D */
+  --bg-4: hsl(0, 0%, 12%);           /* Hover states */
+  --bg-5: hsl(180, 6%, 29%);         /* Active/pressed states - matches secondary */
   
   /* Legacy aliases */
   --bg-dark: var(--bg-1);
@@ -246,10 +234,10 @@
   /* ──────────────────────────────────────────────────────────────────────
      BORDERS
   ────────────────────────────────────────────────────────────────────── */
-  --border-main: hsl(0, 0%, 25%);        /* Default borders - Better contrast */
-  --border-highlight: hsl(0, 0%, 30%);   /* Highlighted borders */
-  --border-muted: hsl(0, 0%, 22%);       /* Subtle borders - Better visibility */
-  --border-strong: hsl(180, 8%, 45%);    /* Emphasized borders */
+  --border-main: hsl(0, 0%, 18%);        /* Default borders - matches border #2D2D2D */
+  --border-highlight: hsl(0, 0%, 22%);   /* Subtle borders */
+  --border-muted: hsl(0, 0%, 16%);       /* Subtle borders - #2D2D2D */
+  --border-strong: hsl(180, 8%, 40%);    /* Emphasized borders */
 
   /* ──────────────────────────────────────────────────────────────────────
      BRAND COLORS - Increased lightness for dark bg visibility
@@ -381,7 +369,6 @@
   --color-input: hsl(var(--input));
   --color-ring: hsl(var(--ring));
   --color-active-tabs: hsl(var(--active-tabs));
-  --color-primary-light: hsl(var(--primary-light)); /* hsl(185 91% 29% / 0.05) lighter primary*/
 
   /* ──────────────────────────────────────────────────────────────────────
      CUSTOM BACKGROUND COLORS
@@ -403,22 +390,14 @@
     Usage: bg-bg-gray
   ────────────────────────────────────────────────────────────────────── */
   --color-bg-gray: hsl(var(--background-gray));
-  /* --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground); */
 
   /* ──────────────────────────────────────────────────────────────────────
      CUSTOM TEXT COLORS
      Usage: text-text, text-text-muted, etc.
   ────────────────────────────────────────────────────────────────────── */
-  --color-foreground: var(--foreground);
+  /* --color-text: var(--text); */
   --color-text-muted: var(--text-muted);
   --color-text-subtle: var(--text-subtle);
-  
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
 
   /* ──────────────────────────────────────────────────────────────────────
      CUSTOM BORDER COLORS
@@ -429,16 +408,6 @@
   --color-border-muted: var(--border-muted);
   --color-border-strong: var(--border-strong);
   --color-border-subtle: var(--border-subtle);
-  
-  /* Set default border color for Tailwind's border utilities */
-  /* --border-color: var(--border); */
-
-  /* ──────────────────────────────────────────────────────────────────────
-     INPUT FIELD COLORS
-     Usage: border-input, ring-ring, etc.
-  ────────────────────────────────────────────────────────────────────── */
-  --color-input: var(--input);
-  --color-ring: var(--ring);
 
   /* ──────────────────────────────────────────────────────────────────────
      CUSTOM BRAND COLORS

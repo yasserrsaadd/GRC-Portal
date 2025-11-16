@@ -18,11 +18,6 @@
   align-items: center;
   justify-content: center;
 }
-@utility border {
-  border-width: 1px;
-  border-style: solid;
-  border-color: var(--border-muted);
-}
 
 /* Animation keyframes - define in theme layer for Tailwind v4 */
 @theme {
