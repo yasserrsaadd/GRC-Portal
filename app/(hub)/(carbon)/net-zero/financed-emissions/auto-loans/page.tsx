@@ -5,7 +5,7 @@ import RegionalSettings from "./_components/RegionalSettings";
 import VehicleGroup from "./_components/VehicleGroup";
 
 export default function page() {
-    const [vehicleGroups, setVehicleGroups] = useState({ group1: {} });
+    const [vehicleGroups, setVehicleGroups] = useState<Record<string, any>>({ group1: {} });
     const [regionalSettings, setRegionalSettings] = useState({});
     useEffect(() => {
         console.log("Current Values:", vehicleGroups);
@@ -24,13 +24,13 @@ export default function page() {
                                 GroupName={"Group " + (index + 1)}
                                 deleteGroup={Object.keys(vehicleGroups).length > 1 ? () => {
                                     setVehicleGroups(old => {
-                                        const updated = { ...old };
+                                        const updated: any = { ...old };
                                         delete updated[`group${index + 1}`];
                                         return updated;
                                     });
                                 } : undefined}
-                                setChanges={(e) => {
-                                    const newvalue = e(vehicleGroups[`group${index + 1}`] || {});
+                                setChanges={(e: any) => {
+                                    const newvalue: any = e(vehicleGroups[`group${index + 1}`] || {});
                                     setVehicleGroups(old => { return { ...old, [`group${index + 1}`]: { ...newvalue } } });
                                 }}
                             />

@@ -30,7 +30,7 @@ export default function VehicleGroup({ GroupName, setChanges, deleteGroup }: Veh
                     inputType="number"
                     inputPlaceholder="e.g., 500"
                     description="Loans in this group"
-                    onChange={(value) => setChanges && setChanges((old) => ({ ...old, numberOfLoans: value }))}
+                    onChange={(value) => setChanges && setChanges((old: any) => ({ ...old, numberOfLoans: value }))}
                     required
                     hideNumberArrows
                     min={0}
@@ -40,7 +40,7 @@ export default function VehicleGroup({ GroupName, setChanges, deleteGroup }: Veh
                     inputType="number"
                     inputPlaceholder="e.g., 12.5"
                     description="Million USD"
-                    onChange={(value) => setChanges && setChanges((old) => ({ ...old, totalOutstanding: value }))}
+                    onChange={(value) => setChanges && setChanges((old: any) => ({ ...old, totalOutstanding: value }))}
                     required
                     hideNumberArrows
                     min={0}
@@ -50,7 +50,7 @@ export default function VehicleGroup({ GroupName, setChanges, deleteGroup }: Veh
                     inputType="number"
                     inputPlaceholder="e.g., 35000"
                     description="At origination"
-                    onChange={(value) => setChanges && setChanges((old) => ({ ...old, avgVehicleValue: value }))}
+                    onChange={(value) => setChanges && setChanges((old: any) => ({ ...old, avgVehicleValue: value }))}
                     required
                     hideNumberArrows
                     min={0}
@@ -66,7 +66,7 @@ export default function VehicleGroup({ GroupName, setChanges, deleteGroup }: Veh
                         { value: 'other', label: 'Other' },
                     ]}
                     inputPlaceholder="Select category"
-                    onChange={(value) => setChanges && setChanges((old) => ({ ...old, vehicleCategory: value }))}
+                    onChange={(value) => setChanges && setChanges((old: any) => ({ ...old, vehicleCategory: value }))}
                     required
                 />
                 <InputControl
@@ -80,7 +80,7 @@ export default function VehicleGroup({ GroupName, setChanges, deleteGroup }: Veh
                         { value: 'electric', label: 'Electric' },
                         { value: 'other', label: 'Other' },
                     ]}
-                    onChange={(value) => setChanges && setChanges((old) => ({ ...old, fuelType: value }))}
+                    onChange={(value) => setChanges && setChanges((old: any) => ({ ...old, fuelType: value }))}
                     required
                 />
                 <InputControl
@@ -93,7 +93,7 @@ export default function VehicleGroup({ GroupName, setChanges, deleteGroup }: Veh
                         { value: '2011-2020', label: '2011-2020' },
                         { value: '2021-present', label: '2021-Present' },
                     ]}
-                    onChange={(value) => setChanges && setChanges((old) => ({ ...old, yearRange: value }))}
+                    onChange={(value) => setChanges && setChanges((old: any) => ({ ...old, yearRange: value }))}
                     required
                 />
                 <InputControl
@@ -101,7 +101,7 @@ export default function VehicleGroup({ GroupName, setChanges, deleteGroup }: Veh
                     inputType="number"
                     inputPlaceholder="12000"
                     description="Miles/year"
-                    onChange={(value) => setChanges && setChanges((old) => ({ ...old, avgAnnualMileage: value }))}
+                    onChange={(value) => setChanges && setChanges((old: any) => ({ ...old, avgAnnualMileage: value }))}
                     required
                     hideNumberArrows
                     min={0}
@@ -110,7 +110,7 @@ export default function VehicleGroup({ GroupName, setChanges, deleteGroup }: Veh
                     label="Avg Loan Term (years)"
                     inputType="number"
                     inputPlaceholder="5"
-                    onChange={(value) => setChanges && setChanges((old) => ({ ...old, avgLoanTerm: value }))}
+                    onChange={(value) => setChanges && setChanges((old: any) => ({ ...old, avgLoanTerm: value }))}
                     required
                     hideNumberArrows
                     min={0}
@@ -124,7 +124,7 @@ export default function VehicleGroup({ GroupName, setChanges, deleteGroup }: Veh
                         { value: 'third-party', label: 'Third-Party Provider' },
                         { value: 'other', label: 'Other' },
                     ]}
-                    onChange={(value) => setChanges && setChanges((old) => ({ ...old, dataSource: value }))}
+                    onChange={(value) => setChanges && setChanges((old: any) => ({ ...old, dataSource: value }))}
                     required
                 />
                 <InputControl
@@ -132,7 +132,7 @@ export default function VehicleGroup({ GroupName, setChanges, deleteGroup }: Veh
                     inputType="number"
                     inputPlaceholder="Auto-Calculated"
                     description="g CO₂/km or kWh/100km"
-                    onChange={(value) => setChanges && setChanges((old) => ({ ...old, emissionFactor: value }))}
+                    onChange={(value) => setChanges && setChanges((old: any) => ({ ...old, emissionFactor: value }))}
                     required
                     hideNumberArrows
                     min={0}
@@ -143,7 +143,7 @@ export default function VehicleGroup({ GroupName, setChanges, deleteGroup }: Veh
                         inputType="number"
                         inputPlaceholder="e.g., 0.85"
                         description="numeric field (0–1 range)"
-                        onChange={(value) => setChanges && setChanges((old) => ({ ...old, attributionFactor: value }))}
+                        onChange={(value) => setChanges && setChanges((old: any) => ({ ...old, attributionFactor: value }))}
                         required
                         hideNumberArrows
                         min={0}
@@ -153,7 +153,7 @@ export default function VehicleGroup({ GroupName, setChanges, deleteGroup }: Veh
                         inputType="number"
                         inputPlaceholder="12000"
                         description="(litres/km or litres/100km)"
-                        onChange={(value) => setChanges && setChanges((old) => ({ ...old, fuelConsumption: value }))}
+                        onChange={(value) => setChanges && setChanges((old: any) => ({ ...old, fuelConsumption: value }))}
                         required
                         hideNumberArrows
                         min={0}
@@ -163,7 +163,7 @@ export default function VehicleGroup({ GroupName, setChanges, deleteGroup }: Veh
                         inputType="number"
                         inputPlaceholder="12000"
                         description="(litres/km or litres/100km)"
-                        onChange={(value) => setChanges && setChanges((old) => ({ ...old, electricityConsumption: value }))}
+                        onChange={(value) => setChanges && setChanges((old: any) => ({ ...old, electricityConsumption: value }))}
                         required
                         hideNumberArrows
                         min={0}
@@ -177,7 +177,7 @@ export default function VehicleGroup({ GroupName, setChanges, deleteGroup }: Veh
                             { value: 'monthly', label: 'Monthly' },
                             { value: 'other', label: 'Other' },
                         ]}
-                        onChange={(value) => setChanges && setChanges((old) => ({ ...old, consumptionPeriod: value }))}
+                        onChange={(value) => setChanges && setChanges((old: any) => ({ ...old, consumptionPeriod: value }))}
                         required
                     />
                 </div>

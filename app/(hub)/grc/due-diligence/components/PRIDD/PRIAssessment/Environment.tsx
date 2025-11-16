@@ -1,3 +1,5 @@
+'use client';
+
 import { environment } from '@/data/DueDiligence';
 import Criterion from './Criterion';
 import PRIAlignment from './PRIAlignment';

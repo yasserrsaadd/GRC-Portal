@@ -1,6 +1,8 @@
-import type React from 'react';
+'use client';
+
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import type { PRITabValue } from '@/lib/types/ddiligence.types';
+import type React from 'react';
 import Environment from './Environment';
 import Governance from './Governance';
 import Social from './Social';
