@@ -55,7 +55,7 @@ const DevelopedMarkets: React.FC<DevelopedMarketsProps> = ({
   };
 
   return (
-    <div className="bg-bg-2 p-6 rounded-lg border border-border-muted">
+    <div className="bg-background p-6 rounded-lg border border-border-muted">
       <h2 className="text-2xl font-bold mb-4">
         Developed Markets
       </h2>

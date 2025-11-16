@@ -16,8 +16,8 @@ const PortfolioSummary: React.FC<PortfolioSummaryProps> = ({
   avgDataQuality = "-",
 }) => {
   return (
-    <div className="flex flex-col gap-4 rounded-[10px] bg-bg-2 p-4 border-border-muted border">
-      <div className="flex flex-col md:flex-row justify-between divide-y md:divide-y-0 md:divide-x-2 divide-solid divide-border-muted gap-4 rounded-lg bg-bg-2 border-border-muted border">
+    <div className="flex flex-col gap-4 rounded-[10px] p-4 border-border-muted border bg-background">
+      <div className="flex flex-col md:flex-row justify-between divide-y md:divide-y-0 md:divide-x-2 divide-solid divide-border-muted gap-4 rounded-lg bg-background border-border-muted border">
         <div className="flex-1 p-4 flex flex-col items-center">
           <h3 className="text-text text-lg font-bold">
             Total Borrowers

@@ -22,7 +22,7 @@ const IndustrialProjects: React.FC<IndustrialProjectsProps> = ({ onChange }) => 
   };
 
   return (
-    <div className="bg-bg-2 border border-border-muted p-4 rounded-lg">
+    <div className="bg-background border border-border-muted p-4 rounded-lg">
       <h2 className="text-xl text-text font-semibold pb-4">
         Industrial Infrastructure
       </h2>
@@ -38,7 +38,7 @@ const IndustrialProjects: React.FC<IndustrialProjectsProps> = ({ onChange }) => 
             >
               <SelectValue placeholder="Select Type" />
             </SelectTrigger>
-            <SelectContent className="bg-bg-2 border-border">
+            <SelectContent className="bg-background border-border">
               {industryTypes.map((type) => (
                 <SelectItem
                   key={type}

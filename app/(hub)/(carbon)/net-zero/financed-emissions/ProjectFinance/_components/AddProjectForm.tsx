@@ -1,6 +1,6 @@
+import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Button } from "@/components/ui/button";
 import {
   Select,
   SelectContent,
@@ -18,7 +18,7 @@ interface AddProjectFormProps {
 
 const AddProjectForm = ({ newProject, onChange, onAdd }: AddProjectFormProps) => {
   return (
-    <div className="flex flex-col gap-4 border border-border-muted p-4 rounded-lg bg-bg-2">
+    <div className="flex flex-col gap-4 border border-border-muted p-4 rounded-lg bg-background">
       <h2 className="text-lg font-semibold text-text">
         Add New Project
       </h2>
@@ -174,7 +174,7 @@ const AddProjectForm = ({ newProject, onChange, onAdd }: AddProjectFormProps) =>
             <SelectTrigger className="w-full border-border" id="new-subtype">
               <SelectValue placeholder="Select type (optional)" />
             </SelectTrigger>
-            <SelectContent className="bg-bg-2 border-border">
+            <SelectContent className="bg-background border-border">
               {SUBTYPE_OPTIONS.map((option) => (
                 <SelectItem key={option} value={option}>
                   {option}
