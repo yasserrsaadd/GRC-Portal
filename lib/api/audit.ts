@@ -43,7 +43,7 @@ class Audit {
   // Example:
   async generalGet(apiName: string) {
     try {
-      const response = await Request.get(`/audit-management/-=mm${apiName}`);
+      const response = await Request.get(`/audit-management/${apiName}`);
       return response.data;
     } catch (error) {
       console.error("Error in generalGet:", error);
