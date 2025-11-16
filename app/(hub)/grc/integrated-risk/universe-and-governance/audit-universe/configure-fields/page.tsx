@@ -7,12 +7,14 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { useAlertActions } from '@/context/alert-context';
 import Requests from "@/lib/api";
 import { CircleQuestionMark, Loader2 } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { AiFillSetting } from "react-icons/ai";
 import { FaCircleCheck } from "react-icons/fa6";
+import { LOADING_MESSAGES } from "../_components/constants";
 
 interface ClassificationField {
   id: string;
@@ -30,6 +32,7 @@ interface FieldDisplay extends ClassificationField {
 }
 
 export default function ConfigureFieldsPage() {
+  const { addAlert } = useAlertActions();
   const router = useRouter();
   const [isSaving, setIsSaving] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
@@ -62,25 +65,25 @@ export default function ConfigureFieldsPage() {
     fetchConfigs();
   }, []);
 
-  const handleFieldNameChange = (fieldId: string, newName: string) => {
+  const handleFieldNameChange = useCallback((fieldId: string, newName: string) => {
     setFields(
       fields.map((field) =>
         field.id === fieldId ? { ...field, name: newName } : field
       )
     );
     setHasUnsavedChanges(true);
-  };
+  }, [fields]);
 
-  const handleValuesChange = (fieldId: string, newValues: string) => {
+  const handleValuesChange = useCallback((fieldId: string, newValues: string) => {
     setFields(
       fields.map((field) =>
         field.id === fieldId ? { ...field, values: newValues } : field
       )
     );
     setHasUnsavedChanges(true);
-  };
+  }, [fields]);
 
-  const handleToggleField = async (fieldId: string) => {
+  const handleToggleField = useCallback(async (fieldId: string) => {
     // Don't toggle new unsaved fields via API
     if (fieldId.startsWith('temp-')) {
       setFields(
@@ -111,11 +114,16 @@ export default function ConfigureFieldsPage() {
       );
     } catch (error) {
       console.error('Error toggling field:', error);
-      alert('Failed to update field status. Please try again.');
+      addAlert({
+        type: 'error',
+        title: 'Update Error',
+        description: `Failed to update field status: ${error}`,
+        duration: 3000
+      });
     }
-  };
+  }, [fields]);
 
-  const handleAddField = () => {
+  const handleAddField = useCallback(() => {
     const newField: FieldDisplay = {
       id: `temp-${Date.now()}`, // Temporary ID for new field
       organizationId: 1,
@@ -129,9 +137,9 @@ export default function ConfigureFieldsPage() {
     };
     setFields([...fields, newField]);
     setHasUnsavedChanges(true);
-  };
+  }, [fields]);
 
-  const handleRemoveField = async (fieldId: string) => {
+  const handleRemoveField = useCallback(async (fieldId: string) => {
     if (fieldId.startsWith('temp-')) {
       // New field not yet saved, just remove from state
       setFields(fields.filter(field => field.id !== fieldId));
@@ -143,16 +151,31 @@ export default function ConfigureFieldsPage() {
       return;
     }
 
+    if (!confirm('Are you sure you want to delete this field? This action cannot be undone.')) {
+      return;
+    }
+
     try {
       await Requests.S3.deleteConfigField(fieldId);
       setFields(fields.filter(field => field.id !== fieldId));
+      addAlert({
+        type: 'success',
+        title: 'Success',
+        description: 'Field deleted successfully',
+        duration: 3000
+      });
     } catch (error) {
       console.error('Error deleting field:', error);
-      alert('Failed to delete field. Please try again.');
+      addAlert({
+        type: 'error',
+        title: 'Delete Error',
+        description: `Failed to delete field: ${error}`,
+        duration: 3000
+      });
     }
-  };
+  }, [fields]);
 
-  const handleSave = async () => {
+  const handleSave = useCallback(async () => {
     setIsSaving(true);
 
     try {
@@ -183,27 +206,38 @@ export default function ConfigureFieldsPage() {
       await Promise.all([...createPromises, ...updatePromises]);
 
       setHasUnsavedChanges(false);
+      addAlert({
+        type: 'success',
+        title: 'Success',
+        description: 'Configuration saved successfully',
+        duration: 3000
+      });
       // Navigate back to the parent page
       router.back();
     } catch (error) {
       console.error("Error saving configuration:", error);
-      alert('Failed to save configuration. Please try again.');
+      addAlert({
+        type: 'error',
+        title: 'Save Error',
+        description: `Failed to save configuration: ${error}`,
+        duration: 3000
+      });
     } finally {
       setIsSaving(false);
     }
-  };
+  }, [fields, router]);
 
-  const handleCancel = () => {
+  const handleCancel = useCallback(() => {
     // Navigate back to the parent page
     router.back();
-  };
+  }, [router]);
 
-  const getDropdownOptions = (values: string): string[] => {
+  const getDropdownOptions = useCallback((values: string): string[] => {
     return values
       .split("\n")
       .map((v) => v.trim())
       .filter((v) => v.length > 0);
-  };
+  }, []);
 
   return (
     <div className="bg-background p-8 mt-4 rounded-xl border border-border-main">
@@ -264,7 +298,7 @@ export default function ConfigureFieldsPage() {
           {isLoading ? (
             <div className="flex items-center justify-center py-12">
               <Loader2 className="h-8 w-8 animate-spin text-primary" />
-              <span className="ml-2 text-muted-foreground">Loading configuration...</span>
+              <span className="ml-2 text-muted-foreground">{LOADING_MESSAGES.LOADING_CONFIG}</span>
             </div>
           ) : fields.length === 0 ? (
             <div className="text-center py-12 text-muted-foreground">
@@ -432,7 +466,7 @@ export default function ConfigureFieldsPage() {
             {isSaving ? (
               <>
                 <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                Saving...
+                {LOADING_MESSAGES.SAVING}
               </>
             ) : (
               "Save Configuration"
