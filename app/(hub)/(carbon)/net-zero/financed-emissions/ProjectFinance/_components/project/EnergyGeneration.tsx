@@ -9,7 +9,7 @@ interface EnergyGenerationProps {
 
 const EnergyGeneration: React.FC<EnergyGenerationProps> = ({ onSectionChange }) => {
   return (
-    <div className="bg-bg-2 border border-border-muted p-4 rounded-lg">
+    <div className="bg-background border border-border-muted p-4 rounded-lg">
       <h2 className="text-2xl font-semibold py-4">
         Energy Generation Projects
       </h2>

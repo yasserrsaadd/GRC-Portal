@@ -1,14 +1,14 @@
 "use client";
 
-import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import Requests from "@/lib/api/index";
+import { useState } from "react";
 
+import { LargeBorrower, LargeBorrowerCard } from "./_components/LargeBorrowerCard";
 import PortfolioSummary from "./_components/PortfolioSummary";
-import { SectorCard, Sector } from "./_components/SectorCard";
-import { LargeBorrowerCard, LargeBorrower } from "./_components/LargeBorrowerCard";
 import { ResultsDisplay } from "./_components/ResultsDisplay";
 import { SectorButtons } from "./_components/SectorButtons";
+import { Sector, SectorCard } from "./_components/SectorCard";
 import { AnalysisData } from "./_components/types";
 
 const BusinessLoansView = () => {
@@ -155,7 +155,7 @@ const BusinessLoansView = () => {
 
   const validateFields = (): { isValid: boolean; errors: string[] } => {
     const errors: string[] = [];
-    
+
     if (sectors.length === 0) {
       errors.push("Please add at least one sector.");
       return { isValid: false, errors };
@@ -171,9 +171,9 @@ const BusinessLoansView = () => {
     });
 
     largeBorrowers.forEach((borrower, index) => {
-      const hasAnyField = borrower.companyName || borrower.outstandingLoan || 
-                          borrower.totalAssets || borrower.annualEmissions;
-      
+      const hasAnyField = borrower.companyName || borrower.outstandingLoan ||
+        borrower.totalAssets || borrower.annualEmissions;
+
       if (hasAnyField) {
         if (!borrower.companyName?.trim()) errors.push(`Large Borrower ${index + 1}: Company Name is required.`);
         if (!borrower.outstandingLoan?.trim()) errors.push(`Large Borrower ${index + 1}: Outstanding Loan is required.`);
@@ -187,7 +187,7 @@ const BusinessLoansView = () => {
 
   const calculatePortfolioEmissions = async () => {
     const validation = validateFields();
-    
+
     if (!validation.isValid) {
       setError("Please fill all required fields");
       return;
@@ -195,7 +195,7 @@ const BusinessLoansView = () => {
 
     setLoading(true);
     setError(null);
-    
+
     try {
       const requestData = prepareApiData();
       const responseData = await Requests.PCAF.businessLoans(requestData);
@@ -211,21 +211,21 @@ const BusinessLoansView = () => {
 
   return (
     <div className="space-y-4">
-      <PortfolioSummary 
+      <PortfolioSummary
         totalBorrowers={analysisData?.totalBorrowers}
         outstandingLoans={analysisData?.outstandingLoans}
         industrySectors={analysisData?.industrySectors}
         avgDataQuality={analysisData?.avgDataQuality}
       />
 
-      <div className="flex flex-col gap-4 p-4 border border-border-muted rounded-lg bg-bg-2">
+      <div className="flex flex-col gap-4 p-4 border border-border-muted rounded-lg bg-background">
         <div>
           <h3 className="text-xl font-bold text-text">Loan Portfolio by Sector</h3>
           <p className="text-text-muted text-sm">
             Group your business loans by industry sector. Emission factors are based on PCAF sector averages.
           </p>
         </div>
-        
+
         {sectors.map((sector) => (
           <SectorCard
             key={sector.id}
@@ -235,7 +235,7 @@ const BusinessLoansView = () => {
             onRemove={removeSector}
           />
         ))}
-        
+
         <div className="flex justify-start">
           <Button
             variant="outline"
@@ -249,14 +249,14 @@ const BusinessLoansView = () => {
 
       <SectorButtons onAddSector={addSector} />
 
-      <div className="flex flex-col gap-4 p-4 border border-border-muted rounded-lg bg-bg-2">
+      <div className="flex flex-col gap-4 p-4 border border-border-muted rounded-lg bg-background">
         <div>
           <h3 className="text-xl font-bold text-text">Large Borrowers (Optional)</h3>
           <p className="text-text-muted text-sm">
             Add specific data for your largest borrowers where emissions data is available
           </p>
         </div>
-        
+
         {largeBorrowers.map((borrower) => (
           <LargeBorrowerCard
             key={borrower.id}
@@ -267,7 +267,7 @@ const BusinessLoansView = () => {
             onRemove={removeLargeBorrower}
           />
         ))}
-        
+
         <div>
           <Button
             variant="outline"

@@ -1,7 +1,7 @@
-import React, { useRef, useEffect } from "react";
+import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Button } from "@/components/ui/button";
+import React, { useEffect, useRef } from "react";
 
 export interface LargeBorrower {
   id: number;
@@ -36,7 +36,7 @@ export const LargeBorrowerCard: React.FC<LargeBorrowerCardProps> = ({
   }, [borrower.isEditing]);
 
   return (
-    <div className="flex flex-col gap-4 p-4 border border-border-muted rounded-lg bg-bg-2">
+    <div className="flex flex-col gap-4 p-4 border border-border-muted rounded-lg bg-background">
       <div className="flex justify-between">
         <h4 className="text-lg font-semibold text-text">
           {borrower.companyName || "Company Name"}
@@ -91,7 +91,7 @@ export const LargeBorrowerCard: React.FC<LargeBorrowerCardProps> = ({
             onChange={(e) => onInputChange(borrower.id, "companyName", e.target.value)}
             disabled={!borrower.isEditing}
             ref={borrower.isEditing ? companyNameInputRef : null}
-            className="bg-bg-2 text-text border-border mt-2"
+            className="bg-background text-text border-border mt-2"
           />
         </div>
         <div>
@@ -104,7 +104,7 @@ export const LargeBorrowerCard: React.FC<LargeBorrowerCardProps> = ({
             value={borrower.outstandingLoan}
             onChange={(e) => onInputChange(borrower.id, "outstandingLoan", e.target.value)}
             disabled={!borrower.isEditing}
-            className="bg-bg-2 text-text border-border mt-2"
+            className="bg-background text-text border-border mt-2"
           />
         </div>
         <div>
@@ -117,7 +117,7 @@ export const LargeBorrowerCard: React.FC<LargeBorrowerCardProps> = ({
             value={borrower.totalAssets}
             onChange={(e) => onInputChange(borrower.id, "totalAssets", e.target.value)}
             disabled={!borrower.isEditing}
-            className="bg-bg-2 text-text border-border mt-2"
+            className="bg-background text-text border-border mt-2"
           />
         </div>
         <div>
@@ -130,7 +130,7 @@ export const LargeBorrowerCard: React.FC<LargeBorrowerCardProps> = ({
             value={borrower.annualEmissions}
             onChange={(e) => onInputChange(borrower.id, "annualEmissions", e.target.value)}
             disabled={!borrower.isEditing}
-            className="bg-bg-2 text-text border-border mt-2"
+            className="bg-background text-text border-border mt-2"
           />
           <p className="text-xs text-text-muted mt-1">Scope 1 & 2 emissions</p>
         </div>

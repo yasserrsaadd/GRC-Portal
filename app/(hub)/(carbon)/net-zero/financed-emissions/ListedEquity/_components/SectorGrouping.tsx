@@ -1,13 +1,12 @@
 "use client";
 
-import { FileSpreadsheet, FileText, Trash2 } from "lucide-react";
-import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Requests } from "@/lib/api/index";
-import { Sector, SectorData, Holding, AnalysisData } from "./types";
-import SectorCard from "./SectorCard";
+import { useState } from "react";
 import EmissionSettings from "./EmissionSettings";
 import ResultsDisplay from "./ResultsDisplay";
+import SectorCard from "./SectorCard";
+import { AnalysisData, Holding, Sector, SectorData } from "./types";
 
 const SectorGrouping = () => {
   const [sectors, setSectors] = useState<Sector[]>([
@@ -197,7 +196,7 @@ const SectorGrouping = () => {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-col gap-4 p-4 border border-border-muted rounded-lg bg-bg-2">
+      <div className="flex flex-col gap-4 p-4 border border-border-muted rounded-lg bg-background">
         <h3 className="text-xl font-bold text-text">
           Portfolio Holdings by Sector
         </h3>

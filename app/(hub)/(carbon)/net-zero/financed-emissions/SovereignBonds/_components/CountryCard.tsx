@@ -57,7 +57,7 @@ const CountryCard: React.FC<CountryCardProps> = ({
             <SelectTrigger id={`country-${group.id}`} className="w-[250px] border-border">
               <SelectValue placeholder="Select a country" />
             </SelectTrigger>
-            <SelectContent className="bg-bg-2 border-border">
+            <SelectContent className="bg-background border-border">
               {(countries || []).map((c) => (
                 <SelectItem key={c.code} value={c.code}>
                   {c.flag} {c.name}
@@ -107,7 +107,7 @@ const CountryCard: React.FC<CountryCardProps> = ({
         </div>
       </div>
       {selectedCountry && (
-        <div className="text-sm bg-bg-2 p-4 rounded-xl space-y-1">
+        <div className="text-sm bg-background p-4 rounded-xl space-y-1">
           <p>
             <span className="font-bold">Emissions:</span>{" "}
             {selectedCountry.emissions_latest} MtCO₂e
