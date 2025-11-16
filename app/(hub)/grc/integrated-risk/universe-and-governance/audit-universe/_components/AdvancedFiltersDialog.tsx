@@ -1,6 +1,5 @@
 "use client";
 
-import { Filter } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -15,18 +14,21 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { Filter } from "lucide-react";
+
+interface ConfigField {
+  id: string;
+  name: string;
+  enabled: boolean;
+  options: string[];
+}
 
 interface AdvancedFiltersDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  processFilter: string;
-  onProcessChange: (value: string) => void;
-  businessUnitFilter: string;
-  onBusinessUnitChange: (value: string) => void;
-  locationFilter: string;
-  onLocationChange: (value: string) => void;
-  departmentFilter: string;
-  onDepartmentChange: (value: string) => void;
+  configFields: ConfigField[];
+  filters: Record<string, string>;
+  onFilterChange: (fieldName: string, value: string) => void;
   onClearFilters: () => void;
   onApplyFilters: () => void;
 }
@@ -34,22 +36,13 @@ interface AdvancedFiltersDialogProps {
 export function AdvancedFiltersDialog({
   open,
   onOpenChange,
-  processFilter,
-  onProcessChange,
-  businessUnitFilter,
-  onBusinessUnitChange,
-  locationFilter,
-  onLocationChange,
-  departmentFilter,
-  onDepartmentChange,
+  configFields,
+  filters,
+  onFilterChange,
   onClearFilters,
   onApplyFilters,
 }: AdvancedFiltersDialogProps) {
-  const hasActiveFilters =
-    processFilter !== "all" ||
-    businessUnitFilter !== "all" ||
-    locationFilter !== "all" ||
-    departmentFilter !== "all";
+  const hasActiveFilters = filters ? Object.values(filters).some(value => value !== "all") : false;
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -78,102 +71,53 @@ export function AdvancedFiltersDialog({
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {/* Process Filter */}
-              <div>
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                  Process
-                </label>
-                <Select value={processFilter} onValueChange={onProcessChange}>
-                  <SelectTrigger className="w-full border-border-main">
-                    <SelectValue placeholder="All Process" />
-                  </SelectTrigger>
-                  <SelectContent className="bg-background border-border-main">
-                    <SelectItem value="all">All Process</SelectItem>
-                    <SelectItem value="Procurement">Procurement</SelectItem>
-                    <SelectItem value="Finance">Finance</SelectItem>
-                    <SelectItem value="IT Security">IT Security</SelectItem>
-                    <SelectItem value="ESG Reporting">ESG Reporting</SelectItem>
-                    <SelectItem value="Operations">Operations</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-
-              {/* Business Unit Filter */}
-              <div>
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                  Business Unit
-                </label>
-                <Select value={businessUnitFilter} onValueChange={onBusinessUnitChange}>
-                  <SelectTrigger className="w-full border-border-main">
-                    <SelectValue placeholder="All Business Units" />
-                  </SelectTrigger>
-                  <SelectContent className="bg-background border-border-main">
-                    <SelectItem value="all">All Business Units</SelectItem>
-                    <SelectItem value="Supply Chain">Supply Chain</SelectItem>
-                    <SelectItem value="Corporate">Corporate</SelectItem>
-                    <SelectItem value="Technology">Technology</SelectItem>
-                    <SelectItem value="Finance">Finance</SelectItem>
-                    <SelectItem value="Operations">Operations</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-
-              {/* Location Filter */}
-              <div>
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                  Location
-                </label>
-                <Select value={locationFilter} onValueChange={onLocationChange}>
-                  <SelectTrigger className="w-full border-border-main">
-                    <SelectValue placeholder="All Locations" />
-                  </SelectTrigger>
-                  <SelectContent className="bg-background border-border-main">
-                    <SelectItem value="all">All Locations</SelectItem>
-                    <SelectItem value="Global">Global</SelectItem>
-                    <SelectItem value="HQ - London">HQ - London</SelectItem>
-                    <SelectItem value="All Locations">All Locations</SelectItem>
-                    <SelectItem value="EMEA">EMEA</SelectItem>
-                    <SelectItem value="Americas">Americas</SelectItem>
-                    <SelectItem value="APAC">APAC</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-
-              {/* Department Filter */}
-              <div>
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                  Department
-                </label>
-                <Select value={departmentFilter} onValueChange={onDepartmentChange}>
-                  <SelectTrigger className="w-full border-border-main">
-                    <SelectValue placeholder="All Departments" />
-                  </SelectTrigger>
-                  <SelectContent className="bg-background border-border-main">
-                    <SelectItem value="all">All Departments</SelectItem>
-                    <SelectItem value="Procurement">Procurement</SelectItem>
-                    <SelectItem value="Sustainability">Sustainability</SelectItem>
-                    <SelectItem value="Finance">Finance</SelectItem>
-                    <SelectItem value="Legal">Legal</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
+              {/* Dynamic filters based on config fields */}
+              {configFields && configFields.length > 0 ? (
+                configFields.map((field) => (
+                  <div key={field.id}>
+                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                      {field.name}
+                    </label>
+                    <Select
+                      value={filters?.[field.name] || "all"}
+                      onValueChange={(value) => onFilterChange(field.name, value)}
+                    >
+                      <SelectTrigger className="w-full border-border-main">
+                        <SelectValue placeholder={`All ${field.name}`} />
+                      </SelectTrigger>
+                      <SelectContent className="bg-background border-border-main">
+                        <SelectItem value="all">All {field.name}</SelectItem>
+                        {field.options?.map((option) => (
+                          <SelectItem key={option} value={option}>
+                            {option}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  </div>
+                ))
+              ) : (
+                <div className="col-span-2 text-center text-gray-500 dark:text-gray-400 py-8">
+                  No classification fields configured. Go to Configure Fields to add filters.
+                </div>
+              )}
             </div>
           </div>
 
           {/* Filter Summary */}
-            <div className="bg-teal-50 dark:bg-teal-900/20 border border-active-tabs rounded-lg p-4">
-              <div className="flex items-start gap-2">
-                <Filter className="h-4 w-4 text-primary mt-0.5 flex-shrink-0" />
-                <div>
-                  <h4 className="font-semibold text-teal-900 dark:text-teal-100 text-sm mb-1">
-                    Filter Summary
-                  </h4>
-                  <p className="text-sm text-teal-800 dark:text-teal-200">
-                    Apply classification filters to narrow down your audit universe
-                  </p>
-                </div>
+          <div className="bg-teal-50 dark:bg-teal-900/20 border border-active-tabs rounded-lg p-4">
+            <div className="flex items-start gap-2">
+              <Filter className="h-4 w-4 text-primary mt-0.5 flex-shrink-0" />
+              <div>
+                <h4 className="font-semibold text-teal-900 dark:text-teal-100 text-sm mb-1">
+                  Filter Summary
+                </h4>
+                <p className="text-sm text-teal-800 dark:text-teal-200">
+                  Apply classification filters to narrow down your audit universe
+                </p>
               </div>
             </div>
+          </div>
         </div>
 
         {/* Footer Actions */}
