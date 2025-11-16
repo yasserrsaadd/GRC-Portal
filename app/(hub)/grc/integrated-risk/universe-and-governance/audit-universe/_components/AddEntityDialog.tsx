@@ -1,6 +1,5 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -17,12 +16,25 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import Requests from "@/lib/api";
+import { useEffect, useState } from "react";
 import type { AuditEntity } from "./types";
+
+interface ConfigField {
+  id: string;
+  name: string;
+  options: string[];
+  enabled: boolean;
+}
 
 interface LinkedRisk {
   id: string;
-  name: string;
-  level: "Critical" | "High" | "Medium" | "Low";
+  riskTitle: string;
+  riskDescription: string;
+  riskCategory: string;
+  riskLikelihood: string;
+  riskImpact: string;
+  status: string;
 }
 
 interface AddEntityDialogProps {
@@ -32,15 +44,34 @@ interface AddEntityDialogProps {
   onUpdateEntity?: (entity: any) => void;
   editMode?: boolean;
   entityToEdit?: AuditEntity | null;
+  totalEntities?: number;
 }
 
-const MOCK_RISKS: LinkedRisk[] = [
-  { id: "IM055", name: "Supplier Labor Rights Violation", level: "Critical" },
-  { id: "IM056", name: "Unauthorized User Access", level: "Critical" },
-  { id: "IM057", name: "Carbon Reporting Inaccuracy", level: "Medium" },
-  { id: "IM058", name: "Data Privacy Breach", level: "High" },
-  { id: "IM059", name: "Financial Reporting Error", level: "High" },
-];
+// Risk level colors based on likelihood + impact combination
+const getRiskLevel = (likelihood: string, impact: string): string => {
+  const likelihoodScore = {
+    'rare': 1,
+    'unlikely': 2,
+    'possible': 3,
+    'likely': 4,
+    'almost-certain': 5
+  }[likelihood.toLowerCase()] || 3;
+
+  const impactScore = {
+    'insignificant': 1,
+    'minor': 2,
+    'moderate': 3,
+    'major': 4,
+    'catastrophic': 5
+  }[impact.toLowerCase()] || 3;
+
+  const riskScore = likelihoodScore * impactScore;
+
+  if (riskScore >= 15) return 'Critical';
+  if (riskScore >= 10) return 'High';
+  if (riskScore >= 5) return 'Medium';
+  return 'Low';
+};
 
 const RISK_LEVEL_COLORS = {
   Critical: "bg-red-50 text-red-600 border-red-200",
@@ -56,39 +87,106 @@ export function AddEntityDialog({
   onUpdateEntity,
   editMode = false,
   entityToEdit,
+  totalEntities = 0,
 }: AddEntityDialogProps) {
   const [entityName, setEntityName] = useState("");
-  const [process, setProcess] = useState("");
-  const [businessUnit, setBusinessUnit] = useState("");
-  const [location, setLocation] = useState("");
-  const [department, setDepartment] = useState("");
-  const [owner, setOwner] = useState("");
-  const [auditFrequency, setAuditFrequency] = useState("");
   const [selectedRisks, setSelectedRisks] = useState<string[]>([]);
+  const [coverageStatus, setCoverageStatus] = useState<"overdue" | "scheduled" | "on track" | "due soon" | "Never audited">("scheduled");
+  const [isSaving, setIsSaving] = useState(false);
+
+  // Dynamic fields from API
+  const [configFields, setConfigFields] = useState<ConfigField[]>([]);
+  const [fieldValues, setFieldValues] = useState<Record<string, string>>({});
+  const [initialFieldValues, setInitialFieldValues] = useState<Record<string, string>>({});
+  const [isLoadingFields, setIsLoadingFields] = useState(true);
+
+  // Risks from API
+  const [risks, setRisks] = useState<LinkedRisk[]>([]);
+  const [isLoadingRisks, setIsLoadingRisks] = useState(true);
+
+  // Fetch configuration fields from API
+  useEffect(() => {
+    const fetchConfigFields = async () => {
+      try {
+        setIsLoadingFields(true);
+        const response = await Requests.S3.getAllConfigs();
+        const enabledFields = response.data.filter((field: ConfigField) => field.enabled);
+        setConfigFields(enabledFields);
+
+        // Initialize field values
+        const initialValues: Record<string, string> = {};
+        enabledFields.forEach((field: ConfigField) => {
+          initialValues[field.name] = '';
+        });
+        setFieldValues(initialValues);
+      } catch (error) {
+        console.error('Error fetching config fields:', error);
+      } finally {
+        setIsLoadingFields(false);
+      }
+    };
+
+    if (open) {
+      fetchConfigFields();
+    }
+  }, [open]);
+
+  // Fetch risks from API
+  useEffect(() => {
+    const fetchRisks = async () => {
+      try {
+        setIsLoadingRisks(true);
+        const response = await Requests.S3.getRisksForSelection();
+        setRisks(response.data || []);
+      } catch (error) {
+        console.error('Error fetching risks:', error);
+      } finally {
+        setIsLoadingRisks(false);
+      }
+    };
+
+    if (open) {
+      fetchRisks();
+    }
+  }, [open]);
 
   // Populate form when editing
   useEffect(() => {
-    if (editMode && entityToEdit && open) {
+    if (editMode && entityToEdit && open && configFields.length > 0) {
       setEntityName(entityToEdit.entity);
-      setProcess(entityToEdit.process);
-      setBusinessUnit(entityToEdit.businessUnit);
-      setLocation(entityToEdit.location);
-      setDepartment(entityToEdit.process); // You can add a department field to the entity type if needed
-      setOwner("Jane Doe"); // You can store this in the entity if needed
-      setAuditFrequency("annual"); // You can store this in the entity if needed
       setSelectedRisks(entityToEdit.linkedRisks);
+      setCoverageStatus(entityToEdit.coverageStatus || 'scheduled');
+
+      // Set dynamic field values from entity's configuredFields
+      // Assuming entityToEdit has a configuredFields property with dynamic keys
+      const values: Record<string, string> = {};
+
+      // If entityToEdit has configuredFields, use them
+      if (entityToEdit.configuredFields) {
+        Object.keys(entityToEdit.configuredFields).forEach(key => {
+          values[key] = entityToEdit.configuredFields![key] || '';
+        });
+      } else {
+        // Fallback: map from old structure if needed
+        configFields.forEach(field => {
+          const fieldName = field.name;
+          // Try to match with entity properties (case-insensitive)
+          const entityValue = (entityToEdit as any)[fieldName.toLowerCase().replace(/\s+/g, '')] || '';
+          values[fieldName] = entityValue;
+        });
+      }
+
+      setFieldValues(values);
+      setInitialFieldValues(values); // Store initial values for comparison
     } else if (!open) {
       // Reset form when dialog closes
       setEntityName("");
-      setProcess("");
-      setBusinessUnit("");
-      setLocation("");
-      setDepartment("");
-      setOwner("");
-      setAuditFrequency("");
       setSelectedRisks([]);
+      setCoverageStatus("scheduled");
+      setFieldValues({});
+      setInitialFieldValues({});
     }
-  }, [editMode, entityToEdit, open]);
+  }, [editMode, entityToEdit, open, configFields]);
 
   const handleRiskToggle = (riskId: string) => {
     setSelectedRisks((prev) =>
@@ -98,34 +196,77 @@ export function AddEntityDialog({
     );
   };
 
-  const handleSaveEntity = () => {
-    const entityData = {
-      entityName,
-      process,
-      businessUnit,
-      location,
-      department,
-      owner,
-      auditFrequency,
-      linkedRisks: selectedRisks,
-    };
+  const handleSaveEntity = async () => {
+    if (!entityName.trim()) return;
 
-    if (editMode && entityToEdit) {
-      onUpdateEntity?.({ ...entityData, id: entityToEdit.id });
-    } else {
-      onAddEntity?.(entityData);
+    setIsSaving(true);
+
+    try {
+      if (editMode && entityToEdit) {
+        // Update existing entity
+        const updateData: {
+          entityName?: string;
+          configuredFields?: Record<string, string>;
+          linkedRisks?: string[];
+          coverageStatus?: string;
+        } = {};
+
+        // Only send changed fields
+        if (entityName !== entityToEdit.entity) {
+          updateData.entityName = entityName.trim();
+        }
+
+        // Compare field values dynamically
+        if (JSON.stringify(fieldValues) !== JSON.stringify(initialFieldValues)) {
+          updateData.configuredFields = fieldValues;
+        }
+
+        if (JSON.stringify(selectedRisks) !== JSON.stringify(entityToEdit.linkedRisks)) {
+          updateData.linkedRisks = selectedRisks;
+        }
+
+        if (coverageStatus !== entityToEdit.coverageStatus) {
+          updateData.coverageStatus = coverageStatus;
+        }
+
+        // Call API to update entity
+        await Requests.S3.updateAuditUniverse(entityToEdit.id, updateData);
+
+        // Notify parent component
+        onUpdateEntity?.({ ...updateData, id: entityToEdit.id });
+      } else {
+        // Create new entity
+        // Generate sequential entityId (ENT-001, ENT-002, etc.)
+        const nextNumber = (totalEntities + 1).toString().padStart(3, '0');
+        const entityId = `ENT-${nextNumber}`;
+
+        const entityData = {
+          entityId,
+          entityName: entityName.trim(),
+          configuredFields: fieldValues,
+          linkedRisks: selectedRisks,
+          coverageStatus: coverageStatus,
+        };
+
+        // Call API to create entity
+        const response = await Requests.S3.createAuditUniverse(entityData);
+
+        // Notify parent component
+        onAddEntity?.(response);
+      }
+
+      handleClose();
+    } catch (error) {
+      console.error('Error saving entity:', error);
+      alert('Failed to save entity. Please try again.');
+    } finally {
+      setIsSaving(false);
     }
-    handleClose();
   };
 
   const handleClose = () => {
     setEntityName("");
-    setProcess("");
-    setBusinessUnit("");
-    setLocation("");
-    setDepartment("");
-    setOwner("");
-    setAuditFrequency("");
+    setFieldValues({});
     setSelectedRisks([]);
     onOpenChange(false);
   };
@@ -158,118 +299,60 @@ export function AddEntityDialog({
             />
           </div>
 
-          {/* Process & Business Unit */}
-          <div className="grid grid-cols-2 gap-4">
-            <div className="space-y-2">
-              <Label htmlFor="process" className="text-sm font-medium">
-                Process <span className="text-red-500">*</span>
-              </Label>
-              <Select value={process} onValueChange={setProcess}>
-                <SelectTrigger id="process" className="bg-background w-full border-border-main">
-                  <SelectValue placeholder="Select..." />
-                </SelectTrigger>
-                <SelectContent className="bg-background border-border-main">
-                  <SelectItem value="procurement">Procurement</SelectItem>
-                  <SelectItem value="finance">Finance</SelectItem>
-                  <SelectItem value="hr">Human Resources</SelectItem>
-                  <SelectItem value="it">IT Operations</SelectItem>
-                  <SelectItem value="compliance">Compliance</SelectItem>
-                </SelectContent>
-              </Select>
+          {/* Dynamic Configuration Fields */}
+          {isLoadingFields ? (
+            <div className="text-center py-4 text-muted-foreground">
+              Loading fields...
             </div>
+          ) : (
+            <div className="grid grid-cols-2 gap-4">
+              {configFields.map((field) => (
+                <div key={field.id} className="space-y-2">
+                  <Label htmlFor={field.id} className="text-sm font-medium">
+                    {field.name}
+                  </Label>
+                  <Select
+                    value={fieldValues[field.name] || ''}
+                    onValueChange={(value) =>
+                      setFieldValues(prev => ({ ...prev, [field.name]: value }))
+                    }
+                  >
+                    <SelectTrigger id={field.id} className="bg-background w-full border-border-main">
+                      <SelectValue placeholder="Select..." />
+                    </SelectTrigger>
+                    <SelectContent className="bg-background border-border-main">
+                      {field.options.map((option) => (
+                        <SelectItem key={option} value={option}>
+                          {option}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+              ))}
+            </div>
+          )}
 
-            <div className="space-y-2">
-              <Label htmlFor="business-unit" className="text-sm font-medium">
-                Business Unit <span className="text-red-500">*</span>
-              </Label>
-              <Select value={businessUnit} onValueChange={setBusinessUnit}>
-                <SelectTrigger id="business-unit" className="bg-background w-full border-border-main">
-                  <SelectValue placeholder="Select..." />
-                </SelectTrigger>
-                <SelectContent  className="bg-background border-border-main">
-                  <SelectItem value="operations">Operations</SelectItem>
-                  <SelectItem value="finance">Finance</SelectItem>
-                  <SelectItem value="supply-chain">Supply Chain</SelectItem>
-                  <SelectItem value="it">IT</SelectItem>
-                  <SelectItem value="hr">HR</SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
-          </div>
-
-          {/* Location & Department */}
-          <div className="grid grid-cols-2 gap-4">
-            <div className="space-y-2">
-              <Label htmlFor="location" className="text-sm font-medium">
-                Location <span className="text-red-500">*</span>
-              </Label>
-              <Select value={location} onValueChange={setLocation}>
-                <SelectTrigger id="location" className="bg-background w-full border-border-main">
-                  <SelectValue placeholder="Select..." />
-                </SelectTrigger>
-                <SelectContent className="bg-background border-border-main">
-                  <SelectItem value="Global">Global</SelectItem>
-                  <SelectItem value="North America">North America</SelectItem>
-                  <SelectItem value="Europe">Europe</SelectItem>
-                  <SelectItem value="Asia Pacific">Asia Pacific</SelectItem>
-                  <SelectItem value="Middle East">Middle East</SelectItem>
-                  <SelectItem value="Latin America">Latin America</SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
-
-            <div className="space-y-2">
-              <Label htmlFor="department" className="text-sm font-medium">
-                Department <span className="text-red-500">*</span>
-              </Label>
-              <Select value={department} onValueChange={setDepartment}>
-                <SelectTrigger id="department" className="bg-background w-full border-border-main">
-                  <SelectValue placeholder="Select..." />
-                </SelectTrigger>
-                <SelectContent className="bg-background border-border-main">
-                  <SelectItem value="Procurement">Procurement</SelectItem>
-                  <SelectItem value="Finance">Finance</SelectItem>
-                  <SelectItem value="Operations">Operations</SelectItem>
-                  <SelectItem value="Legal">Legal</SelectItem>
-                  <SelectItem value="Compliance">Compliance</SelectItem>
-                  <SelectItem value="IT">IT</SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
-          </div>
-
-          {/* Owner & Audit Frequency */}
-          <div className="grid grid-cols-2 gap-4">
-            <div className="space-y-2">
-              <Label htmlFor="owner" className="text-sm font-medium">
-                Owner
-              </Label>
-              <Input
-                id="owner"
-                placeholder="e.g., Jane Doe"
-                value={owner}
-                onChange={(e) => setOwner(e.target.value)}
-                className="bg-background border-border-main"
-              />
-            </div>
-
-            <div className="space-y-2">
-              <Label htmlFor="audit-frequency" className="text-sm font-medium">
-                Audit Frequency <span className="text-red-500">*</span>
-              </Label>
-              <Select value={auditFrequency} onValueChange={setAuditFrequency}>
-                <SelectTrigger id="audit-frequency" className="bg-background w-full border-border-main">
-                  <SelectValue placeholder="Select..." />
-                </SelectTrigger>
-                <SelectContent className="bg-background border-border-main">
-                  <SelectItem value="monthly">Monthly</SelectItem>
-                  <SelectItem value="quarterly">Quarterly</SelectItem>
-                  <SelectItem value="semi-annual">Semi-Annual</SelectItem>
-                  <SelectItem value="annual">Annual</SelectItem>
-                  <SelectItem value="biennial">Biennial</SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
+          {/* Coverage Status */}
+          <div className="space-y-2">
+            <Label htmlFor="coverage-status" className="text-sm font-medium">
+              Coverage Status
+            </Label>
+            <Select
+              value={coverageStatus}
+              onValueChange={(value: any) => setCoverageStatus(value)}
+            >
+              <SelectTrigger id="coverage-status" className="bg-background border-border-main">
+                <SelectValue placeholder="Select status..." />
+              </SelectTrigger>
+              <SelectContent className="bg-background border-border-main">
+                <SelectItem value="scheduled">Scheduled</SelectItem>
+                <SelectItem value="on track">On Track</SelectItem>
+                <SelectItem value="due soon">Due Soon</SelectItem>
+                <SelectItem value="overdue">Overdue</SelectItem>
+                <SelectItem value="Never audited">Never Audited</SelectItem>
+              </SelectContent>
+            </Select>
           </div>
 
           {/* Linked Risks */}
@@ -277,64 +360,83 @@ export function AddEntityDialog({
             <Label className="text-sm font-medium">
               Linked Risks
             </Label>
-            <div className="space-y-2">
-              {MOCK_RISKS.map((risk) => {
-                const isSelected = selectedRisks.includes(risk.id);
-                return (
-                  <div
-                    key={risk.id}
-                    onClick={() => handleRiskToggle(risk.id)}
-                    className={`
+            {isLoadingRisks ? (
+              <div className="text-center py-4 text-muted-foreground">
+                Loading risks...
+              </div>
+            ) : risks.length === 0 ? (
+              <div className="text-center py-4 text-muted-foreground">
+                No risks available
+              </div>
+            ) : (
+              <div className="space-y-2">
+                {risks.map((risk) => {
+                  const isSelected = selectedRisks.includes(risk.id);
+                  const riskLevel = getRiskLevel(risk.riskLikelihood, risk.riskImpact);
+                  return (
+                    <div
+                      key={risk.id}
+                      onClick={() => handleRiskToggle(risk.id)}
+                      className={`
                       flex items-center justify-between p-4 rounded-lg border-2 cursor-pointer transition-all
                       ${isSelected
-                        ? "border-primary bg-active-tabs"
-                        : "border-border-main bg-background hover:border-muted-foreground"
-                      }
+                          ? "border-primary bg-active-tabs"
+                          : "border-border-main bg-background hover:border-muted-foreground"
+                        }
                     `}
-                  >
-                    <div className="flex items-center gap-3">
-                      <div
-                        className={`
+                    >
+                      <div className="flex items-center gap-3">
+                        <div
+                          className={`
                           w-5 h-5 rounded border-2 flex items-center justify-center transition-all
                           ${isSelected
-                            ? "bg-primary border-primary"
-                            : "border-border-main bg-background"
-                          }
+                              ? "bg-primary border-primary"
+                              : "border-border-main bg-background"
+                            }
                         `}
-                      >
-                        {isSelected && (
-                          <svg
-                            className="w-3 h-3 text-text"
-                            fill="none"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth="3"
-                            viewBox="0 0 24 24"
-                            stroke="currentColor"
-                          >
-                            <path d="M5 13l4 4L19 7" />
-                          </svg>
-                        )}
-                      </div>
-                      <div>
-                        <div className="font-semibold text-muted-foreground">
-                          {risk.id}
+                        >
+                          {isSelected && (
+                            <svg
+                              className="w-3 h-3 text-text"
+                              fill="none"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              strokeWidth="3"
+                              viewBox="0 0 24 24"
+                              stroke="currentColor"
+                            >
+                              <path d="M5 13l4 4L19 7" />
+                            </svg>
+                          )}
                         </div>
-                        <div className="text-sm text-muted-foreground">{risk.name}</div>
+                        <div>
+                          <div className="font-semibold text-muted-foreground">
+                            {risk.riskTitle}
+                          </div>
+                          <div className="text-sm text-muted-foreground">{risk.riskDescription}</div>
+                          <div className="text-xs text-muted-foreground mt-1">
+                            Category: {risk.riskCategory}
+                          </div>
+                        </div>
+                      </div>
+                      <div className="flex flex-col items-end gap-1">
+                        <span
+                          className={`
+                          px-3 py-1 rounded-full text-xs font-medium border
+                          ${RISK_LEVEL_COLORS[riskLevel as keyof typeof RISK_LEVEL_COLORS]}
+                        `}
+                        >
+                          {riskLevel}
+                        </span>
+                        <span className="text-xs text-muted-foreground capitalize">
+                          {risk.status}
+                        </span>
                       </div>
                     </div>
-                    <span
-                      className={`
-                        px-3 py-1 rounded-full text-xs font-medium border
-                        ${RISK_LEVEL_COLORS[risk.level]}
-                      `}
-                    >
-                      {risk.level}
-                    </span>
-                  </div>
-                );
-              })}
-            </div>
+                  );
+                })}
+              </div>
+            )}
             {selectedRisks.length > 0 && (
               <p className="text-sm text-teal-600 font-medium">
                 {selectedRisks.length} risk(s) selected
@@ -349,23 +451,23 @@ export function AddEntityDialog({
             variant="outline"
             onClick={handleClose}
             className="px-6 border-border-main"
+            disabled={isSaving}
           >
             Cancel
           </Button>
           <Button
             onClick={handleSaveEntity}
-            disabled={
-              !entityName ||
-              !process ||
-              !businessUnit ||
-              !location ||
-              !department ||
-              !auditFrequency ||
-              selectedRisks.length === 0
-            }
+            disabled={!entityName.trim() || isSaving}
             className="px-6 bg-teal-600 hover:bg-teal-700 text-white"
           >
-            {editMode ? "Save Changes" : "Add Entity"}
+            {isSaving ? (
+              <>
+                <span className="inline-block animate-spin mr-2">⏳</span>
+                Saving...
+              </>
+            ) : (
+              editMode ? "Save Changes" : "Add Entity"
+            )}
           </Button>
         </div>
       </DialogContent>

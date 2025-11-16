@@ -4,32 +4,36 @@ interface StatCardProps {
   variant: "critical" | "warning" | "scheduled" | "total";
 }
 
-export function AuditUniverseStats({ data }: { data: any[] }) {
-  // Calculate statistics
-  const totalEntities = data.length;
-  const criticalRiskEntities = data.filter(item => item.riskLevel === "CRITICAL").length;
-  const overdueAudits = data.filter(item => item.coverageStatus === "overdue").length;
-  const scheduledThisYear = data.filter(item => item.coverageStatus === "scheduled").length;
+interface StatsProps {
+  totalItems: number;
+  stats: {
+    scheduledThisYear: number;
+    auditsOverdue: number;
+    criticalRiskEntities: number;
+  };
+}
+
+export function AuditUniverseStats({ totalItems, stats }: StatsProps) {
 
   const StatCard = ({ value, label, variant }: StatCardProps) => {
     const variantStyles = {
       critical: {
-        bg: "bg-[#FFE9E9]",
-        text: "text-[#BF1313]",
-        label: "text-[#BF1313]",
-        border: "border-[#BF1313]"
+        bg: "bg-danger-muted/30",
+        text: "text-danger-active",
+        label: "text-danger-active",
+        border: "border-danger"
       },
       warning: {
-        bg: "bg-[#FFF8E7]",
-        text: "text-[#E69F00]",
-        label: "text-[#E69F00]",
-        border: "border-[#E69F00]"
+        bg: "bg-warning-muted/30",
+        text: "text-warning-active",
+        label: "text-warning-active",
+        border: "border-warning"
       },
       scheduled: {
-        bg: "bg-[#07838F1A]",
-        text: "text-[#055091]",
-        label: "text-[#055091]",
-        border: "border-[#055091]"
+        bg: "bg-info-muted/30",
+        text: "text-info-active",
+        label: "text-info-active",
+        border: "border-info"
       },
       total: {
         bg: "bg-[#F5F4F5]",
@@ -56,22 +60,22 @@ export function AuditUniverseStats({ data }: { data: any[] }) {
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
       <StatCard
-        value={criticalRiskEntities}
+        value={stats.criticalRiskEntities}
         label="Critical Risk Entities"
         variant="critical"
       />
       <StatCard
-        value={overdueAudits}
+        value={stats.auditsOverdue}
         label="Audits Overdue"
         variant="warning"
       />
       <StatCard
-        value={scheduledThisYear}
+        value={stats.scheduledThisYear}
         label="Scheduled This Year"
         variant="scheduled"
       />
       <StatCard
-        value={totalEntities}
+        value={totalItems}
         label="Total Entities"
         variant="total"
       />

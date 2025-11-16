@@ -6,11 +6,12 @@ export interface AuditEntity {
   businessUnit: string;
   location: string;
   department?: string;
+  configuredFields?: Record<string, string>; // Dynamic fields from configure-fields
   linkedRisks: string[];
   riskLevel: "CRITICAL" | "HIGH" | "MEDIUM" | "LOW";
   lastAudit: string;
   nextDue: string;
-  coverageStatus: "overdue" | "scheduled" | "on-track" | "due-soon" | "never-audited";
+  coverageStatus: "overdue" | "scheduled" | "on track" | "due soon" | "Never audited";
 }
 
 export interface CoverageStatusStyle {
