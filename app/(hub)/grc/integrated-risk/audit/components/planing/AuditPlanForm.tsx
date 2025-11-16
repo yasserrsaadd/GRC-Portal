@@ -50,7 +50,7 @@ type AuditPlanFormData = z.infer<typeof auditPlanSchema>;
 export function AuditPlanForm() {
   const { toggle } = useToggleStore();
   const { addAlert } = useAlert();
-  const { currentPlan, setCurrentPlan, isPlanNull } = usePlanningStore();
+  const { currentPlan } = usePlanningStore();
   
   const [owners, setOwners] = useState<Owner[]>([]);
   const [loading, setLoading] = useState('');
@@ -61,7 +61,6 @@ export function AuditPlanForm() {
     handleSubmit,
     formState: { errors },
     reset,
-    setValue,
   } = useForm<AuditPlanFormData>({
     resolver: zodResolver(auditPlanSchema),
     defaultValues: {

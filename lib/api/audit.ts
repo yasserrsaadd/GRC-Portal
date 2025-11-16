@@ -161,8 +161,8 @@ class Audit {
   async createEngagementWithAISuggestion(data: any) {
     try {
       const response = 
-      await Request.post(`/audit-management/engagements/suggestions`,data);
-      return response.data;
+      await Request.post(`/audit-management/engagements/bulk`,data);
+      return response;
     } catch (error) {
       return error;
     }
