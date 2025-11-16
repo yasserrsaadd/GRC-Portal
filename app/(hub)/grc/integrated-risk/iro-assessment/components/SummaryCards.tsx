@@ -93,7 +93,7 @@ const RiskSummaryCards = memo(function RiskSummaryCards() {
       {items.map((item) => (
         <Card
           key={item.id}
-          className="h-20 rounded-md border shadow-sm"
+          className="h-24 rounded-md border shadow-sm"
           style={{
             backgroundColor: item.bg,
             borderColor: item.text,
@@ -101,10 +101,10 @@ const RiskSummaryCards = memo(function RiskSummaryCards() {
         >
           <CardContent className="flex h-full items-center justify-between px-4 py-3 relative">
             <div className="space-y-1">
-              <p className="text-2xl font-semibold leading-none" style={{ color: item.text }}>
+              <p className="text-3xl font-semibold leading-none" style={{ color: item.text }}>
                 {loading ? <Spinner /> : item.value}
               </p>
-              <p className="text-xs font-medium" style={{ color: item.text }}>
+              <p className="text-lg font-medium" style={{ color: item.text }}>
                 {item.label}
               </p>
             </div>

@@ -13,16 +13,16 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
-import { IRiskResponse } from '@/lib/types/integrated-risk-iro.types';
+import { useAlert } from '@/context/alert-context';
+import { getOwners } from '@/lib/utils/IRO-risk-table';
 import { Edit, Eye, Trash, X } from 'lucide-react';
 import Link from 'next/link';
-import { ChangeEvent, memo, useMemo, useState, useEffect, useCallback } from 'react';
+import { ChangeEvent, memo, useEffect, useState } from 'react';
 import { FaCheck } from 'react-icons/fa';
 import { FiCheck, FiDownload, FiPlus, FiSearch, FiX } from 'react-icons/fi';
 import { PiWarningOctagon } from 'react-icons/pi';
 import { getRiskImpactNumber, getRiskLikelihoodNumber } from '../_components/utils/riskFormUtils';
 import { useRiskStore } from '../store';
-import { useAlert } from '@/context/alert-context';
 import { ALERT_MESSAGES } from '../_components/constants/riskFormConstants';
 
 /* =========================
@@ -85,7 +85,20 @@ const formatRiskStatus = (status: string | undefined): string => {
 const RiskTable = memo(function RiskTable() {
   const [query, setQuery] = useState<string>('');
   const [debouncedQuery, setDebouncedQuery] = useState<string>('');
-  const { loading, error, page, totalPages, risks, deleteLoading, deleteRisk, goToPage, getAllRisks, setPage } = useRiskStore();
+  const [trigger, setTrigger] = useState(false);
+  const [selectedDeleteId, setSelectedDeleteId] = useState<string>('');
+  const {
+    loading,
+    error,
+    page,
+    totalPages,
+    risks,
+    deleteLoading,
+    deleteRisk,
+    goToPage,
+    getAllRisks,
+    setPage,
+  } = useRiskStore();
   const { addAlert } = useAlert();
 
   // Debounce search query
@@ -102,7 +115,9 @@ const RiskTable = memo(function RiskTable() {
     const fetchData = async () => {
       // Reset to page 1 when searching
       setPage(1);
-      const searchParam = debouncedQuery.trim() ? `&search=${encodeURIComponent(debouncedQuery.trim())}` : '';
+      const searchParam = debouncedQuery.trim()
+        ? `&search=${encodeURIComponent(debouncedQuery.trim())}`
+        : '';
       await getAllRisks(`page=1&limit=10${searchParam}`);
     };
 
@@ -114,12 +129,34 @@ const RiskTable = memo(function RiskTable() {
   };
 
   const handleDelete = (id: string) => {
-    // Pass refresh parameters to revalidate after deletion
-    const searchParam = debouncedQuery.trim() ? `&search=${encodeURIComponent(debouncedQuery.trim())}` : '';
-    deleteRisk(id, `page=${page}&limit=10${searchParam}`);
-    if (!error) {
-      addAlert(ALERT_MESSAGES.DELETE_SUCCESS);
-    }
+    setSelectedDeleteId(id);
+    setTrigger(true);
+  };
+
+  const handleConfirmDelete = async () => {
+    const searchParam = debouncedQuery.trim()
+      ? `&search=${encodeURIComponent(debouncedQuery.trim())}`
+      : '';
+    await deleteRisk(selectedDeleteId, `page=${page}&limit=10${searchParam}`);
+    addAlert(ALERT_MESSAGES.DELETE_SUCCESS);
+    setTrigger(false);
+    setSelectedDeleteId('');
+  };
+
+  const handleCancelDelete = () => {
+    setTrigger(false);
+    setSelectedDeleteId('');
+  };
+
+  const [riskOwners, setRiskOwners] = useState<{ itemName: string; value: string }[]>([]);
+
+  useEffect(() => {
+    getOwners(setRiskOwners);
+  }, []);
+
+  const convertIdToName = (id: string) => {
+    const owner = riskOwners.find((owner) => owner.value === id);
+    return owner ? owner.itemName : 'Unknown';
   };
 
   return (
@@ -172,7 +209,9 @@ const RiskTable = memo(function RiskTable() {
               <TableHead className="w-[40px] text-center text-[11px] uppercase">L</TableHead>
               <TableHead className="w-[40px] text-center text-[11px] uppercase">I</TableHead>
               <TableHead className="w-[60px] text-center text-[11px] uppercase">Score</TableHead>
-              <TableHead className="w-[120px] text-[11px] uppercase text-center">Risk Level</TableHead>
+              <TableHead className="w-[120px] text-[11px] uppercase text-center">
+                Risk Level
+              </TableHead>
               <TableHead className="text-[11px] uppercase">Risk Owner</TableHead>
               <TableHead className="w-[110px] text-[11px] uppercase">Created At</TableHead>
               <TableHead className="w-[110px] text-[11px] uppercase">Status</TableHead>
@@ -219,7 +258,7 @@ const RiskTable = memo(function RiskTable() {
                       )}
                     </div>
                   </TableCell>
-                  <TableCell>{row.riskOwner}</TableCell>
+                  <TableCell>{convertIdToName(row?.riskOwner?.toString() || '')}</TableCell>
                   <TableCell>
                     {row.createdAt
                       ? new Date(row.createdAt).toLocaleDateString('en-GB', {
@@ -293,7 +332,7 @@ const RiskTable = memo(function RiskTable() {
               Page {page} of {totalPages}
             </span>
           </div>
-          
+
           <div className="flex items-center gap-2">
             <Button
               variant="outline"
@@ -302,10 +341,9 @@ const RiskTable = memo(function RiskTable() {
               disabled={page <= 1 || loading}
               className="h-8 w-8 p-0"
             >
-              <span className="sr-only">Go to previous page</span>
-              ←
+              <span className="sr-only">Go to previous page</span>←
             </Button>
-            
+
             {/* Page numbers */}
             <div className="flex items-center gap-1">
               {Array.from({ length: Math.min(5, totalPages) }, (_, i) => {
@@ -319,11 +357,11 @@ const RiskTable = memo(function RiskTable() {
                 } else {
                   pageNum = page - 2 + i;
                 }
-                
+
                 return (
                   <Button
                     key={pageNum}
-                    variant={page === pageNum ? "default" : "outline"}
+                    variant={page === pageNum ? 'default' : 'outline'}
                     size="sm"
                     onClick={() => goToPage(pageNum, debouncedQuery.trim() || undefined)}
                     disabled={loading}
@@ -334,7 +372,7 @@ const RiskTable = memo(function RiskTable() {
                 );
               })}
             </div>
-            
+
             <Button
               variant="outline"
               size="sm"
@@ -342,8 +380,7 @@ const RiskTable = memo(function RiskTable() {
               disabled={page >= totalPages || loading}
               className="h-8 w-8 p-0"
             >
-              <span className="sr-only">Go to next page</span>
-              →
+              <span className="sr-only">Go to next page</span>→
             </Button>
           </div>
         </div>
@@ -368,12 +405,32 @@ const RiskTable = memo(function RiskTable() {
           <PiWarningOctagon className="w-4 h-4 text-amber-500" />
           <span className="text-amber-600">Review Required</span>
         </span>
-        
+
         <span className="inline-flex items-center gap-1">
           <FiX className="text-rose-500" />
           <span className="text-rose-600">Outside Appetite</span>
         </span>
       </div>
+
+      {/* Delete Confirmation Dialog */}
+      {trigger && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
+          <div className="bg-background rounded-lg border border-border p-6 shadow-lg max-w-sm w-full mx-4">
+            <h2 className="text-lg font-semibold mb-2">Are you absolutely sure?</h2>
+            <p className="text-sm text-muted-foreground mb-6">
+              You are about to delete this risk. This action cannot be undone.
+            </p>
+            <div className="flex gap-3 justify-end">
+              <Button variant="outline" onClick={handleCancelDelete}>
+                Cancel
+              </Button>
+              <Button variant="destructive" onClick={handleConfirmDelete} disabled={deleteLoading}>
+                {deleteLoading ? 'Deleting...' : 'Delete'}
+              </Button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 });
