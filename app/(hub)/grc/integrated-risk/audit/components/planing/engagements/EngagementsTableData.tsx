@@ -52,11 +52,6 @@ const EngagementsTableData = () => {
             setNextCursor(res.pagination?.next_cursor || null);
 
         } catch (err: any) {
-            // addAlert?.({
-            //     type: 'error',
-            //     title: 'Error',
-            //     description: 'An error occurred while fetching engagements. Please try again.',
-            // });
         } finally {
             setLoading(false);
         }
@@ -119,11 +114,6 @@ const EngagementsTableData = () => {
             }
 
         } catch (err: any) {
-            // addAlert?.({
-            //     type: 'error',
-            //     title: 'Error',
-            //     description: 'An error occurred while fetching engagements. Please try again.',
-            // });
         } finally {
             setLoading(false);
         }
@@ -149,22 +139,18 @@ const EngagementsTableData = () => {
                     </DialogHeader>
                     <DialogFooter>
                         {dialogType === 'duplicate' &&
-                            <>
                                 <Button  className="bg-success-muted hover:bg-success text-white">
                                     Duplicate Engagement
                                 </Button>
-                            </>
                         }
 
                         {dialogType === 'delete' && (
-                            <>
                                 <Button 
                                 onClick={deleteEngagement}
                                 disabled={loading} 
                                 className={`${!loading ? 'bg-danger hover:bg-danger-hover':'bg-danger-muted'}  text-white`}>
                                      {loading ? <Spinner /> : 'Delete Engagement'}
                                 </Button>
-                            </>
                         )}
 
 
@@ -193,7 +179,7 @@ const EngagementsTableData = () => {
                     </TableRow>
                 </TableHeader>
                 <TableBody>
-                    {data && data?.map(eng => (
+                    {data?.map(eng => (
                         <TableRow key={eng.id}>
                             <TableCell>{eng.period}</TableCell>
                             <TableCell>{eng.name}</TableCell>
