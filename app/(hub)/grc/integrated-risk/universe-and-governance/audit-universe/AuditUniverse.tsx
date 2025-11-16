@@ -23,6 +23,13 @@ export default function AuditUniverse() {
   const [totalPages, setTotalPages] = useState(1);
   const [totalItems, setTotalItems] = useState(0);
 
+  // Stats from API
+  const [stats, setStats] = useState({
+    scheduledThisYear: 0,
+    auditsOverdue: 0,
+    criticalRiskEntities: 0,
+  });
+
   // Filter states
   const [searchQuery, setSearchQuery] = useState("");
   const [riskLevelFilter, setRiskLevelFilter] = useState("all");
@@ -71,6 +78,13 @@ export default function AuditUniverse() {
       setAuditData(transformedData);
       setTotalPages(response.totalPages || 1);
       setTotalItems(response.totalItems || transformedData.length);
+
+      // Set stats from API response
+      setStats({
+        scheduledThisYear: response.scheduledThisYear || 0,
+        auditsOverdue: response.auditsOverdue || 0,
+        criticalRiskEntities: response.criticalRiskEntities || 0,
+      });
     } catch (err) {
       console.error('Error fetching audit universe data:', err);
       setError('Failed to load audit universe data. Please try again.');
@@ -341,7 +355,10 @@ export default function AuditUniverse() {
           />
 
           {/* Statistics Cards */}
-          <AuditUniverseStats data={auditData} />
+          <AuditUniverseStats
+            totalItems={totalItems}
+            stats={stats}
+          />
 
           {/* Table */}
           {isTableLoading ? (
