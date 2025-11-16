@@ -1,3 +1,5 @@
+'use client';
+
 import { Input } from '@/components/ui/input';
 import {
   Select,
@@ -33,13 +35,12 @@ function Criterion({ criterion }: any) {
         {status.map((stat: any, i: number) => (
           <p
             key={i}
-            className={`rounded-full text-center py-1 ${
-              stat === 'Medium Risk'
+            className={`rounded-full text-center py-1 ${stat === 'Medium Risk'
                 ? 'bg-warning-muted/30 text-warning'
                 : stat === 'High'
                   ? 'bg-info-muted/20 text-info'
                   : ''
-            } mt-2`}
+              } mt-2`}
           >
             {stat}
           </p>
@@ -65,7 +66,7 @@ function Criterion({ criterion }: any) {
         <div className="mb-4">
           <UploadEvidence />
         </div>
-        <Input placeholder="Enter action items or notes" className={INPUT_CLASS}/>
+        <Input placeholder="Enter action items or notes" className={INPUT_CLASS} />
       </td>
       <td className="p-4">
         <Select>

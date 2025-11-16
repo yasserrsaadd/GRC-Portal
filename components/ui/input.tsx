@@ -44,7 +44,7 @@ function Input({ className, type, onChange, ...props }: InputProps) {
         className
       )}
       onKeyDown={handleKeyDown}
-      onChange={(e) => { onChange(e); }}
+      onChange={(e) => { onChange && onChange(e); }}
       {...props}
     />
   )
