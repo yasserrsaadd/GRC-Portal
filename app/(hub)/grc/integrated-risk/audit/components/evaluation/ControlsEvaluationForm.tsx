@@ -1,6 +1,9 @@
 
 
 "use client";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useEffect, useState } from "react";
+import { Controller, FormProvider, useForm } from "react-hook-form";
 import FileDropzone from "@/components/dragDrop/drag-drop-component";
 import GlobalSelect from "@/components/globalSelect/GlobalSelect";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -12,9 +15,6 @@ import { useAlert } from "@/context/alert-context";
 import { ControlledSelect } from "@/hooks/useFormAdapters";
 import Requests from "@/lib/api";
 import { ControlFrequency, ControlType, EffectivenessEnum, type EvaluationFormValues, evaluationSchema, IMPLEMENTATION_STATUS_OPTIONS, TestingApproach } from "@/schemas/audit-system/evaluationSchema";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { useEffect, useState } from "react";
-import { Controller, FormProvider, useForm } from "react-hook-form";
 import Heading from "../common/Heading";
 import FormActions from "./FormActions";
 import LinkedRisksComponent from "./linkedRisks";
@@ -150,8 +150,6 @@ export default function ControlsEvaluationForm() {
 
   const handleClear = () => {
     reset();
-    // setControlOwner("user1");
-    // setControlOperator("");
     setFormKey((prev) => prev + 1);
   };
 
@@ -469,7 +467,7 @@ export default function ControlsEvaluationForm() {
         disabled={false}
         className="w-full"
       />
-
+      
       <FormActions isSubmitting={isSubmitting} onClear={handleClear} />
     </form></FormProvider>
   );

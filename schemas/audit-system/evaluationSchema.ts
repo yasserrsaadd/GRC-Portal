@@ -52,7 +52,7 @@ export const evaluationSchema = z.object({
   design_effectiveness: z.nativeEnum(EffectivenessEnum),
   operating_effectiveness: z.nativeEnum(EffectivenessEnum),
   evaluation: z.string(),
-  evidences: z.array(z.instanceof(File)),
+  evidences: z.array(z.instanceof(File)).optional(),
   mitigation_strategy_id: z.string(),
   risk_ids: z.array(z.string()),
   evaluator: z
