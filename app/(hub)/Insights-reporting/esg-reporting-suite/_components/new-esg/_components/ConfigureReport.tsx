@@ -45,12 +45,11 @@ export default function ConfigureReport() {
   const [endValue, setEndValue] = useState(formatDate(endDate))
 
   const frameworks = [
-    { id: 'GRI', name: 'GRI', percentage: 92 },
     { id: 'GCC', name: 'GCC', percentage: 89 },
-    { id: 'ISSB-S1', name: 'ISSB S1', percentage: 78 },
-    { id: 'ISSB-S2', name: 'ISSB S2', percentage: 85 },
+    { id: 'ISSB', name: 'ISSB', percentage: 78 },
+    { id: 'GRI', name: 'GRI', percentage: 92 },
     { id: 'CSRD', name: 'CSRD', percentage: 73 },
-    { id: 'SASB', name: 'SASB', percentage: 71 },
+    { id: 'TNFD', name: 'TNFD', percentage: 70 },
   ]
 
   return (
@@ -63,7 +62,7 @@ export default function ConfigureReport() {
           <div
             onClick={() => setSelectedReportType('single')}
             className={`relative p-6 rounded-lg border-2 cursor-pointer transition-all ${selectedReportType === 'single'
-              ? 'border-primary bg-accent'
+              ? 'border-primary bg-primary-light'
               : 'border-border-main bg-background hover:border-gray-300'
               }`}
           >
@@ -82,7 +81,7 @@ export default function ConfigureReport() {
               : 'border-border-main bg-background hover:border-gray-300'
               }`}
           >
-            <div className='absolute top-3 right-3 px-3 py-1 bg-[#CB30E0] text-white text-xs font-bold rounded'>
+            <div className='absolute top-3 right-3 px-3 py-1 bg-[#CB30E0] text-white text-xs font-bold rounded-md'>
               SMART
             </div>
             <h4 className={`text-lg font-semibold mb-2 ${selectedReportType === 'multi'

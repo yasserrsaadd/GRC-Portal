@@ -16,6 +16,7 @@ import { Spinner } from "@/components/ui/spinner";
 import { Textarea } from "@/components/ui/textarea";
 import { useAlert } from "@/context/alert-context";
 import Requests from "@/lib/api";
+import Link from "next/link";
 import { useParams, useSearchParams } from "next/navigation";
 import PeriodSelector from "../../components/planing/engagements/PeriodSelector";
 
@@ -44,10 +45,10 @@ const UpdateViewEngagement = () => {
 
   const [period, setPeriod] = useState({ start: "", end: "" });
 
+  const [member_ids, setMemberIds] = useState<string[]>([]);
+  const [owner_ids, setOwnerIds] = useState<string[]>([]);
 
 
-  const [engagementData, setEngagementData] = useState(null);
-  // Updated form state to use correct API prop names for mapping
   const [form, setForm] = useState<any>({
     name: "",
     scope: "",
@@ -72,22 +73,70 @@ const UpdateViewEngagement = () => {
     period: `${period.start} - ${period.end}`,
   });
 
+  const handleOwnersChange = (selectedOwners: string[]) => {
+    setOwnerIds(selectedOwners);
+    const ids = owners.map((owner) => {
+      if (selectedOwners.includes(owner.id)) {
+        return owner.id;
+      }
+      return null;
+    }).filter((id) => id !== null) as string[];
+    setForm({ ...form, owner_ids: ids });
+  }
+
+  // INSERT_YOUR_CODE
+  const handleMembersChange = (selectedMembers: string[]) => {
+    setMemberIds(selectedMembers);
+    const ids = owners.map((owner) => {
+      if (selectedMembers.includes(owner.id)) {
+        return owner.id;
+      }
+      return null;
+    }).filter((id) => id !== null) as string[];
+    setForm({ ...form, member_ids: ids });
+  }
+
 
   const getEngagementWithId = useCallback(async () => {
     try {
       const response = await Requests.Audit.generalGet(`/engagements/${engagementId}`);
       if (response?.engagement) {
-        setEngagementData(response.engagement);
+        
+
+        if(response.engagement.owners.length > 0){
+          const mem = response.engagement.members.map((num:Owner)=> num.name);
+          const memberids = response.engagement.members.map((num:Owner)=> num.id);
+          setForm({ ...form, member_ids: memberids }); 
+          setMemberIds(mem);
+        }
+
+        
+        if(response.engagement.members.length > 0){
+          const owners = response.engagement.owners.map((num:Owner)=> num.name);
+          const ownerids = response.engagement.owners.map((num:Owner)=> num.id);
+          setForm({ ...form, owner_ids: ownerids });
+          setOwnerIds(owners);
+        }
+        
+        
+        const startPeriod = response.engagement.period.split(' - ')[0].trim();
+        const endPeriod = response.engagement.period.split(' - ')[1].trim();
+        setPeriod({ start: startPeriod, end: endPeriod });
+
+        
+        const {created_at, updated_at,owners,members, ...rest} = response.engagement;
         setForm({
           ...form,
-          ...response.engagement,
+          ...rest,
           status: response.engagement.status.value || "",
-          owner_ids: response.engagement.owners
+          member_ids: response.engagement.members.map((member: Owner) => member.id),
+          owner_ids: response.engagement.owners.map((owner: Owner) => owner.id),
         });
+
+
       }
 
     } catch (error) {
-      console.error("Error:", error);
     }
   }, []);
 
@@ -185,9 +234,9 @@ const UpdateViewEngagement = () => {
       start_at: form.start_at,
       end_at: form.end_at,
       auditor_id: Number(form.auditor.id),
-      owner_ids: form.owner_ids.map(Number),
-      member_ids:form.member_ids.map(Number),
-      additional_member_ids: form.additional_member_ids.map(Number),
+      owner_ids: form.owner_ids,
+      member_ids:form.member_ids,
+      // additional_member_ids: form.additional_member_ids.map(Number),
     };
 
     const data: any = {};
@@ -206,8 +255,7 @@ const UpdateViewEngagement = () => {
     });
     try {
       setLoading(true);
-      const res = await Requests.Audit.updateEngagement(data, engagementId);
-      console.log("🚀 ~ handleSubmit ~ res:", res)
+      const res = await Requests.Audit.updateEngagement(rawData, engagementId);
       if (res != null) {
         addAlert({
           title: "Engagement updated successfully.",
@@ -215,12 +263,6 @@ const UpdateViewEngagement = () => {
           duration: 5000,
         });
         getEngagementWithId();
-        // INSERT_YOUR_CODE
-        // setTimeout(() => {
-        //   if (typeof window !== "undefined") {
-        //     window.history.back();
-        //   }
-        // }, 2000);
       } else {
         addAlert({
           title: "Failed to update engagement. client error.",
@@ -315,37 +357,41 @@ const UpdateViewEngagement = () => {
           <AiOutlineTeam size={20} /> Team & Resource Allocation
         </h3>
 
-        <div className="grid grid-cols-2 gap-4">
+        <div className="grid grid-cols-3 gap-4">
 
           <GlobalSelect
             label="Team Lead / Auditor"
             placeholder="Select Team Lead"
             items={owners.map(o => ({ itemName: o.name, value: o.id }))}
-            value={form.auditor.id}
+            value={form?.auditor?.id || ''}
             onChange={(val) => setForm({ ...form, auditor: {id: val} })}
+            disabled={type !== "edit"}
           />
 
           <div className="space-y-2 mt-2">
             <Label> Select Owners</Label>
             <MultiSelect
-              data={owners.map(o => ({ label: o.name, value: o.id }))}
-              value={form.owner_ids ? form.owner_ids : []}
-              onChange={(val) => setForm({ ...form, owner_ids: val })} // Single select behavior
+            disabled={type !== "edit"}
+
+              data={owners ? owners.map(o => ({ label: o.name, value: o.id })) : []}
+              value={owner_ids ? owner_ids : []}
+              onChange={(val) => handleOwnersChange(val)} // Single select behavior
             />
           </div>
 
           <div className="space-y-2 mt-2">
             <Label>Select Team Members</Label>
             <MultiSelect
+            disabled={type !== "edit"}
               data={owners.map(o => ({ label: o.name, value: o.id }))}
-              value={form.member_ids ? form.member_ids : []}
-              onChange={(vals) => setForm({ ...form, member_ids: vals })}
+              value={member_ids ? member_ids : []}
+              onChange={(vals) => handleMembersChange(vals)}
               placeholder="Select team members"
             />
           </div>
 
           {/* Add missing space below */}
-          <div className="space-y-2 mt-2">
+          {/* <div className="space-y-2 mt-2">
             <Label>Select Additional Resources</Label>
             <MultiSelect
               data={owners.map(o => ({ label: o.name, value: o.id }))}
@@ -353,7 +399,7 @@ const UpdateViewEngagement = () => {
               onChange={(vals) => setForm({ ...form, additional_member_ids: vals })}
               placeholder="Select additional resources"
             />
-          </div>
+          </div> */}
 
           {/* Added the missing spacing here */}
           <div className="space-y-3 mt-2">
@@ -364,6 +410,7 @@ const UpdateViewEngagement = () => {
               value={form.annual_hours_per_resource || 0}
               onChange={(e) => setForm({ ...form, annual_hours_per_resource: e.target.value })}
               min={0}
+            disabled={type !== "edit"}
             />
             <p className="text-xs text-muted-foreground mt-1">Annual expected hours for each assigned auditor</p>
           </div>
@@ -376,6 +423,7 @@ const UpdateViewEngagement = () => {
               value={form.estimated_effort_hours || ""}
               onChange={(e) => setForm({ ...form, estimated_effort_hours: e.target.value })}
               min={0}
+            disabled={type !== "edit"}
             />
             <p className="text-xs text-muted-foreground mt-1">Total estimated audit hours for this engagement</p>
           </div>
@@ -388,6 +436,7 @@ const UpdateViewEngagement = () => {
               value={form.actual_effort_hours || ""}
               onChange={(e) => setForm({ ...form, actual_effort_hours: e.target.value })}
               min={0}
+            disabled={type !== "edit"}
             />
             <p className="text-xs text-muted-foreground mt-1">Actual audit hours spent (if available)</p>
           </div>
@@ -416,9 +465,7 @@ const UpdateViewEngagement = () => {
           <MdDateRange size={20} /> Timeline & Status
         </h3>
 
-        {/* <div className="border rounded-xl border-border-muted"> */}
         <PeriodSelector period={period} setPeriod={(val: any) => setPeriod({ ...period, start: val.start, end: val.end })} />
-        {/* </div> */}
       </div>
 
       <Separator className="my-4" />
@@ -438,7 +485,7 @@ const UpdateViewEngagement = () => {
               { itemName: "Compliance", value: "Compliance" },
               { itemName: "Strategic", value: "Strategic" },
             ]}
-            value={form.risk_category == null ? '' : form.risk_category}
+            value={form.risk_category || ''}
             onChange={(val) => setForm({ ...form, risk_category: val })}
             disabled={type !== "edit"}
           />
@@ -514,8 +561,8 @@ const UpdateViewEngagement = () => {
                   size="sm"
                   variant={form.status === status ? "default" : "outline"}
                   className={
-                    (form.status === status ? "bg-primary hover:bg-primary-hover" : "") +
-                    (type !== "edit" ? " bg-muted cursor-not-allowed" : "")
+                    (form.status === status ? "bg-primary border-2 hover:bg-primary-hover" : "") +
+                    (type !== "edit" ? " bg-muted text-primary cursor-not-allowed" : "")
                   }
                   onClick={type !== "edit" ? undefined : () => setForm({ ...form, status: status })}
                   disabled={type !== "edit"}
@@ -593,10 +640,10 @@ const UpdateViewEngagement = () => {
       {/* Actions */}
       <div className="flex justify-end items-center pt-4">
         <div className="flex gap-2">
-          {/* <Button variant="outline" className="bg-success hover:bg-success/90 text-white" disabled={loading}>
-              <BiSave className="mr-2" size={20} />
-              Save Draft
-            </Button> */}
+          <Link className="bg-bg-4 rounded-lg border border-muted p-1 px-2" href={'/grc/integrated-risk/audit'}
+          >
+            Back
+          </Link>
           <Button
             className="bg-primary hover:bg-primary/90"
             onClick={handleSubmit}

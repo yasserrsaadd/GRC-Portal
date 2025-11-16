@@ -1,8 +1,3 @@
-import { CalendarIcon, MailIcon, MapPinIcon, PhoneIcon } from "lucide-react";
-import Image from "next/image";
-import type React from "react";
-import { useEffect, useRef, useState } from "react";
-import { FaUser } from "react-icons/fa";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import {
@@ -12,6 +7,11 @@ import {
 } from "@/components/ui/hover-card";
 import { useAlertActions } from '@/context/alert-context';
 import Requests from "@/lib/api";
+import { CalendarIcon, MailIcon, MapPinIcon, PhoneIcon } from "lucide-react";
+import Image from "next/image";
+import type React from "react";
+import { useEffect, useRef, useState } from "react";
+import { FaUser } from "react-icons/fa";
 
 // Type definitions for the Comments component
 interface User {
@@ -38,6 +38,10 @@ interface TopicComment {
   comment_text: string;
   created_at: string;
   author: CommentAuthor;
+  tagged_users?: Array<{
+    id: number;
+    name: string;
+  }>;
 }
 
 interface CommentsProps {
@@ -80,11 +84,6 @@ const getErrorMessage = (error: unknown): string => {
 
 const createComment = async (topicId: string, commentText: string): Promise<CreateCommentResponse> => {
   const response = await Requests.ISSB.createComment(topicId, commentText);
-
-  if (response.status !== 200 && response.status !== 201) {
-    throw new Error(`Failed to add comment: ${response.statusText}`);
-  }
-
   return response;
 };
 
@@ -139,9 +138,8 @@ const Comments = ({ topicId, topicCommentsAttr }: CommentsProps) => {
     if (!processedText?.trim()) return;
 
     try {
-      let new_comments = (await createComment(topicId, processedText)).topic
-        .comments;
-      if (!new_comments || !Array.isArray(new_comments)) new_comments = [];
+      const response = await createComment(topicId, processedText);
+      const new_comments = response.topic?.comments || [];
       setTopicComments(new_comments);
       inputElement.innerHTML = ""; // Clear input
     } catch (error) {
@@ -554,12 +552,12 @@ const Comments = ({ topicId, topicCommentsAttr }: CommentsProps) => {
     <div className="mt-4">
       <h3 className="font-semibold mb-2">Remarks</h3>
       <label className="font-medium mb-2">Comments</label>
-      <div className="w-full border border-border rounded p-2 bg-[#F8F8F8] dark:bg-[#2c2c2c]">
+      <div className="w-full border border-border rounded p-2 bg-background">
         <div className="flex items-center gap-2">
           <div className="relative w-full">
             <div
               ref={inputRef}
-              className="w-full bg-white dark:bg-[#2c2c2c] rounded px-1 py-2 focus:outline-none border border-border focus:border-slate-400"
+              className="w-full bg-bg-dark rounded px-1 py-2 focus:outline-none border border-border-main focus:border-slate-400"
               contentEditable
               data-placeholder="Enter any additional remarks or comments here..."
               onKeyDown={handleCommentInputKeyDown}
@@ -577,7 +575,7 @@ const Comments = ({ topicId, topicCommentsAttr }: CommentsProps) => {
             />
             {showMentionsDropdown && users.length > 0 && (
               <div
-                className="absolute z-10 mt-2 w-64 bg-white dark:bg-[#2c2c2c] border rounded shadow-lg max-h-60 overflow-y-auto"
+                className="absolute z-10 mt-2 w-64 bg-background border border-border-main rounded shadow-lg max-h-60 overflow-y-auto"
                 style={{
                   top: `36px`,
                   left: `${dropdownPosition.left}px`,
@@ -617,7 +615,7 @@ const Comments = ({ topicId, topicCommentsAttr }: CommentsProps) => {
             )}
           </div>
           <Button
-            className="w-40 bg-accent cursor-pointer text-white"
+            className="w-40 bg-primary cursor-pointer text-white"
             onClick={handleCommentButtonClick}
           >
             Comment

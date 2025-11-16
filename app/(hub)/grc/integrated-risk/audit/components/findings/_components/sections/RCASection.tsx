@@ -5,7 +5,8 @@ import { Button } from "@/components/ui/button";
 import { memo, useCallback, useState } from "react";
 import { FormProvider } from "react-hook-form";
 import RHFTextarea from "../fields/RHFTextarea";
-import RCAFiveWhysModal, { RCAFormState } from "../models/RCAFiveWhysModal";
+import { RCAFormState } from "../models/RCAFiveWhy/types";
+import RCAFiveWhysModal from "../models/RCAFiveWhysModal";
 
 type Props = { form: any };
 

@@ -155,6 +155,15 @@ export default function AiPlanningInsight() {
   }, [handleGetAi]);
 
   const handleCreateEngagements = async () => {
+    if(!currentPlan?.id){
+      addAlert?.({
+        type: "error",
+        title: "Error",
+        description: "Select Plan First",
+        duration: 5000
+      });
+      return
+    }
     try {
       setIsSubmitting(true);
       const selectedEngagements = selected;
@@ -162,12 +171,12 @@ export default function AiPlanningInsight() {
         suggestions: selectedEngagements,
         plan_id: currentPlan?.id,
       });
-      console.log("🚀 ~ handleCreateEngagements ~ res:", res)
       if(res){
         addAlert?.({
           type: "success",
           title: "Success",
           description: "Engagements added successfully",
+          duration: 5000
         });
         toggle()
         handleOnClose();
@@ -177,6 +186,7 @@ export default function AiPlanningInsight() {
           type: "error",
           title: "Error",
           description: "Something went wrong. Please try again",
+          duration: 5000
         });
       }
     } catch (err) {
@@ -185,6 +195,7 @@ export default function AiPlanningInsight() {
         type: "error",
         title: "Error",
         description: "Something went wrong. Please try again",
+        duration: 5000
       });
     } finally {
       setIsSubmitting(false);
@@ -252,7 +263,7 @@ export default function AiPlanningInsight() {
 
             {/* Actions */}
             <div className="flex justify-end pt-4 border-t">
-              {isPlanNull && <p className="text-xl text-danger mr-auto self-center">Please create or select a plan to add engagements.</p>}
+              {!currentPlan?.id && <p className="text-xl text-danger mr-auto self-center">Please create or select a plan to add engagements.</p>}
               <Button
                 disabled={selected.length === 0 || isSubmitting}
                 onClick={handleCreateEngagements}
