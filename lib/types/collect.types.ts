@@ -266,6 +266,7 @@ interface ManualFormValues {
   location_specificity: string;
   actual_data: string;
   evidenceFiles: File[];
+  emission_factor_id: string;
 }
 
 interface DepartmentProject {
@@ -393,7 +394,7 @@ interface NetZeroState {
   batchRecords: PaginatedManualData | null;
   itemSpecificities: Specificity | null;
   // --- Net Zero Form States ---
-  selectedAssetId: number | null;
+  selectedAssetId: number | string;
   emissionSourceData: EmissionSourceData | null;
   currentPage: number;
   file: File | null;
@@ -450,7 +451,7 @@ interface NetZeroState {
   fetchManualRecords: (page?: number) => Promise<void>;
   fetchBatchRecords: (page?: number) => Promise<void>;
   fetchTableData: (page: number, type: string) => Promise<void>;
-  fetchEmissionSourceData: (assetId: number) => Promise<void>;
+  fetchEmissionSourceData: (assetId: number | string) => Promise<void>;
   submitManualForm: (
     formValues: ManualFormValues
   ) => Promise<{ success: boolean; message?: string }>;
@@ -463,7 +464,7 @@ interface NetZeroState {
   setSelectedSourceService: (service: string | undefined) => void;
   resetBatchForm: () => void;
   storeFilledTemplate: () => Promise<void>;
-  setSelectedAssetId: (assetId: number | null) => void;
+  setSelectedAssetId: (assetId: number | string) => void;
   setCurrentPage: (page: number) => void;
   clearError: () => void;
   resetState: () => void;

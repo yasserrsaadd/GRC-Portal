@@ -11,15 +11,22 @@ import { AlertTriangle, Calendar, CheckCircle2, Eye, MoreHorizontal, Pencil, Tra
 import type { AuditEntity } from "./types";
 import { getCoverageStatusConfig, getRiskLevelStyles } from "./utils";
 
+interface ConfigField {
+  id: string;
+  name: string;
+  enabled: boolean;
+}
+
 interface AuditUniverseRowProps {
   item: AuditEntity;
   index: number;
+  configFields: ConfigField[];
   onView?: (entity: AuditEntity) => void;
   onEdit?: (entity: AuditEntity) => void;
   onDelete?: (entity: AuditEntity) => void;
 }
 
-export function AuditUniverseRow({ item, index, onView, onEdit, onDelete }: AuditUniverseRowProps) {
+export function AuditUniverseRow({ item, index, configFields, onView, onEdit, onDelete }: AuditUniverseRowProps) {
   const coverageStatusConfig = getCoverageStatusConfig(item.coverageStatus);
 
   const getStatusIcon = () => {
@@ -39,9 +46,14 @@ export function AuditUniverseRow({ item, index, onView, onEdit, onDelete }: Audi
     <TableRow key={`${item.id}-${index}`} className="hover:bg-active-overlay group border-b border-border-main">
       <TableCell className="font-medium">{item.entityId}</TableCell>
       <TableCell className="font-medium">{item.entity}</TableCell>
-      <TableCell className="text-text-muted">{item.process}</TableCell>
-      <TableCell className="text-text-muted">{item.businessUnit}</TableCell>
-      <TableCell className="text-text-muted">{item.location}</TableCell>
+
+      {/* Dynamic config fields */}
+      {configFields.map(field => (
+        <TableCell key={field.id} className="text-text-muted">
+          {item.configuredFields?.[field.name] || '-'}
+        </TableCell>
+      ))}
+
       <TableCell>
         <div className="flex flex-wrap gap-1.5">
           {item.linkedRisks.map((risk, idx) => (

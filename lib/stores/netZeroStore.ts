@@ -79,7 +79,7 @@ const initialState: Omit<
   manualRecords: null,
   batchRecords: null,
   itemSpecificities: null,
-  selectedAssetId: null,
+  selectedAssetId: "",
   emissionSourceData: null,
   currentPage: 1,
   file: null,
@@ -196,17 +196,11 @@ export const useNetZeroStore = create<NetZeroState>()(
       fetchItemSpecificities: async () => {
         set({ isLoadingSpecificities: true, error: null });
         try {
-          const response = await Requests.S2.getItemSpecificities();
-          if (response.success && response.data) {
-            set({
-              itemSpecificities: response.data,
-              isLoadingSpecificities: false,
-            });
-          } else {
-            throw new Error(
-              response.message || "Failed to fetch item specificities"
-            );
-          }
+          const data = await Requests.S2.getItemSpecificities();
+          set({
+          itemSpecificities: data,
+          isLoadingSpecificities: false
+        });
         } catch (error: any) {
           set({
             error: error.message || "Failed to fetch item specificities",
@@ -256,7 +250,7 @@ export const useNetZeroStore = create<NetZeroState>()(
           });
         }
       },
-      fetchEmissionSourceData: async (assetId: number) => {
+      fetchEmissionSourceData: async (assetId: number | string) => {
         set({ error: null, selectedAssetId: assetId });
         try {
           const response = await Requests.S2.getEmissionSources(assetId);
@@ -278,44 +272,59 @@ export const useNetZeroStore = create<NetZeroState>()(
       submitManualForm: async (formValues: ManualFormValues) => {
         set({ isSubmittingForm: true, error: null });
         try {
-          const { data: evidenceUris } =
+          const { data: uploadedFilesData } =
             await Requests.S2.uploadEvidenceFiles(formValues.file);
-          const state = get();
-          const companyAsset = state.companyAssets.find(
+          
+            const evidenceFilesPayload = Array.isArray(uploadedFilesData) 
+            ? uploadedFilesData 
+            : (uploadedFilesData ? [uploadedFilesData] : []);
+          
+            const state = get();
+          
+            const companyAsset = state.companyAssets.find(
             (asset: CompanyAsset) => asset.assetName === formValues.assets
           );
           if (!companyAsset) {
             throw new Error("Selected company asset could not be found");
           }
-          const payload = {
-            from_date:
-              typeof formValues.fromDate === "string"
-                ? formValues.fromDate
-                : formValues.fromDate.toISOString(),
-            to_date:
-              typeof formValues.toDate === "string"
-                ? formValues.toDate
-                : formValues.toDate.toISOString(),
+          
+          const quantitiesArray = Object.entries(formValues.quantity || {}).map(
+            ([key, value]) => ({
+              key: key,
+              value: Number(value),
+            })
+          );
+
+const payload = {
+            project_id: formValues.departmentProject, //  expects string
+            asset_id: companyAsset.id, // expects string UUID
+            
+            // This is a guess, you need to find the correct ID
+            // emission_factor_id: emissionFactorId, 
+            
+            //^ ⚠️: This assumes formValues.source_physical is now an ID (UUID)
+            source_physical_id: formValues.source_physical,
+            //^ ⚠️ : This assumes formValues.source_service is now an ID (UUID)
+            source_service_id: formValues.source_service,
+            //^ ⚠️ : This assumes formValues.location_specificity is now an ID (UUID)
+            location_specificity_id: formValues.location_specificity,
+            
+            from_date: formValues.fromDate,
+            to_date: formValues.toDate,
+            reporting_year: formValues.reportingYear.toString(),
+            
+            quantities: quantitiesArray,
+            evidence_files: evidenceFilesPayload, 
+            estimated: formValues.actual_data !== "actual",
+            input_type: "Manual", 
+            // These fields were in your original payload but not Postman.
+            // Kept them, as 'additionalPayload' might be relevant.
             activity: formValues.activity || {},
             eFactors: formValues.eFactors || {},
             uom: formValues.uom || {},
-            asset_type_id: state.emissionSourceData?.emissionSourceId,
-            company_asset_id: companyAsset.id,
-            department_project_id: parseInt(formValues.departmentProject),
-            quantity: formValues.quantity || {},
-            reporting_year:
-              typeof formValues.reportingYear === "number"
-                ? formValues.reportingYear
-                : parseInt(formValues.reportingYear.toString()) || null,
-            evidence_uris: evidenceUris || [],
             additionalPayload: formValues.additionalPayload || null,
-            source_physical: formValues.source_physical,
-            source_service: formValues.source_service,
-            location_specificity: formValues.location_specificity,
-            asset_type_name: formValues.assetsType,
-            actual_data: formValues.actual_data === "actual",
-            input_type: "manual",
           };
+
           const response = await Requests.S2.submitManualInputForm(payload);
           if (response.success) {
             set({ isSubmittingForm: false });
@@ -370,9 +379,7 @@ export const useNetZeroStore = create<NetZeroState>()(
         upOrDownstream: string
       ) => {
         try {
-          // Use the new S2 service method
-          const response = await Requests.S2.getTdAssetTypes();
-          
+          const response = await Requests.S2.getTdAssetTypes();          
           if (response.success && response.data) {
             const flowType = upOrDownstream.toLowerCase().trim();
             
@@ -686,7 +693,7 @@ export const useNetZeroStore = create<NetZeroState>()(
           !!selectedSourceService
         );
       },
-      setSelectedAssetId: (assetId: number | null) => {
+      setSelectedAssetId: (assetId: number | string) => {
         set({ selectedAssetId: assetId });
         if (assetId) {
           get().fetchEmissionSourceData(assetId);

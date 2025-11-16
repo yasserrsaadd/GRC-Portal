@@ -16,7 +16,7 @@ export function AuditUniverseHeader({ onConfigurationSaved }: AuditUniverseHeade
 
   return (
     <div className="flex items-center justify-between mb-6">
-      <h1 className="text-3xl font-bold text-[#010D0E] dark:text-[#FFFFFF]">
+      <h1 className="text-3xl font-bold text-text">
         Audit Universe
       </h1>
 

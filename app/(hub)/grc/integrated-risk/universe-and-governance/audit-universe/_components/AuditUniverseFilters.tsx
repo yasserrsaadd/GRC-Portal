@@ -68,10 +68,10 @@ export function AuditUniverseFilters({
         <SelectContent className="bg-background border-border-main">
           <SelectItem value="all">All Coverage Status</SelectItem>
           <SelectItem value="overdue">Overdue</SelectItem>
-          <SelectItem value="due-soon">Due Soon</SelectItem>
+          <SelectItem value="due soon">Due Soon</SelectItem>
           <SelectItem value="scheduled">Scheduled</SelectItem>
-          <SelectItem value="on-track">On Track</SelectItem>
-          <SelectItem value="never-audited">Never Audited</SelectItem>
+          <SelectItem value="on track">On Track</SelectItem>
+          <SelectItem value="Never audited">Never Audited</SelectItem>
         </SelectContent>
       </Select>
 

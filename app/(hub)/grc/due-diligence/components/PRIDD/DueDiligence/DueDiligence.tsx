@@ -1,6 +1,8 @@
-import type React from 'react';
+'use client';
+
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import type { DDTabValue } from '@/lib/types/ddiligence.types';
+import type React from 'react';
 import PRIAssessment from '../PRIAssessment/PRIAssessment';
 import ValueAnalysis from './ValueAnalysis';
 

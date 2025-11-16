@@ -1,11 +1,11 @@
-import type React from 'react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import type { TabValue } from '@/lib/types/ddiligence.types';
+import type React from 'react';
 import DDPageTitle from '../components/common/DDPageTitle';
 import AiInsights from '../components/PRIDD/AiInsights/AiInsights';
 import DueDiligence from '../components/PRIDD/DueDiligence/DueDiligence';
-import PRIExport from '../components/PRIDD/PRIExport/PRIExport';
 import PreInvestment from '../components/PRIDD/PreInvestment/PreInvestment';
+import PRIExport from '../components/PRIDD/PRIExport/PRIExport';
 
 const tabs: { value: TabValue; label: string }[] = [
   { value: 'preInvestment', label: 'Pre-Investment' },
@@ -32,7 +32,7 @@ const Page = () => {
               <TabsTrigger
                 key={tab.value}
                 value={tab.value}
-                className="border-subtle data-[state=active]:border-0 text-[14px] p-3 cursor-pointer hover:bg-bg-4 hover:bg-bg-4 data-[state=active]:bg-primary-muted/20 data-[state=active]:dark:bg-[#253133] data-[state=active]:border-l-4 data-[state=active]:border-l-primary data-[state=active]:text-primary data-[state=active]:shadow-none"
+                className="border-subtle data-[state=active]:border-0 text-[14px] p-3 cursor-pointer hover:bg-bg-4 data-[state=active]:bg-primary-muted/20 data-[state=active]:dark:bg-[#253133] data-[state=active]:border-l-4 data-[state=active]:border-l-primary data-[state=active]:text-primary data-[state=active]:shadow-none"
               >
                 {tab.label}
               </TabsTrigger>

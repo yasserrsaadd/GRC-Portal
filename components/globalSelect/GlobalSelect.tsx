@@ -1,4 +1,5 @@
 
+
 import {
   Select,
   SelectContent,
@@ -7,12 +8,13 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import type React from "react";
+import { Label } from "../ui/label";
 import { Spinner } from "../ui/spinner";
 import { Input } from "../common";
 import { useState } from "react";
 
 interface GlobalSelectProps {
-  label: string;
+  label?: string;
   items: Array<{ value: string ; itemName: React.ReactNode }>;
   placeholder?: string;
   value?: string ;
@@ -21,6 +23,7 @@ interface GlobalSelectProps {
   disabled?: boolean;
   loading?: boolean;
   search?: boolean;
+  errorMessage?: string;
 }
 
 const GlobalSelect: React.FC<GlobalSelectProps> = ({
@@ -33,19 +36,20 @@ const GlobalSelect: React.FC<GlobalSelectProps> = ({
   disabled,
   loading = false,
   search = false,
+  errorMessage,
 }) => {
   const [searchValue, setSearchValue] = useState('');
   const filteredItems = search ? items.filter((item) => (item.itemName as string).toLowerCase().includes(searchValue.toLowerCase())) : items;
   return (
     <div className="w-full">
-      <label className="text-base mb-1 block">{label} {required && <span className="text-danger">*</span>} </label>
+      {label && <Label className="text-sm mb-1 block">{label} {required && <span className="text-danger">*</span>} </Label>}
       <Select
         onValueChange={onChange}
         value={value}
         disabled={disabled}
       >
         <SelectTrigger
-          className={`w-full border- mt-2 border-border-strong${disabled ? " bg-muted cursor-not-allowed" : ""}`}
+          className={`w-full border-border-strong${disabled ? " bg-muted cursor-not-allowed" : ""}`}
         >
           <SelectValue placeholder={placeholder} /> {loading && <Spinner />}
         </SelectTrigger>
@@ -60,6 +64,7 @@ const GlobalSelect: React.FC<GlobalSelectProps> = ({
           ))}
         </SelectContent>
       </Select>
+      {errorMessage && <p className="text-danger font-semibold text-sm mt-1">{errorMessage}</p>}
     </div>
   );
 };

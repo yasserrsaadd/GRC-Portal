@@ -17,6 +17,16 @@ class TimeTracking {
     return response.data;
   }
 
+  async updateLog(logData: EntryData, logId: number) {
+    const response = await Request.put(`/decision-sight/time-tracking/${logId}`, logData);
+    return response.data;
+  }
+
+  async deleteLog(logId: number) {
+    const response = await Request.delete(`/decision-sight/time-tracking/${logId}`);
+    return response.data;
+  }
+
   async getUserTimesheet() {
     const response = await Request.get('/decision-sight/time-tracking/timesheet');
     return response.data;

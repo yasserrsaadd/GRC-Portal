@@ -7,7 +7,7 @@ import { useAlert } from "@/context/alert-context";
 import Requests from "@/lib/api";
 import usePlanningStore from "@/store/audit/planningStore";
 import useToggleStore from "@/store/sharedStore";
-import { memo, useCallback, useEffect, useMemo, useState } from "react";
+import { memo, useCallback, useMemo, useState } from "react";
 
 // Type definitions
 interface Engagement {
@@ -18,6 +18,12 @@ interface Engagement {
   required_skills?: string[];
   frameworks?: string[];
   objectives?: string;
+}
+
+interface ApiResponse {
+  success: boolean;
+  data?: any;
+  message?: string;
 }
 
 interface SelectedEngagement extends Engagement {
@@ -99,9 +105,12 @@ const EngagementCard = memo<EngagementCardProps>(function EngagementCard({
   );
 });
 
+import useFetch from "@/hooks/useFetch";
+
+
 export default function AiPlanningInsight() {
-  const { currentPlan,isPlanNull} = usePlanningStore()
-  console.log("🚀 ~ AiPlanningInsight ~ currentPlan:", currentPlan)
+  const { currentPlan} = usePlanningStore()
+  const {data : engagements,isLoading} = useFetch('Audit', 'generalGet', [`plans/${currentPlan?.id}/suggestions`], [currentPlan?.id]);
   
   
   const { toggle } = useToggleStore();
@@ -109,10 +118,8 @@ export default function AiPlanningInsight() {
 
   const { addAlert } = useAlert();
   const [selected, setSelected] = useState<SelectedEngagement[]>([]);
-  const [engagements, setEngagements] = useState<Engagement[]>([]);
-  const [general_insights, setGeneralInsights] = useState<string>("");
-  const [isLoading, setIsLoading] = useState<boolean>(false);
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
+
 
   const toggleSelect = useCallback((eng: Engagement, index: number) => {
     setSelected((prev) => {
@@ -125,10 +132,12 @@ export default function AiPlanningInsight() {
     });
   }, []);
 
+
   const handleOnClose = useCallback(() => {
     setSelected([]);
     close();
   }, [close]);
+
 
   const totalEffort = useMemo(() => {
     return selected.reduce(
@@ -137,54 +146,49 @@ export default function AiPlanningInsight() {
     );
   }, [selected]);
 
-  const handleGetAi = useCallback(async () => {
-    setIsLoading(true);
-    try {
-      const res = await Requests.Audit.getAiInsights();
-      setEngagements(res?.suggestions || []);
-      setGeneralInsights(res?.general_insights || "");
-    } catch (err) {
-      console.log(err);
-    } finally {
-      setIsLoading(false);
-    }
-  }, []);
-
-  useEffect(() => {
-   handleGetAi();
-  }, [handleGetAi]);
 
   const handleCreateEngagements = async () => {
+    if(!currentPlan?.id){
+      addAlert?.({
+        type: "error",
+        title: "Error",
+        description: "Select Plan First",
+        duration: 5000
+      });
+      return
+    }
     try {
       setIsSubmitting(true);
       const selectedEngagements = selected;
       const res = await Requests.Audit.createEngagementWithAISuggestion({
-        suggestions: selectedEngagements,
-        plan_id: currentPlan?.id,
-      });
-      console.log("🚀 ~ handleCreateEngagements ~ res:", res)
-      if(res){
-        addAlert?.({
+        engagements: selectedEngagements,
+        plan_id: currentPlan.id,
+      }) as ApiResponse;
+      if(res.success){
+        addAlert({
           type: "success",
           title: "Success",
           description: "Engagements added successfully",
+          duration: 5000
         });
         toggle()
         handleOnClose();
 
       }else {
-        addAlert?.({
+        addAlert({
           type: "error",
           title: "Error",
-          description: "Something went wrong. Please try again",
+          description: res.message ? res.message : "Something went wrong. Please try again",
+          duration: 5000
         });
       }
     } catch (err) {
       console.error(err);
-      addAlert?.({
+      addAlert({
         type: "error",
         title: "Error",
         description: "Something went wrong. Please try again",
+        duration: 5000
       });
     } finally {
       setIsSubmitting(false);
@@ -213,7 +217,7 @@ export default function AiPlanningInsight() {
               <h3 className="text-xl md:text-2xl lg:text-3xl font-bold">
                 General Insights
               </h3>
-              <p className="text-sm font-normal">{general_insights}</p>
+              <p className="text-sm font-normal">{engagements?.general_insights}</p>
             </div>
 
             {/* Engagements */}
@@ -222,9 +226,9 @@ export default function AiPlanningInsight() {
                 Proposed Engagements
               </h3>
 
-              {engagements.length > 0 ? (
+              {engagements ? (
                 <div className="space-y-3">
-                  {engagements.map((eng, index) => (
+                  {engagements?.suggested_engagements?.map((eng: Engagement, index: number) => (
                     <EngagementCard
                       key={index}
                       eng={eng}
@@ -235,7 +239,7 @@ export default function AiPlanningInsight() {
                   ))}
                 </div>
               ) : (
-                <p className="text-sm text-gray-500">
+                <p className="text-sm text-muted-foreground">
                   No engagements available
                 </p>
               )}
@@ -252,16 +256,14 @@ export default function AiPlanningInsight() {
 
             {/* Actions */}
             <div className="flex justify-end pt-4 border-t">
-              {isPlanNull && <p className="text-xl text-danger mr-auto self-center">Please create or select a plan to add engagements.</p>}
+              {!currentPlan?.id && <p className="text-xl text-danger mr-auto self-center">Please create or select a plan to add engagements.</p>}
               <Button
                 disabled={selected.length === 0 || isSubmitting}
                 onClick={handleCreateEngagements}
                 className=""
               >
                 {isSubmitting ? (
-                  <>
                     <Spinner className="mr-2" />
-                  </>
                 ) : (
                   "Add Selected Engagements"
                 )}

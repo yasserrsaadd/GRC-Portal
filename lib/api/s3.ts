@@ -1,11 +1,11 @@
 import { IRisk } from '../types/integrated-risk-iro.types';
 import { CreateSurvey, SendEmailPayload } from '../types/questionnaire.types';
 import {
-  CreateFeedback,
-  CreateIncident,
-  CreateInteraction,
-  Feedback,
-  Interaction,
+    CreateFeedback,
+    CreateIncident,
+    CreateInteraction,
+    Feedback,
+    Interaction,
 } from '../types/stakeholder.types';
 import Request from './request';
 
@@ -198,6 +198,52 @@ class S3 implements IS3 {
     return response.data;
   }
 
+  async getAllConfigs(page: number = 1, limit: number = 100) {
+    const response = await Request.get(`/s3/audit-universe/configure-fields?page=${page}&limit=${limit}`);
+    return response.data;
+  }
+
+  async updateConfigField(configFieldId: string, data: { name: string; options: string[]; enabled: boolean }) {
+    const response = await Request.patch(`/s3/audit-universe/configure-fields/${configFieldId}`, data);
+    return response.data;
+  }
+
+  async createConfigField(data: { name: string; options: string[]; enabled: boolean }) {
+    const response = await Request.post('/s3/audit-universe/configure-fields', data);
+    return response.data;
+  }
+
+  async deleteConfigField(configFieldId: string) {
+    const response = await Request.delete(`/s3/audit-universe/configure-fields/${configFieldId}`);
+    return response.data;
+  }
+
+  async getRisksForSelection(page: number = 1, limit: number = 100) {
+    const response = await Request.get(`/s3/risks?page=${page}&limit=${limit}`);
+    return response.data;
+  }
+
+  async createAuditUniverse(data: {
+    entityId: string;
+    entityName: string;
+    configuredFields: Record<string, string>;
+    linkedRisks: string[];
+    coverageStatus?: string;
+  }) {
+    const response = await Request.post('/s3/audit-universe', data);
+    return response.data;
+  }
+
+  async updateAuditUniverse(auditUniverseId: string, data: {
+    linkedRisks?: string[];
+    coverageStatus?: string;
+    riskLevel?: string;
+    entityName?: string;
+    configuredFields?: Record<string, string>;
+  }) {
+    const response = await Request.patch(`/s3/audit-universe/${auditUniverseId}`, data);
+    return response.data;
+  }
 }
 
 export default S3;
