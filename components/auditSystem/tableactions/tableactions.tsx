@@ -31,7 +31,6 @@ export default function TableActions({ actions = [] ,selectTitle}: TableActionsP
   };
 
   return (
-    <>
       <DropdownMenu modal={false}>
         <DropdownMenuTrigger asChild className="bg-bg-light">
           <Button variant="outline" aria-label="Open menu" size="icon-sm">
@@ -70,6 +69,5 @@ export default function TableActions({ actions = [] ,selectTitle}: TableActionsP
           </DropdownMenuGroup>
         </DropdownMenuContent>
       </DropdownMenu>
-    </>
   );
 }
