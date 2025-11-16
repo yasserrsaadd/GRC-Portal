@@ -1,7 +1,6 @@
-import React from "react";
+import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Button } from "@/components/ui/button";
 import {
   Select,
   SelectContent,
@@ -9,6 +8,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import React from "react";
 
 export interface Sector {
   id: number;
@@ -39,7 +39,7 @@ export const SectorCard: React.FC<SectorCardProps> = ({
   onRemove,
 }) => {
   return (
-    <div className="flex flex-col gap-4 border border-border-muted rounded-lg p-4 bg-bg-2">
+    <div className="flex flex-col gap-4 border border-border-muted rounded-lg p-4 bg-background">
       <div className="flex justify-between">
         <h4 className="text-lg font-semibold text-text">{sector.name}</h4>
         <div className="flex gap-2">
@@ -70,7 +70,7 @@ export const SectorCard: React.FC<SectorCardProps> = ({
               placeholder="e.g., 150"
               value={sector.borrowers}
               onChange={(e) => onInputChange(sector.id, "borrowers", e.target.value)}
-              className="bg-bg-2 text-text border-border mt-2"
+              className="bg-background text-text border-border mt-2"
             />
           </div>
           <div>
@@ -82,7 +82,7 @@ export const SectorCard: React.FC<SectorCardProps> = ({
               placeholder="e.g., 250.5"
               value={sector.outstanding}
               onChange={(e) => onInputChange(sector.id, "outstanding", e.target.value)}
-              className="bg-bg-2 text-text border-border mt-2"
+              className="bg-background text-text border-border mt-2"
             />
           </div>
           <div>
@@ -94,7 +94,7 @@ export const SectorCard: React.FC<SectorCardProps> = ({
               placeholder="e.g., 500"
               value={sector.avgAssets}
               onChange={(e) => onInputChange(sector.id, "avgAssets", e.target.value)}
-              className="bg-bg-2 text-text border-border mt-2"
+              className="bg-background text-text border-border mt-2"
             />
           </div>
           <div className="w-full">
@@ -105,13 +105,13 @@ export const SectorCard: React.FC<SectorCardProps> = ({
               value={sector.subSector}
               onValueChange={(value) => onInputChange(sector.id, "subSector", value)}
             >
-              <SelectTrigger 
-                className="w-full bg-bg-2 text-text-muted border-border mt-2" 
+              <SelectTrigger
+                className="w-full bg-background text-text-muted border-border mt-2"
                 id={`subsector-${sector.id}`}
               >
                 <SelectValue placeholder="Select sub-sector" />
               </SelectTrigger>
-              <SelectContent className="bg-bg-2 text-text border-border">
+              <SelectContent className="bg-background text-text border-border">
                 <SelectItem value="Software">Software</SelectItem>
                 <SelectItem value="Hardware">Hardware</SelectItem>
                 <SelectItem value="Semiconductors">Semiconductors</SelectItem>
@@ -130,7 +130,7 @@ export const SectorCard: React.FC<SectorCardProps> = ({
               placeholder="Small (< $50M revenue)"
               value={sector.revenueSize}
               onChange={(e) => onInputChange(sector.id, "revenueSize", e.target.value)}
-              className="bg-bg-2 text-text border-border mt-2"
+              className="bg-background text-text border-border mt-2"
             />
           </div>
           <div>
@@ -141,13 +141,13 @@ export const SectorCard: React.FC<SectorCardProps> = ({
               value={sector.dataSource}
               onValueChange={(value) => onInputChange(sector.id, "dataSource", value)}
             >
-              <SelectTrigger 
-                className="w-full bg-bg-2 text-text-muted border-border mt-2" 
+              <SelectTrigger
+                className="w-full bg-background text-text-muted border-border mt-2"
                 id={`datasource-${sector.id}`}
               >
                 <SelectValue placeholder="Select data source" />
               </SelectTrigger>
-              <SelectContent className="bg-bg-2 text-text border-border">
+              <SelectContent className="bg-background text-text border-border">
                 <SelectItem value="sector_specific">sector_specific</SelectItem>
                 <SelectItem value="reported">reported</SelectItem>
                 <SelectItem value="general_sector">general_sector</SelectItem>

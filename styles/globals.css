@@ -30,6 +30,14 @@
         --chart-5: oklch(0.645 0.246 16.439);
   }
 
+  * {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
   button {
     cursor: pointer;
   }

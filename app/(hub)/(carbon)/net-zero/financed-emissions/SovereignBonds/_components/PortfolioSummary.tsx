@@ -21,9 +21,9 @@ const PortfolioSummary: React.FC<PortfolioSummaryProps> = ({ results }) => {
   }
 
   return (
-    <div className="rounded-[10px] bg-bg-2 p-4 border border-border-muted mb-6">
-      <div className="flex justify-between divide-x divide-border-muted gap-4 rounded-lg bg-bg-2 border border-border-muted">
-        <div className="flex-1 p-4 flex flex-col items-center bg-bg-2">
+    <div className="rounded-[10px] bg-background p-4 border border-border-muted mb-6">
+      <div className="flex justify-between divide-x divide-border-muted gap-4 rounded-lg bg-background border border-border-muted">
+        <div className="flex-1 p-4 flex flex-col items-center bg-background">
           <h3 className="text-lg font-bold">
             Countries
           </h3>
