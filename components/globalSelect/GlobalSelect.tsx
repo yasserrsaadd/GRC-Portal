@@ -20,6 +20,7 @@ interface GlobalSelectProps {
   required?: boolean;
   disabled?: boolean;
   loading?: boolean;
+  errorMessage?: string;
 }
 
 const GlobalSelect: React.FC<GlobalSelectProps> = ({
@@ -31,6 +32,7 @@ const GlobalSelect: React.FC<GlobalSelectProps> = ({
   required = false,
   disabled,
   loading = false,
+  errorMessage,
 }) => {
   return (
     <div className="w-full">
@@ -53,6 +55,7 @@ const GlobalSelect: React.FC<GlobalSelectProps> = ({
           ))}
         </SelectContent>
       </Select>
+      {errorMessage && <p className="text-danger font-semibold text-sm mt-1">{errorMessage}</p>}
     </div>
   );
 };

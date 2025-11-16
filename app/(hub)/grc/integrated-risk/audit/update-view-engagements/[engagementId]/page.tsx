@@ -44,16 +44,11 @@ const UpdateViewEngagement = () => {
   const [loading, setLoading] = useState(false);
 
   const [period, setPeriod] = useState({ start: "", end: "" });
-  console.log("🚀 ~ UpdateViewEngagement ~ period:", period)
 
-  // INSERT_YOUR_CODE
   const [member_ids, setMemberIds] = useState<string[]>([]);
-  console.log("🚀 ~ UpdateViewEngagement ~ member_ids:", member_ids)
-  // const [additional_member_ids, setAdditionalMemberIds] = useState<string[]>([]);
   const [owner_ids, setOwnerIds] = useState<string[]>([]);
 
 
-  // Updated form state to use correct API prop names for mapping
   const [form, setForm] = useState<any>({
     name: "",
     scope: "",
@@ -77,7 +72,6 @@ const UpdateViewEngagement = () => {
     owner_ids: [],
     period: `${period.start} - ${period.end}`,
   });
-  console.log("🚀 ~ UpdateViewEngagement ~ form:", form)
 
   const handleOwnersChange = (selectedOwners: string[]) => {
     setOwnerIds(selectedOwners);
@@ -87,7 +81,6 @@ const UpdateViewEngagement = () => {
       }
       return null;
     }).filter((id) => id !== null) as string[];
-    console.log("🚀 ~ handleOwnersChange ~ ids:", ids)
     setForm({ ...form, owner_ids: ids });
   }
 
@@ -100,7 +93,6 @@ const UpdateViewEngagement = () => {
       }
       return null;
     }).filter((id) => id !== null) as string[];
-    console.log("🚀 ~ handleMembersChange ~ ids:", ids);
     setForm({ ...form, member_ids: ids });
   }
 
@@ -114,7 +106,6 @@ const UpdateViewEngagement = () => {
         if(response.engagement.owners.length > 0){
           const mem = response.engagement.members.map((num:Owner)=> num.name);
           const memberids = response.engagement.members.map((num:Owner)=> num.id);
-          console.log("🚀 ~ UpdateViewEngagement ~ memberids:", memberids)
           setForm({ ...form, member_ids: memberids }); 
           setMemberIds(mem);
         }
@@ -146,7 +137,6 @@ const UpdateViewEngagement = () => {
       }
 
     } catch (error) {
-      console.error("Error:", error);
     }
   }, []);
 
@@ -266,7 +256,6 @@ const UpdateViewEngagement = () => {
     try {
       setLoading(true);
       const res = await Requests.Audit.updateEngagement(rawData, engagementId);
-      console.log("🚀 ~ handleSubmit ~ res:", res)
       if (res != null) {
         addAlert({
           title: "Engagement updated successfully.",
@@ -274,12 +263,6 @@ const UpdateViewEngagement = () => {
           duration: 5000,
         });
         getEngagementWithId();
-        // INSERT_YOUR_CODE
-        // setTimeout(() => {
-        //   if (typeof window !== "undefined") {
-        //     window.history.back();
-        //   }
-        // }, 2000);
       } else {
         addAlert({
           title: "Failed to update engagement. client error.",
