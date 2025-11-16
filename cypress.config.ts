@@ -1,9 +1,7 @@
 import { defineConfig } from "cypress";
 import dotenv from "dotenv";
 
-if (!process.env.CI) {
-  dotenv.config();
-}
+dotenv.config(); // always load .env
 
 function getEnv(key: string): string {
   const value = process.env[key];
@@ -15,7 +13,6 @@ function getEnv(key: string): string {
 
 export default defineConfig({
   e2e: {
-    // baseUrl: getEnv("LOCAL_URL"),
     baseUrl: getEnv("STAGING_URL"),
     env: {
       E2E_EMAIL: getEnv("E2E_EMAIL"),

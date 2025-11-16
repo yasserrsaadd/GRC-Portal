@@ -33,18 +33,18 @@ export default function ManualInputPopUp({
     ? (customFactors[0]?.quantityKeys || []) as string[]
     : [];
 
-  const myObjQuantity = item === "quantityKeys"
-    ? myListQuantity.reduce<Record<string, null>>((obj, key) => {
-        obj[key] = null;
-        return obj;
-      }, {})
-    : {};
+  // const myObjQuantity = item === "quantityKeys"
+  //   ? myListQuantity.reduce<Record<string, null>>((obj, key) => {
+  //       obj[key] = null;
+  //       return obj;
+  //     }, {})
+  //   : {};
 
   const myListPayload = item === "additional_payload" 
     ? customFactors[0]?.additionalPayload || {}
     : {};
 
- const [quantity, setquantity] = useState(myObjQuantity);
+//  const [quantity, setquantity] = useState(myObjQuantity);
 
   return (
     <Dialog open={opened} onOpenChange={(open) => !open && close?.()}>
@@ -55,7 +55,7 @@ export default function ManualInputPopUp({
         
         {item === "quantityKeys" ? (
           <div className="flex gap-5">
-            {Object.entries(quantity || {}).map(([key, value], i) => (
+            {myListQuantity.map((key) => (
               <div key={key} className="flex flex-col gap-2 flex-1">
                 <label className="text-sm font-medium">{key}</label>
                 <Input
