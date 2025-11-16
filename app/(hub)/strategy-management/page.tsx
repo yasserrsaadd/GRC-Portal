@@ -1,7 +1,10 @@
-import React from 'react'
+import { StratigyContextProvider } from './context';
+import Page from './pages';
 
 export default function page() {
   return (
-    <div>page</div>
+    <StratigyContextProvider>
+      <Page />
+    </StratigyContextProvider>
   )
 }
