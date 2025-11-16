@@ -72,6 +72,11 @@ function MyTimeSummary() {
 
   const hasChartData = chartData.length > 0;
 
+  const formatHours = (value: number | string): string => {
+    const num = typeof value === 'string' ? parseFloat(value) : value;
+    return isNaN(num) ? '0.00' : num.toFixed(2);
+  };
+
   return (
     <div className="mt-5 bg-bg-light rounded-md p-5 border border-border">
       <h3 className="text-xl text-primary font-bold">My Time Summary</h3>
@@ -81,12 +86,14 @@ function MyTimeSummary() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
           <div className="text-center text-text-muted">
             <p>Total Hours This Week</p>
-            <p className="font-medium">{summary.total_hours_week}</p>
+            {/* <p className="font-medium">{summary.total_hours_week}</p> */}
+            <p className="font-medium">{formatHours(summary.total_hours_week)}</p>
           </div>
 
           <div className="text-center text-text-muted">
             <p>Total Hours This Month</p>
-            <p className="font-medium">{summary.total_hours_month}</p>
+            {/* <p className="font-medium">{summary.total_hours_month}</p> */}
+            <p className="font-medium">{formatHours(summary.total_hours_month)}</p>
           </div>
 
           <div className="text-center text-text-muted">
@@ -109,8 +116,11 @@ function MyTimeSummary() {
                   <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
                   <XAxis
                     dataKey="name"
-                    angle={0}
-                    textAnchor="middle"
+                    angle={-20}
+                    textAnchor="end"
+                    tickFormatter={(value: string) =>
+                      value.length > 15 ? `${value.slice(0, 20)}...` : value
+                    }
                     interval={0}
                     tick={{ fontSize: 12 }}
                   />
