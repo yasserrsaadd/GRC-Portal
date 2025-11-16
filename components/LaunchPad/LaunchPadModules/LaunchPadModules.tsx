@@ -83,7 +83,7 @@ const modulesData = [
     icon: <StrategyManagementHomeIcon />,
     category: ["Module", "GRC"],
     fullCategoryNames: ["Module", "GRC"],
-    link: "",
+    link: "/strategy-management",
     own: false
   },
   {
