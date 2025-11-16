@@ -11,7 +11,7 @@ interface VehicleGroupProps {
 
 export default function VehicleGroup({ GroupName, setChanges, deleteGroup }: VehicleGroupProps) {
     return (
-        <section className="p-4 border rounded-xl">
+        <section className="p-4 border rounded-xl bg-background">
             <div className="flex justify-between items-center mb-4">
                 <h1 className="font-bold text-2xl">{GroupName}</h1>
                 <Button
