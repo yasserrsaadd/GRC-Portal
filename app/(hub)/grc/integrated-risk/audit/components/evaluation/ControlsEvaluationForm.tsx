@@ -194,7 +194,7 @@ export default function ControlsEvaluationForm() {
         if (isMounted) {
           setUsersOptions(
             response.map((user) => ({
-              value: user.id,
+              value: user.id.toString(),
               label: user.name,
             }))
           );
