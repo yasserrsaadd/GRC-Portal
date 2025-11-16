@@ -99,7 +99,7 @@ const QualityAssurance = ({ topicId, quality_assurance }: QualityAssuranceProps)
   return (
     <div className="mt-4">
       <h2 className="font-bold mb-2">Quality Assurance</h2>
-      <div className="bg-[#F8F8F8] dark:bg-bg-3 w-full border rounded p-4 md:flex max-md:flex-col justify-between gap-4">
+      <div className="bg-background w-full border border-border-main rounded p-4 md:flex max-md:flex-col justify-between gap-4">
         <div className="max-md:flex-col w-full max-md:mb-4">
           <div className="w-full mb-2">
             <Label htmlFor="data-source" className="mb-2">Data Source</Label>

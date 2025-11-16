@@ -60,7 +60,7 @@ const UniverseTabsNavigation: React.FC<UniverseTabsNavigationProps> = ({ activeT
   return (
     <div className="w-full">
       <div
-        className="flex w-full justify-around border-[#E8E7EA] p-2 border-2 rounded-md items-center h-auto gap-2"
+        className="flex w-full justify-around border-border-main bg-background p-2 border rounded-xl items-center h-auto gap-2"
         role="tablist"
         aria-label="Universe and Governance Tabs"
       >
@@ -78,10 +78,10 @@ const UniverseTabsNavigation: React.FC<UniverseTabsNavigationProps> = ({ activeT
             aria-selected={activeTab === tab.id}
             aria-controls={`tabpanel-${tab.id}`}
             className={cn(
-              "text-xl w-full font-medium px-6 py-3 whitespace-nowrap transition-colors duration-200 rounded-lg",
+              "text-xl w-full font-medium px-6 py-3 whitespace-nowrap transition-colors duration-200 rounded-md",
               activeTab === tab.id
-                ? "border-l-6 border-t-0 border-r-0 border-b-0 border-[#07838F] bg-[#E6F2F4] text-[#07838F] dark:bg-[#07838F]/10"
-                : "text-[#5a5a5a] dark:text-[#d3d3d3]"
+                ? "border-l-6 border-t-0 border-r-0 border-b-0 border-primary bg-active-tabs text-primary"
+                : "text-muted-foreground"
             )}
           >
             {tab.title}

@@ -41,9 +41,14 @@ interface EngagementResponse {
 class Audit {
   // Add your API methods here
   // Example:
-  async generalGet(apiName  : string) {
-    const response = await Request.get(`/audit-management/${apiName}`);
-    return response.data;
+  async generalGet(apiName: string) {
+    try {
+      const response = await Request.get(`/audit-management/${apiName}`);
+      return response.data;
+    } catch (error) {
+      console.error("Error in generalGet:", error);
+      return error
+    }
   }
 
   async generalDelete(apiName  : string, id: number | string) {
@@ -174,7 +179,7 @@ class Audit {
   }
 
 
-  async createEvaluation(data: any) {
+  async createEvaluation(data: FormData) {
     try {
       const response = 
       await Request.post(`/audit-management/evaluations`,data);
