@@ -22,6 +22,16 @@ class QaManagement {
     return response.data;
   }
 
+  //submit and calc
+  async updateGIASAssessmentById(updatedAssessment: any, id: number) {
+    const response = await Request.post(
+      `/decision-sight/qaip-gias/assessments/${id}/submit`,
+      updatedAssessment,
+    );
+    return response.data;
+  }
+
+  // update like save a draft no calc
   async updateGIASAssessment(updatedAssessment: any, id: number) {
     const response = await Request.put(
       `/decision-sight/qaip-gias/assessments/${id}`,

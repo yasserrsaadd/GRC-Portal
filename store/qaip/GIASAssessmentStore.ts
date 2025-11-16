@@ -73,8 +73,8 @@ export const useGIASAssessmentStore = create<GIASAssessmentStore>((set, get) => 
     set({ isLoading: true });
     try {
       const res = await Requests.QaManagement.getGIASAssessmentById(assessmentId);
-      
-     const performanceData = res.performance;
+
+      const performanceData = res.performance;
 
       const initialized: AssessmentData = {
         ...res,
@@ -184,7 +184,7 @@ export const useGIASAssessmentStore = create<GIASAssessmentStore>((set, get) => 
         }),
       };
 
-      await Requests.QaManagement.updateGIASAssessment(payload, editingAssessmentId);
+      await Requests.QaManagement.updateGIASAssessmentById(payload, editingAssessmentId);
       set({ isLoading: false });
     } catch (error) {
       set({ isLoading: false });
