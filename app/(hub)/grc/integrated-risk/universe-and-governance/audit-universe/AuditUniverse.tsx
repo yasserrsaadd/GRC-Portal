@@ -1,7 +1,8 @@
 "use client";
 
+import { useAlertActions } from '@/context/alert-context';
 import Requests from "@/lib/api";
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { BsLightbulbFill } from "react-icons/bs";
 import { AddEntityDialog } from "./_components/AddEntityDialog";
 import { AdvancedFiltersDialog } from "./_components/AdvancedFiltersDialog";
@@ -15,6 +16,8 @@ import { exportToExcel } from "./_components/exportUtils";
 import type { AuditEntity } from "./_components/types";
 
 export default function AuditUniverse() {
+  const { addAlert } = useAlertActions();
+
   // Data state - now mutable
   const [auditData, setAuditData] = useState<AuditEntity[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -53,18 +56,19 @@ export default function AuditUniverse() {
   const [configFields, setConfigFields] = useState<Array<{ id: string; name: string; enabled: boolean; options: string[] }>>([]);
 
   // Fetch configuration fields
-  const fetchConfigFields = async () => {
+  const fetchConfigFields = useCallback(async () => {
     try {
       const response = await Requests.S3.getAllConfigs();
       const enabledFields = response.data.filter((field: any) => field.enabled);
       setConfigFields(enabledFields);
     } catch (error) {
       console.error('Error fetching config fields:', error);
+      setConfigFields([]);
     }
-  };
+  }, []);
 
   // Fetch audit universe data
-  const fetchAuditUniverse = async () => {
+  const fetchAuditUniverse = useCallback(async () => {
     try {
       setIsLoading(true);
       setError(null);
@@ -85,7 +89,7 @@ export default function AuditUniverse() {
         riskLevel: item.riskLevel || 'MEDIUM',
         lastAudit: item.lastAudit || '-',
         nextDue: item.nextDue || '-',
-        coverageStatus: item.coverageStatus || 'never-audited',
+        coverageStatus: item.coverageStatus || 'Never audited',
       }));
 
       setAuditData(transformedData);
@@ -101,10 +105,17 @@ export default function AuditUniverse() {
     } catch (err) {
       console.error('Error fetching audit universe data:', err);
       setError('Failed to load audit universe data. Please try again.');
+      addAlert({
+        type: 'error',
+        title: 'Data Fetch Error',
+        description: `Failed to load audit universe data: ${err}`,
+        duration: 3000
+      });
+      setAuditData([]);
     } finally {
       setIsLoading(false);
     }
-  };
+  }, [currentPage, itemsPerPage]);
 
   // Fetch audit universe data on mount
   useEffect(() => {
@@ -146,73 +157,89 @@ export default function AuditUniverse() {
   const totalFilteredPages = Math.ceil(filteredData.length / itemsPerPage);
 
   // Handle page change
-  const handlePageChange = (page: number) => {
+  const handlePageChange = useCallback((page: number) => {
     if (page >= 1 && page <= totalFilteredPages) {
       setCurrentPage(page);
     }
-  };
+  }, [totalFilteredPages]);
 
   // Reset to first page when filters change
-  const handleSearchChange = (value: string) => {
+  const handleSearchChange = useCallback((value: string) => {
     setSearchQuery(value);
     setCurrentPage(1);
-  };
+  }, []);
 
-  const handleRiskLevelChange = (value: string) => {
+  const handleRiskLevelChange = useCallback((value: string) => {
     setRiskLevelFilter(value);
     setCurrentPage(1);
-  };
+  }, []);
 
-  const handleCoverageStatusChange = (value: string) => {
+  const handleCoverageStatusChange = useCallback((value: string) => {
     setCoverageStatusFilter(value);
     setCurrentPage(1);
-  };
+  }, []);
 
-  const handleItemsPerPageChange = (value: number) => {
+  const handleItemsPerPageChange = useCallback((value: number) => {
     setItemsPerPage(value);
     setCurrentPage(1);
-  };
+  }, []);
 
-  const handleExport = () => {
+  const handleExport = useCallback(() => {
     // Export filtered data to Excel with dynamic config fields
-    exportToExcel(auditData, configFields, 'Audit_Universe_Export');
-  };
+    exportToExcel(filteredData, configFields, 'Audit_Universe_Export');
+  }, [filteredData, configFields]);
 
-  const handleAddEntity = () => {
+  const handleAddEntity = useCallback(() => {
     setIsEditMode(false);
     setSelectedEntity(null);
     setIsAddDialogOpen(true);
-  };
+  }, []);
 
-  const handleViewEntity = (entity: AuditEntity) => {
+  const handleViewEntity = useCallback((entity: AuditEntity) => {
     setSelectedEntity(entity);
     setIsDetailsDialogOpen(true);
-  };
+  }, []);
 
-  const handleEditEntity = (entity: AuditEntity) => {
+  const handleEditEntity = useCallback((entity: AuditEntity) => {
     setSelectedEntity(entity);
     setIsEditMode(true);
     setIsDetailsDialogOpen(false);
     setIsAddDialogOpen(true);
-  };
+  }, []);
 
-  const handleDeleteEntity = async (entity: AuditEntity) => {
+  const handleDeleteEntity = useCallback(async (entity: AuditEntity) => {
+
     try {
+      setIsTableLoading(true);
       await Requests.S3.deleteOneAuditUniverse(entity.id);
       // Refetch data after successful deletion
       await fetchAuditUniverse();
+      addAlert({
+        type: 'success',
+        title: 'Success',
+        description: 'Entity deleted successfully',
+        duration: 3000
+      });
     } catch (err) {
       console.error('Error deleting audit universe:', err);
-      alert('Failed to delete audit universe. Please try again.');
+      setError('Failed to delete audit universe. Please try again.');
+      addAlert({
+        type: 'error',
+        title: 'Delete Error',
+        description: `Failed to delete entity: ${err}`,
+        duration: 3000
+      });
+    } finally {
+      setIsTableLoading(false);
     }
-  };
+  }, [fetchAuditUniverse]);
 
-  const handleSaveEntity = async (entity: any) => {
+  const handleSaveEntity = useCallback(async (entity: any) => {
     // Refresh data from API to get the newly created entity
     await fetchAuditUniverse();
-  };
+  }, [fetchAuditUniverse]);
 
-  const handleUpdateEntity = (updatedData: any) => {
+  const handleUpdateEntity = useCallback((updatedData: any) => {
     // Update the entity in the data
     setAuditData(prev => prev.map(item =>
       item.id === updatedData.id
@@ -229,18 +256,19 @@ export default function AuditUniverse() {
             department: updatedData.configuredFields['Department'] || item.department,
           }),
           ...(updatedData.linkedRisks && { linkedRisks: updatedData.linkedRisks }),
+          ...(updatedData.coverageStatus && { coverageStatus: updatedData.coverageStatus }),
         }
         : item
     ));
 
     // Refresh data from API to get updated values
     fetchAuditUniverse();
-  };
+  }, [fetchAuditUniverse]);
 
-  const handleConfigurationSaved = () => {
+  const handleConfigurationSaved = useCallback(() => {
     fetchConfigFields();
     fetchAuditUniverse();
-  };
+  }, [fetchConfigFields, fetchAuditUniverse]);
 
   return (
     <div className="space-y-6 bg-background border border-border-main rounded-xl p-5">

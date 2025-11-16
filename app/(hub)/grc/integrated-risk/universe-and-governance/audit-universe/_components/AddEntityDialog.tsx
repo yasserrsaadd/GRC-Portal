@@ -16,8 +16,10 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { useAlertActions } from '@/context/alert-context';
 import Requests from "@/lib/api";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
+import { DEFAULT_COVERAGE_STATUS, ENTITY_ID_PADDING, ENTITY_ID_PREFIX, IMPACT_SCORES, LIKELIHOOD_SCORES, LOADING_MESSAGES, RISK_SCORE_THRESHOLDS } from "./constants";
 import type { AuditEntity } from "./types";
 
 interface ConfigField {
@@ -49,27 +51,13 @@ interface AddEntityDialogProps {
 
 // Risk level colors based on likelihood + impact combination
 const getRiskLevel = (likelihood: string, impact: string): string => {
-  const likelihoodScore = {
-    'rare': 1,
-    'unlikely': 2,
-    'possible': 3,
-    'likely': 4,
-    'almost-certain': 5
-  }[likelihood.toLowerCase()] || 3;
-
-  const impactScore = {
-    'insignificant': 1,
-    'minor': 2,
-    'moderate': 3,
-    'major': 4,
-    'catastrophic': 5
-  }[impact.toLowerCase()] || 3;
-
+  const likelihoodScore = LIKELIHOOD_SCORES[likelihood.toLowerCase() as keyof typeof LIKELIHOOD_SCORES] || 3;
+  const impactScore = IMPACT_SCORES[impact.toLowerCase() as keyof typeof IMPACT_SCORES] || 3;
   const riskScore = likelihoodScore * impactScore;
 
-  if (riskScore >= 15) return 'Critical';
-  if (riskScore >= 10) return 'High';
-  if (riskScore >= 5) return 'Medium';
+  if (riskScore >= RISK_SCORE_THRESHOLDS.CRITICAL) return 'Critical';
+  if (riskScore >= RISK_SCORE_THRESHOLDS.HIGH) return 'High';
+  if (riskScore >= RISK_SCORE_THRESHOLDS.MEDIUM) return 'Medium';
   return 'Low';
 };
 
@@ -89,9 +77,11 @@ export function AddEntityDialog({
   entityToEdit,
   totalEntities = 0,
 }: AddEntityDialogProps) {
+  const { addAlert } = useAlertActions();
+
   const [entityName, setEntityName] = useState("");
   const [selectedRisks, setSelectedRisks] = useState<string[]>([]);
-  const [coverageStatus, setCoverageStatus] = useState<"overdue" | "scheduled" | "on track" | "due soon" | "Never audited">("scheduled");
+  const [coverageStatus, setCoverageStatus] = useState<"overdue" | "scheduled" | "on track" | "due soon" | "Never audited">(DEFAULT_COVERAGE_STATUS);
   const [isSaving, setIsSaving] = useState(false);
 
   // Dynamic fields from API
@@ -121,6 +111,7 @@ export function AddEntityDialog({
         setFieldValues(initialValues);
       } catch (error) {
         console.error('Error fetching config fields:', error);
+        setConfigFields([]);
       } finally {
         setIsLoadingFields(false);
       }
@@ -140,6 +131,7 @@ export function AddEntityDialog({
         setRisks(response.data || []);
       } catch (error) {
         console.error('Error fetching risks:', error);
+        setRisks([]);
       } finally {
         setIsLoadingRisks(false);
       }
@@ -155,10 +147,9 @@ export function AddEntityDialog({
     if (editMode && entityToEdit && open && configFields.length > 0) {
       setEntityName(entityToEdit.entity);
       setSelectedRisks(entityToEdit.linkedRisks);
-      setCoverageStatus(entityToEdit.coverageStatus || 'scheduled');
+      setCoverageStatus(entityToEdit.coverageStatus || DEFAULT_COVERAGE_STATUS);
 
       // Set dynamic field values from entity's configuredFields
-      // Assuming entityToEdit has a configuredFields property with dynamic keys
       const values: Record<string, string> = {};
 
       // If entityToEdit has configuredFields, use them
@@ -182,22 +173,30 @@ export function AddEntityDialog({
       // Reset form when dialog closes
       setEntityName("");
       setSelectedRisks([]);
-      setCoverageStatus("scheduled");
+      setCoverageStatus(DEFAULT_COVERAGE_STATUS);
       setFieldValues({});
       setInitialFieldValues({});
     }
   }, [editMode, entityToEdit, open, configFields]);
 
-  const handleRiskToggle = (riskId: string) => {
+  const handleRiskToggle = useCallback((riskId: string) => {
     setSelectedRisks((prev) =>
       prev.includes(riskId)
         ? prev.filter((id) => id !== riskId)
         : [...prev, riskId]
     );
-  };
+  }, []);
 
-  const handleSaveEntity = async () => {
-    if (!entityName.trim()) return;
+  const handleSaveEntity = useCallback(async () => {
+    if (!entityName.trim()) {
+      addAlert({
+        type: 'error',
+        title: 'Validation Error',
+        description: 'Please enter an entity name',
+        duration: 3000
+      });
+      return;
+    }
 
     setIsSaving(true);
 
@@ -237,8 +236,8 @@ export function AddEntityDialog({
       } else {
         // Create new entity
         // Generate sequential entityId (ENT-001, ENT-002, etc.)
-        const nextNumber = (totalEntities + 1).toString().padStart(3, '0');
-        const entityId = `ENT-${nextNumber}`;
+        const nextNumber = (totalEntities + 1).toString().padStart(ENTITY_ID_PADDING, '0');
+        const entityId = `${ENTITY_ID_PREFIX}${nextNumber}`;
 
         const entityData = {
           entityId,
@@ -256,20 +255,33 @@ export function AddEntityDialog({
       }
 
       handleClose();
+      addAlert({
+        type: 'success',
+        title: 'Success',
+        description: editMode ? 'Entity updated successfully' : 'Entity added successfully',
+        duration: 3000
+      });
     } catch (error) {
       console.error('Error saving entity:', error);
-      alert('Failed to save entity. Please try again.');
+      addAlert({
+        type: 'error',
+        title: editMode ? 'Update Error' : 'Add Error',
+        description: `${editMode ? 'Failed to update entity' : 'Failed to add entity'}: ${error}`,
+        duration: 3000
+      });
     } finally {
       setIsSaving(false);
     }
-  };
+  }, [entityName, fieldValues, initialFieldValues, selectedRisks, coverageStatus, editMode, entityToEdit, totalEntities, onUpdateEntity, onAddEntity]);
 
-  const handleClose = () => {
+  const handleClose = useCallback(() => {
     setEntityName("");
     setFieldValues({});
+    setInitialFieldValues({});
     setSelectedRisks([]);
+    setCoverageStatus(DEFAULT_COVERAGE_STATUS);
     onOpenChange(false);
-  };
+  }, [onOpenChange]);
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -302,7 +314,7 @@ export function AddEntityDialog({
           {/* Dynamic Configuration Fields */}
           {isLoadingFields ? (
             <div className="text-center py-4 text-muted-foreground">
-              Loading fields...
+              {LOADING_MESSAGES.LOADING_FIELDS}
             </div>
           ) : (
             <div className="grid grid-cols-2 gap-4">
@@ -362,7 +374,7 @@ export function AddEntityDialog({
             </Label>
             {isLoadingRisks ? (
               <div className="text-center py-4 text-muted-foreground">
-                Loading risks...
+                {LOADING_MESSAGES.LOADING_RISKS}
               </div>
             ) : risks.length === 0 ? (
               <div className="text-center py-4 text-muted-foreground">
@@ -463,7 +475,7 @@ export function AddEntityDialog({
             {isSaving ? (
               <>
                 <span className="inline-block animate-spin mr-2">⏳</span>
-                Saving...
+                {LOADING_MESSAGES.SAVING}
               </>
             ) : (
               editMode ? "Save Changes" : "Add Entity"
