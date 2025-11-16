@@ -8,6 +8,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import type React from "react";
+import { Label } from "../ui/label";
 import { Spinner } from "../ui/spinner";
 
 interface GlobalSelectProps {
@@ -35,14 +36,13 @@ const GlobalSelect: React.FC<GlobalSelectProps> = ({
 }) => {
   return (
     <div className="w-full">
-      {label && <label className="text-base mb-1 block">{label} {required && <span className="text-danger">*</span>} </label>}
+      {label && <Label className="text-sm mb-1 block">{label} {required && <span className="text-danger">*</span>} </Label>}
       <Select
         onValueChange={onChange}
         value={value}
         disabled={disabled}
       >
         <SelectTrigger
-          className={`w-full border-border-strong${disabled ? " bg-muted cursor-not-allowed" : ""}`}
           className={`w-full border-border-strong${disabled ? " bg-muted cursor-not-allowed" : ""}`}
         >
           <SelectValue placeholder={placeholder} /> {loading && <Spinner />}
