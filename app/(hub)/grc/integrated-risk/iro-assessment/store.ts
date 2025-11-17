@@ -14,6 +14,8 @@ interface RiskState {
   selectedCellId?: string;
   appetiteFilter: AppetiteStatus | 'all';
   deleteLoading: boolean;
+  calcRisk: number;
+  attachments: File[];
 
   getAllRisks: (params: string) => Promise<void>;
   setSelectedCellId: (id?: string) => void;
@@ -21,17 +23,25 @@ interface RiskState {
   deleteRisk: (id: string, refreshParams?: string) => Promise<void>;
   setPage: (page: number) => void;
   goToPage: (page: number, searchQuery?: string) => Promise<void>;
+  setCalcRisk: (risk: number) => void;
+  setAttachments: (files: File[]) => void;
 }
-export const useRiskStore = create<RiskState>((set) => ({
+export const useRiskStore = create<RiskState>((set, get) => ({
   risks: [],
   page: 1,
   totalPages: 0,
   loading: false,
   error: null,
-
   deleteLoading: false,
   selectedCellId: undefined,
   appetiteFilter: 'all',
+  calcRisk: 0,
+  residualRisk: 0,
+  controlEffectiveness: 0,
+  attachments: [],
+
+  setAttachments: (files) => set({ attachments: files }),
+  setCalcRisk: (risk) => set({ calcRisk: risk }),
   setSelectedCellId: (id) => set({ selectedCellId: id }),
   setAppetiteFilter: (status) => set({ appetiteFilter: status }),
   getAllRisks: async (params: string) => {

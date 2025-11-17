@@ -2,7 +2,7 @@
 
 import { Card, CardContent } from '@/components/ui/card';
 import { CircleAlertIcon, DollarSignIcon, TargetIcon, TrendingUpIcon } from 'lucide-react';
-import InitiativeTable from '../components/initiative-table';
+import InitiativeTable from './initiative-table';
 
 export default function Overview() {
   const statuses = [
