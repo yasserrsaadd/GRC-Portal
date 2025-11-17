@@ -34,7 +34,7 @@ export default function ManualInputsTab({
       />
 
       <ManualTable
-        getTableData={getTableData as any}
+        getTableData={handleGetTableData}
         data={data}
         loading={loadingTable}
         Status={Status}
