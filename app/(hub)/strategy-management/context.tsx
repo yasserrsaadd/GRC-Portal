@@ -1,15 +1,9 @@
 'use client';
 
 import { createContext, ReactNode, useContext, useState } from "react";
-import type { Initiative } from '@/lib/types';
+import type { Initiative, StrategyContextType } from '@/lib/types';
 
-interface StrategyContextType {
-  activeInitiativeId: number | null;
-  setActiveInitiativeId: (id: number | null) => void;
-  strategyData: Initiative[];
-  data: Initiative[];
-  setData: (data: Initiative[]) => void;
-}
+
 
 const StrategyContext = createContext<StrategyContextType | undefined>(undefined);
 const MOCK_STRATEGY_DATA: Initiative[] = [

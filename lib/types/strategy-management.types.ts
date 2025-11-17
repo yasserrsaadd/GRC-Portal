@@ -99,3 +99,11 @@ export interface AIGenerationResponse {
     milestones?: Milestone[];
   };
 }
+
+export interface StrategyContextType {
+  activeInitiativeId: number | null;
+  setActiveInitiativeId: (id: number | null) => void;
+  strategyData: Initiative[];
+  data: Initiative[];
+  setData: (data: Initiative[]) => void;
+}
