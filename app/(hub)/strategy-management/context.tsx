@@ -3,8 +3,6 @@
 import { createContext, ReactNode, useContext, useState } from "react";
 import type { Initiative, StrategyContextType } from '@/lib/types';
 
-
-
 const StrategyContext = createContext<StrategyContextType | undefined>(undefined);
 const MOCK_STRATEGY_DATA: Initiative[] = [
   {

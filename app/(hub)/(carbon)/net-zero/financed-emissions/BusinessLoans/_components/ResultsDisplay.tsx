@@ -38,10 +38,10 @@ const formatLargeNumber = (num: number | null | undefined): string => {
 
 export const ResultsDisplay: React.FC<ResultsDisplayProps> = ({ analysisData }) => {
   return (
-    <div className="mt-4 flex flex-col gap-4 p-4 bg-primary/10 border border-border-muted rounded-lg">
+    <div className="mt-4 flex flex-col gap-4 p-4 bg-bg-2 border border-border-subtle rounded-lg">
       <h3 className="text-text text-xl font-bold">Portfolio Emissions Results</h3>
       
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 rounded-lg bg-bg-1 border border-border-muted p-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 rounded-lg bg-bg-2 border border-border-subtle p-4">
         <div className="flex flex-col">
           <h3 className="text-text text-lg font-bold">Total Financed Emissions</h3>
           <p className="text-primary text-3xl font-bold">
@@ -71,12 +71,12 @@ export const ResultsDisplay: React.FC<ResultsDisplayProps> = ({ analysisData }) 
       </div>
 
       {analysisData.sector_breakdown && analysisData.sector_breakdown.length > 0 && (
-        <div className="flex flex-col gap-4 p-4 bg-bg-3 border border-border-muted rounded-lg">
+        <div className="flex flex-col gap-4 p-4 bg-bg-2 border border-border-muted rounded-lg">
           <h4 className="text-text font-semibold">Emissions by Industry Sector</h4>
           {analysisData.sector_breakdown.map((sector, index) => (
             <div
               key={index}
-              className="flex justify-between items-center p-3 bg-bg-1 rounded border border-border"
+              className="flex justify-between items-center p-3 bg-bg-2 rounded border border-border-subtle"
             >
               <div className="flex-1">
                 <h5 className="font-medium text-text">{sector.name}</h5>
@@ -99,7 +99,7 @@ export const ResultsDisplay: React.FC<ResultsDisplayProps> = ({ analysisData }) 
       )}
 
       {analysisData.methodology_notes && analysisData.methodology_notes.length > 0 && (
-        <div className="flex flex-col gap-4 p-4 bg-bg-3 border border-border-muted rounded-lg">
+        <div className="flex flex-col gap-4 p-4 bg-bg-2 border border-border-subtle rounded-lg">
           <h4 className="text-text font-semibold">Methodology Notes:</h4>
           {analysisData.methodology_notes.map((note, index) => (
             <p key={index} className="text-sm text-text-muted">
@@ -112,14 +112,14 @@ export const ResultsDisplay: React.FC<ResultsDisplayProps> = ({ analysisData }) 
       <div className="flex gap-2">
         <Button
           variant="outline"
-          className="flex-1 bg-bg-1 text-primary border-primary hover:bg-primary hover:text-bg-1"
+          className="flex-1 bg-bg-2 text-primary border-primary hover:bg-primary hover:text-bg-1"
         >
           <FileSpreadsheet className="mr-2 h-4 w-4" />
           Export to Excel
         </Button>
         <Button
           variant="outline"
-          className="flex-1 bg-bg-1 text-primary border-primary hover:bg-primary hover:text-bg-1"
+          className="flex-1 bg-bg-2 text-primary border-primary hover:bg-primary hover:text-bg-1"
         >
           <FileText className="mr-2 h-4 w-4" />
           Export PDF Report

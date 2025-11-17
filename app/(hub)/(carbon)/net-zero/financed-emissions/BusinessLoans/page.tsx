@@ -199,8 +199,12 @@ const BusinessLoansView = () => {
     try {
       const requestData = prepareApiData();
       const responseData = await Requests.PCAF.businessLoans(requestData);
-      setAnalysisData(responseData);
-      setShowResults(true);
+      if (responseData.success === true) {
+        setAnalysisData(responseData.data.data);
+        setShowResults(true);
+      } else {
+        setError(responseData.message || "No data returned from API");
+      }
     } catch (error) {
       console.error("Error calculating portfolio emissions:", error);
       setError("Error calculating portfolio emissions");

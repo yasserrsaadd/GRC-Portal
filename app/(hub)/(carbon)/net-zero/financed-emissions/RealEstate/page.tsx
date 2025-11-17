@@ -182,8 +182,12 @@ const RealEstateView: React.FC = () => {
     };
 
     const responseData = await Requests.PCAF.realEstate(requestBody);
-    setRealEstateData(responseData);
-    setError(null);
+    if(responseData.success === true){
+      setRealEstateData(responseData.data);
+      setError(null);
+    } else {
+      setError(responseData.message || "Failed to calculate emissions");
+    }
   } catch (error) {
     console.error("Error calculating emissions:", error);
     setError(error instanceof Error ? error.message : "An unknown error occurred");
