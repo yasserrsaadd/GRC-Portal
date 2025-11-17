@@ -1,11 +1,11 @@
-import { IRisk } from '../types/integrated-risk-iro.types';
-import { CreateSurvey, SendEmailPayload } from '../types/questionnaire.types';
-import {
-    CreateFeedback,
-    CreateIncident,
-    CreateInteraction,
-    Feedback,
-    Interaction,
+import type { IRisk } from '../types/integrated-risk-iro.types';
+import type { CreateSurvey, SendEmailPayload } from '../types/questionnaire.types';
+import type {
+  CreateFeedback,
+  CreateIncident,
+  CreateInteraction,
+  Feedback,
+  Interaction,
 } from '../types/stakeholder.types';
 import Request from './request';
 
@@ -16,9 +16,9 @@ interface IS3 {
   getFindingsChart(): Promise<any>;
 }
 class S3 implements IS3 {
-  async getAllRisks(params?: any) {
+  async getAllRisks(params?: string) {
     try {
-      const response = await Request.get(`/s3/risks?${params}`);
+      const response = await Request.get(`/s3/risks/${params || ''}`);
       return response.data;
     } catch (error) {
       return error;
@@ -70,7 +70,7 @@ class S3 implements IS3 {
     }
   }
   async getMitigationStrategyTypes() {
-    const response = await Request.get('/s3/mitigation-strategy-types');
+    const response = await Request.get('/s3/controls');
     return response.data;
   }
 
