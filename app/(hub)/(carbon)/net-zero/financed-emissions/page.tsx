@@ -12,13 +12,13 @@ import {
 } from "@/public/assets/ImageSVG";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import AutoLoansView from "./auto-loans/page";
-import BusinessLoansView from "./BusinessLoans/page";
-import ListedEquityView from "./ListedEquity/page";
-// import ProfileAnalysisView from "@/app/(carbon)/net-zero/financed-emissions/ProfileAnalysis/page";
-import ProjectFinanceView from "./ProjectFinance/page";
-import RealEstateView from "./RealEstate/page";
-import SovereignBondsView from "./SovereignBonds/page";
+import AutoLoansView from "@/app/(hub)/(carbon)/net-zero/financed-emissions/auto-loans/page";
+import BusinessLoansView from "@/app/(hub)/(carbon)/net-zero/financed-emissions/BusinessLoans/page";
+import ListedEquityView from "@/app/(hub)/(carbon)/net-zero/financed-emissions/ListedEquity/page";
+// import ProfileAnalysisView from "@/app/(hub)/(carbon)/net-zero/financed-emissions/ProfileAnalysis/page";
+import ProjectFinanceView from "@/app/(hub)/(carbon)/net-zero/financed-emissions/ProjectFinance/page";
+import RealEstateView from "@/app/(hub)/(carbon)/net-zero/financed-emissions/RealEstate/page";
+import SovereignBondsView from "@/app/(hub)/(carbon)/net-zero/financed-emissions/SovereignBonds/page";
 
 const FinancedEmissionsView = () => {
   const { t } = useTranslation();

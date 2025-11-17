@@ -64,7 +64,7 @@ const SovereignBondsView: React.FC = () => {
       try {
         const response = await Requests.PCAF.getSovereignBondsCountries();
         if (response.success === true) {
-          setCountries(response.data);
+          setCountries(response.data.countries);
         }
       } catch (error: any) {
         console.error("Error fetching countries:", error);
@@ -142,7 +142,7 @@ const SovereignBondsView: React.FC = () => {
       };
       const response = await Requests.PCAF.sovereignBonds(requestData);
         if (response.success === true) {
-        setResults(response.data);
+        setResults(response.data.results);
         setError(null);
         setValidationError("");
       }
