@@ -249,11 +249,11 @@ function LogTimeEntry() {
               </SelectTrigger>
               <SelectContent className="border-border bg-background">
                 {activityTypes.map((type) => (
-                  <SelectItem key={type.id} value={type.id} className="cursor-pointer">
+                  <SelectItem key={type.id} value={type.id} className="cursor-pointer text-text-muted">
                     {type.name}
                   </SelectItem>
                 ))}
-                <SelectItem value="add_custom" className="cursor-pointer hover:text-primary">
+                <SelectItem value="add_custom" className="cursor-pointer hover:text-primary text-text-muted">
                   + Add Custom Activity Type
                 </SelectItem>
               </SelectContent>
