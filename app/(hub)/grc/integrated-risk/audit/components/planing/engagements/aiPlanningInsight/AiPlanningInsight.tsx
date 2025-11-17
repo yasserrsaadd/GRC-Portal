@@ -26,16 +26,11 @@ interface ApiResponse {
   message?: string;
 }
 
+
 interface SelectedEngagement extends Engagement {
   index: number;
 }
 
-interface PopupAiProps {
-  // opened: boolean;
-  // close: () => void;
-  planId: string | number;
-  refetchData: () => void;
-}
 
 interface EngagementCardProps {
   eng: Engagement;
@@ -44,8 +39,6 @@ interface EngagementCardProps {
   index: number;
 }
 
-const getUniqueKey = (eng: Engagement): string =>
-  `${eng.name}-${eng.scope}-${eng.risk_level}-${eng.predicted_effort_days}`;
 
 const EngagementCard = memo<EngagementCardProps>(function EngagementCard({
   eng,

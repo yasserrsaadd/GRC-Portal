@@ -4,12 +4,15 @@ import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, Di
 import { Spinner } from "@/components/ui/spinner";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { useAlert } from "@/context/alert-context";
-import Requests from "@/lib/api";
 import { ArrowLeft, ArrowRight, Edit, Eye, Trash } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useState } from "react";
+
+
+import Requests from "@/lib/api";
 
 
 import { Button } from "@/components/ui/button";
+import useFetch from "@/hooks/useFetch";
 import { Owner } from "@/lib/types/auditplanning.types";
 import useToggleStore from "@/store/sharedStore";
 
@@ -17,8 +20,7 @@ const EngagementsTableData = () => {
     const { isToggled,toggle } = useToggleStore();
     const { addAlert } = useAlert()
 
-
-    const [data, setData] = useState<any[]>([]);
+    
     const [loading, setLoading] = useState(false);
 
 
@@ -27,45 +29,26 @@ const EngagementsTableData = () => {
 
     // Cursor-based pagination state
     const [currentCursor, setCurrentCursor] = useState<string | null>(null);
-    const [nextCursor, setNextCursor] = useState<string | null>(null);
     const [previousCursors, setPreviousCursors] = useState<string[]>([]);
 
     
     const [dialogType, setDialogType] = useState(''); // 'view' | 'edit' | 'duplicate' | 'delete'
     const [showNewDialog, setShowNewDialog] = useState(false);
-
     
+    
+    const {data : engagements,isLoading} = 
+    useFetch('Audit', 'generalGet', 
+        [ `engagements?limit=${PAGE_SIZE}${currentCursor ? `&cursor=${currentCursor}` : ""}`], 
+        [currentCursor,isToggled,previousCursors]);
+
+        
     const [engagementData, setEngagementData] = useState<any>(null);
 
 
-    // You may want to get these from props, context, or upper scope as in the prompt
-    const plandId = ""; // Replace or supply as needed
-
-    const fetchData = async (cursor: string | null = null) => {
-        try {
-            setLoading(true);
-            const res = await Requests.Audit.generalGet(
-                `engagements?plan_id=${plandId}&limit=${PAGE_SIZE}${cursor ? `&cursor=${cursor}` : ""}`
-            );
-
-            setData(res.engagements || []);
-            setNextCursor(res.pagination?.next_cursor || null);
-
-        } catch (err: any) {
-        } finally {
-            setLoading(false);
-        }
-    };
-
-    useEffect(() => {
-        fetchData(currentCursor);
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [currentCursor, isToggled]);
-
     const handleNext = () => {
-        if (nextCursor) {
+        if (engagements.pagination?.next_cursor) {
             setPreviousCursors(prev => [...prev, currentCursor || '']);
-            setCurrentCursor(nextCursor);
+            setCurrentCursor(engagements.pagination?.next_cursor);
         }
     };
 
@@ -85,7 +68,7 @@ const EngagementsTableData = () => {
     }
 
     const hasPrevious = previousCursors.length > 0;
-    const hasNext = nextCursor !== null;
+    const hasNext = engagements?.pagination?.next_cursor !== null;
 
 
     const deleteEngagement = async ()=> {
@@ -96,7 +79,7 @@ const EngagementsTableData = () => {
             );
             toggle()
             if(res){
-                addAlert?.({
+                addAlert({
                     type: 'success',
                     title: 'Success',
                     description: 'Engagement deleted successfully.',
@@ -105,7 +88,7 @@ const EngagementsTableData = () => {
                 setShowNewDialog(false);
             }else{
 
-                addAlert?.({
+                addAlert({
                     type: 'error',
                     title: 'Error',
                     description: 'Failed to delete engagement. Please try again.',
@@ -148,7 +131,7 @@ const EngagementsTableData = () => {
                                 <Button 
                                 onClick={deleteEngagement}
                                 disabled={loading} 
-                                className={`${!loading ? 'bg-danger hover:bg-danger-hover':'bg-danger-muted'}  text-white`}>
+                                className={`${loading ?'bg-danger-muted' : 'bg-danger hover:bg-danger-hover'}  text-white`}>
                                      {loading ? <Spinner /> : 'Delete Engagement'}
                                 </Button>
                         )}
@@ -179,7 +162,7 @@ const EngagementsTableData = () => {
                     </TableRow>
                 </TableHeader>
                 <TableBody>
-                    {data?.map(eng => (
+                    {engagements?.engagements?.map((eng:any)  => (
                         <TableRow key={eng.id}>
                             <TableCell>{eng.period}</TableCell>
                             <TableCell>{eng.name}</TableCell>
@@ -224,7 +207,7 @@ const EngagementsTableData = () => {
                             </TableCell>
                         </TableRow>
                     ))}
-                    {data.length === 0 && (
+                    {engagements?.length === 0 && (
                         <TableRow>
                             <TableCell colSpan={12} className="py-10 text-center text-sm">
                                 No engagements found.
@@ -253,18 +236,18 @@ const EngagementsTableData = () => {
 
                     <Button
                         onClick={handleNext}
-                        disabled={!hasNext || loading}
-                        className={`${loading ? 'cursor-not-allowed bg-text-muted' : ''} hover:bg-primary/30 bg-primary/10 flex items-center gap-1 px-3 py-2 text-sm border border-border-muted text-primary`}
+                        disabled={!hasNext || isLoading}
+                        className={`${isLoading} ? 'cursor-not-allowed bg-text-muted' : ''} hover:bg-primary/30 bg-primary/10 flex items-center gap-1 px-3 py-2 text-sm border border-border-muted text-primary`}
                     >
                         Next
                         <ArrowRight size={15} />
                     </Button>
-                    {loading && <Spinner />}
+                    {isLoading && <Spinner />}
                 </div>
 
-                <div className="text-sm">
-                    Showing {data.length} items
-                </div>
+                {/* <div className="text-sm">
+                    Showing {engagements?.length} items
+                </div> */}
             </div>
         </>
     )

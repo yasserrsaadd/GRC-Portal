@@ -1,10 +1,18 @@
 import { CheckCircle, Shield } from 'lucide-react';
-import { useState } from 'react';
 
-const ControlDesignAndEffectiveness = () => {
+interface ControlDesignAndEffectivenessProps {
+    designRating: string;
+    onDesignRatingChange: (value: string) => void;
+    operatingEffectiveness: number;
+    onOperatingEffectivenessChange: (value: number) => void;
+}
 
-    const [designRating, setDesignRating] = useState('adequate');
-    const [operatingEffectiveness, setOperatingEffectiveness] = useState(3);
+const ControlDesignAndEffectiveness = ({
+    designRating,
+    onDesignRatingChange,
+    operatingEffectiveness,
+    onOperatingEffectivenessChange,
+}: ControlDesignAndEffectivenessProps) => {
     return (
         <div className="space-y-6">
             <div className="border-2 border-border-muted rounded-lg p-5">
@@ -24,7 +32,7 @@ const ControlDesignAndEffectiveness = () => {
                             name="design"
                             value="adequate"
                             checked={designRating === 'adequate'}
-                            onChange={(e) => setDesignRating(e.target.value)}
+                            onChange={(e) => onDesignRatingChange(e.target.value)}
                             className="w-4 h-4"
                         />
                         <div>
@@ -43,7 +51,7 @@ const ControlDesignAndEffectiveness = () => {
                             name="design"
                             value="inadequate"
                             checked={designRating === 'inadequate'}
-                            onChange={(e) => setDesignRating(e.target.value)}
+                            onChange={(e) => onDesignRatingChange(e.target.value)}
                             className="w-4 h-4"
                         />
                         <div>
@@ -71,8 +79,8 @@ const ControlDesignAndEffectiveness = () => {
                         min="1"
                         max="5"
                         value={operatingEffectiveness}
-                        onChange={(e) => setOperatingEffectiveness(Number(e.target.value))}
-                        className="w-full h-2 rounded-lg appearance-none cursor-pointer bg-bg-3"
+                        onChange={(e) => onOperatingEffectivenessChange(Number(e.target.value))}
+                        className="w-full h-2 rounded-lg appearance-none cursor-pointer bg-bg-5"
                     />
 
                     <div className="flex justify-between text-xs">
@@ -85,7 +93,7 @@ const ControlDesignAndEffectiveness = () => {
                 </div>
             </div>
         </div>
-    )
-}
+    );
+};
 
-export default ControlDesignAndEffectiveness
+export default ControlDesignAndEffectiveness;

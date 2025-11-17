@@ -1,42 +1,123 @@
+import Requests from '@/lib/api';
 import { CheckCircle, FileText } from 'lucide-react';
 import { useState } from 'react';
-import { Button } from '../common';
 import FileDropzone from '../dragDrop/drag-drop-component';
+import { Button } from '../ui/button';
 import ControlDesignAndEffectiveness from './ControlDesignAndEffectiveness';
 import CreateControl from './CreateControl';
 import ImplementationProgress from './ImplementationProgress';
-import LinkedRisks from './LinkedRisks';
+import LinkedRisksList from './LinkedRisksList';
 
 const ControlEffectivenessAssessment = () => {
 
-  const [implementationProgress, setImplementationProgress] = useState(75);
-  const [expandedSection, setExpandedSection] = useState({ evidence: true, risks: true });
-  const [isNewControl, setIsNewControl] = useState(false);
+  const [isLoading,setIsLoading] = useState(false);
+
+  const [controlStrategy, setControlStrategy] = useState({
+    name: '',
+    description: '',
+    category: '',
+    type: '',
+    owner: '',
+  });
+
+  const [linkedRisksValues, setLinkedRisksValues] = useState<string[]>([]);
+  
+
+  const [design, setDesign] = useState('adequate');
+  const [operatingEffectiveness, setOperatingEffectiveness] = useState(3);
+  
+
+  const [implementation, setImplementation] = useState({
+    implementationProgress: 75,
+    implementationStartDate: "",
+    implementationEndDate: ""
+  });
 
 
-  const handleCancelNewControl = () => {
-    setIsNewControl(false);
+  const handleImplementationChange = (field: string, value: string | number) => {
+    setImplementation((prev) => ({
+      ...prev,
+      [field]: value,
+    }));
+  }
+
+
+  const handleControlStrategy = (field: string, value: string | number) => {
+    setControlStrategy((prev) => ({
+      ...prev,
+      [field]: value,
+    }));
   };
 
-  const handleCreateControl = () => {
-    setIsNewControl(false);
-  };
+  const createControl = async () => {
+
+    const data = {
+      name: controlStrategy.name,
+      description: controlStrategy.description,
+      category: controlStrategy.category,
+      type: controlStrategy.type,
+      owner: controlStrategy.owner,
+      design: design,
+      objectives: "", // (no state provided)
+      risks: linkedRisksValues,
+      frequency: "", // (no state provided)
+      method: "", // (no state provided)
+      procedure: "", // (no state provided)
+      implementationProgress: implementation.implementationProgress,
+      implementationStartDate: implementation.implementationStartDate,
+      implementationEndDate: implementation.implementationEndDate,
+      testFrequency: "", // (no state provided)
+      testMethod: "", // (no state provided)
+      testProcedure: "", // (no state provided)
+      testResult: "", // (no state provided)
+      lastTestDate: "", // (no state provided)
+      nextTestDate: "", // (no state provided)
+      reviewFrequency: "", // (no state provided)
+      reviewProcedure: "", // (no state provided)
+      reviewResult: "", // (no state provided)
+      lastReviewDate: "", // (no state provided)
+      nextReviewDate: "", // (no state provided)
+      status: "", // (no state provided)
+      reviewer: "", // (no state provided)
+      approver: "", // (no state provided)
+    }
+    
+    setIsLoading(true);
+    const res = await Requests.Audit.createMitigationStrategy(data);
+    console.log("🚀 ~ createControl ~ res:", res)
+    setIsLoading(false);
+
+  }
 
   return (
     <div className="space-y-6 w-full border-border-muted border-2 p-3 rounded-xl">
       {/* Control Header Section */}
-      <CreateControl />
+      <CreateControl controlStrategy={controlStrategy} setControlStrategy={handleControlStrategy} />
 
 
       {/* Linked Risks Section */}
-      <LinkedRisks />
+      <LinkedRisksList value={linkedRisksValues}
+        onChange={setLinkedRisksValues} />
 
 
       {/* Control Design & Operating Effectiveness */}
-      <ControlDesignAndEffectiveness />
+      <ControlDesignAndEffectiveness
+        designRating={design}
+        onDesignRatingChange={setDesign}
+        operatingEffectiveness={operatingEffectiveness}
+        onOperatingEffectivenessChange={setOperatingEffectiveness}
+      />
+
 
       {/* Implementation Progress Section */}
-     <ImplementationProgress />
+      <ImplementationProgress
+        implementationProgress={implementation.implementationProgress}
+        implementationStartDate={implementation.implementationStartDate}
+        implementationEndDate={implementation.implementationEndDate}
+        setImplementationField={handleImplementationChange}
+
+       />
+
 
       {/* Evidence Attachments Section */}
       <div className="border rounded-lg">
@@ -51,50 +132,14 @@ const ControlEffectivenessAssessment = () => {
         </div>
         <div className="p-5">
           <FileDropzone />
-          
-          {/* <div className="p-5">
-            <div className="border-2 border-dashed rounded-lg p-6 text-center mb-4 transition-colors cursor-pointer">
-              <Upload className="w-12 h-12 mx-auto mb-2" />
-              <p className="text-sm mb-2">Click to upload or drag and drop</p>
-              <div className="flex justify-center gap-2">
-                <span className="px-2 py-1 rounded text-xs">PDF</span>
-                <span className="px-2 py-1 rounded text-xs">DOCX</span>
-                <span className="px-2 py-1 rounded text-xs">TXT</span>
-              </div>
-            </div>
-
-            <div className="space-y-2 bg-bg-4">
-              <div className="flex items-center justify-between border rounded p-3">
-                <div className="flex items-center gap-3">
-                  <FileText className="w-5 h-5" />
-                  <div>
-                    <div className="text-sm font-medium">renewable-energy-policy.pdf</div>
-                    <div className="text-xs">Uploaded 2 days ago</div>
-                  </div>
-                </div>
-                <button className="p-2 rounded transition-colors">
-                  <Trash2 className="w-4 h-4" />
-                </button>
-              </div>
-            </div>
-          </div> */}
-      </div>
+        </div>
       </div>
 
       {/* Action Buttons */}
-      <div className="flex items-center justify-between gap-3">
+        <div className='flex items-center justify-end w-full gap-3'>
           <Button
-            onClick={handleCancelNewControl}
-            className="px-6 py-2 rounded-lg transition-colors bg-bg-5"
-          >
-            Cancel
-          </Button>
-        <div className='flex items-center gap-3'>
-          <Button className="text-primary border-primary px-6 py-2 border rounded-lg transition-colors">
-            Save Draft
-          </Button>
-          <Button
-            onClick={handleCreateControl}
+          disabled={isLoading}
+            onClick={createControl}
             className="bg-primary text-white px-6 py-2 rounded-lg flex items-center gap-2 transition-colors shadow-sm"
           >
             <CheckCircle className="w-4 h-4" />
@@ -102,7 +147,6 @@ const ControlEffectivenessAssessment = () => {
           </Button>
 
         </div>
-      </div>
     </div>
   );
 };

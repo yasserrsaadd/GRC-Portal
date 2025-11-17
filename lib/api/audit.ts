@@ -1,3 +1,4 @@
+import { ControlEffectivenessAssessmentForm } from "../types/mitigation.types";
 import Request from "./request";
 
 export interface QuickCapAssignmentForm {
@@ -222,6 +223,17 @@ class Audit {
   async updatePlan(data: any, id: number | string) {
     try {
       const response = await Request.patch(`/audit-management/plans/${id}`, data);
+      return response.data;
+    } catch (error) {
+      return error;
+    }
+  }
+      // *********************** Plans ********************************* \\
+
+        
+  async createMitigationStrategy(data:ControlEffectivenessAssessmentForm) {
+    try {
+      const response = await Request.post(`/audit-management/controls`, data);
       return response.data;
     } catch (error) {
       return error;
