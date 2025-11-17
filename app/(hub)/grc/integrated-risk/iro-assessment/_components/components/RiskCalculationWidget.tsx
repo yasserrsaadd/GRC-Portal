@@ -1,17 +1,46 @@
 import { Button } from '@/components/common';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { useFormContext, useWatch } from 'react-hook-form';
 import { LuCalculator, LuEye, LuEyeOff } from 'react-icons/lu';
-import HeatMapGrid from './HeatMapGrid';
-
+import { useRiskStore } from '../../store';
+import { IROAssessmentFormData } from '../riskFormSchema';
+import { HeatMapGrid } from './HeatMapGrid';
 /**
  * Live Risk Calculation Widget Component
  */
 const RiskCalculationWidget: React.FC = () => {
+  const [showMetrics, setShowMetrics] = useState(true);
+  const { calcRisk} = useRiskStore();
+
+  // inside component body:
+  const { control } = useFormContext<IROAssessmentFormData>();
+
+  const effectiveness = useWatch({
+    control,
+    name: 'assessment.controlEffectiveness',
+    defaultValue: undefined, // optional
+  });
+
+  const getEffectivenessValue = (effectiveness: string | undefined): number => {
+    switch (effectiveness) {
+      case 'not-effective':
+        return 0;
+      case 'minimally-effective':
+        return 0.25;
+      case 'largely-effective':
+        return 0.5;
+      case 'effective':
+        return 0.75;
+      default:
+        return 0;
+    }
+  }
+
   const riskData = [
     {
       id: 'inherent',
       title: 'Inherent Risk (Before Controls)',
-      score: 9,
+      score: calcRisk,
       calculation: 'Likelihood (3) × Impact (3)',
       level: 'High',
       colorClass: 'info',
@@ -21,7 +50,7 @@ const RiskCalculationWidget: React.FC = () => {
     {
       id: 'residual',
       title: 'Residual Risk (After Controls)',
-      score: 5,
+      score: calcRisk * (1 - getEffectivenessValue(effectiveness)),
       calculation: 'Control Effectiveness: 2/3',
       level: 'Medium',
       colorClass: 'warning',
@@ -29,8 +58,6 @@ const RiskCalculationWidget: React.FC = () => {
       borderClass: 'border-2 border-warning/50',
     },
   ];
-
-  const [showMetrics, setShowMetrics] = useState(true);
 
   const toggleMetrics = () => {
     setShowMetrics(!showMetrics);
@@ -78,7 +105,7 @@ const RiskCalculationWidget: React.FC = () => {
         }`}
       >
         {/* Heat Map Grid */}
-        <HeatMapGrid risks={[]} />
+        <HeatMapGrid />
       </div>
     </div>
   );

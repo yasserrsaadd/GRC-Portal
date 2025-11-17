@@ -1,4 +1,11 @@
-import { IRisk, IRiskResponse, RiskLikelihood, RiskImpact, RiskVelocity, ControlEffectiveness, RiskTreatmentStrategy, EsgDimension, RootCauseCategory, RiskStatus } from '@/lib/types/integrated-risk-iro.types';
+import {
+  ControlEffectiveness,
+  IRisk,
+  IRiskResponse,
+  RiskImpact,
+  RiskLikelihood,
+  RiskStatus,
+} from '@/lib/types/integrated-risk-iro.types';
 import { IROAssessmentFormData } from '../riskFormSchema';
 
 /**
@@ -16,10 +23,10 @@ export const getCellColor = (score: number): string => {
  */
 export const getRiskLikelihoodNumber = (likelihood: string | undefined): number => {
   const likelihoodMap: Record<string, number> = {
-    'rare': 1,
-    'unlikely': 2,
-    'possible': 3,
-    'likely': 4,
+    rare: 1,
+    unlikely: 2,
+    possible: 3,
+    likely: 4,
     'almost-certain': 5,
   };
   return likelihoodMap[likelihood || ''] || 1;
@@ -30,11 +37,11 @@ export const getRiskLikelihoodNumber = (likelihood: string | undefined): number 
  */
 export const getRiskImpactNumber = (impact: string | undefined): number => {
   const impactMap: Record<string, number> = {
-    'insignificant': 1,
-    'minor': 2,
-    'moderate': 3,
-    'major': 4,
-    'catastrophic': 5,
+    insignificant: 1,
+    minor: 2,
+    moderate: 3,
+    major: 4,
+    catastrophic: 5,
   };
   return impactMap[impact || ''] || 1;
 };
@@ -45,58 +52,60 @@ export const getRiskImpactNumber = (impact: string | undefined): number => {
 export const convertRiskToFormData = (risk: IRiskResponse): any => {
   return {
     identification: {
-      riskId: risk?.id || '',
-      riskEvent: risk?.riskTitle || '',
-      riskDescription: risk?.riskDescription || '',
-      riskCategory: risk?.riskCategory,
-      riskOwner: risk?.riskOwner?.toString() || '', // Maps to IRisk.riskOwner
-      division: risk?.riskDivision || '',
+      riskId: risk?.id || undefined,
+      riskEvent: risk?.riskTitle || undefined,
+      riskDescription: risk?.riskDescription || undefined,
+      riskCategory: risk?.riskCategory || undefined,
+      riskOwner: risk?.riskOwner?.toString() || undefined, // Maps to IRisk.riskOwner
+      division: risk?.riskDivision || undefined,
       dateIdentified: risk?.identifiedAt
         ? new Date(risk.identifiedAt).toISOString().split('T')[0]
-        : '',
+        : undefined,
     },
     assessment: {
-      likelihood: risk?.riskLikelihood as any,
-      impactSeverity: risk?.riskImpact as any,
-      controlEffectiveness: risk?.controlEffectiveness,
-      riskVelocity: risk?.riskVelocity,
+      likelihood: risk?.riskLikelihood || undefined,
+      impactSeverity: risk?.riskImpact || undefined,
+      controlEffectiveness: risk?.controlEffectiveness || undefined,
+      riskVelocity: risk?.riskVelocity || undefined,
     },
     treatment: {
-      responseStrategy: risk?.riskTreatmentSrategy as any, // Note: using the typo field name from API
-      targetResidualRisk: risk?.riskTeatmentScore?.toString() || '', // Note: using the typo field name from API
-      treatmentJustification: risk?.riskTreatmentJustification || '',
+      responseStrategy: risk?.riskTreatmentSrategy || undefined, // Note: using the typo field name from API
+      targetResidualRisk: risk?.riskTeatmentScore?.toString() || undefined, // Note: using the typo field name from API
+      treatmentJustification: risk?.riskTreatmentJustification || undefined,
       nextReviewDate: risk?.riskTreatmentNextReviewDate
         ? new Date(risk.riskTreatmentNextReviewDate).toISOString().split('T')[0]
-        : '',
+        : undefined,
     },
     impactContext: {
-      financialImpact: risk?.financialImpact || '',
-      strategicObjective: risk?.strategicImpact || '',
-      operationalImpact: risk?.operationalImpact || '',
-      stakeholderImpact: risk?.stakeholderImpact || '',
+      financialImpact: risk?.financialImpact || undefined,
+      strategicObjective: risk?.strategicImpact || undefined,
+      operationalImpact: risk?.operationalImpact || undefined,
+      stakeholderImpact: risk?.stakeholderImpact || undefined,
     },
     esgSustainability: {
-      esgDimension: risk?.esgDimension,
-      sustainabilityImpactNotes: risk?.esgImpact || '',
+      esgDimension: risk?.esgDimension || undefined,
+      sustainabilityImpactNotes: risk?.esgImpact || undefined,
     },
     rootCause: {
-      rootCauseCategory: risk?.rootCauseCategory,
-      rootCauseDescription: risk?.rootCause || '',
-      supportingEvidence: risk?.rootCauseEvidence || '',
+      rootCauseCategory: risk?.rootCauseCategory || undefined,
+      rootCauseDescription: risk?.rootCause || undefined,
+      supportingEvidence: risk?.rootCauseEvidence || undefined,
     },
     kri: {
-      kriDescription: risk?.kri || '',
-      currentValue: risk?.currentKriValue?.toString() || '',
-      threshold: risk?.targetKriValue?.toString() || '',
+      kriDescription: risk?.kri || undefined,
+      currentValue: risk?.currentKriValue?.toString() || undefined,
+      threshold: risk?.targetKriValue?.toString() || undefined,
     },
     governance: {
       status: risk?.riskStatus, // Updated field name
-      preparedBy: risk?.preparedBy?.toString() || '',
+      preparedBy: risk?.preparedBy?.toString() || undefined,
       preparationDate: risk?.preparedAt
         ? new Date(risk.preparedAt).toISOString().split('T')[0]
-        : '',
-      reviewer: risk?.reviewedBy?.toString() || '',
-      reviewDate: risk?.reviewedAt ? new Date(risk.reviewedAt).toISOString().split('T')[0] : '',
+        : undefined,
+      reviewer: risk?.reviewedBy?.toString() || undefined,
+      reviewDate: risk?.reviewedAt
+        ? new Date(risk.reviewedAt).toISOString().split('T')[0]
+        : undefined,
     },
   };
 };
@@ -105,11 +114,13 @@ export const convertRiskToFormData = (risk: IRiskResponse): any => {
  * Helper function to check if a value is empty or should be excluded
  */
 const isEmpty = (value: any): boolean => {
-  return value === null || 
-         value === undefined || 
-         value === '' || 
-         (typeof value === 'string' && value.trim() === '') ||
-         (typeof value === 'number' && value === 0 && isNaN(value));
+  return (
+    value === null ||
+    value === undefined ||
+    value === '' ||
+    (typeof value === 'string' && value.trim() === '') ||
+    (typeof value === 'number' && value === 0 && isNaN(value))
+  );
 };
 
 /**
@@ -117,13 +128,13 @@ const isEmpty = (value: any): boolean => {
  */
 const removeEmptyValues = (obj: Record<string, any>): Record<string, any> => {
   const cleaned: Record<string, any> = {};
-  
+
   for (const [key, value] of Object.entries(obj)) {
     if (!isEmpty(value)) {
       cleaned[key] = value;
     }
   }
-  
+
   return cleaned;
 };
 
@@ -154,7 +165,9 @@ export const convertFormDataToRisk = (
 
     // Treatment - updated to match new backend API (with typos preserved)
     riskTreatmentSrategy: data.treatment.responseStrategy,
-    riskTeatmentScore: data.treatment.targetResidualRisk ? parseInt(data.treatment.targetResidualRisk) : undefined,
+    riskTeatmentScore: data.treatment.targetResidualRisk
+      ? parseInt(data.treatment.targetResidualRisk)
+      : undefined,
     riskTreatmentJustification: data.treatment.treatmentJustification,
     riskTreatmentReviewDate: undefined, // Will be set by backend
     riskTreatmentNextReviewDate: data.treatment.nextReviewDate
@@ -195,8 +208,6 @@ export const convertFormDataToRisk = (
   return removeEmptyValues(riskData);
 };
 
-
-
 // Helper functions to get numeric values for enums
 export const getRiskLikelihoodValue = (likelihood: RiskLikelihood): number => {
   const values = {
@@ -204,7 +215,7 @@ export const getRiskLikelihoodValue = (likelihood: RiskLikelihood): number => {
     [RiskLikelihood.UNLIKELY]: 2,
     [RiskLikelihood.POSSIBLE]: 3,
     [RiskLikelihood.LIKELY]: 4,
-    [RiskLikelihood.ALMOST_CERTAIN]: 5
+    [RiskLikelihood.ALMOST_CERTAIN]: 5,
   };
   return values[likelihood];
 };
@@ -215,7 +226,7 @@ export const getRiskImpactValue = (impact: RiskImpact): number => {
     [RiskImpact.MINOR]: 2,
     [RiskImpact.MODERATE]: 3,
     [RiskImpact.MAJOR]: 4,
-    [RiskImpact.CATASTROPHIC]: 5
+    [RiskImpact.CATASTROPHIC]: 5,
   };
   return values[impact];
 };
@@ -225,7 +236,65 @@ export const getControlEffectivenessReduction = (effectiveness: ControlEffective
     [ControlEffectiveness.NOT_EFFECTIVE]: 0,
     [ControlEffectiveness.MINIMALLY_EFFECTIVE]: 0.25,
     [ControlEffectiveness.LARGELY_EFFECTIVE]: 0.5,
-    [ControlEffectiveness.EFFECTIVE]: 0.75
+    [ControlEffectiveness.EFFECTIVE]: 0.75,
   };
   return reductions[effectiveness];
+};
+
+/**
+ * Append value only if it exists (skip undefined, null, empty)
+ */
+const appendIfExists = (formData: FormData, key: string, value: any) => {
+  if (value === undefined || value === null || value === "") return;
+
+  // File
+  if (value instanceof File) {
+    formData.append(key, value);
+    return;
+  }
+
+  // Array
+  if (Array.isArray(value)) {
+    value.forEach((v) => {
+      if (v != null && v !== "") formData.append(key, v);
+    });
+    return;
+  }
+
+  // Date → ISO
+  if (value instanceof Date) {
+    formData.append(key, value.toISOString());
+    return;
+  }
+
+  // Default
+  formData.append(key, value);
+};
+
+
+/**
+ * Convert IRisk object to FormData (with attachments)
+ */
+export const convertToFormData = (
+  data: IROAssessmentFormData,
+  attachments?: File[] // <-- same name as backend
+): FormData => {
+  const formData = new FormData();
+
+  // STEP 1 — Convert to normal JS object using your existing logic
+  const riskObj = convertFormDataToRisk(data);
+
+  // STEP 2 — Append all object fields to FormData
+  Object.entries(riskObj).forEach(([key, value]) => {
+    appendIfExists(formData, key, value);
+  });
+
+  // STEP 3 — Append attachments (if any)
+  if (attachments && attachments.length > 0) {
+    attachments.forEach((file) => {
+      formData.append("attachments", file); // backend exact key
+    });
+  }
+
+  return formData;
 };

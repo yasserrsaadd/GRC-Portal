@@ -10,6 +10,8 @@ import {
 import type React from "react";
 import { Label } from "../ui/label";
 import { Spinner } from "../ui/spinner";
+import { Input } from "../common";
+import { useState } from "react";
 
 interface GlobalSelectProps {
   label?: string;
@@ -20,6 +22,7 @@ interface GlobalSelectProps {
   required?: boolean;
   disabled?: boolean;
   loading?: boolean;
+  search?: boolean;
   errorMessage?: string;
 }
 
@@ -32,8 +35,11 @@ const GlobalSelect: React.FC<GlobalSelectProps> = ({
   required = false,
   disabled,
   loading = false,
+  search = false,
   errorMessage,
 }) => {
+  const [searchValue, setSearchValue] = useState('');
+  const filteredItems = search ? items.filter((item) => (item.itemName as string).toLowerCase().includes(searchValue.toLowerCase())) : items;
   return (
     <div className="w-full">
       {label && <Label className="text-sm mb-1 block">{label} {required && <span className="text-danger">*</span>} </Label>}
@@ -48,7 +54,10 @@ const GlobalSelect: React.FC<GlobalSelectProps> = ({
           <SelectValue placeholder={placeholder} /> {loading && <Spinner />}
         </SelectTrigger>
         <SelectContent className="border-border-strong bg-bg-1">
-          {items.map((item) => (
+          {search && <div className="p-2">
+            <Input placeholder="Search..." onChange={(e) => setSearchValue(e.target.value)} />
+          </div>}
+          {(filteredItems).map((item) => (
             <SelectItem className="hover:bg-selection-bg" key={item.value} value={item.value}>
               {item.itemName}
             </SelectItem>
