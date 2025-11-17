@@ -2,12 +2,17 @@
 
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
-import { Card } from "@/components/ui/card";
 import { useState } from "react";
 
+interface Activity {
+  id: number;
+  user: string;
+  action: string;
+  time: string;
+}
+
 export default function Activity() {
-  // Activity data
-  const activities = [
+  const activities: Activity[] = [
     {
       id: 1,
       user: 'Sarah Chen',
@@ -28,26 +33,30 @@ export default function Activity() {
     }
   ];
 
-  // Comment state
   const [comment, setComment] = useState('');
 
+  const handlePostComment = () => {
+    console.log('Posting comment:', comment);
+    setComment('');
+  };
+
   return (
-    <div className="max-w-7xl mx-auto p-4">
+    <div className="p-4">
       {/* Recent Activity Section */}
       <div>
         <h2 className="text-xl font-bold mb-4">Recent Activity</h2>
         <div className="space-y-2">
           {activities.map((activity) => (
-            <Card
+            <div
               key={activity.id}
-              className="p-4 relative border-l-4 border-l-blue-500"
+              className="p-4 relative border-l-6 rounded-md border-l-blue-500 bg-active-overlay/80"
             >
               <div className="ml-2">
                 <p className="font-medium">{activity.user}</p>
                 <p className="text-sm text-muted-foreground">{activity.action}</p>
                 <p className="text-xs text-muted-foreground mt-1">{activity.time}</p>
               </div>
-            </Card>
+            </div>
           ))}
         </div>
       </div>
@@ -62,14 +71,9 @@ export default function Activity() {
             placeholder="Add a comment or update....."
             rows={3}
           />
-
           <Button
             disabled={!comment.trim()}
-            onClick={() => {
-              // Handle comment submission
-              console.log('Posting comment:', comment);
-              setComment('');
-            }}
+            onClick={handlePostComment}
           >
             Post Comment
           </Button>
