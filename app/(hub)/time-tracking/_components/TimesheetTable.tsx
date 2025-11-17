@@ -318,13 +318,13 @@ function TimesheetTable({ logs, setLogs, users, getUserName, getWeekEnding }: Ti
 
           <Select value={statusFilter} onValueChange={setStatusFilter}>
             <SelectTrigger className="w-full border-border-main">
-              <SelectValue placeholder="Filter by status" />
+              <SelectValue placeholder="Filter by status"  className='text-text-muted'/>
             </SelectTrigger>
             <SelectContent className="border-border bg-background">
-              <SelectItem value="All">All Statuses</SelectItem>
-              <SelectItem value="APPROVED">Approved</SelectItem>
-              <SelectItem value="PENDING">Pending</SelectItem>
-              <SelectItem value="DECLINED">Declined</SelectItem>
+              <SelectItem value="All" className='text-text-muted'>All Statuses</SelectItem>
+              <SelectItem value="APPROVED" className='text-text-muted'>Approved</SelectItem>
+              <SelectItem value="PENDING" className='text-text-muted'>Pending</SelectItem>
+              <SelectItem value="DECLINED" className='text-text-muted'>Declined</SelectItem>
             </SelectContent>
           </Select>
           <Select value={sortOption} onValueChange={setSortOption}>
@@ -332,9 +332,9 @@ function TimesheetTable({ logs, setLogs, users, getUserName, getWeekEnding }: Ti
               <SelectValue placeholder="Sort by" />
             </SelectTrigger>
             <SelectContent className="border-border bg-background">
-              <SelectItem value="Recent">Most Recent</SelectItem>
-              <SelectItem value="High to Low">Hours: High to Low</SelectItem>
-              <SelectItem value="Low to High">Hours: Low to High</SelectItem>
+              <SelectItem value="Recent" className='text-text-muted'>Most Recent</SelectItem>
+              <SelectItem value="High to Low" className='text-text-muted'>Hours: High to Low</SelectItem>
+              <SelectItem value="Low to High" className='text-text-muted'>Hours: Low to High</SelectItem>
             </SelectContent>
           </Select>
         </div>
@@ -401,7 +401,7 @@ function TimesheetTable({ logs, setLogs, users, getUserName, getWeekEnding }: Ti
                           <td className="py-4 px-6 font-medium text-text-muted">
                             {getUserName(group.userId)}
                           </td>
-                          <td className="py-4 px-6 text-text-muted">{group.engagement}</td>
+                          <td className="py-4 px-6 text-text-muted max-w-[230px]">{group.engagement}</td>
                           <td className="py-4 px-6 text-text-muted">
                             {formatDate(group.weekStart)}
                           </td>

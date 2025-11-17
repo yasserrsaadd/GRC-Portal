@@ -257,10 +257,10 @@ const SuperAdminView = () => {
                 >
                   <SelectValue placeholder="Default" />
                 </SelectTrigger>
-                <SelectContent className="border-border">
-                  <SelectItem value="default">Default</SelectItem>
-                  <SelectItem value="low-to-high">Low to High</SelectItem>
-                  <SelectItem value="high-to-low">High to Low</SelectItem>
+                <SelectContent className="border-border bg-background">
+                  <SelectItem value="default" className='text-text-muted'>Default</SelectItem>
+                  <SelectItem value="low-to-high" className='text-text-muted'>Low to High</SelectItem>
+                  <SelectItem value="high-to-low" className='text-text-muted'>High to Low</SelectItem>
                 </SelectContent>
               </Select>
             </div>
