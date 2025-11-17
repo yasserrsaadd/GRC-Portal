@@ -53,6 +53,7 @@ function UKPreviousAssessmentsDialog({
         title: 'Error',
         description: 'Failed to load assessments. Please try again.',
         type: 'error',
+        duration: 3000,
       });
     } finally {
       setIsLoading(false);
@@ -68,6 +69,7 @@ function UKPreviousAssessmentsDialog({
         title: 'Assessment Loaded',
         description: 'Assessment loaded successfully. You can now edit it.',
         type: 'success',
+        duration: 3000,
       });
     } catch (error) {
       console.error('Error loading assessment:', error);
@@ -75,6 +77,7 @@ function UKPreviousAssessmentsDialog({
         title: 'Error',
         description: 'Failed to load assessment. Please try again.',
         type: 'error',
+        duration: 3000,
       });
     }
   };
@@ -85,6 +88,7 @@ function UKPreviousAssessmentsDialog({
       title: 'Coming Soon',
       description: 'View report feature will be available soon.',
       type: 'info',
+      duration: 3000,
     });
   };
 
@@ -94,6 +98,7 @@ function UKPreviousAssessmentsDialog({
       title: 'Coming Soon',
       description: 'Download report feature will be available soon.',
       type: 'info',
+      duration: 3000,
     });
   };
 
@@ -188,7 +193,7 @@ function UKPreviousAssessmentsDialog({
                                 <MoreVertical className="h-4 w-4" />
                               </Button>
                             </DropdownMenuTrigger>
-                            <DropdownMenuContent align="end" className='bg-background'>
+                            <DropdownMenuContent align="end" className="bg-background">
                               <DropdownMenuItem
                                 onClick={() => handleEditAssessment(assessment.id)}
                                 className="cursor-pointer text-text-muted"

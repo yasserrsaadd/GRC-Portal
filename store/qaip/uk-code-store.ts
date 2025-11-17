@@ -35,11 +35,19 @@ export interface AssessmentData {
   };
 }
 
+export interface PerformanceData {
+  conformance: number;
+  id: string;
+  outcome: string;
+  outcome_description: string;
+}
+
 export interface UKCodeState {
   framework: AssessmentData | null;
   currentAssessment: AssessmentData | null;
   assessmentMode: 'new' | 'edit' | null;
   editingAssessmentId: number | null;
+  performanceData: PerformanceData[] | null;
   isLoadingFramework: boolean;
   isSubmitting: boolean;
   fetchFramework: () => Promise<void>;
@@ -61,6 +69,7 @@ const useUKCodeStore = create<UKCodeState>((set, get) => ({
   currentAssessment: null,
   assessmentMode: null,
   editingAssessmentId: null,
+  performanceData: null,
   isLoadingFramework: false,
   isSubmitting: false,
 
@@ -84,6 +93,7 @@ const useUKCodeStore = create<UKCodeState>((set, get) => ({
       currentAssessment: newAssessment,
       assessmentMode: 'new',
       editingAssessmentId: null,
+      performanceData: null,
     });
   },
 
@@ -91,27 +101,32 @@ const useUKCodeStore = create<UKCodeState>((set, get) => ({
     set({ isLoadingFramework: true });
     try {
       const response = await Requests.QaManagement.getCPAAssessmentById(id);
-
+      const performanceData = response.performance || null;
       const responseData = response.data || response;
 
       const assessmentData: AssessmentData = {
-        assessment: responseData.assessment.map((outcome: any) => ({
-          ...outcome,
-          principles: outcome.principles.map((principle: any) => ({
-            ...principle,
-            evidenceFile: null,
-            evidenceUrl: principle.evidenceUrl || '',
-            // Map evidence array to show file names if they exist
-            evidence: Array.isArray(principle.evidence) ? principle.evidence : [],
-          })),
-        })),
-        metadata: responseData.metadata,
+        assessment: responseData.assessment || [],
+        metadata: responseData.metadata || {},
       };
+
+      // Map the assessment data
+      assessmentData.assessment = assessmentData.assessment.map((outcome: any) => ({
+        ...outcome,
+        principles: outcome.principles.map((principle: any) => ({
+          ...principle,
+          evidenceFile: null,
+          evidenceUrl: principle.evidenceUrl || '',
+          evidence: Array.isArray(principle.evidence) ? principle.evidence : [],
+        })),
+      }));
+
+      console.log('Final Performance Data being set:', performanceData);
 
       set({
         currentAssessment: assessmentData,
         assessmentMode: 'edit',
         editingAssessmentId: id,
+        performanceData: performanceData,
         isLoadingFramework: false,
       });
     } catch (error) {
@@ -154,6 +169,7 @@ const useUKCodeStore = create<UKCodeState>((set, get) => ({
         currentAssessment: null,
         assessmentMode: null,
         editingAssessmentId: null,
+        performanceData: null,
       });
     } catch (error) {
       console.error('Error submitting assessment:', error);
@@ -167,6 +183,7 @@ const useUKCodeStore = create<UKCodeState>((set, get) => ({
       currentAssessment: null,
       assessmentMode: null,
       editingAssessmentId: null,
+      performanceData: null,
     });
   },
 
@@ -178,6 +195,7 @@ const useUKCodeStore = create<UKCodeState>((set, get) => ({
       editingAssessmentId: null,
       isLoadingFramework: false,
       isSubmitting: false,
+      performanceData: null,
     });
   },
 }));
