@@ -35,6 +35,7 @@ interface CacheEntry {
 }
 
 export interface ApiResponse<T = any> {
+  [x: string]: any;
   data: T | null;
   success: boolean;
   message?: string;

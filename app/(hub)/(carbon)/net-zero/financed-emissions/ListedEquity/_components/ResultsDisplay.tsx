@@ -8,11 +8,11 @@ interface ResultsDisplayProps {
 
 const ResultsDisplay = ({ analysisData }: ResultsDisplayProps) => {
   return (
-    <div className="mt-4 flex flex-col gap-4 p-4 bg-primary/10 border border-border rounded-lg">
+    <div className="mt-4 flex flex-col gap-4 p-4 bg-bg-2 border border-border-subtle rounded-lg">
       <h3 className="text-text text-xl font-bold">
         PCAF Portfolio Emissions Results
       </h3>
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 rounded-lg bg-bg-1 border border-border p-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 rounded-lg bg-bg-2 border border-border-subtle p-4">
         <div className="flex flex-col">
           <h3 className="text-text text-lg font-bold">
             Total Financed Emissions
