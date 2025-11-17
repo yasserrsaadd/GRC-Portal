@@ -5,6 +5,7 @@ import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/ca
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
+import type { Initiative } from '@/lib/types';
 import {
   ActivityComponent,
   DocumentsComponent,
@@ -14,7 +15,6 @@ import {
   TeamsBudgetComponent
 } from "../components/InitiativeDetailsTabs";
 import { useStrategyContext } from '../context';
-import type { Initiative } from '../types';
 
 interface TabConfig {
   value: string;

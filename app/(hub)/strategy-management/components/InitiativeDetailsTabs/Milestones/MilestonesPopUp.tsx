@@ -14,7 +14,7 @@ import { format } from 'date-fns';
 import { useState } from 'react';
 import { HiOutlineCalendarDateRange } from 'react-icons/hi2';
 import { IoIosCloseCircleOutline } from 'react-icons/io';
-import { useAIGeneration } from '../../../hooks';
+import { useAIGeneration } from '@/hooks';
 
 interface MilestonesPopUpProps {
   opened: boolean;

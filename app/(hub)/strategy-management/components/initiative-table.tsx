@@ -15,8 +15,8 @@ import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { AiOutlineDownload } from 'react-icons/ai';
 import { GrView } from 'react-icons/gr';
+import type { Initiative, InitiativeStatus } from '@/lib/types';
 import { useStrategyContext } from '../context';
-import type { Initiative, InitiativeStatus } from '../types';
 import AddInitiativePopUp from './AddInitiativePopUp';
 
 // Status color configuration

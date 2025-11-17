@@ -1,7 +1,7 @@
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Card } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
-import type { TeamMember } from '../../types';
+import type { TeamMember } from '@/lib/types';
 
 interface BudgetInfo {
   total: string;

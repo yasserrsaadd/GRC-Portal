@@ -17,8 +17,8 @@ import { Trash2 } from 'lucide-react';
 import { useState } from 'react';
 import { HiOutlineCalendarDateRange } from 'react-icons/hi2';
 import { IoIosCloseCircleOutline } from 'react-icons/io';
-import { useAIGeneration } from '../hooks';
-import type { Milestone } from '../types';
+import type { Milestone } from '@/lib/types';
+import { useAIGeneration } from '@/hooks';
 
 interface AddInitiativePopUpProps {
   opened: boolean;

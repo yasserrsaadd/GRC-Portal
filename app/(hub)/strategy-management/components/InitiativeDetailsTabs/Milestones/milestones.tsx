@@ -8,7 +8,7 @@ import { useAlert } from '@/context/alert-context';
 import Requests from '@/lib/api';
 import { AIIcon } from "@/public/assets/icons";
 import { useState } from "react";
-import type { Milestone } from '../../../types';
+import type { Milestone } from '@/lib/types';
 import MilestonesPopUp from "./MilestonesPopUp";
 
 const INITIAL_MILESTONES: Milestone[] = [

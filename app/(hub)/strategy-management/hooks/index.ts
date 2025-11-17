@@ -1,2 +1,0 @@
-export { useAIGeneration } from './useAIGeneration';
-

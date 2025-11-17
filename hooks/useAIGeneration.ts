@@ -8,7 +8,7 @@
 import { useAlert } from '@/context/alert-context';
 import Requests from '@/lib/api';
 import { useState } from 'react';
-import type { AIGenerationPayload, AIGenerationResponse } from '../types';
+import type { AIGenerationPayload, AIGenerationResponse } from '@/lib/types';
 
 interface UseAIGenerationOptions {
   onSuccess?: (data: any) => void;

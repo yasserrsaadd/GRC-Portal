@@ -1,7 +1,7 @@
 'use client';
 
 import { createContext, ReactNode, useContext, useState } from "react";
-import type { Initiative } from './types';
+import type { Initiative } from '@/lib/types';
 
 interface StrategyContextType {
   activeInitiativeId: number | null;

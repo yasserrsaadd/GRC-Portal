@@ -2,7 +2,7 @@ import { Button } from '@/components/ui/button';
 import { FileIcon } from 'lucide-react';
 import { AiOutlineDownload } from 'react-icons/ai';
 import { GrView } from 'react-icons/gr';
-import type { Document } from '../../types';
+import type { Document } from '@/lib/types';
 
 export default function Documents() {
   const documents: Document[] = [
