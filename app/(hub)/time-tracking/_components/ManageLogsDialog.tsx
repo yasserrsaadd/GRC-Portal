@@ -200,7 +200,7 @@ export default function ManageLogsDialog({
               <Calendar className="h-5 w-5 text-primary" />
               Manage Timesheet Logs
             </DialogTitle>
-            <DialogDescription>
+            <DialogDescription className='text-text-muted'>
               Manage Timesheet Logs for the current week (<strong>{weekDates[0]}</strong> –{' '}
               <strong>{weekDates[6]}</strong>).
             </DialogDescription>
