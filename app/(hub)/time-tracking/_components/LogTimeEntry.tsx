@@ -192,10 +192,7 @@ function LogTimeEntry() {
           <div className="space-y-2">
             <Label className="text-text-muted">Date</Label>
             <Popover>
-              <PopoverTrigger
-                asChild
-                className="border-border hover:bg-transparent text-text-muted"
-              >
+              <PopoverTrigger asChild className="border-border-main text-text-muted">
                 <Button
                   variant="outline"
                   className={cn('bg-transparent w-full justify-start text-left font-normal')}
@@ -204,7 +201,10 @@ function LogTimeEntry() {
                   {format(formData.date, 'PPP')}
                 </Button>
               </PopoverTrigger>
-              <PopoverContent className="w-auto p-0 bg-bg-light border-border-muted " align="start">
+              <PopoverContent
+                className="w-auto p-0 bg-background border-border-muted "
+                align="start"
+              >
                 <Calendar
                   mode="single"
                   selected={formData.date}
@@ -228,7 +228,7 @@ function LogTimeEntry() {
                 setFormData({ ...formData, engagement: e.target.value });
                 setErrors({ ...errors, engagement: '' });
               }}
-              className={`focus-visible:ring-0 border-border text-text-muted ${errors.engagement ? 'border-danger' : ''}`}
+              className={`focus-visible:ring-0 border-border-main text-text-muted ${errors.engagement ? 'border-danger' : ''}`}
             />
             {errors.engagement && <p className="text-sm text-danger">{errors.engagement}</p>}
           </div>
@@ -243,13 +243,13 @@ function LogTimeEntry() {
             <Select value={formData.activity_type} onValueChange={handleActivityTypeChange}>
               <SelectTrigger
                 id="activity_type"
-                className={`w-full border-border  ${errors.activity_type ? 'border-danger' : ''}`}
+                className={`w-full border-border-main text-text-muted ${errors.activity_type ? 'border-danger' : ''}`}
               >
                 <SelectValue placeholder="Select activity type" />
               </SelectTrigger>
-              <SelectContent className="border-border">
+              <SelectContent className="border-border bg-background">
                 {activityTypes.map((type) => (
-                  <SelectItem key={type.id} value={type.id}>
+                  <SelectItem key={type.id} value={type.id} className="cursor-pointer">
                     {type.name}
                   </SelectItem>
                 ))}
@@ -275,7 +275,7 @@ function LogTimeEntry() {
               onChange={(e) => {
                 setFormData({ ...formData, hours_worked: e.target.value });
               }}
-              className="focus-visible:ring-0 border-border text-text-muted"
+              className="focus-visible:ring-0 border-border-main text-text-muted"
             />
           </div>
         </div>
@@ -294,7 +294,7 @@ function LogTimeEntry() {
               setFormData({ ...formData, description: e.target.value });
               setErrors({ ...errors, description: '' });
             }}
-            className={`focus-visible:ring-0 border-border text-text-muted ${errors.description ? 'border-danger' : ''}`}
+            className={`focus-visible:ring-0 border-border-main text-text-muted ${errors.description ? 'border-danger' : ''}`}
           />
           {errors.description && <p className="text-sm text-danger">{errors.description}</p>}
         </div>
@@ -313,7 +313,9 @@ function LogTimeEntry() {
             </DialogTrigger>
             <DialogContent className="bg-bg-light border-border lg:max-w-2xl">
               <DialogHeader>
-                <DialogTitle className="border-b pb-3">Add Custom Activity Type</DialogTitle>
+                <DialogTitle className="border-b border-border pb-3">
+                  Add Custom Activity Type
+                </DialogTitle>
               </DialogHeader>
               <div className="">
                 <div className="space-y-2">

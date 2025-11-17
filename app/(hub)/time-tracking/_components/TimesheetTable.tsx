@@ -294,13 +294,13 @@ function TimesheetTable({ logs, setLogs, users, getUserName, getWeekEnding }: Ti
             placeholder="Filter by team member"
             value={nameFilter}
             onChange={(e) => setNameFilter(e.target.value)}
-            className="w-full focus-visible:ring-2"
+            className="w-full placeholder:text-text-subtle border-border-main focus-visible:ring-2"
           />
           <Input
             placeholder="Filter by engagement"
             value={engagementFilter}
             onChange={(e) => setEngagementFilter(e.target.value)}
-            className="w-full focus-visible:ring-2"
+            className="w-full placeholder:text-text-subtle border-border-main focus-visible:ring-2"
           />
           {/* <input
             type="date"
@@ -313,14 +313,14 @@ function TimesheetTable({ logs, setLogs, users, getUserName, getWeekEnding }: Ti
             type="date"
             value={dateFilter || ''}
             onChange={(e) => setDateFilter(e.target.value || null)}
-            className="text-text-muted"
+            className="text-text-subtle border-border-main"
           />
 
           <Select value={statusFilter} onValueChange={setStatusFilter}>
-            <SelectTrigger className="w-full">
+            <SelectTrigger className="w-full border-border-main">
               <SelectValue placeholder="Filter by status" />
             </SelectTrigger>
-            <SelectContent className="border-border">
+            <SelectContent className="border-border bg-background">
               <SelectItem value="All">All Statuses</SelectItem>
               <SelectItem value="APPROVED">Approved</SelectItem>
               <SelectItem value="PENDING">Pending</SelectItem>
@@ -328,10 +328,10 @@ function TimesheetTable({ logs, setLogs, users, getUserName, getWeekEnding }: Ti
             </SelectContent>
           </Select>
           <Select value={sortOption} onValueChange={setSortOption}>
-            <SelectTrigger className="w-full">
+            <SelectTrigger className="w-full border-border-main">
               <SelectValue placeholder="Sort by" />
             </SelectTrigger>
-            <SelectContent className="border-border">
+            <SelectContent className="border-border bg-background">
               <SelectItem value="Recent">Most Recent</SelectItem>
               <SelectItem value="High to Low">Hours: High to Low</SelectItem>
               <SelectItem value="Low to High">Hours: Low to High</SelectItem>

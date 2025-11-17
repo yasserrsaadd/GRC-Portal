@@ -207,7 +207,7 @@ const SuperAdminView = () => {
                 type="date"
                 value={fromDate}
                 onChange={handleFromDateChange}
-                className="mt-2 text-text-muted"
+                className="mt-2 text-text-muted border-border-main"
               />
             </div>
 
@@ -221,7 +221,7 @@ const SuperAdminView = () => {
                 type="date"
                 value={toDate}
                 onChange={handleToDateChange}
-                className="mt-2 text-text-muted"
+                className="mt-2 text-text-muted border-border-main"
               />
             </div>
 
@@ -237,7 +237,7 @@ const SuperAdminView = () => {
                   value={searchStaff}
                   onChange={(e) => setSearchStaff(e.target.value)}
                   placeholder="Search by name..."
-                  className=""
+                  className="border-border-main placeholder:text-text-muted"
                 />
               </div>
             </div>
@@ -251,7 +251,10 @@ const SuperAdminView = () => {
                 value={sortOrder}
                 onValueChange={(value) => setSortOrder(value as typeof sortOrder)}
               >
-                <SelectTrigger id="sort-hours" className="mt-2 w-full text-text-muted">
+                <SelectTrigger
+                  id="sort-hours"
+                  className="mt-2 w-full border-border-main text-text-muted"
+                >
                   <SelectValue placeholder="Default" />
                 </SelectTrigger>
                 <SelectContent className="border-border">
@@ -309,7 +312,7 @@ const SuperAdminView = () => {
               <div className="overflow-x-auto border border-border rounded-md">
                 <table className="min-w-full divide-y divide-muted">
                   <thead className="bg-active-overlay/40 ">
-                    <tr>
+                    <tr className='border-b border-border'>
                       <th className="px-6 py-3 text-center font-medium text-text-muted">
                         Group (Staff)
                       </th>
@@ -335,7 +338,7 @@ const SuperAdminView = () => {
                       </tr>
                     ) : (
                       filteredAndSortedUsers.map((user) => (
-                        <tr key={user.userId} className="hover:bg-bg-2">
+                        <tr key={user.userId} className="hover:bg-bg-2 border-border">
                           <td className="px-6 py-4 whitespace-nowrap text-center">
                             <div className="text-sm font-medium text-text-muted">
                               {user.userName}
