@@ -111,16 +111,11 @@ function UKCodeStandardsTable() {
     return (
       <div className="flex flex-col items-center justify-center min-h-[400px] space-y-4">
         <div className="text-center space-y-2">
-          <h3 className="text-xl font-semibold text-text-primary">No Active Assessment</h3>
+          <h3 className="text-xl font-semibold text-primary">No Active Assessment</h3>
           <p className="text-text-muted max-w-md">
             Please start a new assessment or select a previous assessment to edit from the Setup
             tab.
           </p>
-        </div>
-        <div className="flex gap-3">
-          <Button variant="outline" onClick={() => window.location.reload()}>
-            Back to Setup
-          </Button>
         </div>
       </div>
     );
@@ -130,7 +125,7 @@ function UKCodeStandardsTable() {
     <div className="w-full space-y-8 mt-8">
       {/* Assessment Mode */}
       <div
-        className={`rounded-lg p-4 border-2 ${
+        className={`rounded-lg p-4 border ${
           assessmentMode === 'edit' ? 'bg-accent border-primary' : 'bg-accent border-primary'
         }`}
       >
@@ -140,7 +135,7 @@ function UKCodeStandardsTable() {
               <FileEdit className="w-5 h-5 " />
               <div>
                 <h3 className="font-semibold">Editing Assessment</h3>
-                <p className="text-sm">{currentAssessment.metadata.title}</p>
+                {/* <p className="text-sm">{currentAssessment.metadata.title}</p> */}
               </div>
             </>
           ) : (

@@ -24,7 +24,7 @@ import { useAlert } from '@/context/alert-context';
 import { RatingType } from '@/lib/types/qaip.types';
 import { cn } from '@/lib/utils';
 import { useGIASAssessmentStore } from '@/store/qaip/GIASAssessmentStore';
-import { Link2, Upload } from 'lucide-react';
+import { FileEdit, FilePlus, Link2, Upload } from 'lucide-react';
 import { useState } from 'react';
 
 const ratingOptions: RatingType[] = [
@@ -45,6 +45,7 @@ export default function GIASStandardsTable() {
     submitAssessment,
     updateExistingAssessment,
     resetAssessment,
+    clearAssessment,
   } = useGIASAssessmentStore();
 
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -209,11 +210,14 @@ export default function GIASStandardsTable() {
 
   if (!data) {
     return (
-      <div className="flex justify-center h-64 items-center text-muted-foreground">
-        <p>
-          No assessment loaded. Please go to setup to start a new assessment or select previous one
-          to edit.
-        </p>
+      <div className="flex flex-col items-center justify-center min-h-[400px] space-y-4">
+        <div className="text-center space-y-2">
+          <h3 className="text-xl font-semibold text-primary">No Active Assessment</h3>
+          <p className="text-text-muted max-w-md">
+            Please start a new assessment or select a previous assessment to edit from the Setup
+            tab.
+          </p>
+        </div>
       </div>
     );
   }
@@ -222,12 +226,41 @@ export default function GIASStandardsTable() {
     <div className="w-full space-y-12 mt-8 ">
       {/* Show assessment mode indicator */}
       {assessmentMode && (
-        <div className="bg-primary/10 border border-primary rounded-md p-4 mb-6">
-          <p className="text-primary font-medium">
-            {assessmentMode === 'edit' ? 'Editing Existing Assessment' : 'New Assessment'}
-          </p>
+        <div className="bg-accent border border-primary rounded-md p-4 mb-6 flex gap-3 items-center text-primary">
+          {assessmentMode === 'edit' ? (
+            <>
+              <FileEdit className="w-5 h-5 " />
+              <div>
+                <h3 className="font-semibold">Editing Assessment</h3>
+              </div>
+            </>
+          ) : (
+            <>
+              <FilePlus className="w-5 h-5 text-primary" />
+              <div className="text-primary">
+                <h3 className="font-semibold">Creating New Assessment</h3>
+              </div>
+            </>
+          )}
         </div>
       )}
+
+      <div className="flex justify-end items-center gap-3">
+        <Button
+          onClick={handleSubmit}
+          disabled={isSubmitting}
+          className="min-w-[160px] dark:text-white"
+        >
+          {isSubmitting ? (
+            <>
+              <Spinner className="mr-2 size-4" />
+              {assessmentMode === 'edit' ? 'Updating...' : 'Submitting...'}
+            </>
+          ) : (
+            <>{assessmentMode === 'edit' ? 'Update Assessment' : 'Submit Assessment'}</>
+          )}
+        </Button>
+      </div>
 
       {data.assessment.map((domain) => {
         const isDomainI = domain.id === '1';
@@ -523,7 +556,15 @@ export default function GIASStandardsTable() {
       })}
 
       {/* submit */}
-      <div className="flex justify-end">
+      <div className="flex gap-3 justify-end">
+        <Button
+          variant="outline"
+          onClick={clearAssessment}
+          disabled={isSubmitting}
+          className="border-primary text-primary hover:text-primary"
+        >
+          Cancel
+        </Button>
         <Button
           onClick={handleSubmit}
           disabled={isSubmitting}
