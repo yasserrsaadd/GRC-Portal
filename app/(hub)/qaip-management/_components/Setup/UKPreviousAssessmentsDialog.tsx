@@ -1,11 +1,17 @@
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
 import { Spinner } from '@/components/ui/spinner';
 import { useAlert } from '@/context/alert-context';
 import Requests from '@/lib/api';
 
 import useUKCodeStore from '@/store/qaip/uk-code-store';
-import { Download, Edit, Eye } from 'lucide-react';
+import { Download, Edit, Eye, MoreVertical } from 'lucide-react';
 import { useEffect, useState } from 'react';
 
 interface Assessment {
@@ -93,24 +99,37 @@ function UKPreviousAssessmentsDialog({
 
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
-    return date.toLocaleDateString('en-GB', {
-      day: '2-digit',
-      month: '2-digit',
-      year: 'numeric',
-    });
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
+  };
+
+  const getQuarter = (dateString: string) => {
+    const date = new Date(dateString);
+    const month = date.getMonth() + 1;
+    const quarter = Math.ceil(month / 3);
+    return quarter;
+  };
+
+  const formatAssessmentName = (dateString: string) => {
+    const date = new Date(dateString);
+    const quarter = getQuarter(dateString);
+    const year = date.getFullYear();
+    return `Q${quarter} ${year} UK Code of Practice Assessment`;
   };
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-[90%] lg:max-w-5xl max-h-[80vh] overflow-auto bg-bg-light border-border-muted">
         <DialogHeader>
-          <DialogTitle className="text-2xl text-start font-semibold">
+          <DialogTitle className="text-2xl text-start font-semibold text-text-muted border-b pb-4 border-border">
             Previous Assessments
           </DialogTitle>
         </DialogHeader>
         {isLoading ? (
           <div className="flex items-center justify-center py-12">
-            <Spinner />
+            <Spinner className="size-8 text-primary" />
           </div>
         ) : (
           <div className="mt-4">
@@ -120,13 +139,13 @@ function UKPreviousAssessmentsDialog({
                   <tr className="border-b border-border-muted">
                     <th className="text-center py-3 px-4 font-semibold text-secondery">Date</th>
                     <th className="text-center py-3 px-4 font-semibold text-secondery">Name</th>
-                    <th className="text-center py-3 px-4 font-semibold text-secondery">Edit</th>
                     <th className="text-center py-3 px-4 font-semibold text-secondery">
                       View Report
                     </th>
                     <th className="text-center py-3 px-4 font-semibold text-secondery">
                       Download Report
                     </th>
+                    <th className="text-center py-3 px-4 font-semibold text-secondery">Actions</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -134,23 +153,13 @@ function UKPreviousAssessmentsDialog({
                     assessments.map((assessment) => (
                       <tr
                         key={assessment.id}
-                        className="border-b border-border-subtle transition-colors hover:bg-bg-3"
+                        className="border-b border-border-subtle transition-colors hover:bg-bg-3 text-text-muted"
                       >
                         <td className="py-3 px-4 text-secondery text-center">
                           {formatDate(assessment.created_at)}
                         </td>
                         <td className="py-3 px-4 text-secondery text-center">
-                          {assessment.name || `Assessment #${assessment.id}`}
-                        </td>
-                        <td className="py-3 px-4 text-center">
-                          <Button
-                            variant="outline"
-                            onClick={() => handleEditAssessment(assessment.id)}
-                            className="inline-flex items-center gap-2 px-4 py-2 border-primary text-primary hover:text-primary"
-                          >
-                            <Edit size={16} />
-                            Edit
-                          </Button>
+                          {assessment.name || formatAssessmentName(assessment.created_at)}
                         </td>
                         <td className="py-3 px-4 text-center">
                           <Button
@@ -168,8 +177,27 @@ function UKPreviousAssessmentsDialog({
                             className="inline-flex items-center gap-2 px-4 py-2 dark:text-white"
                           >
                             <Download size={16} />
-                            Download report
+                            Download
                           </Button>
+                        </td>
+                        <td className="py-3 px-4 text-center">
+                          <DropdownMenu>
+                            <DropdownMenuTrigger asChild>
+                              <Button variant="ghost" className="h-8 w-8 p-0">
+                                <span className="sr-only">Open menu</span>
+                                <MoreVertical className="h-4 w-4" />
+                              </Button>
+                            </DropdownMenuTrigger>
+                            <DropdownMenuContent align="end" className='bg-background'>
+                              <DropdownMenuItem
+                                onClick={() => handleEditAssessment(assessment.id)}
+                                className="cursor-pointer text-text-muted"
+                              >
+                                <Edit className="mr-2 h-4 w-4" />
+                                Edit
+                              </DropdownMenuItem>
+                            </DropdownMenuContent>
+                          </DropdownMenu>
                         </td>
                       </tr>
                     ))

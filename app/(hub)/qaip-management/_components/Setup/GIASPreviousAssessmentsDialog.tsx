@@ -110,7 +110,7 @@ function GIASPreviousAssessmentsDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-[90%] md:max-w-3xl lg:max-w-5xl max-h-[80vh] overflow-auto bg-bg-light border-border-muted">
         <DialogHeader>
-          <DialogTitle className="text-2xl text-start font-semibold">
+          <DialogTitle className="text-2xl text-start font-semibold border-b pb-4 border-border text-text-muted">
             Previous Assessments
           </DialogTitle>
         </DialogHeader>
