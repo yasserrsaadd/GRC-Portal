@@ -1,9 +1,6 @@
 
 
 "use client";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { useEffect, useState } from "react";
-import { Controller, FormProvider, useForm } from "react-hook-form";
 import FileDropzone from "@/components/dragDrop/drag-drop-component";
 import GlobalSelect from "@/components/globalSelect/GlobalSelect";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -12,9 +9,13 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { useAlert } from "@/context/alert-context";
+import { useEvaluationLookups } from "@/hooks/useEvaluationLookups";
 import { ControlledSelect } from "@/hooks/useFormAdapters";
 import Requests from "@/lib/api";
 import { ControlFrequency, ControlType, EffectivenessEnum, type EvaluationFormValues, evaluationSchema, IMPLEMENTATION_STATUS_OPTIONS, TestingApproach } from "@/schemas/audit-system/evaluationSchema";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useState } from "react";
+import { Controller, FormProvider, useForm } from "react-hook-form";
 import Heading from "../common/Heading";
 import FormActions from "./FormActions";
 import LinkedRisksComponent from "./linkedRisks";
@@ -37,9 +38,8 @@ const FREQUENCY_OPTIONS = [
 
 export default function ControlsEvaluationForm() {
   const { addAlert } = useAlert();
-  
-  const [strategies, setStrategies] = useState<{ value: string; label: string }[]>([]);
-  const [usersOptions, setUsersOptions] = useState<{ value: string; label: string }[]>([]);
+
+  const { strategies, usersOptions, loading, error } = useEvaluationLookups();
 
   const handleControlTypeChange = (type: string, checked: boolean) => {
     const currentTypes = watch("control_types") || [];
@@ -153,64 +153,6 @@ export default function ControlsEvaluationForm() {
     setFormKey((prev) => prev + 1);
   };
 
-  useEffect(() => {
-    let isMounted = true;
-
-    async function getStrategies() {
-      try {
-        const response = await Requests.S3.getMitigationStrategyTypes();
-
-        if (isMounted) {
-          setStrategies(
-            response.map((strategy: {_id: string; name: string}) => ({
-              value: strategy._id,
-              label: strategy.name,
-            }))
-          );
-        }
-      } catch (error) {
-        if (isMounted) {
-          console.error("❌ Error fetching strategies:", error);
-        }
-      }
-    }
-
-    getStrategies();
-
-    return () => {
-      isMounted = false;
-    };
-  }, []);
-
-  // لما تيجي الـ API بتاعة الـ Users، استخدم ده:
-  useEffect(() => {
-    let isMounted = true;
-  
-    async function getUsers() {
-      try {
-        const response = await Requests.Audit.getUsers() as { id: string; name: string }[];
-        if (isMounted) {
-          setUsersOptions(
-            response.map((user) => ({
-              value: user.id.toString(),
-              label: user.name,
-            }))
-          );
-        }
-      } catch (error) {
-        if (isMounted) {
-          console.error("❌ Error fetching users:", error);
-        }
-      }
-    }
-  
-    getUsers();
-  
-    return () => {
-      isMounted = false;
-    };
-  }, []);
-
   return (
     <FormProvider {...methods}>
     <form
@@ -226,7 +168,7 @@ export default function ControlsEvaluationForm() {
             <Input placeholder="Auto" value="auto" disabled />
         </FormField>
 
-        <FormField label="Mitigation Strategy" error={errors.mitigation_strategy_id?.message}>
+        <FormField label="Mitigation Strategy" error={errors.mitigation_strategy_id?.message || error.strategies}>
           <Controller
             name="mitigation_strategy_id"
             control={control}
@@ -236,6 +178,8 @@ export default function ControlsEvaluationForm() {
                   items={strategies.map(opt => ({ itemName: opt.label, value: opt.value }))}
                   value={field.value}
                   onChange={field.onChange}
+                  loading={loading.strategies}
+                  disabled={loading.strategies}
                 />
             )}
           />
@@ -255,7 +199,7 @@ export default function ControlsEvaluationForm() {
           />
         </FormField>
 
-        <FormField label="Control Owner">
+        <FormField label="Control Owner" error={errors.controlOwner?.message || error.users}>
           <Controller
             name="controlOwner"
             control={control}
@@ -264,6 +208,8 @@ export default function ControlsEvaluationForm() {
               field={field}
               placeholder="Select control owner"
               options={usersOptions}
+              loading={loading.users}
+              disabled={loading.users}
             />)}
           />
         </FormField>
