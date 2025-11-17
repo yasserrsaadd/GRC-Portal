@@ -1,33 +1,47 @@
 import * as XLSX from 'xlsx';
 import type { AuditEntity } from './types';
 
-export function exportToExcel(data: AuditEntity[], filename: string = 'Audit_Universe_Export') {
-  // Transform data for Excel
-  const excelData = data.map((item) => ({
-    'ID': item.id,
-    'Entity': item.entity,
-    'Process': item.process,
-    'Business Unit': item.businessUnit,
-    'Location': item.location,
-    'Department': item.department || 'N/A',
-    'Linked Risks': item.linkedRisks.join(', '),
-    'Risk Level': item.riskLevel,
-    'Last Audit': item.lastAudit,
-    'Next Due': item.nextDue,
-    'Coverage Status': item.coverageStatus,
-  }));
+interface ConfigField {
+  id: string;
+  name: string;
+  enabled: boolean;
+}
+
+export function exportToExcel(
+  data: AuditEntity[], 
+  configFields: ConfigField[], 
+  filename: string = 'Audit_Universe_Export'
+) {
+  // Transform data for Excel dynamically based on configFields
+  const excelData = data.map((item) => {
+    const row: Record<string, any> = {
+      'Entity ID': item.entityId,
+      'Auditable Entity': item.entity,
+    };
+
+    // Add dynamic configured fields
+    configFields.forEach(field => {
+      row[field.name] = item.configuredFields?.[field.name] || 'N/A';
+    });
+
+    // Add remaining static fields
+    row['Linked Risks'] = item.linkedRisks.join(', ');
+    row['Risk Level'] = item.riskLevel;
+    row['Last Audit'] = item.lastAudit;
+    row['Next Due'] = item.nextDue;
+    row['Coverage Status'] = item.coverageStatus;
+
+    return row;
+  });
 
   // Create worksheet
   const worksheet = XLSX.utils.json_to_sheet(excelData);
 
-  // Set column widths
+  // Calculate column widths dynamically
   const columnWidths = [
-    { wch: 10 },  // ID
-    { wch: 30 },  // Entity
-    { wch: 20 },  // Process
-    { wch: 20 },  // Business Unit
-    { wch: 20 },  // Location
-    { wch: 20 },  // Department
+    { wch: 12 },  // Entity ID
+    { wch: 30 },  // Auditable Entity
+    ...configFields.map(() => ({ wch: 20 })), // Dynamic fields
     { wch: 40 },  // Linked Risks
     { wch: 12 },  // Risk Level
     { wch: 15 },  // Last Audit

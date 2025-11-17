@@ -134,14 +134,14 @@ export default function MetricSearch({
         </DropdownMenu>
 
         {/* Filter Toggle Button */}
-        <Button
+        {/* <Button
           variant={showFilters ? "default" : "outline"}
           onClick={() => setShowFilters(!showFilters)}
           className="gap-2"
         >
           <SlidersHorizontal className="h-4 w-4" />
           Filter
-        </Button>
+        </Button> */}
       </div>
 
       {/* Active Filters Summary */}

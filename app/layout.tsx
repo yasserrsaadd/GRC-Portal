@@ -6,19 +6,15 @@ import { AuthProvider } from '@/context';
 import { AlertProvider } from '@/context/alert-context';
 import '@/styles/globals.css';
 import type { Metadata } from 'next';
-import { Geist, Geist_Mono } from 'next/font/google';
+import { Inter } from 'next/font/google';
 import NextTopLoader from 'nextjs-toploader';
 import type React from 'react';
 
 
-const geistSans = Geist({
-  variable: '--font-geist-sans',
+const inter = Inter({
+  variable: '--font-inter',
   subsets: ['latin'],
-});
-
-const geistMono = Geist_Mono({
-  variable: '--font-geist-mono',
-  subsets: ['latin'],
+  weight: ['100', '200', '300', '400', '500', '600', '700', '800', '900'],
 });
 
 type Props = {
@@ -65,7 +61,7 @@ export default function layout({ children }: Props) {
         <link rel="apple-touch-icon" href="/favicon-96x96.png" />
       </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen bg-bg font-sans`}
+        className={`${inter.variable} antialiased min-h-screen bg-bg font-sans`}
       >
         <NextTopLoader
           color="#36999b"

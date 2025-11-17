@@ -15,7 +15,7 @@ const dataFoundationModules = [
     title: "Data Validation",
     subtitle: "Quality engine",
     icon: <TbCopyCheckFilled />,
-    link: "#",
+    link: "/data-foundation/data-validation/general-data-quality",
   },
 ];
 

@@ -1,14 +1,14 @@
 "use client";
 
-import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import Requests from "@/lib/api/index";
+import { useState } from "react";
 
+import { LargeBorrower, LargeBorrowerCard } from "./_components/LargeBorrowerCard";
 import PortfolioSummary from "./_components/PortfolioSummary";
-import { SectorCard, Sector } from "./_components/SectorCard";
-import { LargeBorrowerCard, LargeBorrower } from "./_components/LargeBorrowerCard";
 import { ResultsDisplay } from "./_components/ResultsDisplay";
 import { SectorButtons } from "./_components/SectorButtons";
+import { Sector, SectorCard } from "./_components/SectorCard";
 import { AnalysisData } from "./_components/types";
 
 const BusinessLoansView = () => {
@@ -222,7 +222,7 @@ const BusinessLoansView = () => {
         avgDataQuality={analysisData?.avgDataQuality}
       />
 
-      <div className="flex flex-col gap-4 p-4 border border-border-muted rounded-lg bg-bg-2">
+      <div className="flex flex-col gap-4 p-4 border border-border-muted rounded-lg bg-background">
         <div>
           <h3 className="text-xl font-bold text-text">Loan Portfolio by Sector</h3>
           <p className="text-text-muted text-sm">
@@ -253,7 +253,7 @@ const BusinessLoansView = () => {
 
       <SectorButtons onAddSector={addSector} />
 
-      <div className="flex flex-col gap-4 p-4 border border-border-muted rounded-lg bg-bg-2">
+      <div className="flex flex-col gap-4 p-4 border border-border-muted rounded-lg bg-background">
         <div>
           <h3 className="text-xl font-bold text-text">Large Borrowers (Optional)</h3>
           <p className="text-text-muted text-sm">

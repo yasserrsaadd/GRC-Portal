@@ -4,7 +4,7 @@
  */
 export const MODULE_URLS = {
   // Dashboard
-  DASHBOARD: '/dashboard/notifications',
+  DASHBOARD: '/dashboard',
   INTELLIGENCE_HUB: '/intelligence-hub',
 
   // Carbon / Emissions
@@ -22,6 +22,7 @@ export const MODULE_URLS = {
   SUSTAINABLE_SUPPLY_CHAIN: '/grc/sustainable-supply-chain',
   QAIP_MANAGEMENT: '/qaip-management',
   TIME_TRACKING: '/time-tracking',
+  STRATEGY_MANAGEMENT: '/strategy-management',
 
   // Insights & Reporting
   SUSTAIN_360: '/Insights-Insights-reporting/greensight',

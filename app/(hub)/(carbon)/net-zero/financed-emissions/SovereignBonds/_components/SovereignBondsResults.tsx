@@ -30,12 +30,12 @@ const SovereignBondsResults: React.FC<SovereignBondsResultsProps> = ({
   const { summary, country_breakdown } = results;
 
   return (
-    <div className="flex flex-col gap-4 rounded-[10px] bg-bg-2 p-4 border border-border-muted">
+    <div className="flex flex-col gap-4 rounded-[10px] bg-background p-4 border border-border-muted">
       <h2 className="text-2xl text-text font-bold">
         PCAF Sovereign Bonds Results
       </h2>
       <div>
-        <div className="flex justify-between divide-x divide-border-muted gap-4 rounded-lg bg-bg-2 border border-border-muted">
+        <div className="flex justify-between divide-x divide-border-muted gap-4 rounded-lg bg-background border border-border-muted">
           <div className="flex-1 p-4 flex flex-col">
             <h3 className="text-text text-lg font-bold">
               Total Financed Emissions
@@ -71,7 +71,7 @@ const SovereignBondsResults: React.FC<SovereignBondsResultsProps> = ({
           </div>
         </div>
       </div>
-      <div className="flex flex-col gap-4 rounded-[10px] bg-bg-2 p-4 border border-border-muted">
+      <div className="flex flex-col gap-4 rounded-[10px] bg-background p-4 border border-border-muted">
         <h3 className="text-xl font-bold text-text">
           Country Breakdown
         </h3>
@@ -100,11 +100,10 @@ const SovereignBondsResults: React.FC<SovereignBondsResultsProps> = ({
               {country_breakdown.map((country, index) => (
                 <tr
                   key={country.country_code}
-                  className={`bg-bg-2 ${
-                    index !== country_breakdown.length - 1
+                  className={`bg-background ${index !== country_breakdown.length - 1
                       ? "border-b border-border"
                       : ""
-                  }`}
+                    }`}
                 >
                   <td className="p-4 text-text font-bold border-r border-border">
                     {country.country_name}

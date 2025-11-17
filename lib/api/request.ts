@@ -93,7 +93,6 @@ function getInstance(
   const originalMethod = descriptor.value;
   
   descriptor.value = async function(...args: any[]) {
-    console.log(envConfig.GATEWAY_URL);
     const config = {
       baseURL: envConfig.GATEWAY_URL || '',
       cacheEnabled: true,
@@ -125,6 +124,7 @@ export class Request {
     Request.axiosInstance = axios.create({
       baseURL: config.baseURL,
       timeout: config.timeout || 30000,
+      // withCredentials: true,
     });
     Request.setupInterceptors();
   }

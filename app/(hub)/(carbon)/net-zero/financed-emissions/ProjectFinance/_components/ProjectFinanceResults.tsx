@@ -130,7 +130,7 @@ const ProjectFinanceResults: React.FC<ProjectFinanceResultsProps> = ({ projectDa
       </div>
 
       {/* Category Breakdown */}
-      <div className="flex flex-col gap-4 rounded-[10px] bg-bg-2 p-4 border border-border-muted">
+      <div className="flex flex-col gap-4 rounded-[10px] bg-background p-4 border border-border-muted">
         <h3 className="text-xl font-bold text-text">Category Breakdown</h3>
         <div className="rounded-md border border-border overflow-hidden">
           <table className="w-full border-border-muted">
@@ -151,11 +151,10 @@ const ProjectFinanceResults: React.FC<ProjectFinanceResultsProps> = ({ projectDa
               {Object.keys(breakdown_by_category).map((category, index) => (
                 <tr
                   key={category}
-                  className={`bg-bg-2 hover:bg-bg-3 ${
-                    index !== Object.keys(breakdown_by_category).length - 1
+                  className={`bg-background hover:bg-bg-3 ${index !== Object.keys(breakdown_by_category).length - 1
                       ? "border-b border-border"
                       : ""
-                  }`}
+                    }`}
                 >
                   <td className="p-4 text-text font-bold border-r border-border">
                     {getCategoryLabel(category)}
@@ -179,7 +178,7 @@ const ProjectFinanceResults: React.FC<ProjectFinanceResultsProps> = ({ projectDa
 
       {/* Large Projects Breakdown */}
       {breakdown_by_project?.length > 0 && (
-        <div className="flex flex-col gap-4 rounded-[10px] bg-bg-2 p-4 border border-border-muted">
+        <div className="flex flex-col gap-4 rounded-[10px] bg-background p-4 border border-border-muted">
           <h3 className="text-xl font-bold text-text">
             Large Projects Breakdown
           </h3>
@@ -205,11 +204,10 @@ const ProjectFinanceResults: React.FC<ProjectFinanceResultsProps> = ({ projectDa
                 {breakdown_by_project.map((project, index) => (
                   <tr
                     key={project.project_id}
-                    className={`bg-bg-1 hover:bg-bg-3 ${
-                      index !== breakdown_by_project.length - 1
+                    className={`bg-bg-1 hover:bg-bg-3 ${index !== breakdown_by_project.length - 1
                         ? "border-b border-border"
                         : ""
-                    }`}
+                      }`}
                   >
                     <td className="p-4 text-text font-bold border-r border-border">
                       {project.project_name}

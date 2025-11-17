@@ -12,7 +12,7 @@ import {
 } from "@/public/assets/ImageSVG";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-// import AutoLoansView from "@/app/(carbon)/net-zero/financed-emissions/AutoLoans/page";
+import AutoLoansView from "@/app/(hub)/(carbon)/net-zero/financed-emissions/auto-loans/page";
 import BusinessLoansView from "@/app/(hub)/(carbon)/net-zero/financed-emissions/BusinessLoans/page";
 import ListedEquityView from "@/app/(hub)/(carbon)/net-zero/financed-emissions/ListedEquity/page";
 // import ProfileAnalysisView from "@/app/(hub)/(carbon)/net-zero/financed-emissions/ProfileAnalysis/page";
@@ -155,13 +155,13 @@ const FinancedEmissionsView = () => {
             <ProjectFinanceView />
           </TabsContent>
 
-           <TabsContent value="SovereignBonds">
+          <TabsContent value="SovereignBonds">
             <SovereignBondsView />
           </TabsContent>
-{/*
+
           <TabsContent value="AutoLoans">
             <AutoLoansView />
-          </TabsContent> */}
+          </TabsContent>
         </Tabs>
       </div>
     </div>

@@ -1,5 +1,7 @@
 "use client";
 
+import { useRouter } from "next/navigation";
+import React from "react";
 import { cn } from "@/lib/utils";
 import {
   ESGClipboardIcon,
@@ -8,8 +10,6 @@ import {
   ESGShieldIcon,
   ESGTaskIcon,
 } from "@/public/assets/icons";
-import { useRouter } from "next/navigation";
-import React from "react";
 
 export interface Tab {
   id: string;
@@ -72,7 +72,7 @@ const TabsNavigation: React.FC<TabsNavigationProps> = ({ activeTab, onTabChange 
   return (
     <div className="w-full">
       <div
-        className="flex flex-wrap gap-4 justify-center items-center"
+        className="flex overflow-x-auto  gap-4 justify-center items-center"
         role="tablist"
         aria-label="Integrated Risk Management Tabs"
       >
@@ -92,7 +92,7 @@ const TabsNavigation: React.FC<TabsNavigationProps> = ({ activeTab, onTabChange 
               className={cn(
                 "flex items-center gap-3 px-4 sm:px-6 py-4 whitespace-nowrap transition-all duration-200 hover:bg-[#F3F4F6] dark:hover:bg-gray-800 hover:rounded-lg min-w-fit ",
                 activeTab === tab.id
-                  ? "text-[#07838f]"
+                  ? "text-primary"
                   : "border-transparent text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white"
               )}
             >

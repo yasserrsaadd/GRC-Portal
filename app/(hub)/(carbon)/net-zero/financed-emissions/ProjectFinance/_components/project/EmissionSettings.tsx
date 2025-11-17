@@ -1,5 +1,6 @@
 "use client";
 
+import { Label } from "@/components/ui/label";
 import {
   Select,
   SelectContent,
@@ -7,7 +8,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Label } from "@/components/ui/label";
 
 interface EmissionSettingsProps {
   onChange: (data: { [key: string]: string | null }) => void;
@@ -31,23 +31,23 @@ const EmissionSettings: React.FC<EmissionSettingsProps> = ({ onChange }) => {
   };
 
   return (
-    <div className="bg-bg-2 border border-border-muted p-4 rounded-lg">
+    <div className="bg-background border border-border-muted p-4 rounded-lg">
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
         <div className="space-y-2">
           <Label htmlFor="region">
             Region <span className="text-danger">*</span>
           </Label>
           <Select onValueChange={(value) => handleChange("region", value)}>
-            <SelectTrigger 
+            <SelectTrigger
               id="region"
-              className="w-full bg-bg-2 border-border"
+              className="w-full bg-background border-border"
             >
               <SelectValue placeholder="Select a region" />
             </SelectTrigger>
-            <SelectContent className="bg-bg-2 border-border">
+            <SelectContent className="bg-background border-border">
               {selectOptions.regionsOptions.map((option) => (
-                <SelectItem 
-                  key={option} 
+                <SelectItem
+                  key={option}
                   value={option}
                 >
                   {option}
@@ -62,16 +62,16 @@ const EmissionSettings: React.FC<EmissionSettingsProps> = ({ onChange }) => {
             Project Phase <span className="text-danger">*</span>
           </Label>
           <Select onValueChange={(value) => handleChange("phase", value)}>
-            <SelectTrigger 
+            <SelectTrigger
               id="phase"
-              className="w-full bg-bg-2 border-border"
+              className="w-full bg-background border-border"
             >
               <SelectValue placeholder="Select an option" />
             </SelectTrigger>
-            <SelectContent className="bg-bg-2 border-border">
+            <SelectContent className="bg-background border-border">
               {selectOptions.phaseOptions.map((option) => (
-                <SelectItem 
-                  key={option} 
+                <SelectItem
+                  key={option}
                   value={option}
                   className="capitalize"
                 >
@@ -87,16 +87,16 @@ const EmissionSettings: React.FC<EmissionSettingsProps> = ({ onChange }) => {
             Reporting Year <span className="text-danger">*</span>
           </Label>
           <Select onValueChange={(value) => handleChange("reportingYear", value)}>
-            <SelectTrigger 
+            <SelectTrigger
               id="reportingYear"
-              className="w-full bg-bg-2 border-border"
+              className="w-full bg-background border-border"
             >
               <SelectValue placeholder="Select an option" />
             </SelectTrigger>
-            <SelectContent className="bg-bg-2 border-border">
+            <SelectContent className="bg-background border-border">
               {selectOptions.reportingYearOptions.map((option) => (
-                <SelectItem 
-                  key={option} 
+                <SelectItem
+                  key={option}
                   value={option}
                 >
                   {option}

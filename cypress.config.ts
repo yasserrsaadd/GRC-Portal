@@ -1,28 +1,24 @@
-
 import { defineConfig } from "cypress";
 import dotenv from "dotenv";
 
-dotenv.config(); // loads variables from .env
-
+dotenv.config(); // always load .env
 
 function getEnv(key: string): string {
   const value = process.env[key];
   if (!value) {
-    throw new Error(`Environment variable ${key} is not set!`);
+    console.warn(`⚠️ Warning: ${key} is not set. Make sure it's defined in .env or Bitbucket environment variables.`);
   }
-  return value;
+  return value || "";
 }
 
 export default defineConfig({
   e2e: {
-    baseUrl: getEnv("LOCAL_URL"), // For Local URL
-    // baseUrl: getEnv("STAGING_URL"), // For Staging URL
+    baseUrl: getEnv("STAGING_URL"),
     env: {
       E2E_EMAIL: getEnv("E2E_EMAIL"),
-      E2E_PASSWORD: getEnv("E2E_PASSWORD")
+      E2E_PASSWORD: getEnv("E2E_PASSWORD"),
     },
     setupNodeEvents(on, config) {
-      // Add plugins or event listeners here if needed
       return config;
     },
   },

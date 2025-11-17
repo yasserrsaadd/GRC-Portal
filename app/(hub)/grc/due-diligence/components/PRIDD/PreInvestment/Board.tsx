@@ -1,4 +1,5 @@
-import { FaPlus } from 'react-icons/fa';
+'use client';
+
 import { Button } from '@/components/common';
 import {
   Dialog,
@@ -8,6 +9,7 @@ import {
   DialogTrigger,
 } from '@/components/ui/dialog';
 import { BOARD_DATA, SCREENING_CARDS } from '@/data/DueDiligence';
+import { FaPlus } from 'react-icons/fa';
 import BoardCard from './BoardCard';
 import NewScreeningForm from './NewScreeningForm';
 import ScreeningCard from './ScreeningCard';

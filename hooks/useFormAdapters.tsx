@@ -1,10 +1,10 @@
 "use client";
-import React from "react";
-import type { ControllerRenderProps } from "react-hook-form";
 import DatePicker from "@/app/(hub)/grc/integrated-risk/audit/components/evaluation/DatePicker";
 import { FileUpload } from "@/app/(hub)/grc/integrated-risk/audit/components/evaluation/FileUpload";
 import type { SelectFieldProps } from "@/app/(hub)/grc/integrated-risk/audit/components/evaluation/SelectField";
 import SelectField from "@/app/(hub)/grc/integrated-risk/audit/components/evaluation/SelectField";
+import React from "react";
+import type { ControllerRenderProps } from "react-hook-form";
 
 // Controlled Select
 export const ControlledSelect = React.memo(
@@ -14,6 +14,7 @@ export const ControlledSelect = React.memo(
   }: { field: ControllerRenderProps<any, any> } & Omit<SelectFieldProps, "onChange" | "defaultValue">) => (
     <SelectField
       {...props}
+      value={field.value || ""}
       onChange={(val: string) => field.onChange(val)}
     />
   )

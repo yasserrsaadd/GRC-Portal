@@ -1,5 +1,3 @@
-import type React from "react";
-import { useState } from "react";
 import {
   Dialog,
   DialogClose,
@@ -8,6 +6,8 @@ import {
   DialogHeader,
   DialogTitle
 } from "@/components/ui/dialog";
+import type React from "react";
+import { useState } from "react";
 import { Button } from "./common";
 
 export function SimpleModal({
@@ -32,7 +32,7 @@ export function SimpleModal({
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <Button
-        className={`${className ? className: ''} ${aiDesign ? 'py-2 text-white bg-gradient-to-r from-[#2C5A8C] via-[#1C889C] to-[#13B1A8] hover:bg-[#e6f3f4] hover:text-white rounded-lg lg:min-w-[130px] flex justify-center items-center border-0' : ''} hover:bg-primary/10`}
+        className={`${className ? className: ''} ${aiDesign ? 'py-2 text-white bg-gradient-to-r from-[#2C5A8C] via-[#1C889C] to-[#13B1A8] hover:bg-[#e6f3f4] hover:text-white rounded-lg lg:min-w-[130px] flex justify-center items-center border-0' : ''} hover:bg-primary/10 flex gap-2`}
         onClick={() => setOpen(true)}
       >
        {leftIcon} {buttonName}

@@ -1,6 +1,5 @@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import Guide from '../common/Guide';
-import { Trigger_Style } from '../common/QAStyles';
 import GIASStandardsTable from './GIASStandardsTable';
 import ProgressBar from './ProgressBar';
 import StandardsBoard from './StandardsBoard';
@@ -16,18 +15,24 @@ interface StandardsProps {
 
 function Standards({ activeTab = 'gias', onTabChange }: StandardsProps) {
   return (
-    <div className="bg-bg-light p-4 border border-border-muted rounded-md">
+    <div className="bg-bg-light p-4 border border-border rounded-md">
       <Guide title="Conformance Assessment" />
       <Tabs
         value={activeTab}
         onValueChange={(value) => onTabChange?.(value as StandardsTabType)}
         className="w-full mt-5"
       >
-        <TabsList className="grid h-full w-full gap-5 grid-cols-2 border border-border-muted p-2">
-          <TabsTrigger value="gias" className={Trigger_Style}>
+        <TabsList className="grid h-full w-full gap-5 grid-cols-2 border border-border bg-bg-light p-2">
+          <TabsTrigger
+            value="gias"
+            className="border-border data-[state=active]:border-primary data-[state=active]:shadow-none data-[state=active]:bg-accent data-[state=active]:dark:text-primary data-[state=active]:dark:border-primary text-xl"
+          >
             GIAS Assessment
           </TabsTrigger>
-          <TabsTrigger value="uk-code" className={Trigger_Style}>
+          <TabsTrigger
+            value="uk-code"
+            className="border-border data-[state=active]:border-primary data-[state=active]:shadow-none data-[state=active]:bg-accent data-[state=active]:dark:text-primary data-[state=active]:dark:border-primary text-xl"
+          >
             UK Code of Practice Assessment
           </TabsTrigger>
         </TabsList>

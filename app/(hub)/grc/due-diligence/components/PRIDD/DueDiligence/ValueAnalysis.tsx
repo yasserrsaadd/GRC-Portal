@@ -1,3 +1,5 @@
+'use client';
+
 import AiValueBoard from './AiValueBoard';
 import ValCreationAnalysis from './ValCreationAnalysis';
 

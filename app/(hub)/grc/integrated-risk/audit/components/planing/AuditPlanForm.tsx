@@ -1,9 +1,11 @@
 // components/AuditPlanForm.tsx
 "use client";
 
+import { zodResolver } from "@hookform/resolvers/zod";
+import { Controller, useForm } from "react-hook-form";
 import { AiOutlineSave } from "react-icons/ai";
 import { BiFile } from "react-icons/bi";
-import { MdOutlineFileDownload } from "react-icons/md";
+import * as z from "zod";
 
 import GlobalSelect from "@/components/globalSelect/GlobalSelect";
 import {
@@ -28,27 +30,60 @@ type Owner = {
   name: string;
 };
 
+// Zod validation schema
+const auditPlanSchema = z.object({
+  name: z.string().min(1, "Plan name is required"),
+  owner_id: z.string().min(1, "Plan owner is required"),
+  period: z
+    .string()
+    .min(1, "Period is required")
+    .regex(
+      /^\d{4}(\s-\s\d{4})?$/,
+      'Period must be in format "YYYY" or "YYYY - YYYY" (e.g., "2024" or "2024 - 2025")'
+    ),
+  objectives: z.string().optional(),
+  summary: z.string().optional(),
+});
+
+type AuditPlanFormData = z.infer<typeof auditPlanSchema>;
 
 export function AuditPlanForm() {
-  const { toggle } = useToggleStore()
+  const { toggle } = useToggleStore();
   const { addAlert } = useAlert();
-
-  const { currentPlan, setCurrentPlan,isPlanNull } = usePlanningStore()
-  console.log("🚀 ~ AuditPlanForm ~ currentPlan:", currentPlan)
-
-  const handleChange = (field: string, value: any) => {
-    if (!currentPlan) return;
-
-    setCurrentPlan({
-      ...currentPlan,
-      [field]: value,
-    });
-  };
-
-
+  const { currentPlan } = usePlanningStore();
+  
   const [owners, setOwners] = useState<Owner[]>([]);
   const [loading, setLoading] = useState('');
 
+  // Initialize React Hook Form
+  const {
+    control,
+    handleSubmit,
+    formState: { errors },
+    reset,
+  } = useForm<AuditPlanFormData>({
+    resolver: zodResolver(auditPlanSchema),
+    defaultValues: {
+      name: "",
+      owner_id: "",
+      period: "",
+      objectives: "",
+      summary: "",
+    },
+  });
+
+  // Update form when currentPlan changes
+  useEffect(() => {
+    if (currentPlan) {
+      reset({
+        name: currentPlan.name || "",
+        owner_id: currentPlan.owner?.id ? String(currentPlan.owner.id) : "",
+        period: currentPlan.period || "",
+        objectives: currentPlan.objectives || "",
+        summary: currentPlan.summary || "",
+      });
+    }
+  }, [currentPlan, reset]);
 
   const getAllOwners = useCallback(async () => {
     setLoading('fetch');
@@ -62,7 +97,7 @@ export function AuditPlanForm() {
     }
   }, []);
 
-  const submitPlan = useCallback(async () => {
+  const onSubmit = async (data: AuditPlanFormData) => {
     setLoading('submit');
     try {
       if (!currentPlan) {
@@ -70,212 +105,211 @@ export function AuditPlanForm() {
           type: 'error',
           title: 'Plan Creation Failed',
           description: 'No current plan data to submit.',
+          duration: 5000
         });
         setLoading('');
         return;
       }
 
-      // Build a payload omitting fields that the API should not receive (like nested owner or code/id)
-      const {
-        created_at,
-        updated_at,
-        owner,
-        code,
-        id,
-        ...planPayload
-      } = currentPlan;
+      // Prepare payload
+      const payload = {
+        name: data.name,
+        owner_id: data.owner_id,
+        period: data.period.trim(),
+        objectives: data.objectives,
+        summary: data.summary,
+      };
 
-      // Attach owner_id from owner sub-object if possible
-      if (owner && owner.id) {
-        planPayload.owner_id = owner.id;
-      }
+      const isUpdate = currentPlan?.id && currentPlan.id !== '';
 
-      const res = await Requests.Audit.createPlan(planPayload);
+      const res = isUpdate
+        ? await Requests.Audit.updatePlan(payload, currentPlan.id as string | number)
+        : await Requests.Audit.createPlan(payload);
+
       if (res == null) {
         addAlert({
           type: 'error',
-          title: 'Plan Creation Failed',
-          description: 'Failed to create audit plan. Please try again.',
+          title: isUpdate ? 'Plan Update Failed' : 'Plan Creation Failed',
+          description: `Failed to ${isUpdate ? 'update' : 'create'} audit plan. Please try again.`,
+          duration: 5000
         });
       } else {
         addAlert({
           type: 'success',
-          title: 'Plan Created',
-          description: 'Audit plan created successfully.',
+          title: isUpdate ? 'Plan Updated' : 'Plan Created',
+          description: `Audit plan ${isUpdate ? 'updated' : 'created'} successfully.`,
+          duration: 5000
         });
         toggle();
       }
     } catch (error) {
       console.error("Error:", error);
+      addAlert({
+        type: 'error',
+        title: 'Error',
+        description: 'An unexpected error occurred. Please try again.',
+        duration: 5000
+      });
     } finally {
       setLoading('');
     }
-  }, [currentPlan, addAlert, toggle]);
-
-  const updateCurrentPlan = async () => {
-    if (!currentPlan || currentPlan.id === '' || currentPlan.id === undefined) return;
-    setLoading('submit');
-    try {
-      // Prepare payload by omitting fields: created_at, updated_at, owner, code
-      // Destructure to omit fields, then add owner_id explicitly if owner exists
-      const {
-        created_at,
-        updated_at,
-        owner,
-        code,
-        id,
-        ...planUpdatePayload
-      } = currentPlan;
-
-      // Attach owner_id from owner sub-object if possible
-      if (owner && owner.id) {
-        planUpdatePayload.owner_id = owner.id;
-      }
-
-      const res = await Requests.Audit.updatePlan(planUpdatePayload, currentPlan.id as string | number);
-
-      if (res == null) {
-        addAlert({
-          type: 'error',
-          title: 'Plan Update Failed',
-          description: 'Failed to update audit plan. Please try again.',
-        });
-      } else {
-        addAlert({
-          type: 'success',
-          title: 'Plan Updated',
-          description: 'Audit plan updated successfully.',
-        });
-        toggle();
-      }
-    } catch (error) {
-      console.error("Error:", error);
-    } finally {
-      setLoading('');
-    }
-  }
+  };
 
   useEffect(() => {
     getAllOwners();
   }, [getAllOwners]);
 
-
-
-
-
   return (
     <Accordion
       type="single"
       collapsible
-      className="w-full border-2 border-border-strong rounded-lg p-2"
+      className="w-full border-2 border-border-muted rounded-lg p-2"
       defaultValue="item-1"
     >
       <AccordionItem value="item-1">
         <AccordionTrigger className="mb-3">
-          <div className="flex items-center gap-2"><BiFile size={20} />
+          <div className="flex items-center gap-2">
+            <BiFile size={20} />
             Overview
           </div>
         </AccordionTrigger>
         <AccordionContent className="flex flex-col gap-4 text-balance">
           <div className="p-2">
-            <>
+            <form onSubmit={handleSubmit(onSubmit)}>
               {/* Inputs */}
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-
-                <div className="flex flex-col gap-1">
-                  <Label className="text-sm mb-2">Plan Name</Label>
-                  <Input
-                    placeholder="Plan Name"
-                    className="border-border-strong focus:border-none border outline-none focus:outline-none"
-                    value={currentPlan?.name || ""}
-                    onChange={e => handleChange("name", e.target.value)}
+                {/* Plan Name */}
+                <div className="flex flex-col">
+                  <Label className="text-sm mb-1">Plan Name</Label>
+                  <Controller
+                    name="name"
+                    control={control}
+                    render={({ field }) => (
+                      <Input
+                        {...field}
+                        placeholder="Plan Name"
+                        className="border-border-strong focus:border-none border outline-none focus:outline-none"
+                      />
+                    )}
                   />
+                  {errors.name && (
+                    <span className="text-xs text-danger mt-1">
+                      {errors.name.message}
+                    </span>
+                  )}
                 </div>
 
-
+                {/* Plan Owner */}
                 <div className="flex flex-col gap-1">
-                  <GlobalSelect
-                    label="Plan Owner"
-                    placeholder="Select owner..."
-                    items={owners.map(o => ({ itemName: o.name, value: String(o.id) }))}
-                    value={String(currentPlan?.owner?.id) || ''}
-                    onChange={(val) => handleChange("owner", {id: Number(val)})}
-                    disabled={loading == 'fetch'}
-                    loading={loading == 'fetch'}
+                  <Controller
+                    name="owner_id"
+                    control={control}
+                    render={({ field }) => (
+                      <GlobalSelect
+                        label="Plan Owner"
+                        placeholder="Select owner..."
+                        items={owners.map(o => ({ itemName: o.name, value: String(o.id) }))}
+                        value={field.value}
+                        onChange={field.onChange}
+                        disabled={loading === 'fetch'}
+                        loading={loading === 'fetch'}
+                      />
+                    )}
                   />
+                  {errors.owner_id && (
+                    <span className="text-xs text-danger mt-1">
+                      {errors.owner_id.message}
+                    </span>
+                  )}
                 </div>
 
-
+                {/* Period */}
                 <div className="flex flex-col gap-1">
-                  <Label className="text-sm mb-2">Period <span className="text-xs text-accent-foreground">(YYYY-YYYY ex: 2024 or 2024-2025)</span></Label>
-                  <Input
-                    onChange={(e) => handleChange("period", e.target.value)}
-                    className="border-border-strong"
-                    placeholder="YYYY-YYYY ex: 2024-2025"
-                    value={
-                      currentPlan?.period || ''
-                    }
+                  <Label className="text-sm mb-1">
+                    Period{" "}
+                    <span className="text-xs text-accent-foreground">
+                      (YYYY - YYYY ex: 2024 or 2024 - 2025)
+                    </span>
+                  </Label>
+                  <Controller
+                    name="period"
+                    control={control}
+                    render={({ field }) => (
+                      <Input
+                        {...field}
+                        className="border-border-strong"
+                        placeholder="YYYY - YYYY ex: 2024 - 2025"
+                      />
+                    )}
                   />
+                  {errors.period && (
+                    <span className="text-xs text-danger mt-1">
+                      {errors.period.message}
+                    </span>
+                  )}
                 </div>
 
-
+                {/* Last Updated */}
                 <div className="flex flex-col gap-1">
-                  <Label className="text-sm mb-2">Last Updated</Label>
+                  <Label className="text-sm mb-1">Last Updated</Label>
                   <Input
                     disabled
                     className="border-border-strong bg-bg-5"
                     placeholder="Oct 18, 2025"
-                    // value="Oct 18, 2025"
                   />
                 </div>
-
               </div>
 
+              {/* Textareas */}
               <div className="grid grid-cols-1 gap-4 mt-4">
                 <div className="flex flex-col gap-1">
-                  <Label className="text-sm font-semibold mb-2">
-                    Plan Objectives
-                  </Label>
-                  <Textarea
-                  value={currentPlan?.objectives || ''}
-                  onChange={(e) => handleChange("objectives", e.target.value)}
-                    placeholder="Summarize key objectives for the plan"
-                    className="h-20 resize-none border-border-strong"
+                  <Label className="text-sm mb-1">Plan Objectives</Label>
+                  <Controller
+                    name="objectives"
+                    control={control}
+                    render={({ field }) => (
+                      <Textarea
+                        {...field}
+                        placeholder="Summarize key objectives for the plan"
+                        className="h-20 resize-none border-border-strong"
+                      />
+                    )}
                   />
                 </div>
                 <div className="flex flex-col gap-1">
-                  <Label className="text-sm font-semibold mb-2">
-                    Methodology Summary
-                  </Label>
-                  <Textarea
-                  value={currentPlan?.summary || ''}
-                  onChange={(e) => handleChange("summary", e.target.value)}
-                    placeholder="Describe how risk and strategy drive the plan"
-                    className="h-20 resize-none border-border-strong"
+                  <Label className="text-sm mb-1">Methodology Summary</Label>
+                  <Controller
+                    name="summary"
+                    control={control}
+                    render={({ field }) => (
+                      <Textarea
+                        {...field}
+                        placeholder="Describe how risk and strategy drive the plan"
+                        className="h-20 resize-none border-border-strong"
+                      />
+                    )}
                   />
                 </div>
               </div>
-              {/* Stats */}
 
               {/* Actions */}
               <div className="flex items-center justify-end gap-3 mt-4">
-                <Button onClick={
-                  isPlanNull == true ? submitPlan : updateCurrentPlan
-                } disabled={loading == 'submit'} className={` ${loading == 'submit' ? 'bg-success-muted' : 'bg-primary'} text-white gap-2 flex items-center`}>
+                <Button
+                  type="submit"
+                  disabled={loading === 'submit'}
+                  className={`${
+                    loading === 'submit' ? 'bg-success-muted' : 'bg-primary'
+                  } text-white gap-2 flex items-center`}
+                >
                   <AiOutlineSave />
-                  {isPlanNull ? 'Create Plan': 'Save'} {loading == 'submit' && <Spinner />}
+                  {currentPlan?.id ? 'Save' : 'Create Plan'}
+                  {loading === 'submit' && <Spinner />}
                 </Button>
-                <Button className="bg-bg-1 border gap-2 border-border-muted flex items-center text-primary">
-                <MdOutlineFileDownload size={20}/>
-                  Export
-                  </Button>
               </div>
-            </>
+            </form>
           </div>
-
         </AccordionContent>
       </AccordionItem>
-
     </Accordion>
   );
 }

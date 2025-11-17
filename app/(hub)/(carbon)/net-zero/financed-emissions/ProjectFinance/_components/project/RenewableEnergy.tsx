@@ -29,7 +29,7 @@ const RenewableEnergy: React.FC<RenewableEnergyProps> = ({ onChange }) => {
   };
 
   return (
-    <div className="bg-bg-2 border border-border-muted p-4 rounded-lg">
+    <div className="bg-background border border-border-muted p-4 rounded-lg">
       <h2 className="text-xl font-semibold text-text">
         Renewable Energy
       </h2>
@@ -84,7 +84,7 @@ const RenewableEnergy: React.FC<RenewableEnergyProps> = ({ onChange }) => {
             >
               <SelectValue placeholder="Select type" />
             </SelectTrigger>
-            <SelectContent className="bg-bg-2 border-border">
+            <SelectContent className="bg-background border-border">
               {technologyTypes.map((type) => (
                 <SelectItem
                   key={type}

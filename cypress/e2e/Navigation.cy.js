@@ -1,13 +1,17 @@
 describe('Sidebar Navigation', () => {
- beforeEach(() => {
-    cy.session('default-login', () => {
-      cy.login(); 
-    });
-    cy.visit('/'); // reload fresh page each test
-  });
-
   beforeEach(() => {
-    // optional: reset sidebar state if needed
+    // Mock all API calls that might be made when navigating
+    cy.intercept('GET', '**/api/**', {
+      statusCode: 200,
+      body: { success: true, data: [] }
+    }).as('apiCalls');
+
+    // Login before each test - cy.login already uses cy.session internally
+    cy.login();
+    // Visit the home page to ensure we're on the right page
+    cy.visit('/');
+    // Wait for sidebar to be ready
+    cy.get('[data-cy="nav-icon-dashboard"]', { timeout: 10000 }).should('be.visible');
   });
 
   const menuTitles = [

@@ -1,6 +1,6 @@
 import { Project } from "./project/types";
-import ProjectCardView from "./ProjectCardView";
 import ProjectCardEdit from "./ProjectCardEdit";
+import ProjectCardView from "./ProjectCardView";
 
 interface ProjectCardProps {
   project: Project;
@@ -18,7 +18,7 @@ const ProjectCard = ({
   onRemove,
 }: ProjectCardProps) => {
   return (
-    <div className="flex flex-col gap-4 border border-border-muted p-4 rounded-lg bg-bg-2">
+    <div className="flex flex-col gap-4 border border-border-muted p-4 rounded-lg bg-background">
       {project.isEditing ? (
         <ProjectCardEdit
           project={project}
