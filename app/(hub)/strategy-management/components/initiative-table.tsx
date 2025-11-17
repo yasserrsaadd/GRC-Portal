@@ -15,20 +15,28 @@ import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { AiOutlineDownload } from 'react-icons/ai';
 import { GrView } from 'react-icons/gr';
-import { useStratigyContext } from '../context';
+import { useStrategyContext } from '../context';
+import type { Initiative, InitiativeStatus } from '../types';
 import AddInitiativePopUp from './AddInitiativePopUp';
 
-// Status Colors
-const statusColors = {
+// Status color configuration
+const statusColors: Record<InitiativeStatus, { bg: string; text: string; hover: string }> = {
   'On Track': { bg: 'bg-green-100', text: 'text-green-800', hover: 'hover:bg-green-100' },
   'At Risk': { bg: 'bg-red-100', text: 'text-red-800', hover: 'hover:bg-red-100' },
   'Ahead': { bg: 'bg-blue-100', text: 'text-blue-800', hover: 'hover:bg-blue-100' },
-  Active: { bg: 'bg-green-100', text: 'text-green-800', hover: 'hover:bg-green-100' },
-  Pending: { bg: 'bg-yellow-100', text: 'text-yellow-800', hover: 'hover:bg-yellow-100' },
-  Inactive: { bg: 'bg-gray-100', text: 'text-gray-800', hover: 'hover:bg-gray-100' }
+  'Active': { bg: 'bg-green-100', text: 'text-green-800', hover: 'hover:bg-green-100' },
+  'Pending': { bg: 'bg-yellow-100', text: 'text-yellow-800', hover: 'hover:bg-yellow-100' },
+  'Inactive': { bg: 'bg-gray-100', text: 'text-gray-800', hover: 'hover:bg-gray-100' }
 };
 
-function TableHeaderCell({ children, sorted, reversed, onSort }) {
+interface TableHeaderCellProps {
+  children: React.ReactNode;
+  sorted?: boolean;
+  reversed?: boolean;
+  onSort?: () => void;
+}
+
+function TableHeaderCell({ children, sorted, reversed, onSort }: TableHeaderCellProps) {
   const Icon = sorted ? (reversed ? ArrowUp : ArrowDown) : ArrowUpDown;
   return (
     <TableHead className="py-4">
@@ -44,28 +52,41 @@ function TableHeaderCell({ children, sorted, reversed, onSort }) {
   );
 }
 
-function filterData(Data, search) {
+function filterData(data: Initiative[], search: string): Initiative[] {
   const query = search.toLowerCase().trim();
-  return Data.filter((item) =>
+  return data.filter((item) =>
     Object.values(item).some((value) =>
       typeof value === 'string' && value.toLowerCase().includes(query)
     )
   );
 }
 
-function sortData(Data, payload) {
+interface SortPayload {
+  sortBy: keyof Initiative | null;
+  reversed: boolean;
+  search: string;
+}
+
+function sortData(data: Initiative[], payload: SortPayload): Initiative[] {
   const { sortBy, reversed, search } = payload;
 
   if (!sortBy) {
-    return filterData(Data, search);
+    return filterData(data, search);
   }
 
   return filterData(
-    [...Data].sort((a, b) => {
+    [...data].sort((a, b) => {
+      const aValue = a[sortBy];
+      const bValue = b[sortBy];
+
       if (reversed) {
-        return (typeof b[sortBy] == 'number' ? b[sortBy] > a[sortBy] : b[sortBy].localeCompare(a[sortBy]));
+        return typeof bValue === 'number' && typeof aValue === 'number'
+          ? bValue - aValue
+          : String(bValue).localeCompare(String(aValue));
       }
-      return (typeof a[sortBy] == 'number' ? a[sortBy] > b[sortBy] : a[sortBy].localeCompare(b[sortBy]));
+      return typeof aValue === 'number' && typeof bValue === 'number'
+        ? aValue - bValue
+        : String(aValue).localeCompare(String(bValue));
     }),
     search
   );
@@ -73,27 +94,26 @@ function sortData(Data, payload) {
 
 export default function InitiativeTable() {
   const router = useRouter();
-  const { Data, setData } = useStratigyContext();
+  const { data, setData } = useStrategyContext();
   const { addAlert } = useAlert();
   const [opened, setOpened] = useState(false);
   const [search, setSearch] = useState('');
-  const [sortBy, setSortBy] = useState(null);
+  const [sortBy, setSortBy] = useState<keyof Initiative | null>(null);
   const [loading, setLoading] = useState(false);
   const [reverseSortDirection, setReverseSortDirection] = useState(false);
+  const [sortedData, setSortedData] = useState<Initiative[]>(data);
 
-  const [sortedData, setSortedData] = useState(Data);
-
-  const setSorting = (field) => {
+  const setSorting = (field: keyof Initiative) => {
     const reversed = field === sortBy ? !reverseSortDirection : false;
     setReverseSortDirection(reversed);
     setSortBy(field);
-    setSortedData(sortData(Data, { sortBy: field, reversed, search }));
+    setSortedData(sortData(data, { sortBy: field, reversed, search }));
   };
 
-  const handleSearchChange = (event) => {
+  const handleSearchChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const { value } = event.target;
     setSearch(value);
-    setSortedData(sortData(Data, { sortBy, reversed: reverseSortDirection, search: value }));
+    setSortedData(sortData(data, { sortBy, reversed: reverseSortDirection, search: value }));
   };
 
   const rows = sortedData?.map((row, idx) => (
@@ -104,11 +124,11 @@ export default function InitiativeTable() {
           <span className="font-medium">{row?.name}</span>
           <div className="flex items-center gap-2 text-xs text-muted-foreground">
             <span>
-              {row?.tasks?.completed || '18'}/{row?.tasks?.total || '24'} tasks completed
+              {row?.tasks?.completed || 0}/{row?.tasks?.total || 0} tasks completed
             </span>
             {row?.tasks?.overdue > 0 && (
               <Badge variant="destructive" className="text-xs">
-                {row?.tasks?.overdue || '2'} overdue
+                {row?.tasks?.overdue} overdue
               </Badge>
             )}
           </div>
@@ -148,8 +168,8 @@ export default function InitiativeTable() {
           <span className="text-xs text-muted-foreground">
             Budget: €{
               row?.budget
-                ? row.budget.toLocaleString()
-                : `${((row?.budget?.allocated ?? 0) / (row?.budget?.total ?? 1) * 100).toFixed(2)}% of €${row?.budget?.total?.toLocaleString() || 0}`
+                ? `${((row.budget.allocated / row.budget.total) * 100).toFixed(0)}% of €${row.budget.total.toLocaleString()}`
+                : '0'
             }
           </span>
         </div>
@@ -157,7 +177,7 @@ export default function InitiativeTable() {
 
       {/* Owner Column */}
       <TableCell className="py-6">
-        <span>{'-' || row?.owner?.name}</span>
+        <span>{row?.owner?.name || '-'}</span>
       </TableCell>
 
       {/* Due Date Column */}
@@ -187,7 +207,7 @@ export default function InitiativeTable() {
     </TableRow>
   ));
 
-  const GeneratewithAI = async () => {
+  const generateWithAI = async () => {
     const payload = {
       processor: "strategy_management_strategies",
       resources: {
@@ -195,7 +215,7 @@ export default function InitiativeTable() {
           company_name: "test comp",
           annual_revenue_total: 1000
         },
-        recent_data: Data
+        recent_data: data
       }
     };
 
@@ -206,22 +226,32 @@ export default function InitiativeTable() {
       if (response?.ai_response?.strategies) {
         setData(response.ai_response.strategies);
         setSortedData(response.ai_response.strategies);
-        addAlert({ type: 'success', title: 'Success', description: 'Strategies generated successfully!', duration: 3000});
+        addAlert({
+          type: 'success',
+          title: 'Success',
+          description: 'Strategies generated successfully!',
+          duration: 3000
+        });
       }
     } catch (error) {
       console.error("[GeneratewithAI] Error:", error);
-      addAlert({ type: 'error', title: 'Error', description: 'Failed to generate strategies. Please try again.', duration: 5000 });
+      addAlert({
+        type: 'error',
+        title: 'Error',
+        description: 'Failed to generate strategies. Please try again.',
+        duration: 5000
+      });
     } finally {
       setLoading(false);
     }
-  }
+  };
 
   return (
     <div className="flex flex-col gap-4 w-full h-fit bg-background p-4 rounded-xl">
-      {/* Search Input */}
+      {/* Search and Filter Controls */}
       <div className='flex items-center gap-3'>
         <div className="relative w-full">
-          <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground " />
+          <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
           <Input
             type="text"
             className="pl-10 bg-background border border-border-main w-full"
@@ -241,12 +271,13 @@ export default function InitiativeTable() {
         </Select>
       </div>
 
+      {/* Header with Actions */}
       <div className='flex justify-between items-center'>
         <h1 className='font-inter font-semibold text-lg'>Strategy Initiative</h1>
         <div className='flex gap-3'>
           <Button
             className="bg-gradient-to-r from-[#2C5A8C] via-[#1C889C] to-[#13B1A8] text-white hover:opacity-90"
-            onClick={GeneratewithAI}
+            onClick={generateWithAI}
             disabled={loading}
           >
             <AIIcon className="me-2" />

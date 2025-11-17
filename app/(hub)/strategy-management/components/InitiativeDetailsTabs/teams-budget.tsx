@@ -1,18 +1,24 @@
-import { Card } from "@/components/ui/card";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { Card } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
+import type { TeamMember } from '../../types';
+
+interface BudgetInfo {
+  total: string;
+  used: string;
+  remaining: string;
+  utilization: number;
+}
 
 export default function TeamsBudget() {
-  // Team members data
-  const teamMembers = [
+  const teamMembers: TeamMember[] = [
     { id: 1, initials: 'SC', name: 'Sarah Chen', role: 'Project Manager', color: 'bg-blue-500' },
     { id: 2, initials: 'DK', name: 'David Kim', role: 'Technical Lead', color: 'bg-green-500' },
     { id: 3, initials: 'LW', name: 'Lisa Wang', role: 'Business Analyst', color: 'bg-purple-500' },
     { id: 4, initials: 'MJ', name: 'Mike Johnson', role: 'Change Manager', color: 'bg-orange-500' }
   ];
 
-  // Budget data
-  const budget = {
+  const budget: BudgetInfo = {
     total: '€250,000',
     used: '€180,000',
     remaining: '€70,000',
@@ -28,7 +34,7 @@ export default function TeamsBudget() {
           {teamMembers.map((member) => (
             <Card key={member.id} className="p-4">
               <div className="flex items-center space-x-3">
-                <Avatar className={`${member.color}`}>
+                <Avatar className={member.color}>
                   <AvatarFallback className="text-white font-medium bg-transparent">
                     {member.initials}
                   </AvatarFallback>
@@ -53,15 +59,15 @@ export default function TeamsBudget() {
           <div className="flex flex-col gap-2">
             <div className="flex justify-between items-center">
               <p className="text-sm text-muted-foreground">Total Budget:</p>
-              <p className="text-sm">€250,000</p>
+              <p className="text-sm">{budget.total}</p>
             </div>
             <div className="flex justify-between items-center">
               <p className="text-sm text-muted-foreground">Used:</p>
-              <p className="text-sm">€180,000</p>
+              <p className="text-sm">{budget.used}</p>
             </div>
             <div className="flex justify-between items-center">
               <p className="text-sm text-muted-foreground">Remaining:</p>
-              <p className="text-sm text-green-600">€70,000</p>
+              <p className="text-sm text-green-600">{budget.remaining}</p>
             </div>
           </div>
         </Card>
@@ -70,7 +76,7 @@ export default function TeamsBudget() {
         <Card className="p-4">
           <h3 className="font-medium mb-2">Budget Utilization</h3>
           <Progress value={budget.utilization} className="h-2" />
-          <p className="text-xs text-muted-foreground mt-1">72% utilized</p>
+          <p className="text-xs text-muted-foreground mt-1">{budget.utilization}% utilized</p>
         </Card>
       </div>
     </div>

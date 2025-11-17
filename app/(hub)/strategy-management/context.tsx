@@ -1,47 +1,18 @@
 'use client';
 
 import { createContext, ReactNode, useContext, useState } from "react";
+import type { Initiative } from './types';
 
-// Types
-interface Task {
-  completed: number;
-  total: number;
-  overdue: number;
-}
-
-interface Budget {
-  allocated: number;
-  total: number;
-}
-
-interface Owner {
-  id: number;
-  name: string;
-}
-
-export interface Initiative {
-  id: number;
-  name: string;
-  tasks: Task;
-  objective: string;
-  status: 'On Track' | 'At Risk' | 'Ahead' | 'Active' | 'Pending' | 'Inactive';
-  progress: number;
-  budget: Budget;
-  owner: Owner;
-  dueDate: string;
-  lastUpdated: string;
-}
-
-interface StratigyContextType {
+interface StrategyContextType {
   activeInitiativeId: number | null;
   setActiveInitiativeId: (id: number | null) => void;
-  StratigyData: Initiative[];
-  Data: Initiative[];
+  strategyData: Initiative[];
+  data: Initiative[];
   setData: (data: Initiative[]) => void;
 }
 
-const StratigyContext = createContext<StratigyContextType | undefined>(undefined);
-const StratigyData: Initiative[] = [
+const StrategyContext = createContext<StrategyContextType | undefined>(undefined);
+const MOCK_STRATEGY_DATA: Initiative[] = [
   {
     id: 1,
     name: 'Digital Transformation Initiative',
@@ -92,26 +63,27 @@ const StratigyData: Initiative[] = [
   }
 ];
 
-export function StratigyContextProvider({ children }: { children: ReactNode }) {
+export function StrategyContextProvider({ children }: { children: ReactNode }) {
   const [activeInitiativeId, setActiveInitiativeId] = useState<number | null>(null);
-  const [Data, setData] = useState<Initiative[]>(StratigyData)
+  const [data, setData] = useState<Initiative[]>(MOCK_STRATEGY_DATA);
 
   return (
-    <StratigyContext.Provider value={{
+    <StrategyContext.Provider value={{
       activeInitiativeId,
       setActiveInitiativeId,
-      StratigyData,
-      Data, setData
+      strategyData: MOCK_STRATEGY_DATA,
+      data,
+      setData
     }}>
       {children}
-    </StratigyContext.Provider>
+    </StrategyContext.Provider>
   )
 }
 
-export const useStratigyContext = () => {
-  const context = useContext(StratigyContext);
+export const useStrategyContext = () => {
+  const context = useContext(StrategyContext);
   if (!context) {
-    throw new Error('useStratigyContext must be used within StratigyContextProvider');
+    throw new Error('useStrategyContext must be used within StrategyContextProvider');
   }
   return context;
 };

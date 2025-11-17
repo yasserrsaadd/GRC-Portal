@@ -2,12 +2,17 @@
 
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
-import { Card } from "@/components/ui/card";
 import { useState } from "react";
 
+interface Activity {
+  id: number;
+  user: string;
+  action: string;
+  time: string;
+}
+
 export default function Activity() {
-  // Activity data
-  const activities = [
+  const activities: Activity[] = [
     {
       id: 1,
       user: 'Sarah Chen',
@@ -28,8 +33,12 @@ export default function Activity() {
     }
   ];
 
-  // Comment state
   const [comment, setComment] = useState('');
+
+  const handlePostComment = () => {
+    console.log('Posting comment:', comment);
+    setComment('');
+  };
 
   return (
     <div className="p-4">
@@ -62,14 +71,9 @@ export default function Activity() {
             placeholder="Add a comment or update....."
             rows={3}
           />
-
           <Button
             disabled={!comment.trim()}
-            onClick={() => {
-              // Handle comment submission
-              console.log('Posting comment:', comment);
-              setComment('');
-            }}
+            onClick={handlePostComment}
           >
             Post Comment
           </Button>

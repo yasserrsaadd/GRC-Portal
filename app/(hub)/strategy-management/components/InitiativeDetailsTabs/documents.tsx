@@ -1,12 +1,11 @@
-import { GrView } from 'react-icons/gr';
-import { AiOutlineDownload } from 'react-icons/ai';
 import { Button } from '@/components/ui/button';
-import { Card } from '@/components/ui/card';
 import { FileIcon } from 'lucide-react';
+import { AiOutlineDownload } from 'react-icons/ai';
+import { GrView } from 'react-icons/gr';
+import type { Document } from '../../types';
 
-export default function documents() {
-  // Document data
-  const documents = [
+export default function Documents() {
+  const documents: Document[] = [
     {
       id: 1,
       name: 'Project Charter',

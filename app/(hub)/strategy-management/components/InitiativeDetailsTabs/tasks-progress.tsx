@@ -5,8 +5,31 @@ import { Card, CardContent } from "@/components/ui/card";
 import { ArrowRightIcon } from "lucide-react";
 import { useRouter } from "next/navigation";
 
+interface TaskSummary {
+  label: string;
+  count: number;
+  color: 'gray' | 'green' | 'blue' | 'red';
+}
+
 export default function TasksProgress() {
   const router = useRouter();
+
+  const taskSummaries: TaskSummary[] = [
+    { label: 'Total Tasks', count: 24, color: 'gray' },
+    { label: 'Completed', count: 18, color: 'green' },
+    { label: 'In Progress', count: 5, color: 'blue' },
+    { label: 'Overdue', count: 1, color: 'red' }
+  ];
+
+  const getColorClasses = (color: TaskSummary['color']) => {
+    const colorMap = {
+      gray: { bg: 'bg-background dark:bg-active-overlay', border: 'border-gray-200', text: 'text-muted-foreground' },
+      green: { bg: 'bg-green-100 dark:bg-[#0A3D0B14]', border: 'border-green-200', text: 'text-green-600' },
+      blue: { bg: 'bg-blue-100 dark:bg-[#00474F14]', border: 'border-blue-200', text: 'text-blue-600' },
+      red: { bg: 'bg-red-100 dark:bg-[#4F000014]', border: 'border-red-200', text: 'text-red-600' }
+    };
+    return colorMap[color];
+  };
 
   return (
     <div className="p-4">
@@ -20,37 +43,17 @@ export default function TasksProgress() {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
-          {/* Total Tasks */}
-          <Card className="bg-background dark:bg-active-overlay border-gray-200">
-            <CardContent className="p-4">
-              <p className="text-3xl font-bold text-muted-foreground">24</p>
-              <p className="text-sm text-muted-foreground">Total Tasks</p>
-            </CardContent>
-          </Card>
-
-          {/* Completed Tasks */}
-          <Card className="bg-green-100 dark:bg-[#0A3D0B14] border-green-200">
-            <CardContent className="p-4">
-              <p className="text-3xl font-bold text-green-600">18</p>
-              <p className="text-sm text-green-600">Completed</p>
-            </CardContent>
-          </Card>
-
-          {/* In Progress Tasks */}
-          <Card className="bg-blue-100 dark:bg-[#00474F14] border-blue-200">
-            <CardContent className="p-4">
-              <p className="text-3xl font-bold text-blue-600">5</p>
-              <p className="text-sm text-blue-600">In Progress</p>
-            </CardContent>
-          </Card>
-
-          {/* Overdue Tasks */}
-          <Card className="bg-red-100 dark:bg-[#4F000014] border-red-200">
-            <CardContent className="p-4">
-              <p className="text-3xl font-bold text-red-600">1</p>
-              <p className="text-sm text-red-600">Overdue</p>
-            </CardContent>
-          </Card>
+          {taskSummaries.map((summary, index) => {
+            const colors = getColorClasses(summary.color);
+            return (
+              <Card key={index} className={`${colors.bg} ${colors.border}`}>
+                <CardContent className="p-4">
+                  <p className={`text-3xl font-bold ${colors.text}`}>{summary.count}</p>
+                  <p className={`text-sm ${colors.text}`}>{summary.label}</p>
+                </CardContent>
+              </Card>
+            );
+          })}
         </div>
       </div>
 

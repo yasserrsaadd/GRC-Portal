@@ -8,77 +8,56 @@ import { Label } from '@/components/ui/label';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
-import { useAlert } from '@/context/alert-context';
-import Requests from '@/lib/api';
 import { cn } from '@/lib/utils';
 import { AIIcon } from '@/public/assets/icons';
 import { format } from 'date-fns';
 import { useState } from 'react';
 import { HiOutlineCalendarDateRange } from 'react-icons/hi2';
 import { IoIosCloseCircleOutline } from 'react-icons/io';
+import { useAIGeneration } from '../../../hooks';
 
-export default function MilestonesPopUp({ opened, close }) {
-  const { addAlert } = useAlert();
-  const [milestones, setMilestones] = useState(['']);
-  const [InputDatatAI, setInputData] = useState({});
-  const [loadingInputAI, setLoading] = useState({});
-  const [dueDate, setDueDate] = useState();
+interface MilestonesPopUpProps {
+  opened: boolean;
+  close: () => void;
+}
 
-  const GeneratewithAI = async (required_output, output, output_type, annual_revenue_total, annual, Body) => {
-    const payload = Body || {
-      processor: "strategy_management_single",
-      resources: {
-        org_info: {
-          company_name: "test comp",
-          annual_revenue_total: annual_revenue_total || 1000000
-        },
-        recent_data: [
-          {
-            company_asset: "batata"
-          },
-          {
-            company_asset: "moz"
-          }
-        ],
-        current_data: {
-          company_asset: "bateee5",
-          annual: annual || 20000
-        },
-        required_output: required_output,
-        output: output,
-        output_type: output_type
-      }
-    };
+interface TextAreaWithAIProps {
+  label: string;
+  placeholder?: string;
+  required_output: string;
+  output?: string;
+  useRandomOption?: boolean;
+  revenue_total?: boolean;
+  annual_total?: boolean;
+}
 
-    try {
-      setLoading((prev) => ({ ...prev, [required_output]: true }));
-      const response = await Requests.GenAI.generateFindingsText(payload);
+export default function MilestonesPopUp({ opened, close }: MilestonesPopUpProps) {
+  const { loading, data, generateText } = useAIGeneration();
+  const [dueDate, setDueDate] = useState<Date>();
 
-      if (response?.ai_response?.milestones) {
-        setMilestones(response);
-      } else {
-        setInputData((prev) => ({ ...prev, [required_output]: response }));
-      }
-    } catch (error) {
-      console.error("[GeneratewithAI] Error:", error);
-      addAlert({ type: 'error', title: 'Error', description: 'Failed to generate content. Please try again.' });
-    } finally {
-      setLoading((prev) => ({ ...prev, [required_output]: false }));
-    }
-  };
   const DescriptionTextAreaWithAI = ({
     label,
     placeholder,
     required_output,
     output,
     useRandomOption = true,
-    revenue_total,
-    annual_total,
-  }) => {
-    const options = ["refine", "lengthen", "shorten"];
-    const randomOption = options[Math.floor(Math.random() * options.length)];
-    const annual_revenue_total = Math.floor(Math.random() * 8999) + 1001;
-    const annual = Math.floor(Math.random() * (5000 - 1001 + 1)) + 1001;
+  }: TextAreaWithAIProps) => {
+    const handleGenerate = () => {
+      const outputType = useRandomOption
+        ? (['refine', 'lengthen', 'shorten'][Math.floor(Math.random() * 3)] as 'refine' | 'lengthen' | 'shorten')
+        : undefined;
+
+      generateText(required_output, {
+        resources: {
+          org_info: {
+            company_name: 'test comp',
+            annual_revenue_total: Math.floor(Math.random() * 8999) + 1001
+          },
+          required_output,
+          output: output || 'text'
+        }
+      }, outputType);
+    };
 
     return (
       <div className="relative space-y-2">
@@ -87,20 +66,18 @@ export default function MilestonesPopUp({ opened, close }) {
           rows={4}
           className="pr-10"
           placeholder={placeholder || "Enter text or N/A if not applicable to you ..."}
-          defaultValue={InputDatatAI[required_output]?.ai_response?.result}
-          disabled={loadingInputAI[required_output]}
+          defaultValue={data[required_output]?.ai_response?.result}
+          disabled={loading[required_output]}
         />
         <Button
           type="button"
           variant="ghost"
           size="icon"
-          onClick={() =>
-            GeneratewithAI(required_output, output && output, useRandomOption && randomOption, revenue_total && annual_revenue_total, annual_total && annual)
-          }
-          disabled={loadingInputAI[required_output]}
+          onClick={handleGenerate}
+          disabled={loading[required_output]}
           className="absolute right-2 top-9 h-8 w-8"
         >
-          {loadingInputAI[required_output] ? (
+          {loading[required_output] ? (
             <div className="h-4 w-4 animate-spin rounded-full border-2 border-primary border-t-transparent" />
           ) : (
             <AIIcon className="cursor-pointer" />
@@ -109,6 +86,7 @@ export default function MilestonesPopUp({ opened, close }) {
       </div>
     );
   };
+
   return (
     <Dialog open={opened} onOpenChange={close}>
       <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
@@ -120,8 +98,8 @@ export default function MilestonesPopUp({ opened, close }) {
             </Button>
           </div>
         </DialogHeader>
-        <div className='mt-6 grid gap-5'>
 
+        <div className='mt-6 grid gap-5'>
           <div className="space-y-2">
             <Label>Milestone Name <span className="text-red-500">*</span></Label>
             <Input placeholder="Enter the Name" />
@@ -144,12 +122,11 @@ export default function MilestonesPopUp({ opened, close }) {
           <DescriptionTextAreaWithAI
             label="Budget (€)"
             placeholder="Write your number here..."
-            required_output="Budget (€)"
+            required_output="Budget"
             output="number"
             useRandomOption={false}
-            annual_total={true}
-            revenue_total={true}
           />
+
           <DescriptionTextAreaWithAI
             label="Description"
             placeholder="Write your idea here..."
@@ -157,6 +134,7 @@ export default function MilestonesPopUp({ opened, close }) {
             output="text"
             useRandomOption={true}
           />
+
           <div className="space-y-2">
             <Label>Due Date</Label>
             <Popover>
@@ -182,11 +160,12 @@ export default function MilestonesPopUp({ opened, close }) {
             </Popover>
           </div>
         </div>
+
         <div className='flex justify-between mt-10 gap-3'>
           <Button variant="secondary" onClick={close}>Cancel</Button>
           <Button className='bg-primary hover:bg-primary/90'>Save</Button>
         </div>
       </DialogContent>
     </Dialog>
-  )
+  );
 }

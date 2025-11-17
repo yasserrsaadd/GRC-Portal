@@ -3,16 +3,31 @@
 import { Badge } from "@/components/ui/badge";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
-import { ActivityComponent, DocumentsComponent, MilestonesComponent, OverviewComponent, TasksProgressComponent, TeamsBudgetComponent } from "../components/InitiativeDetailsTabs";
-import { useStratigyContext } from '../context';
+import {
+  ActivityComponent,
+  DocumentsComponent,
+  MilestonesComponent,
+  OverviewComponent,
+  TasksProgressComponent,
+  TeamsBudgetComponent
+} from "../components/InitiativeDetailsTabs";
+import { useStrategyContext } from '../context';
+import type { Initiative } from '../types';
+
+interface TabConfig {
+  value: string;
+  title: string;
+  component: React.ReactNode;
+}
 
 export default function InitiativeDetailsPage() {
   const searchParams = useSearchParams();
   const initiativeId = searchParams.get('id');
-  const { StratigyData } = useStratigyContext();
-  const [currentStratigy, setCurrentStratigy] = useState();
+  const { strategyData } = useStrategyContext();
+  const [currentInitiative, setCurrentInitiative] = useState<Initiative | undefined>();
+
   const activeTabClass = `
     data-[state=active]:bg-active-tabs
     data-[state=active]:text-primary
@@ -29,14 +44,14 @@ export default function InitiativeDetailsPage() {
 
   useEffect(() => {
     if (initiativeId) {
-      const found = StratigyData.find((item) =>
+      const found = strategyData.find((item) =>
         String(item?.id) === initiativeId || item?.name === decodeURIComponent(initiativeId)
       );
-      setCurrentStratigy(found);
+      setCurrentInitiative(found);
     }
-  }, [initiativeId, StratigyData]);
+  }, [initiativeId, strategyData]);
 
-  const tabs = [
+  const tabs: TabConfig[] = [
     {
       value: "overview",
       title: "Overview",
@@ -69,32 +84,40 @@ export default function InitiativeDetailsPage() {
     }
   ];
 
+  const getStatusBadgeClasses = (status?: string) => {
+    if (status === "On Track") {
+      return "bg-green-100 text-green-800 hover:bg-green-100";
+    }
+    if (status === "At Risk") {
+      return "bg-yellow-100 text-yellow-800 hover:bg-yellow-100";
+    }
+    return "bg-red-100 text-red-800 hover:bg-red-100";
+  };
+
   return (
     <div className="w-full h-full flex flex-col gap-4 p-4 overflow-hidden">
+      {/* Initiative Header Card */}
       <div className="flex items-center gap-4">
         <Card className="flex-1 border-border-main rounded-lg shadow-none bg-background py-2">
-          <CardHeader className="">
+          <CardHeader>
             <div className="flex items-center justify-between">
               <div className="flex flex-col gap-2">
                 <CardTitle className="text-2xl font-bold">
-                  {currentStratigy?.name || 'Loading...'}
+                  {currentInitiative?.name || 'Loading...'}
                 </CardTitle>
                 <CardDescription className="text-base">
-                  {currentStratigy?.objective}
+                  {currentInitiative?.objective}
                 </CardDescription>
               </div>
               <Badge
                 variant={
-                  currentStratigy?.status === "On Track" ? "default" :
-                    currentStratigy?.status === "At Risk" ? "secondary" :
+                  currentInitiative?.status === "On Track" ? "default" :
+                    currentInitiative?.status === "At Risk" ? "secondary" :
                       "destructive"
                 }
-                className={`text-sm px-3 py-1 ${currentStratigy?.status === "On Track" ? "bg-green-100 text-green-800 hover:bg-green-100" :
-                  currentStratigy?.status === "At Risk" ? "bg-yellow-100 text-yellow-800 hover:bg-yellow-100" :
-                    "bg-red-100 text-red-800 hover:bg-red-100"
-                  }`}
+                className={`text-sm px-3 py-1 ${getStatusBadgeClasses(currentInitiative?.status)}`}
               >
-                {currentStratigy?.status || 'Unknown'}
+                {currentInitiative?.status || 'Unknown'}
               </Badge>
             </div>
           </CardHeader>
