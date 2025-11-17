@@ -244,7 +244,7 @@ export default function InitiativeTable() {
           />
         </div>
         <Select defaultValue="all" disabled={loading}>
-          <SelectTrigger className="w-[200px]">
+          <SelectTrigger className="w-[200px] border-border-main">
             <SelectValue placeholder="All Initiatives" />
           </SelectTrigger>
           <SelectContent>

@@ -1,10 +1,8 @@
 'use client';
 
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { ArrowLeft } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { ActivityComponent, DocumentsComponent, MilestonesComponent, OverviewComponent, TasksProgressComponent, TeamsBudgetComponent } from "../components/InitiativeDetailsTabs";
@@ -61,19 +59,9 @@ export default function InitiativeDetailsPage() {
 
   return (
     <div className="w-full h-full flex flex-col gap-4 p-4 overflow-hidden">
-      {/* Header with Back Button */}
       <div className="flex items-center gap-4">
-        <Button
-          onClick={() => router.push('/hub/strategy-management')}
-          variant="outline"
-          size="icon"
-          className="flex-shrink-0 aspect-square border-2 border-border bg-white hover:bg-accent active:scale-95 transition-all"
-        >
-          <ArrowLeft className="h-5 w-5 text-primary" />
-        </Button>
-
-        <Card className="flex-1">
-          <CardHeader className="pb-4">
+        <Card className="flex-1 border-none shadow-none bg-background py-2">
+          <CardHeader className="">
             <div className="flex items-center justify-between">
               <div className="flex flex-col gap-2">
                 <CardTitle className="text-2xl font-bold">
@@ -90,8 +78,8 @@ export default function InitiativeDetailsPage() {
                       "destructive"
                 }
                 className={`text-sm px-3 py-1 ${currentStratigy?.status === "On Track" ? "bg-green-100 text-green-800 hover:bg-green-100" :
-                    currentStratigy?.status === "At Risk" ? "bg-yellow-100 text-yellow-800 hover:bg-yellow-100" :
-                      "bg-red-100 text-red-800 hover:bg-red-100"
+                  currentStratigy?.status === "At Risk" ? "bg-yellow-100 text-yellow-800 hover:bg-yellow-100" :
+                    "bg-red-100 text-red-800 hover:bg-red-100"
                   }`}
               >
                 {currentStratigy?.status || 'Unknown'}
@@ -103,9 +91,9 @@ export default function InitiativeDetailsPage() {
 
       {/* Tabs */}
       <Tabs defaultValue="overview" className="flex-1 overflow-hidden flex flex-col">
-        <TabsList className="grid w-full grid-cols-6 mb-4">
+        <TabsList className="grid w-full grid-cols-6 mb-4 bg-background p-2">
           {tabs.map((tab) => (
-            <TabsTrigger key={tab.value} value={tab.value}>
+            <TabsTrigger key={tab.value} value={tab.value} className="data-[state=active]:bg-active-tabs dark:data-[state=active]:bg-active-tabs data-[state=active]:text-primary-foreground ">
               {tab.title}
             </TabsTrigger>
           ))}
@@ -115,7 +103,7 @@ export default function InitiativeDetailsPage() {
           <TabsContent
             key={tab.value}
             value={tab.value}
-            className="flex-1 overflow-auto"
+            className="flex-1 overflow-auto bg-background rounded-2xl"
           >
             {tab.component}
           </TabsContent>
