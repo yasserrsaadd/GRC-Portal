@@ -14,7 +14,7 @@ export default function page() {
     return (
         <div className="flex flex-col gap-4">
             <form className="flex flex-col gap-4">
-                <div className="flex flex-col gap-2 border rounded-2xl p-4">
+                <div className="flex flex-col gap-2 border rounded-2xl p-4 bg-background">
                     <h1 className="text-2xl font-bold">Vehicle Groups</h1>
                     <div className="text-muted-foreground">Group similar vehicles together (e.g., by type, fuel, year range) for efficient calculation</div>
                     <div className="flex flex-col gap-2">

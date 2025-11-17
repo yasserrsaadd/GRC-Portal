@@ -8,7 +8,7 @@ interface RegionalSettingsProps {
 
 export default function RegionalSettings({ setChanges }: RegionalSettingsProps) {
     return (
-        <section className="p-4 border rounded-xl">
+        <section className="p-4 border rounded-xl bg-background">
             <h1 className="font-bold text-2xl">Regional Settings</h1>
             <div className="grid grid-cols-3 gap-x-4">
                 <InputControl

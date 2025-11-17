@@ -33,7 +33,7 @@ interface ResultProps {
 
 const Result: React.FC<ResultProps> = ({ results }) => {
   return (
-    <div className="flex flex-col gap-4 rounded-[10px] bg-bg-2 p-4 border-border-muted border">
+    <div className="flex flex-col gap-4 rounded-[10px] bg-background p-4 border-border-muted border">
       <h2 className="text-2xl text-text font-bold">
         PCAF Real Estate Results
       </h2>

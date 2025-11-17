@@ -22,7 +22,7 @@ const FossilFuelEnergy: React.FC<FossilFuelEnergyProps> = ({ onChange }) => {
   };
 
   return (
-    <div className="bg-bg-2 border border-border-muted p-4 rounded-lg mt-4">
+    <div className="bg-background border border-border-muted p-4 rounded-lg mt-4">
       <h2 className="text-xl font-semibold text-text">
         Fossil Fuel Energy
       </h2>
@@ -77,7 +77,7 @@ const FossilFuelEnergy: React.FC<FossilFuelEnergyProps> = ({ onChange }) => {
             >
               <SelectValue placeholder="Select type" />
             </SelectTrigger>
-            <SelectContent className="bg-bg-2 border-border">
+            <SelectContent className="bg-background border-border">
               {fuelTypes.map((type) => (
                 <SelectItem
                   key={type}

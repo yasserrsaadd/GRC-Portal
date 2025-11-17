@@ -1,6 +1,6 @@
+import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Button } from "@/components/ui/button";
 import {
   Select,
   SelectContent,
@@ -158,7 +158,7 @@ const ProjectCardEdit = ({ project, onChange, onSave, onCancel }: ProjectCardEdi
             <SelectTrigger className="w-full border-border" id={`subtype-${project.id}`}>
               <SelectValue placeholder="Select type" />
             </SelectTrigger>
-            <SelectContent className="bg-bg-2 border-border">
+            <SelectContent className="bg-background border-border">
               {SUBTYPE_OPTIONS.map((option) => (
                 <SelectItem key={option} value={option}>
                   {option}
