@@ -15,6 +15,8 @@ export default function InitiativeDetailsPage() {
   const [currentStratigy, setCurrentStratigy] = useState();
   const activeTabClass = `
     data-[state=active]:bg-active-tabs
+    data-[state=active]:text-primary
+    dark:data-[state=active]:text-primary
     dark:data-[state=active]:bg-active-tabs
     data-[state=active]:border
     data-[state=active]:border-l-6
@@ -70,7 +72,7 @@ export default function InitiativeDetailsPage() {
   return (
     <div className="w-full h-full flex flex-col gap-4 p-4 overflow-hidden">
       <div className="flex items-center gap-4">
-        <Card className="flex-1 border-none shadow-none bg-background py-2">
+        <Card className="flex-1 border-border-main rounded-lg shadow-none bg-background py-2">
           <CardHeader className="">
             <div className="flex items-center justify-between">
               <div className="flex flex-col gap-2">
@@ -113,7 +115,7 @@ export default function InitiativeDetailsPage() {
           <TabsContent
             key={tab.value}
             value={tab.value}
-            className="flex-1 overflow-auto bg-background rounded-2xl"
+            className="flex-1 overflow-auto bg-background rounded-lg border border-border-main"
           >
             {tab.component}
           </TabsContent>

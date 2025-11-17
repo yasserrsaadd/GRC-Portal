@@ -4,7 +4,6 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Progress } from '@/components/ui/progress';
-import { ScrollArea } from '@/components/ui/scroll-area';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Spinner } from "@/components/ui/spinner";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
@@ -279,8 +278,8 @@ export default function InitiativeTable() {
           <Spinner className="size-8" />
         </div>
       ) : (
-        <div className="bg-background border-2 border-border-main p-4 rounded-2xl">
-          <ScrollArea className="w-full">
+        <div className="bg-background border-2 border-border-main p-4 rounded-2xl overflow-hidden">
+          <div className="overflow-x-auto w-full">
             <Table className="min-w-[1271px]">
               <TableHeader>
                 <TableRow className='border-border-main'>
@@ -341,7 +340,7 @@ export default function InitiativeTable() {
                 )}
               </TableBody>
             </Table>
-          </ScrollArea>
+          </div>
         </div>
       )}
 
