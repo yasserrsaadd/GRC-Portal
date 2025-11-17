@@ -1,5 +1,5 @@
 
-import { Label } from "@/components/ui/label";
+
 import {
   Select,
   SelectContent,
@@ -7,12 +7,12 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-
 import type React from "react";
+import { Label } from "../ui/label";
 import { Spinner } from "../ui/spinner";
 
 interface GlobalSelectProps {
-  label: string;
+  label?: string;
   items: Array<{ value: string ; itemName: React.ReactNode }>;
   placeholder?: string;
   value?: string ;
@@ -36,7 +36,7 @@ const GlobalSelect: React.FC<GlobalSelectProps> = ({
 }) => {
   return (
     <div className="w-full">
-      <Label className="text-sm mb-1 block">{label} {required && <span className="text-danger">*</span>} </Label>
+      {label && <Label className="text-sm mb-1 block">{label} {required && <span className="text-danger">*</span>} </Label>}
       <Select
         onValueChange={onChange}
         value={value}
