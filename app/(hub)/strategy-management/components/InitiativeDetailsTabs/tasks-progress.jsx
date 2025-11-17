@@ -4,7 +4,7 @@ import { ArrowRightIcon } from "lucide-react";
 
 export default function TasksProgress() {
   return (
-    <div className="max-w-7xl mx-auto p-4">
+    <div className="p-4">
       {/* Task Summary Section */}
       <div className="mb-8">
         <div className="flex justify-between items-center mb-4">

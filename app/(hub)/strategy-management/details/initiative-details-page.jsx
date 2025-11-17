@@ -10,10 +10,20 @@ import { useStratigyContext } from '../context';
 
 export default function InitiativeDetailsPage() {
   const searchParams = useSearchParams();
-  const router = useRouter();
   const initiativeId = searchParams.get('id');
   const { StratigyData } = useStratigyContext();
   const [currentStratigy, setCurrentStratigy] = useState();
+  const activeTabClass = `
+    data-[state=active]:bg-active-tabs
+    dark:data-[state=active]:bg-active-tabs
+    data-[state=active]:border
+    data-[state=active]:border-l-6
+    data-[state=active]:border-t-0
+    data-[state=active]:border-r-0
+    data-[state=active]:border-b-0
+    data-[state=active]:border-primary
+    dark:data-[state=active]:border-primary
+  `;
 
   useEffect(() => {
     if (initiativeId) {
@@ -91,9 +101,9 @@ export default function InitiativeDetailsPage() {
 
       {/* Tabs */}
       <Tabs defaultValue="overview" className="flex-1 overflow-hidden flex flex-col">
-        <TabsList className="grid w-full grid-cols-6 mb-4 bg-background p-2">
+        <TabsList className="grid w-full grid-cols-6 bg-background h-16 border border-border-main p-2 gap-2">
           {tabs.map((tab) => (
-            <TabsTrigger key={tab.value} value={tab.value} className="data-[state=active]:bg-active-tabs dark:data-[state=active]:bg-active-tabs data-[state=active]:text-primary-foreground ">
+            <TabsTrigger key={tab.value} value={tab.value} className={activeTabClass}>
               {tab.title}
             </TabsTrigger>
           ))}

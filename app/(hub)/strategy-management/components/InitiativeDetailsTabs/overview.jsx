@@ -79,16 +79,16 @@ export default function Overview() {
   ];
 
   return (
-    <div className="max-w-7xl mx-auto p-4 overflow-hidden overflow-y-auto h-full">
+    <div className="p-4 overflow-hidden overflow-y-auto h-full">
       {/* Statistic Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
         {stats.map((stat, index) => (
           <Card
             key={index}
-            className={`${stat.color === 'blue' ? 'bg-blue-50 border-blue-300' :
-              stat.color === 'green' ? 'bg-green-50 border-green-300' :
-                stat.color === 'pink' ? 'bg-pink-50 border-pink-300' :
-                  'bg-orange-50 border-orange-300'}`}
+            className={`${stat.color === 'blue' ? 'bg-blue-50 dark:bg-[#00474F14] border-blue-300' :
+              stat.color === 'green' ? 'bg-green-50 dark:bg-[#0A3D0B14] border-green-300' :
+                stat.color === 'pink' ? 'bg-pink-50 dark:bg-[#4B112E14] border-pink-300' :
+                  'bg-orange-50 dark:bg-[#4B2B0E14] border-orange-300'}`}
           >
             <CardContent className="p-4">
               <div className="flex justify-between items-end">
@@ -117,9 +117,9 @@ export default function Overview() {
       {/* Initiative Description */}
       <div className="mb-8">
         <h2 className="text-xl font-bold mb-2">Initiative Description</h2>
-        <Card className="bg-blue-50">
+        <Card className="bg-blue-50 dark:bg-[#00474F14] border-blue-300">
           <CardContent className="p-4">
-            <p className="text-gray-700">
+            <p className="text-muted-foreground">
               Comprehensive digital transformation initiative aimed at modernizing our core systems, improving operational efficiency, and enhancing service delivery capabilities. This initiative includes system upgrades, staff training, and process optimization to achieve strategic objectives.
             </p>
           </CardContent>

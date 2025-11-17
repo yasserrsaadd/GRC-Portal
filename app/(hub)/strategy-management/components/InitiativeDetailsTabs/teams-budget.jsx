@@ -20,7 +20,7 @@ export default function TeamsBudget() {
   };
 
   return (
-    <div className="max-w-7xl mx-auto p-4">
+    <div className="p-4">
       {/* Team Members Section */}
       <div>
         <h2 className="text-xl font-bold mb-4">Team Members</h2>
