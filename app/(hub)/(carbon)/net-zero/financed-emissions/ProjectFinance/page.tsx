@@ -341,7 +341,7 @@ const ProjectFinanceView: React.FC = () => {
         setError("Failed to calculate emissions. Please try again.");
         return;
       } else {
-        setProjectData(response);
+        setProjectData(response.data);
       }
       
     } catch (error) {
