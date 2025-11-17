@@ -41,7 +41,7 @@ class QaManagement {
   }
 
   //CPA
-  async getGPAFramework() {
+  async getCPAFramework() {
     const response = await Request.get('/decision-sight/qaip-cpa/framework');
     return response.data;
   }
@@ -53,6 +53,20 @@ class QaManagement {
 
   async getCPAAssessmentById(id: number) {
     const response = await Request.get(`/decision-sight/qaip-cpa/assessments/${id}`);
+    return response.data;
+  }
+
+  async submitCpaAssessment(assessment: any) {
+    const response = await Request.post(`/decision-sight/qaip-cpa/assessments/submit`, assessment);
+    return response.data;
+  }
+
+  //submit and calc
+  async updateCpaAssessmentById(updatedAssessment: any, id: number) {
+    const response = await Request.post(
+      `/decision-sight/qaip-cpa/assessments/${id}/submit`,
+      updatedAssessment,
+    );
     return response.data;
   }
 

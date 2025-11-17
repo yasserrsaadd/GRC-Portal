@@ -1,6 +1,7 @@
 import { Button } from '@/components/ui/button';
-import { practiceData, UKCodeAssessments } from '@/data/QAIP';
-import { useState } from 'react';
+import { practiceData } from '@/data/QAIP';
+import useUKCodeStore from '@/store/qaip/uk-code-store';
+import { useEffect, useState } from 'react';
 import InfoCard from './InfoCard';
 import UKPreviousAssessmentsDialog from './UKPreviousAssessmentsDialog';
 
@@ -10,10 +11,29 @@ interface PracticeAssessmentProps {
 
 function PracticeAssessment({ onNewAssessment }: PracticeAssessmentProps) {
   const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const { fetchFramework, createNewAssessment, framework } = useUKCodeStore();
 
-  const handleNewAssessment = () => {
-    // Call the parent callback to switch to standards tab with UK Code
-    onNewAssessment?.('uk-code');
+  useEffect(() => {
+    // Fetch framework
+    if (!framework) {
+      fetchFramework();
+    }
+  }, [framework, fetchFramework]);
+
+  const handleNewAssessment = async () => {
+    try {
+      if (!framework) {
+        await fetchFramework();
+      }
+
+      // Create new assessment
+      createNewAssessment();
+
+      // Switch to UK Code tab
+      onNewAssessment?.('uk-code');
+    } catch (error) {
+      console.error('Error creating new assessment:', error);
+    }
   };
 
   return (
@@ -40,7 +60,7 @@ function PracticeAssessment({ onNewAssessment }: PracticeAssessmentProps) {
       <UKPreviousAssessmentsDialog
         open={isDialogOpen}
         onOpenChange={setIsDialogOpen}
-        assessments={UKCodeAssessments}
+        onEditAssessment={onNewAssessment}
       />
     </>
   );

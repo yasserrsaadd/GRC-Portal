@@ -1,5 +1,13 @@
-import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
+import { Spinner } from '@/components/ui/spinner';
 import {
   Table,
   TableBody,
@@ -9,58 +17,168 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { Textarea } from '@/components/ui/textarea';
-import { mockOutcomes } from '@/data/QAIP';
-import type { Outcome, RatingType } from '@/lib/types/qaip.types';
-import { Link2, Upload } from 'lucide-react';
-import { useState } from 'react';
+import { useAlert } from '@/context/alert-context';
+import useUKCodeStore, { type RatingType } from '@/store/qaip/uk-code-store';
+import { FileEdit, FilePlus, Link2, Upload, X } from 'lucide-react';
 
 const ratingColors: Record<RatingType, string> = {
-  Conforms:
-    'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400 border-green-300 dark:border-green-700',
-  'Not Assessed':
-    'bg-gray-100 text-gray-800 dark:bg-gray-900/30 dark:text-gray-400 border-gray-300 dark:border-gray-700',
-  Partially:
-    'bg-orange-100 text-orange-800 dark:bg-orange-900/30 dark:text-orange-400 border-orange-300 dark:border-orange-700',
-  Generally:
-    'bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-400 border-blue-300 dark:border-blue-700',
-  'Not Conform':
-    'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-400 border-red-300 dark:border-red-700',
+  Conforms: 'bg-green-50 text-green-500 border-green-500',
+  'Generally Conforms': 'bg-blue-50 text-blue-500 border-blue-500',
+  'Partially Conforms': 'bg-[#FDEDC6]/80 text-[#9F651D] border-[#9F651D]',
+  'Does Not Conform': 'bg-red-50 text-red-600 border-red-600',
+  'Not Assessed': 'bg-[#F2F2F7] text-[#565E5E] border-[#565E5E]',
 };
 
+const ratingOptions: RatingType[] = [
+  'Conforms',
+  'Generally Conforms',
+  'Partially Conforms',
+  'Does Not Conform',
+  'Not Assessed',
+];
+
 function UKCodeStandardsTable() {
-  const [outcomes, setOutcomes] = useState<Outcome[]>(mockOutcomes);
+  const { addAlert } = useAlert();
+  const {
+    currentAssessment,
+    assessmentMode,
+    editingAssessmentId,
+    isLoadingFramework,
+    isSubmitting,
+    updatePrinciple,
+    submitAssessment,
+    clearAssessment,
+  } = useUKCodeStore();
 
-  const handleFileUpload = (outcomeIndex: number, standardIndex: number, file: File | null) => {
-    const updated = [...outcomes];
-    updated[outcomeIndex].standards[standardIndex].evidenceFile = file;
-    setOutcomes(updated);
+  const handleFileUpload = (outcomeId: string, principleIndex: number, file: File | null) => {
+    updatePrinciple(outcomeId, principleIndex, 'evidenceFile', file);
   };
 
-  const handleUrlChange = (outcomeIndex: number, standardIndex: number, url: string) => {
-    const updated = [...outcomes];
-    updated[outcomeIndex].standards[standardIndex].evidenceUrl = url;
-    setOutcomes(updated);
+  const handleUrlChange = (outcomeId: string, principleIndex: number, url: string) => {
+    updatePrinciple(outcomeId, principleIndex, 'evidenceUrl', url);
   };
 
-  const handlePracticeChange = (outcomeIndex: number, standardIndex: number, value: string) => {
-    const updated = [...outcomes];
-    updated[outcomeIndex].standards[standardIndex].yourPractice = value;
-    setOutcomes(updated);
+  const handleNotesChange = (outcomeId: string, principleIndex: number, notes: string) => {
+    updatePrinciple(outcomeId, principleIndex, 'notes', notes);
   };
 
-  const handleNotesChange = (outcomeIndex: number, standardIndex: number, notes: string) => {
-    const updated = [...outcomes];
-    updated[outcomeIndex].standards[standardIndex].notes = notes;
-    setOutcomes(updated);
+  const handleRatingChange = (outcomeId: string, principleIndex: number, rating: RatingType) => {
+    updatePrinciple(outcomeId, principleIndex, 'rating', rating);
   };
+
+  const handleSubmit = async () => {
+    try {
+      await submitAssessment();
+      addAlert({
+        title: 'Success',
+        description: `Assessment ${assessmentMode === 'edit' ? 'updated' : 'submitted'} successfully!`,
+        type: 'success',
+      });
+    } catch (error) {
+      addAlert({
+        title: 'Error',
+        description: `Failed to ${assessmentMode === 'edit' ? 'update' : 'submit'} assessment. Please try again.`,
+        type: 'error',
+      });
+    }
+  };
+
+  if (isLoadingFramework) {
+    return (
+      <div className="flex items-center justify-center min-h-[400px]">
+        <Spinner />
+      </div>
+    );
+  }
+
+  if (!currentAssessment || !assessmentMode) {
+    return (
+      <div className="flex flex-col items-center justify-center min-h-[400px] space-y-4">
+        <div className="text-center space-y-2">
+          <h3 className="text-xl font-semibold text-text-primary">No Active Assessment</h3>
+          <p className="text-text-muted max-w-md">
+            Please start a new assessment or select a previous assessment to edit from the Setup
+            tab.
+          </p>
+        </div>
+        <div className="flex gap-3">
+          <Button variant="outline" onClick={() => window.location.reload()}>
+            Back to Setup
+          </Button>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="w-full space-y-8 mt-8">
-      {outcomes.map((outcome, outcomeIndex) => (
-        <div key={outcome.id} className=" overflow-hidden">
+      {/* Assessment Mode */}
+      <div
+        className={`rounded-lg p-4 border-2 ${
+          assessmentMode === 'edit'
+            ? 'bg-blue-50 border-blue-200 dark:bg-blue-900/20 dark:border-blue-800'
+            : 'bg-green-50 border-green-200 dark:bg-green-900/20 dark:border-green-800'
+        }`}
+      >
+        <div className="flex items-center gap-3">
+          {assessmentMode === 'edit' ? (
+            <>
+              <FileEdit className="w-5 h-5 text-blue-600 dark:text-blue-400" />
+              <div>
+                <h3 className="font-semibold text-blue-900 dark:text-blue-300">
+                  Editing Assessment #{editingAssessmentId}
+                </h3>
+                <p className="text-sm text-blue-700 dark:text-blue-400">
+                  {currentAssessment.metadata.title} - Version {currentAssessment.metadata.version}
+                </p>
+              </div>
+            </>
+          ) : (
+            <>
+              <FilePlus className="w-5 h-5 text-green-600 dark:text-green-400" />
+              <div>
+                <h3 className="font-semibold text-green-900 dark:text-green-300">
+                  Creating New Assessment
+                </h3>
+                <p className="text-sm text-green-700 dark:text-green-400">
+                  {currentAssessment.metadata.title} - Version {currentAssessment.metadata.version}
+                </p>
+              </div>
+            </>
+          )}
+        </div>
+      </div>
+
+      {/* Header with Submit Button */}
+      <div className="flex justify-end items-center gap-3">
+        {/* <Button
+          variant="outline"
+          onClick={clearAssessment}
+          disabled={isSubmitting}
+          className="border-primary text-primary hover:text-primary"
+        >
+          Cancel
+        </Button> */}
+        <Button onClick={handleSubmit} disabled={isSubmitting} className="dark:text-white">
+          {isSubmitting ? (
+            <>
+              <Spinner className="mr-2 h-4 w-4" />
+              {assessmentMode === 'edit' ? 'Updating...' : 'Submitting...'}
+            </>
+          ) : (
+            `${assessmentMode === 'edit' ? 'Update' : 'Submit'} Assessment`
+          )}
+        </Button>
+      </div>
+
+      {/* Assessment Tables */}
+      {currentAssessment.assessment.map((outcome) => (
+        <div key={outcome.id} className="overflow-hidden">
           {/* Outcome Header */}
-          <div className=" mb-5">
-            <h3 className="text-lg font-bold text-primary">{outcome.name}</h3>
+          <div className="mb-5">
+            <h3 className="text-lg font-bold text-primary">
+              {outcome.outcome} - {outcome.outcome_description}
+            </h3>
           </div>
 
           {/* Outcome Table */}
@@ -72,14 +190,11 @@ function UKCodeStandardsTable() {
                   <TableHead className="font-medium text-text-muted min-w-[200px] p-4 text-center">
                     Standard
                   </TableHead>
-                  <TableHead className="font-medium text-text-muted min-w-[250px] p-4 text-center">
-                    Your Practice
-                  </TableHead>
                   <TableHead className="font-medium text-text-muted min-w-[200px] p-4 text-center">
                     Evidence
                   </TableHead>
                   <TableHead className="font-medium text-text-muted w-[150px] p-4 text-center">
-                    Assessor Rating
+                    Rating
                   </TableHead>
                   <TableHead className="font-medium text-text-muted min-w-[200px] p-4 text-center">
                     Notes
@@ -87,64 +202,80 @@ function UKCodeStandardsTable() {
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {outcome.standards.map((standard, standardIndex) => (
+                {outcome.principles.map((principle, principleIndex) => (
                   <TableRow
-                    key={`${outcome.id}-${standard.code}`}
+                    key={`${outcome.id}-${principle.principle}`}
                     className="hover:bg-bg-3 border-border"
                   >
                     {/* Code */}
                     <TableCell className="font-medium py-4 px-4 text-text-muted">
-                      {standard.code}
+                      {principle.principle}
                     </TableCell>
 
                     {/* Standard */}
                     <TableCell className="py-4 px-4">
                       <div className="space-y-1 min-w-[200px] max-w-[450px] whitespace-normal break-words text-center text-text-muted">
-                        <p className="font-bold">{standard.title}</p>
-                        <p className="text-sm">{standard.description}</p>
+                        <p className="text-sm">{principle.topic}</p>
                       </div>
-                    </TableCell>
-
-                    {/* Your Practice */}
-                    <TableCell className="align-top py-4 px-4">
-                      <Textarea
-                        value={standard.yourPractice}
-                        onChange={(e) =>
-                          handlePracticeChange(outcomeIndex, standardIndex, e.target.value)
-                        }
-                        placeholder="Describe your practice..."
-                        className="min-h-[100px] min-w-[300px] resize-none border-border focus-visible:ring-1 focus-visible:ring-accent text-text-muted"
-                      />
                     </TableCell>
 
                     {/* Evidence */}
                     <TableCell className="align-top py-6 min-w-[300px]">
                       <div className="space-y-2 px-4">
+                        {/* Show existing evidence files from backend */}
+                        {principle.evidence && principle.evidence.length > 0 && (
+                          <div className="mb-3 p-2 bg-blue-50 dark:bg-blue-900/20 rounded-md border border-blue-200 dark:border-blue-800">
+                            <p className="text-xs font-semibold text-blue-900 dark:text-blue-300 mb-2">
+                              Existing Evidence:
+                            </p>
+                            <div className="space-y-1">
+                              {principle.evidence.map((file: any, idx: number) => (
+                                <div
+                                  key={idx}
+                                  className="flex items-center gap-2 text-xs text-blue-700 dark:text-blue-400"
+                                >
+                                  <span className="truncate max-w-[200px]">
+                                    📎 {file.file_name || `Evidence ${idx + 1}`}
+                                  </span>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        )}
+
                         <div className="w-full">
                           <div className="gap-2 w-full text-text-subtle">
                             <input
                               type="file"
-                              id={`file-${outcomeIndex}-${standardIndex}`}
+                              id={`file-${outcome.id}-${principleIndex}`}
                               className="hidden"
                               onChange={(e) =>
                                 handleFileUpload(
-                                  outcomeIndex,
-                                  standardIndex,
+                                  outcome.id,
+                                  principleIndex,
                                   e.target.files?.[0] || null,
                                 )
                               }
                             />
                             <label
-                              htmlFor={`file-${outcomeIndex}-${standardIndex}`}
+                              htmlFor={`file-${outcome.id}-${principleIndex}`}
                               className="flex items-center gap-2 px-3 py-2 text-sm border border-border-subtle rounded-md cursor-pointer transition-colors hover:ring-1 hover:ring-accent text-text-subtle"
                             >
                               <Upload className="w-4 h-4" />
                               <span>Click to upload evidence</span>
                             </label>
-                            {standard.evidenceFile && (
-                              <span className="text-xs truncate max-w-[100px]">
-                                {standard.evidenceFile.name}
-                              </span>
+                            {principle.evidenceFile && (
+                              <div className="flex items-center gap-2 mt-2">
+                                <span className="text-xs truncate max-w-[200px]">
+                                  {principle.evidenceFile.name}
+                                </span>
+                                <button
+                                  onClick={() => handleFileUpload(outcome.id, principleIndex, null)}
+                                  className="text-red-500 hover:text-red-700"
+                                >
+                                  <X className="w-4 h-4" />
+                                </button>
+                              </div>
                             )}
                           </div>
                         </div>
@@ -152,9 +283,9 @@ function UKCodeStandardsTable() {
                         <div className="relative">
                           <Link2 className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-subtle" />
                           <Input
-                            value={standard.evidenceUrl}
+                            value={principle.evidenceUrl || ''}
                             onChange={(e) =>
-                              handleUrlChange(outcomeIndex, standardIndex, e.target.value)
+                              handleUrlChange(outcome.id, principleIndex, e.target.value)
                             }
                             placeholder="Enter URL"
                             className="pl-10 focus-visible:ring-1 focus-visible:ring-accent border border-border-subtle placeholder:text-text-subtle"
@@ -163,21 +294,45 @@ function UKCodeStandardsTable() {
                       </div>
                     </TableCell>
 
-                    {/* Assessor Rating */}
+                    {/* Rating */}
                     <TableCell className="text-center align-middle py-4">
                       <div className="flex items-center justify-center min-w-[150px]">
-                        <Badge className={`${ratingColors[standard.rating]} border`}>
-                          {standard.rating}
-                        </Badge>
+                        <Select
+                          value={principle.rating}
+                          onValueChange={(value: RatingType) =>
+                            handleRatingChange(outcome.id, principleIndex, value)
+                          }
+                        >
+                          <SelectTrigger
+                            className={`w-full ${
+                              principle.rating
+                                ? ratingColors[principle.rating as RatingType]
+                                : 'bg-gray-50 text-gray-500 border-gray-300'
+                            }`}
+                          >
+                            <SelectValue placeholder="Select rating" />
+                          </SelectTrigger>
+                          <SelectContent>
+                            {ratingOptions.map((rating) => (
+                              <SelectItem
+                                key={rating}
+                                value={rating}
+                                className={`${ratingColors[rating]} my-1`}
+                              >
+                                {rating}
+                              </SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
                       </div>
                     </TableCell>
 
                     {/* Notes */}
                     <TableCell className="align-top py-4 px-4">
                       <Textarea
-                        value={standard.notes}
+                        value={principle.notes}
                         onChange={(e) =>
-                          handleNotesChange(outcomeIndex, standardIndex, e.target.value)
+                          handleNotesChange(outcome.id, principleIndex, e.target.value)
                         }
                         placeholder="Add notes..."
                         className="min-h-[100px] min-w-[270px] resize-none focus-visible:ring-1 focus-visible:ring-accent border-border-muted"
@@ -190,6 +345,28 @@ function UKCodeStandardsTable() {
           </div>
         </div>
       ))}
+
+      {/* Bottom Submit Button */}
+      <div className="flex justify-end gap-3 pt-6 border-t border-border">
+        <Button
+          variant="outline"
+          onClick={clearAssessment}
+          disabled={isSubmitting}
+          className="border-primary text-primary hover:text-primary"
+        >
+          Cancel
+        </Button>
+        <Button onClick={handleSubmit} disabled={isSubmitting} className="dark:text-white">
+          {isSubmitting ? (
+            <>
+              <Spinner className="mr-2 h-4 w-4" />
+              {assessmentMode === 'edit' ? 'Updating...' : 'Submitting...'}
+            </>
+          ) : (
+            `${assessmentMode === 'edit' ? 'Update' : 'Submit'} Assessment`
+          )}
+        </Button>
+      </div>
     </div>
   );
 }
