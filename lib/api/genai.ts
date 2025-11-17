@@ -1,4 +1,4 @@
-import type { Initiative } from '@/app/(hub)/strategy-management/context';
+import type { Initiative } from '@/lib/types';
 import { Request } from './request';
 
 export interface GapIdentifiedAIPayload {
