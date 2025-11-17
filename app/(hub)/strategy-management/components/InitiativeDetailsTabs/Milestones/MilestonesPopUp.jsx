@@ -8,79 +8,64 @@ import { Label } from '@/components/ui/label';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
+import { useAlert } from '@/context/alert-context';
+import Requests from '@/lib/api';
 import { cn } from '@/lib/utils';
 import { AIIcon } from '@/public/assets/icons';
 import { format } from 'date-fns';
-import Cookies from 'js-cookie';
 import { useState } from 'react';
 import { HiOutlineCalendarDateRange } from 'react-icons/hi2';
 import { IoIosCloseCircleOutline } from 'react-icons/io';
 
 export default function MilestonesPopUp({ opened, close }) {
+  const { addAlert } = useAlert();
   const [milestones, setMilestones] = useState(['']);
   const [InputDatatAI, setInputData] = useState({});
   const [loadingInputAI, setLoading] = useState({});
   const [dueDate, setDueDate] = useState();
+
   const GeneratewithAI = async (required_output, output, output_type, annual_revenue_total, annual, Body) => {
-    const token = Cookies.get("level_user_token");
-    if (!token) {
-      throw new Error("Token not found");
-    }
-    const body = {
-      "processor": "strategy_management_single",
-      "resources": {
-        "org_info": {
-          "company_name": "test comp",
-          "annual_revenue_total": annual_revenue_total || 1000000
+    const payload = Body || {
+      processor: "strategy_management_single",
+      resources: {
+        org_info: {
+          company_name: "test comp",
+          annual_revenue_total: annual_revenue_total || 1000000
         },
-        "recent_data": [
+        recent_data: [
           {
-            "company_asset": "batata"
+            company_asset: "batata"
           },
           {
-            "company_asset": "moz"
+            company_asset: "moz"
           }
         ],
-        "current_data": {
-          "company_asset": "bateee5",
-          "annual": annual || 20000
+        current_data: {
+          company_asset: "bateee5",
+          annual: annual || 20000
         },
-        "required_output": required_output,
-        "output": output, // text || number
-        "output_type": output_type // optional (refine | lengthen | shorten)
+        required_output: required_output,
+        output: output,
+        output_type: output_type
       }
-    }
+    };
+
     try {
-      setLoading((prev) => ({ ...prev, [required_output]: true }))
-      const response = await fetch(
-        "https://gen-ai0-staging.azurewebsites.net/process_request",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${token}`,
-          },
-          body: JSON.stringify(Body || body),
-        }
-      );
+      setLoading((prev) => ({ ...prev, [required_output]: true }));
+      const response = await Requests.GenAI.generateFindingsText(payload);
 
-
-      const data = await response.json();
-      data?.ai_response?.milestones
-        ? setMilestones(data)
-        : setInputData((prev) => ({ ...prev, [required_output]: data }));
-
-
-      console.log(data);
-
+      if (response?.ai_response?.milestones) {
+        setMilestones(response);
+      } else {
+        setInputData((prev) => ({ ...prev, [required_output]: response }));
+      }
     } catch (error) {
-      setLoading((prev) => ({ ...prev, [required_output]: false }))
-      console.error("[handleEnhanceAnswer] Error fetching AI response:", error);
+      console.error("[GeneratewithAI] Error:", error);
+      addAlert({ type: 'error', title: 'Error', description: 'Failed to generate content. Please try again.' });
     } finally {
-      setLoading((prev) => ({ ...prev, [required_output]: false }))
+      setLoading((prev) => ({ ...prev, [required_output]: false }));
     }
-
-  }
+  };
   const DescriptionTextAreaWithAI = ({
     label,
     placeholder,
@@ -156,12 +141,6 @@ export default function MilestonesPopUp({ opened, close }) {
             </Select>
           </div>
 
-          {/* <TextInput
-                    label="Description"
-                    required
-                    // description="Input description"
-                    placeholder="Describe the Strategic Initiative and it’s purpose"
-                /> */}
           <DescriptionTextAreaWithAI
             label="Budget (€)"
             placeholder="Write your number here..."
@@ -198,7 +177,6 @@ export default function MilestonesPopUp({ opened, close }) {
                   mode="single"
                   selected={dueDate}
                   onSelect={setDueDate}
-                  initialFocus
                 />
               </PopoverContent>
             </Popover>

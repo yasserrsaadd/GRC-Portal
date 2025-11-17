@@ -7,8 +7,9 @@ import { Progress } from '@/components/ui/progress';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Spinner } from "@/components/ui/spinner";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { useAlert } from '@/context/alert-context';
+import Requests from '@/lib/api';
 import { AIIcon } from '@/public/assets/icons';
-import Cookies from 'js-cookie';
 import { ArrowDown, ArrowUp, ArrowUpDown, Search } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
@@ -73,6 +74,7 @@ function sortData(Data, payload) {
 export default function InitiativeTable() {
   const router = useRouter();
   const { Data, setData } = useStratigyContext();
+  const { addAlert } = useAlert();
   const [opened, setOpened] = useState(false);
   const [search, setSearch] = useState('');
   const [sortBy, setSortBy] = useState(null);
@@ -186,44 +188,31 @@ export default function InitiativeTable() {
   ));
 
   const GeneratewithAI = async () => {
-    const token = Cookies.get("level_user_token");
-    if (!token) {
-      throw new Error("Token not found");
-    }
-    const body = {
-      "processor": "strategy_management_strategies",
-      "resources": {
-        "org_info": {
-          "company_name": "test comp",
-          "annual_revenue_total": 1000
+    const payload = {
+      processor: "strategy_management_strategies",
+      resources: {
+        org_info: {
+          company_name: "test comp",
+          annual_revenue_total: 1000
         },
-        "recent_data": Data
+        recent_data: Data
       }
-    }
+    };
+
     try {
-      setLoading(true)
-      const response = await fetch(
-        "https://gen-ai0-staging.azurewebsites.net/process_request",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${token}`,
-          },
-          body: JSON.stringify(body),
-        }
-      );
+      setLoading(true);
+      const response = await Requests.GenAI.generateStrategies(payload);
 
-      const data = await response.json();
-      setData(data?.ai_response?.strategies)
-      setSortedData(data?.ai_response?.strategies)
-      console.log(data);
-
+      if (response?.ai_response?.strategies) {
+        setData(response.ai_response.strategies);
+        setSortedData(response.ai_response.strategies);
+        addAlert({ type: 'success', title: 'Success', description: 'Strategies generated successfully!', duration: 3000});
+      }
     } catch (error) {
-      setLoading(false)
-      console.error("[handleEnhanceAnswer] Error fetching AI response:", error);
+      console.error("[GeneratewithAI] Error:", error);
+      addAlert({ type: 'error', title: 'Error', description: 'Failed to generate strategies. Please try again.', duration: 5000 });
     } finally {
-      setLoading(false)
+      setLoading(false);
     }
   }
 

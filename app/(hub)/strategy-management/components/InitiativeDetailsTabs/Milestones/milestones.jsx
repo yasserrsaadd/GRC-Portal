@@ -4,12 +4,14 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Spinner } from "@/components/ui/spinner";
+import { useAlert } from '@/context/alert-context';
+import Requests from '@/lib/api';
 import { AIIcon } from "@/public/assets/icons";
-import Cookies from "js-cookie";
 import { useState } from "react";
 import MilestonesPopUp from "./MilestonesPopUp";
 
 export default function Milestones() {
+  const { addAlert } = useAlert();
   const [opened, setOpened] = useState(false);
   const milestones = [
     {
@@ -37,51 +39,35 @@ export default function Milestones() {
       targetDate: '2025-12-31'
     }
   ];
-  const [Data, setData] = useState(milestones)
-  const [loading, setLoading] = useState(false)
+  const [Data, setData] = useState(milestones);
+  const [loading, setLoading] = useState(false);
+
   const GeneratewithAI = async () => {
-    const token = Cookies.get("level_user_token");
-    if (!token) {
-      throw new Error("Token not found");
-    }
-    const body = {
-      "processor": "strategy_management_milestones",
-      "resources": {
-        "org_info": {
-          "company_name": "test comp",
-          "annual_revenue_total": 1000
+    const payload = {
+      processor: "strategy_management_milestones",
+      resources: {
+        org_info: {
+          company_name: "test comp",
+          annual_revenue_total: 1000
         },
-        "recent_data": milestones
+        recent_data: milestones
       }
-    }
+    };
+
     try {
-      setLoading(true)
-      const response = await fetch(
-        "https://gen-ai0-staging.azurewebsites.net/process_request",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${token}`,
-          },
-          body: JSON.stringify(body),
-        }
-      );
+      setLoading(true);
+      const response = await Requests.GenAI.generateMilestones(payload);
 
-
-      const data = await response.json();
-
-      setData(data?.ai_response?.milestones)
-      // setSortedData(data?.ai_response?.strategies)
-      console.log(data);
-
+      if (response?.ai_response?.milestones) {
+        setData(response.ai_response.milestones);
+        addAlert({ type: 'success', title: 'Success', description: 'Milestones generated successfully!', duration: 3000 });
+      }
     } catch (error) {
-      setLoading(false)
-      console.error("[handleEnhanceAnswer] Error fetching AI response:", error);
+      console.error("[GeneratewithAI] Error:", error);
+      addAlert({ type: 'error', title: 'Error', description: 'Failed to generate milestones. Please try again.', duration: 5000 });
     } finally {
-      setLoading(false)
+      setLoading(false);
     }
-
   }
 
   return (
@@ -109,7 +95,7 @@ export default function Milestones() {
         <div className="space-y-4">
           {(Data)?.map((milestone, idx) => (
             <Card
-              key={milestone.idx}
+              key={idx}
               className="border border-border-main rounded-lg p-4"
             >
               <div className="flex justify-between items-center">
@@ -117,27 +103,42 @@ export default function Milestones() {
                 <div className="flex items-center space-x-3">
                   <span
                     className={`w-3 h-3 rounded-full ${milestone.status === 'Completed' ? 'bg-green-500' :
-                      milestone.status === 'In Progress' ? 'bg-blue-500' : 'bg-gray-400'
+                        milestone.status === 'In Progress' ? 'bg-blue-500' : 'bg-gray-400'
                       }`}
                   ></span>
-                  <span className="font-medium">{milestone.title || milestone.phase}</span>
+                  <div className="flex flex-col">
+                    <span className="font-medium">{milestone.title || milestone.phase}</span>
+                    {milestone.description && (
+                      <span className="text-sm text-muted-foreground mt-1">{milestone.description}</span>
+                    )}
+                  </div>
                 </div>
 
                 {/* Status Badge */}
-                <Badge
-                  variant="secondary"
-                  className={`${milestone.status === 'Completed' ? 'bg-green-100 text-green-800 hover:bg-green-100' :
-                    milestone.status === 'In Progress' ? 'bg-blue-100 text-blue-800 hover:bg-blue-100' : 'bg-gray-100 text-gray-800 hover:bg-gray-100'
-                    }`}
-                >
-                  {milestone.status}
-                </Badge>
+                {milestone.status && (
+                  <Badge
+                    variant="secondary"
+                    className={`${milestone.status === 'Completed' ? 'bg-green-100 text-green-800 hover:bg-green-100' :
+                        milestone.status === 'In Progress' ? 'bg-blue-100 text-blue-800 hover:bg-blue-100' :
+                          'bg-gray-100 text-gray-800 hover:bg-gray-100'
+                      }`}
+                  >
+                    {milestone.status}
+                  </Badge>
+                )}
               </div>
 
-              {/* Target Date */}
-              <p className="text-sm text-gray-500 mt-1">
-                Target Date: {milestone.due_date || milestone.targetDate}
-              </p>
+              {/* Target Date & Budget */}
+              <div className="flex items-center gap-4 mt-2 text-sm text-muted-foreground">
+                <span>
+                  Target Date: {milestone.due_date || milestone.targetDate}
+                </span>
+                {milestone.budget && (
+                  <span>
+                    Budget: €{milestone.budget.toLocaleString()}
+                  </span>
+                )}
+              </div>
             </Card>
           ))}
         </div>
