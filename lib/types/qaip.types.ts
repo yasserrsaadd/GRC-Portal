@@ -55,7 +55,7 @@ export interface Principle {
   standards: Standard[];
 }
 
-interface Domain {
+export interface Domain {
   id: string;
   domain: string;
   domain_description: string;
@@ -75,4 +75,23 @@ export interface AssessmentData {
     version: string;
     updated: string;
   };
+}
+
+//For MockData
+export interface MockStandard {
+  code: string;
+  title: string;
+  description: string;
+  yourPractice: string;
+  rating: RatingType;
+  notes: string;
+  evidenceFile: File | null;
+  evidenceUrl: string;
+  evidence?: any[];
+}
+
+export interface MockDomain {
+  id: string;
+  name: string;
+  standards: MockStandard[];
 }
