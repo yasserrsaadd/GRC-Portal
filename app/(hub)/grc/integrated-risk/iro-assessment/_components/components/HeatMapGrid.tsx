@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useRiskStore } from '../../store';
 
 // Risk severity configuration
@@ -61,60 +61,71 @@ export const HeatMapGrid = () => {
     setActiveCell(next);
     if (next) {
       setCalcRisk(next);
+    }else{
+      setCalcRisk(0);
     }
   };
 
+  useEffect(() => {
+    if (!activeCell) {
+      setCalcRisk(0);
+    }
+  }, []);
+
   return (
-    <div className="flex justify-center items-center w-full">
-      <div className="flex flex-col items-center shadow-md rounded-md p-5 mb-3 ">
-        <div className="text-start w-full">
-          <h1 className="text-lg font-semibold mb-2">5×5 Risk Matrix Reference</h1>
-        </div>
-        <div className="grid grid-cols-5 gap-4 min-w-[fit-content]">
-          {/* Grid rows */}
-          {[5, 4, 3, 2, 1].map((likelihood) => (
-            <React.Fragment key={likelihood}>
-              {[1, 2, 3, 4, 5].map((impact) => {
-                const cell = heatMapData.find(
-                  (d) => d.likelihood === likelihood && d.impact === impact,
-                );
-
-                const score = cell?.score ?? 0;
-                const riskLevel = getRiskLevel(score);
-
-                return (
-                  <button
-                    onClick={() => handleCellClick(cell?.score)}
-                    type="button"
-                    key={`${likelihood}-${impact}`}
-                    className={`
-                    relative aspect-square w-40 h-20 mx-auto rounded-lg border-2 shadow-sm
-                    flex flex-col items-center justify-center cursor-pointer 
-                    transition-all duration-200 hover:shadow-md hover:scale-105
-                    ${riskLevel.color} ${activeCell === score ? '!border-primary border-4' : ''}
-                  `}
-                    title={`Likelihood: ${likelihood} | Impact: ${impact} | Score: ${score} | ${cell?.count ?? 0} risk(s)`}
-                  >
-                    {/* Score display */}
-                    <div className={`text-2xl font-semibold text-black mb-1`}>{score}</div>
-
-                    {/* Risk level label */}
-                    {/* <div className={`text-sm font-semibold text-black mb-2`}>{riskLevel.label}</div> */}
-
-                    {/* Risk level icon */}
-                    {/* <div className="flex items-center justify-center">
-                    <span className={`text-lg font-bold text-black`}>{riskLevel.icon}</span>
-                  </div> */}
-                  </button>
-                );
-              })}
-            </React.Fragment>
-          ))}
-        </div>
-        <p className="mt-2 text-muted-foreground">
-          Current Selection: Likelihood 3 × Impact 3 = 9
-        </p>
-      </div>
+    <div className="flex justify-center items-center w-full px-2 sm:px-4">
+  <div className="flex flex-col items-center shadow-md rounded-md p-3 sm:p-5 mb-3 w-full max-w-7xl">
+    <div className="text-start w-full">
+      <h1 className="text-base sm:text-lg font-semibold mb-2">5×5 Risk Matrix Reference</h1>
     </div>
+    <div className="grid grid-cols-5 gap-2 sm:gap-3 md:gap-4 w-full">
+      {/* Grid rows */}
+      {[5, 4, 3, 2, 1].map((likelihood) => (
+        <React.Fragment key={likelihood}>
+          {[1, 2, 3, 4, 5].map((impact) => {
+            const cell = heatMapData.find(
+              (d) => d.likelihood === likelihood && d.impact === impact,
+            );
+
+            const score = cell?.score ?? 0;
+            const riskLevel = getRiskLevel(score);
+
+            return (
+              <button
+                onClick={() => handleCellClick(cell?.score)}
+                type="button"
+                key={`${likelihood}-${impact}`}
+                className={`
+                  relative aspect-square w-full lg:h-24 lg:w-40 rounded-md sm:rounded-lg border-2 shadow-sm
+                  flex flex-col items-center justify-center cursor-pointer 
+                  transition-all duration-200 hover:shadow-md hover:scale-105
+                  min-h-[50px] sm:min-h-[70px] md:min-h-[80px]
+                  ${riskLevel.color} ${activeCell === score ? '!border-primary border-4' : ''}
+                `}
+                title={`Likelihood: ${likelihood} | Impact: ${impact} | Score: ${score} | ${cell?.count ?? 0} risk(s)`}
+              >
+                {/* Score display */}
+                <div className="text-lg sm:text-xl md:text-2xl font-semibold text-black">
+                  {score}
+                </div>
+
+                {/* Risk level label */}
+                {/* <div className={`text-sm font-semibold text-black mb-2`}>{riskLevel.label}</div> */}
+
+                {/* Risk level icon */}
+                {/* <div className="flex items-center justify-center">
+                  <span className={`text-lg font-bold text-black`}>{riskLevel.icon}</span>
+                </div> */}
+              </button>
+            );
+          })}
+        </React.Fragment>
+      ))}
+    </div>
+    <p className="mt-2 text-xs sm:text-sm text-muted-foreground text-center">
+      Current Selection: Likelihood 3 × Impact 3 = 9
+    </p>
+  </div>
+</div>
   );
 };

@@ -46,7 +46,7 @@ class S3 implements IS3 {
   async createRisk(data: IRisk) {
     try {
       const res = await Request.post('/s3/risks', data);
-      return res.data;
+      return res;
     } catch (error) {
       return error;
     }

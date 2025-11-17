@@ -111,6 +111,11 @@ class Auth {
     });
     return { success: res.success, data: res.data, error: res.message };
   }
+
+    async getAllUsers() {
+    const res = await Request.get(`auth/api/v1/organizations/current/users`);
+    return { success: res.success, data: res.data, error: res.message };
+  }
   
   async deleteUser(companyId: string, userId: string) {
     const res = await Request.delete(`auth/api/v1/organizations/${companyId}/users/${userId}`);
