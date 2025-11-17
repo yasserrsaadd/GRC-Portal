@@ -5,9 +5,14 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
+import { useRiskStore } from '../../store';
 import { ALERT_MESSAGES, defaultFormValues, ROUTES } from '../constants/riskFormConstants';
 import { IROAssessmentFormData, iroAssessmentFormSchema } from '../riskFormSchema';
-import { convertFormDataToRisk, convertRiskToFormData } from '../utils/riskFormUtils';
+import {
+  convertFormDataToRisk,
+  convertRiskToFormData,
+  convertToFormData,
+} from '../utils/riskFormUtils';
 
 interface UseRiskFormProps {
   mode: 'view' | 'edit' | 'add';
@@ -21,6 +26,7 @@ export const useRiskFormHook = ({ mode, riskId }: UseRiskFormProps) => {
   const [loading, setLoading] = useState<boolean>(false);
   const { addAlert } = useAlert();
   const router = useRouter();
+  const { attachments, setAttachments } = useRiskStore();
 
   // Initialize React Hook Form
   const methods = useForm<IROAssessmentFormData>({
@@ -86,15 +92,23 @@ export const useRiskFormHook = ({ mode, riskId }: UseRiskFormProps) => {
    * Submit form data
    */
   const onSubmit = async (data: IROAssessmentFormData) => {
-    // Prepare data according to new IRisk interface with proper enum types
-    const riskData = convertFormDataToRisk(data, riskId, mode);
+    let riskData;
+    if (attachments.length > 0) {
+      riskData = convertToFormData(data, attachments);
+    } else {
+      // Prepare data according to new IRisk interface with proper enum types
+      console.log('🚀 ~ onSubmit ~ data:', data);
+      riskData = convertFormDataToRisk(data, riskId, mode);
+    }
 
     setLoading(true);
     try {
       if (mode === 'edit' && riskId) {
         await Requests.S3.updateRisk(riskId, riskData);
+        setAttachments([]);
       } else {
         await Requests.S3.createRisk(riskData as IRisk);
+        setAttachments([]);
       }
 
       addAlert(ALERT_MESSAGES.SAVE_SUCCESS(mode));

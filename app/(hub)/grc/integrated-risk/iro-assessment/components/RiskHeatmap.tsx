@@ -1,19 +1,12 @@
 'use client';
 
-import React, { memo } from 'react';
-import { FaArrowUp, FaCheck } from 'react-icons/fa';
+import React, { memo, useEffect, useState } from 'react';
+import { FaArrowDown, FaArrowLeft, FaArrowRight, FaArrowUp, FaCheck } from 'react-icons/fa';
 import { FaX } from 'react-icons/fa6';
 import { getRiskImpactNumber, getRiskLikelihoodNumber } from '../_components/utils/riskFormUtils';
 import { useRiskStore } from '../store';
 
 const RiskHeatmap = memo(function RiskHeatmap() {
-  const selectedCellId = useRiskStore((s) => s.selectedCellId);
-  const setSelectedCellId = useRiskStore((s) => s.setSelectedCellId);
-
-  const handleCellClick = (id: string) => {
-    setSelectedCellId(selectedCellId === id ? undefined : id);
-  };
-
   return (
     <div className="space-y-4">
       <div className="flex items-baseline justify-between gap-4">
@@ -25,17 +18,26 @@ const RiskHeatmap = memo(function RiskHeatmap() {
         </div>
         <p className="text-[11px] text-muted-foreground">Likelihood (1–5) × Impact (1–5)</p>
       </div>
+      <HeatMapGrid />
 
-      <div className="relative">
-        <HeatMapGrid />
-
-        <div className="mt-3 flex items-center justify-between text-[11px] text-muted-foreground">
-          <span>← Lower Impact</span>
-          <span>Higher Likelihood →</span>
+      <div className="mt-3 flex items-center justify-between text-[11px] text-muted-foreground">
+        <div className="flex items-center gap-1">
+          <FaArrowLeft /> <span>Lower Impact</span>
         </div>
-        <div className="mt-1 flex items-center justify-between text-[11px] text-muted-foreground">
-          <span>Likelihood Decreases</span>
-          <span>Impact Increases →</span>
+
+        <div>
+          <span className="flex items-center gap-1">
+            <FaArrowUp />
+            <span>Likelihood Increases </span>
+          </span>
+          <span className="flex items-center gap-1">
+            <FaArrowDown />
+            <span>Likelihood Decreases</span>
+          </span>
+        </div>
+
+        <div className="flex items-center gap-1">
+          <span>Impact Increases</span> <FaArrowRight />
         </div>
       </div>
     </div>
@@ -83,8 +85,9 @@ const getRiskLevel = (score: number) => {
   return RISK_LEVELS.CRITICAL;
 };
 
-const HeatMapGrid = () => {
-  const risks = useRiskStore((s) => s.risks);
+export const HeatMapGrid = () => {
+  const { risks, getAllRisks } = useRiskStore();
+  const [activeCell, setActiveCell] = useState<number | null>(null);
   const heatMapData: any[] = [];
   for (let likelihood = 5; likelihood >= 1; likelihood--) {
     for (let impact = 1; impact <= 5; impact++) {
@@ -104,9 +107,20 @@ const HeatMapGrid = () => {
     }
   }
 
+const handleCellClick = (score: number) => {
+  const next = activeCell === score ? null : score;
+  setActiveCell(next);
+
+  if (next) {
+    getAllRisks(`page=1&limit=10&riskScore=${next}`);
+  } else {
+    getAllRisks(`page=1&limit=10`);
+  }
+};
+
   return (
     <div className="flex-1">
-      <div className="grid grid-cols-5 gap-4">
+      <div className="grid grid-cols-5 gap-4 min-w-[fit-content]">
         {/* Grid rows */}
         {[5, 4, 3, 2, 1].map((likelihood) => (
           <React.Fragment key={likelihood}>
@@ -120,23 +134,22 @@ const HeatMapGrid = () => {
               const hasRisks = (cell?.count ?? 0) > 0;
 
               return (
-                <div
+                <button
+                  onClick={() => handleCellClick( cell?.score)}
                   key={`${likelihood}-${impact}`}
                   className={`
                     relative aspect-square w-40 h-28 mx-auto rounded-lg border-2 shadow-sm
                     flex flex-col items-center justify-center cursor-pointer 
                     transition-all duration-200 hover:shadow-md hover:scale-105
-                    overflow-x-auto
-                    ${riskLevel.color}
+                    ${riskLevel.color} ${activeCell === score ? '!border-primary border-4' : ''}
                   `}
                   title={`Likelihood: ${likelihood} | Impact: ${impact} | Score: ${score} | Risk Level: ${riskLevel.label} | ${cell?.count ?? 0} risk(s)`}
                 >
-                  {/* Risk count badge
                   {hasRisks && (
-                    <div className="absolute -top-2 -right-2 bg-blue-500 text-white text-xs rounded-full w-6 h-6 flex items-center justify-center font-bold">
+                    <div className="absolute -top-2 -right-2 bg-primary text-white text-xs rounded-full w-6 h-6 flex items-center justify-center font-bold">
                       {cell.count}
                     </div>
-                  )} */}
+                  )}
 
                   {/* Score display */}
                   <div className={`text-3xl font-bold text-black mb-1`}>{score}</div>
@@ -148,7 +161,7 @@ const HeatMapGrid = () => {
                   <div className="flex items-center justify-center">
                     <span className={`text-lg font-bold text-black`}>{riskLevel.icon}</span>
                   </div>
-                </div>
+                </button>
               );
             })}
           </React.Fragment>
