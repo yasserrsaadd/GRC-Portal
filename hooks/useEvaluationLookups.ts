@@ -21,9 +21,10 @@ export function useEvaluationLookups() {
     setError((e) => ({ ...e, strategies: undefined }));
     try {
       const response = await Requests.S3.getMitigationStrategyTypes();
-      const mapped = (response || []).map((strategy: { id: string; name: string }) => ({
+      const mapped = (response.data || []).map((strategy: { id: string; name: string; risks: string[] }) => ({
         value: strategy.id,
         label: strategy.name,
+        risks: strategy.risks,
       }));
       setStrategies(mapped);
     } catch (err) {

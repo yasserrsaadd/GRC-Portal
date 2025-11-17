@@ -16,9 +16,9 @@ interface IS3 {
   getFindingsChart(): Promise<any>;
 }
 class S3 implements IS3 {
-  async getAllRisks() {
+  async getAllRisks(params?: string) {
     try {
-      const response = await Request.get(`/risks`,null,{baseURL: 'https://portals3-staging-dwdwc5d6dnhyhpbb.uksouth-01.azurewebsites.net'});
+      const response = await Request.get(`/s3/risks/${params || ''}`);
       return response.data;
     } catch (error) {
       return error;
@@ -70,8 +70,8 @@ class S3 implements IS3 {
     }
   }
   async getMitigationStrategyTypes() {
-    const response = await Request.get('/controls',null,{baseURL: 'https://portals3-staging-dwdwc5d6dnhyhpbb.uksouth-01.azurewebsites.net'});
-    return response.data.data;
+    const response = await Request.get('/s3/controls');
+    return response.data;
   }
 
   async getRisks() {

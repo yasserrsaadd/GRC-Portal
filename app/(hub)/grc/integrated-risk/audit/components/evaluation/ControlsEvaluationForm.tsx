@@ -76,7 +76,6 @@ export default function ControlsEvaluationForm() {
 
   const onSubmit = async (data: EvaluationFormValues) => {
     try {
-
       const formData = new FormData();
       
       // Add arrays as repeated form entries so backend receives arrays (e.g. control_types[])
