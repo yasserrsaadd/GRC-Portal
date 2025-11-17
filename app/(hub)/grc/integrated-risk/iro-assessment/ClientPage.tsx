@@ -11,7 +11,7 @@ const ClientPage = memo(function RiskDashboard() {
 
   useEffect(() => {
     if (risks.length === 0) {
-      getAllRisks(`page=${page}&limit=10`);
+      getAllRisks(`page=${page}`);
     }
   }, [page]);
 

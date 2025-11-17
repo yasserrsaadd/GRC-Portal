@@ -14,16 +14,15 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { useAlert } from '@/context/alert-context';
-import { getOwners } from '@/lib/utils/IRO-risk-table';
 import { Edit, Eye, Trash, X } from 'lucide-react';
 import Link from 'next/link';
 import { ChangeEvent, memo, useEffect, useState } from 'react';
 import { FaCheck } from 'react-icons/fa';
 import { FiCheck, FiDownload, FiPlus, FiSearch, FiX } from 'react-icons/fi';
 import { PiWarningOctagon } from 'react-icons/pi';
+import { ALERT_MESSAGES } from '../_components/constants/riskFormConstants';
 import { getRiskImpactNumber, getRiskLikelihoodNumber } from '../_components/utils/riskFormUtils';
 import { useRiskStore } from '../store';
-import { ALERT_MESSAGES } from '../_components/constants/riskFormConstants';
 
 /* =========================
    Types
@@ -49,10 +48,10 @@ export interface RiskRow {
    ========================= */
 
 const levelClasses: Record<string, string> = {
-  low: 'bg-emerald-50 text-emerald-700 border border-emerald-100',
-  medium: 'bg-amber-50 text-amber-700 border border-amber-100',
-  high: 'bg-sky-50 text-sky-700 border border-sky-100',
-  critical: 'bg-rose-50 text-rose-700 border border-rose-100',
+  low: 'bg-warning/15 text-warning/70 border border-warning/50',
+  medium: 'bg-warning/20 text-warning border border-warning',
+  high: 'bg-info/15 text-info border border-info',
+  critical: 'bg-danger/15 text-danger border border-danger',
 };
 
 const statusClasses: Record<string, string> = {
@@ -98,6 +97,8 @@ const RiskTable = memo(function RiskTable() {
     goToPage,
     getAllRisks,
     setPage,
+    riskOwners,
+    getRiskOwners,
   } = useRiskStore();
   const { addAlert } = useAlert();
 
@@ -118,7 +119,7 @@ const RiskTable = memo(function RiskTable() {
       const searchParam = debouncedQuery.trim()
         ? `&search=${encodeURIComponent(debouncedQuery.trim())}`
         : '';
-      await getAllRisks(`page=1&limit=10${searchParam}`);
+      await getAllRisks(`page=1${searchParam}`);
     };
 
     fetchData();
@@ -137,10 +138,12 @@ const RiskTable = memo(function RiskTable() {
     const searchParam = debouncedQuery.trim()
       ? `&search=${encodeURIComponent(debouncedQuery.trim())}`
       : '';
-    await deleteRisk(selectedDeleteId, `page=${page}&limit=10${searchParam}`);
-    addAlert(ALERT_MESSAGES.DELETE_SUCCESS);
-    setTrigger(false);
-    setSelectedDeleteId('');
+    const res: any = await deleteRisk(selectedDeleteId, `page=${page}${searchParam}`);
+    if (res?.success) {
+      addAlert(ALERT_MESSAGES.DELETE_SUCCESS);
+      setTrigger(false);
+      setSelectedDeleteId('');
+    }
   };
 
   const handleCancelDelete = () => {
@@ -148,10 +151,8 @@ const RiskTable = memo(function RiskTable() {
     setSelectedDeleteId('');
   };
 
-  const [riskOwners, setRiskOwners] = useState<{ itemName: string; value: string }[]>([]);
-
   useEffect(() => {
-    getOwners(setRiskOwners);
+    getRiskOwners();
   }, []);
 
   const convertIdToName = (id: string) => {
@@ -397,18 +398,18 @@ const RiskTable = memo(function RiskTable() {
         <span>Score = L × I</span>
 
         <span className="inline-flex items-center gap-1">
-          <FiCheck className="text-emerald-500" />
-          <span className="text-emerald-600">Within Appetite</span>
+          <FiCheck className="text-success" />
+          <span className="text-success">Within Appetite</span>
         </span>
 
         <span className="inline-flex items-center gap-1">
-          <PiWarningOctagon className="w-4 h-4 text-amber-500" />
-          <span className="text-amber-600">Review Required</span>
+          <PiWarningOctagon className="w-4 h-4 text-warning" />
+          <span className="text-warning">Review Required</span>
         </span>
 
         <span className="inline-flex items-center gap-1">
-          <FiX className="text-rose-500" />
-          <span className="text-rose-600">Outside Appetite</span>
+          <FiX className="text-danger" />
+          <span className="text-danger">Outside Appetite</span>
         </span>
       </div>
 
@@ -425,7 +426,7 @@ const RiskTable = memo(function RiskTable() {
                 Cancel
               </Button>
               <Button variant="destructive" onClick={handleConfirmDelete} disabled={deleteLoading}>
-                {deleteLoading ? 'Deleting...' : 'Delete'}
+                {deleteLoading ? <Spinner /> : 'Delete'}
               </Button>
             </div>
           </div>
