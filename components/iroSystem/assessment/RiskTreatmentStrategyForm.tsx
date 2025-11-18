@@ -1,10 +1,10 @@
 'use client'
+import { IROAssessmentFormData } from "@/app/(hub)/grc/integrated-risk/iro-assessment/_components/riskFormSchema"
 import { Input } from "@/components/common"
 import GlobalSelect from "@/components/globalSelect/GlobalSelect"
 import { Textarea } from "@/components/ui/textarea"
-import { Controller, useFormContext } from "react-hook-form"
-import { IROAssessmentFormData } from "@/app/(hub)/grc/integrated-risk/iro-assessment/_components/riskFormSchema"
 import { RiskTreatmentStrategy } from "@/lib/types/integrated-risk-iro.types"
+import { Controller, useFormContext } from "react-hook-form"
 
 const RiskTreatmentStrategyForm = ({ disabled = false }: { disabled?: boolean }) => {
     const { control, formState: { errors } } = useFormContext<IROAssessmentFormData>();
@@ -52,11 +52,13 @@ const RiskTreatmentStrategyForm = ({ disabled = false }: { disabled?: boolean })
                                 { value: "4", itemName: "4" },
                                 { value: "5", itemName: "5" },
                                 { value: "6", itemName: "6" },
-                                { value: "7", itemName: "7" },
                                 { value: "8", itemName: "8" },
                                 { value: "9", itemName: "9" },
                                 { value: "10", itemName: "10" },
+                                { value: "12", itemName: "12" },
                                 { value: "15", itemName: "15" },
+                                { value: "16", itemName: "16" },
+                                { value: "20", itemName: "20" },
                                 { value: "25", itemName: "25" },
                             ]}
                             placeholder="e.g. 6"

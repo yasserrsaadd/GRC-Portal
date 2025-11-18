@@ -110,7 +110,7 @@ function ReportDetailsDialog({ open, onOpenChange, report }: ReportDetailsDialog
             <div className="font-semibold mb-2 text-yellow-500">Assessment Summary Notes</div>
             <p className="text-sm text-text-muted">
               This internal quality assessment was conducted over a 6-week period covering all major
-              domains of the GIAS 2024 framework. The audit function demonstrates strong conformance
+              domains of the GIAS 2025 framework. The audit function demonstrates strong conformance
               in Purpose & Authority (Domain 1) and Performing (Domain 5) with conformance rates of
               95% and 92% respectively.
             </p>

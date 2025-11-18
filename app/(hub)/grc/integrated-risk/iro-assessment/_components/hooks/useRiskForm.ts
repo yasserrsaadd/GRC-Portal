@@ -103,16 +103,21 @@ export const useRiskFormHook = ({ mode, riskId }: UseRiskFormProps) => {
 
     setLoading(true);
     try {
+      let res: any;
       if (mode === 'edit' && riskId) {
-        await Requests.S3.updateRisk(riskId, riskData);
+        res = await Requests.S3.updateRisk(riskId, riskData);
+        console.log('🚀 ~ onSubmit ~ res:', res);
         setAttachments([]);
       } else {
-        await Requests.S3.createRisk(riskData as IRisk);
+        res = await Requests.S3.createRisk(riskData as IRisk);
+        console.log('🚀 ~ onSubmit ~ res:', res);
         setAttachments([]);
       }
 
-      addAlert(ALERT_MESSAGES.SAVE_SUCCESS(mode));
-      router.push(ROUTES.RISK_ASSESSMENT);
+      if (res.success) {
+        addAlert(ALERT_MESSAGES.SAVE_SUCCESS(mode));
+        router.push(ROUTES.RISK_ASSESSMENT);
+      }
     } catch (error) {
       addAlert(ALERT_MESSAGES.SAVE_FAILED);
       console.log(error);

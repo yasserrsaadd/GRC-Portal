@@ -25,13 +25,13 @@ function Standards({ activeTab = 'gias', onTabChange }: StandardsProps) {
         <TabsList className="grid h-full w-full gap-5 grid-cols-2 border border-border bg-bg-light p-2">
           <TabsTrigger
             value="gias"
-            className="border-border data-[state=active]:border-primary data-[state=active]:shadow-none data-[state=active]:bg-accent data-[state=active]:dark:text-primary data-[state=active]:dark:border-primary text-xl"
+            className="py-3 border-border data-[state=active]:border-primary data-[state=active]:shadow-none data-[state=active]:bg-accent data-[state=active]:dark:text-primary data-[state=active]:dark:border-primary text-xl"
           >
             GIAS Assessment
           </TabsTrigger>
           <TabsTrigger
             value="uk-code"
-            className="border-border data-[state=active]:border-primary data-[state=active]:shadow-none data-[state=active]:bg-accent data-[state=active]:dark:text-primary data-[state=active]:dark:border-primary text-xl"
+            className="py-3 border-border data-[state=active]:border-primary data-[state=active]:shadow-none data-[state=active]:bg-accent data-[state=active]:dark:text-primary data-[state=active]:dark:border-primary text-xl"
           >
             UK Code of Practice Assessment
           </TabsTrigger>

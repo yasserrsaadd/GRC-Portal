@@ -1,4 +1,4 @@
-import type { Domain, Outcome, Standard } from '@/lib/types/qaip.types';
+import type { MockDomain, MockStandard, Outcome } from '@/lib/types/qaip.types';
 
 export const importData = [
   'Upload any standards framework (Excel, CSV, PDF)',
@@ -9,13 +9,14 @@ export const importData = [
   'Industry-specific standard adaptation',
 ];
 
-export const mockData: Standard[] = [
+export const mockData: MockStandard[] = [
   {
     code: '1000',
     title: 'Purpose & Authority',
     description: 'Charter establishes IA purpose and authority',
     yourPractice:
       'Annual charter approved by Board. Updated quarterly. Includes regulatory compliance requirements for healthcare.',
+    evidence: [],
     evidenceFile: null,
     evidenceUrl: '',
     rating: 'Conforms',
@@ -27,9 +28,11 @@ export const mockData: Standard[] = [
     description: 'IA maintains independence and objectivity',
     yourPractice:
       'Chief Audit Executive reports functionally to Audit Committee and administratively to CEO. No management responsibilities.',
+
+    evidence: [],
     evidenceFile: null,
     evidenceUrl: '',
-    rating: 'Generally',
+    rating: 'Generally Conforms',
     notes: '',
   },
   {
@@ -37,6 +40,7 @@ export const mockData: Standard[] = [
     title: 'Planning',
     description: 'Risk-based plan established for audit activities',
     yourPractice: '',
+    evidence: [],
     evidenceFile: null,
     evidenceUrl: '',
     rating: 'Not Assessed',
@@ -99,7 +103,7 @@ export const mockOutcomes: Outcome[] = [
   },
 ];
 
-export const mockDomains: Domain[] = [
+export const mockDomains: MockDomain[] = [
   {
     id: 'domain-1',
     name: 'Domain I: Purpose and Positioning',

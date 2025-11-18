@@ -32,7 +32,8 @@ export enum RiskImpact {
 export enum RiskVelocity {
   SLOW = 'slow',
   MODERATE = 'moderate',
-  FAST = 'fast'
+  FAST = 'fast',
+  IMMEDIATE = 'immediate'
 }
 
 export enum ControlEffectiveness {

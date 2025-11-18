@@ -113,11 +113,12 @@ const RiskAssessmentForm = ({ disabled = false }: { disabled?: boolean }) => {
           <div>
             <GlobalSelect
               label="Risk Velocity"
-              placeholder="Slow (Months to materialize)"
+              placeholder="Slow"
               items={[
-                { itemName: 'Slow (Months to materialize)', value: RiskVelocity.SLOW },
-                { itemName: 'Medium (Weeks)', value: RiskVelocity.MODERATE },
-                { itemName: 'Fast (Hours/Days)', value: RiskVelocity.FAST },
+                { itemName: 'Slow', value: RiskVelocity.SLOW },
+                { itemName: 'Medium', value: RiskVelocity.MODERATE },
+                { itemName: 'Fast', value: RiskVelocity.FAST },
+                { itemName: 'Immediate', value: RiskVelocity.IMMEDIATE },
               ]}
               disabled={disabled}
               {...field}
