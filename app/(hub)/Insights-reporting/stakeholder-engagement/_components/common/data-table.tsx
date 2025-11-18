@@ -1,6 +1,6 @@
 'use client';
 
-import { Button } from '@/components/common';
+import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogTrigger } from '@/components/ui/dialog';
 import {
   Pagination,
@@ -129,7 +129,7 @@ export function DataTable<TData, TValue>({
   };
 
   return (
-    <div className="border border-subtle p-4 rounded-md bg-bg-2">
+    <div className="border border-border p-4 rounded-md bg-background">
       <div className="flex flex-col gap-5 sm:flex-row justify-between items-center">
         {/* Filters */}
         <div className="flex items-center space-x-4">
@@ -147,22 +147,13 @@ export function DataTable<TData, TValue>({
                     ?.setFilterValue(value === 'all' ? undefined : value);
                 }}
               >
-                <SelectTrigger className="w-[120px] border-subtle text-text-muted">
+                <SelectTrigger className="w-[120px] border-border text-text-muted">
                   <SelectValue placeholder={config.placeholder || 'Select...'} />
                 </SelectTrigger>
                 <SelectContent className="bg-bg-2 border-subtle">
-                  <SelectItem
-                    value="all"
-                    className="hover:text-primary focus:text-primary cursor-pointer"
-                  >
-                    All
-                  </SelectItem>
+                  <SelectItem value="all">All</SelectItem>
                   {config.options.map((option) => (
-                    <SelectItem
-                      key={option.value}
-                      value={option.value}
-                      className="hover:text-primary cursor-pointer data-[state=checked]:bg-bg-2 hover:data-[state=checked]:bg-primary-muted"
-                    >
+                    <SelectItem key={option.value} value={option.value} className="cursor-pointer">
                       {option.label}
                     </SelectItem>
                   ))}
@@ -178,7 +169,7 @@ export function DataTable<TData, TValue>({
           {dialogs?.map((dialog, index) => (
             <Dialog key={index} open={dialog.open} onOpenChange={dialog.onOpenChange}>
               <DialogTrigger asChild>{dialog.trigger}</DialogTrigger>
-              <DialogContent className={`bg-bg-2 w-full ${dialog.width || ''}`}>
+              <DialogContent className={`bg-background w-full ${dialog.width || ''}`}>
                 {dialog.content}
               </DialogContent>
             </Dialog>
@@ -186,8 +177,8 @@ export function DataTable<TData, TValue>({
 
           {onExport && (
             <Button
-              variant="primary"
-              className="flex items-center gap-1 font-semibold py-2"
+              variant="outline"
+              className="flex items-center gap-1 text-primary font-semibold py-2"
               onClick={onExport}
             >
               <MdOutlineFileDownload size={18} /> Export
@@ -196,11 +187,11 @@ export function DataTable<TData, TValue>({
         </div>
       </div>
 
-      <div className="overflow-hidden rounded-md border border-subtle mt-5">
+      <div className="overflow-hidden rounded-md border border-border mt-5">
         <Table>
-          <TableHeader className="bg-bg-4">
+          <TableHeader className="bg-bg-2">
             {table.getHeaderGroups().map((headerGroup) => (
-              <TableRow key={headerGroup.id} className="border-subtle text-secondary">
+              <TableRow key={headerGroup.id} className="border-border text-text-muted">
                 {headerGroup.headers.map((header) => {
                   return (
                     <TableHead key={header.id} className="p-4 text-center">
@@ -217,7 +208,7 @@ export function DataTable<TData, TValue>({
             {table.getRowModel().rows?.length ? (
               table.getRowModel().rows.map((row) => (
                 <TableRow
-                  className="border-subtle text-text-muted hover:bg-bg-4"
+                  className="border-border text-text-muted hover:bg-bg-3"
                   key={row.id}
                   data-state={row.getIsSelected() && 'selected'}
                 >
@@ -267,7 +258,7 @@ export function DataTable<TData, TValue>({
                     className={`${
                       table.getState().pagination.pageIndex === (pageNum as number) - 1
                         ? 'border-0 bg-primary text-bg-1 hover:bg-primary-hover'
-                        : 'border-0 bg-transparent text-text-muted hover:bg-primary-muted hover:text-primary'
+                        : 'border-0 bg-transparent text-text-muted hover:bg-primary/20 hover:text-primary'
                     } text-[13px]`}
                   >
                     {pageNum}

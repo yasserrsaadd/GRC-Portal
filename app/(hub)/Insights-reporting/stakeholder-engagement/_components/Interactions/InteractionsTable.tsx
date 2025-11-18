@@ -1,9 +1,6 @@
 'use client';
 
-import { createColumnHelper } from '@tanstack/react-table';
-import * as React from 'react';
-import { FaEye, FaPlus } from 'react-icons/fa';
-import { Button } from '@/components/common';
+import { Button } from '@/components/ui/button';
 import {
   Dialog,
   DialogContent,
@@ -12,6 +9,9 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 import type { Interaction } from '@/lib/types/stakeholder.types';
+import { createColumnHelper } from '@tanstack/react-table';
+import * as React from 'react';
+import { FaEye, FaPlus } from 'react-icons/fa';
 import { impactStyles, priorityStyles, statusStyles } from '../../utils/styles';
 import { DataTable } from '../common/data-table';
 import InteractionDetails from '../common/InteractionDetails';
@@ -77,7 +77,7 @@ function InteractionsTable({ interactionsData }: { interactionsData: Interaction
       cell: (info) => {
         const value = info.getValue();
         return (
-          <span className="block bg-bg-4 rounded-xl text-text-muted py-1 px-4 capitalize min-w-[150px]">
+          <span className="block bg-gray-100 rounded-xl text-text-muted py-1 px-4 capitalize min-w-[150px]">
             {value.replaceAll('-', ' ')}
           </span>
         );
@@ -146,7 +146,7 @@ function InteractionsTable({ interactionsData }: { interactionsData: Interaction
       cell: (info) => {
         const value = info.getValue();
         return (
-          <span className="py-1 px-6 rounded-xl bg-success text-white uppercase">{value}</span>
+          <span className="py-1 px-6 rounded-xl bg-green-700 text-white uppercase">{value}</span>
         );
       },
     }),
@@ -166,14 +166,14 @@ function InteractionsTable({ interactionsData }: { interactionsData: Interaction
       header: () => '',
       cell: (info) => (
         <Button
-          variant="OUTLINED"
-          className="p-2 border"
+          variant="outline"
+          className="p-2 border-primary"
           onClick={() => {
             setSelectedInteraction(info.row.original);
             setIsDetailsOpen(true);
           }}
         >
-          <FaEye size={16} />
+          <FaEye size={16} className="text-primary" />
         </Button>
       ),
     }),
@@ -182,14 +182,14 @@ function InteractionsTable({ interactionsData }: { interactionsData: Interaction
   const popUp = [
     {
       trigger: (
-        <Button variant="OUTLINED" className="flex items-center gap-1 font-semibold py-1.5">
-          <FaPlus size={12} /> Report
+        <Button variant="default" className="flex items-center gap-1 py-1.5 dark:text-white">
+          <FaPlus size={10} /> Report
         </Button>
       ),
       content: (
         <div>
           <DialogHeader>
-            <DialogTitle className="py-3 border-b border-subtle">
+            <DialogTitle className="py-3 border-b border-border">
               New Stakeholder Interaction
             </DialogTitle>
             <DialogDescription></DialogDescription>
@@ -220,9 +220,9 @@ function InteractionsTable({ interactionsData }: { interactionsData: Interaction
       />
       {/* Details Modal*/}
       <Dialog open={isDetailsOpen} onOpenChange={setIsDetailsOpen}>
-        <DialogContent className="max-w-[90%] sm:max-w-lg md:max-w-xl lg:max-w-2xl xl:max-w-3xl bg-white dark:bg-bg-2">
+        <DialogContent className="max-w-[90%] sm:max-w-lg md:max-w-xl lg:max-w-2xl xl:max-w-3xl bg-background">
           <DialogHeader>
-            <DialogTitle className="py-3 border-b border-subtle">Interaction Details</DialogTitle>
+            <DialogTitle className="py-3 border-b border-border">Interaction Details</DialogTitle>
           </DialogHeader>
           <InteractionDetails data={selectedInteraction} onClose={() => setIsDetailsOpen(false)} />
         </DialogContent>

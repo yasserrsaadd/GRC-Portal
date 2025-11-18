@@ -1,6 +1,6 @@
 'use client';
 
-import { Button } from '@/components/common';
+import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import {
   Select,
@@ -18,8 +18,6 @@ import {
   impactStyles,
   INPUT_CLASS,
   priorityStyles,
-  SELECT_CONTENT_CLASS,
-  SELECT_ITEM_CLASS,
   SELECT_TRIGGER_CLASS,
   statusStyles,
 } from '../../utils/styles';
@@ -158,7 +156,7 @@ function InteractionDetails({ data, onClose }: InteractionDetailsProps) {
           <div className="flex flex-col gap-2 shadow p-2 rounded border border-subtle">
             <Label className="text-secondery mb-2">Regulatory:</Label>
             <div className="capitalize">
-              <span className="px-6 py-1 text-white  rounded-full bg-success uppercase">
+              <span className="px-6 py-1 rounded-full  bg-green-700 text-white uppercase">
                 {data.regulatory}
               </span>
             </div>
@@ -241,7 +239,7 @@ function InteractionDetails({ data, onClose }: InteractionDetailsProps) {
                 onChange={handleMessageChange}
                 placeholder="Write your message"
                 disabled={isUpdating}
-                className="border-subtle focus-visible:ring-1 focus-visible:ring-accent min-h-[30px] p-2 resize-none dark:border-strong"
+                className="border-border focus-visible:ring-1 focus-visible:ring-accent min-h-[30px] p-2 resize-none dark:border-strong"
               />
             </div>
             <div className="flex flex-col gap-2">
@@ -258,13 +256,9 @@ function InteractionDetails({ data, onClose }: InteractionDetailsProps) {
                 <SelectTrigger className={SELECT_TRIGGER_CLASS}>
                   <SelectValue placeholder="Select status" />
                 </SelectTrigger>
-                <SelectContent className={SELECT_CONTENT_CLASS}>
+                <SelectContent className="bg-background">
                   {statusOptions.map((option) => (
-                    <SelectItem
-                      key={option.value}
-                      value={option.value}
-                      className={SELECT_ITEM_CLASS}
-                    >
+                    <SelectItem key={option.value} value={option.value}>
                       {option.label}
                     </SelectItem>
                   ))}
@@ -273,10 +267,10 @@ function InteractionDetails({ data, onClose }: InteractionDetailsProps) {
             </div>
           </div>
           <div className="flex justify-between">
-            <Button type="button" variant="outlined" onClick={onClose} disabled={isUpdating}>
+            <Button type="button" variant="outline" onClick={onClose} disabled={isUpdating}>
               Cancel
             </Button>
-            <Button type="submit" variant="PRIMARY" disabled={isUpdating}>
+            <Button type="submit" className="dark:text-white" disabled={isUpdating}>
               {isUpdating ? 'Updating...' : 'Update'}
             </Button>
           </div>

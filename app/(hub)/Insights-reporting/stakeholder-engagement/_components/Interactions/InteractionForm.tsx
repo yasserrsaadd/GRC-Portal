@@ -1,6 +1,6 @@
 'use client';
 
-import { Button } from '@/components/common';
+import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import {
@@ -434,7 +434,7 @@ function InteractionForm({ onClose }: InteractionFormProps) {
                   <SelectItem
                     key={option.value}
                     value={option.value}
-                    className={SELECT_ITEM_ALL_CLASS}
+                    
                   >
                     {option.label}
                   </SelectItem>
@@ -535,11 +535,11 @@ function InteractionForm({ onClose }: InteractionFormProps) {
         </div>
 
         {/* Involved Persons*/}
-        <div className="flex flex-col gap-2 border-t border-subtle pt-4">
+        <div className="flex flex-col gap-2 border-t border-border pt-4">
           <Label className="text-secondery">Involved Persons</Label>
           <Button
             type="button"
-            variant="outlined"
+            variant="outline"
             onClick={handleAddPerson}
             disabled={isSubmiting}
             className="w-fit px-3 py-1 font-semibold"
@@ -619,10 +619,10 @@ function InteractionForm({ onClose }: InteractionFormProps) {
         </div>
 
         <div className="flex justify-between">
-          <Button type="button" variant="outlined" onClick={onClose} disabled={isSubmiting}>
+          <Button type="button" variant="outline" onClick={onClose} disabled={isSubmiting}>
             Cancel
           </Button>
-          <Button type="submit" variant="PRIMARY" disabled={isSubmiting}>
+          <Button type="submit" className="dark:text-white" disabled={isSubmiting}>
             {isSubmiting ? 'Submitting...' : 'Submit'}
           </Button>
         </div>
