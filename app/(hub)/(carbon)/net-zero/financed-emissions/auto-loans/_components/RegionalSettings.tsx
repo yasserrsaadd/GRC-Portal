@@ -2,14 +2,13 @@
 
 import InputControl from "./InputControl";
 
-interface VehicleGroupProps {
-    GroupName: string;
+interface RegionalSettingsProps {
     setChanges?: (changes: any) => void;
 }
 
-export default function RegionalSettings({ GroupName, setChanges }: VehicleGroupProps) {
+export default function RegionalSettings({ setChanges }: RegionalSettingsProps) {
     return (
-        <section className="p-4 border rounded-xl">
+        <section className="p-4 border rounded-xl bg-background">
             <h1 className="font-bold text-2xl">Regional Settings</h1>
             <div className="grid grid-cols-3 gap-x-4">
                 <InputControl
@@ -23,7 +22,7 @@ export default function RegionalSettings({ GroupName, setChanges }: VehicleGroup
                         { value: 'electric', label: 'Electric' },
                         { value: 'other', label: 'Other' },
                     ]}
-                    onChange={(value) => setChanges && setChanges((old) => ({ ...old, fuelType: value }))}
+                    onChange={(value) => setChanges && setChanges((old: any) => ({ ...old, fuelType: value }))}
                     required
                 />
                 <InputControl
@@ -31,11 +30,10 @@ export default function RegionalSettings({ GroupName, setChanges }: VehicleGroup
                     inputType="number"
                     inputPlaceholder="12000"
                     description="Miles/year"
-                    onChange={(value) => console.log(value)}
                     required
                     hideNumberArrows
                     min={0}
-                    onChange={(value) => setChanges && setChanges((old) => ({ ...old, avgAnnualMileage: value }))}
+                    onChange={(value) => setChanges && setChanges((old: any) => ({ ...old, avgAnnualMileage: value }))}
                 />
                 <InputControl
                     label="Year Range"
@@ -47,7 +45,7 @@ export default function RegionalSettings({ GroupName, setChanges }: VehicleGroup
                         { value: '2011-2020', label: '2011-2020' },
                         { value: '2021-present', label: '2021-Present' },
                     ]}
-                    onChange={(value) => setChanges && setChanges((old) => ({ ...old, yearRange: value }))}
+                    onChange={(value) => setChanges && setChanges((old: any) => ({ ...old, yearRange: value }))}
                     required
                 />
             </div>

@@ -1,11 +1,11 @@
 "use client";
 
-import { useState, useEffect } from "react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { AlertCircle } from "lucide-react";
-import { Project, MappedProject } from "./project/types";
-import ProjectCard from "./ProjectCard";
+import { useEffect, useState } from "react";
 import AddProjectForm from "./AddProjectForm";
+import { MappedProject, Project } from "./project/types";
+import ProjectCard from "./ProjectCard";
 
 interface LargeIndividualProps {
   onChange: (projects: MappedProject[]) => void;
@@ -74,7 +74,7 @@ const LargeIndividual: React.FC<LargeIndividualProps> = ({ onChange }) => {
         isEditing: false,
       },
     ]);
-    
+
     setNewProject({
       name: "",
       type: "",
@@ -151,7 +151,7 @@ const LargeIndividual: React.FC<LargeIndividualProps> = ({ onChange }) => {
   }, [projects, onChange]);
 
   return (
-    <div className="flex flex-col gap-4 border border-border-muted p-4 rounded-lg bg-bg-2">
+    <div className="flex flex-col gap-4 border border-border-muted p-4 rounded-lg bg-background">
       <div>
         <h2 className="text-2xl font-semibold text-text">
           Individual Large Projects (Optional)

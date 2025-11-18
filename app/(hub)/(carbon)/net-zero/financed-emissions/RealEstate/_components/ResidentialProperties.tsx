@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 interface PropertyGroupProps {
   group: {
@@ -70,7 +70,7 @@ const PropertyGroup: React.FC<PropertyGroupProps> = ({ group, onRemove, onChange
   ];
 
   return (
-    <div className="bg-bg-2 border border-border-muted p-4 rounded-[11px]">
+    <div className="bg-background border border-border-muted p-4 rounded-[11px]">
       <div className="flex justify-between items-center mb-4">
         <h3 className="text-lg text-text-muted font-semibold">
           {group.name}
@@ -266,7 +266,7 @@ const PropertyGroup: React.FC<PropertyGroupProps> = ({ group, onRemove, onChange
                 onChange={(e) =>
                   onChange(group.id, `energyRating${label}`, e.target.value)
                 }
-                className="bg-bg-2 border-border"
+                className="bg-background border-border"
               />
             </div>
           ))}
@@ -344,7 +344,7 @@ const ResidentialProperties: React.FC<ResidentialPropertiesProps> = ({
   };
 
   return (
-    <div className="bg-bg-2 p-4 rounded-[10px] border border-border-muted">
+    <div className="bg-background p-4 rounded-[10px] border border-border-muted">
       <h2 className="text-2xl text-text font-bold">
         Residential Properties (Mortgages)
       </h2>

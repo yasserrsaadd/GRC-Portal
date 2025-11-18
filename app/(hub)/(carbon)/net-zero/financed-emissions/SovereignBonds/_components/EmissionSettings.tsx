@@ -44,7 +44,7 @@ const EmissionSettings: React.FC<EmissionSettingsProps> = ({
   };
 
   return (
-    <div className="bg-bg-2 border border-border-muted p-4 rounded-[10px]">
+    <div className="bg-background border border-border-muted p-4 rounded-[10px]">
       <h2 className="text-2xl font-bold mb-4">
         Emission Data Settings
       </h2>
@@ -62,7 +62,7 @@ const EmissionSettings: React.FC<EmissionSettingsProps> = ({
             <SelectTrigger className="w-full border-border" id="data-source">
               <SelectValue placeholder="Select data source" />
             </SelectTrigger>
-            <SelectContent className="bg-bg-2 border-border">
+            <SelectContent className="bg-background border-border">
               {selectOptions.dataSourceOptions.map((option) => (
                 <SelectItem key={option.value} value={option.value}>
                   {option.label}
@@ -85,7 +85,7 @@ const EmissionSettings: React.FC<EmissionSettingsProps> = ({
             <SelectTrigger className="w-full border-border" id="reporting-year">
               <SelectValue placeholder="Select reporting year" />
             </SelectTrigger>
-            <SelectContent className="bg-bg-2 border-border">
+            <SelectContent className="bg-background border-border">
               {selectOptions.reportingYearOptions.map((option) => (
                 <SelectItem key={option.value} value={option.value}>
                   {option.label}
@@ -108,7 +108,7 @@ const EmissionSettings: React.FC<EmissionSettingsProps> = ({
             <SelectTrigger className="w-full border-border" id="include-lulucf">
               <SelectValue placeholder="Select option" />
             </SelectTrigger>
-            <SelectContent className="bg-bg-2 border-border">
+            <SelectContent className="bg-background border-border">
               {selectOptions.includeLandUseOptions.map((option) => (
                 <SelectItem key={option.value} value={option.value}>
                   {option.label}

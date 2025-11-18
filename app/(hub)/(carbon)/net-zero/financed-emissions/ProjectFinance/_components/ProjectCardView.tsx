@@ -1,7 +1,6 @@
-import { Building2, MapPin, DollarSign } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Button } from "@/components/ui/button";
 import {
   Select,
   SelectContent,
@@ -9,6 +8,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { Building2, DollarSign, MapPin } from "lucide-react";
 import { Project, SUBTYPE_OPTIONS } from "./project/types";
 
 interface ProjectCardViewProps {
@@ -96,7 +96,7 @@ const ProjectCardView = ({ project, onEdit, onRemove }: ProjectCardViewProps) =>
             <SelectTrigger className="w-full border-border">
               <SelectValue />
             </SelectTrigger>
-            <SelectContent className="bg-bg-1 border-border">
+            <SelectContent className="bg-background border-border">
               {SUBTYPE_OPTIONS.map((option) => (
                 <SelectItem key={option} value={option}>
                   {option}

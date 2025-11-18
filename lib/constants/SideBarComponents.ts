@@ -120,6 +120,10 @@ export const GetStart: MenuSection[] = [
         title: 'Sustainable Supply Chain',
         url: MODULE_URLS.SUSTAINABLE_SUPPLY_CHAIN,
       },
+      {
+        title: 'Strategy Management',
+        url: MODULE_URLS.STRATEGY_MANAGEMENT,
+      }
     ],
   },
 

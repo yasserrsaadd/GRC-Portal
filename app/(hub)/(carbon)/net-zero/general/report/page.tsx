@@ -286,20 +286,22 @@ export default function ReportView() {
             />
           </div>
         </div>
-        <div className="bg-background p-5 my-5 text-foreground rounded-lg md:flex justify-between items-center">
-          <p className="md:flex items-start text-2xl font-bold The-Emissions-Report-section The-Emissions-Report-note1 The-Emissions-Report-note2 The-Emissions-Report-note3">
+        <div className="bg-background border-border-subtle border-1 p-5 my-5 text-foreground rounded-lg md:flex justify-between items-center">
+          <p className="md:flex items-start text-2xl font-bold">
             {t("Emissions Report")}
           </p>
           <span className="text-xs text ml-1 bg-warning-500 py-1 px-2 rounded-full text-primary-foreground md:hidden">
             Setup Required
           </span>
-          <div className="bg-primary flex overflow-hidden rounded-xl border border-border-default text-primary-foreground mt-5 lg:mt-0 p-2 relative The-Emissions-Report-section-Select-Reporting-Year">
+          <div className="flex gap-2">
+            <div className="bg-background flex overflow-hidden rounded-md border-2 border-primary text-primary-foreground  lg:mt-0 px-2 relative">
             <YearPicker
-              label="Reporting Year"
+              label="Report Year"
               start={2005}
               yearsCount={50}
               selectedYear={year}
               setSelectedYear={handleYearChange}
+              
             />
             {year && (
               <button
@@ -307,15 +309,14 @@ export default function ReportView() {
                 className="absolute right-2 top-1/2 -translate-y-1/2 text-primary-foreground cursor-pointer z-10"
                 aria-label="Clear year"
               >
-                <IoMdClose size={18} />
+                <IoMdClose size={18} className="text-primary"/>
               </button>
             )}
+            
           </div>
-        </div>
-        <div className="lg:flex justify-between">
-          <div className="flex justify-center mb-5">
+            <div className="flex justify-center">
             <a
-              className={`${linkStyle} cursor-pointer The-Emissions-Report-section-Additional Have-look-Report-History`}
+              className={`${linkStyle} cursor-pointer`}
               onClick={() => setOpened(true)}
             >
               {t("Report History")}
@@ -324,6 +325,9 @@ export default function ReportView() {
               </span>
             </a>
           </div>
+          </div>
+        </div>
+        <div className="lg:flex justify-between">
           {reportData ? (
             <div className="report-page flex justify-end gap-y-3 flex-wrap mb-[38px]">
               <div className="flex flex-wrap items-center justify-center gap-6">

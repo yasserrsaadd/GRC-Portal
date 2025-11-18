@@ -33,12 +33,12 @@ interface ResultProps {
 
 const Result: React.FC<ResultProps> = ({ results }) => {
   return (
-    <div className="flex flex-col gap-4 rounded-[10px] bg-bg-2 p-4 border-border-muted border">
+    <div className="flex flex-col gap-4 rounded-[10px] bg-bg-2 p-4 border-border-subtle border">
       <h2 className="text-2xl text-text font-bold">
         PCAF Real Estate Results
       </h2>
       <div>
-        <div className="flex justify-between divide-x divide-solid gap-4 rounded-lg bg-bg-1 border-border-muted border">
+        <div className="flex justify-between divide-x divide-solid gap-4 rounded-lg bg-bg-2 border-border-subtle border">
           <div className="flex-1 p-4 flex flex-col">
             <h3 className="text-text text-lg font-bold">
               Total Loan Amount
@@ -73,13 +73,13 @@ const Result: React.FC<ResultProps> = ({ results }) => {
           </div>
         </div>
       </div>
-      <div className="flex flex-col gap-4 rounded-[10px] bg-bg-1 p-4 border-border-muted border">
+      <div className="flex flex-col gap-4 rounded-[10px] bg-bg-2 p-4 border-border-subtle border">
         <h3 className="text-xl font-bold text-text">
           Category Breakdown
         </h3>
         <Table>
           <TableHeader>
-            <TableRow className="bg-bg-1 dark:bg-[#1E1E1E] text-text font-bold">
+            <TableRow className="bg-bg-2 text-text font-bold">
               <TableHead>Name</TableHead>
               <TableHead>Loan Amount ($M)</TableHead>
               <TableHead>LTV rate</TableHead>

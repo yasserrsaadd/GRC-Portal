@@ -1,4 +1,3 @@
-import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
 import {
   Table,
@@ -10,25 +9,12 @@ import {
 } from '@/components/ui/table';
 import { Textarea } from '@/components/ui/textarea';
 import { mockData } from '@/data/QAIP';
-import type { RatingType, Standard } from '@/lib/types/qaip.types';
+import type { MockStandard } from '@/lib/types/qaip.types';
 import { Link2, Upload } from 'lucide-react';
 import { useState } from 'react';
 
-const ratingColors: Record<RatingType, string> = {
-  Conforms:
-    'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400 border-green-300 dark:border-green-700',
-  'Not Assessed':
-    'bg-gray-100 text-gray-800 dark:bg-gray-900/30 dark:text-gray-400 border-gray-300 dark:border-gray-700',
-  Partially:
-    'bg-orange-100 text-orange-800 dark:bg-orange-900/30 dark:text-orange-400 border-orange-300 dark:border-orange-700',
-  Generally:
-    'bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-400 border-blue-300 dark:border-blue-700',
-  'Not Conform':
-    'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-400 border-red-300 dark:border-red-700',
-};
-
 function StandardsTable() {
-  const [standards, setStandards] = useState<Standard[]>(mockData);
+  const [standards, setStandards] = useState<MockStandard[]>(mockData);
 
   const handleFileUpload = (index: number, file: File | null) => {
     const updated = [...standards];
@@ -42,11 +28,11 @@ function StandardsTable() {
     setStandards(updated);
   };
 
-  const handlePracticeChange = (index: number, value: string) => {
-    const updated = [...standards];
-    updated[index].yourPractice = value;
-    setStandards(updated);
-  };
+  // const handlePracticeChange = (index: number, value: string) => {
+  //   const updated = [...standards];
+  //   updated[index].yourPractice = value;
+  //   setStandards(updated);
+  // };
 
   const handleNotesChange = (index: number, notes: string) => {
     const updated = [...standards];
@@ -80,25 +66,25 @@ function StandardsTable() {
           </TableHeader>
           <TableBody>
             {standards.map((standard, index) => (
-              <TableRow key={standard.code} className="hover:bg-bg-3 border-border">
+              <TableRow key={index} className="hover:bg-bg-3 border-border">
                 {/* Code */}
                 <TableCell className="font-medium text-text-muted py-4 px-4">
-                  {standard.code}
+                  {/* {standard.code} */}
                 </TableCell>
 
                 {/* Standard */}
                 <TableCell className="py-4 text-center min-w-[200px] max-w-[450px] whitespace-normal break-words">
                   <div className="space-y-1 text-text-muted">
-                    <p className="font-bold">{standard.title}</p>
-                    <p className="text-sm">{standard.description}</p>
+                    {/* <p className="font-bold">{standard.title}</p>
+                    <p className="text-sm">{standard.description}</p> */}
                   </div>
                 </TableCell>
 
                 {/* Your Practice */}
                 <TableCell className="align-top py-4 px-4">
                   <Textarea
-                    value={standard.yourPractice}
-                    onChange={(e) => handlePracticeChange(index, e.target.value)}
+                    // value={standard.yourPractice}
+                    // onChange={(e) => handlePracticeChange(index, e.target.value)}
                     placeholder="Describe your practice..."
                     className="min-h-[100px] min-w-[300px] resize-none border-border-muted focus-visible:ring-1 focus-visible:ring-accent text-text-muted"
                   />
@@ -144,11 +130,11 @@ function StandardsTable() {
 
                 {/* Assessor Rating */}
                 <TableCell className="text-center align-middle py-4">
-                  <div className="flex items-center justify-center min-w-[150px]">
+                  {/* <div className="flex items-center justify-center min-w-[150px]">
                     <Badge className={`${ratingColors[standard.rating]} border`}>
                       {standard.rating}
                     </Badge>
-                  </div>
+                  </div> */}
                 </TableCell>
 
                 {/* Notes */}

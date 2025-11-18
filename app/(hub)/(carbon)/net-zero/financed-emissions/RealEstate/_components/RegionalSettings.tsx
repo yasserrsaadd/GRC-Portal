@@ -45,7 +45,7 @@ const RegionalSettings = ({
   };
 
   return (
-    <div className="bg-bg-2 border border-border-muted p-4 rounded-[10px]">
+    <div className="bg-background border border-border-muted p-4 rounded-[10px]">
       <h2 className="text-2xl font-bold text-text">
         Regional Settings & Emission Factors
       </h2>

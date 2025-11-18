@@ -46,17 +46,24 @@ export default function ManualTable({
   const currentData = useMemo(() => {
     return Array.isArray(data?.datasets) ? data.datasets : [];
   }, [data]);
+
   const filterByStatus = useCallback((dataset: Dataset[]) => {
-    switch (value[0]) {
-      case "Pending":
-        return dataset.filter((item) => item.reviewState === null);
-      case "Accepted":
-        return dataset.filter((item) => item.reviewState === true);
-      case "Rejected":
-        return dataset.filter((item) => item.reviewState === false);
-      default:
-        return dataset;
+    if (!value || value.length === 0) {
+      return dataset;
     }
+
+    const selectedStatuses = new Set(value);
+
+    return dataset.filter((item) => {
+      const status =
+        item.reviewState === null
+          ? "Pending"
+          : item.reviewState === true
+            ? "Accepted"
+            : "Rejected";
+
+    return selectedStatuses.has(status);
+    });
   }, [value]);
 
   const filterBySearch = useCallback((dataset: Dataset[]) => {
@@ -278,6 +285,7 @@ export default function ManualTable({
     );
   });
   const changePage = (page: number) => {
+    if (page === currentPage) return;
     setCurrentPage(page);
     getTableData("manual", page);
   };

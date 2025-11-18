@@ -65,15 +65,7 @@ const RiskForm: React.FC<RiskFormProps> = ({ mode, riskId }) => {
             disabled={loading || isViewMode}
             className="flex items-center gap-2 px-6 py-2 rounded-md bg-primary text-white font-medium transition hover:bg-primary/70 disabled:opacity-50 disabled:cursor-not-allowed"
           >
-            <AiOutlineSave size={19} />
-            {loading ? (
-              <div className="flex items-center gap-2">
-                <Spinner />
-                <span>save</span>
-              </div>
-            ) : (
-              'Save'
-            )}
+            {loading ? <Spinner /> : <AiOutlineSave size={19} />} <span>Save</span>
           </Button>
         </div>
       </form>

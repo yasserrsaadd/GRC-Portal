@@ -1,7 +1,6 @@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import type { StepTabValue } from '@/lib/types/qaip.types';
 import Guide from '../common/Guide';
-import CustomImport from './CustomImport';
 import GIASAssessment from './GIASAssessment';
 import PracticeAssessment from './PracticeAssessment';
 
@@ -25,20 +24,20 @@ const tabs: { value: StepTabValue; label: { title: string; text: string } }[] = 
       text: '9 Outcomes → 37 Principles',
     },
   },
-  {
-    value: 'customImport',
-    label: {
-      title: 'Custom Import',
-      text: 'Upload your own Excel/CSV framework',
-    },
-  },
+  // {
+  //   value: 'customImport',
+  //   label: {
+  //     title: 'Custom Import',
+  //     text: 'Upload your own Excel/CSV framework',
+  //   },
+  // },
 ];
 
 function Setup({ onImportComplete, onNewAssessment }: SetupProps) {
   const tabComponents: Record<StepTabValue, React.ReactElement> = {
     giasAssessment: <GIASAssessment onNewAssessment={onNewAssessment} />,
     practiceAssessment: <PracticeAssessment onNewAssessment={onNewAssessment} />,
-    customImport: <CustomImport onImportComplete={onImportComplete} />,
+    // customImport: <CustomImport onImportComplete={onImportComplete} />,
   };
 
   return (
@@ -50,7 +49,7 @@ function Setup({ onImportComplete, onNewAssessment }: SetupProps) {
       </div>
 
       <Tabs defaultValue="giasAssessment" className="w-full mt-8 ">
-        <TabsList className="grid grid-cols-1 lg:grid-cols-3 gap-6 w-full h-full p-1 text-muted bg-transparent dark:bg-transparent">
+        <TabsList className="grid grid-cols-1 lg:grid-cols-2 gap-6 w-full h-full p-1 text-muted bg-transparent dark:bg-transparent">
           {tabs.map((tab, i) => (
             <TabsTrigger
               key={tab.value}
