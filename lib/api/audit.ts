@@ -227,6 +227,17 @@ class Audit {
       return error;
     }
   }
+      // *********************** Plans ********************************* \\
+
+        
+  async createMitigationStrategy(data:FormData) {
+    try {
+      const response = await Request.post(`/s3/controls`, data);
+      return response;
+    } catch (error) {
+      return error;
+    }
+  }
 }
 
 export default Audit;
