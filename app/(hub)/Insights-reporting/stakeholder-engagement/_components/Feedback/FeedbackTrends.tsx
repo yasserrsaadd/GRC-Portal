@@ -35,9 +35,9 @@ function FeedbackTrends({ trendsData }: TrendsProps) {
   ];
 
   return (
-    <div className="bg-white dark:bg-bg-2 p-5 border border-subtle rounded mt-8">
+    <div className="bg-background p-5 border border-border rounded mt-8">
       <p className="font-bold text-xl mb-4">Feedback Trends & Insights</p>
-      <div className="rounded border-t-2 border-b-2 border-subtle border-l grid grid-cols-1 md:grid-cols-3">
+      <div className="rounded border-t-2 border-b-2 border-border border-l grid grid-cols-1 md:grid-cols-3">
         {trends.map((card, i) => (
           <FeedbackTrendCard card={card} key={i} />
         ))}

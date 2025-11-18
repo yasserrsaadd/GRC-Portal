@@ -1,6 +1,4 @@
-import { ArrowDown, ArrowUp, Plus, Trash2 } from 'lucide-react';
-import type React from 'react';
-import { Button } from '@/components/common';
+import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -14,6 +12,8 @@ import {
 import { Switch } from '@/components/ui/switch';
 import { Textarea } from '@/components/ui/textarea';
 import type { SurveyBuilderProps } from '@/lib/types/questionnaire.types';
+import { ArrowDown, ArrowUp, Plus, Trash2 } from 'lucide-react';
+import type React from 'react';
 import {
   INPUT_CLASS,
   SELECT_CONTENT_CLASS,
@@ -45,7 +45,7 @@ const SurveyBuilder: React.FC<SurveyBuilderProps> = ({
   return (
     <form onSubmit={onSubmit} className="space-y-6">
       {/* Survey Basic Info */}
-      <Card className="bg-white dark:bg-bg-2 border-subtle">
+      <Card className="bg-background border-border">
         <CardHeader>
           <CardTitle className="text-xl font-bold">Create Survey</CardTitle>
         </CardHeader>
@@ -100,7 +100,7 @@ const SurveyBuilder: React.FC<SurveyBuilderProps> = ({
               id="oneTimeresponse"
               checked={oneTimeresponse}
               onCheckedChange={(checked) => setValue('oneTimeresponse', checked)}
-              className="data-[state=checked]:bg-accent cursor-pointer border-subtle"
+              className="cursor-pointer"
             />
             <Label htmlFor="oneTimeresponse" className="font-medium">
               One Time Response
@@ -114,25 +114,20 @@ const SurveyBuilder: React.FC<SurveyBuilderProps> = ({
         </CardContent>
       </Card>
 
-      {/* Groups */}
+      Groups
       {groups.map((group, groupIndex) => (
-        <Card key={group.id} className="bg-white dark:bg-bg-2 border-subtle space-y-6">
+        <Card key={group.id} className="bg-background border-border space-y-6">
           <CardHeader className="flex flex-row items-center justify-between">
             <CardTitle>Group {groupIndex + 1}</CardTitle>
             <div className="flex gap-2">
-              <Button
-                variant="PRIMARY"
-                type="button"
-                onClick={handleAddGroup}
-                className="flex items-center"
-              >
+              <Button type="button" onClick={handleAddGroup} className="flex items-center dark:text-white">
                 <Plus className="h-4 w-4 mr-1" />
                 Add Group
               </Button>
               {groups.length > 1 && (
                 <Button
                   type="button"
-                  variant="OUTLINED"
+                  variant="outline"
                   className="flex items-center"
                   onClick={() => removeGroup(group.id)}
                 >
@@ -168,9 +163,8 @@ const SurveyBuilder: React.FC<SurveyBuilderProps> = ({
               <h3 className="text-lg font-semibold">Questions</h3>
               <Button
                 type="button"
-                variant="PRIMARY"
                 onClick={() => handleAddQuestion(group.id)}
-                className="flex items-center"
+                className="flex items-center dark:text-white"
               >
                 <Plus className="h-4 w-4 mr-1" />
                 Add Question
@@ -179,7 +173,7 @@ const SurveyBuilder: React.FC<SurveyBuilderProps> = ({
 
             <div className="space-y-4">
               {group.questions.map((q, questionIndex) => (
-                <Card key={questionIndex} className="p-6 space-y-4 border-subtle">
+                <Card key={questionIndex} className="p-6 space-y-4 border-border bg-background">
                   <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
                     <div className="flex-1 space-y-2">
                       <Label>Your Question</Label>
@@ -288,7 +282,7 @@ const SurveyBuilder: React.FC<SurveyBuilderProps> = ({
                     <div className="flex items-center gap-2">
                       <Label className="text-sm">Required</Label>
                       <Switch
-                        className="data-[state=checked]:bg-accent cursor-pointer border-subtle"
+                        className="cursor-pointer"
                         checked={q.required}
                         onCheckedChange={(checked) =>
                           handleQuestionChange(group.id, questionIndex, 'required', checked)
@@ -305,7 +299,7 @@ const SurveyBuilder: React.FC<SurveyBuilderProps> = ({
 
       {/* Save Button */}
       <div className="flex justify-center pt-6">
-        <Button type="submit" variant="PRIMARY">
+        <Button type="submit" className='dark:text-white'>
           Save Survey
         </Button>
       </div>

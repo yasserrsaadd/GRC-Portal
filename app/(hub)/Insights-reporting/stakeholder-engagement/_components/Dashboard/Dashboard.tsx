@@ -1,8 +1,8 @@
 'use client';
+import { Spinner } from '@/components/ui/spinner';
 import Requests from '@/lib/api';
 import { DashboardInfo } from '@/lib/types/stakeholder.types';
 import { useEffect, useState } from 'react';
-import { Spinner } from "@/components/ui/spinner";
 import DashboardCharts from './DashboardCharts';
 import IncidentStatics from './IncidentStatics';
 import Statics from './Statics';
@@ -35,7 +35,12 @@ function Dashboard() {
   }, []);
 
   // Handle loading and error states
-  if (loading) return <Spinner />;
+  if (loading)
+    return (
+      <div className="flex h-64 justify-center items-center">
+        <Spinner className="size-8 text-primary" />
+      </div>
+    );
   if (error) return <div>Error: {error}</div>;
 
   return (

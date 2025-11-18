@@ -237,7 +237,7 @@ const SuperAdminView = () => {
                   value={searchStaff}
                   onChange={(e) => setSearchStaff(e.target.value)}
                   placeholder="Search by name..."
-                  className="border-border-main placeholder:text-text-muted"
+                  className="border-border-main"
                 />
               </div>
             </div>

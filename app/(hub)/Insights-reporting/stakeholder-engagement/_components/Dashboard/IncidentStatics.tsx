@@ -6,7 +6,7 @@ const statsData = [
 
 function IncidentStatics() {
   return (
-    <div className="p-4 bg-white dark:bg-bg-2 mt-8 rounded-md shadow-md">
+    <div className="p-4 bg-background mt-8 rounded-md shadow-md">
       <h2 className="font-semibold text-text text-xl md:text-[20px]">
         Accidents, Incidents & Risk Assessments
       </h2>
@@ -16,11 +16,11 @@ function IncidentStatics() {
           <div
             key={i}
             className={`p-3 text-center flex flex-col ${
-              i !== 0 ? 'sm:border-l border-subtle' : ''
-            } ${i < statsData.length - 1 ? 'border-b border-subtle sm:border-b-0' : ''}`}
+              i !== 0 ? 'sm:border-l border-border' : ''
+            } ${i < statsData.length - 1 ? 'border-b border-border sm:border-b-0' : ''}`}
           >
-            <p className="text-accent text-[35px] font-semibold">{card.value}</p>
-            <span className="text-text-muted">{card.label}</span>
+            <p className="text-primary text-[35px] font-semibold">{card.value}</p>
+            <span className="text-text">{card.label}</span>
           </div>
         ))}
       </div>

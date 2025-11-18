@@ -21,7 +21,7 @@ function SurveyOverview({ analytics, surveyInfo }: SurveyOverviewProps) {
   const averageCompletion = completionStats?.averageCompletion || 0;
 
   return (
-    <div className="space-y-6 bg-white dark:bg-bg-2 border border-subtle rounded-md shadow-sm">
+    <div className="space-y-6 bg-background border border-border rounded-md shadow-sm">
       <div className="p-6">
         <div className="flex justify-between items-start pb-4">
           <div>
@@ -34,7 +34,7 @@ function SurveyOverview({ analytics, surveyInfo }: SurveyOverviewProps) {
         </div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {/* Completion Rate */}
-          <div className="border border-subtle rounded-md p-4">
+          <div className="border border-border rounded-md p-4">
             <div className="flex justify-between items-center pb-2">
               <span className="text-xs font-medium uppercase text-muted">Completion Rate</span>
               <Badge
@@ -51,7 +51,7 @@ function SurveyOverview({ analytics, surveyInfo }: SurveyOverviewProps) {
           </div>
 
           {/* Target Audience */}
-          <div className="border border-subtle rounded-md p-4">
+          <div className="border border-border rounded-md p-4">
             <div className="flex justify-between items-center">
               <div>
                 <span className="text-xs font-medium uppercase text-muted block">
@@ -64,7 +64,7 @@ function SurveyOverview({ analytics, surveyInfo }: SurveyOverviewProps) {
           </div>
 
           {/* Questions Analyzed */}
-          <div className="border border-subtle rounded-md p-4">
+          <div className="border border-border rounded-md p-4">
             <div className="flex justify-between items-center">
               <div>
                 <span className="text-xs font-medium uppercase text-muted block">

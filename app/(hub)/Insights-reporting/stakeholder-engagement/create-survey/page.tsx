@@ -376,13 +376,13 @@ const Page = () => {
       className="mt-8 flex flex-col"
     >
       <TabsList className="flex justify-between w-full h-auto gap-4 items-start">
-        <h1 className="font-bold text-3xl text-accent flex-1">Survey System</h1>
+        <h1 className="font-bold text-3xl text-primary flex-1">Survey System</h1>
         <div className="flex gap-4 flex-shrink-0">
           {tabs.map((tab) => (
             <TabsTrigger
               key={tab.value}
               value={tab.value}
-              className="px-4 py-2 border border-subtle bg-white dark:bg-black data-[state=active]:border-accent data-[state=active]:text-accent data-[state=active]:bg-[#E0F0F8] cursor-pointer text-[16px]"
+              className="px-4 py-2 border border-border bg-background data-[state=active]:border-primary data-[state=active]:text-primary data-[state=active]:bg-primary/10 cursor-pointer text-[16px]"
             >
               {tab.label}
             </TabsTrigger>
@@ -390,7 +390,7 @@ const Page = () => {
         </div>
       </TabsList>
       {tabs.map((tab) => (
-        <TabsContent key={tab.value} value={tab.value} className="mt-5 border-t border-subtle pt-4">
+        <TabsContent key={tab.value} value={tab.value} className="mt-5 border-t border-border pt-4">
           {renderTabContent()}
         </TabsContent>
       ))}

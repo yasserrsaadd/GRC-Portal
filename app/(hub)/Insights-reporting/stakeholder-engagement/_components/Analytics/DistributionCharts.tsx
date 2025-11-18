@@ -54,8 +54,8 @@ const chartConfig = {
 function DistributionCharts({ data }: { data: AnalyticsData }) {
   return (
     <div className="mt-8 grid grid-cols-1 lg:grid-cols-2 gap-7">
-      <div className="bg-white dark:bg-bg-2 rounded-md shadow-md">
-        <Card className="flex flex-col border-0 shadow-none">
+      <div className="bg-background rounded-md shadow-md">
+        <Card className="flex flex-col border-0 shadow-none bg-background">
           <CardHeader className="items-center pb-0">
             <CardTitle>ESG Distribution</CardTitle>
           </CardHeader>
@@ -84,8 +84,8 @@ function DistributionCharts({ data }: { data: AnalyticsData }) {
         </Card>
       </div>
 
-      <div className="bg-white dark:bg-bg-2 rounded-md shadow-md">
-        <Card className="flex flex-col border-0 shadow-none">
+      <div className="bg-background rounded-md shadow-md">
+        <Card className="flex flex-col border-0 shadow-none bg-background">
           <CardHeader className="items-center pb-0">
             <CardTitle>Stakeholder Group Distribution</CardTitle>
           </CardHeader>

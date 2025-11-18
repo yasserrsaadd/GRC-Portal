@@ -1,11 +1,11 @@
 import { Asterisk } from 'lucide-react';
 import type React from 'react';
-import { Button } from '@/components/common';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Input } from '@/components/ui/input';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import type { QuestGroup } from '@/lib/types/questionnaire.types';
+import { Button } from '@/components/ui/button';
 
 interface SurveyPreviewProps {
   surveyTitle: string;
@@ -19,9 +19,9 @@ const SurveyPreview: React.FC<SurveyPreviewProps> = ({
   groups,
 }) => {
   return (
-    <Card className="bg-white dark:bg-bg-2 border-subtle">
+    <Card className="bg-background border-border">
       <CardHeader>
-        <CardTitle className="text-accent text-2xl font-bold">
+        <CardTitle className="text-primary text-2xl font-bold">
           {surveyTitle || 'Survey Preview'}
         </CardTitle>
         <CardDescription className="text-secondery">
@@ -30,7 +30,7 @@ const SurveyPreview: React.FC<SurveyPreviewProps> = ({
       </CardHeader>
       <CardContent className="space-y-6">
         {groups.map((group, groupIndex) => (
-          <Card key={group.id} className="p-6 border-subtle">
+          <Card key={group.id} className="p-6 border-border bg-background">
             <CardTitle>{group.groupTitle || `Group ${groupIndex + 1}`}</CardTitle>
             {group.groupDescription && (
               <p className="text-muted-foreground mt-2">{group.groupDescription}</p>
@@ -93,10 +93,10 @@ const SurveyPreview: React.FC<SurveyPreviewProps> = ({
         ))}
 
         <div className="flex justify-between mt-6">
-          <Button variant="OUTLINED" disabled>
+          <Button variant="outline" disabled>
             Previous
           </Button>
-          <Button variant="PRIMARY" disabled className="bg-accent">
+          <Button disabled className="dark:text-white">
             Next
           </Button>
         </div>

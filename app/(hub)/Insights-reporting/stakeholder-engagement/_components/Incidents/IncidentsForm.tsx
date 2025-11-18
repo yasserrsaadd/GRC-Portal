@@ -1,6 +1,6 @@
 'use client';
 
-import { Button } from '@/components/common';
+import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import {
@@ -295,7 +295,7 @@ function IncidentsForm({ onClose }: InteractionFormProps) {
                 className={`border border-subtle rounded-md px-1 py-0.5 text-[12px] cursor-pointer text-center transition-colors ${
                   formData.regulatory === option.value
                     ? 'bg-success-active  text-white'
-                    : 'bg-bg-4 hover:bg-bg-5 dark:text-black'
+                    : 'bg-bg-4 hover:bg-bg-5'
                 }`}
                 disabled={isSubmiting}
               >
@@ -306,10 +306,10 @@ function IncidentsForm({ onClose }: InteractionFormProps) {
         </div>
 
         <div className="flex justify-between">
-          <Button type="button" variant="outlined" onClick={onClose} disabled={isSubmiting}>
+          <Button type="button" variant="outline" onClick={onClose} disabled={isSubmiting}>
             Cancel
           </Button>
-          <Button type="submit" variant="PRIMARY" disabled={isSubmiting}>
+          <Button type="submit" className="dark:text-white" disabled={isSubmiting}>
             {isSubmiting ? 'Submitting...' : 'Submit'}
           </Button>
         </div>

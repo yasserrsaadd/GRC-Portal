@@ -1,14 +1,15 @@
 'use client';
 
-import { useState } from 'react';
-import { BsStars } from 'react-icons/bs';
-import { Bar, BarChart, CartesianGrid, ResponsiveContainer, XAxis, YAxis } from 'recharts';
 import { Button } from '@/components/common';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { type ChartConfig, ChartContainer, ChartTooltip } from '@/components/ui/chart';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import type { Question } from '@/lib/types/questionnaire.types';
+import Cookies from 'js-cookie';
+import { useState } from 'react';
+import { BsStars } from 'react-icons/bs';
+import { Bar, BarChart, CartesianGrid, ResponsiveContainer, XAxis, YAxis } from 'recharts';
 
 const AUTH_TOKEN = process.env.NEXT_PUBLIC_TOKEN;
 
@@ -41,6 +42,14 @@ function QuestionAnalysis({ analytics }: QuestionAnalysisProps) {
         throw new Error('Answers must be provided as an array');
       }
 
+      const token = Cookies.get('accessToken');
+
+      if (!token) {
+        console.error('Access token not found in cookies');
+        setAiSummary('Authentication token is missing. Please log in again.');
+        return null;
+      }
+
       // Prepare the request body
       const requestBody = {
         processor: 'survey',
@@ -54,7 +63,7 @@ function QuestionAnalysis({ analytics }: QuestionAnalysisProps) {
       const response = await fetch('https://gen-ai0-staging.azurewebsites.net/process_request', {
         method: 'POST',
         headers: {
-          Authorization: `Bearer ${AUTH_TOKEN}`,
+          Authorization: `Bearer ${token}`,
           'Content-Type': 'application/json',
         },
         body: JSON.stringify(requestBody),
@@ -97,7 +106,7 @@ function QuestionAnalysis({ analytics }: QuestionAnalysisProps) {
     const CustomTooltipContent = ({ active, payload, label }: any) => {
       if (active && payload && payload.length) {
         return (
-          <div className="border border-border rounded-md p-2 bg-white shadow-sm">
+          <div className="border border-border rounded-md p-2 bg-background shadow-sm">
             <p className="text-sm font-medium text-foreground">{label}</p>
             <p className="text-sm text-accent">{payload[0].value} responses</p>
           </div>
@@ -116,9 +125,7 @@ function QuestionAnalysis({ analytics }: QuestionAnalysisProps) {
           {question.textResponses.map((response, idx) => (
             <li key={idx} className="flex items-center space-x-3">
               <Avatar className="h-6 w-6 flex-shrink-0 bg-info-muted/20">
-                <AvatarFallback className="h-6 w-6 text-sm text-info">
-                  {idx + 1}
-                </AvatarFallback>
+                <AvatarFallback className="h-6 w-6 text-sm text-info">{idx + 1}</AvatarFallback>
               </Avatar>
               <div className="flex-1">
                 <p className="text-sm">{response || 'No response provided'}</p>
@@ -141,7 +148,7 @@ function QuestionAnalysis({ analytics }: QuestionAnalysisProps) {
       }));
 
       return (
-        <Card className="mt-4 p-0 border-none shadow-none">
+        <Card className="mt-4 p-0 border-none shadow-none bg-background">
           <CardHeader>
             <CardTitle>Bar Chart View</CardTitle>
           </CardHeader>
@@ -161,8 +168,8 @@ function QuestionAnalysis({ analytics }: QuestionAnalysisProps) {
                     height={80}
                   />
                   <YAxis />
-                  <ChartTooltip content={<CustomTooltipContent />} />
-                  <Bar dataKey="responses" fill="var(--color-responses)" radius={4} />
+                  {/* <ChartTooltip content={<CustomTooltipContent />}/> */}
+                  <Bar dataKey="responses" fill=" #359A9B" radius={4} className="hover:bg-transparent"/>
                 </BarChart>
               </ResponsiveContainer>
             </ChartContainer>
@@ -174,19 +181,17 @@ function QuestionAnalysis({ analytics }: QuestionAnalysisProps) {
     return (
       <Card
         key={question.questionId}
-        className="mb-6 bg-white shadow-sm rounded-md border-subtle p-4 dark:bg-bg-2"
+        className="mb-6 bg-background shadow-sm rounded-md border-border p-4 dark:bg-bg-2"
       >
         <CardHeader className="p-0">
           <div className="flex items-center gap-4">
             <Avatar className="h-8 w-8 flex-shrink-0 bg-info-muted/20">
-              <AvatarFallback className="h-8 w-8 text-lg text-info">
-                {index + 1}
-              </AvatarFallback>
+              <AvatarFallback className="h-8 w-8 text-lg text-info">{index + 1}</AvatarFallback>
             </Avatar>
             <CardTitle className="text-lg">{question.questionText}</CardTitle>
           </div>
         </CardHeader>
-        <hr className="border-subtle" />
+        <hr className="border-border" />
         <CardContent className="pt-6">
           {question.type === 'text' ? (
             <>
@@ -220,7 +225,7 @@ function QuestionAnalysis({ analytics }: QuestionAnalysisProps) {
   return (
     <>
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="max-w-md bg-white dark:bg-bg-2">
+        <DialogContent className="max-w-md bg-background">
           <DialogHeader>
             <DialogTitle>AI Summary for: {currentQuestionText}</DialogTitle>
           </DialogHeader>

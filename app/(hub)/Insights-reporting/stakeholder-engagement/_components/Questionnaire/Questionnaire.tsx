@@ -1,11 +1,11 @@
 'use client';
 
-import { Button } from '@/components/common';
+import { Button } from '@/components/ui/button';
+import { Spinner } from '@/components/ui/spinner';
 import Requests from '@/lib/api';
 import { Survey } from '@/lib/types/questionnaire.types';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { Spinner } from "@/components/ui/spinner";
 import SurveysSection from './SurveysSection';
 
 function Questionnaire() {
@@ -43,7 +43,7 @@ function Questionnaire() {
     <div>
       <div className="w-full flex justify-end pr-10">
         <Link href="/Insights-reporting/stakeholder-engagement/create-survey">
-          <Button variant="PRIMARY">Create Questionnaire</Button>
+          <Button className="dark:text-white">Create Questionnaire</Button>
         </Link>
       </div>
       <SurveysSection surveys={surveys} />

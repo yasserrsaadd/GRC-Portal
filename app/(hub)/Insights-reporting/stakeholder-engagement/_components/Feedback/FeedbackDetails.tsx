@@ -1,6 +1,5 @@
 'use client';
 
-import { Button } from '@/components/common';
 import { Label } from '@/components/ui/label';
 import {
   Select,
@@ -20,6 +19,7 @@ import {
   SELECT_ITEM_CLASS,
   SELECT_TRIGGER_CLASS,
 } from '../../utils/styles';
+import { Button } from '@/components/ui/button';
 
 interface FeedbackDetailsProps {
   data: Feedback | null;
@@ -127,7 +127,7 @@ function FeedbackDetails({ data, onClose }: FeedbackDetailsProps) {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div className="flex flex-col gap-2 shadow p-2 rounded">
+          <div className="flex flex-col gap-2 shadow p-2 rounded border border-border">
             <Label className="text-secondery">Source:</Label>
             <div className="capitalize">{data.source.replaceAll('-', ' ')}</div>
           </div>
@@ -226,10 +226,10 @@ function FeedbackDetails({ data, onClose }: FeedbackDetailsProps) {
             </div>
           </div>
           <div className="flex justify-between">
-            <Button type="button" variant="outlined" onClick={onClose} disabled={isUpdating}>
+            <Button type="button" variant="outline" onClick={onClose} disabled={isUpdating}>
               Cancel
             </Button>
-            <Button type="submit" variant="PRIMARY" disabled={isUpdating}>
+            <Button type="submit" className='dark:text-white' disabled={isUpdating}>
               {isUpdating ? 'Updating...' : 'Update'}
             </Button>
           </div>

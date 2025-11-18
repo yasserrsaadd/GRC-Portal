@@ -1,13 +1,13 @@
 'use client';
 
-import { CartesianGrid, Line, LineChart, XAxis } from 'recharts';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import {
-    type ChartConfig,
-    ChartContainer,
-    ChartTooltip,
-    ChartTooltipContent,
+  type ChartConfig,
+  ChartContainer,
+  ChartTooltip,
+  ChartTooltipContent,
 } from '@/components/ui/chart';
+import { CartesianGrid, Line, LineChart, XAxis } from 'recharts';
 
 const chartData = [
   { month: 'January', sentiment: 0.6 },
@@ -33,8 +33,8 @@ const chartConfig = {
 
 function SentimentTrend() {
   return (
-    <div className="mt-8 bg-white dark:bg-bg-2 rounded-md shadow-md">
-      <Card className="border-0 shadow-none h-[300px]">
+    <div className="mt-8 bg-background dark:bg-bg-2 rounded-md shadow-md">
+      <Card className="border-0 shadow-none h-[300px] bg-background">
         <CardHeader>
           <CardTitle>Sentiment Trend Over Time</CardTitle>
         </CardHeader>
