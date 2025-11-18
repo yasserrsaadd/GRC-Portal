@@ -1,10 +1,10 @@
 import Overview from './components/overview';
-import { StratigyContextProvider } from './context';
+import { StrategyContextProvider } from './context';
 
-export default function page() {
+export default function StrategyManagementPage() {
   return (
-    <StratigyContextProvider>
+    <StrategyContextProvider>
       <Overview />
-    </StratigyContextProvider>
+    </StrategyContextProvider>
   )
 }
