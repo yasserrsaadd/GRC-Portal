@@ -3,6 +3,7 @@ import Audit from './audit';
 // Import all API services
 import Auth from './auth';
 import BoardGovernance from './board-governance';
+import CarbonSystem from './carbon-system';
 import ChainSight from './chain-sight';
 import Chatbot from './chatbot';
 import Components from './components';
@@ -78,6 +79,7 @@ export const Requests: IRequests = {
   Components: new Components(),
   Logs: new Logs(),
   QaManagement: new QaManagement(),
+  CarbonSystem: new CarbonSystem(),
 };
 
 export default Requests;

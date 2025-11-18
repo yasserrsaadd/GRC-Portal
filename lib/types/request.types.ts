@@ -1,6 +1,7 @@
 import type Audit from "../api/audit";
 import type Auth from "../api/auth";
 import type BoardGovernance from "../api/board-governance";
+import type CarbonSystem from "../api/carbon-system";
 import type ChainSight from "../api/chain-sight";
 import type Chatbot from "../api/chatbot";
 import type Components from "../api/components";
@@ -77,4 +78,5 @@ export interface IRequests {
     Components: Components;
     Logs: Logs;
     QaManagement: QaManagement;
+    CarbonSystem: CarbonSystem;
 }
