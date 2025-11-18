@@ -119,7 +119,7 @@ function SurveyLink({ setSurveyLink }: SurveyLinkProps) {
         Generate Survey Link
       </Button>
 
-      <div className="mt-4 py-4 border-t border-subtle">
+      <div className="mt-4 py-4 border-t border-border">
         {surveyLink?.url && (
           <div className="space-y-2">
             <p className="text-sm text-secondery">
