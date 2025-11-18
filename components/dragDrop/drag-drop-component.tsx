@@ -1,7 +1,7 @@
+import { Alert, AlertDescription } from '@/components/ui/alert';
 import { File, Upload, X } from 'lucide-react';
 import type React from 'react';
 import { useCallback, useRef, useState } from 'react';
-import { Alert, AlertDescription } from '@/components/ui/alert';
 
 // TypeScript Types
 interface FileDropzoneProps {
@@ -151,7 +151,7 @@ const FileDropzone: React.FC<FileDropzoneProps> = ({
         onDragLeave={handleDragLeave}
         onDrop={handleDrop}
         className={`
-          relative border-2 border-dashed rounded-lg p-8 text-center cursor-pointer
+          relative border-2 border-dashed border-border-strong rounded-lg p-8 text-center cursor-pointer
           transition-all duration-200 ease-in-out
           ${isDragging 
             ? '' 

@@ -1,10 +1,10 @@
 import Request from './request';
 
 class PCAF {
-  // async getProfileAnalysis() {
-  //   const response = await Request.get('https://pcaf-api-staging.azurewebsites.net/profile-analysis/financed-emissions');
-  //   return response;
-  // }
+  async getProfileAnalysis() {
+    const response = await Request.get('https://pcaf-api-staging.azurewebsites.net/profile-analysis/financed-emissions');
+    return response;
+  }
 
   async equityCorporateBonds(data: any) {
     const response = await Request.post('https://pcaf-api-staging.azurewebsites.net/equity-corporate-bonds', data);

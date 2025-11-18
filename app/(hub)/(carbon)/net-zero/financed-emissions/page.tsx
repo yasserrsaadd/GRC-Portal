@@ -15,7 +15,7 @@ import { useTranslation } from "react-i18next";
 import AutoLoansView from "@/app/(hub)/(carbon)/net-zero/financed-emissions/auto-loans/page";
 import BusinessLoansView from "@/app/(hub)/(carbon)/net-zero/financed-emissions/BusinessLoans/page";
 import ListedEquityView from "@/app/(hub)/(carbon)/net-zero/financed-emissions/ListedEquity/page";
-// import ProfileAnalysisView from "@/app/(hub)/(carbon)/net-zero/financed-emissions/ProfileAnalysis/page";
+import ProfileAnalysisView from "@/app/(hub)/(carbon)/net-zero/financed-emissions/ProfileAnalysis/page";
 import ProjectFinanceView from "@/app/(hub)/(carbon)/net-zero/financed-emissions/ProjectFinance/page";
 import RealEstateView from "@/app/(hub)/(carbon)/net-zero/financed-emissions/RealEstate/page";
 import SovereignBondsView from "@/app/(hub)/(carbon)/net-zero/financed-emissions/SovereignBonds/page";
@@ -135,9 +135,9 @@ const FinancedEmissionsView = () => {
             </TabsTrigger>
           </TabsList>
 
-          {/* <TabsContent value="ProfileAnalysis">
+          <TabsContent value="ProfileAnalysis">
             <ProfileAnalysisView />
-          </TabsContent> */}
+          </TabsContent>
 
           <TabsContent value="ListedEquity">
             <ListedEquityView />
