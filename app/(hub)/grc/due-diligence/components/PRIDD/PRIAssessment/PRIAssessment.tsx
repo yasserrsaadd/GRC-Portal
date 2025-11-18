@@ -1,3 +1,5 @@
+'use client';
+
 import PRIBoard from './PRIBoard';
 import PRILayout from './PRILayout';
 

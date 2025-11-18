@@ -1,9 +1,11 @@
 'use client';
 import { IROAssessmentFormData } from '@/app/(hub)/grc/integrated-risk/iro-assessment/_components/riskFormSchema';
+import { useRiskStore } from '@/app/(hub)/grc/integrated-risk/iro-assessment/store';
 import { Input } from '@/components/common';
 import GlobalSelect from '@/components/globalSelect/GlobalSelect';
 import { Textarea } from '@/components/ui/textarea';
 import { RiskCategory } from '@/lib/types/integrated-risk-iro.types';
+import { useEffect } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
 
 const RiskIdentificationForm = ({ disabled = false }: { disabled?: boolean }) => {
@@ -11,6 +13,11 @@ const RiskIdentificationForm = ({ disabled = false }: { disabled?: boolean }) =>
     control,
     formState: { errors },
   } = useFormContext<IROAssessmentFormData>();
+  const { getRiskOwners ,riskOwners} = useRiskStore();
+
+  useEffect(() => {
+    getRiskOwners();
+  }, []);
 
   return (
     <div className="space-y-5 p-2">
@@ -95,7 +102,10 @@ const RiskIdentificationForm = ({ disabled = false }: { disabled?: boolean }) =>
                 { itemName: 'Compliance risks', value: RiskCategory.COMPLIANCE },
                 { itemName: 'Reputational risks', value: RiskCategory.REPUTATIONAL },
                 { itemName: 'Technological risks', value: RiskCategory.TECHNOLOGICAL },
-                { itemName: 'Environmental, Social, and Governance risks', value: RiskCategory.ESG },
+                {
+                  itemName: 'Environmental, Social, and Governance risks',
+                  value: RiskCategory.ESG,
+                },
               ]}
               required
               disabled={disabled}
@@ -119,11 +129,8 @@ const RiskIdentificationForm = ({ disabled = false }: { disabled?: boolean }) =>
             <GlobalSelect
               label="Risk Owner"
               placeholder="Search and select risk owner"
-              items={[
-                { itemName: 'Sarah Johnson', value: 'Sarah Johnson' },
-                { itemName: 'Mohamed Ali', value: 'Mohamed Ali' },
-                { itemName: 'Jane Doe', value: 'Jane Doe' },
-              ]}
+              items={riskOwners}
+              search
               required
               disabled={disabled}
               {...field}

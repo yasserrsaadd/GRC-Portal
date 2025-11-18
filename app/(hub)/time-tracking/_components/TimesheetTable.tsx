@@ -294,13 +294,13 @@ function TimesheetTable({ logs, setLogs, users, getUserName, getWeekEnding }: Ti
             placeholder="Filter by team member"
             value={nameFilter}
             onChange={(e) => setNameFilter(e.target.value)}
-            className="w-full focus-visible:ring-2"
+            className="w-full placeholder:text-text-subtle border-border-main focus-visible:ring-2"
           />
           <Input
             placeholder="Filter by engagement"
             value={engagementFilter}
             onChange={(e) => setEngagementFilter(e.target.value)}
-            className="w-full focus-visible:ring-2"
+            className="w-full placeholder:text-text-subtle border-border-main focus-visible:ring-2"
           />
           {/* <input
             type="date"
@@ -313,28 +313,28 @@ function TimesheetTable({ logs, setLogs, users, getUserName, getWeekEnding }: Ti
             type="date"
             value={dateFilter || ''}
             onChange={(e) => setDateFilter(e.target.value || null)}
-            className="text-text-muted"
+            className="text-text-subtle border-border-main"
           />
 
           <Select value={statusFilter} onValueChange={setStatusFilter}>
-            <SelectTrigger className="w-full">
-              <SelectValue placeholder="Filter by status" />
+            <SelectTrigger className="w-full border-border-main">
+              <SelectValue placeholder="Filter by status"  className='text-text-muted'/>
             </SelectTrigger>
-            <SelectContent className="border-border">
-              <SelectItem value="All">All Statuses</SelectItem>
-              <SelectItem value="APPROVED">Approved</SelectItem>
-              <SelectItem value="PENDING">Pending</SelectItem>
-              <SelectItem value="DECLINED">Declined</SelectItem>
+            <SelectContent className="border-border bg-background">
+              <SelectItem value="All" className='text-text-muted'>All Statuses</SelectItem>
+              <SelectItem value="APPROVED" className='text-text-muted'>Approved</SelectItem>
+              <SelectItem value="PENDING" className='text-text-muted'>Pending</SelectItem>
+              <SelectItem value="DECLINED" className='text-text-muted'>Declined</SelectItem>
             </SelectContent>
           </Select>
           <Select value={sortOption} onValueChange={setSortOption}>
-            <SelectTrigger className="w-full">
+            <SelectTrigger className="w-full border-border-main">
               <SelectValue placeholder="Sort by" />
             </SelectTrigger>
-            <SelectContent className="border-border">
-              <SelectItem value="Recent">Most Recent</SelectItem>
-              <SelectItem value="High to Low">Hours: High to Low</SelectItem>
-              <SelectItem value="Low to High">Hours: Low to High</SelectItem>
+            <SelectContent className="border-border bg-background">
+              <SelectItem value="Recent" className='text-text-muted'>Most Recent</SelectItem>
+              <SelectItem value="High to Low" className='text-text-muted'>Hours: High to Low</SelectItem>
+              <SelectItem value="Low to High" className='text-text-muted'>Hours: Low to High</SelectItem>
             </SelectContent>
           </Select>
         </div>
@@ -401,7 +401,7 @@ function TimesheetTable({ logs, setLogs, users, getUserName, getWeekEnding }: Ti
                           <td className="py-4 px-6 font-medium text-text-muted">
                             {getUserName(group.userId)}
                           </td>
-                          <td className="py-4 px-6 text-text-muted">{group.engagement}</td>
+                          <td className="py-4 px-6 text-text-muted max-w-[230px]">{group.engagement}</td>
                           <td className="py-4 px-6 text-text-muted">
                             {formatDate(group.weekStart)}
                           </td>

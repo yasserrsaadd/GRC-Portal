@@ -30,7 +30,7 @@ const EmissionSettings = ({
   onMissingDataTreatmentChange,
 }: EmissionSettingsProps) => {
   return (
-    <div className="flex flex-col gap-4 p-4 border border-border-muted rounded-lg bg-bg-2">
+    <div className="flex flex-col gap-4 p-4 border border-border-muted rounded-lg bg-background">
       <h2 className="text-lg font-semibold text-text">
         Emission Factor Settings
       </h2>
@@ -46,7 +46,7 @@ const EmissionSettings = ({
             <SelectTrigger className="w-full text-text border-border" id="primary-data-source">
               <SelectValue placeholder="Select a source" />
             </SelectTrigger>
-            <SelectContent className="bg-bg-2 text-text border-border">
+            <SelectContent className="bg-background text-text border-border">
               <SelectItem value="CDP (Carbon Disclosure Project)">
                 CDP (Carbon Disclosure Project)
               </SelectItem>
@@ -64,7 +64,7 @@ const EmissionSettings = ({
             <SelectTrigger className="w-full border-border" id="reporting-year">
               <SelectValue placeholder="Select a year" />
             </SelectTrigger>
-            <SelectContent className="bg-bg-2 border-border">
+            <SelectContent className="bg-background border-border">
               <SelectItem value="2023 (Latest Available)">
                 2023 (Latest Available)
               </SelectItem>
@@ -99,7 +99,7 @@ const EmissionSettings = ({
             <SelectTrigger className="w-full border-border" id="missing-data">
               <SelectValue placeholder="Select a treatment" />
             </SelectTrigger>
-            <SelectContent className="bg-bg-2 border-border">
+            <SelectContent className="bg-background border-border">
               <SelectItem value="Use Sector Average">
                 Use Sector Average
               </SelectItem>

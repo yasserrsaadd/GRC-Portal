@@ -58,7 +58,7 @@ const PropertyGroup = ({ group, onRemove, onChange }: PropertyGroupProps) => {
   };
 
   return (
-    <div className="bg-bg-2 border border-border-muted p-4 rounded-[11px]">
+    <div className="bg-background border border-border-muted p-4 rounded-[11px]">
       <div className="flex justify-between items-center mb-4">
         <h3 className="text-lg text-text-muted  font-semibold">
           {group.name}
@@ -253,7 +253,7 @@ const CommercialProperties = ({
   };
 
   return (
-    <div className="bg-bg-2 p-4 rounded-[10px] border border-border-muted">
+    <div className="bg-background p-4 rounded-[10px] border border-border-muted">
       <h2 className="text-2xl text-text font-bold">
         Commercial Real Estate
       </h2>

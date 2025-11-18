@@ -35,6 +35,7 @@ interface CacheEntry {
 }
 
 export interface ApiResponse<T = any> {
+  [x: string]: any;
   data: T | null;
   success: boolean;
   message?: string;
@@ -123,6 +124,7 @@ export class Request {
     Request.axiosInstance = axios.create({
       baseURL: config.baseURL,
       timeout: config.timeout || 30000,
+      // withCredentials: true,
     });
     Request.setupInterceptors();
   }

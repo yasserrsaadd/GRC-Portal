@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
@@ -7,10 +8,9 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Button } from "@/components/ui/button";
 import { Trash2 } from "lucide-react";
-import { Holding, SectorData } from "./types";
 import HoldingsTable from "./HoldingsTable";
+import { Holding, SectorData } from "./types";
 
 interface SectorCardProps {
   sectorIndex: number;
@@ -36,7 +36,7 @@ const SectorCard = ({
   onDeleteSector,
 }: SectorCardProps) => {
   return (
-    <div className="flex flex-col gap-4 border border-border-muted rounded-lg p-4 bg-bg-2">
+    <div className="flex flex-col gap-4 border border-border-muted rounded-lg p-4 bg-background">
       <div className="flex justify-between items-end gap-5">
         <div className="flex-1">
           <Label htmlFor={`sector-${sectorIndex}`} className="mb-2">
@@ -46,10 +46,10 @@ const SectorCard = ({
             value={sectorData.sector}
             onValueChange={(value) => onSectorDataChange("sector", value)}
           >
-            <SelectTrigger className="w-[200px] border-border" id={`sector-${sectorIndex}`}>
+            <SelectTrigger className="w-[275px] border-border" id={`sector-${sectorIndex}`}>
               <SelectValue placeholder="Select a sector" />
             </SelectTrigger>
-            <SelectContent className="bg-bg-2 border-border">
+            <SelectContent className="bg-background border-border">
               <SelectItem value="Technology">Technology</SelectItem>
               <SelectItem value="Healthcare">Healthcare</SelectItem>
               <SelectItem value="Finance">Finance</SelectItem>
@@ -118,7 +118,7 @@ const SectorCard = ({
             <SelectTrigger className="w-full border-border" id={`subsector-${sectorIndex}`}>
               <SelectValue placeholder="Select a technology" />
             </SelectTrigger>
-            <SelectContent className="bg-bg-2 border-border">
+            <SelectContent className="bg-background border-border">
               <SelectItem value="Software">Software</SelectItem>
               <SelectItem value="Hardware">Hardware</SelectItem>
               <SelectItem value="Semiconductors">Semiconductors</SelectItem>
@@ -139,7 +139,7 @@ const SectorCard = ({
             <SelectTrigger className="w-full border-border" id={`data-avail-${sectorIndex}`}>
               <SelectValue placeholder="Select availability" />
             </SelectTrigger>
-            <SelectContent className="bg-bg-2 border-border">
+            <SelectContent className="bg-background border-border">
               <SelectItem value="High (> 75% report)">High (&#62; 75% report)</SelectItem>
               <SelectItem value="Medium (25% - < 75% report)">Medium (25% - &#60; 75% report)</SelectItem>
               <SelectItem value="Low (< 25% report)">Low (&#60; 25% report)</SelectItem>
@@ -154,10 +154,10 @@ const SectorCard = ({
             value={sectorData.bondEquityMix}
             onValueChange={(value) => onSectorDataChange("bondEquityMix", value)}
           >
-            <SelectTrigger className="w-[200px] border-border" id={`bond-equity-${sectorIndex}`}>
+            <SelectTrigger className="w-full border-border" id={`bond-equity-${sectorIndex}`}>
               <SelectValue placeholder="Select mix" />
             </SelectTrigger>
-            <SelectContent className="bg-bg-2 border-border">
+            <SelectContent className="bg-background border-border">
               <SelectItem value="100% Equity">100% Equity</SelectItem>
               <SelectItem value="75% Equity / 25% Bond">75% Equity / 25% Bond</SelectItem>
               <SelectItem value="50% Equity / 50% Bond">50% Equity / 50% Bond</SelectItem>

@@ -1,20 +1,22 @@
 'use client';
 import { IROAssessmentFormData } from '@/app/(hub)/grc/integrated-risk/iro-assessment/_components/riskFormSchema';
+import { useRiskStore } from '@/app/(hub)/grc/integrated-risk/iro-assessment/store';
 import { Input } from '@/components/common';
+import FileDropzone from '@/components/dragDrop/drag-drop-component';
 import GlobalSelect from '@/components/globalSelect/GlobalSelect';
-import { Label } from '@/components/ui/label';
 import { RiskStatus } from '@/lib/types/integrated-risk-iro.types';
-import { useRef } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
-import { FaFileAlt } from 'react-icons/fa';
 
 const RiskGovernanceApprovalForm = ({ disabled = false }: { disabled?: boolean }) => {
   const {
     control,
     formState: { errors },
   } = useFormContext<IROAssessmentFormData>();
+  const { setAttachments, riskOwners } = useRiskStore();
 
-  const file = useRef<HTMLInputElement>(null);
+  const handleFilesSelected = (selectedFiles: File[]) => {
+    setAttachments(selectedFiles);
+  };
   return (
     <div className="space-y-5 p-2">
       {/* Status dropdown */}
@@ -76,11 +78,8 @@ const RiskGovernanceApprovalForm = ({ disabled = false }: { disabled?: boolean }
           <GlobalSelect
             label="Reviewer / Validator"
             placeholder="Select reviewer"
-            items={[
-              { itemName: 'John Doe', value: 'john.doe' },
-              { itemName: 'Jane Smith', value: 'jane.smith' },
-              { itemName: 'Alice Brown', value: 'alice.brown' },
-            ]}
+            items={riskOwners}
+            search
             disabled={disabled}
             {...field}
           />
@@ -98,17 +97,12 @@ const RiskGovernanceApprovalForm = ({ disabled = false }: { disabled?: boolean }
 
       {/* {file upload} */}
       <div>
-        <Label className='text-md '>Attachments</Label>
-        <Input type="file" disabled={disabled} className="hidden" ref={file} />
-        <div className="flex justify-center items-center w-full border-2 mt-3 border-dashed border-gray-300" onClick={() => file.current?.click()}>
-          <div className="flex flex-col justify-center items-center my-7 cursor-pointer">
-            <FaFileAlt className="text-3xl text-muted-foreground" />
-            <h1 className="text-sm font-semibold mt-2">
-              Drag and drop files here or click to upload
-            </h1>
-            <p className="text-xs text-muted-foreground mt-1">Upload Files</p>
-          </div>
-        </div>
+        <h2 className="text-lg font-semibold mb-4">Upload Documents</h2>
+        <FileDropzone
+          onFilesSelected={handleFilesSelected}
+          accept=".pdf,.docx,.txt"
+          multiple={true}
+        />
       </div>
     </div>
   );
