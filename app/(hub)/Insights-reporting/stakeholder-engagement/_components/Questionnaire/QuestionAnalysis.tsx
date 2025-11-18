@@ -1,14 +1,15 @@
 'use client';
 
-import { useState } from 'react';
-import { BsStars } from 'react-icons/bs';
-import { Bar, BarChart, CartesianGrid, ResponsiveContainer, XAxis, YAxis } from 'recharts';
 import { Button } from '@/components/common';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { type ChartConfig, ChartContainer, ChartTooltip } from '@/components/ui/chart';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import type { Question } from '@/lib/types/questionnaire.types';
+import Cookies from 'js-cookie';
+import { useState } from 'react';
+import { BsStars } from 'react-icons/bs';
+import { Bar, BarChart, CartesianGrid, ResponsiveContainer, XAxis, YAxis } from 'recharts';
 
 const AUTH_TOKEN = process.env.NEXT_PUBLIC_TOKEN;
 
@@ -41,6 +42,14 @@ function QuestionAnalysis({ analytics }: QuestionAnalysisProps) {
         throw new Error('Answers must be provided as an array');
       }
 
+      const token = Cookies.get('accessToken');
+
+      if (!token) {
+        console.error('Access token not found in cookies');
+        setAiSummary('Authentication token is missing. Please log in again.');
+        return null;
+      }
+
       // Prepare the request body
       const requestBody = {
         processor: 'survey',
@@ -54,7 +63,7 @@ function QuestionAnalysis({ analytics }: QuestionAnalysisProps) {
       const response = await fetch('https://gen-ai0-staging.azurewebsites.net/process_request', {
         method: 'POST',
         headers: {
-          Authorization: `Bearer ${AUTH_TOKEN}`,
+          Authorization: `Bearer ${token}`,
           'Content-Type': 'application/json',
         },
         body: JSON.stringify(requestBody),
@@ -116,9 +125,7 @@ function QuestionAnalysis({ analytics }: QuestionAnalysisProps) {
           {question.textResponses.map((response, idx) => (
             <li key={idx} className="flex items-center space-x-3">
               <Avatar className="h-6 w-6 flex-shrink-0 bg-info-muted/20">
-                <AvatarFallback className="h-6 w-6 text-sm text-info">
-                  {idx + 1}
-                </AvatarFallback>
+                <AvatarFallback className="h-6 w-6 text-sm text-info">{idx + 1}</AvatarFallback>
               </Avatar>
               <div className="flex-1">
                 <p className="text-sm">{response || 'No response provided'}</p>
@@ -179,9 +186,7 @@ function QuestionAnalysis({ analytics }: QuestionAnalysisProps) {
         <CardHeader className="p-0">
           <div className="flex items-center gap-4">
             <Avatar className="h-8 w-8 flex-shrink-0 bg-info-muted/20">
-              <AvatarFallback className="h-8 w-8 text-lg text-info">
-                {index + 1}
-              </AvatarFallback>
+              <AvatarFallback className="h-8 w-8 text-lg text-info">{index + 1}</AvatarFallback>
             </Avatar>
             <CardTitle className="text-lg">{question.questionText}</CardTitle>
           </div>
