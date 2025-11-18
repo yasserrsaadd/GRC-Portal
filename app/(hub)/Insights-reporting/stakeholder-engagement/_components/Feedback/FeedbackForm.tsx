@@ -1,6 +1,6 @@
 'use client';
 
-import { Button } from '@/components/common';
+import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import {
@@ -403,10 +403,10 @@ function FeedbackForm({ onClose }: FeedbackFormProps) {
         </div>
 
         <div className="flex justify-between">
-          <Button type="button" variant="outlined" onClick={onClose} disabled={isSubmiting}>
+          <Button type="button" variant="outline" onClick={onClose} disabled={isSubmiting}>
             Cancel
           </Button>
-          <Button type="submit" variant="PRIMARY" disabled={isSubmiting}>
+          <Button type="submit" className="dark:text-white" disabled={isSubmiting}>
             {isSubmiting ? 'Submitting...' : 'Log Feedback'}
           </Button>
         </div>

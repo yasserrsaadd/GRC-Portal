@@ -171,7 +171,7 @@ function FeedbackTable({ feedbacks }: FeedbackTableProps) {
       content: (
         <div>
           <DialogHeader>
-            <DialogTitle className="py-3 border-b border-subtle">Log New Feedback</DialogTitle>
+            <DialogTitle className="py-3 border-b border-border">Log New Feedback</DialogTitle>
           </DialogHeader>
           {/* Content*/}
           {/* <IncidentsForm onClose={handleCloseDialog} /> */}
