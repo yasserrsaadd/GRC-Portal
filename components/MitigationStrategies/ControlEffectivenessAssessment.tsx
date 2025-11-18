@@ -1,3 +1,4 @@
+import { useAlert } from '@/context/alert-context';
 import Requests from '@/lib/api';
 import { CheckCircle, FileText } from 'lucide-react';
 import { useState } from 'react';
@@ -8,7 +9,15 @@ import CreateControl from './CreateControl';
 import ImplementationProgress from './ImplementationProgress';
 import LinkedRisksList from './LinkedRisksList';
 
+interface CreateResponse {
+  success: boolean;
+  data: any;
+  message?: string;
+}
+
 const ControlEffectivenessAssessment = () => {
+
+  const {addAlert} = useAlert()
 
   const [isLoading,setIsLoading] = useState(false);
 
@@ -28,11 +37,13 @@ const ControlEffectivenessAssessment = () => {
   
 
   const [implementation, setImplementation] = useState({
-    implementationProgress: 75,
+    implementationProgress: 0,
     implementationStartDate: "",
     implementationEndDate: ""
   });
 
+  const [attachment, setAttachment] = useState<File | File[] | null>(null);
+  console.log("🚀 ~ ControlEffectivenessAssessment ~ attachment:", attachment)
 
   const handleImplementationChange = (field: string, value: string | number) => {
     setImplementation((prev) => ({
@@ -51,40 +62,36 @@ const ControlEffectivenessAssessment = () => {
 
   const createControl = async () => {
 
-    const data = {
-      name: controlStrategy.name,
-      description: controlStrategy.description,
-      category: controlStrategy.category,
-      type: controlStrategy.type,
-      owner: controlStrategy.owner,
-      design: design,
-      objectives: "", // (no state provided)
-      risks: linkedRisksValues,
-      frequency: "", // (no state provided)
-      method: "", // (no state provided)
-      procedure: "", // (no state provided)
-      implementationProgress: implementation.implementationProgress,
-      implementationStartDate: implementation.implementationStartDate,
-      implementationEndDate: implementation.implementationEndDate,
-      testFrequency: "", // (no state provided)
-      testMethod: "", // (no state provided)
-      testProcedure: "", // (no state provided)
-      testResult: "", // (no state provided)
-      lastTestDate: "", // (no state provided)
-      nextTestDate: "", // (no state provided)
-      reviewFrequency: "", // (no state provided)
-      reviewProcedure: "", // (no state provided)
-      reviewResult: "", // (no state provided)
-      lastReviewDate: "", // (no state provided)
-      nextReviewDate: "", // (no state provided)
-      status: "", // (no state provided)
-      reviewer: "", // (no state provided)
-      approver: "", // (no state provided)
+    const formData = new FormData();
+    formData.append('name', controlStrategy.name);
+    formData.append('description', controlStrategy.description);
+    formData.append('category', controlStrategy.category);
+    formData.append('type', controlStrategy.type);
+    formData.append('owner', controlStrategy.owner);
+    formData.append('design', design);
+    formData.append('risks', JSON.stringify(linkedRisksValues));
+    formData.append('implementationProgress', String(implementation.implementationProgress));
+    formData.append('implementationStartDate', implementation.implementationStartDate);
+    formData.append('implementationEndDate', implementation.implementationEndDate);
+
+    // Assuming you have an 'attachment' state or prop that may be a File or an array of Files
+    if (attachment) {
+      if (Array.isArray(attachment)) {
+        attachment.forEach((file, idx) => {
+          formData.append('attachments', file);
+        });
+      } else {
+        formData.append('attachments', attachment);
+      }
     }
     
     setIsLoading(true);
-    const res = await Requests.Audit.createMitigationStrategy(data);
-    console.log("🚀 ~ createControl ~ res:", res)
+    const res = await Requests.Audit.createMitigationStrategy(formData) as CreateResponse;
+    if(res.success){
+      addAlert({type: 'success', description: 'Control created successfully',duration: 5000});
+    }else {
+      addAlert({type: 'error', description: 'Error creating control',duration: 5000});
+    }
     setIsLoading(false);
 
   }
@@ -120,18 +127,18 @@ const ControlEffectivenessAssessment = () => {
 
 
       {/* Evidence Attachments Section */}
-      <div className="border rounded-lg">
+      <div className="border-2 border-border-strong rounded-lg">
         <div
           className="w-full flex items-center justify-between p-5 transition-colors cursor-pointer"
         >
           <div className="flex items-center gap-2">
-            <FileText className="w-5 h-5" />
-            <h3 className="font-semibold">Evidence Attachments</h3>
+            <FileText className="w-5 h-5 text-primary" />
+            <h3 className="">Evidence Attachments</h3>
             <span className="text-xs">(Optional)</span>
           </div>
         </div>
         <div className="p-5">
-          <FileDropzone />
+          <FileDropzone onFilesSelected={ (f)=> setAttachment(f) } />
         </div>
       </div>
 

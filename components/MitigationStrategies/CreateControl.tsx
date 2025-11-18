@@ -35,15 +35,15 @@ const CreateControl = ({
 
 
   return (
-    <div className="border border-border-strong rounded-lg p-5 w-full">
+    <div className="border-2 border-border-strong rounded-lg p-5 w-full">
       <div className="flex items-start justify-between mb-4">
         <div className="flex-1">
-          <div className="flex items-center gap-2 mb-2">
+          <div className="flex items-center gap-2 mb-2 text-lg">
             <Shield className="w-5 h-5 text-primary" />
             <span className="text-xs">Control Strategy:</span>
           </div>
           <div className="space-y-1">
-            <Label className="block text-sm font-semibold">
+            <Label className="block text-sm">
               Name <span className="text-danger">*</span>
             </Label>
             <Input
@@ -52,8 +52,8 @@ const CreateControl = ({
               onChange={(e) => setControlStrategy("name", e.target.value)}
               placeholder="e.g., Renewable Energy Transition Program"
             />
-            <div>
-              <Label className="block text-sm font-semibold mb-1">
+            <div className="mt-2">
+              <Label className="block text-sm mb-1">
                 Description <span className="text-danger">*</span>
               </Label>
               <Textarea
@@ -91,13 +91,11 @@ const CreateControl = ({
             label={'Category'}
             placeholder="Select category..."
             items={[
-              { itemName: 'Strategic', value: 'strategic' },
+              { itemName: 'Administrative', value: 'administrative' },
+              { itemName: 'Technical', value: 'technical' },
+              { itemName: 'Physical', value: 'physical' },
               { itemName: 'Operational', value: 'operational' },
-              { itemName: 'Financial', value: 'financial' },
               { itemName: 'Compliance', value: 'compliance' },
-              { itemName: 'IT & Cybersecurity', value: 'it' },
-              { itemName: 'Reputational', value: 'reputational' },
-              { itemName: 'Environmental', value: 'environmental' },
             ]}
             value={category}
             onChange={(val) => setControlStrategy("category", val)}

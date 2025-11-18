@@ -4,6 +4,8 @@ import { useState } from 'react';
 import { SimpleModal } from '../SimpleModal';
 import { Spinner } from '../ui/spinner';
 
+import { TiAttachment } from "react-icons/ti";
+
 type Risk = { code: string; riskTitle: string; riskLevel: string; riskScore: number };
 
 interface LinkedRisksListProps {
@@ -56,17 +58,15 @@ const LinkedRisksList = ({ value, onChange }: LinkedRisksListProps) => {
   };
 
   return (
-    <div className="w-full border-2 border-muted rounded-lg p-5">
-      <div className="flex items-center gap-2 mb-4">
-        <h2 className="text-lg font-semibold text-gray-900">Linked Risks</h2>
-      </div>
+    <div className="w-full border-2 border-border-strong rounded-lg p-5">
+        <h2 className="text-lg flex"> <TiAttachment className="w-5 h-5 text-primary" /> Linked Risks</h2>
 
       {selectedRisks.length > 0 && (
         <div className="space-y-3 mb-4">
           {selectedRisks.map((risk: Risk) => (
             <div
               key={risk.code}
-              className="flex items-center justify-between p-4 border-2 border-muted rounded-lg"
+              className="flex items-center justify-between p-4 border-2 border-border-strong rounded-lg"
             >
               <div className="flex-1">
                 <div className="flex items-center gap-2 mb-1">

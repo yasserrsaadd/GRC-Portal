@@ -1,4 +1,5 @@
 import React from "react";
+import { IoShieldOutline } from "react-icons/io5";
 
 interface ImplementationProgressProps {
   implementationProgress: number;
@@ -14,8 +15,8 @@ const ImplementationProgress: React.FC<ImplementationProgressProps> = ({
   setImplementationField,
 }) => {
   return (
-    <div className="border-2 border-muted rounded-lg p-5">
-      <h3 className="font-semibold mb-4">Implementation Progress</h3>
+    <div className="border-2 border-border-strong rounded-lg p-5">
+      <h3 className="flex items-center gap-2 mb-4"> <IoShieldOutline className="text-primary" /> Implementation Progress</h3>
 
       <div className="space-y-4">
         <div className="flex items-center justify-between">
