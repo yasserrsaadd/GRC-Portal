@@ -18,7 +18,7 @@ const AIestimationModal = () => {
           <RecommendationsDecisionSighStartIcon />
           <span>Generate AI Estimation</span>
         </DialogTrigger>
-        <DialogContent className="bg-popover">
+        <DialogContent>
           <DialogHeader>
             <DialogTitle className="flex items-center text-xl font-bold font-inter border-b-2 border-primary pb-2 ">
             <AIRecommendations />
