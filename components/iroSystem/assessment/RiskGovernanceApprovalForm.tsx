@@ -5,7 +5,6 @@ import { Input } from '@/components/common';
 import FileDropzone from '@/components/dragDrop/drag-drop-component';
 import GlobalSelect from '@/components/globalSelect/GlobalSelect';
 import { RiskStatus } from '@/lib/types/integrated-risk-iro.types';
-import { useRef } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
 
 const RiskGovernanceApprovalForm = ({ disabled = false }: { disabled?: boolean }) => {
@@ -13,11 +12,11 @@ const RiskGovernanceApprovalForm = ({ disabled = false }: { disabled?: boolean }
     control,
     formState: { errors },
   } = useFormContext<IROAssessmentFormData>();
-  const { setAttachments } = useRiskStore();
+  const { setAttachments, riskOwners } = useRiskStore();
 
   const handleFilesSelected = (selectedFiles: File[]) => {
     setAttachments(selectedFiles);
-  }
+  };
   return (
     <div className="space-y-5 p-2">
       {/* Status dropdown */}
@@ -79,11 +78,8 @@ const RiskGovernanceApprovalForm = ({ disabled = false }: { disabled?: boolean }
           <GlobalSelect
             label="Reviewer / Validator"
             placeholder="Select reviewer"
-            items={[
-              { itemName: 'John Doe', value: 'john.doe' },
-              { itemName: 'Jane Smith', value: 'jane.smith' },
-              { itemName: 'Alice Brown', value: 'alice.brown' },
-            ]}
+            items={riskOwners}
+            search
             disabled={disabled}
             {...field}
           />

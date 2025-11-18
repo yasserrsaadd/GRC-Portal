@@ -1,26 +1,40 @@
-// import { Button } from '@/components/common';
-
 import { Button } from '@/components/ui/button';
-import { GIASAssessments, GIASData } from '@/data/QAIP';
+import { useAlert } from '@/context/alert-context';
+import { GIASData } from '@/data/QAIP';
 import { useState } from 'react';
+
+import { useGIASAssessmentStore } from '@/store/qaip/GIASAssessmentStore';
+import GIASPreviousAssessmentsDialog from './GIASPreviousAssessmentsDialog';
 import InfoCard from './InfoCard';
-import PreviousAssessmentsDialog from './PreviousAssessmentsDialog';
 
 interface GIASAssessmentProps {
   onNewAssessment?: (assessmentType: 'gias') => void;
 }
 
 function GIASAssessment({ onNewAssessment }: GIASAssessmentProps) {
+  const { addAlert } = useAlert();
   const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const { startNewAssessment } = useGIASAssessmentStore();
 
-  const handleNewAssessment = () => {
-    // Call the parent callback to switch to standards tab with GIAS
-    onNewAssessment?.('gias');
+  const handleNewAssessment = async () => {
+    try {
+      // Load the new assessment
+      await startNewAssessment();
+
+      //  switch to standards tab with GIAS
+      onNewAssessment?.('gias');
+    } catch (error) {
+      addAlert({
+        type: 'error',
+        title: 'Error loading assessment template',
+        duration: 5000,
+      });
+    }
   };
 
   return (
     <>
-      <div className="lg:w-1/3">
+      <div className="lg:w-1/2">
         <div className="flex flex-col md:flex-row gap-3 mb-8 pl-1 pr-1 md:pr-4 lg:pr-7">
           <Button
             variant="outline"
@@ -39,10 +53,10 @@ function GIASAssessment({ onNewAssessment }: GIASAssessmentProps) {
       </div>
       <InfoCard data={GIASData} />
 
-      <PreviousAssessmentsDialog
+      <GIASPreviousAssessmentsDialog
         open={isDialogOpen}
         onOpenChange={setIsDialogOpen}
-        assessments={GIASAssessments}
+        onEditAssessment={onNewAssessment}
       />
     </>
   );

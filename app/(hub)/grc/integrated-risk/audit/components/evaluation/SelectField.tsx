@@ -17,6 +17,8 @@ export type SelectFieldProps = {
   onChange: (value: string) => void;
   value?: string;
   showLabel?: boolean;
+  loading?: boolean;
+  disabled?: boolean;
 };
 
 export default function SelectField({
@@ -27,6 +29,8 @@ export default function SelectField({
   onChange,
   value,
   showLabel = true,
+  loading = false,
+  disabled = false,
 }: SelectFieldProps) {
   const hasLabels = Array.isArray(options) && options.every((opt) => opt.label && opt.value);
 
@@ -34,9 +38,10 @@ export default function SelectField({
     <Select 
       value={value || ""} 
       onValueChange={(val) => onChange(val)}
+      disabled={disabled || loading}
     >
       <SelectTrigger className="w-full">
-        <SelectValue placeholder={placeholder} />
+        <SelectValue placeholder={loading ? "Loading..." : placeholder} />
       </SelectTrigger>
       {hasLabels ? (
         <SelectContent className="bg-bg-2">

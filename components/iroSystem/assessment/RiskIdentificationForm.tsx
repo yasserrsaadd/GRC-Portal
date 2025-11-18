@@ -1,12 +1,11 @@
 'use client';
 import { IROAssessmentFormData } from '@/app/(hub)/grc/integrated-risk/iro-assessment/_components/riskFormSchema';
+import { useRiskStore } from '@/app/(hub)/grc/integrated-risk/iro-assessment/store';
 import { Input } from '@/components/common';
 import GlobalSelect from '@/components/globalSelect/GlobalSelect';
 import { Textarea } from '@/components/ui/textarea';
-import Requests from '@/lib/api';
 import { RiskCategory } from '@/lib/types/integrated-risk-iro.types';
-import { getOwners } from '@/lib/utils/IRO-risk-table';
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
 
 const RiskIdentificationForm = ({ disabled = false }: { disabled?: boolean }) => {
@@ -14,10 +13,10 @@ const RiskIdentificationForm = ({ disabled = false }: { disabled?: boolean }) =>
     control,
     formState: { errors },
   } = useFormContext<IROAssessmentFormData>();
-  const [riskOwners, setRiskOwners] = useState<{ itemName: string; value: string }[]>([]);
+  const { getRiskOwners ,riskOwners} = useRiskStore();
 
   useEffect(() => {
-    getOwners(setRiskOwners);
+    getRiskOwners();
   }, []);
 
   return (

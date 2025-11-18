@@ -45,12 +45,13 @@ const Page = () => {
         onValueChange={(value) => setActiveTab(value as QAIPTabValue)}
         className="w-full mt-8"
       >
-        <TabsList className="bg-bg-light dark:bg-[#1F1F1F] p-3 grid grid-cols-1 md:grid-cols-3 w-full h-full border border-border text-text-muted gap-1 rounded-md">
+        <TabsList className="bg-bg-light dark:bg-[#1F1F1F] p-3 grid grid-cols-1 md:grid-cols-3 w-full h-full border border-border text-text-muted rounded-md gap-2">
           {tabs.map((tab, i) => (
             <TabsTrigger
               key={tab.value}
               value={tab.value}
-              className={`p-1 data-[state=active]:dark:text-primary data-[state=active]:dark:bg-primary/10 data-[state=active]:shadow-none data-[state=active]:text-primary cursor-pointer text-[17px] ${i === 0 || i === 1 ? ' md:border-2 border-b-border-muted md:border-r-border-muted md:border-b-0' : ''}  group`}
+              className={`p-1 data-[state=active]:dark:text-primary data-[state=active]:bg-primary/10 data-[state=active]:border-primary data-[state=active]:shadow-none data-[state=active]:text-primary cursor-pointer text-[17px] group border-border
+              }`}
             >
               <div className="w-[90%] p-2 rounded-lg transition-all duration-300 group-hover:text-primary">
                 {tab.label}
