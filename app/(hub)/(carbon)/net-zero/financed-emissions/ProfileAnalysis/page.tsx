@@ -1,4 +1,3 @@
-"use client";
 import React, { useState, useEffect } from "react";
 import PortfolioBreakdown from "./_components/PortfolioBreakdown";
 import Results from "./_components/Results";
