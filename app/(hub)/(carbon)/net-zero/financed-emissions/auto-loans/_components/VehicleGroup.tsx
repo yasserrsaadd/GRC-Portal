@@ -120,9 +120,9 @@ export default function VehicleGroup({ GroupName, setChanges, deleteGroup }: Veh
                     inputType="select"
                     inputPlaceholder="Select Source"
                     options={[
-                        { value: 'internal', label: 'Internal Database' },
-                        { value: 'third-party', label: 'Third-Party Provider' },
-                        { value: 'other', label: 'Other' },
+                        { value: 'sector_specific', label: 'Sector Specific' },
+                        { value: 'reported', label: 'Reported' },
+                        { value: 'general_sector', label: 'General Sector' },
                     ]}
                     onChange={(value) => setChanges && setChanges((old: any) => ({ ...old, dataSource: value }))}
                     required

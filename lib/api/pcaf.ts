@@ -8,17 +8,17 @@ class PCAF {
 
   async equityCorporateBonds(data: any) {
     const response = await Request.post('https://pcaf-api-staging.azurewebsites.net/equity-corporate-bonds', data);
-    return response.data;    
+    return response.data;
   }
 
   async businessLoans(data: any) {
     const response = await Request.post('https://pcaf-api-staging.azurewebsites.net/business-loans', data);
-    return response;    
+    return response;
   }
 
   async realEstate(data: any) {
     const response = await Request.post('https://pcaf-api-staging.azurewebsites.net/real-estate', data);
-    return response;    
+    return response;
   }
 
   async projectFinance(data: any) {
@@ -36,6 +36,10 @@ class PCAF {
     return response;
   }
 
+  async motorVehicleLoans(data: any) {
+    const response = await Request.post('pcaf/motor-vehicle-loans', data);
+    return response;
+  }
 
 }
 

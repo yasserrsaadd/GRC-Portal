@@ -91,22 +91,22 @@ function getInstance(
   descriptor: PropertyDescriptor
 ) {
   const originalMethod = descriptor.value;
-  
-  descriptor.value = async function(...args: any[]) {
+
+  descriptor.value = async function (...args: any[]) {
     const config = {
       baseURL: envConfig.GATEWAY_URL || '',
       cacheEnabled: true,
       cacheTTL: 1000 * 60 * 2, // 2 minutes
       timeout: 30000,
     };
-    
+
     if (!Request.instance) {
       Request.instance = new Request(config);
     }
-    
+
     return originalMethod.apply(this, args);
   };
-  
+
   return descriptor;
 }
 
@@ -129,7 +129,7 @@ export class Request {
     Request.setupInterceptors();
   }
 
-  
+
 
   private static setupInterceptors() {
     Request.axiosInstance.interceptors.request.use(
@@ -138,7 +138,7 @@ export class Request {
         if (config.skipAuth) {
           return config;
         }
-        
+
         const accessToken = Request.getAccessToken();
         if (accessToken) {
           config.headers = config.headers ?? {};
@@ -163,7 +163,7 @@ export class Request {
       },
       async (error: AxiosError) => {
         const originalRequest = error.config as ExtendedAxiosRequestConfig;
-        
+
         // Skip token refresh if skipAuthRefresh is true or if already retried
         if (error.response?.status === 401 && !originalRequest._retry && !originalRequest.skipAuthRefresh) {
           if (Request.isRefreshing) {
@@ -216,6 +216,7 @@ export class Request {
 
     const response = await axios.post(`${Request.config.baseURL}/auth/refresh`, { refreshToken });
     const { accessToken, refreshToken: newRefreshToken } = response.data;
+    console.log('Tokens refreshed');
     Request.setTokens({ accessToken, refreshToken: newRefreshToken });
     return { accessToken, refreshToken: newRefreshToken };
   }
@@ -241,7 +242,7 @@ export class Request {
     };
 
     Cookies.set('accessToken', tokens.accessToken, cookieOptions);
-    
+
     if (tokens.refreshToken) {
       Cookies.set('refreshToken', tokens.refreshToken, {
         ...cookieOptions,
@@ -308,7 +309,7 @@ export class Request {
       return Request.handleError(error);
     }
   }
-  
+
   @getInstance
   public static async patch<T = any>(
     url: string,

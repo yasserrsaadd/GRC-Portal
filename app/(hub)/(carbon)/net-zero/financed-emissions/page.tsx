@@ -1,5 +1,12 @@
 "use client";
 
+import AutoLoansView from "@/app/(hub)/(carbon)/net-zero/financed-emissions/auto-loans/page";
+import BusinessLoansView from "@/app/(hub)/(carbon)/net-zero/financed-emissions/BusinessLoans/page";
+import ListedEquityView from "@/app/(hub)/(carbon)/net-zero/financed-emissions/ListedEquity/page";
+import ProfileAnalysisView from "@/app/(hub)/(carbon)/net-zero/financed-emissions/ProfileAnalysis/page";
+import ProjectFinanceView from "@/app/(hub)/(carbon)/net-zero/financed-emissions/ProjectFinance/page";
+import RealEstateView from "@/app/(hub)/(carbon)/net-zero/financed-emissions/RealEstate/page";
+import SovereignBondsView from "@/app/(hub)/(carbon)/net-zero/financed-emissions/SovereignBonds/page";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
   AutoLoans,
@@ -10,19 +17,27 @@ import {
   RealEstate,
   SovereignBonds,
 } from "@/public/assets/ImageSVG";
-import { useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import AutoLoansView from "@/app/(hub)/(carbon)/net-zero/financed-emissions/auto-loans/page";
-import BusinessLoansView from "@/app/(hub)/(carbon)/net-zero/financed-emissions/BusinessLoans/page";
-import ListedEquityView from "@/app/(hub)/(carbon)/net-zero/financed-emissions/ListedEquity/page";
-import ProfileAnalysisView from "@/app/(hub)/(carbon)/net-zero/financed-emissions/ProfileAnalysis/page";
-import ProjectFinanceView from "@/app/(hub)/(carbon)/net-zero/financed-emissions/ProjectFinance/page";
-import RealEstateView from "@/app/(hub)/(carbon)/net-zero/financed-emissions/RealEstate/page";
-import SovereignBondsView from "@/app/(hub)/(carbon)/net-zero/financed-emissions/SovereignBonds/page";
 
 const FinancedEmissionsView = () => {
   const { t } = useTranslation();
+  const router = useRouter();
+  const searchParams = useSearchParams();
   const [activeTab, setActiveTab] = useState("ProfileAnalysis");
+
+  useEffect(() => {
+    const page = searchParams.get("page");
+    if (page) {
+      setActiveTab(page);
+    }
+  }, [searchParams]);
+
+  const handleTabChange = (value: string) => {
+    setActiveTab(value);
+    router.push(`?page=${value}`, { scroll: false });
+  };
 
   return (
     <div className="container mx-auto px-4 py-8">
@@ -34,7 +49,7 @@ const FinancedEmissionsView = () => {
       </div>
 
       <div className="pb-8">
-        <Tabs value={activeTab} onValueChange={setActiveTab}>
+        <Tabs value={activeTab} onValueChange={handleTabChange}>
           <TabsList className="w-full flex border-border flex-row justify-center md:justify-around gap-2 p-2 mb-6 rounded-xl shadow-lg bg-background border h-auto flex-wrap">
             <TabsTrigger
               value="ProfileAnalysis"
