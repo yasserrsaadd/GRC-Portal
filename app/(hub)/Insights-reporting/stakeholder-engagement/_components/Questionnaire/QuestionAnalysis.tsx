@@ -97,7 +97,7 @@ function QuestionAnalysis({ analytics }: QuestionAnalysisProps) {
     const CustomTooltipContent = ({ active, payload, label }: any) => {
       if (active && payload && payload.length) {
         return (
-          <div className="border border-border rounded-md p-2 bg-white shadow-sm">
+          <div className="border border-border rounded-md p-2 bg-background shadow-sm">
             <p className="text-sm font-medium text-foreground">{label}</p>
             <p className="text-sm text-accent">{payload[0].value} responses</p>
           </div>
@@ -141,7 +141,7 @@ function QuestionAnalysis({ analytics }: QuestionAnalysisProps) {
       }));
 
       return (
-        <Card className="mt-4 p-0 border-none shadow-none">
+        <Card className="mt-4 p-0 border-none shadow-none bg-background">
           <CardHeader>
             <CardTitle>Bar Chart View</CardTitle>
           </CardHeader>
@@ -162,7 +162,7 @@ function QuestionAnalysis({ analytics }: QuestionAnalysisProps) {
                   />
                   <YAxis />
                   <ChartTooltip content={<CustomTooltipContent />} />
-                  <Bar dataKey="responses" fill="var(--color-responses)" radius={4} />
+                  <Bar dataKey="responses" fill=" #359A9B" radius={4} />
                 </BarChart>
               </ResponsiveContainer>
             </ChartContainer>
@@ -174,7 +174,7 @@ function QuestionAnalysis({ analytics }: QuestionAnalysisProps) {
     return (
       <Card
         key={question.questionId}
-        className="mb-6 bg-white shadow-sm rounded-md border-subtle p-4 dark:bg-bg-2"
+        className="mb-6 bg-background shadow-sm rounded-md border-border p-4 dark:bg-bg-2"
       >
         <CardHeader className="p-0">
           <div className="flex items-center gap-4">
@@ -186,7 +186,7 @@ function QuestionAnalysis({ analytics }: QuestionAnalysisProps) {
             <CardTitle className="text-lg">{question.questionText}</CardTitle>
           </div>
         </CardHeader>
-        <hr className="border-subtle" />
+        <hr className="border-border" />
         <CardContent className="pt-6">
           {question.type === 'text' ? (
             <>
@@ -220,7 +220,7 @@ function QuestionAnalysis({ analytics }: QuestionAnalysisProps) {
   return (
     <>
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="max-w-md bg-white dark:bg-bg-2">
+        <DialogContent className="max-w-md bg-background">
           <DialogHeader>
             <DialogTitle>AI Summary for: {currentQuestionText}</DialogTitle>
           </DialogHeader>

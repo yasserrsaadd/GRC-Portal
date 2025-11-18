@@ -42,7 +42,7 @@ function CompletionRate({ analytics }: CompletionRateProps) {
   };
 
   return (
-    <div className="mt-8 border border-subtle rounded-md bg-white dark:bg-bg-2 overflow-hidden shadow-sm">
+    <div className="mt-8 border border-subtle rounded-md bg-background overflow-hidden shadow-sm">
       <div className=" p-4">
         <div className="flex justify-between items-center pb-2">
           <span className="text-xs font-medium uppercase text-muted-foreground">
@@ -63,7 +63,7 @@ function CompletionRate({ analytics }: CompletionRateProps) {
       </div>
 
       <div className="mt-8">
-        <Card className="border-0 rounded-none">
+        <Card className="border-0 rounded-none bg-background">
           <CardHeader>
             <CardTitle>Completion by Respondent</CardTitle>
             <CardDescription className="text-muted">

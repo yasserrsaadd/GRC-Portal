@@ -16,7 +16,7 @@ function SurveyDistribute() {
   const [surveyLink, setSurveyLink] = useState<{ url: string } | null>(null);
 
   return (
-    <div className="p-5 bg-white dark:bg-bg-2 rounded-md border border-subtle">
+    <div className="p-5 bg-background rounded-md border border-border">
       <div>
         <h2 className="font-bold text-2xl">Distribute Survey</h2>
         <p className="text-secondery mt-4">
@@ -25,13 +25,13 @@ function SurveyDistribute() {
       </div>
 
       <Tabs defaultValue="surveyLink" className="mt-8 flex">
-        <TabsList className="flex justify-start w-full h-full border-b border-subtle p-0 rounded-none">
+        <TabsList className="flex justify-start w-full h-full border-b border-border p-0 rounded-none">
           <div className="flex items-center">
             {tabs.map((tab) => (
               <TabsTrigger
                 key={tab.value}
                 value={tab.value}
-                className="font-normal px-4 py-2 cursor-pointer text-[16px] data-[state=active]:border-b data-[state=active]:border-b-accent rounded-none hover:bg-bg-4 data-[state=active]:bg-primary dark:hover:bg-primary-hover transition-all duration-300"
+                className="font-normal px-4 py-2 cursor-pointer text-[16px] data-[state=active]:border-b data-[state=active]:border-b-accent rounded-none hover:bg-bg-4 data-[state=active]:bg-primary dark:hover:bg-primary-hover transition-all duration-300 data-[state=active]:text-white data-[state=active]:dark:bg-primary/10 data-[state=active]:dark:border-primary"
               >
                 {tab.icon} {tab.label}
               </TabsTrigger>

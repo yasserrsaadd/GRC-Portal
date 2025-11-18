@@ -1,7 +1,7 @@
 'use client';
 
-import { Button } from '@/components/common';
 import { MultiSelect } from '@/components/Multiselect';
+import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useAlert } from '@/context/alert-context';
@@ -287,7 +287,7 @@ function SendInvitations({ surveyLink }: SendInvitationsProps) {
           ref={fileInputRef}
           onChange={handleFileUpload}
         />
-        <Button variant="PRIMARY" className="mb-2" onClick={handleExtractButtonClick}>
+        <Button className="mb-2 dark:text-white" onClick={handleExtractButtonClick}>
           Extract Emails From File
         </Button>
         <p className="text-muted text-sm">Supported formats: .txt, .docx, .csv</p>
@@ -306,8 +306,7 @@ function SendInvitations({ surveyLink }: SendInvitationsProps) {
       </div>
 
       <Button
-        className={`mb-4 ${isSendButtonDisabled ? 'opacity-50 cursor-not-allowed' : ''}`}
-        variant="PRIMARY"
+        className={`mb-4 dark:text-white ${isSendButtonDisabled ? 'opacity-50 cursor-not-allowed' : ''}`}
         onClick={handleSendInvitations}
         disabled={isSendButtonDisabled}
       >

@@ -43,7 +43,7 @@ function Response({ survey, analytics }: AnalyticsProps) {
       </div>
 
       {responses.map((response: any, index: number) => (
-        <Card key={response._id} className="shadow-sm border-subtle bg-white dark:bg-bg-2">
+        <Card key={response._id} className="shadow-sm border-subtle bg-background">
           <CardHeader className="flex flex-row items-center justify-between p-4">
             <div className="flex items-center gap-3">
               <Avatar className="h-10 w-10 bg-info-muted/20">
@@ -76,7 +76,7 @@ function Response({ survey, analytics }: AnalyticsProps) {
             {/* Accordion */}
             <Accordion type="single" collapsible className="w-full">
               {response.answers?.map((answer: any) => (
-                <AccordionItem key={answer._id} value={answer._id} className="border-subtle">
+                <AccordionItem key={answer._id} value={answer._id} className="border-border">
                   <AccordionTrigger className="px-4 py-3 hover:no-underline cursor-pointer text-muted">
                     <div className="flex items-center justify-between w-full">
                       <span className="text-left text-sm font-medium">{answer.question?.text}</span>
@@ -88,7 +88,7 @@ function Response({ survey, analytics }: AnalyticsProps) {
                       </Badge>
                     </div>
                   </AccordionTrigger>
-                  <AccordionContent className="px-4 py-3 space-y-2 bg-info-muted/20 dark:bg-bg-2">
+                  <AccordionContent className="px-4 py-3 space-y-2 bg-primary/10 dark:bg-bg-2">
                     <div className="flex items-center gap-2">
                       <Badge
                         variant={answer.question?.required ? 'destructive' : 'secondary'}

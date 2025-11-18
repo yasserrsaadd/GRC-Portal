@@ -1,5 +1,6 @@
 'use client';
 
+import { Spinner } from '@/components/ui/spinner';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import Requests from '@/lib/api';
 import type { ResultsTabValue } from '@/lib/types/questionnaire.types';
@@ -7,7 +8,6 @@ import { useParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import Analytics from './Analytics';
 import Response from './Response';
-import { Spinner } from "@/components/ui/spinner";
 
 const tabs: { value: ResultsTabValue; label: string }[] = [
   { value: 'analytics', label: 'Analytics' },
@@ -81,7 +81,11 @@ function SurveyResults() {
   }, [surveyId]);
 
   if (loading) {
-    return <Spinner />;
+    return (
+      <div className="h-64 flex justify-center items-center">
+        <Spinner className="text-primary size-8" />
+      </div>
+    );
   }
 
   if (!surveyInfo) {
@@ -110,7 +114,7 @@ function SurveyResults() {
 
   return (
     <Tabs defaultValue="analytics" className="mt-8 flex flex-col">
-      <TabsList className="flex justify-between w-full h-auto gap-4 p-4 bg-white dark:bg-bg-2 border border-subtle items-start">
+      <TabsList className="flex justify-between w-full h-auto gap-4 p-4 bg-background border border-border items-start">
         <div className="flex-1">
           <h2 className="text-2xl font-bold" suppressHydrationWarning>
             {surveyInfo.title}
@@ -121,12 +125,12 @@ function SurveyResults() {
           {noResponsesMessage}
         </div>
 
-        <div className="flex-shrink-0 border-b border-subtle">
+        <div className="flex-shrink-0 border-b border-border">
           {tabs.map((tab) => (
             <TabsTrigger
               key={tab.value}
               value={tab.value}
-              className="text-muted px-4 py-2 cursor-pointer text-[16px] data-[state=active]:border-b data-[state=active]:border-b-accent rounded-none hover:bg-bg-4 data-[state=active]:bg-primary dark:hover:bg-primary-hover transition-all duration-300"
+              className="px-4 data-[state=active]:text-white py-2 cursor-pointer text-[16px] data-[state=active]:border-b data-[state=active]:border-b-accent rounded-none hover:bg-bg-4 data-[state=active]:bg-primary dark:hover:bg-primary-hover transition-all duration-300"
             >
               {tab.label}
             </TabsTrigger>
