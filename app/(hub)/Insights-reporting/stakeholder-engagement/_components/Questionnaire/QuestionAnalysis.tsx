@@ -168,8 +168,8 @@ function QuestionAnalysis({ analytics }: QuestionAnalysisProps) {
                     height={80}
                   />
                   <YAxis />
-                  <ChartTooltip content={<CustomTooltipContent />} />
-                  <Bar dataKey="responses" fill=" #359A9B" radius={4} />
+                  {/* <ChartTooltip content={<CustomTooltipContent />}/> */}
+                  <Bar dataKey="responses" fill=" #359A9B" radius={4} className="hover:bg-transparent"/>
                 </BarChart>
               </ResponsiveContainer>
             </ChartContainer>
