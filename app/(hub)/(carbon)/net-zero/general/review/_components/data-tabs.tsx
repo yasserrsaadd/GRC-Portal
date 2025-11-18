@@ -11,7 +11,7 @@ const DataTabs = ({ tabs }: { tabs: { value: string; label: string; content: JSX
             <TabsTrigger
               key={tab.value}
               value={tab.value}
-              className="w-full sm:w-auto sm:flex-1 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground text-sm sm:text-base lg:text-xl font-semibold p-3 sm:p-4 lg:p-6 text-foreground hover:bg-muted bg-muted whitespace-nowrap"
+              className="w-full sm:w-auto sm:flex-1 dark:data-[state=active]:bg-primary dark:data-[state=active]:border-primary data-[state=active]:bg-primary data-[state=active]:text-primary-foreground text-sm sm:text-base lg:text-xl font-semibold p-3 sm:p-4 lg:p-6 text-foreground hover:bg-muted bg-muted whitespace-nowrap"
             >
               {tab.label}
             </TabsTrigger>

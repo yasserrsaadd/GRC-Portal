@@ -16,9 +16,8 @@ const DataOverview = () => {
   };
   return (
     <Card
-      className="my-4 lg:my-6 lg:col-span-5 xl:col-span-5 rounded-xl bg-card"
+      className="my-4 lg:my-6 lg:col-span-5 xl:col-span-5 rounded-xl"
       cardTitle="Emissions Overview"
-      viewAllLink="#"
     >
       <div className="bg-card flex justify-center py-4 lg:py-5 rounded-lg">
         <AIestimationModal />
