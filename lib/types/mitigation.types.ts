@@ -1,0 +1,30 @@
+export interface ControlEffectivenessAssessmentForm {
+  name: string;
+  description: string;
+  category: string;
+  type: string;
+  owner: string;
+  design: string;
+  risks: any[];
+  implementationProgress?: string | number;
+  implementationStartDate?: string;
+  implementationEndDate?: string;
+  objectives?: string;
+  frequency?: string;
+  method?: string;
+  procedure?: string;
+  testFrequency?: string;
+  testMethod?: string;
+  testProcedure?: string;
+  testResult?: string;
+  lastTestDate?: string;
+  nextTestDate?: string;
+  reviewFrequency?: string;
+  reviewProcedure?: string;
+  reviewResult?: string;
+  lastReviewDate?: string;
+  nextReviewDate?: string;
+  status?: string;
+  reviewer?: string;
+  approver?: string;
+}

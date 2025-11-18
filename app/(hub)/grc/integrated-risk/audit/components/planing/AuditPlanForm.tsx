@@ -255,7 +255,7 @@ export function AuditPlanForm() {
                   <Input
                     disabled
                     className="border-border-strong bg-bg-5"
-                    placeholder="Oct 18, 2025"
+                    placeholder={currentPlan?.updated_at ? new Date(currentPlan.updated_at).toLocaleDateString() : 'N/A'}
                   />
                 </div>
               </div>
