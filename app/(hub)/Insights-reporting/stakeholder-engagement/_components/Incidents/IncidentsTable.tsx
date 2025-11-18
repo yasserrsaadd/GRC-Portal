@@ -1,14 +1,15 @@
 'use client';
+
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import type { Interaction } from '@/lib/types/stakeholder.types';
 import { createColumnHelper } from '@tanstack/react-table';
 import * as React from 'react';
 import { FaEye, FaPlus } from 'react-icons/fa';
-import { Button } from '@/components/common';
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
-import type { Interaction } from '@/lib/types/stakeholder.types';
 import { impactStyles, priorityStyles, statusStyles } from '../../utils/styles';
 import { DataTable } from '../common/data-table';
 import InteractionDetails from '../common/InteractionDetails';
 import IncidentsForm from './IncidentsForm';
+import { Button } from '@/components/ui/button';
 
 const filterConfigs = [
   {
@@ -74,7 +75,7 @@ function IncidentsTable({ incidentsData }: { incidentsData: Interaction[] }) {
       cell: (info) => {
         const value = info.getValue();
         return (
-          <span className="block bg-bg-4 rounded-xl text-text-muted py-1 px-4 capitalize min-w-[150px]">
+          <span className="block bg-gray-100 rounded-xl text-text-muted py-1 px-4 capitalize min-w-[150px]">
             {value.replaceAll('-', ' ')}
           </span>
         );
@@ -143,7 +144,7 @@ function IncidentsTable({ incidentsData }: { incidentsData: Interaction[] }) {
       cell: (info) => {
         const value = info.getValue();
         return (
-          <span className="py-1 px-6 rounded-xl bg-success text-white uppercase">{value}</span>
+          <span className="py-1 px-6 rounded-xl  bg-green-700 text-white uppercase">{value}</span>
         );
       },
     }),
@@ -163,8 +164,8 @@ function IncidentsTable({ incidentsData }: { incidentsData: Interaction[] }) {
       header: () => '',
       cell: (info) => (
         <Button
-          variant="OUTLINED"
-          className="p-2 border"
+          variant="outline"
+          className="p-2 border border-primary text-primary"
           onClick={() => {
             setSelectedInteraction(info.row.original);
             setIsDetailsOpen(true);
@@ -179,14 +180,14 @@ function IncidentsTable({ incidentsData }: { incidentsData: Interaction[] }) {
   const popUp = [
     {
       trigger: (
-        <Button variant="OUTLINED" className="flex items-center gap-1 font-semibold py-1.5">
+        <Button  className="flex items-center gap-1 font-semibold py-1.5 dark:text-white">
           <FaPlus size={12} /> Report
         </Button>
       ),
       content: (
         <div>
           <DialogHeader>
-            <DialogTitle className="py-3 border-b border-subtle">
+            <DialogTitle className="py-3 border-b border-border">
               New Stakeholder Interaction / Incident Report
             </DialogTitle>
           </DialogHeader>
