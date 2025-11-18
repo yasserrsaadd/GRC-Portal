@@ -1,6 +1,6 @@
 //tabs
 export const triggerClass =
-  'border-subtle data-[state=active]:border-0 text-[14px] p-3 cursor-pointer hover:bg-bg-4 data-[state=active]:bg-primary-muted data-[state=active]:border-l-4 data-[state=active]:border-l-primary data-[state=active]:text-primary data-[state=active]:shadow-none';
+  'border-border data-[state=active]:border-0 text-[14px] p-3 cursor-pointer hover:bg-primary/10 data-[state=active]:bg-primary/10 data-[state=active]:border-l-4 data-[state=active]:border-l-primary data-[state=active]:text-primary data-[state=active]:shadow-none data-[state=active]:dark:border-border data-[state=active]:dark:bg-primary/10 data-[state=active]:dark:border-primary text-text-muted';
 
 // selectStyles
 export const SELECT_TRIGGER_CLASS =

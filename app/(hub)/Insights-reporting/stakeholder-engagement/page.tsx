@@ -41,14 +41,14 @@ const Page = () => {
 
   return (
     <div className="flex flex-col gap-5 px-2 py-4 w-full">
-      <h1 className="font-bold text-2xl text-accent">Stakeholder Engagement</h1>
+      <h1 className="font-bold text-2xl text-primary">Stakeholder Engagement</h1>
       <div className="w-full">
         <Tabs
           value={active}
           onValueChange={(v) => setActive(v as TabValue)}
           className="w-full mt-2"
         >
-          <TabsList className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 w-full h-full gap-2 border border-subtle p-2 bg-white dark:bg-bg-2 text-muted">
+          <TabsList className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 w-full h-full gap-2 border-border p-2 bg-background ">
             {tabs.map((tab) => (
               <TabsTrigger
                 key={tab.value}

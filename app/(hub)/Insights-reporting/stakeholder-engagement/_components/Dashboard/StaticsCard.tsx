@@ -1,10 +1,10 @@
-import { FaArrowUpLong } from 'react-icons/fa6';
 import type { StaticsCardProps } from '@/lib/types/stakeholder.types';
+import { FaArrowUpLong } from 'react-icons/fa6';
 
 function StaticsCard({ card }: { card: StaticsCardProps }) {
   const Icon = card.icon;
   return (
-    <div className="p-4 bg-blend-soft-light shadow-md rounded-md bg-white dark:bg-bg-2">
+    <div className="p-4 bg-background shadow-md rounded-md dark:bg-bg-2">
       <div className="flex justify-between">
         <div style={{ backgroundColor: card.background }} className="rounded-md p-2">
           <Icon color={card.color} size={28} />
