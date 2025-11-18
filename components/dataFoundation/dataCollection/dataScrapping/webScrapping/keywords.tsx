@@ -1,15 +1,16 @@
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
 import { X } from 'lucide-react';
 import { useState } from 'react';
-import { Button } from '@/components/common';
-import { Badge } from '@/components/ui/badge';
-import { Input } from '@/components/ui/input';
 
 type KeywordInputProps = {
   selectedKeywords: string[];
   setSelectedKeywords: (keywords: string[]) => void;
+  onSearch: () => void;
+  loading?: boolean;
 };
 
-const KeywordInput = ({ selectedKeywords, setSelectedKeywords }: KeywordInputProps) => {
+const KeywordInput = ({ selectedKeywords, setSelectedKeywords, onSearch, loading = false }: KeywordInputProps) => {
   const [inputValue, setInputValue] = useState<string>('');
 
   const suggestedKeywords: string[] = [
@@ -48,41 +49,54 @@ const KeywordInput = ({ selectedKeywords, setSelectedKeywords }: KeywordInputPro
   };
 
   return (
-    <div className="w-full space-y-4">
+    <div className="w-full space-y-4 mt-8">
       <div className="space-y-2 border-2 border-border-muted p-3 rounded-xl">
         <div className="flex items-end gap-2">
           <div className="w-full">
             <label className="text-sm font-medium">
               Enter Key words
             </label>
-            <Input
-              value={inputValue}
-              onChange={(e) => setInputValue(e.target.value)}
-              onKeyDown={handleKeyDown}
-              placeholder={selectedKeywords.length === 0 ? "Type and press Enter" : ""}
-            />
+            <div className="relative">
+              <div className="flex flex-wrap items-center gap-1 p-2 border border-input rounded-md bg-background min-h-[40px] focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2">
+                {selectedKeywords.map((keyword) => (
+                  <Badge
+                    key={keyword}
+                    className="px-2 py-1 text-xs rounded-full bg-primary text-primary-foreground flex items-center gap-1"
+                  >
+                    {keyword}
+                    <button
+                      onClick={() => removeKeyword(keyword)}
+                      className="hover:bg-primary-foreground/20 rounded-full p-0.5"
+                      type="button"
+                    >
+                      <X className="h-3 w-3" />
+                    </button>
+                  </Badge>
+                ))}
+                <input
+                  value={inputValue}
+                  onChange={(e) => setInputValue(e.target.value)}
+                  onKeyDown={handleKeyDown}
+                  placeholder={selectedKeywords.length === 0 ? "Type and press Enter" : ""}
+                  className="flex-1 min-w-[120px] bg-transparent border-0 outline-none text-sm placeholder:text-muted-foreground"
+                />
+              </div>
+            </div>
           </div>
-          <Button className="bg-primary text-white w-32 hover:bg-primary-active">
-            Go
+          <Button 
+            onClick={onSearch}
+            disabled={selectedKeywords.length === 0 || loading}
+            className="bg-primary text-white w-32 hover:bg-primary-active flex items-center justify-center gap-2"
+          >
+            {loading ? (
+              <>
+                <div className="submit-loader" />
+                Searching...
+              </>
+            ) : (
+              'Go'
+            )}
           </Button>
-        </div>
-
-        <div className="flex items-center gap-2 flex-wrap rounded-md min-h-[48px]">
-          {selectedKeywords.map((keyword) => (
-            <Badge
-              key={keyword}
-              className="px-3 py-1 rounded-full bg-primary-active"
-            >
-              {keyword}
-              <button
-                onClick={() => removeKeyword(keyword)}
-                className="ml-2"
-                type="button"
-              >
-                <X className="h-3 w-3" />
-              </button>
-            </Badge>
-          ))}
         </div>
 
         <div className="flex items-center gap-2 flex-wrap">

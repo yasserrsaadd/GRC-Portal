@@ -351,7 +351,7 @@ function AIestimationForm() {
         {/* Submit Button */}
         <Button
           type="submit"
-          className={`bg-gradient-to-r from-[#2C5085] via-[#236D8B] to-[#12B6AD] hover:opacity-90 col-span-2 ${
+          className={`bg-gradient-to-r from-[#2C5085] via-[#236D8B] to-[#12B6AD] hover:opacity-90 col-span-2 text-white ${
             emissionsEstimation !== 'Yes' ? 'mt-4' : 'mt-auto'
           }`}
           disabled={loading}

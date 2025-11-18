@@ -1,33 +1,81 @@
-import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
-    Table,
-    TableBody,
-    TableCell,
-    TableHead,
-    TableHeader,
-    TableRow,
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
 } from "@/components/ui/table";
 import { useAlert } from "@/context/alert-context";
+import { useEffect, useState } from "react";
+import ScrapedHistoryData from "./scrapedHistoryData";
+import ScrappedResult from "./scrappedResult";
 
-const WebScrappingResult = () => {
+type WebScrappingResultProps = {
+  urls: string[];
+  keywords: string[];
+  searchLoading?: boolean;
+};
+
+const WebScrappingResult = ({ urls, keywords, searchLoading = false }: WebScrappingResultProps) => {
   const { addAlert } = useAlert();
 
-  const [scrapedHistory, setScrapedHistory] = useState([]);
-  const [scrapedHistoryLoading, setScrapedHistoryLoading] = useState(false);
+  type ScrapedHistoryItem = {
+    id: number;
+    keywords: string[];
+    urlCount: number;
+    scrapedAt: string;
+    status: "completed" | "failed" | "processing";
+  };
 
-  // search loading
-  const [loading, setLoading] = useState(false);
+  type ScrapedResultUrl = {
+    url: string;
+    title: string;
+    content: string;
+    scrapedAt: string;
+  };
+
+  type MetadataType = {
+    totalUrls: number;
+    successfulScrapes: number;
+    failedScrapes: number;
+    keywords: string[];
+  };
+
+  const [scrapedHistory, setScrapedHistory] = useState<ScrapedHistoryItem[]>([]);
+  const [scrapedHistoryLoading, setScrapedHistoryLoading] = useState(false);
   const [scrapeLoading, setScrapeLoading] = useState(false);
 
   // =============== Scrapped Data (Result) =========================
-  const [scrapedResultUrls, setScrapedResultUrls] = useState([]);
-  const [metadata, setMetadata] = useState(null);
+  const [scrapedResultUrls, setScrapedResultUrls] = useState<ScrapedResultUrl[]>([]);
+  const [metadata, setMetadata] = useState<MetadataType | null>(null);
 
-  // =============== urls to scrape =========================
-  const [urls, setUrls] = useState([]);
-  const [keywords, setKeywords] = useState(["Carbon", "ESG"]);
+  // =============== Mock scraped history =========================
+  const mockScrapedHistory: ScrapedHistoryItem[] = [
+    {
+      id: 1,
+      keywords: ["Carbon", "ESG"],
+      urlCount: 15,
+      scrapedAt: "2024-11-15T10:30:00Z",
+      status: "completed"
+    },
+    {
+      id: 2,
+      keywords: ["Sustainability", "Climate Change"],
+      urlCount: 22,
+      scrapedAt: "2024-11-14T14:20:00Z",
+      status: "completed"
+    },
+    {
+      id: 3,
+      keywords: ["Renewable Energy"],
+      urlCount: 8,
+      scrapedAt: "2024-11-13T09:15:00Z",
+      status: "failed"
+    }
+  ];
 
   // =============== urls to scrape Pagination =========================
   const PAGE_SIZE = 5;
@@ -36,10 +84,8 @@ const WebScrappingResult = () => {
 
   // =============== Selected urls to scrape  =========================
   const [selected, setSelected] = useState<string[]>([]);
-  const [selectAll, setSelectAll] = useState(false);
 
   const handleSelectAll = (checked: boolean) => {
-    setSelectAll(checked);
     const currentPageIds: string[] = paginatedData as string[];
     if (checked) {
       setSelected((prev) =>
@@ -65,45 +111,7 @@ const handleSelectRow = (url: string, checked: boolean) => {
     paginatedData.every((row) => selected.includes(row)) &&
     paginatedData.length > 0;
 
-  // =============== Search Function =========================
-  const searchFunction = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!keywords.length) {
-      addAlert({
-        type: "error",
-        title: "Missing keyword",
-        description: "Please add at least one keyword",
-        duration: 4000,
-      });
-      return;
-    }
-    try {
-      setLoading(true);
-    //   const response = await requests.scrapping.post(
-    //     "/keywords/search",
-    //     { keywords: keywords, provider: "google" },
-    //     {
-    //       headers: { "Scraper-Type": "static" },
-    //     }
-    //   );
-    //   setUrls(response.data.urls);
-    //   addAlert({
-    //     type: "success",
-    //     title: "Search Started",
-    //     description: response.data.message,
-    //     duration: 3000,
-    //   });
-    } catch (error: any) {
-      addAlert({
-        type: "error",
-        title: "Scrape Failed",
-        description: error.response?.data?.message || "Failed to scrape URL",
-        duration: 4000,
-      });
-    } finally {
-      setLoading(false);
-    }
-  };
+
 
   // first call /web/scrape api and keywords
   const scrapeStepOne = async (e: React.FormEvent) => {
@@ -114,25 +122,35 @@ const handleSelectRow = (url: string, checked: boolean) => {
     } else {
       try {
         setScrapeLoading(true);
-        // const response = await requests.scrapping.post(
-        //   "/web/scrape",
-        //   {
-        //     urls: selected,
-        //     keywords: keywords,
-        //   },
-        //   {
-        //     headers: { "Scraper-Type": "static" },
-        //   }
-        // );
-        // setScrapedResultUrls(response.data.data.data);
-        // setMetadata(response.data.data.metadata);
+        
+        // Simulate API call
+        await new Promise(resolve => setTimeout(resolve, 2000));
+        
+        // Mock scraped result URLs
+        // const mockResultUrls: ScrapedResultUrl[] = selected.map(url => ({
+        //   url,
+        //   title: `Scraped content from ${new URL(url).hostname}`,
+        //   content: `Mock scraped content for ${url}`,
+        //   scrapedAt: new Date().toISOString()
+        // }));
+        
+        // setScrapedResultUrls(mockResultUrls);
+        // setMetadata({
+        //   totalUrls: selected.length,
+        //   successfulScrapes: mockResultUrls.length,
+        //   failedScrapes: 0,
+        //   keywords: keywords
+        // });
 
         // addAlert({
         //   type: "success",
-        //   title: "Scrape Complete",
-        //   description: response.data.message,
-        //   duration: 3000,
+        //   title: "Scraping Completed",
+        //   description: `Successfully scraped ${mockResultUrls.length} URLs`,
+        //   duration: 4000,
         // });
+        throw new Error("Simulated scraping error");
+        
+        
       } catch (error: any) {
         addAlert({
           type: "error",
@@ -150,24 +168,22 @@ const handleSelectRow = (url: string, checked: boolean) => {
   const scrapeStepTwo = async () => {
     try {
       setScrapeLoading(true);
-    //   const response = await requests.scrapping.post(
-    //     "/web/add_urls",
-    //     {
-    //       metadata_id: metadata.id,
-    //       urls: selected,
-    //     },
-    //     {
-    //       headers: { "Scraper-Type": "static" },
-    //     }
-    //   );
-    //   setScrapedResultUrls(response.data.data.data);
-    //   setMetadata(response.data.data.metadata);
-    //   addAlert({
-    //     type: "success",
-    //     title: "Scrape URLs Added",
-    //     description: response.data.message,
-    //     duration: 3000,
-    //   });
+      
+      // Simulate API call
+      await new Promise(resolve => setTimeout(resolve, 1500));
+      
+      // addAlert({
+      //   type: "success",
+      //   title: "URLs Added Successfully",
+      //   description: "Scraped URLs have been added to your data collection",
+      //   duration: 4000,
+      // });
+
+      // Refresh history
+      // getScrappedData();
+      throw new Error("Simulated scraping error");
+
+    
     } catch (error: any) {
       addAlert({
         type: "error",
@@ -184,8 +200,9 @@ const handleSelectRow = (url: string, checked: boolean) => {
   const getScrappedData = async () => {
     setScrapedHistoryLoading(true);
     try {
-    //   const res = await requests.scrapping.get("/web/get_scraped_data");
-    //   setScrapedHistory(res.data.data);
+      // Simulate API call
+      await new Promise(resolve => setTimeout(resolve, 1000));
+      setScrapedHistory(mockScrapedHistory);
     } catch (error: any) {
       addAlert({
         type: "error",
@@ -204,80 +221,105 @@ const handleSelectRow = (url: string, checked: boolean) => {
 
   return (
     <>
-    
-      <div className="mt-8 bg-background rounded-xl border p-6">
+      <div className="mt-8 bg-background border-[#E8E7EA] dark:border-background p-6 border-2  rounded-2xl">
         <h2 className="text-xl font-semibold mb-4">URLs for Scraping</h2>
-        <>
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead className="w-12">
-                  <Checkbox
-                    checked={allCurrentPageSelected}
-                    onCheckedChange={(checked) =>
-                      handleSelectAll(checked as boolean)
-                    }
-                    aria-label="Select all URLs"
-                  />
-                </TableHead>
-                <TableHead>URLs</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {paginatedData.map((row) => (
-                <TableRow key={row}>
-                  <TableCell>
+        
+        {searchLoading ? (
+          <div className="flex items-center justify-center py-8">
+            <div className="submit-loader mr-2" />
+            <span>Searching for URLs...</span>
+          </div>
+        ) : urls.length > 0 ? (
+          <>
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead className="w-12">
                     <Checkbox
-                      checked={selected.includes(row)}
+                      checked={allCurrentPageSelected}
                       onCheckedChange={(checked) =>
-                        handleSelectRow(row, checked as boolean)
+                        handleSelectAll(checked as boolean)
                       }
-                      aria-label={`Select URL ${row}`}
+                      aria-label="Select all URLs"
                     />
-                  </TableCell>
-                  <TableCell>
-                    <span className="break-all">{row}</span>
-                  </TableCell>
+                  </TableHead>
+                  <TableHead>URLs</TableHead>
                 </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </>
-        <div className="flex items-center justify-between mt-4">
-          <span className="text-sm text-muted-foreground">
-            Showing {(page - 1) * PAGE_SIZE + 1} to{" "}
-            {Math.min(page * PAGE_SIZE, urls.length)} of {urls.length}
-          </span>
-          {/* <Pagination
-            total={Math.ceil(urls.length / PAGE_SIZE)}
-            value={page}
-            onChange={setPage}
-            size="sm"
-            radius="xl"
-          /> */}
-          <Button
-            disabled={selected.length === 0 || scrapeLoading}
-            onClick={scrapeStepOne}
-            className="flex items-center justify-center gap-2"
-          >
-            Scrape Selected URLs
-            {scrapeLoading && <div className="submit-loader" />}
-          </Button>
-        </div>
+              </TableHeader>
+              <TableBody>
+                {paginatedData.map((row) => (
+                  <TableRow key={row}>
+                    <TableCell>
+                      <Checkbox
+                        checked={selected.includes(row)}
+                        onCheckedChange={(checked) =>
+                          handleSelectRow(row, checked as boolean)
+                        }
+                        aria-label={`Select URL ${row}`}
+                      />
+                    </TableCell>
+                    <TableCell>
+                      <span className="break-all">{row}</span>
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+            <div className="flex items-center justify-between mt-4">
+              <span className="text-sm text-muted-foreground">
+                Showing {(page - 1) * PAGE_SIZE + 1} to{" "}
+                {Math.min(page * PAGE_SIZE, urls.length)} of {urls.length}
+              </span>
+              <div className="flex items-center gap-2">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => setPage(Math.max(1, page - 1))}
+                  disabled={page === 1}
+                >
+                  Previous
+                </Button>
+                <span className="text-sm">
+                  Page {page} of {Math.ceil(urls.length / PAGE_SIZE)}
+                </span>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => setPage(Math.min(Math.ceil(urls.length / PAGE_SIZE), page + 1))}
+                  disabled={page === Math.ceil(urls.length / PAGE_SIZE)}
+                >
+                  Next
+                </Button>
+              </div>
+              <Button
+                disabled={selected.length === 0 || scrapeLoading}
+                onClick={scrapeStepOne}
+                className="flex items-center justify-center gap-2"
+              >
+                Scrape Selected URLs
+                {scrapeLoading && <div className="submit-loader" />}
+              </Button>
+            </div>
+          </>
+        ) : (
+          <div className="text-center py-8 text-muted-foreground">
+            <p>No URLs found. Use the search above to find URLs for scraping.</p>
+          </div>
+        )}
       </div>
 
-      {/* {scrapedResultUrls.length > 0 && (
+      {scrapedResultUrls.length > 0 && (
         <ScrappedResult
           urls={scrapedResultUrls}
           keyWords={keywords}
           metadata={metadata}
         />
-      )} */}
+      )}
 
-      {/* <ScrapedHistoryData
+      <ScrapedHistoryData
         scrapedData={scrapedHistory}
         loading={scrapedHistoryLoading}
-      /> */}
+      />
     </>
   );
 };

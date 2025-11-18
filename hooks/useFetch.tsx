@@ -6,13 +6,13 @@ import type { IRequests } from '../lib/types/request.types';
 type ServiceName = keyof IRequests;
 type MethodName<S extends ServiceName> = keyof IRequests[S];
 
-interface UseCustomRequestResult<T> {
+interface UseFetchResult<T> {
   data: T | null;
   isLoading: boolean;
   error: string | null;
 }
 
-function useCustomRequest<
+function useFetch<
   S extends ServiceName,
   M extends MethodName<S>,
   T = any
@@ -21,7 +21,7 @@ function useCustomRequest<
   method: M,
   params: any[] = [],
   deps: any[] = []
-): UseCustomRequestResult<T> {
+): UseFetchResult<T> {
   const [data, setData] = useState<T | null>(null);
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
@@ -61,4 +61,4 @@ function useCustomRequest<
   return { data, isLoading, error };
 }
 
-export default useCustomRequest;
+export default useFetch;

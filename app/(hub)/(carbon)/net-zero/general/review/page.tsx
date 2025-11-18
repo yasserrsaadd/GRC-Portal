@@ -17,7 +17,7 @@ const Review = () => {
             <TabsTrigger
               key={tab.value}
               value={tab.value}
-              className="w-full sm:w-auto sm:flex-1 lg:max-w-[fit-content] font-semibold text-sm sm:text-base lg:text-xl pb-3 sm:pb-4 lg:pb-5 text-foreground data-[state=active]:text-primary data-[state=active]:border-b-2 data-[state=active]:border-b-primary rounded-none shadow-none outline-none focus:ring-0 cursor-pointer transition-all duration-300 !bg-bg-3 whitespace-nowrap"
+              className="w-full sm:w-auto sm:flex-1 lg:max-w-[fit-content] font-semibold text-sm sm:text-base lg:text-xl pb-3 sm:pb-4 lg:pb-5 text-foreground data-[state=active]:text-primary dark:data-[state=active]:text-primary data-[state=active]:border-b-2 dark:data-[state=active]:!border-b-primary dark:data-[state=active]:border-transparent data-[state=active]:border-b-primary rounded-none shadow-none outline-none focus:ring-0 cursor-pointer transition-all duration-300 !bg-bg-3 whitespace-nowrap"
             >
               {tab.label}
             </TabsTrigger>

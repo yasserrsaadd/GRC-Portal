@@ -2,7 +2,6 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { Badge } from "@/components/ui/badge";
 import { useState } from 'react';
 
-// import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from "@/components/ui/sheet";
 
 import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
@@ -19,14 +18,7 @@ export default function EngagementsTable() {
 
 
   return (
-
-    <>
-      {/* <Timeline /> */}
       <div className="flex rounded-xl max-w-[1100px] overflow-x-scroll">
-
-        {/* Right Panel */}
-        <>
-
           {/* MAIN ACCORDION */}
           <Accordion type="multiple" defaultValue={["overview", "capacity", "engagements"]} className="space-y-4 border-2 border-border-muted w-full p-2 rounded-xl">
 
@@ -108,9 +100,6 @@ export default function EngagementsTable() {
               </AccordionContent>
             </AccordionItem>
           </Accordion>
-        </>
       </div>
-    </>
-
   );
 }

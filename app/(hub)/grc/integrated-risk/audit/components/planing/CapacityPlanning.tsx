@@ -1,8 +1,8 @@
 import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
+    Accordion,
+    AccordionContent,
+    AccordionItem,
+    AccordionTrigger,
 } from "@/components/ui/accordion";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -44,7 +44,7 @@ const CapacityPlanning = () => {
                                     <Label className="text-sm mb-1 text-color-primary">FTEs</Label>
                                     <Input
                                         type="number"
-                                        value={currentPlan?.ftes}
+                                        value={currentPlan?.ftes ?? ""}
                                         className="border-border-strong focus:border-none border outline-none focus:outline-none bg-color-page"
                                         onChange={(e) => {
                                             handleChange("ftes", Number(e.target.value));
@@ -55,7 +55,7 @@ const CapacityPlanning = () => {
                                     <Label className="text-sm mb-1 text-color-primary">Workdays / FTE</Label>
                                     <Input
                                         type="number"
-                                        value={currentPlan?.work_days_per_fte }
+                                        value={currentPlan?.work_days_per_fte ?? ""}
                                         className="border-border-strong focus:border-none border outline-none focus:outline-none bg-color-page"
                                         onChange={(e) => {
                                             handleChange("work_days_per_fte", Number(e.target.value));
@@ -66,7 +66,7 @@ const CapacityPlanning = () => {
                                     <Label className="text-sm mb-1 text-color-primary">Hours / Day</Label>
                                     <Input
                                         type="number"
-                                        value={currentPlan?.hours_per_day}
+                                        value={currentPlan?.hours_per_day ?? ""}
                                         className="border-border-strong focus:border-none border outline-none focus:outline-none bg-color-page"
                                         onChange={(e) => {
                                             handleChange("hours_per_day", Number(e.target.value));
@@ -77,7 +77,7 @@ const CapacityPlanning = () => {
                                     <Label className="text-sm mb-1 text-color-primary">Non-Audit %</Label>
                                     <Input
                                         type="number"
-                                        value={currentPlan?.non_audit_percent}
+                                        value={currentPlan?.non_audit_percent ?? ""}
                                         className="border-border-strong focus:border-none border outline-none focus:outline-none bg-color-page"
                                         onChange={(e) => {
                                             handleChange("non_audit_percent", Number(e.target.value));
@@ -88,7 +88,7 @@ const CapacityPlanning = () => {
                                     <Label className="text-sm mb-1 text-color-primary">Training %</Label>
                                     <Input
                                         type="number"
-                                        value={currentPlan?.training_percent}
+                                        value={currentPlan?.training_percent ?? ""}
                                         className="border-border-strong focus:border-none border outline-none focus:outline-none bg-color-page"
                                         onChange={(e) => {
                                             handleChange("training_percent", Number(e.target.value));
@@ -99,7 +99,7 @@ const CapacityPlanning = () => {
                                     <Label className="text-sm mb-1 text-color-primary">Admin %</Label>
                                     <Input
                                         type="number"
-                                        value={currentPlan?.admin_percent}
+                                        value={currentPlan?.admin_percent ?? ""}
                                         className="border-border-strong focus:border-none border outline-none focus:outline-none bg-color-page"
                                         onChange={(e) => {
                                             handleChange("admin_percent", Number(e.target.value));
@@ -111,8 +111,7 @@ const CapacityPlanning = () => {
                                 <div className="flex flex-col">
                                     <Label className="text-sm mb-1 text-color-primary">Total Available Hours</Label>
                                     <Input
-                                    onChange={() =>  {}}
-                                        value={currentPlan?.total_available_hours}
+                                        value={currentPlan?.total_available_hours ?? ""}
                                         disabled
                                         className="border-border-strong focus:border-none border outline-none focus:outline-none bg-color-page"
                                     />
@@ -120,8 +119,7 @@ const CapacityPlanning = () => {
                                 <div className="flex flex-col">
                                     <Label className="text-sm mb-1 text-color-primary">Planned Hours</Label>
                                     <Input
-                                    onChange={() =>  {}}
-                                        value={currentPlan?.planned_hours}
+                                        value={currentPlan?.planned_hours ?? ""}
                                         disabled
                                         className="border-border-strong focus:border-none border outline-none focus:outline-none bg-color-page"
                                     />
@@ -129,8 +127,7 @@ const CapacityPlanning = () => {
                                 <div className="flex flex-col">
                                     <Label className="text-sm mb-1 text-color-primary">Utilization</Label>
                                     <Input
-                                    onChange={() =>  {}}
-                                        value={currentPlan?.utilization_percent}
+                                        value={currentPlan?.utilization_percent ?? ""}
                                         disabled
                                         className="border-border-strong focus:border-none border outline-none focus:outline-none bg-color-page text-orange-500 font-semibold"
                                     />
@@ -138,8 +135,7 @@ const CapacityPlanning = () => {
                                 <div className="flex flex-col">
                                     <Label className="text-sm mb-1 text-color-primary">Buffer Hours</Label>
                                     <Input
-                                    onChange={() =>  {}}
-                                        value={currentPlan?.buffer_hours}
+                                        value={currentPlan?.buffer_hours ?? ""}
                                         disabled
                                         className="border-border-strong focus:border-none border outline-none focus:outline-none bg-color-page"
                                     />

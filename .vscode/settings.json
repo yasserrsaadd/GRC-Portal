@@ -21,7 +21,10 @@
   },
   "tailwindCSS.experimental.configFile": "styles/globals.css",
   "css.lint.unknownAtRules": "ignore",
-  "css.customData": [".vscode/css_custom_data.json"]
+  "css.customData": [
+    ".vscode/css_custom_data.json"
+  ],
+  "kiroAgent.configureMCP": "Disabled"
 }
 
   
