@@ -91,7 +91,7 @@ export const useRiskStore = create<RiskState>((set, get) => ({
   getRisks: async () => {
     set({ loading: true });
     try {
-      const res = await Requests.S3.getAllRisks('');
+      const res = await Requests.S3.getAllRisks();
       if (res) {
         set({ allRisks: res.data });
       }

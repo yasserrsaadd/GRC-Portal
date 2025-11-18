@@ -45,7 +45,7 @@ const awardsData: AwardCardProps[] = [
 
 const Awards = () => {
   return (
-    <Card className="lg:col-span-12 my-4 lg:my-7" cardTitle="Awards" viewAllLink="#">
+    <Card className="lg:col-span-12 my-4 lg:my-7" cardTitle="Awards">
       <div className="grid md:grid-cols-3 xl:grid-cols-5 gap-4 text-start">
         {awardsData.map((award, index) => (
           <AwardCard key={index} {...award} />

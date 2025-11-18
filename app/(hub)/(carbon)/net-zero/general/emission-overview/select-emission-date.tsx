@@ -34,13 +34,13 @@ const SelectionEmissionDate = () => {
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
-        <Button variant="outline" role="combobox" className="w-fit justify-between bg-transparent border-blue-400 text-blue-400 hover:bg-blue-50 hover:text-blue-400">
+        <Button variant="outline" role="combobox" className="w-fit justify-between bg-transparent border-blue-400 text-blue-400 hover:bg-info/15 hover:text-blue-400">
           <FaCalendarAlt className="mr-2" /> <span>Select Dates</span>
           <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
         </Button>
       </PopoverTrigger>
       <PopoverContent className="w-[200px] p-0">
-        <Command className="bg-popover border-0">
+        <Command className="bg-bg-1 border-0">
           <CommandInput placeholder="Search Date..." />
           <CommandEmpty>No Dates found.</CommandEmpty>
           <CommandGroup>
