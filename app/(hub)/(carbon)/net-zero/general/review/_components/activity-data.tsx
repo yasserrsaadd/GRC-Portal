@@ -73,7 +73,7 @@ export default function ActivityData({ AD_Scores }: ActivityDataProps) {
 
   const CustomXAxisTick = (props: any) => {
     const { x, y, payload } = props;
-    const color = CATEGORY_COLORS[payload.value as keyof typeof CATEGORY_COLORS] || '#000';
+    const color = CATEGORY_COLORS[payload.value as keyof typeof CATEGORY_COLORS] || '#fff';
 
     return (
       <text x={x} y={y + 15} fill={color} className="text-xs font-medium" textAnchor="middle">
@@ -84,7 +84,7 @@ export default function ActivityData({ AD_Scores }: ActivityDataProps) {
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
-      <Card className="lg:col-span-1 bg-white border-none shadow-md">
+      <Card className="lg:col-span-1 bg-bg-2 border-none shadow-md">
         <CardContent className="p-3 sm:p-4">
           <ChartContainer config={chartConfig} className="h-[250px] sm:h-[280px] w-full">
             <RadarChart data={radarData} cx="50%" cy="50%" outerRadius="75%">
@@ -116,7 +116,7 @@ export default function ActivityData({ AD_Scores }: ActivityDataProps) {
       </Card>
 
       <div className="lg:col-span-2">
-        <Card className="h-full bg-white border-none shadow-md">
+        <Card className="h-full bg-bg-2 border-none shadow-md">
           <CardContent className="p-3 sm:p-4 h-full">
             <ChartContainer config={chartConfig} className="h-[250px] sm:h-[280px] w-full">
               <LineChart

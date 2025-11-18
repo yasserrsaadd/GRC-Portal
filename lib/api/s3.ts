@@ -18,7 +18,7 @@ interface IS3 {
 class S3 implements IS3 {
   async getAllRisks(params?: string) {
     try {
-      const response = await Request.get(`/s3/risks/${params || ''}`);
+      const response = await Request.get(`/s3/risks?${params || ''}`);
       return response.data;
     } catch (error) {
       return error;

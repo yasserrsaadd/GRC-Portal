@@ -1,10 +1,10 @@
-import React, { useCallback, useEffect, useState, useMemo } from 'react';
+import type { ChartConfig } from '@/components/ui/chart';
+import { ChartContainer, ChartTooltip, ChartTooltipContent } from '@/components/ui/chart';
+import { useEmissionOverviewStore } from '@/lib/stores/emissionOverviewStore';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { Bar, BarChart, CartesianGrid, XAxis, YAxis } from 'recharts';
 import Card from './Card';
 import SelectionEmissionDate from './select-emission-date';
-import { useEmissionOverviewStore } from '@/lib/stores/emissionOverviewStore';
-import { ChartContainer, ChartTooltip, ChartTooltipContent } from '@/components/ui/chart';
-import { Bar, BarChart, CartesianGrid, XAxis, YAxis } from 'recharts';
-import type { ChartConfig } from '@/components/ui/chart';
 
 interface ChartDataEntry {
   month: string;
@@ -85,9 +85,8 @@ const BreakdownCard = () => {
   }, [selectedDates, data, transformChartData]);
   return (
     <Card
-      className="my-4 lg:my-6 bg-card text-card-foreground shadow-md lg:col-span-7 xl:col-span-7 rounded-xl w-ful"
+      className="my-4 lg:my-6 bg-card shadow-md lg:col-span-7 xl:col-span-7 rounded-xl w-ful"
       cardTitle="Emissions Breakdown"
-      viewAllLink="#"
     >
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 px-4 mb-4">
         <h3 className="text-base lg:text-lg font-semibold text-foreground">Emission Data</h3>
@@ -100,11 +99,22 @@ const BreakdownCard = () => {
           {barData.length > 0 ? (
             <div className="w-full h-[400px]">
               <ChartContainer config={chartConfig} className="w-full h-full">
-                <BarChart data={barData} margin={{ top: 20, right: 20, bottom: 20, left: 20 }}>
+                <BarChart data={barData} margin={{ top: 20, right: 20, bottom: 20, left: 40 }}>
                   <CartesianGrid strokeDasharray="3 3" className="stroke-muted" />
-                  <XAxis dataKey="month" tickLine={false} axisLine={false} className="text-xs" />
-                  <YAxis tickLine={false} axisLine={false} className="text-xs" />
-                  <ChartTooltip content={<ChartTooltipContent className="bg-popover" />} />
+                  <XAxis
+                    dataKey="month"
+                    tickLine={false}
+                    axisLine={false}
+                    tick={{ fill: 'hsl(var(--info))' }}
+                    className="text-xs"
+                  />
+                  <YAxis
+                    tickLine={false}
+                    axisLine={false}
+                    tick={{ fill: 'hsl(var(--info))' }}
+                    className="text-xs"
+                  />
+                  <ChartTooltip content={<ChartTooltipContent />} />
                   {assetNames.map((name, index) => (
                     <Bar
                       key={name}
@@ -118,7 +128,7 @@ const BreakdownCard = () => {
               </ChartContainer>
             </div>
           ) : (
-            <p className="text-center text-muted-foreground">Loading chart data...</p>
+            <p className="text-center text-muted-foreground">No data available</p>
           )}
         </div>
 

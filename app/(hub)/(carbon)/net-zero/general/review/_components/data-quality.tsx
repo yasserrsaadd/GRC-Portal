@@ -264,7 +264,7 @@ function DataQuality() {
 
   return (
     <div className="space-y-5 bg-bg-3">
-      <Card className="bg-white border-none shadow-md">
+      <Card className="bg-bg-2 border-none shadow-md">
         <CardContent className="p-5">
           <div className="relative">
             {/* Navigation Buttons */}
@@ -340,7 +340,7 @@ function DataQuality() {
                           {item.transitionNum && item.transitionNum !== '0.00' && (
                             <Badge
                               variant={item.transition === 'up' ? 'default' : 'destructive'}
-                              className={`gap-1 min-w-10 sm:min-w-12 text-xs ${item.transition === 'up' ? 'bg-success/80' : 'bg-destructive/80'}`}
+                              className={`gap-1 min-w-10 text-white sm:min-w-12 text-xs ${item.transition === 'up' ? 'bg-success/80' : 'bg-destructive/80'}`}
                             >
                               {item.transition === 'up' ? (
                                 <ArrowUpIcon className="h-2.5 w-2.5 sm:h-3 sm:w-3" />
