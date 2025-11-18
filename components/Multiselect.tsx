@@ -89,12 +89,12 @@ export function MultiSelect({ data, value, onChange, placeholder, disabled }: Mu
             {data.map((opt) => (
               <CommandItem
                 key={opt.value}
-                value={opt.label}
+                value={opt.value}
                 keywords={[opt.label, opt.value]}
-                onSelect={() => {
-                  if (!disabled) toggleValue(opt.value);
+                onSelect={(currentValue) => {
+                  if (!disabled) toggleValue(currentValue);
                 }}
-                className={disabled ? "pointer-events-none opacity-50" : ""}
+                className={disabled ? "pointer-events-none opacity-50" : "cursor-pointer"}
               >
                 <Check
                   className={cn(
