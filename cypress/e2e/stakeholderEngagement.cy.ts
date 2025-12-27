@@ -1,136 +1,21 @@
 describe('Stakeholder Engagement', () => {
   beforeEach(() => {
-    // Login before each test - cy.login already uses cy.session internally
+    // Login before each test - cy.login now uses REAL API calls
     cy.login();
     
-    // Mock all stakeholder engagement API endpoints that are failing with 401
-    // These endpoints require authentication which isn't properly set up in the test environment
-    // IMPORTANT: More specific intercepts must come BEFORE general ones
-    // Note: The API methods return response.data, so we return the data directly (not wrapped)
+    // Use REAL API calls - don't intercept stakeholder engagement endpoints
+    // This allows real data from staging to be loaded
+    // Set up intercepts to WAIT for real API calls (not mock them)
+    cy.intercept('GET', '**/s3/feedbacks/overview**').as('feedbacksOverview');
+    cy.intercept('GET', '**/s3/stakeholder-interactions/analysis**').as('analytics');
+    cy.intercept('GET', '**/s3/stakeholder-interactions/incidents**').as('incidents');
+    cy.intercept('GET', '**/s3/stakeholder-interactions/info**').as('stakeholderInfo');
+    cy.intercept('GET', '**/s3/stakeholder-interactions**').as('stakeholderInteractions');
+    cy.intercept('GET', '**/s3/feedbacks**').as('feedbacks');
+    cy.intercept('GET', '**/s3/surveys**').as('surveys');
     
-    // Feedbacks overview endpoint (most specific)
-    // Must match FeedbackStatics type structure
-    cy.intercept('GET', '**/s3/feedbacks/overview**', {
-      statusCode: 200,
-      body: {
-        totalFeedbacks: 0,
-        pendingResponse: 0,
-        avgSatisfactionScore: 0,
-        positiveSentiment: 0,
-        improvementsImplemented: 0,
-        avgResponseTime: 0,
-        positiveFeedbackVsLastMonth: {
-          thisMonth: 0,
-          lastMonth: 0,
-          percentChange: 0
-        },
-        responseTimeVsLastQuarter: {
-          currentQuarter: 0,
-          lastQuarter: 0,
-          percentImprovement: 0
-        },
-        followUpCompletionRate: 0,
-        breakdown: {
-          byStatus: {
-            open: 0,
-            inProgress: 0,
-            resolved: 0,
-            closed: 0,
-            rejected: 0
-          },
-          byType: {
-            complaint: 0,
-            suggestion: 0,
-            praise: 0,
-            question: 0,
-            bugReport: 0,
-            other: 0
-          }
-        },
-        trends: {
-          thisMonth: 0,
-          lastMonth: 0,
-          percentChange: 0
-        }
-      }
-    }).as('feedbacksOverview');
-    
-    // Analytics/Analysis endpoint (specific)
-    // Must match AnalyticsData type structure
-    cy.intercept('GET', '**/s3/stakeholder-interactions/analysis**', {
-      statusCode: 200,
-      body: {
-        groupAnalysis: {
-          shareholders: 0,
-          investors: 0,
-          employees: 0,
-          customers: 0,
-          suppliers: 0,
-          communities: 0,
-          government: 0,
-          others: 0,
-          other: 0
-        },
-        distributionAnalysis: {
-          environmental: 0,
-          social: 0,
-          governance: 0
-        }
-      }
-    }).as('analytics');
-    
-    // Incidents endpoint (specific)
-    cy.intercept('GET', '**/s3/stakeholder-interactions/incidents**', {
-      statusCode: 200,
-      body: []
-    }).as('incidents');
-    
-    // Dashboard/Info endpoint (specific)
-    // Must match DashboardInfo type structure
-    cy.intercept('GET', '**/s3/stakeholder-interactions/info**', {
-      statusCode: 200,
-      body: {
-        total: 0,
-        open: 0,
-        resolved: 0,
-        closed: 0,
-        positive: 0,
-        negative: 0,
-        environmental: 0,
-        social: 0,
-        governance: 0,
-        monthlyInfo: [] // Array of MonthlyInfo objects
-      }
-    }).as('stakeholderInfo');
-    
-    // Stakeholder interactions list (general - must come after specific ones)
-    cy.intercept('GET', '**/s3/stakeholder-interactions**', {
-      statusCode: 200,
-      body: []
-    }).as('stakeholderInteractions');
-    
-    // Feedbacks endpoint (general - must come after specific ones)
-    cy.intercept('GET', '**/s3/feedbacks**', {
-      statusCode: 200,
-      body: []
-    }).as('feedbacks');
-    
-    // Surveys/Questionnaire endpoint
-    cy.intercept('GET', '**/s3/surveys**', {
-      statusCode: 200,
-      body: []
-    }).as('surveys');
-    
-    // Handle refresh token endpoint (returning 404)
-    cy.intercept('POST', '**/auth/refresh**', {
-      statusCode: 200,
-      body: {
-        access_token: 'mock-access-token-12345',
-        refresh_token: 'mock-refresh-token-67890',
-        token_type: 'Bearer',
-        expires_in: 3600
-      }
-    }).as('refreshToken');
+    // Verify that cookies are set (they should be set by cy.login() from real auth)
+    cy.getCookie('accessToken').should('exist');
     
     cy.visit('/Insights-reporting/stakeholder-engagement');
     // Wait for page to be ready - check for navigation or page content
@@ -139,13 +24,20 @@ describe('Stakeholder Engagement', () => {
     cy.contains('Stakeholder Engagement', { timeout: 10000 }).should('be.visible');
     // Wait for tabs to be visible
     cy.get('[data-cy="tab-dashboard"]', { timeout: 10000 }).should('be.visible');
-    // Wait for the page to fully load and any initial API calls to complete
-    cy.wait(2000);
+    // Wait for the dashboard API call to complete (real API call)
+    cy.wait('@stakeholderInfo', { timeout: 30000 }).then((interception) => {
+      // Verify the API call was successful
+      expect(interception.response?.statusCode).to.be.oneOf([200, 201]);
+    });
+    // Wait for spinner to disappear (content has loaded)
+    cy.get('[role="status"][aria-label="Loading"]', { timeout: 15000 }).should('not.exist');
   });
 
   it('The Dashboard tab Content Exist', () => {
     // Ensure we're on the dashboard tab (default tab)
-    // Wait for the main dashboard stats to appear
+    // Wait for spinner to disappear (content has loaded)
+    cy.get('[role="status"][aria-label="Loading"]', { timeout: 15000 }).should('not.exist');
+    // Wait for the main dashboard stats to appear (using real data)
     cy.contains('Total Interactions', { timeout: 15000 }).should('be.visible');
     cy.contains('Closed Interaction', { timeout: 10000 }).should('be.visible');
     cy.contains('Open Interactions', { timeout: 10000 }).should('be.visible');
@@ -154,8 +46,10 @@ describe('Stakeholder Engagement', () => {
   it('The Stakeholder Interactions table exists in Stakeholder Interactions tab', () => {
     // Wait until tab is visible, then click
     cy.get('[data-cy="tab-interactions"]', { timeout: 10000 }).should('be.visible').click();
-    // Wait for tab content to load after clicking
-    cy.wait(1000);
+    // Wait for the real API call to complete
+    cy.wait('@stakeholderInteractions', { timeout: 30000 });
+    // Wait for spinner to disappear (content has loaded)
+    cy.get('[role="status"][aria-label="Loading"]', { timeout: 15000 }).should('not.exist');
     // Check for table - it might be empty but should exist
     cy.get('table', { timeout: 15000 }).should('exist').should('be.visible');
   });
@@ -163,8 +57,10 @@ describe('Stakeholder Engagement', () => {
   it('The Incidents table exists in the Incidents Management tab', () => {
     // Wait until tab is visible, then click
     cy.get('[data-cy="tab-incidents"]', { timeout: 10000 }).should('be.visible').click();
-    // Wait for tab content to load after clicking
-    cy.wait(1000);
+    // Wait for the real API call to complete
+    cy.wait('@incidents', { timeout: 30000 });
+    // Wait for spinner to disappear (content has loaded)
+    cy.get('[role="status"][aria-label="Loading"]', { timeout: 15000 }).should('not.exist');
     // Check for table - it might be empty but should exist
     cy.get('table', { timeout: 15000 }).should('exist').should('be.visible'); 
   });
@@ -172,8 +68,11 @@ describe('Stakeholder Engagement', () => {
   it('the feedback tab Content exists', () => {
     // Wait until tab is visible, then click
     cy.get('[data-cy="tab-feedback"]', { timeout: 10000 }).should('be.visible').click();
-    // Wait for tab content to load after clicking
-    cy.wait(1000);
+    // Wait for both real API calls to complete (overview and feedbacks list)
+    cy.wait('@feedbacksOverview', { timeout: 30000 });
+    cy.wait('@feedbacks', { timeout: 30000 });
+    // Wait for spinner to disappear (content has loaded)
+    cy.get('[role="status"][aria-label="Loading"]', { timeout: 15000 }).should('not.exist');
     // Check for content elements with appropriate timeouts
     cy.contains('Pending Response', { timeout: 15000 }).should('be.visible');
     cy.contains('Total Feedback Items', { timeout: 10000 }).should('be.visible');
@@ -191,16 +90,20 @@ describe('Stakeholder Engagement', () => {
   it('the Questionnaire tab Content exists', () => {
     // Wait until tab is visible, then click
     cy.get('[data-cy="tab-questionnaire"]', { timeout: 10000 }).should('be.visible').click();
-    // Wait for tab content to load after clicking
-    cy.wait(1000);
+    // Wait for the real API call to complete
+    cy.wait('@surveys', { timeout: 30000 });
+    // Wait for spinner to disappear (content has loaded)
+    cy.get('[role="status"][aria-label="Loading"]', { timeout: 15000 }).should('not.exist');
     cy.contains('Create Questionnaire', { timeout: 15000 }).should('be.visible');
   });
 
   it('the Interaction Analytics tab Content exists', () => {
     // Wait until tab is visible, then click
     cy.get('[data-cy="tab-analytics"]', { timeout: 10000 }).should('be.visible').click();
-    // Wait for tab content to load after clicking
-    cy.wait(1000);
+    // Wait for the real API call to complete
+    cy.wait('@analytics', { timeout: 30000 });
+    // Wait for spinner to disappear (content has loaded)
+    cy.get('[role="status"][aria-label="Loading"]', { timeout: 15000 }).should('not.exist');
     // Check for analytics content with appropriate timeouts
     cy.contains('Sentiment Trend Over Time', { timeout: 15000 }).should('be.visible');
     cy.contains('Stakeholder Group Distribution', { timeout: 10000 }).should('be.visible');

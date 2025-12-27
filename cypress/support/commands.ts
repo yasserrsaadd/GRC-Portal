@@ -60,18 +60,16 @@ Cypress.Commands.add('login', (
     throw new Error('E2E_EMAIL or E2E_PASSWORD environment variables are not set!');
   }
 
-  cy.session(email, () => {
-    // Intercept the login API call and return mock data
-    cy.intercept('POST', '**/auth/api/v1/auth/token', {
-      statusCode: 200,
-      body: mockTokenResponse
-    }).as('loginRequest');
+  // Use a unique session identifier that includes version to avoid conflicts with cached sessions
+  // Version "v3" indicates we're using real API calls with improved error handling
+  // Increment version when login logic changes to avoid session conflicts
+  const sessionId = `${email}-real-auth-v3`;
 
-    // Intercept the get user API call and return mock user data
-    cy.intercept('GET', '**/auth/api/v1/users/current*', {
-      statusCode: 200,
-      body: mockUser
-    }).as('getUserRequest');
+  cy.session(sessionId, () => {
+    // Use REAL API calls - don't intercept login/auth endpoints
+    // This allows real authentication to happen
+    cy.intercept('POST', '**/auth/api/v1/auth/token').as('loginRequest');
+    cy.intercept('GET', '**/auth/api/v1/users/current*').as('getUserRequest');
 
     cy.visit('/login');
     
@@ -87,25 +85,52 @@ Cypress.Commands.add('login', (
     // Click login button
     cy.get('#login-submit-btn').click();
     
-    // Wait for the mocked API calls to complete
-    cy.wait('@loginRequest');
-    cy.wait('@getUserRequest');
+    // Wait for the REAL API calls to complete
+    cy.wait('@loginRequest', { timeout: 30000 }).then((interception) => {
+      // Extract real tokens from the response
+      const response = interception.response;
+      if (response && response.body) {
+        const realTokens = response.body;
+        // Set the real access token and refresh token in cookies
+        // Use 'lax' for sameSite to work better in CI/CD environments
+        cy.setCookie('accessToken', realTokens.access_token || realTokens.accessToken, {
+          httpOnly: false,
+          secure: false,
+          sameSite: 'lax' // Changed from 'strict' to 'lax' for better CI/CD compatibility
+        });
+        if (realTokens.refresh_token || realTokens.refreshToken) {
+          cy.setCookie('refreshToken', realTokens.refresh_token || realTokens.refreshToken, {
+            httpOnly: false,
+            secure: false,
+            sameSite: 'lax' // Changed from 'strict' to 'lax' for better CI/CD compatibility
+          });
+        }
+      } else {
+        // Log error for debugging in CI/CD
+        cy.log('Warning: Login response did not contain tokens');
+        throw new Error('Login failed: No tokens in response');
+      }
+    });
+    
+    cy.wait('@getUserRequest', { timeout: 30000 });
     
     // Wait for URL to change away from /login (successful login redirects to /)
-    cy.url({ timeout: 10000 }).should('not.include', '/login');
+    cy.url({ timeout: 15000 }).should('not.include', '/login');
     
     // Verify we're on the home page and sidebar is visible
     cy.get('[data-cy="nav-icon-dashboard"]', { timeout: 15000 }).should('be.visible');
   }, {
     cacheAcrossSpecs: true,
     validate() {
-      // Intercept API calls for session validation as well
-      cy.intercept('GET', '**/auth/api/v1/users/current*', {
-        statusCode: 200,
-        body: mockUser
-      }).as('validateUser');
+      // For session validation, check if cookies exist and visit home
+      cy.getCookie('accessToken').then((cookie) => {
+        if (!cookie) {
+          // If no cookie, we need to re-login
+          throw new Error('Session expired - need to re-login');
+        }
+      });
 
-      // For session validation, just visit home and check for the nav icon
+      // Visit home and verify we're authenticated
       cy.visit('/');
       cy.get('[data-cy="nav-icon-dashboard"]', { timeout: 15000 }).should('be.visible');
     }
